@@ -274,8 +274,12 @@ fn main() -> ExitCode {
 		},
 		Some("whoami") => aiden::daemon::whoami(),
 		Some("aidlcx") => aiden::aidlcx::main(),
+		Some("aidlcx-mut") => aiden::aidlcx_mut::main(),
 		Some("amcp") => aiden::amcp::main(),
 		Some("dossier") => aiden::dossier::main(),
+		Some("lmd") => aiden::lmd::main(),
+		Some("ontology") => aiden::ontology::main(),
+		Some("pilot") => aiden::pilot::main(),
 		Some("policy") => aiden::policy::main(),
 		Some("themes") => aiden::themes::main(),
 		#[cfg(all(unix, hosts))]
@@ -412,7 +416,18 @@ fn trace(command: Option<&str>) {
 		Some(command)
 			if matches!(
 				command,
-				"whoami" | "aidlcx" | "amcp" | "dossier" | "policy" | "themes" | "docs" | "perf"
+				"whoami"
+					| "aidlcx"
+					| "aidlcx-mut"
+					| "amcp"
+					| "dossier"
+					| "lmd"
+					| "ontology"
+					| "pilot"
+					| "policy"
+					| "themes"
+					| "docs"
+					| "perf"
 					| "report"
 			) || aiden::daemon::cli::handles(command) =>
 		{
@@ -532,8 +547,12 @@ fn is_command_line(command: &str) -> bool {
 			| "web"
 			| "whoami"
 			| "aidlcx"
+			| "aidlcx-mut"
 			| "amcp"
 			| "dossier"
+			| "lmd"
+			| "ontology"
+			| "pilot"
 			| "policy"
 			| "themes"
 			| "docs"

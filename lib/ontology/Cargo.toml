@@ -1,0 +1,23 @@
+[package]
+name = "aiden-ontology"
+description = "Guardrailed RBC Desk Ontology & Reconciliation Connector: two-tier counterparty resolver, read-only ArangoDB AQL builder, PostgreSQL 17 Class-A append-only reconciliation ledger, and Solace/Bloomberg stale-feed safety breaker."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-policy.workspace = true
+jiff.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

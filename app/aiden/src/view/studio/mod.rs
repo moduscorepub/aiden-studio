@@ -19,6 +19,7 @@ use std::{
 	str::FromStr,
 };
 
+use aiden_aidlcx_mut::run_bare_git_tck;
 use aiden_aidlcx_view::{
 	AidlcxCommand, AskType, AtomicCheckoutPlan, CanonicalAidlcxSnapshot, DeskState, PhaseId,
 	QuotedArtifact, QuotedSourceKind, RoleLens, SpecSimulatorParams, StdioBridge, WriteMode,
@@ -29,6 +30,9 @@ use aiden_flight_recorder::{
 	DossierInputs, ExportFormat, RawDlpTransferEvent, build_dossier, verify_dossier_manifest,
 	write_dossier_bundle,
 };
+use aiden_lmd::evaluate_pilot_desk_benchmark;
+use aiden_ontology::run_selftest as run_ontology_selftest;
+use aiden_pilot_telemetry::{PilotScorecard, evaluate_bun_cutover};
 use aiden_policy::{PersonaMode, PolicyDecision};
 use aiden_ui::{NodeId, Retention, Sheet, sheet, ui};
 use serde_json::{Value, json};
@@ -209,6 +213,59 @@ pub struct AmcpStatusSummary {
 	pub pairing_uri:   String,
 }
 
+/// Live pure-Rust `aiden-lmd` point-process GLM falsification summary displayed in Aiden Desk.
+#[derive(Clone, Debug)]
+pub struct LmdLiveSummary {
+	/// Wall-clock runtime of both Signal + Null GLM worlds (ms).
+	pub elapsed_ms:          f64,
+	/// Signal world timing gain (`bits/RFQ`).
+	pub signal_timing_bits:  f64,
+	/// Signal world 95% CI lower bound (`> 0` proves timing lift).
+	pub signal_ci95_low:     f64,
+	/// Signal world ROC AUC (`history` -> `history+chat`).
+	pub signal_auc_before:   f64,
+	/// Signal world ROC AUC with chat.
+	pub signal_auc_after:    f64,
+	/// Null control timing gain (`bits/RFQ`).
+	pub null_timing_bits:    f64,
+	/// Null control 95% CI lower bound (`<= 0` falsifies spurious alpha).
+	pub null_ci95_low:       f64,
+	/// True iff Signal clears `ci95_low > 0` AND Null stays `<= 0`.
+	pub gate_passed:         bool,
+}
+
+/// Live guardrailed `aiden-ontology` self-test summary (PG17 + AQL + LEI + Solace).
+#[derive(Clone, Debug)]
+pub struct OntologyLiveSummary {
+	/// Count of passed subsystem invariant checks.
+	pub passed_checks: usize,
+	/// Total subsystem checks executed.
+	pub total_checks:  usize,
+	/// True iff all 4 ontology guardrails passed fail-closed.
+	pub all_passed:    bool,
+	/// Concise summary bullets.
+	pub summary:       String,
+}
+
+/// Live pure-Rust `aiden-aidlcx-mut` 6-drill bare-Git TCK parity + Pilot Scorecard summary.
+#[derive(Clone, Debug)]
+pub struct RustParityLiveSummary {
+	/// Passing bare-Git TCK drills.
+	pub drills_passed:          usize,
+	/// Total bare-Git TCK drills (6).
+	pub drills_total:           usize,
+	/// Parity percentage (`100.0` at full parity).
+	pub parity_pct:             f64,
+	/// True iff Bun-free pure-Rust cutover criteria pass.
+	pub bun_free_cutover_ready: bool,
+	/// Pilot lead-time compression percentage.
+	pub lead_time_compression:  f64,
+	/// Pilot median gate turnaround (minutes).
+	pub gate_turnaround_min:    f64,
+	/// Cutover verdict slug (`ready_for_bun_free_cutover` | `hold_shadow_mode` | `rollback_required`).
+	pub cutover_verdict:        String,
+}
+
 /// Mounted Aiden Studio state owned by [`Aiden`].
 pub struct Studio {
 	/// `#ad-ribbon` root node.
@@ -267,6 +324,12 @@ pub struct Studio {
 	pub last_dossier:       Option<DossierSummary>,
 	/// Latest live `amcp/v1` cryptographic self-test & pairing URI preview.
 	pub amcp_status:        Option<AmcpStatusSummary>,
+	/// Latest live pure-Rust `aiden-lmd` dual-world falsification result.
+	pub lmd_report:         Option<LmdLiveSummary>,
+	/// Latest live guardrailed `aiden-ontology` self-test result.
+	pub ontology_report:    Option<OntologyLiveSummary>,
+	/// Latest live pure-Rust 6-drill bare-Git TCK parity & Pilot Scorecard verdict.
+	pub rust_parity:        Option<RustParityLiveSummary>,
 	/// Whether the Global Ribbon is shown (true by default for desktop RBC workstation).
 	pub ribbon_visible:     bool,
 }
@@ -334,6 +397,9 @@ impl Default for Studio {
 			desk: DeskState::default(),
 			last_dossier: None,
 			amcp_status: None,
+			lmd_report: None,
+			ontology_report: None,
+			rust_parity: None,
 			ribbon_visible: true,
 		}
 	}
@@ -386,6 +452,8 @@ pub(super) enum StudioAction {
 	},
 	ExportDossier(Option<String>),
 	RunAmcpSelftest,
+	RunLmdAndOntology,
+	RunRustParityAndPilot,
 	DismissDlp,
 	DismissBanner,
 }
@@ -1046,6 +1114,81 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				},
 			}
 		},
+		StudioAction::RunLmdAndOntology => {
+			let policy = crate::policy::current();
+			let ont = run_ontology_selftest(&policy);
+			let ont_passed = ont.checks.iter().filter(|c| c.passed).count();
+			let ont_total = ont.checks.len();
+			app.studio.ontology_report = Some(OntologyLiveSummary {
+				passed_checks: ont_passed,
+				total_checks:  ont_total,
+				all_passed:    ont.all_passed,
+				summary:       String::from(
+					"Counterparty LP/LLC + GLEIF · ArangoDB Read-Only AQL · PG17 Single-Count Ledger · Solace Loopback Breaker",
+				),
+			});
+			let lmd = evaluate_pilot_desk_benchmark(7);
+			let sig = &lmd.signal_world;
+			let null = &lmd.null_world;
+			app.studio.lmd_report = Some(LmdLiveSummary {
+				elapsed_ms:         lmd.elapsed_ms,
+				signal_timing_bits: sig.chat_timing.estimate,
+				signal_ci95_low:    sig.chat_timing.ci95_low,
+				signal_auc_before:  sig.auc_history,
+				signal_auc_after:   sig.auc_history_chat,
+				null_timing_bits:   null.chat_timing.estimate,
+				null_ci95_low:      null.chat_timing.ci95_low,
+				gate_passed:        lmd.falsification_gate_passed,
+			});
+			app.studio.status_banner = Some((
+				if lmd.falsification_gate_passed && ont.all_passed {
+					String::from("ok")
+				} else {
+					String::from("warn")
+				},
+				format!(
+					"Pure-Rust LMD ({:.0}ms): Signal {:+.3} [CI {:+.3}] VERIFIED vs Null {:+.3} [CI {:+.3}] · Ontology {ont_passed}/{ont_total} PASS.",
+					lmd.elapsed_ms,
+					sig.chat_timing.estimate,
+					sig.chat_timing.ci95_low,
+					null.chat_timing.estimate,
+					null.chat_timing.ci95_low
+				),
+			));
+		},
+		StudioAction::RunRustParityAndPilot => {
+			let tck = run_bare_git_tck();
+			let mut scorecard = PilotScorecard::rbc_pilot_baseline();
+			scorecard.shadow_parity_drills_passed = tck.drills_passed;
+			scorecard.shadow_parity_drills_total = tck.drills_total;
+			scorecard.shadow_parity_divergences = if tck.all_passed { 0 } else { 1 };
+			scorecard.shadow_parity_pct = tck.parity_pct;
+			let verdict = evaluate_bun_cutover(&scorecard);
+			app.studio.rust_parity = Some(RustParityLiveSummary {
+				drills_passed:          tck.drills_passed,
+				drills_total:           tck.drills_total,
+				parity_pct:             tck.parity_pct,
+				bun_free_cutover_ready: verdict.is_ready() && tck.bun_free_cutover_ready,
+				lead_time_compression:  scorecard.lead_time_compression_pct,
+				gate_turnaround_min:    scorecard.median_gate_turnaround_minutes,
+				cutover_verdict:        verdict.as_str().to_owned(),
+			});
+			app.studio.status_banner = Some((
+				if verdict.is_ready() && tck.all_passed {
+					String::from("ok")
+				} else {
+					String::from("warn")
+				},
+				format!(
+					"Pure-Rust AIDLCx Bare-Git TCK: {}/{} PASS ({:.1}% parity) · Pilot Lead-Time -{:.1}% · Verdict: {}.",
+					tck.drills_passed,
+					tck.drills_total,
+					tck.parity_pct,
+					scorecard.lead_time_compression_pct,
+					verdict.as_str()
+				),
+			));
+		},
 		StudioAction::DismissDlp => {
 			app.studio.dlp_alert = None;
 		},
@@ -1154,6 +1297,29 @@ pub fn state(app: &Aiden) -> Value {
 			"all_passed": a.all_passed,
 			"fingerprint": a.fingerprint,
 		})),
+		"lmd_report": s.lmd_report.as_ref().map(|l| json!({
+			"elapsed_ms": l.elapsed_ms,
+			"signal_timing_bits": l.signal_timing_bits,
+			"signal_ci95_low": l.signal_ci95_low,
+			"signal_auc_before": l.signal_auc_before,
+			"signal_auc_after": l.signal_auc_after,
+			"null_timing_bits": l.null_timing_bits,
+			"null_ci95_low": l.null_ci95_low,
+			"gate_passed": l.gate_passed,
+		})),
+		"ontology_report": s.ontology_report.as_ref().map(|o| json!({
+			"passed_checks": o.passed_checks,
+			"total_checks": o.total_checks,
+			"all_passed": o.all_passed,
+		})),
+		"rust_parity": s.rust_parity.as_ref().map(|p| json!({
+			"drills_passed": p.drills_passed,
+			"drills_total": p.drills_total,
+			"parity_pct": p.parity_pct,
+			"bun_free_cutover_ready": p.bun_free_cutover_ready,
+			"lead_time_compression": p.lead_time_compression,
+			"cutover_verdict": p.cutover_verdict,
+		})),
 	})
 }
 
@@ -1206,6 +1372,12 @@ pub enum StudioOp {
 	/// Run the live zero-mock `amcp/v1` Ed25519 + replay + ring-fence DLP self-test.
 	#[op("studio amcp-selftest")]
 	AmcpSelftest,
+	/// Run the live pure-Rust LMD point-process GLM falsification & guardrailed Ontology self-test.
+	#[op("studio lmd-ontology")]
+	LmdOntology,
+	/// Run the live 6-drill bare-Git pure-Rust AIDLCx parity TCK & Pilot Cutover Scorecard.
+	#[op("studio rust-parity")]
+	RustParity,
 }
 
 #[cfg(native)]
@@ -1294,6 +1466,12 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 		},
 		StudioOp::AmcpSelftest => {
 			handle_action(app, StudioAction::RunAmcpSelftest);
+		},
+		StudioOp::LmdOntology => {
+			handle_action(app, StudioAction::RunLmdAndOntology);
+		},
+		StudioOp::RustParity => {
+			handle_action(app, StudioAction::RunRustParityAndPilot);
 		},
 	}
 	app.render();

@@ -27,6 +27,7 @@ license = "MIT"
 [workspace.dependencies]
 # Workspace crates.
 aiden-acp = { path = "lib/acp" }
+aiden-aidlcx-mut = { path = "lib/aidlcx-mut" }
 aiden-aidlcx-view = { path = "lib/aidlcx-view" }
 aiden-amcp = { path = "lib/amcp" }
 aiden-archive = { path = "lib/archive" }
@@ -71,6 +72,7 @@ aiden-icons-build = { path = "lib/icons-build" }
 aiden-image = { path = "lib/image" }
 aiden-kit = { path = "lib/kit" }
 aiden-layout = { path = "lib/layout" }
+aiden-lmd = { path = "lib/lmd" }
 aiden-login = { path = "lib/login" }
 aiden-lsp = { path = "lib/lsp" }
 aiden-macros = { path = "lib/macros" }
@@ -82,10 +84,12 @@ aiden-mesh = { path = "lib/mesh" }
 aiden-model = { path = "lib/model" }
 aiden-net = { path = "lib/net" }
 aiden-notebook = { path = "lib/notebook" }
+aiden-ontology = { path = "lib/ontology" }
 aiden-os = { path = "lib/os" }
 aiden-path = { path = "lib/path" }
 aiden-pdf = { path = "lib/pdf" }
 aiden-pdf-gfx = { path = "lib/pdf-gfx" }
+aiden-pilot-telemetry = { path = "lib/pilot-telemetry" }
 aiden-platform = { path = "lib/platform" }
 aiden-policy = { path = "lib/policy" }
 aiden-procs = { path = "lib/procs" }

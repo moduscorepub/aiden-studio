@@ -1,0 +1,22 @@
+[package]
+name = "aiden-pilot-telemetry"
+description = "Zero-PII institutional pilot desk productivity and governance telemetry ledger, tamper-evident SHA-256 JSONL store, and safety-constrained Bun-free cutover scorecard for RBC Aiden Studio."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-policy.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed Aiden Studio Sovereignty CI Gate (aiden-audit).
 
-Verifies six enterprise clean-room invariants:
+Verifies seven enterprise clean-room invariants:
   A1. Source White-Label: zero leaked upstream brand tokens or external URLs
       across lib/, app/, sdk/, Cargo.toml, and .cargo/.
   A2. Air-Gap Supply Chain: zero direct GitHub/external git dependencies in
@@ -15,6 +15,10 @@ Verifies six enterprise clean-room invariants:
   A6. Phase 3 Governance & Zero-CDN Integrity: verifies Flight Recorder,
       AMCP, InfoSec/OSPO compliance docs, and zero external CDN tags in the
       Executive Web Observer and HTML compliance exports.
+  A7. Phase 4 Ontology, LMD & Rust Parity Integrity: verifies Phase 4 crates
+      (ontology, lmd, aidlcx-mut, pilot-telemetry), Day 61-90 rollout runbook,
+      read-only AQL/PG17 mutation-blocking guards, and zero unguarded external
+      network calls in ontology query builders.
 """
 
 from __future__ import annotations
@@ -256,6 +260,113 @@ def gate_a6_phase3_governance(strict_phase3: bool = False) -> tuple[bool, list[s
     return ok, issues, summary
 
 
+UNGUARDED_NET_CALL_RE = re.compile(
+    r"""\b(?:ureq|reqwest|hyper)\s*::|\b(?:std|tokio)::net\b|\b(?:TcpStream|UdpSocket)::(?:connect|bind)\b|Command::new\(\s*["'](?:curl|wget)["']\s*\)""",
+)
+
+PG17_MUTATION_KEYWORDS = ("INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "TRUNCATE")
+
+
+def _strip_rust_comments(text: str) -> str:
+    """Remove Rust line and block comments for production code safety scans."""
+    no_block = re.sub(r"/\*[\s\S]*?\*/", "", text)
+    lines = []
+    for line in no_block.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("//"):
+            lines.append("")
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def _phase4_wired_in_workspace() -> bool:
+    cargo_toml = ROOT / "Cargo.toml"
+    if not cargo_toml.exists():
+        return False
+    text = cargo_toml.read_text(encoding="utf-8")
+    return any(
+        crate in text
+        for crate in ("aiden-ontology", "aiden-lmd", "aiden-aidlcx-mut", "aiden-pilot-telemetry")
+    )
+
+
+def gate_a7_phase4_integrity(strict_phase4: bool = False) -> tuple[bool, list[str], str]:
+    issues: list[str] = []
+
+    always_required = [
+        ROOT / "lib/pilot-telemetry/Cargo.toml",
+        ROOT / "docs/enterprise/PHASE4-PILOT-ROLLOUT-RUNBOOK.md",
+    ]
+    phase4_artifacts = [
+        ROOT / "lib/ontology/Cargo.toml",
+        ROOT / "lib/lmd/Cargo.toml",
+        ROOT / "lib/aidlcx-mut/Cargo.toml",
+        ROOT / "lib/pilot-telemetry/Cargo.toml",
+        ROOT / "docs/enterprise/PHASE4-PILOT-ROLLOUT-RUNBOOK.md",
+    ]
+
+    for req in always_required:
+        if not req.is_file():
+            issues.append(f"missing required Phase 4 pilot asset: {req.relative_to(ROOT).as_posix()}")
+
+    enforce_all = strict_phase4 or _phase4_wired_in_workspace()
+    present_phase4 = [p for p in phase4_artifacts if p.is_file()]
+    missing_phase4 = [p for p in phase4_artifacts if not p.is_file()]
+
+    if enforce_all:
+        for req in missing_phase4:
+            issues.append(f"missing Phase 4 artifact: {req.relative_to(ROOT).as_posix()}")
+
+    aql_path = ROOT / "lib/ontology/src/aql.rs"
+    pg17_path = ROOT / "lib/ontology/src/pg17.rs"
+    guards_checked = 0
+    net_hits = 0
+
+    if aql_path.is_file():
+        guards_checked += 1
+        rel = aql_path.relative_to(ROOT).as_posix()
+        prod_text = _strip_rust_test_block(aql_path.read_text(encoding="utf-8"))
+        code_text = _strip_rust_comments(prod_text)
+        if "assert_read_only_aql" not in code_text:
+            issues.append(f"{rel}: missing required read-only guard 'assert_read_only_aql'")
+        if not all(kw in code_text.upper() for kw in ("INSERT", "UPDATE", "REMOVE", "UPSERT")):
+            issues.append(f"{rel}: missing AQL mutation-blocking keyword guards (INSERT/UPDATE/REMOVE/UPSERT)")
+        for lineno, line in enumerate(code_text.splitlines(), 1):
+            if UNGUARDED_NET_CALL_RE.search(line):
+                net_hits += 1
+                issues.append(f"{rel}:{lineno}: unguarded external network call forbidden: {line.strip()[:120]}")
+    elif enforce_all:
+        issues.append("missing Phase 4 read-only guard file: lib/ontology/src/aql.rs")
+
+    if pg17_path.is_file():
+        guards_checked += 1
+        rel = pg17_path.relative_to(ROOT).as_posix()
+        prod_text = _strip_rust_test_block(pg17_path.read_text(encoding="utf-8"))
+        code_text = _strip_rust_comments(prod_text)
+        upper_code = code_text.upper()
+        matched_dml = [kw for kw in PG17_MUTATION_KEYWORDS if kw in upper_code]
+        if "SELECT" not in upper_code or len(matched_dml) < 4:
+            issues.append(
+                f"{rel}: missing SELECT-only / DDL-DML mutation-blocking guard "
+                f"(found SELECT={'SELECT' in upper_code}, blocked_keywords={matched_dml})"
+            )
+        for lineno, line in enumerate(code_text.splitlines(), 1):
+            if UNGUARDED_NET_CALL_RE.search(line):
+                net_hits += 1
+                issues.append(f"{rel}:{lineno}: unguarded external network call forbidden: {line.strip()[:120]}")
+    elif enforce_all:
+        issues.append("missing Phase 4 read-only guard file: lib/ontology/src/pg17.rs")
+
+    ok = len(issues) == 0
+    mode_note = "strict" if enforce_all else ("complete" if not missing_phase4 else "pre-wire")
+    summary = (
+        f"mode={mode_note}, {len(present_phase4)}/{len(phase4_artifacts)} Phase 4 artifacts, "
+        f"{guards_checked}/2 ontology read-only guard(s) verified, {net_hits} unguarded network hits"
+    )
+    return ok, issues, summary
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Aiden Studio Sovereignty CI Gate")
     ap.add_argument("--binary", type=Path, help="Optional compiled binary to scan for leaked endpoints")
@@ -264,6 +375,11 @@ def main() -> int:
         "--phase3",
         action="store_true",
         help="Require all Phase 3 crates, protocol docs, and observer files to be present",
+    )
+    ap.add_argument(
+        "--phase4",
+        action="store_true",
+        help="Require all Phase 4 crates, rollout runbook, and read-only ontology guards to be present",
     )
     args = ap.parse_args()
 
@@ -298,6 +414,12 @@ def main() -> int:
     for i in a6_issues[:20]:
         print(f"  - {i}")
     ok &= a6_ok
+
+    a7_ok, a7_issues, a7_msg = gate_a7_phase4_integrity(strict_phase4=args.phase4)
+    print(f"[Gate A7: Phase 4 Integrity]    {'PASS' if a7_ok else 'FAIL'} ({a7_msg})")
+    for i in a7_issues[:20]:
+        print(f"  - {i}")
+    ok &= a7_ok
 
     return 0 if ok else 1
 

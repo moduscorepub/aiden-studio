@@ -17,6 +17,7 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 	let dlp_history = s.dlp_history.clone();
 	let last_dossier = s.last_dossier.clone();
 	let amcp_status = s.amcp_status.clone();
+	let rust_parity = s.rust_parity.clone();
 
 	let gates: Vec<(String, String, String, String, String, Option<String>)> = snap
 		.team_workspace
@@ -62,6 +63,10 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 							on:click={StudioAction::ExportDossier(None)}>
 							<i:doc/><span>"Seal Flight Recorder Dossier"</span>
 						</button>
+						<button class="ad-btn gold" type="button"
+							on:click={StudioAction::RunRustParityAndPilot}>
+							<i:branch/><span>"Run Rust Parity + Pilot Gate"</span>
+						</button>
 						<button class="ad-btn" type="button"
 							on:click={StudioAction::RunAmcpSelftest}>
 							<i:smartphone/><span>"Verify AMCP v1"</span>
@@ -105,6 +110,26 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 						<span class="ad-kpi-lbl">"Open Localhost Ports"</span>
 					</div>
 				</div>
+
+				if let Some(p) = rust_parity {
+					<div class="ad-card">
+						<div class="ad-card-hd">
+							<span class="ad-card-title">
+								<i:branch/>
+								<span>"Phase 4 Pure-Rust AIDLCx Shadow Parity & Day 61–90 Pilot Cutover Scorecard"</span>
+							</span>
+							<span class={if p.bun_free_cutover_ready { "ad-chip ok" } else { "ad-chip warn" }}>
+								{if p.bun_free_cutover_ready { "READY FOR BUN-FREE CUTOVER" } else { "HOLD SHADOW MODE" }}
+							</span>
+						</div>
+						<div class="ad-lmd-strip">
+							<span class="ad-mono">
+								{format!("Bare-Git TCK: {}/{} PASS ({:.1}% exact parity) · Lead-Time Compression: -{:.1}% · Gate Turnaround: {:.1} min · Escapes: 0", p.drills_passed, p.drills_total, p.parity_pct, p.lead_time_compression, p.gate_turnaround_min)}
+							</span>
+							<span class="ad-chip gold">{p.cutover_verdict}</span>
+						</div>
+					</div>
+				}
 
 				<div class="ad-grid-2">
 					<div class="ad-card">

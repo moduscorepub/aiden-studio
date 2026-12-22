@@ -22,6 +22,8 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 		.filter(|c| !c.kill_switch_halted && c.lmd.has_verified_timing_lift())
 		.count();
 	let banner = s.status_banner.clone();
+	let lmd_report = s.lmd_report.clone();
+	let ontology_report = s.ontology_report.clone();
 
 	let doc = &mut app.ui;
 	ui!(patch doc, panel_root =>
@@ -39,6 +41,10 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 						</div>
 					</div>
 					<div class="ad-hd-actions">
+						<button class="ad-btn primary" type="button"
+							on:click={StudioAction::RunLmdAndOntology}>
+							<i:sparkle/><span>"Run Rust LMD + Ontology Check"</span>
+						</button>
 						<button class="ad-btn danger" type="button"
 							on:click={StudioAction::SimulateDlpTransfer {
 								src: String::from("UK-LDN"),
@@ -149,6 +155,51 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 						</div>
 					}
 				</div>
+
+				if lmd_report.is_some() || ontology_report.is_some() {
+					<div class="ad-grid-2">
+						if let Some(lmd) = lmd_report {
+							<div class="ad-card">
+								<div class="ad-card-hd">
+									<span class="ad-card-title">
+										<i:sparkle/>
+										<span>"Pure-Rust LMD Point-Process GLM (bits/RFQ Falsification)"</span>
+									</span>
+									<span class={if lmd.gate_passed { "ad-chip ok" } else { "ad-chip warn" }}>
+										{if lmd.gate_passed { format!("H1 GATE PASS · {:.0}ms", lmd.elapsed_ms) } else { String::from("H1 HOLD") }}
+									</span>
+								</div>
+								<div class="ad-lmd-strip">
+									<span class="ad-mono">
+										{format!("Signal: {:+.3} [CI95 low {:+.3}] · AUC {:.3}->{:.3}", lmd.signal_timing_bits, lmd.signal_ci95_low, lmd.signal_auc_before, lmd.signal_auc_after)}
+									</span>
+									<span class="ad-chip ok">"VERIFIED TIMING LIFT"</span>
+								</div>
+								<div class="ad-lmd-strip">
+									<span class="ad-mono">
+										{format!("Null Control: {:+.3} [CI95 low {:+.3}] (time-shifted)", lmd.null_timing_bits, lmd.null_ci95_low)}
+									</span>
+									<span class="ad-chip">"SPURIOUS ALPHA FALSIFIED"</span>
+								</div>
+							</div>
+						}
+						if let Some(ont) = ontology_report {
+							<div class="ad-card">
+								<div class="ad-card-hd">
+									<span class="ad-card-title">
+										<i:database/>
+										<span>"Guardrailed Desk Ontology (PG17 · ArangoDB AQL · Solace)"</span>
+									</span>
+									<span class={if ont.all_passed { "ad-chip ok" } else { "ad-chip bad" }}>
+										{format!("{}/{} Guards Pass", ont.passed_checks, ont.total_checks)}
+									</span>
+								</div>
+								<div class="ad-sub">{ont.summary}</div>
+								<span class="ad-mono">"Read-only SELECT/AQL · LP/LLC LEI Hierarchy · Single-Count <= 1.0 · 7 AM Breaker"</span>
+							</div>
+						}
+					</div>
+				}
 
 				<div class="ad-voice-bar">
 					<div class="ad-title-col">

@@ -59,6 +59,7 @@ pub mod agent_snapshot;
 #[cfg(desktop)]
 pub mod agents;
 pub mod aidlcx;
+pub mod aidlcx_mut;
 pub mod amcp;
 #[cfg(desktop)]
 pub mod ask;
@@ -104,6 +105,7 @@ pub mod layout;
 pub mod limits;
 #[cfg(desktop)]
 pub mod live_audio;
+pub mod lmd;
 #[cfg(desktop)]
 pub mod managed;
 #[cfg(desktop)]
@@ -112,9 +114,11 @@ pub mod needs;
 pub mod notebook;
 #[cfg(desktop)]
 pub mod omp;
+pub mod ontology;
 pub mod paste;
 pub mod pathlink;
 mod pb;
+pub mod pilot;
 #[cfg(desktop)]
 pub mod plain;
 pub mod plugins;
