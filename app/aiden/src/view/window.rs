@@ -999,6 +999,15 @@ fn read_ahead(clipboard: &dyn aiden_window::Clipboard) -> ClipboardData {
 /// the block focused when the paste was asked (`block`) still is; dropped
 /// (logged) otherwise, as a pane's paste is when its pane closed.
 fn land_paste(app: &mut Aiden, landing: Landing, block: Option<u64>, data: ClipboardData) {
+	let preview = data.text.as_deref().unwrap_or("");
+	if !super::studio::enforce_clipboard_dlp(app, preview) {
+		tracing::warn!(
+			target_entity = %app.studio.active_entity,
+			"clipboard paste blocked fail-closed by RBC Legal-Entity Ring-Fence DLP"
+		);
+		app.render();
+		return;
+	}
 	if let Landing::Pane(pane) = landing {
 		if app.session.pane(pane).is_none() {
 			tracing::info!(pane, "the pane closed before the clipboard was read: paste discarded");

@@ -1544,6 +1544,10 @@ pub fn state(app: &Aiden) -> Value {
 		"xp": xp::state(view),
 		"placed": placed,
 		"rings": ring::state(view),
+		"aidlcx_dag": {
+			"active_intent": app.studio.snapshot.active_intent_id,
+			"units": app.studio.snapshot.unit_dag,
+		},
 	})
 }
 

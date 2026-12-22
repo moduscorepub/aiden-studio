@@ -410,6 +410,9 @@ pub enum World {
 	/// Workplanes ([`super::workplane::Script`]).
 	#[op(flatten)]
 	Workplane(super::workplane::Script),
+	/// Aiden Studio multi-persona shell, AIDLCx surfaces, Simulator & DLP ([`super::studio::StudioOp`]).
+	#[op(flatten)]
+	Studio(super::studio::StudioOp),
 	/// The Aiden account and its sign-in card ([`super::account::Script`]).
 	#[op(flatten)]
 	Account(super::account::Script),
@@ -1072,6 +1075,7 @@ impl scenario::World for World {
 				return script.run(app);
 			},
 			Self::Workplane(script) => return script.run(app),
+			Self::Studio(op) => return super::studio::run_op(app, op),
 			Self::Account(script) => return script.run(app),
 			#[cfg(target_os = "macos")]
 			Self::Permissions(script) => return Ok(script.run(app)),
@@ -2619,6 +2623,7 @@ impl Aiden {
 			state["update"] = super::update::state(self);
 		}
 		state["companion"] = super::companion::state(self);
+		state["studio"] = super::studio::state(self);
 		#[cfg(any(target_os = "macos", target_os = "linux", windows))]
 		{
 			state["quick"] = super::quick::state(self);

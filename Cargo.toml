@@ -27,6 +27,7 @@ license = "MIT"
 [workspace.dependencies]
 # Workspace crates.
 aiden-acp = { path = "lib/acp" }
+aiden-aidlcx-view = { path = "lib/aidlcx-view" }
 aiden-archive = { path = "lib/archive" }
 aiden-ast = { path = "lib/ast" }
 aiden-av = { path = "lib/av" }

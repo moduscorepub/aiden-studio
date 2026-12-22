@@ -1,0 +1,21 @@
+[package]
+name = "aiden-aidlcx-view"
+description = "Pure-Rust AI-DLC 1.0.55 and aidlcx-team-sync read/fold projection engine, Business Lens jargon isolation, zero-port stdio NDJSON TypeScript bridge, and deterministic Spec Simulator / Desk Signal models for Aiden Studio."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

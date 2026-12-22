@@ -203,6 +203,7 @@ pub mod softkeys;
 pub mod sqlite;
 pub mod stage;
 pub mod standing;
+pub mod studio;
 pub mod summon;
 pub mod surface;
 pub mod surface_commit;
@@ -300,6 +301,7 @@ const THEMES: Sheet = sheet!("../../styles/themes.css");
 /// Puts `clip` on the clipboard: its text, HTML, and any structured custom
 /// flavors (such as omp's `RichText` payload) a program offered.
 fn copy(app: &mut Aiden, clip: Clip) {
+	studio::note_clipboard_copy(app);
 	if clip.custom.is_empty() {
 		match clip.html {
 			Some(html) => app.ui.copy_html(clip.text, html),
@@ -628,6 +630,9 @@ pub struct Aiden {
 	pub git:                  git::Git,
 	/// Companion, the assistant: her pill, last answer and agent.
 	pub companion:                companion::Companion,
+	/// Aiden Studio multi-persona shell, AIDLCx Run Control, Team Workspace,
+	/// Zero-Terminal Workbench/Desk/Governance, and Ring-Fence Clipboard DLP.
+	pub studio:                   studio::Studio,
 	/// The window half of this machine's plugins ([`crate::plugins`]).
 	pub plugins:              crate::plugins::Window,
 	/// The remote hosts' plugin style sheets ([`plugins::sync_css`]).
@@ -949,6 +954,7 @@ impl Aiden {
 			scan: scan::Sheet::default(),
 			git,
 			companion: companion::Companion::default(),
+			studio: studio::Studio::default(),
 			plugins: crate::plugins::Window::default(),
 			plugin_sheets: plugins::Sheets::default(),
 			#[cfg(native)]
@@ -1000,6 +1006,7 @@ impl Aiden {
 		prefs::mount(&mut app);
 		companion::mount(&mut app);
 		link::mount(&mut app);
+		studio::mount(&mut app);
 
 		// Compose the existing presentation hosts once. A view subscribes to
 		// its own inputs and installs its workers and actions on its owner.
@@ -1082,6 +1089,7 @@ impl Aiden {
 		#[cfg(target_os = "macos")]
 		webext::install(&mut app);
 		companion::install(&mut app);
+		studio::install(&mut app);
 		draft::install(&mut app);
 		services::session(&mut app);
 		app.render();

@@ -58,6 +58,7 @@ pub mod activity;
 pub mod agent_snapshot;
 #[cfg(desktop)]
 pub mod agents;
+pub mod aidlcx;
 #[cfg(desktop)]
 pub mod ask;
 pub mod attention;
