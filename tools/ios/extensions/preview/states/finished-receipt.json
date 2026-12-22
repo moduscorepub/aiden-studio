@@ -1,0 +1,32 @@
+{
+	"v": 2,
+	"state": "finished",
+	"working": 0,
+	"waiting": 0,
+	"age_s": 843,
+	"text": {
+		"host": "studio",
+		"label": "omp · aiden",
+		"title": "Live Activity v2 upgrade complete",
+		"message": "Finished turn",
+		"agents": [
+			{
+				"app": "omp",
+				"vendor": "anthropic",
+				"model": "Opus 4.5",
+				"state": "finished",
+				"age_s": 843,
+				"tokens": 1200000,
+				"subs": 2
+			}
+		],
+		"done": {
+			"added": 142,
+			"removed": 38,
+			"files": 9,
+			"duration_s": 843,
+			"tokens": 1200000,
+			"cents": 84
+		}
+	}
+}

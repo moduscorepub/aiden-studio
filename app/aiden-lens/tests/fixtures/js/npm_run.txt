@@ -1,0 +1,8 @@
+Lifecycle scripts included in x@1.0.0:
+  test
+    bun test
+available via `npm run`:
+  build
+    tsc -p .
+  lint
+    eslint src

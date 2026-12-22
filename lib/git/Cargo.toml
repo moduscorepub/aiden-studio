@@ -1,0 +1,55 @@
+[package]
+name = "aiden-git"
+description = "The UI-free git client core behind Aiden's git blocks: repository reads, the commit graph, diffs, operations, undo, AI commit help and per-repository session state."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+bytemuck.workspace = true
+jiff.workspace = true
+flume.workspace = true
+parking_lot.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-data.workspace = true
+aiden-color.workspace = true
+aiden-diff.workspace = true
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-settings.workspace = true
+aiden-svg.workspace = true
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+aiden-time.workspace = true
+aiden-vcs.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+xutf.workspace = true
+
+# The in-process engine (`aiden_git::IN_PROCESS`): a browser tab and iOS
+# run git on an attached host instead.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+aiden-os.workspace = true
+aiden-files.workspace = true
+sha2.workspace = true
+# `console::windowless`: git starts without a console window on Windows.
+ureq.workspace = true
+# ureq agents whose name lookups start their threads there (`aiden_thread::ureq`).
+aiden-thread = { workspace = true, features = ["ureq"] }
+tokio.workspace = true
+# The working tree's change stamps (`read`), kept by reviews across runs.
+
+[lints]
+workspace = true

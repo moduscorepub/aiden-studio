@@ -1,0 +1,53 @@
+# devtools-perf: the Performance panel after recording the app opening the ⌘K palette and typing
+# (live chart, performance monitor, summary, frames table); then a Memory snapshot taken twice
+# around opening the palette (deltas), then the Layers panel over the open palette (empty: Aiden paints
+# its window into a retained fragment, which the panel does not enter).
+size 1440 900
+ready
+wait 600
+estimate-frame-costs
+devtools
+target devtools
+click ".dt-tab:nth-child(4)"
+wait 300
+click .perf-rec
+target main
+key Meta+k
+wait 700
+type "layers"
+wait 400
+key Escape
+wait 700
+target devtools
+click .perf-rec
+wait 400
+shot devtools-perf
+click .perf-w
+wait 200
+shot devtools-perf-worst
+click ".dt-tab:nth-child(5)"
+wait 200
+click .mem-take
+wait 300
+target main
+key Meta+k
+wait 700
+target devtools
+click ".mem-bar .dt-tool:nth-child(1)"
+wait 300
+shot devtools-memory
+target main
+shot devtools-memory-app
+target devtools
+click ".dt-tab:nth-child(7)"
+wait 500
+shot devtools-layers
+target main
+key Escape
+wait 600
+target devtools
+
+theme dark
+click ".dt-tab:nth-child(4)"
+wait 500
+shot devtools-perf-dark

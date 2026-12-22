@@ -1,0 +1,399 @@
+[error.a_buffer_of_bytes]
+en = "a buffer of {size} bytes"
+fr = "un tampon de {size} octets"
+
+[error.a_gpu_resource_was_used_with_another_backend]
+en = "a gpu resource was used with another backend's device"
+fr = "une ressource GPU a été utilisée avec le périphérique d’un autre moteur graphique"
+
+[error.a_pass_draws_with_a_pipeline_the_gpu]
+en = "a pass draws with a pipeline the GPU refused"
+fr = "une passe de rendu utilise un pipeline refusé par le GPU"
+
+[error.a_readback_of_past_the_texture]
+en = "a readback of {rect} past the texture"
+fr = "une relecture de {rect} qui dépasse les limites de la texture"
+
+[error.a_recorder_was_submitted_twice]
+en = "a recorder was submitted twice"
+fr = "un enregistreur de commandes a été soumis deux fois"
+
+[error.a_runtime_sized_array_outside_the_layout]
+en = "a runtime-sized array outside the layout"
+fr = "un tableau dont la taille est déterminée à l’exécution se trouve hors de la disposition mémoire"
+
+[error.a_storage_binding_of_a_uniform_buffer]
+en = "a storage binding of a uniform buffer"
+fr = "une liaison de stockage vers un tampon d’uniformes"
+
+[error.a_texture_write_at_past_the_texture]
+en = "a texture write at {detail} past the texture"
+fr = "une écriture dans la texture à {detail} qui dépasse ses limites"
+
+[error.a_texture_write_of_x_at_a_byte]
+en = "a texture write of {width}x{height} at a {stride}-byte stride from {detail_4} bytes"
+fr = "une écriture de {width}x{height} dans la texture, avec un pas de {stride} octets, à partir de {detail_4} octets"
+
+[error.a_write_of_bytes_at_past_a_buffer]
+en = "a write of {len} bytes at {offset} past a buffer's end"
+fr = "une écriture de {len} octets au décalage {offset} qui dépasse la fin du tampon"
+
+[error.buffer_bytes]
+en = "buffer {detail}: {len} bytes"
+fr = "tampon {detail} : {len} octets"
+
+[error.buffer_write_past_the_buffer]
+en = "buffer write past the buffer"
+fr = "écriture au-delà de la fin du tampon"
+
+[error.device_lost]
+en = "device lost ({why})"
+fr = "périphérique perdu ({why})"
+
+[error.device_lost_2]
+en = "{what}: device lost"
+fr = "{what} : périphérique perdu"
+
+[error.device_request_failed]
+en = "device request failed: {detail}"
+fr = "Échec de la demande de périphérique : {detail}"
+
+[error.entry_point_name]
+en = "entry point name `{name}`"
+fr = "Nom du point d’entrée `{name}`"
+
+[error.framebuffer_of_x_is_incomplete]
+en = "framebuffer of {detail} {detail_2}x{detail_3} is incomplete ({status})"
+fr = "Le framebuffer de {detail} {detail_2}x{detail_3} est incomplet ({status})"
+
+[error.getdc_failed]
+en = "GetDC failed"
+fr = "Échec de GetDC"
+
+[error.getmodulehandlew]
+en = "GetModuleHandleW: {e}"
+fr = "GetModuleHandleW : {e}"
+
+[error.gl_error]
+en = "{what}: GL error {error}"
+fr = "{what} : erreur GL {error}"
+
+[error.gl_error_2]
+en = "{detail}: GL error {error}"
+fr = "{detail} : erreur GL {error}"
+
+[error.glcreateprogram]
+en = "glCreateProgram: {e}"
+fr = "glCreateProgram : {e}"
+
+[error.glcreateshader]
+en = "glCreateShader: {e}"
+fr = "glCreateShader : {e}"
+
+[error.glgenbuffers]
+en = "glGenBuffers: {e}"
+fr = "glGenBuffers : {e}"
+
+[error.glgenrenderbuffers]
+en = "glGenRenderbuffers: {e}"
+fr = "glGenRenderbuffers : {e}"
+
+[error.glgensamplers]
+en = "glGenSamplers: {e}"
+fr = "glGenSamplers : {e}"
+
+[error.glgentextures]
+en = "glGenTextures: {e}"
+fr = "glGenTextures : {e}"
+
+[error.glgenvertexarrays]
+en = "glGenVertexArrays: {e}"
+fr = "glGenVertexArrays : {e}"
+
+[error.gpu_error]
+en = "GPU error: {detail}"
+fr = "Erreur GPU : {detail}"
+
+[error.group_a_resource_does_not_fit_its_entry]
+en = "group {group}: a resource does not fit its entry"
+fr = "Groupe {group} : une ressource ne correspond pas à son entrée"
+
+[error.layout]
+en = "layout {detail}: {error}"
+fr = "Disposition {detail} : {error}"
+
+[error.layout_2]
+en = "layout {detail}: {e}"
+fr = "Disposition {detail} : {e}"
+
+[error.layout_more_dynamic_buffers_than_the_device_binds]
+en = "layout {detail}: more dynamic buffers than the device binds"
+fr = "Disposition {detail} : plus de tampons dynamiques que le périphérique ne peut en lier"
+
+[error.metal_made_no_blit_encoder]
+en = "Metal made no blit encoder"
+fr = "Metal n’a créé aucun encodeur blit"
+
+[error.metal_made_no_command_buffer]
+en = "Metal made no command buffer"
+fr = "Metal n’a créé aucun tampon de commandes"
+
+[error.metal_made_no_depth_state]
+en = "Metal made no depth state"
+fr = "Metal n’a créé aucun état de profondeur"
+
+[error.no_command_queue]
+en = "{detail}: no command queue"
+fr = "{detail} : aucune file de commandes"
+
+[error.no_egl_config_draws_to_the_window]
+en = "no EGL config draws to the window"
+fr = "Aucune configuration EGL ne permet de dessiner dans la fenêtre"
+
+[error.no_gpu_adapter]
+en = "no GPU adapter: {detail}"
+fr = "Aucun adaptateur GPU : {detail}"
+
+[error.no_graphics_driver_runs_the_renderer]
+en = "no graphics driver runs the renderer"
+fr = "Aucun pilote graphique ne prend en charge le moteur de rendu"
+
+[error.no_libwayland_egl]
+en = "no libwayland-egl"
+fr = "Bibliothèque libwayland-egl introuvable"
+
+[error.no_staging]
+en = "no staging"
+fr = "Aucune zone de transfert"
+
+[error.no_thread_for_the_opengl_device]
+en = "no thread for the OpenGL device: {e}"
+fr = "Aucun thread pour le périphérique OpenGL : {e}"
+
+[error.opengl_context_lost]
+en = "OpenGL context lost: {reason}"
+fr = "Contexte OpenGL perdu : {reason}"
+
+[error.out_of_gpu_memory]
+en = "out of GPU memory: {detail}"
+fr = "Mémoire GPU épuisée : {detail}"
+
+[error.pass_metal_made_no_render_encoder]
+en = "pass {detail}: Metal made no render encoder"
+fr = "Passe {detail} : Metal n’a créé aucun encodeur de rendu"
+
+[error.pipeline]
+en = "pipeline {detail}: {error}"
+fr = "Pipeline {detail} : {error}"
+
+[error.pipeline_2]
+en = "pipeline {pipeline_label}: {e}"
+fr = "Pipeline {pipeline_label} : {e}"
+
+[error.pipeline_link_failed]
+en = "pipeline {detail}: link failed: {log}"
+fr = "Pipeline {detail} : échec de l’édition de liens : {log}"
+
+[error.pipeline_stage_does_not_compile]
+en = "pipeline {label}: {stage} stage does not compile: {log}"
+fr = "Pipeline {label} : échec de la compilation de l’étape {stage} : {log}"
+
+[error.readback_memory_is_not_mapped]
+en = "readback memory is not mapped"
+fr = "La mémoire de relecture n’est pas mappée"
+
+[error.readback_of_bytes]
+en = "readback of {len} bytes"
+fr = "Relecture de {len} octets"
+
+[error.sampler_metal_made_none]
+en = "sampler {detail}: Metal made none"
+fr = "Échantillonneur {detail} : Metal n’en a créé aucun"
+
+[error.setpixelformat]
+en = "SetPixelFormat: {e}"
+fr = "SetPixelFormat : {e}"
+
+[error.shader]
+en = "shader {label}: {detail_2}"
+fr = "Shader {label} : {detail_2}"
+
+[error.shader_2]
+en = "shader {label}: `{entry}`: {detail_3}"
+fr = "Shader {label} : `{entry}` : {detail_3}"
+
+[error.shader_entry_point]
+en = "shader entry point `{entry}`: {e}"
+fr = "Point d’entrée du shader `{entry}` : {e}"
+
+[error.shader_has_no_entry_point]
+en = "shader has no {stage} entry point `{entry}`"
+fr = "Le shader n’a pas de point d’entrée `{entry}` pour l’étape {stage}"
+
+[error.shader_no_function]
+en = "shader {label}: no function `{name}`"
+fr = "Shader {label} : aucune fonction `{name}`"
+
+[error.shader_to_msl]
+en = "shader {label}: `{entry}` to MSL: {error}"
+fr = "Shader {label} : conversion de `{entry}` en MSL : {error}"
+
+[error.shader_was_not_written]
+en = "shader {label}: `{entry}` was not written"
+fr = "Shader {label} : `{entry}` n’a pas été écrit"
+
+[error.staging_chunk_of_bytes]
+en = "staging chunk of {size} bytes"
+fr = "Bloc de transfert de {size} octets"
+
+[error.staging_memory_is_not_mapped]
+en = "staging memory is not mapped"
+fr = "La mémoire de transfert n’est pas mappée"
+
+[error.stopwatch]
+en = "stopwatch: {detail}"
+fr = "Chronomètre : {detail}"
+
+[error.stream_bytes]
+en = "stream {label}: {size} bytes"
+fr = "Flux {label} : {size} octets"
+
+[error.stream_memory_not_mapped]
+en = "stream {label}: memory not mapped"
+fr = "Flux {label} : mémoire non mappée"
+
+[error.stream_memory_not_mapped_2]
+en = "stream {detail}: memory not mapped"
+fr = "Flux {detail} : mémoire non mappée"
+
+[error.stream_upload_bytes]
+en = "stream upload: {end} bytes"
+fr = "Envoi du flux : {end} octets"
+
+[error.surface_creation_failed]
+en = "surface creation failed: {detail}"
+fr = "Échec de la création de la surface : {detail}"
+
+[error.surface_supports_no_8_bit_non_srgb_format]
+en = "surface supports no 8-bit non-sRGB format"
+fr = "La surface ne prend en charge aucun format 8 bits non sRGB"
+
+[error.texture_an_iosurface_of_byte_texels]
+en = "texture {label}: an IOSurface of {bytes}-byte texels"
+fr = "Texture {label} : une IOSurface avec des texels de {bytes} octets"
+
+[error.texture_metal_made_none_of_a_x_iosurface]
+en = "texture {label}: Metal made none of a {width}x{height} IOSurface"
+fr = "Texture {label} : Metal n’a rien créé à partir d’une IOSurface de {width}x{height}"
+
+[error.texture_write_bytes_for_x_texels]
+en = "texture write: {detail} bytes for {width}x{height} texels"
+fr = "Écriture de la texture : {detail} octets pour {width}x{height} texels"
+
+[error.texture_x]
+en = "texture {detail}: {width}x{height} {detail_4}"
+fr = "Texture {detail} : {width}x{height} {detail_4}"
+
+[error.texture_x_as_is_not_supported]
+en = "texture {detail}: {format} x{detail_3} as {usage} is not supported"
+fr = "Texture {detail} : {format} x{detail_3} n’est pas pris en charge pour l’usage {usage}"
+
+[error.texture_x_is_outside_the_device_s_limits]
+en = "texture {label}: {width}x{height} is outside the device's limits"
+fr = "Texture {label} : {width}x{height} dépasse les limites du périphérique"
+
+[error.texture_xx_is_outside_the_device_s_limits]
+en = "texture {detail}: {width}x{height}x{layers} is outside the device's limits"
+fr = "Texture {detail} : {width}x{height}x{layers} dépasse les limites du périphérique"
+
+[error.the_device_does_not_present]
+en = "the device does not present"
+fr = "Le périphérique ne prend pas en charge la présentation"
+
+[error.the_device_is_lost]
+en = "{what}: the device is lost"
+fr = "{what} : le périphérique a été perdu"
+
+[error.the_device_s_queue_cannot_present_to_it]
+en = "the device's queue cannot present to it"
+fr = "La file d’attente du périphérique ne peut pas présenter d’images sur cette surface"
+
+[error.the_direct3d_11_device_is_lost]
+en = "{what}: the Direct3D 11 device is lost ({error})"
+fr = "{what} : le périphérique Direct3D 11 a été perdu ({error})"
+
+[error.the_direct3d_11_device_is_lost_2]
+en = "the Direct3D 11 device is lost: {reason}"
+fr = "Le périphérique Direct3D 11 a été perdu : {reason}"
+
+[error.the_direct3d_11_device_is_lost_3]
+en = "the Direct3D 11 device is lost"
+fr = "Le périphérique Direct3D 11 a été perdu"
+
+[error.the_driver_made_no_shader]
+en = "{what}: the driver made no shader"
+fr = "{what} : le pilote n’a créé aucun shader"
+
+[error.the_driver_made_no_state]
+en = "{what}: the driver made no state"
+fr = "{what} : le pilote n’a créé aucun état"
+
+[error.the_driver_returned_nothing]
+en = "{what}: the driver returned nothing"
+fr = "{what} : le pilote n’a rien renvoyé"
+
+[error.the_layer_is_not_a_cametallayer]
+en = "the layer is not a CAMetalLayer"
+fr = "La couche n’est pas une CAMetalLayer"
+
+[error.the_layout_has_no_group]
+en = "the layout has no group {group}"
+fr = "La disposition ne contient pas de groupe {group}"
+
+[error.the_opengl_context_was_lost]
+en = "the OpenGL context was lost"
+fr = "Le contexte OpenGL a été perdu"
+
+[error.the_opengl_device_is_gone]
+en = "the OpenGL device is gone"
+fr = "Le périphérique OpenGL n’est plus disponible"
+
+[error.the_opengl_device_s_thread_stopped]
+en = "the OpenGL device's thread stopped"
+fr = "Le thread du périphérique OpenGL s’est arrêté"
+
+[error.the_opengl_device_was_opened_for_windows]
+en = "the OpenGL device was opened for {detail} windows"
+fr = "Le périphérique OpenGL a été ouvert pour {detail} fenêtres"
+
+[error.the_readback_s_command_buffer_failed]
+en = "the readback's command buffer failed"
+fr = "Échec du tampon de commandes de relecture"
+
+[error.the_surface_s_frame_texture]
+en = "the surface's frame texture"
+fr = "Texture de l’image de la surface"
+
+[error.the_texture_cannot_be_read]
+en = "the texture cannot be read"
+fr = "Impossible de lire la texture"
+
+[error.the_trace_backend_presents_nowhere]
+en = "the trace backend presents nowhere"
+fr = "Le moteur de trace ne présente d’images sur aucune surface"
+
+[error.the_vulkan_driver_has_no_surface_for_it]
+en = "the Vulkan driver has no surface for it"
+fr = "Le pilote Vulkan ne dispose d’aucune surface correspondante"
+
+[error.vertex_indices]
+en = "{len} vertex indices"
+fr = "{len} indices de sommets"
+
+[error.vkcreate_surfacekhr]
+en = "vkCreate*SurfaceKHR: {e}"
+fr = "vkCreate*SurfaceKHR: {e}"
+
+[error.wl_egl_window_create_failed]
+en = "wl_egl_window_create failed"
+fr = "Échec de wl_egl_window_create"

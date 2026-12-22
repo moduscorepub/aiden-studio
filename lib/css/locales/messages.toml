@@ -1,0 +1,587 @@
+[error.a_block_in_the_value_of]
+en = "a `{{}}` block in the value of `{name}`"
+fr = "un bloc `{{}}` dans la valeur de `{name}`"
+
+[error.a_conic_gradient_stop_takes_an_angle_or]
+en = "a conic-gradient stop takes an angle or a percentage"
+fr = "un point d’arrêt de conic-gradient prend un angle ou un pourcentage"
+
+[error.a_flex_factor_cannot_be_negative]
+en = "a flex factor cannot be negative"
+fr = "un facteur flex ne peut pas être négatif"
+
+[error.a_gradient_needs_at_least_two_color_stops]
+en = "a gradient needs at least two color stops"
+fr = "un dégradé nécessite au moins deux points d’arrêt de couleur"
+
+[error.a_grid_line_span_must_be_1_65535]
+en = "a grid line span must be 1..=65535, got {n}"
+fr = "la portée d’une ligne de grille doit être comprise dans 1..=65535, valeur reçue : {n}"
+
+[error.a_nested_selector_starting_with_a_combinator_cannot]
+en = "a nested selector starting with a combinator cannot also hold `&`"
+fr = "un sélecteur imbriqué qui commence par un combinateur ne peut pas aussi contenir `&`"
+
+[error.a_pseudo_element_must_end_the_selector]
+en = "a pseudo-element must end the selector"
+fr = "un pseudo-élément doit être placé à la fin du sélecteur"
+
+[error.a_shadow_needs_at_least_two_lengths]
+en = "a shadow needs at least two lengths"
+fr = "une ombre nécessite au moins deux longueurs"
+
+[error.all_only_accepts_css_wide_keywords]
+en = "`all` only accepts CSS-wide keywords"
+fr = "`all` n’accepte que les mots-clés globaux de CSS"
+
+[error.an_layer_block_names_one_layer]
+en = "an @layer block names one layer"
+fr = "un bloc @layer ne peut nommer qu’une seule couche"
+
+[error.cannot_add_a_and_a_number]
+en = "cannot add a {detail} and a <number>"
+fr = "impossible d’additionner une valeur de type {detail} et une valeur de type <number>"
+
+[error.cannot_multiply_two_s]
+en = "cannot multiply two {detail}s"
+fr = "impossible de multiplier deux valeurs de type {detail}"
+
+[error.cannot_nest_inside_a_style_rule]
+en = "`@{other}` cannot nest inside a style rule"
+fr = "`@{other}` ne peut pas être imbriqué dans une règle de style"
+
+[error.clamp_takes_three_arguments]
+en = "clamp() takes three arguments"
+fr = "clamp() prend trois arguments"
+
+[error.color_mix_percentage_out_of_range]
+en = "color-mix() percentage out of range"
+fr = "pourcentage hors limites dans color-mix()"
+
+[error.color_mix_percentages_must_not_both_be_zero]
+en = "color-mix() percentages must not both be zero"
+fr = "les pourcentages de color-mix() ne peuvent pas être tous deux nuls"
+
+[error.cubic_bezier_x_values_must_be_in_0]
+en = "cubic-bezier() x values must be in [0, 1]"
+fr = "les valeurs de x dans cubic-bezier() doivent appartenir à [0, 1]"
+
+[error.currentcolor_cannot_be_a_relative_color_s_origin]
+en = "currentColor cannot be a relative color's origin"
+fr = "currentColor ne peut pas servir de couleur d’origine à une couleur relative"
+
+[error.currentcolor_is_not_allowed_here]
+en = "currentColor is not allowed here"
+fr = "currentColor n’est pas autorisé ici"
+
+[error.currentcolor_is_not_supported_in_color_mix]
+en = "currentColor is not supported in color-mix()"
+fr = "currentColor n’est pas pris en charge dans color-mix()"
+
+[error.custom_properties_have_no_typed_value]
+en = "custom properties have no typed value"
+fr = "les propriétés personnalisées n’ont pas de valeur typée"
+
+[error.division_by_zero_in_a_color_channel]
+en = "division by zero in a color channel"
+fr = "division par zéro dans un canal de couleur"
+
+[error.duplicate]
+en = "duplicate `{detail}`"
+fr = "`{detail}` en double"
+
+[error.empty_math_function]
+en = "empty math function"
+fr = "fonction mathématique vide"
+
+[error.expected_a_filter_function]
+en = "expected a filter function"
+fr = "une fonction de filtre est attendue"
+
+[error.expected_a_flex_direction_or_wrap]
+en = "expected a flex direction or wrap"
+fr = "une direction flex ou une option de retour à la ligne est attendue"
+
+[error.expected_a_keyword]
+en = "expected a keyword"
+fr = "un mot-clé est attendu"
+
+[error.expected_a_length_calculation]
+en = "expected a length calculation"
+fr = "un calcul de longueur est attendu"
+
+[error.expected_a_length_not_a_percentage]
+en = "expected a length, not a percentage"
+fr = "une longueur est attendue, pas un pourcentage"
+
+[error.expected_a_non_negative_length_or_none]
+en = "expected a non-negative length or `none`"
+fr = "une longueur positive ou nulle, ou `none`, est attendue"
+
+[error.expected_a_number_not_a_time]
+en = "expected a number, not a time"
+fr = "un nombre est attendu, pas une durée"
+
+[error.expected_a_position]
+en = "expected a position"
+fr = "une position est attendue"
+
+[error.expected_a_text_decoration]
+en = "expected a text decoration"
+fr = "une décoration de texte est attendue"
+
+[error.expected_a_track_list]
+en = "expected a track list"
+fr = "une liste de pistes de grille est attendue"
+
+[error.expected_a_transform_function]
+en = "expected a transform function"
+fr = "une fonction de transformation est attendue"
+
+[error.expected_a_width_style_or_color]
+en = "expected a width, style or color"
+fr = "une largeur, un style ou une couleur est attendu"
+
+[error.expected_auto_flow]
+en = "expected `auto-flow`"
+fr = "`auto-flow` attendu"
+
+[error.expected_auto_flow_or_dense]
+en = "expected `auto-flow` or `dense`"
+fr = "`auto-flow` ou `dense` attendu"
+
+[error.expected_content]
+en = "expected content"
+fr = "un contenu est attendu"
+
+[error.expected_dash_lengths]
+en = "expected dash lengths"
+fr = "des longueurs de tirets sont attendues"
+
+[error.expected_flex_factors_or_a_basis]
+en = "expected flex factors or a basis"
+fr = "des facteurs flex ou une base flex sont attendus"
+
+[error.expected_row_column_or_dense]
+en = "expected `row`, `column` or `dense`"
+fr = "`row`, `column` ou `dense` attendu"
+
+[error.glass_frost_must_be_a_keyword_or_within_0_and_1]
+en = "glass frost must be clear, regular, frosted or a number from 0 to 1"
+fr = "le givrage du verre doit être clear, regular, frosted ou un nombre de 0 à 1"
+
+[error.filter_amount_must_be_non_negative]
+en = "filter amount must be non-negative"
+fr = "la valeur du filtre doit être positive ou nulle"
+
+[error.font_face_font_family_must_be_a_family]
+en = "@font-face font-family must be a family name"
+fr = "dans @font-face, font-family doit être un nom de famille de polices"
+
+[error.font_face_needs_font_family_and_src]
+en = "@font-face needs font-family and src"
+fr = "@font-face requiert font-family et src"
+
+[error.grid_auto_flow_repeats_a_keyword]
+en = "`grid-auto-flow` repeats a keyword"
+fr = "`grid-auto-flow` contient un mot-clé répété"
+
+[error.has_cannot_stand_inside_a_has_argument]
+en = "`:has()` cannot stand inside a `:has()` argument"
+fr = "`:has()` ne peut pas figurer dans un argument de `:has()`"
+
+[error.invalid_arguments_to]
+en = "invalid arguments to `{name}()`"
+fr = "arguments non valides pour `{name}()`"
+
+[error.invalid_dimensions_or_nonfinite_length_calculation]
+en = "invalid dimensions or nonfinite length calculation"
+fr = "dimensions non valides ou résultat non fini pour le calcul de longueur"
+
+[error.invalid_divisor_in_a_calculation]
+en = "invalid divisor in a {detail} calculation"
+fr = "diviseur non valide dans un calcul de type {detail}"
+
+[error.invalid_clip_box]
+en = "expected a clip geometry box"
+fr = "une boîte de géométrie de découpe était attendue"
+
+[error.invalid_clip_fill_rule]
+en = "expected nonzero or evenodd"
+fr = "`nonzero` ou `evenodd` attendu"
+
+[error.invalid_clip_path_data]
+en = "invalid path data in clip-path"
+fr = "données de tracé non valides dans clip-path"
+
+[error.unsupported_clip_shape]
+en = "unsupported clip shape {name}"
+fr = "forme de découpe non prise en charge : {name}"
+
+[error.invalid_four_value_position]
+en = "invalid four-value position"
+fr = "position à quatre valeurs non valide"
+
+[error.invalid_hex_color]
+en = "invalid hex color `#{v}`"
+fr = "couleur hexadécimale `#{v}` non valide"
+
+[error.invalid_origin_box]
+en = "invalid origin box"
+fr = "boîte de référence d’origine non valide"
+
+[error.invalid_radial_gradient_size]
+en = "invalid radial-gradient size"
+fr = "taille de radial-gradient non valide"
+
+[error.invalid_repeat]
+en = "invalid repeat()"
+fr = "repeat() non valide"
+
+[error.invalid_step_count]
+en = "invalid step count"
+fr = "nombre de pas non valide"
+
+[error.is_not_a_longhand]
+en = "`{detail}` is not a longhand"
+fr = "`{detail}` n’est pas une propriété CSS détaillée"
+
+[error.is_not_a_shorthand]
+en = "`{detail}` is not a shorthand"
+fr = "`{detail}` n’est pas une propriété raccourcie"
+
+[error.length_cannot_be_negative]
+en = "length cannot be negative"
+fr = "La longueur ne peut pas être négative"
+
+[error.length_must_be_finite]
+en = "length must be finite"
+fr = "La longueur doit être finie"
+
+[error.length_must_be_nonnegative_positive_where_required]
+en = "length must be nonnegative (positive where required)"
+fr = "la longueur doit être supérieure ou égale à zéro (strictement positive si nécessaire)"
+
+[error.line_clamp_needs_a_positive_integer]
+en = "`line-clamp` needs a positive integer"
+fr = "`line-clamp` exige un entier strictement positif"
+
+[error.line_widths_cannot_be_percentages]
+en = "line widths cannot be percentages"
+fr = "Les largeurs de trait ne peuvent pas être exprimées en pourcentage"
+
+[error.math_function_does_not_resolve_to_a]
+en = "math function does not resolve to a {detail}"
+fr = "La fonction mathématique ne renvoie pas de valeur de type {detail}"
+
+[error.media_query_lengths_must_be_in_px]
+en = "media query lengths must be in px"
+fr = "Les longueurs des requêtes média doivent être exprimées en px"
+
+[error.minmax_takes_no_flexible_minimum]
+en = "`minmax()` takes no flexible minimum"
+fr = "`minmax()` n’accepte pas de minimum flexible"
+
+[error.mixed_separators_in_hsl]
+en = "mixed separators in hsl()"
+fr = "Mélange de séparateurs dans hsl()"
+
+[error.mixed_separators_in_rgb]
+en = "mixed separators in rgb()"
+fr = "Mélange de séparateurs dans rgb()"
+
+[error.mixed_types_in_a_math_function]
+en = "mixed types in a {detail} math function"
+fr = "Mélange de types dans une fonction mathématique {detail}"
+
+[error.negative_iteration_count]
+en = "negative iteration count"
+fr = "Nombre d’itérations négatif"
+
+[error.negative_radius]
+en = "negative radius"
+fr = "Rayon négatif"
+
+[error.negative_value]
+en = "negative value"
+fr = "Valeur négative"
+
+[error.negative_zoom]
+en = "negative zoom"
+fr = "Zoom négatif"
+
+[error.no_conic_gradient_prelude]
+en = "no conic-gradient prelude"
+fr = "Préambule de conic-gradient manquant"
+
+[error.no_radial_gradient_prelude]
+en = "no radial-gradient prelude"
+fr = "Préambule de radial-gradient manquant"
+
+[error.not_a_css_wide_keyword]
+en = "not a CSS-wide keyword"
+fr = "Ce n’est pas un mot-clé global CSS"
+
+[error.not_a_native_effect_property]
+en = "not a native effect property"
+fr = "Ce n’est pas une propriété d’effet native"
+
+[error.not_a_repeat_keyword]
+en = "not a repeat keyword"
+fr = "Ce n’est pas un mot-clé de répétition"
+
+[error.number_must_be_finite]
+en = "number must be finite"
+fr = "Le nombre doit être fini"
+
+[error.only_the_final_background_layer_may_have_a]
+en = "only the final background layer may have a color"
+fr = "Seule la dernière couche d’arrière-plan peut avoir une couleur"
+
+[error.pseudo_elements_are_not_allowed_in_a_selector]
+en = "pseudo-elements are not allowed in a selector argument"
+fr = "Les pseudo-éléments sont interdits dans les arguments d’un sélecteur"
+
+[error.rules_cannot_nest_inside_a_pseudo_element_s]
+en = "rules cannot nest inside a pseudo-element's rule"
+fr = "Impossible d’imbriquer des règles dans celle d’un pseudo-élément"
+
+[error.size_and_inline_size_are_exclusive]
+en = "`size` and `inline-size` are exclusive"
+fr = "`size` et `inline-size` s’excluent mutuellement"
+
+[error.source_excerpt]
+en = "{error} in `{excerpt}{ellipsis}`"
+fr = "{error} dans `{excerpt}{ellipsis}`"
+
+[error.spring_bounce_must_be_in_1_1]
+en = "spring bounce must be in (-1, 1)"
+fr = "Le rebond du ressort doit être dans l’intervalle (-1, 1)"
+
+[error.aiden_hold_must_be_a_positive_number]
+en = "-aiden-hold must be a positive number"
+fr = "-aiden-hold doit être un nombre strictement positif"
+
+[error.aiden_rim_width_cannot_be_a_percentage]
+en = "`-aiden-rim-width` cannot be a percentage"
+fr = "`-aiden-rim-width` ne peut pas être un pourcentage"
+
+[error.aiden_rim_width_cannot_be_negative]
+en = "`-aiden-rim-width` cannot be negative"
+fr = "`-aiden-rim-width` ne peut pas être négatif"
+
+[error.text_fit_takes_no_negative_limit]
+en = "`text-fit` takes no negative limit"
+fr = "`text-fit` n’accepte pas de limite négative"
+
+[error.the_translate_z_component_cannot_be_a_percentage]
+en = "the translate z component cannot be a percentage"
+fr = "La composante z de la translation ne peut pas être un pourcentage"
+
+[error.thickening_strength_is_outside_0_255]
+en = "thickening strength {strength} is outside 0–255"
+fr = "L’intensité d’épaississement {strength} est hors de la plage 0–255"
+
+[error.three_value_positions_are_not_supported]
+en = "three-value positions are not supported"
+fr = "Les positions à trois valeurs ne sont pas prises en charge"
+
+[error.time_must_be_finite_and_nonnegative_positive_where]
+en = "time must be finite and nonnegative (positive where required)"
+fr = "la durée doit être finie et supérieure ou égale à zéro (strictement positive si nécessaire)"
+
+[error.to_needs_a_side_or_corner]
+en = "`to` needs a side or corner"
+fr = "`to` exige un côté ou un coin"
+
+[error.too_many_times_in_animation]
+en = "too many times in animation"
+fr = "Trop de durées dans animation"
+
+[error.too_many_times_in_transition]
+en = "too many times in transition"
+fr = "Trop de durées dans transition"
+
+[error.unexpected]
+en = "unexpected {token}"
+fr = "{token} inattendu"
+
+[error.unexpected_identifier]
+en = "unexpected identifier `{name}`"
+fr = "Identifiant `{name}` inattendu"
+
+[error.unexpected_in_animation]
+en = "unexpected `{name}` in animation"
+fr = "`{name}` inattendu dans animation"
+
+[error.unexpected_in_background]
+en = "unexpected `{name}` in background"
+fr = "`{name}` inattendu dans background"
+
+[error.unexpected_in_background_repeat]
+en = "unexpected `{name}` in background-repeat"
+fr = "`{name}` inattendu dans background-repeat"
+
+[error.unexpected_in_background_size]
+en = "unexpected `{name}` in background-size"
+fr = "`{name}` inattendu dans background-size"
+
+[error.unexpected_in_color_mix]
+en = "unexpected `{other}` in color-mix()"
+fr = "`{other}` inattendu dans color-mix()"
+
+[error.unexpected_in_font_weight]
+en = "unexpected `{name}` in font-weight"
+fr = "`{name}` inattendu dans font-weight"
+
+[error.unexpected_in_gradient_direction]
+en = "unexpected `{name}` in gradient direction"
+fr = "`{name}` inattendu dans la direction du dégradé"
+
+[error.unexpected_in_position]
+en = "unexpected `{name}` in position"
+fr = "`{name}` inattendu dans la position"
+
+[error.unexpected_in_radial_gradient]
+en = "unexpected `{name}` in radial-gradient()"
+fr = "`{name}` inattendu dans radial-gradient()"
+
+[error.unexpected_in_rotate]
+en = "unexpected `{name}` in rotate"
+fr = "`{name}` inattendu dans rotate"
+
+[error.unexpected_in_scroll]
+en = "unexpected `{name}` in scroll()"
+fr = "`{name}` inattendu dans scroll()"
+
+[error.unexpected_in_track_list]
+en = "unexpected `{name}` in track list"
+fr = "`{name}` inattendu dans la liste des pistes"
+
+[error.unexpected_in_value]
+en = "unexpected `!` in value"
+fr = "`!` inattendu dans la valeur"
+
+[error.unexpected_keyword]
+en = "unexpected keyword `{name}`"
+fr = "Mot-clé `{name}` inattendu"
+
+[error.unknown_caret_animation]
+en = "unknown caret animation"
+fr = "Animation du curseur de texte inconnue"
+
+[error.unknown_channel_keyword]
+en = "unknown channel keyword `{name}`"
+fr = "Mot-clé de canal `{name}` inconnu"
+
+[error.unknown_color]
+en = "unknown color `{name}`"
+fr = "Couleur `{name}` inconnue"
+
+[error.unknown_easing]
+en = "unknown easing `{name}`"
+fr = "Fonction de temporisation `{name}` inconnue"
+
+[error.unknown_font_face_descriptor]
+en = "unknown @font-face descriptor `{other}`"
+fr = "Descripteur @font-face `{other}` inconnu"
+
+[error.unknown_paint_source]
+en = "unknown paint source `{name}`"
+fr = "Source de peinture `{name}` inconnue"
+
+[error.unknown_property]
+en = "unknown property `{name}`"
+fr = "Propriété `{name}` inconnue"
+
+[error.unknown_step_position]
+en = "unknown step position `{other}`"
+fr = "Position de palier `{other}` inconnue"
+
+[error.unsupported_angle_unit]
+en = "unsupported angle unit `{unit}`"
+fr = "Unité d’angle `{unit}` non prise en charge"
+
+[error.unsupported_at_rule]
+en = "unsupported at-rule `@{other}`"
+fr = "Règle `@{other}` non prise en charge"
+
+[error.unsupported_color_function]
+en = "unsupported color function `{name}()`"
+fr = "Fonction de couleur `{name}()` non prise en charge"
+
+[error.unsupported_color_mix_color_space]
+en = "unsupported color-mix() color space `{name}`"
+fr = "Espace colorimétrique `{name}` non pris en charge dans color-mix()"
+
+[error.unsupported_filter_function]
+en = "unsupported filter function `{name}()`"
+fr = "Fonction de filtre `{name}()` non prise en charge"
+
+[error.unsupported_image_function]
+en = "unsupported image function `{name}()`"
+fr = "Fonction d’image `{name}()` non prise en charge"
+
+[error.unsupported_length_unit]
+en = "unsupported length unit `{unit}`"
+fr = "Unité de longueur `{unit}` non prise en charge"
+
+[error.unsupported_length_unit_in_calc]
+en = "unsupported length unit `{unit}` in calc()"
+fr = "Unité de longueur `{unit}` non prise en charge dans calc()"
+
+[error.unsupported_math_function]
+en = "unsupported math function `{name}()`"
+fr = "Fonction mathématique `{name}()` non prise en charge"
+
+[error.unsupported_math_function_2]
+en = "unsupported {detail} math function `{name}()`"
+fr = "Fonction mathématique {detail} `{name}()` non prise en charge"
+
+[error.unsupported_media_feature]
+en = "unsupported media feature `{name}`"
+fr = "Caractéristique média `{name}` non prise en charge"
+
+[error.unsupported_prefers_color_scheme_value]
+en = "unsupported prefers-color-scheme value `{other}`"
+fr = "Valeur `{other}` de prefers-color-scheme non prise en charge"
+
+[error.unsupported_prefers_contrast_value]
+en = "unsupported prefers-contrast value `{other}`"
+fr = "Valeur `{other}` de prefers-contrast non prise en charge"
+
+[error.unsupported_prefers_reduced_motion_value]
+en = "unsupported prefers-reduced-motion value `{other}`"
+fr = "Valeur `{other}` de prefers-reduced-motion non prise en charge"
+
+[error.unsupported_prefers_reduced_transparency_value]
+en = "unsupported prefers-reduced-transparency value `{other}`"
+fr = "Valeur `{other}` de prefers-reduced-transparency non prise en charge"
+
+[error.unsupported_pseudo_class]
+en = "unsupported pseudo-class `:{lower}`"
+fr = "Pseudo-classe `:{lower}` non prise en charge"
+
+[error.unsupported_pseudo_class_2]
+en = "unsupported pseudo-class `:{name}()`"
+fr = "Pseudo-classe `:{name}()` non prise en charge"
+
+[error.unsupported_pseudo_element]
+en = "unsupported pseudo-element `::{name}`"
+fr = "Pseudo-élément `::{name}` non pris en charge"
+
+[error.unsupported_registered_syntax]
+en = "unsupported registered syntax"
+fr = "Syntaxe enregistrée non prise en charge"
+
+[error.unsupported_time_unit]
+en = "unsupported time unit `{unit}`"
+fr = "Unité de temps `{unit}` non prise en charge"
+
+[error.unsupported_transform_function]
+en = "unsupported transform function `{name}()`"
+fr = "Fonction de transformation `{name}()` non prise en charge"
+
+[error.nesting_selector_outside_nested_rule]
+en = "`&` only stands in a nested rule's selector, outside `:is()`/`:not()`/`:has()`"
+fr = "`&` ne peut apparaître que dans le sélecteur d’une règle imbriquée, en dehors de `:is()`/`:not()`/`:has()`"

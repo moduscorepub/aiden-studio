@@ -1,0 +1,3 @@
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+node-a     250m         12%      2011Mi          52%
+node-b     3710m        92%      7300Mi          95%

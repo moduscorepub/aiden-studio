@@ -1,0 +1,393 @@
+# The fish half of the terminal's shell integration.
+#
+# The terminal puts the directory above this file on XDG_DATA_DIRS, which is how
+# fish finds it; the first thing to do is put XDG_DATA_DIRS back the way the user
+# had it. Setup itself waits for the first prompt, by which time the user's own
+# configuration has been read.
+#
+# What is written to the terminal:
+#
+#   OSC 133;A          the prompt is starting
+#   OSC 133;B          the prompt has been printed
+#   OSC 133;C          a command is starting; its output follows
+#   OSC 133;D;<status> a command finished with <status>
+#   OSC 7              the working directory, as a file:// URL
+#   OSC 2              the window title: the directory, or the running command
+#   CSI 5 SP q         the cursor is a bar while the prompt is up
+#   CSI 2 SP q         the cursor is a block while a command runs
+#
+# `ssh` becomes a function that carries the terminal's terminfo entry to the
+# host (see ../../ssh/ssh.sh), unless the user's configuration defines one.
+#
+# `aiden`'s command line completes through the Aiden that started the shell,
+# which names itself in AIDEN_EXE: see ../vendor_completions.d/aiden.fish, which
+# fish found on XDG_DATA_DIRS as it started. A line that starts with `?` asks
+# omp through it: see ../aiden-ask.fish.
+#
+# KITTY_SHELL_INTEGRATION turns each group off with no-prompt-mark, no-cwd,
+# no-title, no-cursor and no-ssh. native-prompt=<style> has the prompt drawn
+# by the terminal in a preset style, which needs the prompt marks: see
+# ../native-prompt.fish. `wsl` says Aiden on Windows started the shell in WSL:
+# the directory goes as Windows names it (__ksi_wsl_url).
+#
+# AIDEN_PATH_PREPEND names directories (a PATH-style list) the terminal wants
+# first on PATH: they go first at the first prompt, once the user's
+# configuration, which may change PATH, has run. It never reaches the
+# programs fish starts.
+
+if set -q KITTY_FISH_XDG_DATA_DIR
+	set --local integration_dir "$KITTY_FISH_XDG_DATA_DIR"
+	set --erase KITTY_FISH_XDG_DATA_DIR
+	if set -q XDG_DATA_DIRS
+		set --local kept
+		for dir in (string split : -- "$XDG_DATA_DIRS")
+			test -n "$dir"; or continue
+			test "$dir" = "$integration_dir"; and continue
+			set --append kept "$dir"
+		end
+		if test (count $kept) -gt 0
+			set --global --export XDG_DATA_DIRS (string join : -- $kept)
+		else
+			set --erase --global XDG_DATA_DIRS
+		end
+	end
+end
+
+# The native prompt's width, the variables it reports and the file that
+# says its style: read here, and kept from every program fish starts.
+set --local npp_columns "$AIDEN_PROMPT_COLUMNS"
+set --local npp_env "$AIDEN_PROMPT_ENV"
+set --local npp_file "$AIDEN_PROMPT_FILE"
+set --erase AIDEN_PROMPT_COLUMNS AIDEN_PROMPT_ENV AIDEN_PROMPT_FILE
+set --global __ksi_path_prepend (string split : -- "$AIDEN_PATH_PREPEND")
+set --global __ksi_resume_file "$AIDEN_RESUME_FILE"
+set --erase AIDEN_PATH_PREPEND AIDEN_RESUME_FILE
+
+status is-interactive; or return 0
+test -n "$KITTY_SHELL_INTEGRATION"; or return 0
+
+# Writes a printf format, whose backslash escapes are interpreted, straight to
+# the terminal rather than to stdout, so that a redirected command does not
+# swallow the marks. Falls back to stdout when there is no tty.
+function __ksi_printf --description "Writes a sequence straight to the terminal"
+	printf $argv > /dev/tty 2> /dev/null; or printf $argv
+end
+
+# Percent-encodes a path, keeping the separators readable.
+function __ksi_url --description "Percent-encodes a path"
+	string replace -a '%2F' / -- (string escape --style=url -- "$argv[1]")
+end
+
+function __ksi_title --description "Sets the window title"
+	test "$__ksi_title_on" = 1; or return 0
+	__ksi_printf '\e]2;%s\a' (string replace -ra '[\x00-\x1F\x7F]' '' -- "$argv[1]")
+end
+
+# A directory in WSL as Windows names it, in a file URL with no host, percent-
+# encoded: a drive's mount as the drive (/mnt/c/x is /C:/x), anything else in
+# the distribution's share (//wsl.localhost/<distribution>/home/me).
+function __ksi_wsl_url --description "A directory in WSL as Windows names it"
+	if string match -qr -- '^/mnt/[a-zA-Z](/|$)' "$argv[1]"
+		set --local rest (string sub -s 7 -- "$argv[1]")
+		test -n "$rest"; or set rest /
+		printf '/%s:%s' (string upper -- (string sub -s 6 -l 1 -- "$argv[1]")) (__ksi_url "$rest")
+	else
+		printf '//wsl.localhost/%s' (__ksi_url "$__ksi_wsl$argv[1]")
+	end
+end
+
+function __ksi_report_cwd --description "Reports the working directory"
+	test "$__ksi_cwd_on" = 1; or return 0
+	if test -n "$__ksi_wsl"
+		__ksi_printf '\e]7;file://%s\a' (__ksi_wsl_url "$PWD")
+	else
+		__ksi_printf '\e]7;file://%s%s\a' $hostname (__ksi_url "$PWD")
+	end
+end
+
+# fish sets PWD the moment a `cd` succeeds, so `cd dir; and program` reports
+# `dir` before the program starts rather than once it is done.
+function __ksi_cwd_changed --on-variable PWD --description "Reports a change of the working directory"
+	__ksi_report_cwd
+end
+
+function __ksi_prompt_start --description "The marks and reports that belong at the start of a prompt"
+	test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;A\a'
+	__ksi_report_cwd
+	__ksi_title "$PWD"
+	test "$__ksi_cursor_on" = 1; and __ksi_printf '\e[5 q'
+end
+
+function __ksi_prompt_end --description "The mark that belongs after the prompt"
+	test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;B\a'
+end
+
+# Wraps the prompt so that the mark for its end is written after it rather than
+# before it. fish only autoloads its prompt function when the first prompt is
+# drawn, so the wrap happens then, and from the second prompt on the marks are
+# around the prompt.
+function __ksi_wrap_prompt --on-event fish_prompt --description "Wraps the prompt in the terminal's prompt marks"
+	# The native prompt is not wrapped: it places the marks itself.
+	set -q __npp_mark; and return 0
+	functions -q __ksi_original_prompt; and return 0
+	functions -q fish_prompt; or return 0
+	functions -c fish_prompt __ksi_original_prompt
+	function fish_prompt
+		__ksi_prompt_start
+		__ksi_original_prompt
+		__ksi_prompt_end
+	end
+end
+
+# With `AIDEN_LENSES=1`, the variables that keep command line `$argv[1]` from
+# paging or redrawing its progress, as name/value pairs, so Aiden can show its
+# output natively. Lines with pipes, lists or redirections get none.
+function __ksi_hints --description "Pager hints for a command line"
+	test "$AIDEN_LENSES" = 1; or return
+	string match -qr '[|;&<>]' -- $argv[1]; and return
+	set --local w (string split --no-empty ' ' -- $argv[1])
+	while set -q w[1]
+		switch $w[1]
+			case sudo env time command nice nohup
+				set -e w[1]
+				while string match -q -- '-*' $w[1]
+					set -e w[1]
+				end
+			case '*=*'
+				string match -qr '^[A-Za-z_][A-Za-z0-9_]*=' -- $w[1]; or break
+				set -e w[1]
+			case '*'
+				break
+		end
+	end
+	set -q w[1]; or return
+	set --local prog (string replace -r '.*/' '' -- $w[1])
+	set -e w[1]
+	switch $prog
+		case git
+			while string match -q -- '-*' $w[1]
+				# `git -p log` asks for the pager: leave it be.
+				contains -- $w[1] -p --paginate; and return
+				contains -- $w[1] -C -c; and set -e w[1]
+				set -e w[1]
+			end
+			if test "$w[1]" = diff
+				# An external diff tool (`GIT_EXTERNAL_DIFF` or `diff.external`, as
+				# difftastic is set up) prints what no lens reads: git's pager stays.
+				if not contains -- --no-ext-diff $w
+					set -q GIT_EXTERNAL_DIFF; and test -n "$GIT_EXTERNAL_DIFF"; and return
+					set --local external (command git config --get diff.external 2>/dev/null)
+					test -n "$external"; and return
+				end
+				echo GIT_PAGER cat
+			else if contains -- "$w[1]" log show branch tag stash reflog blame shortlog grep ls-files ls-tree
+				echo GIT_PAGER cat
+			end
+		case jj
+			while set -q w[1]; and string match -q -- '-*' $w[1]
+				if test "$w[1]" = --
+					set -e w[1]
+					break
+				end
+				if contains -- $w[1] -R --repository --at-op --at-operation --config --config-file --color; and set -q w[2]
+					set -e w[1]
+				end
+				set -e w[1]
+			end
+			if set -q w[1]; and contains -- "$w[1]" st status log diff
+				echo JJ_PAGER cat
+			end
+		case gh
+			echo GH_PAGER cat
+		case man
+			echo MANPAGER cat
+		case systemctl journalctl
+			echo SYSTEMD_PAGER cat
+		case aws
+			echo AWS_PAGER ''
+		case bat
+			echo BAT_PAGING never
+		case psql
+			echo PSQL_PAGER cat
+		case ls
+			echo CLICOLOR 1
+		case docker
+			if test "$w[1]" = build; or begin; contains -- "$w[1]" compose buildx; and test "$w[2]" = build; end
+				echo BUILDKIT_PROGRESS plain
+			end
+	end
+end
+
+# Pager and progress variables exported for the command that is running, each
+# followed by what it was before: `x` exported, `s` set but not exported, `u`
+# unset, then the old value.
+set --global __ksi_hinted
+
+function __ksi_hint --description "Exports the pager hints for a command line"
+	for hint in (__ksi_hints $argv[1])
+		set --local pair (string split --max 1 ' ' -- $hint)
+		set --local name $pair[1]
+		if set -qx $name
+			set --append __ksi_hinted $name x "$$name"
+		else if set -q $name
+			set --append __ksi_hinted $name s "$$name"
+		else
+			set --append __ksi_hinted $name u ''
+		end
+		set --global --export $name "$pair[2]"
+	end
+end
+
+function __ksi_unhint --description "Puts back what the pager hints replaced"
+	while set -q __ksi_hinted[3]
+		set --local name $__ksi_hinted[1]
+		set --erase --global $name
+		switch $__ksi_hinted[2]
+			case x
+				set --global --export $name $__ksi_hinted[3]
+			case s
+				set --global $name $__ksi_hinted[3]
+		end
+		set --erase __ksi_hinted[1..3]
+	end
+end
+
+function __ksi_preexec --on-event fish_preexec --description "Marks the start of a command's output"
+	test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;C;cmdline_url=%s\a' (string escape --style=url -- "$argv[1]")
+	__ksi_hint "$argv[1]"
+	__ksi_title "$argv[1]"
+	test "$__ksi_cursor_on" = 1; and __ksi_printf '\e[2 q'
+end
+
+function __ksi_postexec --on-event fish_postexec --description "Reports how a command ended"
+	set --local code $status
+	__ksi_unhint
+	test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;D;%s\a' $code
+end
+
+set --global __ksi_ssh_script (status dirname)/../../ssh/ssh.sh
+
+function __ksi_acp --description "Runs an ACP agent CLI as an ACP chat through aiden acp"
+	set --local cli $argv[1]
+	if command -q $AIDEN_ACP
+		command $AIDEN_ACP acp --typed=$cli $argv[2..-1]
+	else
+		command $cli $argv[2..-1]
+	end
+end
+
+function __ksi_setup --on-event fish_prompt --description "Turns the integration on after the user's configuration has run"
+	functions --erase __ksi_setup
+	set --global __ksi_marks_on 1
+	set --global __ksi_cwd_on 1
+	set --global __ksi_title_on 1
+	set --global __ksi_cursor_on 1
+	set --local ssh 1
+	for flag in (string split ' ' -- "$KITTY_SHELL_INTEGRATION")
+		switch $flag
+			case no-prompt-mark
+				set --global __ksi_marks_on 0
+			case no-cwd
+				set --global __ksi_cwd_on 0
+			case no-title
+				set --global __ksi_title_on 0
+			case no-cursor
+				set --global __ksi_cursor_on 0
+			case no-ssh
+				set ssh 0
+			case wsl
+				set --global __ksi_wsl "$WSL_DISTRO_NAME"
+		end
+	end
+	set --erase KITTY_SHELL_INTEGRATION
+	# The directories AIDEN_PATH_PREPEND named, first on PATH in their order
+	# and each once.
+	set --local first
+	for dir in $__ksi_path_prepend
+		test -n "$dir"; and not contains -- $dir $first; and set --append first $dir
+	end
+	set --erase __ksi_path_prepend
+	if test (count $first) -gt 0
+		set --local rest
+		for dir in $PATH
+			contains -- $dir $first; or set --append rest $dir
+		end
+		set --global --export PATH $first $rest
+	end
+	# `functions -q` loads the user's own from their functions directory.
+	if test $ssh = 1; and not functions -q ssh
+		function ssh --description "ssh, carrying the terminal's terminfo entry to the host"
+			if test -r $__ksi_ssh_script
+				command sh $__ksi_ssh_script $argv
+			else
+				command ssh $argv
+			end
+		end
+	end
+	# With `AIDEN_ACP` set (Aiden's executable), ACP agent CLIs open as ACP
+	# chats, unless the user defines their own.
+	if test -n "$AIDEN_ACP"
+		for cli in claude codex copilot agy vibe
+			functions -q $cli; or eval "function $cli --wraps $cli; __ksi_acp $cli \$argv; end"
+		end
+	end
+	if set -q __ksi_resume_file; and test -n "$__ksi_resume_file"
+		set --local resume_file "$__ksi_resume_file"
+		set --erase __ksi_resume_file
+		if test -r "$resume_file"
+			set --local args
+			# Scope the empty IFS to the read loop: left in scope, it keeps
+			# command substitutions below from splitting on newlines.
+			begin
+				set --local IFS ""
+				while read --local --line line
+					set --append -- args "$line"
+				end < "$resume_file"
+			end
+			command rm -f -- "$resume_file" 2>/dev/null
+			if test (count $args) -gt 0
+				set --local prog $args[1]
+				set --local rest
+				if test (count $args) -gt 1
+					set rest $args[2..-1]
+				end
+				set --local resolved ''
+				if string match -q '/*' -- "$prog"; and test -x "$prog"
+					set resolved "$prog"
+				else if command -q -- "$prog"
+					set resolved (command -s -- "$prog")
+				end
+				if test -n "$resolved"
+					set --local cmdline (string join ' ' -- (string escape -- $args))
+					test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;C;cmdline_url=%s\a' (string escape --style=url -- "$cmdline")
+					__ksi_hint "$cmdline"
+					__ksi_title "$cmdline"
+					test "$__ksi_cursor_on" = 1; and __ksi_printf '\e[2 q'
+					command $resolved $rest
+					set --local code $status
+					__ksi_unhint
+					test "$__ksi_marks_on" = 1; and __ksi_printf '\e]133;D;%s\a' $code
+					test "$__ksi_cursor_on" = 1; and __ksi_printf '\e[5 q'
+				end
+			end
+		end
+	else
+		set --erase __ksi_resume_file
+	end
+end
+
+# The native prompt, in any style (it can change while fish runs): see
+# ../native-prompt.fish.
+set --local npp_flags (string split ' ' -- "$KITTY_SHELL_INTEGRATION")
+set --local npp_style (string replace -rf '^native-prompt=' '' -- $npp_flags)[1]
+if test -n "$npp_style"; and not contains -- no-prompt-mark $npp_flags
+	source (status dirname)/../native-prompt.fish "$npp_style" "$npp_columns" "$npp_env" "$npp_file"
+end
+
+# A line that starts with `?` asks omp: see ../aiden-ask.fish.
+test -n "$AIDEN_EXE"; and source (status dirname)/../aiden-ask.fish
+# Typed ACP CLIs (including aliases, `command`, wrapper functions and paths):
+# see ../aiden-acp.fish.
+test -n "$AIDEN_ACP"; and source (status dirname)/../aiden-acp.fish
+# Tab opens Aiden's native completion list: see ../aiden-complete.fish.
+test "$AIDEN_COMPLETE" = 1; and source (status dirname)/../aiden-complete.fish

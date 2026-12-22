@@ -1,0 +1,26 @@
+[package]
+name = "aiden-math"
+description = "Aiden's geometry vocabulary: f32 and f64 vectors, matrices, quaternions, 2D affine transforms, points, sizes and rectangles, every operation computed on std::simd lanes."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# Serializes every vector, matrix and quaternion as a tuple of its components
+# (columns for matrices), the shape glam wrote, so stored documents still load.
+serde = ["dep:serde"]
+
+[dependencies]
+# Every type is `Pod`; `must_cast` checks the array conversions at compile time.
+bytemuck = { workspace = true, features = ["must_cast"] }
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+# The oracle the tests check every operation against.
+glam.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

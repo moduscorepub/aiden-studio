@@ -1,0 +1,847 @@
+[menu.file]
+en = "&File"
+fr = "&Fichier"
+
+[menu.view]
+en = "&View"
+fr = "&Affichage"
+
+[menu.edit]
+en = "&Edit"
+fr = "&Édition"
+
+[menu.window]
+en = "&Window"
+fr = "Fe&nêtre"
+
+[menu.services]
+en = "Services"
+fr = "Services"
+
+[menu.about]
+en = "About {app}"
+fr = "À propos de {app}"
+
+[menu.about_windows]
+en = "&About {app}"
+fr = "À &propos de {app}"
+
+[menu.hide]
+en = "Hide {app}"
+fr = "Masquer {app}"
+
+[menu.hide_others]
+en = "Hide Others"
+fr = "Masquer les autres"
+
+[menu.show_all]
+en = "Show All"
+fr = "Tout afficher"
+
+[menu.quit_app]
+en = "Quit {app}"
+fr = "Quitter {app}"
+
+[menu.exit_windows]
+en = "E&xit"
+fr = "&Quitter"
+
+[menu.quit]
+en = "Quit"
+fr = "Quitter"
+
+[menu.undo]
+en = "&Undo"
+fr = "&Annuler"
+
+[menu.redo]
+en = "&Redo"
+fr = "&Rétablir"
+
+[menu.cut]
+en = "Cu&t"
+fr = "Co&uper"
+
+[menu.copy]
+en = "&Copy"
+fr = "&Copier"
+
+[menu.paste]
+en = "&Paste"
+fr = "Co&ller"
+
+[menu.select_all]
+en = "Select &All"
+fr = "&Tout sélectionner"
+
+[menu.minimize]
+en = "Mi&nimize"
+fr = "&Réduire"
+
+[menu.zoom]
+en = "Zoom"
+fr = "Agrandir"
+
+[menu.close_window]
+en = "Close Window"
+fr = "Fermer la fenêtre"
+
+[menu.close_windows]
+en = "&Close"
+fr = "&Fermer"
+
+[menu.close]
+en = "Close"
+fr = "Fermer"
+
+[menu.bring_all_to_front]
+en = "Bring All to Front"
+fr = "Tout ramener au premier plan"
+
+[menu.enter_full_screen]
+en = "Enter Full Screen"
+fr = "Passer en plein écran"
+
+[menu.toggle_full_screen_windows]
+en = "Toggle &Full Screen"
+fr = "Basculer le mode &plein écran"
+
+[menu.toggle_full_screen]
+en = "Toggle Full Screen"
+fr = "Basculer le mode plein écran"
+
+[menu.submenu]
+en = "{label} ›"
+fr = "{label} ›"
+
+[accelerator.missing_key]
+en = "accelerator names no key"
+fr = "Aucune touche spécifiée dans le raccourci"
+
+[accelerator.unknown_modifier]
+en = "unknown accelerator modifier `{part}`"
+fr = "Modificateur de raccourci inconnu : `{part}`"
+
+[accelerator.unknown_key]
+en = "unknown accelerator key `{part}`"
+fr = "Touche de raccourci inconnue : `{part}`"
+
+[accelerator.ctrl]
+en = "Ctrl"
+fr = "Ctrl"
+
+[accelerator.win]
+en = "Win"
+fr = "Win"
+
+[accelerator.super]
+en = "Super"
+fr = "Super"
+
+[accelerator.alt]
+en = "Alt"
+fr = "Alt"
+
+[accelerator.shift]
+en = "Shift"
+fr = "Maj"
+
+[accelerator.plus]
+en = "Plus"
+fr = "Plus"
+
+[accelerator.space]
+en = "Space"
+fr = "Espace"
+
+[accelerator.enter]
+en = "Enter"
+fr = "Entrée"
+
+[accelerator.escape]
+en = "Esc"
+fr = "Échap"
+
+[accelerator.tab]
+en = "Tab"
+fr = "Tab"
+
+[accelerator.backspace]
+en = "Backspace"
+fr = "Retour arrière"
+
+[accelerator.delete]
+en = "Delete"
+fr = "Suppr"
+
+[accelerator.left]
+en = "Left"
+fr = "Flèche gauche"
+
+[accelerator.right]
+en = "Right"
+fr = "Flèche droite"
+
+[accelerator.up]
+en = "Up"
+fr = "Flèche haut"
+
+[accelerator.down]
+en = "Down"
+fr = "Flèche bas"
+
+[accelerator.home]
+en = "Home"
+fr = "Début"
+
+[accelerator.end]
+en = "End"
+fr = "Fin"
+
+[accelerator.page_up]
+en = "PageUp"
+fr = "Page précédente"
+
+[accelerator.page_down]
+en = "PageDown"
+fr = "Page suivante"
+
+[dialog.ok]
+en = "OK"
+fr = "OK"
+
+[dialog.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[dialog.untitled]
+en = "Untitled"
+fr = "Sans titre"
+
+[dialog.android_save_unsupported]
+en = "saving files is not supported on Android yet"
+fr = "L’enregistrement de fichiers n’est pas encore pris en charge sur Android"
+
+[dialog.android_document]
+en = "Document"
+fr = "Document"
+
+[dialog.android_photo]
+en = "Photo"
+fr = "Photo"
+
+[dialog.camera_photo]
+en = "Photo.jpg"
+fr = "Photo.jpg"
+
+[dialog.download]
+en = "download"
+fr = "téléchargement"
+
+[share.empty]
+en = "nothing to share"
+fr = "rien à partager"
+
+[share.empty_title]
+en = "Nothing to share"
+fr = "Rien à partager"
+
+[notification.open]
+en = "Open"
+fr = "Ouvrir"
+
+[notification.android_blocked]
+en = "notifications are turned off for this app in the system settings"
+fr = "Les notifications de cette application sont désactivées dans les paramètres système"
+
+[notification.mac_blocked]
+en = "notifications are turned off for this app in System Settings"
+fr = "Les notifications de cette application sont désactivées dans Réglages Système"
+
+[notification.android_push_missing_token]
+en = "the push service gave no token"
+fr = "Le service de notifications push n’a fourni aucun jeton"
+
+[association.open_in]
+en = "Open in {app}"
+fr = "Ouvrir avec {app}"
+
+[association.folder]
+en = "Folder"
+fr = "Dossier"
+
+[file_manager.reveal_mac]
+en = "Reveal in Finder"
+fr = "Afficher dans le Finder"
+
+[file_manager.reveal_windows]
+en = "Reveal in File Explorer"
+fr = "Afficher dans File Explorer"
+
+[file_manager.reveal_other]
+en = "Reveal in File Manager"
+fr = "Afficher dans le gestionnaire de fichiers"
+
+[file_manager.action_mac]
+en = "{action} in Finder"
+fr = "{action} dans le Finder"
+
+[file_manager.action_windows]
+en = "{action} in File Explorer"
+fr = "{action} dans File Explorer"
+
+[file_manager.action_other]
+en = "{action} in File Manager"
+fr = "{action} dans le gestionnaire de fichiers"
+
+[system.unsupported]
+en = "not supported on this platform"
+fr = "non pris en charge sur cette plateforme"
+
+[live_activity.unsupported]
+en = "this system has no live activities"
+fr = "ce système ne propose pas d’activités en direct"
+
+[live_activity.disabled]
+en = "live activities are turned off for this app"
+fr = "les activités en direct sont désactivées pour cette application"
+
+[live_activity.background]
+en = "a live activity cannot start while the app is in the background"
+fr = "une activité en direct ne peut pas démarrer lorsque l’application est en arrière-plan"
+
+[live_activity.invalid_state]
+en = "the live activity's state does not decode"
+fr = "impossible de décoder l’état de l’activité en direct"
+
+[live_activity.refused]
+en = "the system refused the live activity"
+fr = "le système a refusé l’activité en direct"
+
+[live_activity.android.channel]
+en = "Live Update"
+fr = "Mise à jour en direct"
+
+[live_activity.android.allow]
+en = "Allow"
+fr = "Autoriser"
+
+[live_activity.android.deny]
+en = "Deny"
+fr = "Refuser"
+
+[live_activity.android.ask]
+en = "Allow?"
+fr = "Autoriser ?"
+
+[live_activity.android.working_title]
+en = "An agent is working"
+fr = "Un agent est au travail"
+
+[live_activity.android.waiting_title]
+en = "An agent needs you"
+fr = "Un agent a besoin de vous"
+
+[live_activity.android.finished_title]
+en = "An agent finished"
+fr = "Un agent a terminé"
+
+[live_activity.android.failed_title]
+en = "An agent stopped with an error"
+fr = "Un agent s’est arrêté à la suite d’une erreur"
+
+[live_activity.android.working_detail]
+en = "Working"
+fr = "En cours"
+
+[live_activity.android.waiting_detail]
+en = "Waiting for you"
+fr = "En attente de votre intervention"
+
+[live_activity.android.finished_detail]
+en = "Finished"
+fr = "Terminé"
+
+[live_activity.android.failed_detail]
+en = "Stopped with an error"
+fr = "Arrêt à la suite d’une erreur"
+
+[live_activity.android.working_count]
+en = "{count} agents working"
+fr = "{count} agents au travail"
+
+[live_activity.android.waiting_count]
+en = "{count} agents need you"
+fr = "{count} agents ont besoin de vous"
+
+[agent.unavailable]
+en = "no launch agent in this app's bundle"
+fr = "aucun agent de lancement dans le paquet de cette application"
+
+[agent.disabled]
+en = "the app's background items are turned off in Login Items"
+fr = "les éléments d’arrière-plan de l’application sont désactivés dans les réglages d’ouverture"
+
+[camera.unsupported]
+en = "this device's camera is not supported yet"
+fr = "la caméra de cet appareil n’est pas encore prise en charge"
+
+[camera.denied]
+en = "the app isn't allowed to use the camera"
+fr = "l’application n’est pas autorisée à utiliser la caméra"
+
+[camera.no_camera]
+en = "this device has no camera"
+fr = "cet appareil n’a pas de caméra"
+
+[camera.failed]
+en = "the camera didn't start: {why}"
+fr = "la caméra n’a pas démarré : {why}"
+
+[webview.unshown]
+en = "This address leads to a file the page cannot show"
+fr = "Cette adresse pointe vers un fichier que la page ne peut pas afficher"
+
+[webview.invalid_address]
+en = "Not a web address: {url}"
+fr = "Ce n’est pas une adresse web : {url}"
+
+[webview.crashed]
+en = "The page's web process crashed"
+fr = "Le processus web de la page s’est arrêté de façon inattendue"
+
+[webview.stalled]
+en = "The page stopped responding"
+fr = "La page ne répond plus"
+
+[webview.memory_limit]
+en = "The page's web process went over its memory limit"
+fr = "Le processus web de la page a dépassé sa limite de mémoire"
+
+[webview.windows_handlers]
+en = "WebView2 refused its handlers"
+fr = "WebView2 a refusé les gestionnaires d’événements"
+
+[webview.windows_load_failed]
+en = "The page could not load (WebView2 error {status})"
+fr = "Impossible de charger la page (erreur WebView2 {status})"
+
+[webview.gtk_media_blocked]
+en = "Audio and video can't play with WebKitGTK. Install WPE WebKit 2.54 or later (Arch: wpewebkit), or an older one with WPEBackend-fdo (Debian, Ubuntu: libwpewebkit-2.0-1 and libwpebackend-fdo-1.0-1), then restart the app."
+fr = "WebKitGTK ne peut pas lire l’audio ni la vidéo. Installez WPE WebKit 2.54 ou une version ultérieure (Arch : wpewebkit), ou une version antérieure avec WPEBackend-fdo (Debian, Ubuntu : libwpewebkit-2.0-1 et libwpebackend-fdo-1.0-1), puis redémarrez l’application."
+
+[webview.inspector.android]
+en = "Web pages do not show on Android yet"
+fr = "Les pages web ne s’affichent pas encore sur Android"
+
+[webview.inspector.ios]
+en = "Inspect it from Safari on a Mac: turn on Web Inspector in Settings › Apps › Safari › Advanced, then pick this device in Safari's Develop menu"
+fr = "Inspectez la page depuis Safari sur un Mac : activez l’Inspecteur web dans Réglages › Apps › Safari › Avancé, puis sélectionnez cet appareil dans le menu Développement de Safari"
+
+[webview.inspector.mac]
+en = "Inspect it from Safari: Develop › this Mac › the page"
+fr = "Inspectez la page depuis Safari : Développement › ce Mac › la page"
+
+[webview.inspector.web]
+en = "Inspect it with this browser's developer tools: the page is a frame of this tab"
+fr = "Inspectez la page avec les outils de développement de ce navigateur : elle est intégrée à cet onglet dans un cadre"
+
+[webview.inspector.windows_opening]
+en = "The page is still opening: try again in a moment"
+fr = "La page est en cours d’ouverture : réessayez dans un instant"
+
+[webview.inspector.windows_failed]
+en = "DevTools did not open ({reason})"
+fr = "DevTools ne s’est pas ouvert ({reason})"
+
+[webview.inspector.wpe]
+en = "WPE WebKit inspects pages remotely: start the app with WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222 set, or with AIDEN_WEBKIT=gtk for WebKitGTK's Web Inspector"
+fr = "WPE WebKit permet d’inspecter les pages à distance : lancez l’application avec WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222, ou avec AIDEN_WEBKIT=gtk pour utiliser l’Inspecteur web de WebKitGTK"
+
+[webview.inspector.abhost]
+en = "ABHost's pages cannot be inspected: start the app with AIDEN_WEBKIT=wpe and WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222 set to inspect its pages"
+fr = "Impossible d’inspecter les pages d’ABHost : lancez l’application avec AIDEN_WEBKIT=wpe et WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222 pour les inspecter"
+
+[shell.not_url]
+en = "not a URL: {url}"
+fr = "Ce n’est pas une URL : {url}"
+
+[shell.invalid_url]
+en = "not a valid URL: {url}"
+fr = "URL non valide : {url}"
+
+[shell.no_such_file]
+en = "{path}: no such file"
+fr = "{path} : aucun fichier à ce chemin"
+
+[shell.not_file_url]
+en = "{path}: not a file URL"
+fr = "{path} : ce n’est pas une URL de fichier"
+
+[shell.missing_file]
+en = "{path} does not exist"
+fr = "{path} n’existe pas"
+
+[shell.no_application]
+en = "no application could open {target}"
+fr = "Aucune application n’a pu ouvrir {target}"
+
+[shell.invalid_path]
+en = "not a valid path: {path}"
+fr = "Chemin non valide : {path}"
+
+[shell.cannot_open_url]
+en = "cannot open {url}"
+fr = "Impossible d’ouvrir {url}"
+
+[shell.script_url_blocked]
+en = "javascript: URLs are not opened"
+fr = "L’ouverture des URL javascript: est bloquée"
+
+[shell.popup_blocked]
+en = "the browser blocked the new window"
+fr = "Le navigateur a bloqué la nouvelle fenêtre"
+
+[shell.file_not_found]
+en = "{path} not found"
+fr = "{path} introuvable"
+
+[shell.no_file_association]
+en = "no app is associated with this file or URL"
+fr = "Aucune application n’est associée à ce fichier ou à cette URL"
+
+[shell.incomplete_association]
+en = "the file association is incomplete"
+fr = "L’association de fichiers est incomplète"
+
+[shell.sharing_violation]
+en = "the file is in use (sharing violation)"
+fr = "Le fichier est en cours d’utilisation (violation de partage)"
+
+[shell.app_unresponsive]
+en = "the app did not respond to the open request"
+fr = "L’application n’a pas répondu à la demande d’ouverture"
+
+[shell.missing_library]
+en = "a library the app needs was not found"
+fr = "Une bibliothèque requise par l’application est introuvable"
+
+[shell.out_of_resources]
+en = "out of memory or resources"
+fr = "Mémoire ou ressources insuffisantes"
+
+[association_error.no_home]
+en = "no home directory"
+fr = "Aucun répertoire personnel"
+
+[association_error.invalid_url_scheme]
+en = "invalid URL scheme: {scheme}"
+fr = "Schéma d’URL non valide : {scheme}"
+
+[association_error.change_url_handler_failed]
+en = "making the app the {scheme} handler: {message}"
+fr = "Impossible d’associer le schéma {scheme} à l’application : {message}"
+
+[association_error.change_url_handler_timeout]
+en = "making the app the {scheme} handler timed out"
+fr = "Délai dépassé lors de l’association du schéma {scheme} à l’application"
+
+[association_error.invalid_extension]
+en = "invalid file extension {extension}"
+fr = "Extension de fichier non valide : {extension}"
+
+[association_error.invalid_app_id]
+en = "invalid app id {id}"
+fr = "Identifiant d’application non valide : {id}"
+
+[association_error.invalid_scheme]
+en = "invalid URL scheme {scheme}"
+fr = "Schéma d’URL non valide : {scheme}"
+
+[association_error.no_executable_name]
+en = "no executable name in {path}"
+fr = "Aucun nom d’exécutable dans {path}"
+
+[association_error.unusable_executable_path]
+en = "unusable executable path {path}"
+fr = "Chemin de l’exécutable inutilisable : {path}"
+
+[association_error.unusable_icon_path]
+en = "unusable icon path {path}"
+fr = "Chemin de l’icône inutilisable : {path}"
+
+[association_error.nul_argument]
+en = "an argument holds a NUL"
+fr = "Un argument contient un caractère NUL"
+
+[dialog_error.none_showing]
+en = "no dialog is showing"
+fr = "Aucune boîte de dialogue n’est affichée"
+
+[dialog_error.single_selection]
+en = "the open dialog picks one item"
+fr = "La boîte de dialogue d’ouverture n’autorise la sélection que d’un seul élément"
+
+[dialog_error.missing_filename]
+en = "save answer needs a file name"
+fr = "La réponse à la boîte de dialogue d’enregistrement doit contenir un nom de fichier"
+
+[dialog_error.missing_directory]
+en = "save answer needs a directory"
+fr = "La réponse à la boîte de dialogue d’enregistrement doit contenir un répertoire"
+
+[dialog_error.no_checkbox]
+en = "alert has no checkbox"
+fr = "L’alerte ne comporte pas de case à cocher"
+
+[dialog_error.no_cancel]
+en = "alert has no cancel button"
+fr = "L’alerte ne comporte pas de bouton Annuler"
+
+[dialog_error.wrong_answer]
+en = "answer does not match the showing dialog"
+fr = "La réponse ne correspond pas à la boîte de dialogue affichée"
+
+[dialog_error.invalid_button]
+en = "alert has {count} button(s), got {index}"
+fr = "Nombre de boutons dans l’alerte : {count} ; indice reçu : {index}"
+
+[desktop_error.no_dbus]
+en = "no session D-Bus"
+fr = "Aucun bus de session D-Bus"
+
+[desktop_error.no_thread]
+en = "no desktop services thread"
+fr = "Aucun thread pour les services de bureau"
+
+[desktop_error.no_display]
+en = "the Wayland connection has no display"
+fr = "La connexion Wayland ne dispose d’aucun affichage"
+
+[notification_error.blocked]
+en = "notifications are blocked for this site"
+fr = "Les notifications sont bloquées pour ce site"
+
+[shortcut_error.double_tap]
+en = "`{accelerator}` is a double tap, not a hot key"
+fr = "`{accelerator}` correspond à un double appui, pas à un raccourci clavier"
+
+[shortcut_error.unavailable_key]
+en = "no key types `{accelerator}` on this keyboard"
+fr = "Aucune touche de ce clavier ne permet de saisir `{accelerator}`"
+
+[shortcut_error.already_registered]
+en = "`{accelerator}` is already registered"
+fr = "`{accelerator}` est déjà enregistré"
+
+[shortcut_error.taken]
+en = "`{accelerator}` is taken by another app"
+fr = "`{accelerator}` est déjà utilisé par une autre application"
+
+[shortcut_error.install_handler]
+en = "InstallEventHandler failed ({status})"
+fr = "Échec de InstallEventHandler ({status})"
+
+[shortcut_error.register_key]
+en = "RegisterEventHotKey failed ({status})"
+fr = "Échec de RegisterEventHotKey ({status})"
+
+[shortcut_error.too_many]
+en = "too many global shortcuts"
+fr = "trop de raccourcis globaux"
+
+[shortcut_error.taken_windows]
+en = "{accelerator} is already registered by another application"
+fr = "{accelerator} est déjà enregistré par une autre application"
+
+[audio.no_device]
+en = "This computer has no sound output to share"
+fr = "Cet ordinateur n’a pas de sortie audio à partager"
+
+[audio.start]
+en = "Cannot start sharing the computer's sound ({error})"
+fr = "Impossible de commencer à partager le son de l’ordinateur ({error})"
+
+[audio.stopped]
+en = "The computer's sound stopped ({error})"
+fr = "Le son de l’ordinateur s’est interrompu ({error})"
+
+[audio.mac_needs_13]
+en = "Sharing a Mac's sound needs macOS 13 or later"
+fr = "Le partage du son d’un Mac nécessite macOS 13 ou une version ultérieure"
+
+[audio.pulse_missing]
+en = "Sharing sound needs PulseAudio or PipeWire's PulseAudio service"
+fr = "Le partage du son nécessite PulseAudio ou le service PulseAudio de PipeWire"
+
+[audio.mac_permission]
+en = "This Mac does not allow Aiden to record its screen. Open System Settings › Privacy & Security › Screen & System Audio Recording, allow Aiden, then try again."
+fr = "Ce Mac n’autorise pas Aiden à enregistrer son écran. Ouvrez Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio système, autorisez Aiden, puis réessayez."
+
+[sound_error.invalid_sound]
+en = "sound `{key}`: {reason}"
+fr = "son `{key}` : {reason}"
+
+[sound_error.cannot_play_reason]
+en = "cannot play sound `{key}`: {reason}"
+fr = "impossible de lire le son `{key}` : {reason}"
+
+[secret_error.locked]
+en = "the keyring holding it is locked"
+fr = "le trousseau qui contient le secret est verrouillé"
+
+[secret_error.dismissed]
+en = "the keyring's prompt was dismissed"
+fr = "l’invite du trousseau a été fermée"
+
+[secret_error.disconnected]
+en = "the connection to the Secret Service closed"
+fr = "la connexion à Secret Service a été fermée"
+
+[secret_error.no_default_keyring]
+en = "the Secret Service made no default keyring"
+fr = "Secret Service n’a créé aucun trousseau par défaut"
+
+[secret_error.no_service]
+en = "no Secret Service (GNOME Keyring, KWallet) answers on the session D-Bus"
+fr = "aucun service Secret Service (GNOME Keyring, KWallet) ne répond sur le bus D-Bus de session"
+
+[secret_error.no_data]
+en = "the keychain returned no data"
+fr = "le trousseau n’a renvoyé aucune donnée"
+
+[secret_error.foreign]
+en = "not encrypted by this app"
+fr = "non chiffré par cette application"
+
+[secret_error.message_too_long]
+en = "the message is too long to encrypt"
+fr = "le message est trop long pour être chiffré"
+
+[secret_error.data_too_large]
+en = "data larger than 4 GiB"
+fr = "données de plus de 4 Gio"
+
+[secret_error.nul_name]
+en = "service and account must not contain NUL"
+fr = "le service et le compte ne doivent pas contenir le caractère NUL"
+
+[secret_error.corrupt_key]
+en = "the {account} key of {service} is corrupt"
+fr = "la clé {account} du service {service} est corrompue"
+
+[secret_error.no_key]
+en = "no {account} key"
+fr = "aucune clé {account}"
+
+[secret_error.corrupt]
+en = "the secret of {service}/{account} is corrupt"
+fr = "le secret de {service}/{account} est corrompu"
+
+[secret_error.timeout]
+en = "the Secret Service did not answer within {seconds} s"
+fr = "Secret Service n’a pas répondu dans le délai de {seconds} s"
+
+[secret_error.service_failed]
+en = "the Secret Service failed ({method}): {error}"
+fr = "échec de Secret Service ({method}) : {error}"
+
+[secret_error.dbus_failed]
+en = "cannot reach the session D-Bus: {error}"
+fr = "impossible de joindre le bus D-Bus de session : {error}"
+
+[secret_error.prompt_failed]
+en = "cannot wait for the keyring's prompt: {error}"
+fr = "impossible d’attendre l’invite du trousseau : {error}"
+
+[web_error.no_engine]
+en = "the page did not load: no web engine"
+fr = "la page n’a pas été chargée : aucun moteur web"
+
+[web_error.not_loaded]
+en = "the page did not load"
+fr = "la page n’a pas été chargée"
+
+[web_error.no_display_server]
+en = "the window has no display server"
+fr = "aucun serveur d’affichage n’est associé à la fenêtre"
+
+[web_error.view_gone]
+en = "the web view is gone"
+fr = "la vue web n’existe plus"
+
+[web_error.page_gone]
+en = "the page is gone"
+fr = "la page n’existe plus"
+
+[web_error.page_not_open]
+en = "the page is not open"
+fr = "la page n’est pas ouverte"
+
+[web_error.drive_unsupported]
+en = "driving web pages is not supported on this platform"
+fr = "le pilotage des pages web n’est pas pris en charge sur cette plateforme"
+
+[web_error.no_open_dialog]
+en = "dialog: no dialog is open"
+fr = "boîte de dialogue : aucune boîte de dialogue n’est ouverte"
+
+[web_error.no_file_chooser]
+en = "files: no file chooser is open"
+fr = "fichiers : aucun sélecteur de fichiers n’est ouvert"
+
+[web_error.gtk_data_manager]
+en = "WebKitGTK cannot make a website data manager"
+fr = "WebKitGTK ne peut pas créer de gestionnaire de données de sites web"
+
+[web_error.gtk_context]
+en = "WebKitGTK cannot make a web context"
+fr = "WebKitGTK ne peut pas créer de contexte web"
+
+[web_error.gtk_view]
+en = "WebKitGTK cannot make a web view"
+fr = "WebKitGTK ne peut pas créer de vue web"
+
+[web_error.gtk_window]
+en = "GTK cannot make an offscreen window"
+fr = "GTK ne peut pas créer de fenêtre hors écran"
+
+[web_error.wpe_backend]
+en = "WPEBackend-fdo cannot make a view backend"
+fr = "WPEBackend-fdo ne peut pas créer de moteur de rendu pour la vue"
+
+[web_error.wpe_view]
+en = "WPE WebKit cannot make a web view"
+fr = "WPE WebKit ne peut pas créer de vue web"
+
+[web_error.wpe_lib]
+en = "libwpe cannot load WPEBackend-fdo"
+fr = "libwpe ne peut pas charger WPEBackend-fdo"
+
+[web_error.wpe_start]
+en = "WPEBackend-fdo cannot start"
+fr = "WPEBackend-fdo ne peut pas démarrer"
+
+[web_error.wpe_display]
+en = "WPE Platform cannot make a display"
+fr = "WPE Platform ne peut pas créer d’affichage"
+
+[web_error.wpe_missing_view]
+en = "WPE WebKit made a web view without a WPE view"
+fr = "WPE WebKit a créé une vue web sans vue WPE"
+
+[web_error.wpe_screen]
+en = "WPE Platform cannot make a screen"
+fr = "WPE Platform ne peut pas créer d’écran"
+
+[web_error.no_page_body]
+en = "the page has no body"
+fr = "la page n’a pas de corps"
+
+[webext.not_a_folder]
+en = "The extension's folder can't be read"
+fr = "Le dossier de l’extension est illisible"
+
+[webext.unreadable]
+en = "WebKit couldn't read the extension"
+fr = "WebKit n’a pas pu lire l’extension"

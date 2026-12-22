@@ -1,0 +1,27 @@
+[work_inspector.source]
+en = "Recorded changes"
+fr = "Modifications enregistrées"
+
+[work_inspector.layout]
+en = "File list layout"
+fr = "Présentation de la liste des fichiers"
+
+[work_inspector.paths]
+en = "Paths"
+fr = "Chemins"
+
+[work_inspector.tree]
+en = "Folder tree"
+fr = "Arborescence des dossiers"
+
+[work_inspector.reviewed]
+en = "Reviewed"
+fr = "Relu"
+
+[work_inspector.reviewed_v]
+en = "Reviewed  V"
+fr = "Relu  V"
+
+[work_inspector.progress]
+en = "{value} of {value2} reviewed"
+fr = "{value} sur {value2} examinés"

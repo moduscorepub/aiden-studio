@@ -1,0 +1,168 @@
+{
+	"about": "del: removes a subtree (its focus and settle hints with it); the root can't go; later ops on deleted ids fail",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor"
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"focus",
+						"h1"
+					],
+					[
+						"settle",
+						"a1"
+					],
+					[
+						"del",
+						"c1"
+					],
+					[
+						"del",
+						"s1"
+					],
+					[
+						"del",
+						"ghost"
+					],
+					[
+						"set",
+						"a1",
+						{
+							"x": 1
+						}
+					],
+					[
+						"del",
+						"e1"
+					],
+					[
+						"focus",
+						"main"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col"
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 3,
+				"msg": "cannot delete the root"
+			},
+			{
+				"s": 2,
+				"op": 4,
+				"msg": "unknown id ghost"
+			},
+			{
+				"s": 2,
+				"op": 5,
+				"msg": "unknown id a1"
+			}
+		],
+		"settled": [],
+		"focus": "main",
+		"suspended": false
+	}
+}

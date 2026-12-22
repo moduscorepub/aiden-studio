@@ -1,0 +1,14 @@
+
+/private/tmp/jsl/src/app.js
+  1:7   error    'unused' is assigned a value but never used  no-unused-vars
+  3:12  error    Expected '===' and instead saw '=='          eqeqeq
+  4:5   warning  Unexpected 'debugger' statement              no-debugger
+  6:22  warning  Missing semicolon                            semi
+
+/private/tmp/jsl/src/util.js
+  1:10  warning  Missing semicolon                       semi
+  3:6   error    'z' is assigned a value but never used  no-unused-vars
+
+✖ 6 problems (3 errors, 3 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+

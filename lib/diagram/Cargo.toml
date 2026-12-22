@@ -1,0 +1,42 @@
+[package]
+name = "aiden-diagram"
+description = "Native Mermaid layout and SVG figures with shared vector geometry and explicit image export."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+merman.workspace = true
+# Guards cached label advances.
+parking_lot.workspace = true
+# Unused: the features phf_macros 0.13 enables at build time (cssparser 0.36,
+# under merman-core's lol_html), so phf_shared 0.13 builds once ("One build",
+# workspace manifest).
+phf_shared_0_13.workspace = true
+serde_json.workspace = true
+skrifa.workspace = true
+aiden-color.workspace = true
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+aiden-math.workspace = true
+aiden-media.workspace = true
+aiden-xml.workspace = true
+# Font matching and fallback for characters the page fonts lack, as for the
+# UI's text.
+aiden-text.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[dev-dependencies]
+aiden-checkout.workspace = true
+aiden-image.workspace = true
+aiden-svg.workspace = true
+# Draws diagrams on the GPU as the screen does (tests, `render_all`).
+aiden-ui.workspace = true
+
+[lints]
+workspace = true

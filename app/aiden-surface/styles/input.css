@@ -1,0 +1,1339 @@
+/* Aiden Surface Protocol (aiden-surface): text input (editor, input),
+   chrome (status, seg, toast) and overlays. Variables from surface.css:
+   --sf-fs/--sf-lh/--sf-cw, --tc (tone rgb). */
+
+/* ---------- editor / input: a quiet field. Size in lines of the field's own face (1lh):
+   a sheet or composer can set its typography independently of the terminal grid. */
+@scope (.sf-region, .sf-editor, .sf-input, .sf-overlay, .sf-hovercard, .sf-toast) {
+	.sf-editor,
+	.sf-input {
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		min-width: 0;
+		flex: none;
+		cursor: text;
+		color: var(--tv-fg, var(--t1));
+		transition:
+			box-shadow 0.15s var(--ease),
+			background 0.15s var(--ease);
+	}
+	/* editor and input: a well (kit `.fld`): a faint fill inside a hairline; focused, the line turns
+	   accent, no halo, there on the press */
+	.sf-editor,
+	.sf-input {
+		border-radius: var(--ctl-r);
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-editor {
+		padding: 6px 10px;
+	}
+	.sf-input {
+		align-items: center;
+		height: calc(1lh + 8px);
+		padding: 0 8px;
+	}
+	:is(.sf-editor, .sf-input).focused {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+		transition:
+			box-shadow 0s,
+			background 0.15s var(--ease);
+	}
+	.sf-editor.readonly,
+	.sf-input.readonly {
+		cursor: default;
+	}
+	/* a draft typed while the program's link was lost (kinds/editor.rs `unsent`): not sent yet */
+	:is(.sf-editor, .sf-input).unsent .sf-ed-text {
+		color: var(--t2);
+	}
+	.sf-ed-scroll {
+		flex: 1;
+		min-width: 0;
+	}
+	/* `maxLines` (`--sf-ed-lines`, kinds/editor.rs): the text scrolls past that many lines */
+	.sf-editor.capped .sf-ed-scroll {
+		max-height: calc(var(--sf-ed-lines) * 1lh);
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgb(from var(--t1) r g b / 40%) transparent;
+	}
+	/* the resting thumb (kinds/editor.rs `place_thumb`): while a capped text runs past its field, a
+	   light thumb where the overlay scrollbar's runs says there is more before anyone scrolls; the
+	   overlay's own, stronger, draws over it while it shows */
+	.sf-ed-thumb {
+		position: absolute;
+		display: none;
+		border-radius: 999px;
+		background: var(--fill-4);
+		pointer-events: none;
+		&.on {
+			display: block;
+		}
+	}
+	.sf-input .sf-ed-scroll {
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: none;
+	}
+	.sf-ed-text {
+		position: relative;
+		/* the caret paints under the characters, over the field */
+		isolation: isolate;
+		min-height: 1lh;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-input .sf-ed-text {
+		white-space: pre;
+		overflow-wrap: normal;
+	}
+	/* nowrap: a long line clips like a terminal row instead of soft-wrapping
+	   (kinds/editor.rs); a capped one still scrolls vertically, and the program
+	   may put a line at the top with `topline` */
+	.sf-editor.nowrap .sf-ed-scroll {
+		overflow-x: hidden;
+	}
+	.sf-editor.nowrap .sf-ed-text {
+		white-space: pre;
+		overflow-wrap: normal;
+	}
+	/* per-line gutter (line numbers, signs) and end-of-line virtual text (inlay
+	   hints, diagnostics): decoration, never part of the text */
+	.sf-ed-gutter,
+	.sf-ed-virt {
+		white-space: pre;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-ed-gutter {
+		position: absolute;
+		left: 0;
+		top: 0;
+		white-space: pre;
+		overflow-wrap: normal;
+		pointer-events: none;
+		color: var(--t3);
+	}
+	.sf-ed-virt {
+		color: var(--t4);
+	}
+	/* holds open the empty line a trailing line break ends the text on */
+	.sf-ed-eol {
+		display: inline-block;
+		width: 0;
+		height: 1lh;
+		vertical-align: top;
+	}
+	.sf-ed-prompt {
+		color: var(--t3);
+	}
+	.sf-ed-ghost,
+	.sf-ed-ph {
+		color: var(--t4);
+	}
+	.sf-ed-prompt,
+	.sf-ed-ghost,
+	.sf-ed-ph,
+	.sf-ed-preedit {
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* IME composition at the caret: underlined until committed */
+	.sf-ed-preedit {
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+	}
+	.sf-ed-sel {
+		border-radius: 2px;
+		background: var(--accent-tint-strong);
+	}
+	.sf-ed-paste {
+		cursor: pointer;
+	}
+	/* the caret: a 2px beam over the text, never a box in its lines (one would be a place for a line to break),
+	   that kinds/editor.rs centers on its line; as tall as the font's text (`normal` makes 1lh its ascent and
+	   descent), not the line's leading, as a native text view draws it; carets drawn as cells (block, underline)
+	   take the line back with `line-height: inherit`. Under the characters, as a terminal's block cursor; blinks
+	   while focused, dim otherwise */
+	.sf-caret {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: -1;
+		width: 2px;
+		height: 1lh;
+		line-height: normal;
+		pointer-events: none;
+		border-radius: 1px;
+		background: var(--tv-cur, var(--accent));
+		opacity: 0.3;
+	}
+	.sf-editor.focused .sf-caret,
+	.sf-input.focused .sf-caret {
+		opacity: 1;
+		animation: sf-blink 1.06s steps(2) infinite;
+	}
+	.sf-editor.readonly .sf-caret,
+	.sf-input.readonly .sf-caret {
+		visibility: hidden;
+	}
+	.sf-editor.readonly.focused .sf-caret,
+	.sf-input.readonly.focused .sf-caret {
+		visibility: visible;
+	}
+	/* a native selection (kinds/editing.rs) shows as the highlight alone, as in a text field */
+	.sf-editor.selecting .sf-caret,
+	.sf-input.selecting .sf-caret {
+		visibility: hidden;
+	}
+	/* the host's text interaction (UIKit) draws the caret and selection of a hosted field */
+	.sf-editor.hosted .sf-caret,
+	.sf-input.hosted .sf-caret {
+		visibility: hidden;
+		animation: none;
+	}
+	.sf-editor.hosted .sf-ed-sel,
+	.sf-input.hosted .sf-ed-sel {
+		background: none;
+	}
+	/* a picker's search bar shows part of the text in the field's place (kinds/editor.rs `elide`):
+	   those runs are laid out nowhere, and the caret is the bar's */
+	.sf-ed-elided {
+		display: none;
+	}
+	.sf-editor.elides .sf-caret,
+	.sf-input.elides .sf-caret {
+		visibility: hidden;
+		animation: none;
+	}
+}
+@keyframes sf-blink {
+	0%,
+	48% {
+		opacity: 1;
+	}
+	52%,
+	100% {
+		opacity: 0;
+	}
+}
+
+/* vim mode chip, right */
+@scope (.sf-region, .sf-editor, .sf-input, .sf-overlay, .sf-hovercard, .sf-toast) {
+	.sf-ed-mode {
+		display: none;
+		flex: none;
+		align-items: center;
+		height: 18px;
+		margin-top: 1px;
+		padding: 0 7px;
+		border-radius: 999px;
+		font: 500 11px/1 var(--sans);
+		letter-spacing: -0.003em;
+		white-space: nowrap;
+		color: var(--t3);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.sf-ed-mode.on {
+		display: inline-flex;
+	}
+	.sf-input .sf-ed-mode {
+		margin-top: 0;
+	}
+	.sf-ed-mode[data-mode='insert'] {
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+		box-shadow: inset 0 0 0 1px var(--accent-border);
+	}
+
+	/* ---------- input addons (kinds/editor.rs Addons): `variant: "field"` is kit's framed field
+	   (.fld: a 30px well in a hairline ring, the accent ring while focused); inside it a leading
+	   icon, a unit, a clear ×, keycaps; attached to its ring prefix/suffix wells, an eye, buttons
+	   (default: hairline segments; others: an inset sm button) and a ⌃⌄ stepper. `.sf-in-act` parts
+	   are pointer-only buttons. */
+	.sf-input[data-variant='field'],
+	.sf-editor[data-variant='field'] {
+		border-radius: var(--ctl-r);
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		/* the app's quiet field focus: a hairline of accent, no glow */
+		&.focused {
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+		}
+	}
+	.sf-input[data-variant='field'] {
+		height: 30px;
+		gap: 6px;
+		padding: 0 8px 0 10px;
+	}
+	/* in a sans region a field is the app's own (kit's 13px UI face), unless `mono` keeps the
+	   terminal's face for a machine value (a URL, an id) */
+	:where(.sf-sans) :is(.sf-input, .sf-editor)[data-variant='field']:not(.mono) {
+		--sf-lh: 18px;
+		font: 400 13px/18px var(--sans);
+		letter-spacing: -0.003em;
+	}
+	/* a framed field shows its caret only while it has the keys, as kit's does */
+	:is(.sf-input, .sf-editor)[data-variant='field']:not(.focused) .sf-caret {
+		visibility: hidden;
+	}
+	.sf-input,
+	.sf-editor {
+		.sf-in-ic,
+		.sf-in-unit,
+		.sf-in-x,
+		.sf-in-keys,
+		.sf-in-well,
+		.sf-in-end {
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		/* inside the field */
+		.sf-in-ic {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			height: 14px;
+			color: var(--t3);
+			transition: color 0.15s var(--ease);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		&.focused .sf-in-ic {
+			color: var(--t2);
+		}
+		.sf-in-unit {
+			flex: none;
+			font: 12px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--t3);
+		}
+		/* clear: a filled circle with the field's paper for its ×, as a search field's */
+		.sf-in-x {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 16px;
+			height: 16px;
+			padding: 0;
+			border: none;
+			border-radius: 50%;
+			color: var(--bg-4);
+			background: var(--t4);
+			cursor: default;
+			transition:
+				background-color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			.ico {
+				width: 10px;
+				height: 10px;
+				stroke-width: 2.2;
+			}
+			&:hover {
+				background: var(--t3);
+				transition:
+					background-color 0s,
+					transform 0.3s var(--out);
+			}
+			/* a 14px disc: the dip is deeper than a button's so it reads at that size */
+			&:active {
+				transform: scale(0.88);
+				transition: transform 0.1s var(--out);
+			}
+		}
+		&:is(.empty, .readonly) .sf-in-x {
+			display: none;
+		}
+		/* keycaps: how to reach the field, so they leave once it has the keys or text */
+		.sf-in-keys {
+			margin-right: -2px;
+		}
+		&:is(.focused, :not(.empty)) .sf-in-keys {
+			display: none;
+		}
+		/* attached: wells and segments run to the ring */
+		.sf-in-well {
+			flex: none;
+			align-self: stretch;
+			display: flex;
+			align-items: center;
+			padding: 0 10px;
+			font: 12px var(--sans);
+			white-space: nowrap;
+			color: var(--t3);
+			background: var(--fill-2);
+		}
+		.sf-in-pre {
+			margin-left: -8px;
+			box-shadow: inset -1px 0 0 var(--l2);
+		}
+		.sf-in-suf {
+			box-shadow: inset 1px 0 0 var(--l2);
+		}
+		.sf-in-end {
+			flex: none;
+			align-self: stretch;
+			display: flex;
+			align-items: stretch;
+			margin-right: -8px;
+		}
+		.sf-in-seg {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 5px;
+			min-width: 30px;
+			padding: 0 10px;
+			border: none;
+			font: 500 13px/1 var(--sans);
+			letter-spacing: -0.003em;
+			white-space: nowrap;
+			color: var(--t2);
+			background: transparent;
+			box-shadow: inset 1px 0 0 var(--l2);
+			cursor: default;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+			&.only-ic {
+				width: 32px;
+				padding: 0;
+			}
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition-duration: 0s;
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+			&.on {
+				color: var(--t1);
+			}
+			&:is(.disabled, .busy) {
+				opacity: 0.45;
+			}
+			&:is(.disabled, .busy):hover {
+				color: var(--t2);
+				background: transparent;
+			}
+		}
+		.sf-in-end > .sf-in-btn {
+			align-self: center;
+			margin: 0 3px;
+		}
+		.sf-in-end > .sf-in-btn + .sf-in-btn {
+			margin-left: 0;
+		}
+		/* stepper: ⌃ over ⌄ in one segment, each half a target */
+		.sf-in-step {
+			flex: none;
+			display: flex;
+			flex-direction: column;
+			width: 28px;
+			box-shadow: inset 1px 0 0 var(--l2);
+			> .sf-in-stepb {
+				flex: 1;
+				display: grid;
+				place-items: center;
+				min-height: 0;
+				margin-left: 1px;
+				padding: 0;
+				border: none;
+				color: var(--t3);
+				background: transparent;
+				cursor: default;
+				transition:
+					background-color 0.15s var(--ease),
+					color 0.15s var(--ease);
+				&:hover {
+					color: var(--t1);
+					background: var(--fill-2);
+					transition-duration: 0s;
+				}
+				&:active {
+					background: var(--fill-3);
+				}
+			}
+			.ico {
+				width: 12px;
+				height: 12px;
+				stroke-width: 1.8;
+			}
+		}
+		&.readonly .sf-in-step {
+			opacity: 0.45;
+			pointer-events: none;
+		}
+	}
+	/* in the field the attached parts stop a hairline short, so the ring runs around them */
+	.sf-input[data-variant='field'] {
+		.sf-in-pre {
+			margin: 1px 0 1px -9px;
+			border-radius: 7px 0 0 7px;
+		}
+		.sf-in-end {
+			margin: 1px -7px 1px 0;
+		}
+		.sf-in-end > :is(.sf-in-seg, .sf-in-suf):last-child {
+			border-radius: 0 7px 7px 0;
+		}
+		.sf-in-step:last-child {
+			> .sf-in-stepb:first-child {
+				border-radius: 0 7px 0 0;
+			}
+			> .sf-in-stepb:last-child {
+				border-radius: 0 0 7px 0;
+			}
+		}
+	}
+	.sf-editor[data-variant='field'] .sf-in-btn {
+		height: 24px;
+	}
+	/* a secret's dots stand apart, as a password field's */
+	.sf-input.secret:not(.revealed, .empty) .sf-ed-text {
+		letter-spacing: 0.2em;
+	}
+	/* an editor's buttons sit at its bottom right, its segments as quiet rounded icons */
+	.sf-editor > .sf-in-end {
+		align-self: flex-end;
+		align-items: center;
+		gap: 2px;
+		margin: 0 -4px -2px 0;
+		.sf-in-seg {
+			height: 24px;
+			min-width: 24px;
+			padding: 0 8px;
+			border-radius: var(--r-chip);
+			box-shadow: none;
+			&.only-ic {
+				width: 24px;
+				padding: 0;
+			}
+		}
+		> .sf-in-btn {
+			margin: 0;
+		}
+	}
+
+	/* ---------- the composer drawing its Markdown (.markdown, not kit's prose .md; kinds/editor/markdown.rs): every source byte stays
+	   in the text; syntax away from the caret hides, near it shows dim; a quote's `>` keeps its width and draws
+	   as a bar, a bullet draws as a dot in a widened column */
+	.sf-editor.markdown .md-hide {
+		display: none;
+	}
+	.sf-editor.markdown .md-syn {
+		font-weight: 400;
+		font-style: normal;
+		color: var(--t4);
+	}
+	.sf-editor.markdown .md-b {
+		font-weight: 650;
+	}
+	.sf-editor.markdown .md-i {
+		font-style: italic;
+	}
+	.sf-editor.markdown .md-s {
+		text-decoration: line-through;
+		color: var(--t3);
+	}
+	.sf-editor.markdown :is(.md-code, .md-pre) {
+		font-family: var(--tv-font, var(--mono));
+		font-size: 0.9em;
+		color: var(--omp-mdCode, var(--t1));
+		border-radius: 3px;
+		background: var(--fill-2);
+	}
+	.sf-editor.markdown .md-pre {
+		color: var(--omp-mdCodeBlock, var(--t2));
+	}
+	.sf-editor.markdown .md-fence {
+		font-family: var(--tv-font, var(--mono));
+		font-size: 0.9em;
+		color: var(--t4);
+	}
+	/* its ink and underline color: surface.css, as a rendered link's */
+	.sf-editor.markdown .md-link {
+		text-decoration-line: underline;
+	}
+	.sf-editor.markdown :is(.md-h1, .md-h2, .md-h3, .md-h4) {
+		font-weight: 650;
+		letter-spacing: -0.012em;
+		line-height: 1.3;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	.sf-editor.markdown .md-h1 {
+		font-size: 1.5em;
+	}
+	.sf-editor.markdown .md-h2 {
+		font-size: 1.3em;
+	}
+	.sf-editor.markdown .md-h3 {
+		font-size: 1.12em;
+	}
+	.sf-editor.markdown .md-quote {
+		color: var(--omp-mdQuote, var(--t2));
+	}
+	.sf-editor.markdown .md-bar {
+		color: transparent;
+		box-shadow: inset 2px 0 0 var(--omp-mdQuoteBorder, var(--l3));
+	}
+	/* a bullet's column, and the blank under it on its item's later lines: its text starts where the
+	   transcript's list text does, the dot (or the `-` shown at the caret) centered before it */
+	.sf-editor.markdown .md-indent {
+		padding: 0 0.45em;
+	}
+	/* list markers in the Markdown editor's quiet grays (theme-rbc doc.css `li::marker`), not the
+	   theme's list color: the dot `--t4`, numbers and task boxes `--t3` */
+	.sf-editor.markdown .md-bullet {
+		color: transparent;
+		background: radial-gradient(circle at 50% 55%, var(--t4) 0 2.5px, transparent 3px);
+	}
+	.sf-editor.markdown :is(.md-num, .md-task) {
+		color: var(--t3);
+	}
+	.sf-editor.markdown .md-done {
+		text-decoration: line-through;
+		color: var(--t3);
+	}
+	.sf-editor.markdown .md-rule {
+		color: transparent;
+		background: linear-gradient(
+			transparent calc(50% - 0.5px),
+			var(--omp-mdHr, var(--l3)) 0 calc(50% + 0.5px),
+			transparent 0
+		);
+	}
+	.sf-editor.markdown .sf-ed-math {
+		cursor: text;
+		user-select: none;
+		-webkit-user-select: none;
+		svg {
+			display: inline-block;
+			font-size: 1.18em;
+			overflow: visible;
+		}
+		&.display {
+			display: inline-flex;
+			justify-content: center;
+			width: 100%;
+			padding: 4px 0;
+			svg {
+				display: block;
+			}
+		}
+	}
+	.sf-editor.markdown .md-math-err {
+		color: var(--bad-ink);
+	}
+
+	/* omp's yield-queue prefix (`->`, `=>`) once omp recognizes it: the queued pill's corner-down-right
+	   arrow over the prefix's two characters, which stay (transparent) so offsets and the caret hold
+	   (editor.rs queue_prefix). The glyph is drawn as an SVG background (an `::after` content or a mask
+	   would move the text or land on the wrong containing block) */
+	.sf-ed-text .sf-ed-queue {
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 15px 15px;
+		background-image: light-dark(
+			url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6c74' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M15 10l5 5-5 5'/><path d='M4 4v7a4 4 0 0 0 4 4h12'/></svg>"),
+			url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a92' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M15 10l5 5-5 5'/><path d='M4 4v7a4 4 0 0 0 4 4h12'/></svg>")
+		);
+		color: transparent;
+		& * {
+			color: transparent;
+		}
+	}
+
+	/* ---------- status strip (kit status bar look) */
+	.sf-status {
+		display: flex;
+		align-items: center;
+		flex: none;
+		min-width: 0;
+		height: 24px;
+		padding: 0 6px;
+		overflow: hidden;
+		white-space: nowrap;
+		font-size: 12px;
+		color: var(--t3);
+		background: var(--bg-2);
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-status.transparent {
+		background: none;
+	}
+	.sf-st-row {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+	}
+	.sf-st-l,
+	.sf-st-r {
+		flex: none;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+	}
+	.sf-st-r {
+		margin-left: auto;
+		justify-content: flex-end;
+	}
+	.sf-seg {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		min-width: 0;
+		height: 20px;
+		padding: 0 6px;
+		border-radius: 5px;
+		color: var(--t3);
+		white-space: nowrap;
+		transition:
+			background 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.sf-seg.sf-act:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+		transition-duration: 0s;
+	}
+	.sf-seg.sf-act:active {
+		background: var(--fill-3);
+	}
+	/* a dropped segment stays measured at its natural width, out of flow and
+	   unseen (the row above holds it): the strip's fit and the composer bar's
+	   (chrome.rs, bar.rs) read it without laying every segment out again */
+	.sf-seg.sf-drop {
+		position: absolute !important;
+		width: max-content;
+		visibility: hidden;
+	}
+	.sf-seg.shrinks {
+		flex: 0 1 auto;
+		overflow: hidden;
+	}
+	/* a side gives up width only when it holds a shrinking segment */
+	.sf-st-l.shrinks,
+	.sf-st-r.shrinks {
+		flex: 0 1 auto;
+	}
+	.sf-seg-ic {
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+	}
+	.sf-seg-ic .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-seg[data-tone] .sf-seg-ic {
+		color: var(--tc);
+	}
+	.sf-seg[data-tone='neutral'] .sf-seg-ic {
+		color: inherit;
+	}
+	.sf-seg-t {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: pre;
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-seg-k {
+		display: inline-flex;
+		align-items: center;
+	}
+	.sf-seg-k .sf-meter {
+		gap: 0;
+	}
+	.sf-seg[data-tone] .sf-seg-t {
+		color: var(--t2);
+	}
+
+	/* ---------- toast: kit's toast layer shows it; the node itself is empty */
+	.sf-toast {
+		display: none;
+	}
+
+	/* ---------- overlays: glass in the layer region */
+	.sf-overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 12px;
+		pointer-events: none;
+	}
+	.sf-overlay.at-center {
+		justify-content: center;
+	}
+	.sf-overlay.at-top {
+		justify-content: flex-start;
+		padding-top: 40px;
+	}
+	.sf-overlay.at-bottom {
+		justify-content: flex-end;
+		padding-bottom: 16px;
+	}
+	.sf-ov-dim {
+		position: absolute;
+		inset: 0;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		pointer-events: auto;
+		animation: sf-fade 0.2s var(--out);
+	}
+	/* the card: the app's popover glass, as pickers and the kit ⌘K palette */
+	.sf-ov-card {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		max-height: 100%;
+		width: 480px;
+		max-width: 100%;
+		border-radius: 12px;
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		/* knows what it floats over (:-aiden-backdrop-busy / -dark), for a host's adaptive shadow */
+		-aiden-backdrop-sense: auto;
+		color: var(--tv-fg, var(--t1));
+		pointer-events: auto;
+		transform-origin: 50% 0;
+		animation: sf-pop 0.22s var(--out);
+	}
+	/* a modal card (over a dim) is the app's modal glass instead; `:where` keeps a chat style's
+	   own frame ahead of it */
+	:where(.sf-overlay.modal) > .sf-ov-card {
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+	}
+	[data-theme='dark'] .sf-ov-card {
+		box-shadow: var(--pop-shadow);
+	}
+	/* and the modal's shadow, one step up the same ladder; after the twin above and no heavier than
+	   it, so a chat style's own frame still comes first */
+	:where(.sf-overlay.modal) > .sf-ov-card {
+		box-shadow: var(--modal-shadow);
+	}
+	[data-theme='dark'] :where(.sf-overlay.modal) > .sf-ov-card {
+		box-shadow: var(--modal-shadow);
+	}
+	/* the card's 1px frame ring, unpainted: the glass lights its own edge; a chat style whose card is
+	   solid paints a hairline in it */
+	.sf-ov-card::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 1px;
+		pointer-events: none;
+		z-index: 20;
+		-webkit-mask:
+			linear-gradient(#000 0 0) content-box,
+			linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+	}
+	.sf-overlay.sz-sm .sf-ov-card {
+		width: 320px;
+	}
+	.sf-overlay.sz-md .sf-ov-card {
+		width: 480px;
+	}
+	.sf-overlay.sz-lg .sf-ov-card {
+		width: 720px;
+	}
+	.sf-overlay.sz-full {
+		padding: 8px;
+	}
+	.sf-overlay.sz-full .sf-ov-card {
+		flex: 1;
+		align-self: stretch;
+		width: auto;
+		border-radius: var(--r-panel);
+	}
+	/* node and caret anchors: fit sets left/top (and a max-height when short of room) */
+	.sf-overlay.at-node .sf-ov-card,
+	.sf-overlay.at-caret .sf-ov-card {
+		position: absolute;
+		left: 0;
+		top: 0;
+		transform-origin: 0 0;
+	}
+	/* a completion opens under the caret as it is typed: what the keyboard starts never animates */
+	.sf-overlay.at-caret .sf-ov-card {
+		animation: none;
+	}
+	.sf-ov-card.above {
+		transform-origin: 0 100%;
+	}
+	/* lost anchors hide their card; so does a pane's or the window's unfocus a completion's (it serves
+	   the editor being typed in; the phone's strip and mention bar stay docked above the folded
+	   composer) */
+	.sf-ov-card.lost,
+	.sf-unfocused .sf-overlay.at-caret:not(.ph-strip) .sf-ov-card,
+	.sf-blurred .sf-overlay.at-caret:not(.ph-strip) .sf-ov-card,
+	.sf-unfocused .sf-picker.pk-inline:not(.ph):not(.pk-tap) :is(.pk-sheet, .pk-sbar),
+	.sf-blurred .sf-picker.pk-inline:not(.ph):not(.pk-tap) :is(.pk-sheet, .pk-sbar) {
+		visibility: hidden;
+	}
+	.sf-ov-head {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 40px;
+		padding: 0 14px;
+		overflow: hidden;
+		white-space: nowrap;
+		font: 550 13px/1.3 var(--sans);
+		letter-spacing: -0.01em;
+		color: var(--t1);
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	/* the body scrolls inside the card's corners: its content and scrollbar clear the curve; its text
+	   selects like the transcript's (the layer sits outside .sf-main, which opts the transcript in) */
+	.sf-ov-body {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 6px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		border-bottom-left-radius: inherit;
+		border-bottom-right-radius: inherit;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-ov-card.nohead .sf-ov-body {
+		border-top-left-radius: inherit;
+		border-top-right-radius: inherit;
+	}
+	.sf-overlay.at-caret .sf-ov-body,
+	.sf-overlay.at-node .sf-ov-body {
+		padding: 4px;
+	}
+	/* In a growing host the body scrolls its children rather than shrinking
+	   them to the *current* viewport: their boxes measure the next viewport. */
+	.sf-compact .sf-overlay:not(.sz-full, .at-side, .ph) .sf-ov-body > * {
+		flex-shrink: 0;
+	}
+	/* ---------- docked overlays (`side`, kinds/overlay.rs): full-height sheets on the right or left,
+	   a drawer along the bottom with a grabber; `inset` floats them 8px off the edges as rounded
+	   glass. `--ov-size` is the sheet's width or the drawer's height: the size class's, or the
+	   fraction of the layer the card sets on itself */
+	.sf-overlay.at-side {
+		--ov-size: 400px;
+		flex-direction: row;
+		align-items: stretch;
+		padding: 0;
+		overflow: hidden;
+		&.sz-sm {
+			--ov-size: 320px;
+		}
+		&.sz-lg {
+			--ov-size: 560px;
+		}
+		&.side-left {
+			justify-content: flex-start;
+		}
+		&.side-right {
+			justify-content: flex-end;
+		}
+		&.side-bottom {
+			--ov-size: 50%;
+			flex-direction: column;
+			justify-content: flex-end;
+			&.sz-sm {
+				--ov-size: 33%;
+			}
+			&.sz-lg {
+				--ov-size: 75%;
+			}
+		}
+		&.inset {
+			padding: 8px;
+		}
+		> .sf-ov-card {
+			flex: none;
+			width: var(--ov-size);
+			max-width: 100%;
+			max-height: 100%;
+			border-radius: 0;
+		}
+		/* the drawer's height is its flex basis (a definite size its body scrolls in, as a full
+		   sheet's `flex: 1` is), not `height`, which left its rows overflowing a short drawer */
+		&.side-bottom > .sf-ov-card {
+			flex-grow: 0;
+			flex-shrink: 0;
+			flex-basis: var(--ov-size);
+			width: auto;
+			min-height: 0;
+			padding-top: 10px;
+			border-radius: var(--r-panel) var(--r-panel) 0 0;
+		}
+		/* the grabber: says the drawer came up from the edge */
+		&.side-bottom > .sf-ov-card::before {
+			content: '';
+			position: absolute;
+			top: 6px;
+			left: 50%;
+			width: 36px;
+			height: 5px;
+			margin-left: -18px;
+			border-radius: 999px;
+			background: var(--fill-4);
+			pointer-events: none;
+			z-index: 21;
+		}
+		&.side-bottom .sf-ov-head {
+			min-height: 44px;
+		}
+		&.inset > .sf-ov-card {
+			border-radius: var(--r-panel);
+		}
+		/* flush: a hairline on the open edge and a soft shadow cast over the content */
+		&:not(.inset) {
+			&.side-right > .sf-ov-card {
+				box-shadow:
+					-1px 0 0 var(--l2),
+					-20px 0 56px -18px rgba(0, 0, 0, 0.16);
+			}
+			&.side-left > .sf-ov-card {
+				box-shadow:
+					1px 0 0 var(--l2),
+					20px 0 56px -18px rgba(0, 0, 0, 0.16);
+			}
+			&.side-bottom > .sf-ov-card {
+				box-shadow:
+					0 -1px 0 var(--l2),
+					0 -20px 56px -18px rgba(0, 0, 0, 0.16);
+			}
+			&:is(.side-left, .side-right) > .sf-ov-card::after {
+				content: none;
+			}
+			[data-theme='dark'] & {
+				&.side-right > .sf-ov-card {
+					box-shadow:
+						-1px 0 0 var(--l2),
+						-24px 0 72px -24px rgba(0, 0, 0, 0.72);
+				}
+				&.side-left > .sf-ov-card {
+					box-shadow:
+						1px 0 0 var(--l2),
+						24px 0 72px -24px rgba(0, 0, 0, 0.72);
+				}
+				&.side-bottom > .sf-ov-card {
+					box-shadow:
+						0 -1px 0 var(--l2),
+						0 -24px 72px -24px rgba(0, 0, 0, 0.72);
+				}
+			}
+		}
+	}
+	/* docked cards slide in from their edge (zero specificity past the card's own class, so any
+	   rule that names the card outranks them) */
+	:where(.sf-overlay.at-side.side-right) > .sf-ov-card {
+		animation: sf-sheet-r 0.32s var(--out);
+	}
+	:where(.sf-overlay.at-side.side-left) > .sf-ov-card {
+		animation: sf-sheet-l 0.32s var(--out);
+	}
+	:where(.sf-overlay.at-side.side-bottom) > .sf-ov-card {
+		animation: sf-sheet-b 0.32s var(--out);
+	}
+	:where(.sf-overlay.at-side.inset.side-right) > .sf-ov-card {
+		animation-name: sf-sheet-ri;
+	}
+	:where(.sf-overlay.at-side.inset.side-left) > .sf-ov-card {
+		animation-name: sf-sheet-li;
+	}
+	:where(.sf-overlay.at-side.inset.side-bottom) > .sf-ov-card {
+		animation-name: sf-sheet-bi;
+	}
+}
+@keyframes sf-sheet-r {
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes sf-sheet-l {
+	from {
+		transform: translateX(-100%);
+	}
+}
+
+@keyframes sf-sheet-b {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes sf-sheet-ri {
+	from {
+		transform: translateX(100%) translateX(8px);
+	}
+}
+
+@keyframes sf-sheet-li {
+	from {
+		transform: translateX(-100%) translateX(-8px);
+	}
+}
+
+@keyframes sf-sheet-bi {
+	from {
+		transform: translateY(100%) translateY(8px);
+	}
+}
+
+/* ---------- hover cards (the `hovercard` prop, hovercard.rs): a small glass card beside its node
+   while the pointer rests there; the view sets left/top (and a max-height when short of room) */
+@scope (.sf-region, .sf-editor, .sf-input, .sf-overlay, .sf-hovercard, .sf-toast) {
+	.sf-hovercard {
+		position: absolute;
+		left: 0;
+		top: 0;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		box-sizing: border-box;
+		width: 420px;
+		max-width: calc(100% - 16px);
+		--hc-y: 10px;
+		--hc-x: 12px;
+		padding: var(--hc-y) var(--hc-x);
+		overflow: hidden;
+		border-radius: 10px;
+		/* the popovers' glass (.sf-ov-card above) */
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		color: var(--tv-fg, var(--t1));
+		font: 12px/1.35 var(--sans);
+		pointer-events: auto;
+		transform-origin: 0 0;
+		animation: sf-pop 0.16s var(--out);
+		&.above {
+			transform-origin: 0 100%;
+		}
+		&.unplaced {
+			visibility: hidden;
+		}
+		/* an `md` root: a read-only preview, a reading measure wide; the pointer
+		   passes through to the hosts it covers (a list of agent rows) */
+		&.prose {
+			width: 640px;
+			pointer-events: none;
+		}
+		/* a link's picture: as large as it reads on the glass; the pointer passes through, so moving
+		   along links switches pictures */
+		&.sf-picture {
+			width: auto;
+			max-width: min(720px, calc(100% - 16px));
+			padding: 6px;
+			pointer-events: none;
+			> .md {
+				line-height: 0;
+			}
+			.md-img-frame {
+				max-height: min(60vh, 540px);
+			}
+		}
+		/* a link's file: its lines under a head naming it (files.rs); the pointer passes through, as
+		   over a picture */
+		&.sf-peek {
+			width: min(560px, calc(100% - 16px));
+			gap: 6px;
+			padding: 8px 4px 6px;
+			pointer-events: none;
+		}
+		/* a commit chip's commit (hovercard.rs): its hash, author and age over its subject and
+		   diffstat; the pointer passes through, as over a file */
+		&.sf-commit {
+			width: auto;
+			max-width: min(420px, calc(100% - 16px));
+			gap: 4px;
+			pointer-events: none;
+		}
+	}
+	.sf-commit-head {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		color: var(--t3);
+		> .ico {
+			flex: none;
+			width: 13px;
+			height: 13px;
+		}
+		> .sha {
+			flex: none;
+			font:
+				12px/16px var(--tv-font, var(--mono)),
+				'Ioskeley Mono Term',
+				monospace;
+			color: var(--t1);
+		}
+		> .meta {
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+	.sf-commit-subject {
+		color: var(--t1);
+		font-weight: 550;
+		overflow-wrap: anywhere;
+	}
+	.sf-commit-stat {
+		display: flex;
+		gap: 8px;
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+		> .add {
+			color: var(--ok-ink);
+		}
+		> .del {
+			color: var(--bad-ink);
+		}
+	}
+	.sf-peek-head {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		padding: 0 6px;
+		font: 12px/16px var(--sans);
+		> .sf-file-ic {
+			flex: none;
+			width: 13px;
+			height: 13px;
+			margin: 0;
+		}
+		> .sf-peek-path {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			-aiden-ellipsis-at: path;
+			color: var(--t1);
+			font-weight: 550;
+			> :is(.dir, .ln) {
+				color: var(--t3);
+				font-weight: 400;
+			}
+		}
+	}
+	.sf-peek-code {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		font:
+			12px/18px var(--tv-font, var(--mono)),
+			'Ioskeley Mono Term',
+			monospace;
+		tab-size: var(--sf-tab);
+		color: var(--t1);
+		> .sf-peek-ln {
+			display: flex;
+			gap: 10px;
+			padding: 0 6px;
+			border-radius: 4px;
+			&.on {
+				background: var(--fill-2);
+			}
+			> .no {
+				flex: none;
+				min-width: 3ch;
+				text-align: right;
+				color: var(--t4);
+			}
+			> .tx {
+				flex: 1;
+				min-width: 0;
+				overflow: hidden;
+				white-space: pre;
+				text-overflow: ellipsis;
+			}
+		}
+	}
+	[data-theme='dark'] .sf-hovercard {
+		box-shadow: var(--pop-shadow);
+	}
+}
+/* a card arrives as its glass forms (from `none`, `glass()` ramps from 0% formed; a solid face
+   from clear) and its shadow builds, never fading the material; its content fades in over the
+   first part of that, from a first frame that already shows it. What the keyboard starts (a
+   completion at the caret) takes no fade */
+@keyframes sf-pop {
+	from {
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+		transform: scale(0.97) translateY(-3px);
+	}
+}
+
+@scope (.sf-region, .sf-editor, .sf-input, .sf-overlay, .sf-hovercard, .sf-toast) {
+	:where(.sf-overlay:not(.at-caret) > .sf-ov-card, .sf-hovercard) > * {
+		animation: sf-face 0.1s var(--out) backwards;
+	}
+}
+@keyframes sf-face {
+	from {
+		opacity: 0.4;
+	}
+}
+
+@keyframes sf-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ---------- a hidden pane, or a pane not typed in: a steady caret */
+@scope (.sf-region, .sf-editor, .sf-input, .sf-overlay, .sf-hovercard, .sf-toast) {
+	.sf-paused .sf-editor.focused .sf-caret,
+	.sf-paused .sf-input.focused .sf-caret,
+	.sf-unfocused .sf-editor.focused .sf-caret,
+	.sf-unfocused .sf-input.focused .sf-caret,
+	.sf-blurred .sf-editor.focused .sf-caret,
+	.sf-blurred .sf-input.focused .sf-caret {
+		animation: none;
+	}
+}

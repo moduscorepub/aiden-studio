@@ -1,0 +1,15 @@
+{
+   "en": {
+      "description": "Aiden, the terminal, in the browser."
+   },
+   "fr": {
+      "connecting": "Connexion…",
+      "ternFailed": "Impossible de démarrer Aiden : {error}",
+      "ternStopped": "Aiden s’est arrêté après une erreur : {error}\nRechargez la page pour le redémarrer.",
+      "stencilFailed": "Impossible de démarrer Aiden : {error}",
+      "gpuDisabled": "Ce navigateur ne prend pas en charge WebGPU, ou celui-ci est désactivé.",
+      "gpuInsecure": "WebGPU fonctionne uniquement en HTTPS ou sur localhost. {origin} ne remplit aucune de ces conditions.\nServez Aiden en HTTPS (par exemple avec `tailscale serve`) ou ouvrez-le sur localhost.",
+      "openAddress": "Ouvrez l’adresse affichée par `aiden web serve` (elle contient ?token=…).",
+      "description": "Aiden, le terminal dans votre navigateur."
+   }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "aiden-color"
+description = "The color library: 8-bit and float sRGB color types, typed CSS Color 4 spaces, the sRGB transfer curve, and the CSS, X11/kitty and xcolor notations."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+bytemuck.workspace = true
+cssparser.workspace = true
+aiden-math.workspace = true
+
+[lints]
+workspace = true

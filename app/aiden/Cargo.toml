@@ -1,0 +1,274 @@
+[package]
+name = "aiden"
+description = "Aiden Studio: RBC sovereign GPU-native multi-persona workstation (Aiden Code, Aiden Workbench, Aiden Desk, Aiden Governance, Aiden Companion)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+[[bin]]
+name = "aiden"
+path = "src/main.rs"
+
+[dependencies]
+aiden-xml.workspace = true
+aiden-hash.workspace = true
+aiden-av.workspace = true
+flume.workspace = true
+# The devtools (`devtools` in the keymap) and the FPS meter (`devtools`
+# feature); on the web the crate is the FPS meter alone.
+aiden-devtools = { workspace = true, optional = true }
+# The daemon protocol: its messages (`src/pb.rs`, generated from
+# `proto/*.proto`) and their payloads as slices of the frame they came in.
+bytes.workspace = true
+prost.workspace = true
+dunce.workspace = true
+# Canvas blocks: the canvas editor's view and page points.
+jiff.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2.workspace = true
+# The power-off's filter params (`aiden_effects::screen::FilterTransition`).
+smallvec.workspace = true
+aiden-archive.workspace = true
+aiden-ast.workspace = true
+aiden-board.workspace = true
+# Canvas blocks: the document records the host's canvas hub sequences and
+# stores.
+aiden-canvas.workspace = true
+aiden-code.workspace = true
+aiden-vim.workspace = true
+aiden-color.workspace = true
+# Structured data files: the key paths a block opened beside is revealed at.
+aiden-data.workspace = true
+aiden-diff.workspace = true
+aiden-disasm.workspace = true
+aiden-editor.workspace = true
+# Native effects in its sheets and views (the `aiden_effects::Effects` plugin).
+aiden-effects.workspace = true
+# SQLite blocks: table encodings and Browse Data's clipboard parsing.
+encoding_rs.workspace = true
+regex.workspace = true
+# The in-app scanner: "Connect from mobile" codes in the camera's frames.
+rqrr.workspace = true
+aiden-encoding.workspace = true
+aiden-files.workspace = true
+aiden-filetype.workspace = true
+# Git blocks: the repository model, views' state and AI help on every target;
+# the engine (it runs the `git` executable) on process targets.
+aiden-git.workspace = true
+aiden-icons.workspace = true
+aiden-image.workspace = true
+aiden-diagram-view.workspace = true
+aiden-highlight.workspace = true
+aiden-i18n = { workspace = true, features = ["serde"] }
+aiden-kit = { workspace = true, features = ["serde"] }
+aiden-markdown-view.workspace = true
+aiden-math = { workspace = true, features = ["serde"] }
+aiden-media.workspace = true
+aiden-path.workspace = true
+aiden-platform = { workspace = true, features = ["associations", "audio", "camera", "locale", "tray"] }
+aiden-lens.workspace = true
+aiden-lsp.workspace = true
+aiden-markdown.workspace = true
+aiden-macros.workspace = true
+# Model fences in markdown views (the `aiden_model::Models` plugin).
+aiden-model.workspace = true
+# Notebook blocks: the nbformat model, outputs and kernel requests on every
+# target; the Python kernel (it runs a `python` executable) on process
+# targets.
+aiden-notebook.workspace = true
+aiden-extensions.workspace = true
+aiden-procs.workspace = true
+# The prompt bar's segments (the catalog everywhere; the engine runs next to
+# the pseudoterminals).
+aiden-prompt.workspace = true
+# Screen blocks: the screen sharing protocol and the viewer's mirror (every
+# target); the daemon hosts sessions where the platform can capture.
+aiden-screen.workspace = true
+# SQLite blocks: the engine's data types and settings on every target; the
+# engine itself (bundled SQLite on a worker thread, data files as tables) on
+# process targets.
+aiden-db.workspace = true
+# Companion, the assistant: her window types everywhere; her omp agent, memory and
+# heartbeat engine where processes run.
+aiden-companion.workspace = true
+aiden-surface.workspace = true
+aiden-os.workspace = true
+aiden-term.workspace = true
+aiden-termview.workspace = true
+aiden-studio-icons.workspace = true
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+aiden-time.workspace = true
+aiden-trace.workspace = true
+aiden-secrets.workspace = true
+aiden-settings.workspace = true
+aiden-spelling.workspace = true
+aiden-theme-rbc.workspace = true
+# Screenshots (`aiden_ui::screenshot`): the window's and plot exports.
+aiden-ui = { workspace = true, features = ["capture"] }
+aiden-ui-loaders.workspace = true
+aiden-vcs.workspace = true
+aiden-webview.workspace = true
+aiden-window = { workspace = true, features = ["associations", "system", "webview"] }
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+# The process profiler (`profiling`): Rust symbols in sampled stacks.
+rustc-demangle.workspace = true
+web-time.workspace = true
+yaml-rust.workspace = true
+xutf.workspace = true
+
+# Programs, sockets and the network: a browser tab has none of them (its
+# panes live in the daemon `aiden web serve` fronts).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+getrandom.workspace = true
+# Sealed push and activity text (`sealed`): hosts seal for phones, phones
+# seal their answers.
+aes-gcm.workspace = true
+libc.workspace = true
+# The environment panes start from (a fresh login's) and the user's omp
+# (Companion, git AI help).
+aiden-login.workspace = true
+# Plugins' window half: Luau handlers on the UI thread (`plugins::window`).
+mlua.workspace = true
+# The `db` capability: read-only, bounded reads of a pane's SQLite files
+# (`caps::io`), the same build aiden-db links.
+rusqlite.workspace = true
+# World commands, shots, `aiden ctl` and the control endpoint (`view::world`).
+aiden-harness.workspace = true
+# The file hub: hot-exit journals (deflate).
+miniz_oxide.workspace = true
+# Pane recordings (the daemon's `server::cast`), crash reports (`crash`):
+# gzipped; ABKit's `.tar.gz` builds (`managed::unpack`) too.
+flate2.workspace = true
+# The global allocator (`main.rs`; `lib.rs` on Android).
+mimalloc.workspace = true
+noq.workspace = true
+rustls.workspace = true
+aiden-net.workspace = true
+aiden-sshkey.workspace = true
+tokio.workspace = true
+# Remote links: what a host sends a client, compressed (`remote::proto`).
+zstd.workspace = true
+# The daemon's state file: its chunks' identity and its saves' checksums.
+xxhash-rust.workspace = true
+# Signing in to the Aiden account (`account`),
+# and notebook outputs' `http(s)` images (a browser tab fetches its own).
+ureq.workspace = true
+# ureq agents whose name lookups start their threads there (`aiden_thread::ureq`).
+aiden-thread = { workspace = true, features = ["ureq"] }
+
+# Desktop windows only.
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+# The serving side of the transport: host key files, policies, publishing.
+aiden-net = { workspace = true, features = ["server"] }
+toml.workspace = true
+# "Connect from mobile": the pairing link as a QR code.
+qrcodegen.workspace = true
+# Updates made from the build installed and a patch (`update::tree`).
+aiden-hpatch.workspace = true
+# Signed build manifests (`signed`): RSA signatures by Aiden's release key.
+rsa.workspace = true
+aiden-acp.workspace = true
+aiden-acpchat.workspace = true
+# `aiden ask`: a `?` line at the prompt, answered by omp in the pane.
+aiden-ask.workspace = true
+# `aiden docs`: the book, built in.
+aiden-docs.workspace = true
+# Send to cloud's machines: the E2B API client (`cloud::provider`).
+aiden-compute.workspace = true
+# ABKit's builds: `.tar.gz` entries, and `.zip` (Windows) through
+# `aiden-archive`.
+tar.workspace = true
+sysinfo.workspace = true
+# The browser bridge's WebSocket handshake (`daemon::web::ws`).
+sha1.workspace = true
+
+# tempfile:
+# the launch record's atomic rewrite (`launch_guard`), and on macOS a private,
+# short-lived editor for `crontab -e` when the user opts into a boot-time host.
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
+tempfile.workspace = true
+
+# mimalloc's options: its heap tagged as app memory, not IOAccelerator (`main.rs`).
+[target.'cfg(target_vendor = "apple")'.dependencies]
+libmimalloc-sys.workspace = true
+
+# The session daemon's named pipe, its DACL and user checks on Windows;
+# `remote doctor --host`'s UDP table.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+	"Win32_NetworkManagement_IpHelper",
+	"Win32_Networking_WinSock",
+] }
+
+# The web client: the daemon's WebSocket and the page's timers.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = [
+	"ReferrerPolicy",
+	"Request",
+	"RequestCredentials",
+	"RequestInit",
+	"RequestRedirect",
+] }
+
+# The Windows executable's icon resource. A host-side dependency: Cargo
+# matches build dependencies' `cfg` against the host, so it can't be limited
+# to Windows targets without losing cross-compiled (cargo-xwin) builds;
+# `build.rs` does nothing for other targets.
+[build-dependencies]
+embed-resource.workspace = true
+# The daemon protocol's messages from `proto/*.proto`: protox compiles the
+# schema in pure Rust (no `protoc`), prost-build writes the Rust.
+prost-build.workspace = true
+protox.workspace = true
+# The target-class aliases (`wasm`, `native`, `hosts`, `desktop`).
+aiden-cfg.workspace = true
+
+[features]
+default = ["cloud", "devtools", "workplane"]
+# The developer tools (⌥⌘I, palette: Toggle developer tools) and the FPS meter
+# (palette: Debug: Show FPS). On in dev builds and in what CI ships
+# (tools/build/package-aiden.sh and tools/ios/testflight.sh name it beside
+# `--no-default-features`); a shipping build leaves it out to drop them.
+devtools = ["dep:aiden-devtools"]
+# Send to cloud, Bring back from cloud and cloud environments in the palette,
+# tab menu and Settings › Hosts › Cloud (`cfg(cloud)`, build.rs). On in dev
+# builds, off in what CI ships: tools/build/package-aiden.sh builds the `ci`
+# profile with `--no-default-features`, hiding them until they're released.
+cloud = []
+# The Workplane, a plane of agents: New Workplane in the palette and its row
+# in Settings › Keyboard (`cfg(workplane)`, build.rs). On in dev builds, off
+# in what CI ships, as `cloud` is, until it's released. The web client never
+# offers it: its build turns every default feature on (build.rs).
+workplane = []
+# Luau's native code generator for plugins: release builds turn it on
+# (tools/build/package-aiden.sh, the justfile's `aiden_release`); dev builds
+# interpret plugins and skip compiling it.
+luau-jit = ["aiden-extensions/luau-jit"]
+
+[dev-dependencies]
+aiden-checkout.workspace = true
+tempfile.workspace = true
+
+# A Aiden relay on loopback for the remoting tests
+# (`aiden_net::testing::relay::LoopbackRelay`).
+[target.'cfg(unix)'.dev-dependencies]
+aiden-net = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
+
+# One test binary for every file in tests/ (it.rs): see its docs.
+[[test]]
+name = "it"
+path = "tests/it.rs"

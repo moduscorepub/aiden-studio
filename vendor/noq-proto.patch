@@ -1,0 +1,66 @@
+Stencil's patch on noq-proto 1.4.0 (crates.io), vendored as vendor/noq-proto.
+
+BBRv3 marks a connection app-limited only when an ACK arrives while the sender
+has nothing to send, and its `else if` skipped that on the ACK that clears the
+previous mark. On a trickling connection (keep-alives, keystrokes) every other
+ACK left the next packets unmarked, so their tiny delivery rates counted as the
+path's: Startup ended at the trickle's rate, max_bw became it, and the window
+sank to four packets, pacing a later bulk transfer at a fraction of a megabit.
+Mark the sender again in the same ACK. Drop it once upstream does.
+
+A passive migration keeps the replaced path data to restore if the new address
+fails validation; one cloned from a path with an MTU probe in flight keeps that
+probe as in flight, while its ACK or loss reaches the data that replaced it.
+Restored, it waited on a probe no longer among the sent packets, and draining
+the abandoned path then took the probe from them unchecked: an `unwrap` on
+`None` in `handle_lost_packets`, crashing `tern-remote`. The restored data now
+counts such a probe lost. Drop it once upstream does.
+
+Reapply on a fresh copy of a newer noq-proto:
+`patch -p1 -d vendor/noq-proto < vendor/noq-proto.patch`.
+
+--- a/src/congestion/bbr3/mod.rs
++++ b/src/congestion/bbr3/mod.rs
+@@ -1740,7 +1740,13 @@
+         if largest_packet_num_acked.is_some() {
+             if self.app_limited != 0 && self.delivered > self.app_limited {
+                 self.app_limited = 0;
+-            } else if app_limited {
++            }
++            // stencil patch: a sender still out of data is marked again by the ACK that ends
++            // its last app-limited stretch. Upstream's `else if` skipped that, so every other
++            // ACK of a trickling connection (keep-alives, keystrokes) left the next packets
++            // unmarked: their tiny delivery rates ended Startup and became max_bw, and the
++            // window sank to four packets with pacing at the trickle's rate.
++            if app_limited {
+                 self.app_limited = Ord::max(self.delivered + self.inflight, 1);
+             }
+             let round_count = self.round_count;
+--- a/src/connection/mod.rs
++++ b/src/connection/mod.rs
+@@ -2586,7 +2586,24 @@
+                             );
+                             debug!("path migration validation failed");
+                             path.data.reset_on_path_challenges();
+-                            if let Some((_, prev)) = path.prev.take() {
++                            if let Some((_, mut prev)) = path.prev.take() {
++                                // stencil patch: the path data being restored
++                                // stopped hearing of its packets at the migration:
++                                // the MTU probe it had in flight may have been
++                                // acknowledged or lost since, with the data now
++                                // replaced, so it is in flight no more. Upstream
++                                // kept waiting on it, and discarding the path then
++                                // took it from the sent packets unchecked (an
++                                // `unwrap` on `None` in `handle_lost_packets`).
++                                if let Some(probe) = prev.mtud.in_flight_mtu_probe()
++                                    && self.spaces[SpaceId::Data]
++                                        .for_path(path_id)
++                                        .sent_packets
++                                        .get(probe)
++                                        .is_none()
++                                {
++                                    prev.mtud.on_probe_lost();
++                                }
+                                 path.data = prev;
+                                 self.set_loss_detection_timer(now, path_id);
+                             }

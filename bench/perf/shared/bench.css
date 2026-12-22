@@ -1,0 +1,317 @@
+/*
+ * ui-bench's one stylesheet. Electron loads it verbatim; AidenKit loads it verbatim, any rule its
+ * engine reads differently listed in aiden/README.md; GPUI mirrors every rule in builder calls.
+ * Markup per case: ../SPEC.md. Fonts: Geist (GeistVariable.ttf, GeistItalicVariable.ttf from
+ * lib/theme-rbc/fonts), registered by each app.
+ */
+
+/* Every size below is the border box (GPUI's only model): a 56px row with a 1px border is 56px. */
+* {
+   box-sizing: border-box;
+}
+
+/* Overrides the user-agent `body { margin: 8px }` of Chromium and AidenKit. */
+html,
+body {
+   margin: 0;
+   overflow: hidden;
+}
+
+.app {
+   width: 1280px;
+   height: 800px;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   background: #0f1115;
+   color: #e6e8eb;
+   font-family: 'Geist';
+   font-size: 14px;
+   line-height: 20px;
+}
+
+/* ── startup ─────────────────────────────────────────────────────────────── */
+
+.titlebar {
+   height: 40px;
+   flex: none;
+   display: flex;
+   align-items: center;
+   padding: 0 16px;
+   border-bottom: 1px solid #262a31;
+   font-weight: 600;
+}
+.body {
+   flex: 1;
+   min-height: 0;
+   display: flex;
+}
+.sidebar {
+   width: 220px;
+   flex: none;
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   padding: 8px;
+   border-right: 1px solid #262a31;
+}
+.nav {
+   height: 32px;
+   flex: none;
+   display: flex;
+   align-items: center;
+   padding: 0 12px;
+   border-radius: 8px;
+   color: #b4bac3;
+}
+.nav.active {
+   background: #1f232a;
+   color: #e6e8eb;
+}
+.content {
+   flex: 1;
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   padding: 24px;
+   overflow: hidden;
+}
+.section-title {
+   flex: none;
+   font-size: 16px;
+   line-height: 24px;
+   font-weight: 600;
+}
+.setting {
+   flex: none;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   padding: 12px 16px;
+   border-radius: 10px;
+   background: #161a20;
+}
+.setting-text {
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+}
+.setting-desc {
+   color: #8b929c;
+   font-size: 12px;
+   line-height: 16px;
+}
+.toggle {
+   width: 36px;
+   height: 20px;
+   flex: none;
+   display: flex;
+   padding: 2px;
+   border-radius: 10px;
+   background: #2d333b;
+}
+.toggle.on {
+   justify-content: flex-end;
+   background: #3b82f6;
+}
+.knob {
+   width: 16px;
+   height: 16px;
+   border-radius: 8px;
+   background: #ffffff;
+}
+
+/* ── list / list-idiomatic ───────────────────────────────────────────────── */
+
+.list {
+   flex: 1;
+   min-height: 0;
+   overflow-y: scroll;
+   scrollbar-width: none;
+}
+.row {
+   height: 56px;
+   flex: none;
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 0 16px;
+   border-bottom: 1px solid #1c2027;
+}
+.avatar {
+   width: 32px;
+   height: 32px;
+   flex: none;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 16px;
+   color: #ffffff;
+   font-size: 12px;
+   line-height: 16px;
+   font-weight: 600;
+}
+.row-main {
+   flex: 1;
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+}
+.row-title,
+.row-sub {
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+.row-title {
+   font-weight: 600;
+}
+.row-sub {
+   color: #8b929c;
+   font-size: 12px;
+   line-height: 16px;
+}
+.badge {
+   flex: none;
+   padding: 1px 8px;
+   border-radius: 9px;
+   background: #23304a;
+   color: #9ab8ff;
+   font-size: 12px;
+   line-height: 16px;
+}
+.time {
+   width: 48px;
+   flex: none;
+   text-align: right;
+   color: #8b929c;
+   font-size: 12px;
+   line-height: 16px;
+}
+
+/* ── text ────────────────────────────────────────────────────────────────── */
+
+.doc-scroll {
+   flex: 1;
+   min-height: 0;
+   overflow: hidden;
+}
+/* `width` is set per frame (data `textWidth(k)`). */
+.doc {
+   padding: 24px 32px;
+}
+.doc-h {
+   margin: 16px 0 8px;
+   font-size: 20px;
+   line-height: 28px;
+   font-weight: 600;
+}
+.doc-p {
+   margin: 0 0 12px;
+}
+.bold {
+   font-weight: 700;
+}
+.italic {
+   font-style: italic;
+}
+.code {
+   background: #1f232a;
+   color: #f0b47a;
+}
+
+/* ── grid ────────────────────────────────────────────────────────────────── */
+
+.grid {
+   flex: 1;
+   min-height: 0;
+   display: flex;
+   flex-direction: column;
+   padding: 8px 16px;
+   overflow: hidden;
+   font-size: 12px;
+   line-height: 18px;
+   font-variant-numeric: tabular-nums;
+}
+.grid-row {
+   height: 18px;
+   flex: none;
+   display: flex;
+}
+.grid-head {
+   color: #8b929c;
+   font-weight: 600;
+}
+.cell {
+   width: 78px;
+   flex: none;
+   padding: 0 8px;
+   text-align: right;
+}
+.cell.up {
+   background: #12261a;
+   color: #3fb950;
+}
+.cell.down {
+   background: #2a1517;
+   color: #f85149;
+}
+
+/* ── anim ────────────────────────────────────────────────────────────────── */
+
+.stage {
+   flex: 1;
+   position: relative;
+   overflow: hidden;
+}
+/*
+ * Moved per frame by `transform: translate(x, y)` (GPUI: `left`/`top`) and `opacity`. `will-change`
+ * is the web's idiom for that: Chromium and AidenKit give each card its own compositor layer, so
+ * moving and fading it repaints nothing (GPUI has no layers and ignores it).
+ */
+.card {
+   will-change: transform, opacity;
+   position: absolute;
+   left: 0;
+   top: 0;
+   width: 72px;
+   height: 44px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 10px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+   color: #ffffff;
+   font-size: 12px;
+   line-height: 16px;
+   font-weight: 600;
+}
+
+/* ── palette (data PALETTE) ──────────────────────────────────────────────── */
+
+.c0 {
+   background: #3b82f6;
+}
+.c1 {
+   background: #22c55e;
+}
+.c2 {
+   background: #eab308;
+}
+.c3 {
+   background: #ef4444;
+}
+.c4 {
+   background: #a855f7;
+}
+.c5 {
+   background: #06b6d4;
+}
+.c6 {
+   background: #f97316;
+}
+.c7 {
+   background: #ec4899;
+}

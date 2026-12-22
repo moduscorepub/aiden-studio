@@ -1,0 +1,15 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 64px } .narrow { width: 180px }</style>
+<sf-row gap="lg" align="start">
+<sf-col>
+<sf-select id="none" search open query="gpt-9" :total="24" :options='[]'></sf-select>
+<div class="room"></div>
+</sf-col>
+<sf-col gap="md">
+<div class="narrow">
+<sf-select id="long" label="Branch" value="feature/surface-select-kind-with-a-long-name" :options='[{"value":"feature/surface-select-kind-with-a-long-name","label":"feature/surface-select-kind-with-a-long-name"}]'></sf-select>
+</div>
+<sf-select id="quietoff" variant="quiet" label="Model" value="haiku" disabled :options='[{"value":"haiku","label":"Haiku 4.5"}]'></sf-select>
+</sf-col>
+</sf-row>

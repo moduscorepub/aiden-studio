@@ -1,0 +1,27 @@
+/* Text fields (`.fld`): the field family's component sheet
+   (`RetainedComponent::SHEET`, `data-component="field"`). The well, hairline,
+   focus ring and placeholder stay in controls.css for every caller of the
+   class; this sheet scopes the field's own sub-parts to its host and exposes
+   the leading icon, input, clear button, stepper, unit and status as
+   `::part()` points an app can restyle without reaching into the subtree. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(input) {
+	min-width: 0;
+}
+
+:host::part(unit) {
+	flex: none;
+	font: 12px var(--sans);
+	color: var(--t3);
+}
+
+:host::part(status) {
+	flex: none;
+	font: var(--fs-meta) var(--sans);
+	color: var(--t3);
+	font-variant-numeric: tabular-nums;
+}

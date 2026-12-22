@@ -1,0 +1,231 @@
+/* ---------- empty: nothing here yet, and what fills it ---------- */
+@scope (.sf-region, .sf-empty) {
+	.sf-empty {
+		--ek: var(--t3);
+		display: flex;
+		min-width: 0;
+		color: var(--t2);
+
+		&[data-tone='error'],
+		&[data-tone='warning'] {
+			--ek: var(--tc);
+		}
+
+		& .none {
+			display: none;
+		}
+
+		& > .sf-empty-in {
+			display: flex;
+			flex: 1;
+			min-width: 0;
+			animation: sf-empty-in 260ms var(--out) both;
+		}
+
+		& .sf-empty-ic {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex: none;
+			color: var(--ek);
+
+			& svg {
+				width: 16px;
+				height: 16px;
+			}
+		}
+
+		& .sf-empty-copy {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		& .sf-empty-title {
+			color: var(--t1);
+			font-weight: 600;
+			letter-spacing: -0.01em;
+		}
+
+		& .sf-empty-text {
+			color: var(--t3);
+		}
+
+		& .sf-empty-acts {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+
+			&:empty {
+				display: none;
+			}
+		}
+
+		/* A · center: icon well, title, one line, actions under */
+		&[data-variant='center'] {
+			align-items: center;
+			justify-content: center;
+			min-height: 168px;
+			padding: 28px 20px;
+
+			& > .sf-empty-in {
+				flex: 0 1 360px;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+			}
+
+			& .sf-empty-ic {
+				width: 44px;
+				height: 44px;
+				margin-bottom: 14px;
+				border-radius: 50%;
+				background: light-dark(
+					rgb(from var(--ek) r g b / 12%),
+					rgb(from var(--ek) r g b / 16%)
+				);
+				box-shadow: inset 0 0 0 1px
+					light-dark(rgb(from var(--ek) r g b / 10%), rgb(from var(--ek) r g b / 14%));
+
+				& svg {
+					width: 20px;
+					height: 20px;
+				}
+			}
+
+			& .sf-empty-copy {
+				gap: 4px;
+				align-items: center;
+			}
+
+			& .sf-empty-title {
+				font-size: 14px;
+			}
+
+			& .sf-empty-text {
+				max-width: 40ch;
+			}
+
+			& .sf-empty-acts {
+				justify-content: center;
+				margin-top: 16px;
+			}
+		}
+
+		/* B · inline: one row, quiet action at the end */
+		&[data-variant='inline'] {
+			& > .sf-empty-in {
+				align-items: center;
+				gap: 10px;
+				min-height: 32px;
+				padding: 4px 6px 4px 10px;
+			}
+
+			& .sf-empty-copy {
+				flex: 1;
+				flex-direction: row;
+				align-items: baseline;
+				gap: 8px;
+			}
+
+			& .sf-empty-title {
+				flex: none;
+				font-weight: 500;
+			}
+
+			& .sf-empty-text,
+			& .sf-empty-title {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			& .sf-empty-acts {
+				flex: none;
+				flex-wrap: nowrap;
+				gap: 4px;
+			}
+
+			&.framed > .sf-empty-in {
+				min-height: 40px;
+				border-radius: var(--r-card);
+				background: var(--bg-4);
+				box-shadow: inset 0 0 0 1px var(--l2);
+			}
+		}
+
+		/* C · drop: a dashed zone that lights up under a drag */
+		&[data-variant='drop'] {
+			padding: 2px;
+
+			& > .sf-empty-in {
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				min-height: 168px;
+				padding: 28px 20px;
+				text-align: center;
+				border: 1.5px dashed
+					light-dark(rgb(from var(--t3) r g b / 45%), rgb(from var(--t3) r g b / 50%));
+				border-radius: var(--r-card);
+				background: var(--fill-1);
+				transition:
+					border-color 160ms var(--ease),
+					background-color 160ms var(--ease),
+					transform 200ms var(--ease);
+			}
+
+			& .sf-empty-ic {
+				width: 40px;
+				height: 40px;
+				margin-bottom: 12px;
+				border-radius: var(--ctl-r);
+				background: var(--bg-5);
+				box-shadow:
+					inset 0 0 0 1px var(--l2),
+					0 1px 2px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 30%));
+				transition:
+					color 160ms var(--ease),
+					transform 200ms var(--ease);
+
+				& svg {
+					width: 18px;
+					height: 18px;
+				}
+			}
+
+			& .sf-empty-copy {
+				gap: 4px;
+				align-items: center;
+			}
+
+			& .sf-empty-acts {
+				justify-content: center;
+				margin-top: 14px;
+			}
+
+			&[data-tone] > .sf-empty-in {
+				border-color: rgb(from var(--tc) r g b / 45%);
+			}
+
+			&.over > .sf-empty-in {
+				border-color: var(--accent);
+				background: var(--accent-tint);
+				transform: scale(1.005);
+
+				& .sf-empty-ic {
+					color: var(--accent-ink);
+					transform: translateY(-2px);
+				}
+			}
+		}
+	}
+}
+
+@keyframes sf-empty-in {
+	from {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+}

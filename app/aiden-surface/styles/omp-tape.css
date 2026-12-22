@@ -1,0 +1,1035 @@
+/* omp's Work Tape (tape.rs): the fleet over time in a full-size sheet over the chat. Top to
+   bottom: the head, the overview (every lane's work as a density strip per kind, the window the
+   tracks show framed on it, its legend in the name column), the ruler, the lanes (a name column
+   and a track of span blocks on the window), the selected lane's steps beside the moment
+   inspector, the foot. A span's color says what kind of work it was (--tc-*: Explore, Edit, Run,
+   Agents, Other), red that it failed, stripes that it runs. The cursor is an accent line over
+   every track and a time on the ruler; the live edge a quiet accent line at the axis' end. Long
+   idle stretches fold to narrow hatched breaks across the lanes, the time they skip on the ruler
+   above them. Places are inline `left`/`width`, never custom properties (tape.rs). */
+
+/* the sheet: its body is the Tape, edge to edge */
+@scope (.sf-region, .sf-overlay, .sf-tape) {
+	.sf-overlay[data-role='omp.overlay.tape'] {
+		.sf-ov-card {
+			overflow: hidden;
+		}
+		.sf-ov-body {
+			padding: 0;
+			gap: 0;
+			overflow: hidden;
+			user-select: none;
+			-webkit-user-select: none;
+		}
+	}
+
+	.sf-tape {
+		--tape-lbl: 176px;
+		/* the overview's outside of the window */
+		--tape-dim: light-dark(rgb(255 255 255 / 62%), rgb(0 0 0 / 46%));
+		/* the kinds of work: the theme's data palette at one lightness and chroma, so no kind reads as
+		   primary; Aiden derives it from the theme's ANSI hues (cyan, yellow, blue shifted to violet,
+		   magenta), red and green staying the status colors they are; the rest in the faint ink */
+		--tc-explore: var(--data-4);
+		--tc-edit: var(--data-6);
+		--tc-run: var(--data-7);
+		--tc-agent: var(--data-3);
+		--tc-other: var(--t4);
+		flex: 1 1 auto;
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		min-width: 0;
+		height: 100%;
+		color: var(--t1);
+		font: 400 13px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		outline: none;
+
+		.sf-tape-gap {
+			flex: 1 1 auto;
+		}
+
+		.kbd {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 16px;
+			height: 16px;
+			padding: 0 4px;
+			border-radius: 4px;
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 0.5px var(--l2);
+			color: var(--t3);
+			font: 500 11px/1 var(--sans);
+		}
+
+		/* a kind's color for the legend's, the steps', the mix's and the moment's swatches (never a
+		   span's: see below) */
+		:is(.sf-tape-lg, .sf-tape-call, .sf-tape-cat, .sf-tape-mix > i)[data-cat] {
+			--tc: var(--tc-other);
+			&[data-cat='explore'] {
+				--tc: var(--tc-explore);
+			}
+			&[data-cat='edit'] {
+				--tc: var(--tc-edit);
+			}
+			&[data-cat='run'] {
+				--tc: var(--tc-run);
+			}
+			&[data-cat='agent'] {
+				--tc: var(--tc-agent);
+			}
+			&[data-cat='think'] {
+				--tc: var(--fill-3);
+			}
+		}
+		.sf-tape-sw {
+			flex: none;
+			width: 8px;
+			height: 8px;
+			border-radius: 2.5px;
+			background: var(--tc);
+		}
+
+		/* quiet text buttons on a control fill: Back, Fit, Follow live, the zoom's */
+		:is(.sf-tape-back, .sf-tape-follow, .sf-tape-fit, .sf-tape-zoom > button) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			height: 24px;
+			padding: 0 8px;
+			border-radius: 6px;
+			background: var(--fill-2);
+			color: var(--t2);
+			font: 500 12px/16px var(--sans);
+			transition:
+				background 0.15s var(--ease),
+				color 0.15s var(--ease);
+			&:hover {
+				background: var(--fill-3);
+				color: var(--t1);
+				transition: none;
+			}
+		}
+		button:focus-visible {
+			outline: none;
+			box-shadow: 0 0 0 1px var(--accent);
+		}
+		/* a section's header: a line of the content in sentence case, weight its only emphasis */
+		.sf-tape-eyebrow {
+			color: var(--t2);
+			font: 600 12px/16px var(--sans);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	/* ---------- the head ---------- */
+	.sf-tape-head {
+		container: sf-tape-head / inline-size;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px 22px 10px;
+	}
+	.sf-tape-top {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.sf-tape-title {
+		margin: 0;
+		font: 550 17px/22px var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+	}
+	/* LIVE: shown while the cursor follows the live edge */
+	.sf-tape-live {
+		display: none;
+		align-items: center;
+		gap: 4px;
+		height: 18px;
+		padding: 0 7px;
+		border-radius: 999px;
+		background: var(--accent-tint);
+		box-shadow: inset 0 0 0 1px var(--accent-border);
+		color: var(--accent-ink);
+		font: 600 11px/1 var(--sans);
+		letter-spacing: 0.02em;
+		.sf-tape-glyph {
+			scale: 0.85;
+			animation: sf-tape-breathe 2.4s var(--ease) infinite;
+		}
+	}
+	.sf-tape.follow .sf-tape-live {
+		display: inline-flex;
+	}
+	.sf-tape-sub {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 24px;
+		color: var(--t3);
+		font: 400 12px/16px var(--sans);
+		> .sf-tape-el::before,
+		> .sf-tape-failed::before {
+			content: '·';
+			margin-right: 6px;
+			color: var(--t4);
+		}
+		> .sf-tape-failed {
+			color: var(--bad-ink);
+		}
+	}
+	.sf-tape-controls {
+		flex: 1 1 auto;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 6px;
+	}
+	/* Keep the controls on their own line before Fit can squeeze the summary or Follow live. */
+	@container sf-tape-head (width < 500px) {
+		.sf-tape-sub {
+			flex-wrap: wrap;
+		}
+		.sf-tape-controls {
+			flex-basis: 100%;
+		}
+	}
+	/* the zoom: −, the time the tracks show, + */
+	.sf-tape-zoom {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		padding: 0 2px;
+		border-radius: 7px;
+		box-shadow: inset 0 0 0 1px var(--l1);
+		> button {
+			width: 24px;
+			padding: 0;
+			background: transparent;
+			font: 500 15px/1 var(--sans);
+			&.off {
+				color: var(--t4);
+				pointer-events: none;
+			}
+		}
+	}
+	.sf-tape-zv {
+		min-width: 58px;
+		text-align: center;
+		color: var(--t2);
+		font: 500 12px/16px var(--sans);
+	}
+	.sf-tape.follow .sf-tape-follow {
+		background: var(--accent-tint);
+		color: var(--accent-ink);
+	}
+
+	/* ---------- the overview and ruler, aligned with the tracks ---------- */
+	.sf-tape-orow,
+	.sf-tape-axis {
+		flex: none;
+		display: grid;
+		grid-template-columns: var(--tape-lbl) 1fr;
+		align-items: center;
+		margin: 0 22px;
+	}
+	.sf-tape-orow {
+		padding: 6px 0 8px;
+	}
+	.sf-tape-legend {
+		display: grid;
+		grid-template-columns: auto auto;
+		justify-content: start;
+		gap: 3px 12px;
+		padding-left: 10px;
+		color: var(--t3);
+		font: 500 11px/14px var(--sans);
+	}
+	.sf-tape-lg {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		white-space: nowrap;
+	}
+	/* the painted overview: strips per kind, failures under them, the window framed */
+	.sf-tape-over {
+		height: 46px;
+		border-radius: 6px;
+		background: var(--fill-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		overflow: hidden;
+		cursor: crosshair;
+	}
+	.sf-tape.zoomed .sf-tape-over {
+		cursor: grab;
+	}
+	.sf-tape.drag.zoomed .sf-tape-over {
+		cursor: grabbing;
+	}
+
+	.sf-tape-axis {
+		color: var(--t3);
+		font: 500 11px/16px var(--sans);
+	}
+	.sf-tape-axis-h {
+		padding-left: 10px;
+		color: var(--t2);
+		font: 600 12px/16px var(--sans);
+	}
+	/* the ruler: labels over minor marks; a press or drag scrubs the cursor */
+	.sf-tape-ticks {
+		position: relative;
+		height: 26px;
+		overflow: hidden;
+		cursor: ew-resize;
+		box-shadow: 0 1px 0 var(--l2);
+	}
+	/* the window's stretch of the virtual axis, in a track, the ruler and over the lanes: tape.rs
+	   moves and scales it as the view zooms and pans, its marks keeping their places in it */
+	.sf-tape-strip {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+	}
+	.sf-tape-mt {
+		position: absolute;
+		bottom: 0;
+		width: 1px;
+		height: 4px;
+		background: var(--l3);
+	}
+	.sf-tape-tick {
+		position: absolute;
+		z-index: 1;
+		top: 3px;
+		transform: translateX(-50%);
+		white-space: nowrap;
+		&.start {
+			transform: none;
+		}
+		/* a fold's label: the idle time it skips, quieter than the clock */
+		&.fold {
+			color: var(--t4);
+			font-weight: 400;
+		}
+		&.now {
+			transform: translateX(-100%);
+			color: var(--accent-ink);
+			font-weight: 600;
+		}
+	}
+	.sf-tape:not(.follow) .sf-tape-tick.now {
+		color: var(--t3);
+	}
+	/* the playhead: the cursor's time while it is off the live edge */
+	.sf-tape-ph {
+		position: absolute;
+		z-index: 2;
+		top: 2px;
+		transform: translateX(-50%);
+		padding: 0 6px;
+		border-radius: 5px;
+		background: var(--accent-fill);
+		color: #fff;
+		font: 600 11px/18px var(--sans);
+		white-space: nowrap;
+	}
+	.sf-tape.follow .sf-tape-ph {
+		display: none;
+	}
+
+	/* ---------- the lanes ---------- */
+	.sf-tape-body {
+		flex: 0 1 auto;
+		min-height: 0;
+		max-height: 58%;
+		position: relative;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding: 0 22px 10px;
+	}
+	.sf-tape-grid {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		outline: none;
+		/* the keyboard shows on the selected lane's plate, not as a ring */
+		&:focus-visible {
+			box-shadow: none;
+		}
+	}
+	/* gridlines, folds, the cursor and the live edge, over the tracks */
+	.sf-tape-curbox {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--tape-lbl);
+		right: 0;
+		z-index: 2;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	.sf-tape-gl {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--l1);
+	}
+	/* a fold: an idle stretch taken out of the axis, hatched across the lanes */
+	.sf-tape-fold {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		background: repeating-linear-gradient(135deg, var(--l2) 0 1px, transparent 1px 6px);
+		box-shadow:
+			inset 1px 0 0 var(--l1),
+			inset -1px 0 0 var(--l1);
+	}
+	.sf-tape-edge {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		margin-left: -1px;
+		background: var(--accent-ring);
+	}
+	.sf-tape-cur {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 1.5px;
+		margin-left: -0.75px;
+		background: var(--accent);
+		opacity: 0.8;
+	}
+	.sf-tape.follow .sf-tape-cur {
+		opacity: 0;
+	}
+
+	.sf-tape-lane {
+		display: grid;
+		grid-template-columns: var(--tape-lbl) 1fr;
+		align-items: center;
+		min-height: 44px;
+		border-radius: var(--row-r);
+		box-shadow: 0 1px 0 var(--l1);
+		transition: background 0.15s var(--ease);
+		&:hover {
+			background: var(--fill-2);
+			transition: none;
+		}
+		&[aria-selected='true'] {
+			background: var(--fill-3);
+		}
+	}
+	.sf-tape-grid:focus-within .sf-tape-lane[aria-selected='true'],
+	.sf-tape:focus-within .sf-tape-lane[aria-selected='true'] {
+		background: var(--row-cur);
+	}
+	.sf-tape-label {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		min-width: 0;
+		padding: 0 14px 0 10px;
+	}
+	.sf-tape-name {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		color: var(--t1);
+		font: 550 13px/16px var(--sans);
+		> .sf-tape-glyph {
+			flex: none;
+		}
+		> .sf-tape-nm {
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+	.sf-tape-meta {
+		padding-left: 14px;
+		color: var(--t3);
+		font: 400 11.5px/14px var(--sans);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-tape-track {
+		position: relative;
+		height: 44px;
+		overflow: hidden;
+	}
+	.sf-tape.zoomed .sf-tape-track {
+		cursor: grab;
+	}
+	.sf-tape.drag.zoomed .sf-tape-track {
+		cursor: grabbing;
+	}
+
+	/* a span: a block from t0 to t1 (its inline `left` and `width`) in its kind's color. It declares
+	   no custom properties: thousands of them sit in the strips, and an element declaring any pays a
+	   pass over every variable in scope. */
+	.sf-tape-span {
+		position: absolute;
+		top: 11px;
+		min-width: 2px;
+		height: 22px;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		padding: 0 6px;
+		border-radius: 4px;
+		background: var(--tc-other);
+		box-shadow: inset -1px 0 0 rgb(0 0 0 / 24%);
+		color: light-dark(#fff, #000);
+		font: 560 11px/14px var(--sans);
+		white-space: nowrap;
+		overflow: hidden;
+		&[data-cat='explore'] {
+			background: var(--tc-explore);
+		}
+		&[data-cat='edit'] {
+			background: var(--tc-edit);
+		}
+		&[data-cat='run'] {
+			background: var(--tc-run);
+		}
+		&[data-cat='agent'] {
+			background: var(--tc-agent);
+		}
+		&[data-state='err'] {
+			background: light-dark(var(--bad-fill), var(--bad));
+		}
+		> .sf-tape-glyph {
+			flex: none;
+			--fg-c: currentColor;
+			scale: 0.9;
+		}
+		/* done is the rule: only failures and running spans carry their shape */
+		&[data-state='ok'] > .sf-tape-glyph {
+			display: none;
+		}
+		> .sf-tape-sl {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		/* a running span: stripes, and the live edge breathing on its end */
+		&.open {
+			background-image: repeating-linear-gradient(
+				-45deg,
+				rgb(255 255 255 / 22%) 0 5px,
+				transparent 5px 10px
+			);
+			&::after {
+				content: '';
+				position: absolute;
+				top: 5px;
+				bottom: 5px;
+				right: 0;
+				width: 2px;
+				border-radius: 1px;
+				background: currentColor;
+				animation: sf-tape-breathe 2.4s var(--ease) infinite;
+			}
+		}
+		&:hover {
+			background-image: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%));
+		}
+		/* narrow spans keep their shape, centered; tiny ones their color */
+		&.narrow {
+			justify-content: center;
+			padding: 0;
+			> .sf-tape-sl {
+				display: none;
+			}
+		}
+		&.tiny {
+			padding: 0;
+			border-radius: 2px;
+			> .sf-tape-glyph,
+			> .sf-tape-sl {
+				display: none;
+			}
+		}
+		/* a shell call's programs along its foot: a tick from where each began to where it ended,
+		   every other one fainter so neighbours read apart; gone once the block is too narrow */
+		> .sf-tape-cmdtick {
+			position: absolute;
+			bottom: 2px;
+			height: 3px;
+			min-width: 1px;
+			border-radius: 1.5px;
+			background: currentColor;
+			opacity: 0.55;
+			&.alt {
+				opacity: 0.3;
+			}
+			&[data-state='err'] {
+				background: var(--bad-ink);
+				opacity: 1;
+			}
+		}
+		&:is(.narrow, .tiny) > .sf-tape-cmdtick {
+			display: none;
+		}
+		/* the moment: the selected lane's span under the cursor, ringed in the accent (state, never a
+		   glow) */
+		&.at {
+			z-index: 1;
+			overflow: visible;
+			box-shadow:
+				0 0 0 1.5px var(--bg-4),
+				0 0 0 3px var(--accent);
+		}
+	}
+
+	.sf-tape-none {
+		padding: 48px 0;
+		text-align: center;
+		color: var(--t3);
+		font: 400 13px/18px var(--sans);
+	}
+
+	/* ---------- below the lanes: the steps and the inspector ---------- */
+	.sf-tape-lower {
+		flex: 1 1 0;
+		min-height: 168px;
+		display: flex;
+		flex-direction: row;
+		box-shadow: 0 -1px 0 var(--l1);
+	}
+	.sf-tape-log {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		padding: 12px 0 0 22px;
+	}
+	.sf-tape-log-head {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0 12px 6px 10px;
+	}
+	.sf-tape-log-n {
+		color: var(--t4);
+		font: 500 11px/16px var(--sans);
+	}
+	.sf-tape-calls {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding: 0 8px 10px 0;
+	}
+	.sf-tape-call {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 24px;
+		padding: 0 10px;
+		border-radius: 6px;
+		color: var(--t2);
+		font: 400 12px/16px var(--sans);
+		cursor: default;
+		&:hover {
+			background: var(--fill-2);
+		}
+		&.at {
+			background: var(--row-cur);
+			color: var(--t1);
+		}
+		> .sf-fg {
+			flex: none;
+			scale: 0.85;
+		}
+		&[data-state='ok'] > .sf-fg {
+			--fg-c: var(--t4);
+		}
+	}
+	.sf-tape-call-t {
+		flex: none;
+		min-width: 44px;
+		color: var(--t3);
+		font: 500 11px/16px var(--sans);
+	}
+	.sf-tape-call-l {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.sf-tape-call[data-state='err'] > .sf-tape-call-l {
+		color: var(--bad-ink);
+	}
+	.sf-tape-call-d {
+		flex: none;
+		min-width: 48px;
+		text-align: right;
+		color: var(--t3);
+		font: 400 11px/16px var(--sans);
+	}
+
+	/* a step's programs under it, hung from a guide under its swatch: each one's state, its source,
+	   how often it ran, a bar across the step's time where it ran, how long it took; the one
+	   running at the cursor marked */
+	.sf-tape-cmds {
+		margin: 0 0 4px 58px;
+		padding-left: 6px;
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	.sf-tape-cmd {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 20px;
+		padding: 0 10px 0 4px;
+		border-radius: 5px;
+		color: var(--t3);
+		cursor: default;
+		&:hover {
+			background: var(--fill-2);
+		}
+		&.at {
+			background: var(--row-cur);
+			color: var(--t1);
+		}
+		> .sf-fg {
+			flex: none;
+			scale: 0.75;
+		}
+		&[data-state='ok'] > .sf-fg {
+			--fg-c: var(--t4);
+		}
+		&[data-state='err'] > .sf-tape-cmd-l {
+			color: var(--bad-ink);
+		}
+	}
+	.sf-tape-cmd-l {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font: 400 11px/16px var(--mono);
+	}
+	.sf-tape-cmd-r {
+		flex: none;
+		color: var(--t4);
+		font: 500 10.5px/16px var(--sans);
+	}
+	.sf-tape-cmd-w {
+		flex: none;
+		position: relative;
+		width: 64px;
+		height: 4px;
+		border-radius: 2px;
+		background: var(--fill-2);
+	}
+	.sf-tape-cmd-b {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		min-width: 2px;
+		border-radius: 2px;
+		background: var(--tc-run);
+		.sf-tape-cmd[data-state='err'] & {
+			background: var(--bad);
+		}
+		.sf-tape-cmd[data-state='run'] & {
+			background-image: repeating-linear-gradient(
+				-45deg,
+				rgb(255 255 255 / 30%) 0 3px,
+				transparent 3px 6px
+			);
+		}
+	}
+	.sf-tape-cmd-d {
+		flex: none;
+		min-width: 48px;
+		text-align: right;
+		color: var(--t3);
+		font: 400 11px/16px var(--sans);
+	}
+
+	/* the moment inspector */
+	.sf-tape-insp {
+		flex: none;
+		width: clamp(280px, 32%, 360px);
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		background: var(--fill-1);
+		box-shadow: -1px 0 0 var(--l1);
+	}
+	/* what it shows: too tall for its room it scrolls, nothing in it squeezed */
+	.sf-tape-insp-body {
+		flex: 1 1 auto;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 12px 20px 8px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		> * {
+			flex-shrink: 0;
+		}
+	}
+	.sf-tape-moment {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+	}
+	.sf-tape-chips {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	:is(.sf-tape-badge, .sf-tape-cat) {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 20px;
+		padding: 0 7px;
+		border-radius: 6px;
+		font: 600 11px/1 var(--sans);
+		white-space: nowrap;
+	}
+	.sf-tape-badge {
+		background: rgb(from var(--fleet-c) r g b / 12%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 26%);
+		color: var(--fleet-ink);
+	}
+	.sf-tape-cat {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		color: var(--t2);
+	}
+	.sf-tape-insp-title {
+		margin: 2px 0 0;
+		color: var(--t1);
+		font: 550 15px/20px var(--sans);
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+		word-break: break-word;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-tape-insp-meta {
+		color: var(--t3);
+		font: 400 12px/16px var(--sans);
+	}
+	/* the door: what the moment is about, which opens */
+	.sf-tape-door {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: 8px 12px;
+		border-radius: 10px;
+		background: var(--bg-4);
+		box-shadow: var(--card-shadow);
+		text-align: left;
+		transition: background 0.15s var(--ease);
+		&:hover {
+			background: var(--fill-3);
+			transition: none;
+		}
+		&:active {
+			background: var(--fill-4, var(--fill-3));
+		}
+		.ico {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.sf-tape-door-ic {
+		flex: none;
+		display: flex;
+		color: var(--t2);
+	}
+	.sf-tape-door-w {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+	}
+	.sf-tape-door-v {
+		color: var(--t1);
+		font: 580 13px/16px var(--sans);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		&.path {
+			-aiden-ellipsis-at: path;
+		}
+	}
+	.sf-tape-door-s {
+		color: var(--t3);
+		font: 400 12px/16px var(--sans);
+	}
+	.sf-tape-door-go {
+		flex: none;
+		display: flex;
+		color: var(--t3);
+	}
+	/* the lane: its steps, and where its time went */
+	.sf-tape-insp-body > .sf-tape-eyebrow:not(:first-child) {
+		margin-top: 4px;
+	}
+	.sf-tape-stats {
+		margin-top: -6px;
+		color: var(--t3);
+		font: 400 12px/16px var(--sans);
+	}
+	.sf-tape-mix {
+		display: flex;
+		gap: 2px;
+		height: 8px;
+		border-radius: 3px;
+		overflow: hidden;
+		> i {
+			flex: none;
+			min-width: 2px;
+			background: var(--tc);
+		}
+	}
+	.sf-tape-mkey {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		color: var(--t2);
+		font: 500 11px/14px var(--sans);
+	}
+	/* the lane's actions: a dialog's button row, content-sized and trailing, the one primary last in
+	   the accent fill with its key */
+	.sf-tape-acts {
+		flex: none;
+		padding: 8px 20px 14px;
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		> button {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			height: 24px;
+			padding: 0 12px;
+			border-radius: 6px;
+			white-space: nowrap;
+			background: var(--fill-2);
+			color: var(--t1);
+			font: 500 13px/16px var(--sans);
+			transition:
+				background 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				background: var(--fill-3);
+				transition: transform 0.3s var(--out);
+			}
+			&:active {
+				background: var(--fill-4, var(--fill-3));
+				transform: scale(0.97);
+				transition: none;
+			}
+		}
+		> .sf-tape-open {
+			background: var(--accent-fill);
+			box-shadow: 0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 30%));
+			color: #fff;
+			&:hover {
+				background: var(--accent-fill-hover);
+			}
+			&:active {
+				background: var(--accent-fill-press);
+			}
+			.kbd {
+				min-width: 0;
+				height: auto;
+				padding: 0;
+				background: none;
+				box-shadow: none;
+				color: #fff;
+				opacity: 0.72;
+				font: 500 12px/1 var(--sans);
+			}
+		}
+	}
+
+	/* ---------- the foot: the cursor's time and the keys ---------- */
+	.sf-tape-foot {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 9px 22px 10px;
+		background: var(--fill-1);
+		box-shadow: 0 -1px 0 var(--l1);
+		color: var(--t2);
+		font: 400 12px/16px var(--sans);
+		white-space: nowrap;
+	}
+	.sf-tape-time {
+		color: var(--t1);
+		font-weight: 600;
+	}
+	.sf-tape-keys {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+		overflow: hidden;
+		color: var(--t3);
+	}
+	.sf-tape-key {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		> span:last-child {
+			margin-left: 2px;
+		}
+	}
+
+	/* nothing to show yet: the lanes' message alone */
+	.sf-tape.empty {
+		.sf-tape-orow,
+		.sf-tape-axis,
+		.sf-tape-curbox,
+		.sf-tape-lower,
+		.sf-tape-zoom,
+		.sf-tape-fit {
+			display: none;
+		}
+	}
+}
+
+@keyframes sf-tape-breathe {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.35;
+	}
+}

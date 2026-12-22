@@ -1,0 +1,4 @@
+[33mb62f51a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv0.5.1[m[33m)[m docs: explain paging
+[33m3b48d85[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m fix(lens): colored git log decorations
+[33m21c2a9a[m[33m ([m[1;33mtag: [m[1;33mv0.5.0[m[33m, [m[1;31mfork/feature/pager[m[33m, [m[1;32mfeature/pager[m[33m)[m feat(term): read scrollback pages
+[33md899967[m init workspace

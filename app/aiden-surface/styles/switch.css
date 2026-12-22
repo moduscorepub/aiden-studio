@@ -1,0 +1,208 @@
+/* switch: kit's switch (`.pf-sw`) in three looks; see kinds/switch.rs */
+@scope (.sf-region, .sf-switch) {
+	.sf-switch {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		max-width: 100%;
+		cursor: default;
+		user-select: none;
+		color: var(--t1);
+		/* the track, the knob in it (and as wide as it swells while held) and the inset around it:
+		   the knob's travel follows from these */
+		--sw-w: 36px;
+		--sw-h: 22px;
+		--sw-knob: 18px;
+		--sw-held: 22px;
+		--sw-in: 2px;
+
+		/* a labeled switch fills its row: label left, control right */
+		&.row {
+			display: flex;
+			min-height: 30px;
+		}
+
+		.sf-switch-text {
+			display: flex;
+			flex-direction: column;
+			gap: 1px;
+			min-width: 0;
+			flex: 1;
+		}
+		.sf-switch-label {
+			color: var(--t1);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.sf-switch-hint {
+			font-size: 0.88em;
+			color: var(--t3);
+			overflow-wrap: anywhere;
+		}
+
+		/* kit's track: the knob paper-light in both themes, the accent when on */
+		.sf-switch-track {
+			position: relative;
+			width: var(--sw-w);
+			height: var(--sw-h);
+			flex: none;
+			border-radius: 999px;
+			background: var(--fill-4);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			transition:
+				background-color 0.25s var(--out),
+				box-shadow 0.15s var(--ease);
+		}
+		.sf-switch-knob {
+			position: absolute;
+			top: var(--sw-in);
+			left: var(--sw-in);
+			width: var(--sw-knob);
+			height: var(--sw-knob);
+			/* a pill, not 50%: the knob widens while held and must stay a capsule */
+			border-radius: 999px;
+			background: light-dark(var(--bg-3), var(--t1));
+			box-shadow:
+				0 1px 3px rgb(0 0 0 / 25%),
+				0 0 0 0.5px rgb(0 0 0 / 6%);
+			/* kit's switch (.pf-sw): a click lands on a snappy spring; the swell follows the press,
+			   and so does the material: held, the knob lifts into clear glass the track shows
+			   through, and settles solid again on release */
+			transition:
+				left 0.35s spring(0.35s, 0.15),
+				width 0.2s var(--out),
+				background-color 0.2s var(--out),
+				backdrop-filter 0.2s var(--out);
+		}
+		&:hover .sf-switch-track {
+			box-shadow: inset 0 0 0 1px var(--l2);
+			transition:
+				background-color 0.25s var(--out),
+				box-shadow 0s;
+		}
+		/* held: the knob swells toward its travel (from the far end when on), a clear glass lens */
+		&:active .sf-switch-knob {
+			width: var(--sw-held);
+			background-color: var(--fill-1);
+			backdrop-filter: glass(clear);
+		}
+		&.on {
+			.sf-switch-track {
+				background: var(--accent-fill, var(--accent));
+				box-shadow: inset 0 0 0 1px rgb(0 0 0 / 4%);
+			}
+			.sf-switch-knob {
+				left: calc(var(--sw-w) - var(--sw-knob) - var(--sw-in));
+			}
+			&:active .sf-switch-knob {
+				left: calc(var(--sw-w) - var(--sw-held) - var(--sw-in));
+			}
+		}
+
+		/* B: compact, label right, for dense lists */
+		&[data-variant='compact'] {
+			--sw-w: 26px;
+			--sw-h: 15px;
+			--sw-knob: 12px;
+			--sw-held: 15px;
+			--sw-in: 1.5px;
+			gap: 8px;
+			/* the kit's row builds the label then the track: put the small
+			   switch left and its label right */
+			flex-direction: row-reverse;
+			&.row {
+				display: inline-flex;
+				min-height: 22px;
+			}
+			.sf-switch-text {
+				flex: 0 1 auto;
+			}
+			.sf-switch-knob {
+				box-shadow:
+					0 0.5px 2px rgb(0 0 0 / 25%),
+					0 0 0 0.5px rgb(0 0 0 / 6%);
+			}
+		}
+
+		/* C: two-state segment, Off | On: the outlined group (kit .seg.mode-seg), a divider between,
+		   the flat --l1 plate under the state sliding on the knob's spring */
+		.sf-switch-seg {
+			position: relative;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			flex: none;
+			height: 28px;
+			padding: 0;
+			border-radius: var(--ctl-r);
+			overflow: hidden;
+			box-shadow: inset 0 0 0 1px var(--l2);
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 50%;
+				width: 1px;
+				background: var(--l2);
+				pointer-events: none;
+			}
+		}
+		.sf-switch-opt {
+			position: relative;
+			display: grid;
+			place-items: center;
+			min-width: 44px;
+			padding: 0 12px;
+			font-weight: 500;
+			color: var(--t3);
+			white-space: nowrap;
+			transition: color 0.15s var(--ease);
+			&:hover {
+				color: var(--t2);
+				transition: color 0s;
+			}
+		}
+		.sf-switch-thumb {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 0;
+			width: 50%;
+			background: var(--fill-2);
+			transition: left 0.35s spring(0.35s, 0.15);
+		}
+		&:not(.on) .sf-switch-opt.off,
+		&.on .sf-switch-opt.on {
+			color: var(--t1);
+		}
+		&.on .sf-switch-thumb {
+			left: 50%;
+		}
+
+		/* a disabled knob does not swell or lift when held */
+		&.disabled {
+			--sw-held: var(--sw-knob);
+			opacity: 0.45;
+			.sf-switch-knob {
+				transition: none;
+			}
+			&:active .sf-switch-knob {
+				background-color: light-dark(var(--bg-3), var(--t1));
+				backdrop-filter: none;
+			}
+			.sf-switch-opt:hover {
+				color: var(--t3);
+			}
+		}
+	}
+
+	.sf-paused .sf-switch {
+		.sf-switch-track,
+		.sf-switch-knob,
+		.sf-switch-thumb,
+		.sf-switch-opt {
+			transition: none;
+		}
+	}
+}

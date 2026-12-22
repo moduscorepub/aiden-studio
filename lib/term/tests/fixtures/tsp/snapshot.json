@@ -1,0 +1,296 @@
+{
+	"about": "save/restore carries closed and live surfaces (settles, focus, suspension, elapsed ages advanced to snapshot time) and the copy keeps editing",
+	"open": false,
+	"config": {
+		"cols": 30,
+		"rows": 4,
+		"scrollback": 100
+	},
+	"steps": [
+		{
+			"tick": 0
+		},
+		{
+			"open": {
+				"id": "s1",
+				"mode": "inline",
+				"title": "old"
+			},
+			"fresh": true
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"o1",
+						"main",
+						null,
+						{
+							"id": "o1",
+							"k": "text",
+							"p": {
+								"text": "older run"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"close": {
+				"id": "s1",
+				"keep": true
+			}
+		},
+		{
+			"bytes": "$ omp\r\n"
+		},
+		{
+			"open": {
+				"id": "s1",
+				"mode": "inline",
+				"title": "omp",
+				"role": "omp.session"
+			},
+			"fresh": true
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"el",
+						"c1",
+						null,
+						{
+							"id": "el",
+							"k": "elapsed",
+							"p": {
+								"age": 1000,
+								"format": "short"
+							}
+						}
+					],
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "draft"
+							}
+						}
+					],
+					[
+						"settle",
+						"h1"
+					],
+					[
+						"focus",
+						"e1"
+					]
+				]
+			}
+		},
+		{
+			"bytes": "out 0\r\nout 1\r\nout 2\r\nout 3\r\nout 4\r\nout 5\r\nout 6\r\nout 7\r\nout 8\r\nout 9\r\n"
+		},
+		{
+			"tick": 5000
+		},
+		{
+			"snapshot": true,
+			"ages": {
+				"el": 6000
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"text",
+						"a1",
+						"append",
+						"after restore\n"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": "live",
+		"anchor": "history",
+		"surfaces": 2,
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\nafter restore\n",
+										"follow": true
+									}
+								},
+								{
+									"id": "el",
+									"k": "elapsed",
+									"p": {
+										"age": 6000,
+										"format": "short"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col",
+					"c": [
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "draft"
+							}
+						}
+					]
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [
+			"h1"
+		],
+		"focus": "e1",
+		"suspended": false
+	}
+}

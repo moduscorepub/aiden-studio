@@ -1,0 +1,2883 @@
+# The native prompt's segments for style `imported`, the user's own p10k
+# configuration (see native-prompt, which sources this file when it takes over;
+# presets send facts instead). Each element of POWERLEVEL9K_*_PROMPT_ELEMENTS is drawn
+# by `_npp_seg_<element>`, a port of p10k's `prompt_<element>`; an element may
+# also define `_npp_init_<element>`, run when the configuration is read (what
+# depends only on it), and `_npp_fetch_<element>`, run at every prompt before
+# the segments are drawn (facts that change between prompts, or starting a
+# background fetch with _npp_async).
+#
+# Read after the user's startup files: with their aliases, zsh would rewrite
+# this file as it reads it (`alias -g G='| rg'` turns `B K M G T` into a pipe).
+# Aliases are off until its end, and then as they were.
+'builtin' 'typeset' -g _npp_seg_aliases=${options[aliases]}
+'builtin' 'setopt' no_aliases
+
+# The python version (p10k's _p9k_python_version, without pyenv).
+_npp_python_version() {
+	_npp_cached_cmd 1 python -- python --version || return
+	[[ $REPLY == (#b)Python\ ([[:digit:].]##)* ]] && REPLY=$match[1]
+	return 0
+}
+
+_npp_seg_os_icon() {
+	_npp_segment '' black white '' "$_npp_os_icon"
+}
+
+_npp_seg_dir() {
+	local p
+	local -a parts
+	if [[ $POWERLEVEL9K_DIR_PATH_ABSOLUTE == true ]]; then
+		p=${(V)_npp_cwd}
+	elif [[ -o auto_name_dirs ]]; then
+		p=${(V)${_npp_cwd/#(#b)$HOME(|\/*)/'~'$match[1]}}
+	else
+		p=${(%):-%~}
+		[[ $p == '~['* ]] && p=${(V)_npp_cwd}
+	fi
+	parts=("${(@s:/:)p}")
+	local -i expand=0 fake_first=0 shortenlen=${POWERLEVEL9K_SHORTEN_DIR_LENGTH:--1}
+	local delim
+	if (( $+POWERLEVEL9K_SHORTEN_DELIMITER )); then
+		delim=${(g::)POWERLEVEL9K_SHORTEN_DELIMITER}
+	elif [[ $langinfo[CODESET] == (utf|UTF)(-|)8 ]]; then
+		delim=$'\u2026'
+	else
+		delim=..
+	fi
+	# Parts are marked $'\1' where shortened to the delimiter, $'\2' at the end
+	# when they are anchors; _npp_dir_short/_npp_dir_saved hold the unique
+	# prefix of a part truncate_to_unique may shorten.
+	typeset -ga _npp_dir_short=() _npp_dir_saved=()
+	case $POWERLEVEL9K_SHORTEN_STRATEGY in
+		truncate_absolute|truncate_absolute_chars)
+			if (( shortenlen > 0 && $#p > shortenlen )); then
+				_npp_delim_len $delim
+				if (( $#p > shortenlen + REPLY )); then
+					local -i n=shortenlen i=$#parts
+					while true; do
+						local dir=$parts[i]
+						local -i len=$(( $#dir + (i > 1) ))
+						if (( len <= n )); then
+							(( n -= len ))
+							(( --i ))
+						else
+							parts[i]=$'\1'$dir[-n,-1]
+							parts[1,i-1]=()
+							break
+						fi
+					done
+				fi
+			fi
+			;;
+		truncate_middle|truncate_from_right)
+			if (( shortenlen > 0 )); then
+				_npp_delim_len $delim
+				local -i d=REPLY pref=shortenlen suf=0 i=2
+				[[ $POWERLEVEL9K_SHORTEN_STRATEGY == truncate_middle ]] && suf=pref
+				for (( ; i < $#parts; ++i )); do
+					local dir=$parts[i]
+					if (( $#dir > pref + suf + d )); then
+						dir[pref+1,-suf-1]=$'\1'
+						parts[i]=$dir
+					fi
+				done
+			fi
+			;;
+		truncate_to_last)
+			shortenlen=${POWERLEVEL9K_SHORTEN_DIR_LENGTH:-1}
+			(( shortenlen > 0 )) || shortenlen=1
+			local -i i='shortenlen+1'
+			if [[ $#parts -gt i || $p[1] != / && $#parts -gt shortenlen ]]; then
+				fake_first=1
+				parts[1,-i]=()
+			fi
+			;;
+		truncate_to_first_and_last)
+			if (( shortenlen > 0 )); then
+				local -i i=$(( shortenlen + 1 ))
+				[[ $p == /* ]] && (( ++i ))
+				for (( ; i <= $#parts - shortenlen; ++i )); do
+					parts[i]=$'\1'
+				done
+			fi
+			;;
+		truncate_to_unique)
+			expand=1
+			delim=${POWERLEVEL9K_SHORTEN_DELIMITER-'*'}
+			delim=${(g::)delim}
+			shortenlen=${POWERLEVEL9K_SHORTEN_DIR_LENGTH:-1}
+			(( shortenlen >= 0 )) || shortenlen=1
+			_npp_dir_unique
+			;;
+		truncate_with_folder_marker)
+			if [[ -n $POWERLEVEL9K_SHORTEN_FOLDER_MARKER ]]; then
+				local dir=$_npp_cwd
+				local -a m=()
+				local -i i=$(($#parts - 1))
+				for (( ; i > 1; --i )); do
+					dir=${dir:h}
+					[[ -n $dir/${~POWERLEVEL9K_SHORTEN_FOLDER_MARKER}(#qN) ]] && m+=$i
+				done
+				m+=1
+				for (( i=1; i < $#m; ++i )); do
+					(( m[i] - m[i+1] > 2 )) && parts[m[i+1]+1,m[i]-1]=($'\1')
+				done
+			fi
+			;;
+		*)
+			if (( shortenlen > 0 )); then
+				local -i len=$#parts
+				[[ -z $parts[1] ]] && (( --len ))
+				if (( len > shortenlen )); then
+					parts[1,-shortenlen-1]=($'\1')
+				fi
+			fi
+			;;
+	esac
+	# w=0: writable, 1: not writable, 2: does not exist.
+	local -i w=0 show_writable=0
+	case $POWERLEVEL9K_DIR_SHOW_WRITABLE in
+		true) show_writable=1;;
+		v2) show_writable=2;;
+		v3) show_writable=3;;
+	esac
+	if (( show_writable )) && [[ ! -w $_npp_cwd ]]; then
+		w=1
+		(( show_writable > 2 )) && [[ ! -e $_npp_cwd ]] && w=2
+	fi
+	local state= icon= a b c
+	for a b c in "${_npp_dir_classes[@]}"; do
+		if [[ $_npp_cwd == ${~a} ]]; then
+			[[ -n $b ]] && state=${(U)b}
+			icon=$'\1'$c
+			break
+		fi
+	done
+	if (( w )); then
+		if (( show_writable == 1 )); then
+			state=NOT_WRITABLE
+		elif (( w == 2 )); then
+			state+=${state:+_}NON_EXISTENT
+		else
+			state+=${state:+_}NOT_WRITABLE
+		fi
+		icon=LOCK_ICON
+	fi
+	typeset -g _npp_dir_p=$p _npp_dir_state=$state _npp_dir_icon=$icon _npp_dir_delim=$delim
+	typeset -gi _npp_dir_fake_first=fake_first _npp_dir_expand=expand _npp_dir_w=w
+	typeset -ga _npp_dir_parts=("${parts[@]}")
+	_npp_dir_emit 0
+	_npp_dir_rec=$#_npp_rk
+	[[ $_npp_rk[-1] == dir ]] || _npp_dir_rec=0
+}
+
+# The width of the shortening delimiter (p10k's _p9k_shorten_delim_len).
+_npp_delim_len() {
+	REPLY=${POWERLEVEL9K_SHORTEN_DELIMITER_LENGTH:--1}
+	(( REPLY >= 0 )) || { _npp_width $1 }
+}
+
+# p10k's truncate_to_unique: marks anchors and, for the parts that may be
+# shortened, the shortest prefix no sibling shares.
+_npp_dir_unique() {
+	local rp=${(g:oce:)p}
+	local -a rparts=("${(@s:/:)rp}")
+	local -i i=2 e=$(($#parts - shortenlen))
+	local -a orig
+	local before=$POWERLEVEL9K_DIR_TRUNCATE_BEFORE_MARKER
+	case $before in
+		first|last) before+=:0;;
+		(first|last):(|-)<->);;
+		*) before=;;
+	esac
+	[[ -z $POWERLEVEL9K_SHORTEN_FOLDER_MARKER ]] && before=
+	if [[ -n $before ]]; then
+		(( e += shortenlen ))
+		orig=("$parts[2]" "${(@)parts[$((shortenlen > $#parts ? -$#parts : -shortenlen)),-1]}")
+	elif [[ $p[1] == / ]]; then
+		(( ++i ))
+	fi
+	local key="$_npp_cwd"$'\0'$p$'\0'$e$'\0'"${(j: :)_npp_parent_mtimes}"
+	if [[ $_npp_dir_cache_key == $key ]]; then
+		parts=("${_npp_dir_cache_parts[@]}")
+		_npp_dir_short=("${_npp_dir_cache_short[@]}")
+		_npp_dir_saved=("${_npp_dir_cache_saved[@]}")
+		return
+	fi
+	local rtail=${(j./.)rparts[i,-1]}
+	local parent=$_npp_cwd[1,-2-$#rtail]
+	_npp_width $delim
+	local -i d=${POWERLEVEL9K_SHORTEN_DELIMITER_LENGTH:--1}
+	(( d >= 0 )) || d=REPLY
+	[[ -n $parts[i-1] ]] && parts[i-1]+=$'\2'
+	local marker=$POWERLEVEL9K_SHORTEN_FOLDER_MARKER
+	(( $+POWERLEVEL9K_SHORTEN_FOLDER_MARKER )) ||
+		marker='(.bzr|.citc|.git|.hg|.node-version|.python-version|.ruby-version|.shorten_folder_marker|.svn|.terraform|CVS|Cargo.toml|composer.json|go.mod|package.json)'
+	for (( ; i <= e; ++i )); do
+		local sub=$parts[i] rsub=$rparts[i]
+		local dir=$parent/$rsub
+		if [[ -n $marker && -n $dir/${~marker}(#qN) ]]; then
+			parts[i]+=$'\2'
+		else
+			local -i j=$rsub[(i)[^.]]
+			for (( ; j + d < $#rsub; ++j )); do
+				local -a matching=($parent/$rsub[1,j]*/(N))
+				(( $#matching == 1 )) && break
+			done
+			local -i saved=$(( ${(m)#${(V)${rsub:$j}}} - d ))
+			if (( saved > 0 )); then
+				_npp_dir_short[i]=${(V)${rsub[1,j]}}
+				_npp_dir_saved[i]=$saved
+			fi
+		fi
+		parent+=/$rsub
+	done
+	if [[ -n $before ]]; then
+		local _2=$'\2'
+		if [[ $before == last* ]]; then
+			(( e = ${parts[(I)*$_2]} + ${before#*:} ))
+		else
+			(( e = ${parts[(ib:2:)*$_2]} + ${before#*:} ))
+		fi
+		if (( e > 1 && e <= $#parts )); then
+			parts[1,e-1]=()
+			_npp_dir_short[1,e-1]=()
+			_npp_dir_saved[1,e-1]=()
+			fake_first=1
+		elif [[ $p == /?* ]]; then
+			parts[2]=$orig[1]$'\2'
+		fi
+		for ((i = $#parts < shortenlen ? $#parts : shortenlen; i > 0; --i)); do
+			[[ $parts[-i] == *$'\2' ]] && continue
+			parts[-i]=$orig[-i]$'\2'
+			_npp_dir_short[$#parts-i+1]=
+		done
+	else
+		for (( ; i <= $#parts; ++i )); do
+			parts[i]+=$'\2'
+		done
+	fi
+	typeset -g _npp_dir_cache_key=$key
+	typeset -ga _npp_dir_cache_parts=("${parts[@]}") _npp_dir_cache_short=("${_npp_dir_short[@]}")
+	typeset -ga _npp_dir_cache_saved=("${_npp_dir_saved[@]}")
+}
+
+# How far the directory must shrink: REPLY = p10k's `_p9k__h` for a line
+# with $1 free columns at full length.
+_npp_dir_limit() {
+	local -i m=$1
+	local max=${POWERLEVEL9K_DIR_MAX_LENGTH:-0}
+	REPLY=0
+	if [[ $max == <->('%'|) ]]; then
+		local lim=
+		if [[ $max[-1] == '%' ]]; then
+			lim=$(( _npp_dir_len - 0.01 * ${max[1,-2]} * COLUMNS ))
+		else
+			(( max > 0 && _npp_dir_len > max )) && lim=$(( _npp_dir_len - max ))
+		fi
+		[[ -n $lim ]] && (( m + lim > REPLY )) && REPLY=$(( m + lim ))
+	fi
+	REPLY=${REPLY%.*}
+}
+
+# Emits the dir segment from _npp_dir_* with $1 columns to spare (negative:
+# shorten unique-prefix parts, left to right, until that many are saved).
+_npp_dir_emit() {
+	local -i d=$1 i
+	local -a parts=("${_npp_dir_parts[@]}")
+	local state=dir${_npp_dir_state:+_$_npp_dir_state} p=$_npp_dir_p
+	local style bg fg
+	_npp_color dir "$_npp_dir_state" BACKGROUND blue; bg=$REPLY
+	_npp_color dir "$_npp_dir_state" FOREGROUND "$_npp_color1"; fg=$REPLY
+	style=%b${${bg:+"%K{$bg}"}:-%k}${${fg:+"%F{$fg}"}:-%f}
+	for (( i = 1; d < 0 && i <= $#parts; ++i )); do
+		if [[ -n $_npp_dir_short[i] ]]; then
+			parts[i]=$'\3'${_npp_dir_short[i]}$'\1\3'
+			(( d += _npp_dir_saved[i] ))
+		fi
+	done
+	parts=("${(@)parts//\%/%%}")
+	local home=\~
+	(( $+POWERLEVEL9K_HOME_FOLDER_ABBREVIATION )) && home=${(g::)POWERLEVEL9K_HOME_FOLDER_ABBREVIATION}
+	if [[ $home != '~' && $_npp_dir_fake_first == 0 && $p == ('~'|'~/'*) ]]; then
+		parts[1]=$home
+		[[ $home == *%* ]] && parts[1]+=$style
+	elif [[ $POWERLEVEL9K_DIR_OMIT_FIRST_CHARACTER == true && $_npp_dir_fake_first == 0 && $#parts > 1 && -z $parts[1] && -n $parts[2] ]]; then
+		parts[1]=()
+	fi
+	# p10k spells the per-state names of these checks `PROMPT_DIR_<STATE>_…`.
+	local last_style= u=PROMPT_${(U)state} st=$_npp_dir_state
+	_npp_param dir "$st" PATH_HIGHLIGHT_BOLD ''
+	[[ $REPLY == true ]] && last_style+=%B
+	if (( $+parameters[POWERLEVEL9K_DIR_PATH_HIGHLIGHT_FOREGROUND] ||
+	      $+parameters[POWERLEVEL9K_${u}_PATH_HIGHLIGHT_FOREGROUND] )); then
+		_npp_color dir "$st" PATH_HIGHLIGHT_FOREGROUND ''
+		last_style+=${${REPLY:+"%F{$REPLY}"}:-%f}
+	fi
+	[[ -n $last_style ]] && parts[-1]=$last_style${parts[-1]//$'\1'/$'\1'$last_style}$style
+	local anchor_style=
+	_npp_param dir "$st" ANCHOR_BOLD ''
+	[[ $REPLY == true ]] && anchor_style+=%B
+	if (( $+parameters[POWERLEVEL9K_DIR_ANCHOR_FOREGROUND] ||
+	      $+parameters[POWERLEVEL9K_${u}_ANCHOR_FOREGROUND] )); then
+		_npp_color dir "$st" ANCHOR_FOREGROUND ''
+		anchor_style+=${${REPLY:+"%F{$REPLY}"}:-%f}
+	fi
+	if [[ -n $anchor_style ]]; then
+		if [[ -z $last_style ]]; then
+			parts=("${(@)parts/%(#b)(*)$'\2'/$anchor_style$match[1]$style}")
+		else
+			(( $#parts > 1 )) && parts[1,-2]=("${(@)parts[1,-2]/%(#b)(*)$'\2'/$anchor_style$match[1]$style}")
+			parts[-1]=${parts[-1]/$'\2'}
+		fi
+	else
+		parts=("${(@)parts/$'\2'}")
+	fi
+	local delim=${_npp_dir_delim//\%/%%}
+	if (( $+parameters[POWERLEVEL9K_DIR_SHORTENED_FOREGROUND] ||
+	      $+parameters[POWERLEVEL9K_${u}_SHORTENED_FOREGROUND] )); then
+		_npp_color dir "$st" SHORTENED_FOREGROUND ''
+		local shortened=${${REPLY:+"%F{$REPLY}"}:-%f}
+		[[ $delim == *%* ]] && delim+=$style$shortened
+		parts=("${(@)parts/(#b)$'\3'(*)$'\1'(*)$'\3'/$shortened$match[1]$delim$match[2]$style}")
+		parts=("${(@)parts/(#b)(*)$'\1'(*)/$shortened$match[1]$delim$match[2]$style}")
+	else
+		[[ $delim == *%* ]] && delim+=$style
+		parts=("${(@)parts/$'\1'/$delim}")
+		parts=("${(@)parts//$'\3'}")
+	fi
+	local sep=
+	if [[ $_npp_cwd == / && $POWERLEVEL9K_DIR_OMIT_FIRST_CHARACTER == true ]]; then
+		sep=/
+	else
+		if (( $+parameters[POWERLEVEL9K_DIR_PATH_SEPARATOR_FOREGROUND] ||
+		      $+parameters[POWERLEVEL9K_${u}_PATH_SEPARATOR_FOREGROUND] )); then
+			_npp_color dir "$st" PATH_SEPARATOR_FOREGROUND ''
+			sep=${${REPLY:+"%F{$REPLY}"}:-%f}
+		fi
+		_npp_param dir "$st" PATH_SEPARATOR /
+		sep+=${(g::)REPLY}
+		[[ $sep == *%* ]] && sep+=$style
+	fi
+	local content="${(pj.$sep.)parts}"
+	(( $1 == 0 )) && { _npp_width $content; typeset -gi _npp_dir_len=REPLY }
+	_npp_segment "$_npp_dir_state" blue "$_npp_color1" "$_npp_dir_icon" "$content"
+}
+
+_npp_seg_vcs() {
+	case $_npp_vcs_state in
+		ok|stale) ;;
+		loading)
+			_npp_str VCS_LOADING_TEXT loading
+			_npp_segment LOADING 8 "$_npp_color1" VCS_LOADING_ICON "$REPLY"
+			return
+			;;
+		*) return;;
+	esac
+	local state=
+	[[ $_npp_vcs_state == stale ]] && state=LOADING
+	local -a hooks=(vcs-detect-changes git-untracked git-aheadbehind git-stash git-remotebranch git-tagname)
+	(( $+POWERLEVEL9K_VCS_GIT_HOOKS )) && hooks=($POWERLEVEL9K_VCS_GIT_HOOKS)
+	if [[ $POWERLEVEL9K_VCS_DISABLE_GITSTATUS_FORMATTING == true ]]; then
+		if [[ -z $state ]]; then
+			if [[ $VCS_STATUS_HAS_CONFLICTED == 1 && $POWERLEVEL9K_VCS_CONFLICTED_STATE == true ]]; then
+				state=CONFLICTED
+			elif [[ $VCS_STATUS_HAS_STAGED != 0 || $VCS_STATUS_HAS_UNSTAGED != 0 ]]; then
+				state=MODIFIED
+			elif [[ $VCS_STATUS_HAS_UNTRACKED != 0 ]]; then
+				state=UNTRACKED
+			else
+				state=CLEAN
+			fi
+		fi
+		_npp_vcs_icon $VCS_STATUS_REMOTE_URL
+		_npp_segment $state $_npp_vcs_bg[$state] "$_npp_color1" "$REPLY" ''
+		return
+	fi
+	(( ${hooks[(I)git-untracked]} )) || VCS_STATUS_HAS_UNTRACKED=0
+	(( ${hooks[(I)git-aheadbehind]} )) || { VCS_STATUS_COMMITS_AHEAD=0; VCS_STATUS_COMMITS_BEHIND=0 }
+	(( ${hooks[(I)git-stash]} )) || VCS_STATUS_STASHES=0
+	(( ${hooks[(I)git-remotebranch]} )) || VCS_STATUS_REMOTE_BRANCH=
+	(( ${hooks[(I)git-tagname]} )) || VCS_STATUS_TAG=
+	local -i ahead_max=${POWERLEVEL9K_VCS_COMMITS_AHEAD_MAX_NUM:--1} behind_max=${POWERLEVEL9K_VCS_COMMITS_BEHIND_MAX_NUM:--1}
+	(( ahead_max >= 0 && VCS_STATUS_COMMITS_AHEAD > ahead_max )) && VCS_STATUS_COMMITS_AHEAD=$ahead_max
+	(( behind_max >= 0 && VCS_STATUS_COMMITS_BEHIND > behind_max )) && VCS_STATUS_COMMITS_BEHIND=$behind_max
+	local icon= content= ws=
+	if (( ${hooks[(I)vcs-detect-changes]} )); then
+		if [[ $VCS_STATUS_HAS_CONFLICTED == 1 && $POWERLEVEL9K_VCS_CONFLICTED_STATE == true ]]; then
+			: ${state:=CONFLICTED}
+		elif [[ $VCS_STATUS_HAS_STAGED != 0 || $VCS_STATUS_HAS_UNSTAGED != 0 ]]; then
+			: ${state:=MODIFIED}
+		elif [[ $VCS_STATUS_HAS_UNTRACKED != 0 ]]; then
+			: ${state:=UNTRACKED}
+		fi
+		_npp_vcs_icon $VCS_STATUS_REMOTE_URL
+		icon=$REPLY
+	fi
+	: ${state:=CLEAN}
+	local -i hash_len=${POWERLEVEL9K_CHANGESET_HASH_LENGTH:-8}
+	if [[ $POWERLEVEL9K_SHOW_CHANGESET == true || -z $VCS_STATUS_LOCAL_BRANCH ]]; then
+		_npp_icon vcs $state VCS_COMMIT_ICON
+		_npp_vcs_fmt COMMIT "$REPLY${${VCS_STATUS_COMMIT:0:$hash_len}:-HEAD}"
+		ws=' '
+	fi
+	if [[ -n $VCS_STATUS_LOCAL_BRANCH ]]; then
+		local branch=$ws
+		if [[ $POWERLEVEL9K_HIDE_BRANCH_ICON != true ]]; then
+			_npp_icon vcs $state VCS_BRANCH_ICON
+			branch+=$REPLY
+		fi
+		local -i len=${POWERLEVEL9K_VCS_SHORTEN_LENGTH:-0} min=${POWERLEVEL9K_VCS_SHORTEN_MIN_LENGTH:-0}
+		if (( $+POWERLEVEL9K_VCS_SHORTEN_LENGTH && $+POWERLEVEL9K_VCS_SHORTEN_MIN_LENGTH &&
+		      $#VCS_STATUS_LOCAL_BRANCH > min && $#VCS_STATUS_LOCAL_BRANCH > len )) &&
+		   [[ $POWERLEVEL9K_VCS_SHORTEN_STRATEGY == (truncate_middle|truncate_from_right) ]]; then
+			_npp_vcs_delim
+			branch+=${VCS_STATUS_LOCAL_BRANCH[1,len]//\%/%%}$REPLY
+			if [[ $POWERLEVEL9K_VCS_SHORTEN_STRATEGY == truncate_middle ]]; then
+				_npp_vcs_style $state BRANCH
+				branch+=$REPLY${VCS_STATUS_LOCAL_BRANCH[-len,-1]//\%/%%}
+			fi
+		else
+			branch+=${VCS_STATUS_LOCAL_BRANCH//\%/%%}
+		fi
+		_npp_vcs_fmt BRANCH $branch
+	fi
+	if [[ $POWERLEVEL9K_VCS_HIDE_TAGS != true && -n $VCS_STATUS_TAG ]]; then
+		_npp_icon vcs $state VCS_TAG_ICON
+		_npp_vcs_fmt TAG " $REPLY${VCS_STATUS_TAG//\%/%%}"
+	fi
+	if [[ -n $VCS_STATUS_ACTION ]]; then
+		_npp_vcs_fmt ACTION " | ${VCS_STATUS_ACTION//\%/%%}"
+	else
+		if [[ -n $VCS_STATUS_REMOTE_BRANCH && $VCS_STATUS_LOCAL_BRANCH != $VCS_STATUS_REMOTE_BRANCH ]]; then
+			_npp_icon vcs $state VCS_REMOTE_BRANCH_ICON
+			_npp_vcs_fmt REMOTE_BRANCH " $REPLY${VCS_STATUS_REMOTE_BRANCH//\%/%%}"
+		fi
+		if [[ $VCS_STATUS_HAS_STAGED == 1 || $VCS_STATUS_HAS_UNSTAGED == 1 || $VCS_STATUS_HAS_UNTRACKED == 1 ]]; then
+			_npp_icon vcs $state VCS_DIRTY_ICON
+			_npp_vcs_fmt DIRTY "$REPLY"
+			if [[ $VCS_STATUS_HAS_STAGED == 1 ]]; then
+				_npp_icon vcs $state VCS_STAGED_ICON
+				(( ${POWERLEVEL9K_VCS_STAGED_MAX_NUM:-1} != 1 )) && REPLY+=$VCS_STATUS_NUM_STAGED
+				_npp_vcs_fmt STAGED " $REPLY"
+			fi
+			if [[ $VCS_STATUS_HAS_UNSTAGED == 1 ]]; then
+				_npp_icon vcs $state VCS_UNSTAGED_ICON
+				(( ${POWERLEVEL9K_VCS_UNSTAGED_MAX_NUM:-1} != 1 )) && REPLY+=$VCS_STATUS_NUM_UNSTAGED
+				_npp_vcs_fmt UNSTAGED " $REPLY"
+			fi
+			if [[ $VCS_STATUS_HAS_UNTRACKED == 1 ]]; then
+				_npp_icon vcs $state VCS_UNTRACKED_ICON
+				(( ${POWERLEVEL9K_VCS_UNTRACKED_MAX_NUM:-1} != 1 )) && REPLY+=$VCS_STATUS_NUM_UNTRACKED
+				_npp_vcs_fmt UNTRACKED " $REPLY"
+			fi
+		fi
+		if (( VCS_STATUS_COMMITS_BEHIND > 0 )); then
+			_npp_icon vcs $state VCS_INCOMING_CHANGES_ICON
+			(( behind_max != 1 )) && REPLY+=$VCS_STATUS_COMMITS_BEHIND
+			_npp_vcs_fmt INCOMING_CHANGES " $REPLY"
+		fi
+		if (( VCS_STATUS_COMMITS_AHEAD > 0 )); then
+			_npp_icon vcs $state VCS_OUTGOING_CHANGES_ICON
+			(( ahead_max != 1 )) && REPLY+=$VCS_STATUS_COMMITS_AHEAD
+			_npp_vcs_fmt OUTGOING_CHANGES " $REPLY"
+		fi
+		if (( VCS_STATUS_STASHES > 0 )); then
+			_npp_icon vcs $state VCS_STASH_ICON
+			_npp_vcs_fmt STASH " $REPLY$VCS_STATUS_STASHES"
+		fi
+	fi
+	_npp_segment $state $_npp_vcs_bg[$state] "$_npp_color1" "$icon" "$content"
+}
+
+# Appends a styled part to `content` (in _npp_seg_vcs).
+_npp_vcs_fmt() {
+	_npp_vcs_style $state $1
+	content+=$REPLY$2
+}
+
+# p10k's _p9k_vcs_style STATE PART.
+_npp_vcs_style() {
+	local style=%b var
+	_npp_color vcs $1 BACKGROUND $_npp_vcs_bg[$1]
+	style+=${${REPLY:+"%K{$REPLY}"}:-%k}
+	var=POWERLEVEL9K_VCS_$1_$2FORMAT_FOREGROUND
+	if (( $+parameters[$var] )); then
+		_npp_tcolor ${(P)var}
+	else
+		var=POWERLEVEL9K_VCS_$2FORMAT_FOREGROUND
+		if (( $+parameters[$var] )); then
+			_npp_tcolor ${(P)var}
+		else
+			_npp_color vcs $1 FOREGROUND $_npp_color1
+		fi
+	fi
+	REPLY=$style${${REPLY:+"%F{$REPLY}"}:-%f}
+}
+
+# The icon name for a git remote URL.
+_npp_vcs_icon() {
+	local pat icon
+	for pat icon in "${(@)_npp_vcs_remote_icons}"; do
+		if [[ $1 == $~pat ]]; then
+			REPLY=$icon
+			return
+		fi
+	done
+	REPLY=
+}
+
+# What a shortened branch name puts in place of what it drops.
+_npp_vcs_delim() {
+	if (( $+POWERLEVEL9K_VCS_SHORTEN_DELIMITER )); then
+		REPLY=${(g::)POWERLEVEL9K_VCS_SHORTEN_DELIMITER}
+	elif [[ $langinfo[CODESET] == (utf|UTF)(-|)8 ]]; then
+		REPLY=$'\u2026'
+	else
+		REPLY=..
+	fi
+}
+
+_npp_seg_prompt_char() {
+	local ok=OK fg=76 ch
+	(( _npp_status )) && ok=ERROR fg=196
+	case $_npp_mode in
+		VICMD) ch='❮';;
+		VIVIS) ch='Ⅴ';;
+		VIOWR) ch='▶';;
+		*) ch='❯';;
+	esac
+	_npp_segment ${ok}_$_npp_mode "$_npp_color1" $fg '' $ch
+}
+
+_npp_seg_vi_mode() {
+	local ins cmd vis owr
+	_npp_str VI_INSERT_MODE_STRING INSERT; ins=$REPLY
+	_npp_str VI_COMMAND_MODE_STRING NORMAL; cmd=$REPLY
+	case $_npp_mode in
+		VIVIS)
+			if (( $+POWERLEVEL9K_VI_VISUAL_MODE_STRING )); then
+				_npp_str VI_VISUAL_MODE_STRING; vis=$REPLY
+				_npp_segment VISUAL "$_npp_color1" white '' "$vis"
+			else
+				_npp_segment NORMAL "$_npp_color1" white '' "$cmd"
+			fi
+			;;
+		VICMD)
+			_npp_segment NORMAL "$_npp_color1" white '' "$cmd"
+			;;
+		VIOWR)
+			if (( $+POWERLEVEL9K_VI_OVERWRITE_MODE_STRING )); then
+				_npp_str VI_OVERWRITE_MODE_STRING; owr=$REPLY
+				_npp_segment OVERWRITE "$_npp_color1" blue '' "$owr"
+			elif [[ -n $ins ]]; then
+				_npp_segment INSERT "$_npp_color1" blue '' "$ins"
+			fi
+			;;
+		*)
+			[[ -n $ins ]] && _npp_segment INSERT "$_npp_color1" blue '' "$ins"
+			;;
+	esac
+}
+
+_npp_seg_status() {
+	local state=OK
+	(( _npp_status )) && state=ERROR
+	if [[ $POWERLEVEL9K_STATUS_EXTENDED_STATES == true ]]; then
+		if (( _npp_status )); then
+			if (( $#_npp_pipestatus > 1 )); then
+				state+=_PIPE
+			elif (( _npp_status > 128 )); then
+				state+=_SIGNAL
+			fi
+		elif [[ "$_npp_pipestatus" == *[1-9]* ]]; then
+			state+=_PIPE
+		fi
+	fi
+	_npp_bool STATUS_$state 1
+	(( REPLY )) || return
+	local text
+	_npp_bool STATUS_SHOW_PIPESTATUS 1
+	if (( REPLY )); then
+		local code
+		local -a texts
+		for code in $_npp_pipestatus; do
+			_npp_exit_text $code
+			texts+=$REPLY
+		done
+		text=${(j:|:)texts}
+	else
+		_npp_exit_text $_npp_status
+		text=$REPLY
+	fi
+	local -i verbose cross ok_non_verbose
+	_npp_bool STATUS_VERBOSE 1; verbose=REPLY
+	_npp_bool STATUS_CROSS 0; cross=REPLY
+	_npp_bool STATUS_OK_IN_NON_VERBOSE 0; ok_non_verbose=REPLY
+	if (( _npp_status )); then
+		if (( !cross && verbose )); then
+			_npp_segment $state red yellow1 CARRIAGE_RETURN_ICON "$text"
+		else
+			_npp_segment $state "$_npp_color1" red FAIL_ICON ''
+		fi
+	elif (( verbose || ok_non_verbose )); then
+		[[ $state == OK ]] && text=
+		_npp_segment $state "$_npp_color1" green OK_ICON "$text"
+	fi
+}
+
+# An exit code as p10k's status segment shows it.
+_npp_exit_text() {
+	REPLY=$1
+	(( $1 > 128 && $1 <= 128 + $#signals - 1 )) || return 0
+	_npp_bool STATUS_HIDE_SIGNAME 0
+	(( REPLY )) && { REPLY=$1; return }
+	local -i n=$(( $1 - 128 ))
+	local sig=$signals[n+1]
+	_npp_bool STATUS_VERBOSE_SIGNAME 1
+	(( REPLY )) && REPLY="SIG$sig($n)" || REPLY=$sig
+}
+
+_npp_seg_command_execution_time() {
+	(( $+_npp_duration )) || return
+	local threshold=${POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD:-3}
+	(( _npp_duration >= threshold )) || return
+	local text
+	local -i precision=${POWERLEVEL9K_COMMAND_EXECUTION_TIME_PRECISION:-2}
+	if (( _npp_duration < 60 )); then
+		if (( !precision )); then
+			local -i sec=$((_npp_duration + 0.5))
+		else
+			local -F $precision sec=_npp_duration
+		fi
+		text=${sec}s
+	else
+		local -i d=$((_npp_duration + 0.5))
+		if [[ ${POWERLEVEL9K_COMMAND_EXECUTION_TIME_FORMAT:-H:M:S} == H:M:S ]]; then
+			text=${(l.2..0.)$((d % 60))}
+			if (( d >= 60 )); then
+				text=${(l.2..0.)$((d / 60 % 60))}:$text
+				if (( d >= 36000 )); then
+					text=$((d / 3600)):$text
+				elif (( d >= 3600 )); then
+					text=0$((d / 3600)):$text
+				fi
+			fi
+		else
+			text="$((d % 60))s"
+			if (( d >= 60 )); then
+				text="$((d / 60 % 60))m $text"
+				if (( d >= 3600 )); then
+					text="$((d / 3600 % 24))h $text"
+					(( d >= 86400 )) && text="$((d / 86400))d $text"
+				fi
+			fi
+		fi
+	fi
+	_npp_segment '' red yellow1 EXECUTION_TIME_ICON "$text"
+}
+
+_npp_seg_background_jobs() {
+	local -i jobs=_npp_jobs
+	(( jobs )) || return
+	local text=
+	if [[ $POWERLEVEL9K_BACKGROUND_JOBS_VERBOSE != false ]]; then
+		if [[ $POWERLEVEL9K_BACKGROUND_JOBS_VERBOSE_ALWAYS == true ]] || (( jobs != 1 )); then
+			text=$jobs
+		fi
+	fi
+	if [[ -n $text ]]; then
+		_npp_segment '' "$_npp_color1" cyan BACKGROUND_JOBS_ICON "$text"
+	else
+		_npp_segment '' "$_npp_color1" cyan BACKGROUND_JOBS_ICON ''
+	fi
+}
+
+_npp_seg_direnv() {
+	[[ -n ${DIRENV_DIR-} ]] || return
+	_npp_segment '' "$_npp_color1" yellow DIRENV_ICON ''
+}
+
+_npp_seg_yazi() {
+	[[ -n $YAZI_LEVEL ]] || return
+	_npp_segment '' "$_npp_color1" yellow YAZI_ICON "${YAZI_LEVEL//\%/%%}"
+}
+
+_npp_seg_virtualenv() {
+	[[ -n $VIRTUAL_ENV ]] || return
+	local msg= v
+	if [[ $POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION != false ]] && _npp_python_version; then
+		msg="${REPLY//\%/%%} "
+	fi
+	local cfg=$VIRTUAL_ENV/pyvenv.cfg
+	local -a st
+	zstat -A st +mtime -- $cfg 2>/dev/null || st=(-1)
+	if [[ $_npp_venv_cache != $cfg:$st[1]:* ]]; then
+		local prompt=
+		if [[ -r $cfg ]]; then
+			local text=$(<$cfg)
+			if [[ $'\n'$text$'\n' == (#b)*$'\n'prompt[$' \t']#=([^$'\n']#)$'\n'* ]]; then
+				prompt=${${match[1]##[$' \t']#}%%[$' \t']#}
+				[[ $prompt == (\"*\"|\'*\') ]] && prompt=${(Vg:e:)${prompt[2,-2]}}
+			fi
+		fi
+		_npp_venv_cache=$cfg:$st[1]:$prompt
+	fi
+	v=${_npp_venv_cache#$cfg:$st[1]:}
+	if [[ -z $v ]]; then
+		v=${VIRTUAL_ENV:t}
+		local generic=${(j:|:)${POWERLEVEL9K_VIRTUALENV_GENERIC_NAMES-virtualenv venv .venv env}}
+		if [[ $VIRTUAL_ENV_PROMPT == '('?*') ' && $VIRTUAL_ENV_PROMPT != "($v) " ]]; then
+			v=$VIRTUAL_ENV_PROMPT[2,-3]
+		elif [[ $v == ($~generic) ]]; then
+			v=${VIRTUAL_ENV:h:t}
+		fi
+	fi
+	local ld rd
+	_npp_str VIRTUALENV_LEFT_DELIMITER '('; ld=$REPLY
+	_npp_str VIRTUALENV_RIGHT_DELIMITER ')'; rd=$REPLY
+	msg+="$ld${v//\%/%%}$rd"
+	_npp_segment '' blue "$_npp_color1" PYTHON_ICON "$msg"
+}
+
+_npp_seg_anaconda() {
+	local p=${CONDA_PREFIX:-$CONDA_ENV_PATH}
+	[[ -n $p ]] || return
+	local msg=
+	if _npp_python_version; then
+		P9K_ANACONDA_PYTHON_VERSION=$REPLY
+		[[ $POWERLEVEL9K_ANACONDA_SHOW_PYTHON_VERSION != false ]] && msg="${REPLY//\%/%%} "
+	else
+		unset P9K_ANACONDA_PYTHON_VERSION
+	fi
+	local ld rd
+	_npp_str ANACONDA_LEFT_DELIMITER '('; ld=$REPLY
+	_npp_str ANACONDA_RIGHT_DELIMITER ')'; rd=$REPLY
+	msg+="$ld${${p:t}//\%/%%}$rd"
+	_npp_segment '' blue "$_npp_color1" PYTHON_ICON "$msg"
+}
+
+_npp_seg_rust_version() {
+	(( $+commands[rustc] )) || return
+	# rustup picks the toolchain per directory (an override file, an override
+	# in its settings) or from the environment: cache per project.
+	local project=$_npp_cwd_a
+	if _npp_upglob Cargo.toml -.; then
+		project=$_npp_parent_dirs[REPLY]
+	elif [[ $POWERLEVEL9K_RUST_VERSION_PROJECT_ONLY != false ]]; then
+		return
+	fi
+	local -a deps=(${RUSTUP_HOME:-$HOME/.rustup}/settings.toml)
+	_npp_upglob 'rust-toolchain(|.toml)' -. && deps+=($_npp_parent_dirs[REPLY]/rust-toolchain(|.toml)(N))
+	_npp_cached_cmd 0 "rustc $RUSTUP_TOOLCHAIN $project ${(j: :)deps}" $deps -- rustc --version || return
+	local v=${${REPLY#rustc }%% *}
+	[[ -n $v ]] || return
+	_npp_segment '' darkorange "$_npp_color1" RUST_ICON "${v//\%/%%}"
+}
+
+_npp_seg_go_version() {
+	(( $+commands[go] )) || return
+	_npp_cached_cmd 0 go -- go version || return
+	[[ $REPLY == (#b)*go([[:digit:].]##)* ]] || return
+	local v=$match[1]
+	if [[ $POWERLEVEL9K_GO_VERSION_PROJECT_ONLY != false ]]; then
+		local p=$GOPATH
+		if [[ -z $p ]]; then
+			if [[ -d $HOME/go ]]; then
+				p=$HOME/go
+			else
+				_npp_cached_cmd 0 gopath -- go env GOPATH && p=$REPLY
+				[[ -n $p ]] || return
+			fi
+		fi
+		if [[ $_npp_cwd/ != $p/* && $_npp_cwd_a/ != $p/* ]]; then
+			_npp_upglob go.mod -. || return
+		fi
+	fi
+	_npp_segment '' green grey93 GO_ICON "${v//\%/%%}"
+}
+
+_npp_seg_node_version() {
+	(( $+commands[node] )) || return
+	local -i idx
+	_npp_upglob package.json -.
+	idx=REPLY
+	(( idx )) || [[ $POWERLEVEL9K_NODE_VERSION_PROJECT_ONLY != true ]] || return
+	local -a deps
+	(( idx )) && deps+=($_npp_parent_dirs[idx]/package.json)
+	_npp_cached_cmd 0 "node ${(j: :)deps}" $deps -- node --version || return
+	[[ $REPLY == v?* ]] || return
+	local v=${REPLY#v}
+	_npp_segment '' green white NODE_ICON "${v//\%/%%}"
+}
+
+_npp_seg_context() {
+	local user=${(%):-%n} content= state
+	if [[ $POWERLEVEL9K_ALWAYS_SHOW_CONTEXT != true && -n $DEFAULT_USER && $P9K_SSH == 0 ]]; then
+		if [[ $user == $DEFAULT_USER ]]; then
+			[[ $POWERLEVEL9K_ALWAYS_SHOW_USER == true ]] || return
+			content=${user//\%/%%}
+		fi
+	fi
+	if [[ ${(%):-%#} == '#' ]]; then
+		state=ROOT
+	elif (( P9K_SSH )); then
+		[[ -n $SUDO_COMMAND ]] && state=REMOTE_SUDO || state=REMOTE
+	elif [[ -n $SUDO_COMMAND ]]; then
+		state=SUDO
+	else
+		state=DEFAULT
+	fi
+	local text=$content
+	if [[ -z $text ]]; then
+		local var=POWERLEVEL9K_CONTEXT_${state}_TEMPLATE
+		if (( $+parameters[$var] )); then
+			text=${(g::)${(P)var}}
+		else
+			_npp_str CONTEXT_TEMPLATE '%n@%m'
+			text=$REPLY
+		fi
+	fi
+	_npp_segment $state "$_npp_color1" yellow '' "$text"
+}
+
+_npp_seg_load() {
+	[[ -n $_npp_load ]] || return
+	local -F pct='100. * _npp_load / _npp_num_cpus'
+	if (( pct > ${POWERLEVEL9K_LOAD_CRITICAL_PCT:-70} )); then
+		_npp_segment CRITICAL red "$_npp_color1" LOAD_ICON "$_npp_load"
+	elif (( pct > ${POWERLEVEL9K_LOAD_WARNING_PCT:-50} )); then
+		_npp_segment WARNING yellow "$_npp_color1" LOAD_ICON "$_npp_load"
+	else
+		_npp_segment NORMAL green "$_npp_color1" LOAD_ICON "$_npp_load"
+	fi
+}
+
+_npp_seg_time() {
+	_npp_segment '' "$_npp_color2" "$_npp_color1" TIME_ICON "${_npp_time//\%/%%}"
+}
+
+# The load average: read from /proc where there is one, else fetched from
+# sysctl in the background at most every few seconds.
+_npp_load_fetch() {
+	if [[ -r /proc/loadavg ]]; then
+		local -a v=(${=${:-"$(</proc/loadavg)"}})
+		_npp_load=${v[$_npp_load_which]//,/.}
+		return
+	fi
+	(( $+commands[sysctl] )) && _npp_async load 5 _npp_load_collect
+}
+
+# Runs in the background: the load average from sysctl.
+_npp_load_collect() {
+	local -a v=(${=$(LC_ALL=C command sysctl -n vm.loadavg)})
+	local load=${v[_npp_load_which+1]//,/.}
+	[[ $load == <->(|.<->) ]] && print -r -- "_npp_load=${(qq)load}"
+}
+
+typeset -gA _npp_vcs_bg=(CLEAN 2 MODIFIED 3 UNTRACKED 2 LOADING 8 CONFLICTED 3)
+
+# The git remote icons and the status backend.
+_npp_init_vcs() {
+	_npp_vcs_backend_init
+	if (( $+POWERLEVEL9K_VCS_GIT_REMOTE_ICONS )); then
+		typeset -ga _npp_vcs_remote_icons=("${POWERLEVEL9K_VCS_GIT_REMOTE_ICONS[@]}")
+		(( $#_npp_vcs_remote_icons & 1 )) && _npp_vcs_remote_icons+=('')
+	else
+		local domain icon
+		typeset -ga _npp_vcs_remote_icons=()
+		for domain icon in \
+			'archlinux.org' VCS_GIT_ARCHLINUX_ICON 'dev.azure.com|visualstudio.com' VCS_GIT_AZURE_ICON \
+			'bitbucket.org' VCS_GIT_BITBUCKET_ICON 'codeberg.org' VCS_GIT_CODEBERG_ICON \
+			'debian.org' VCS_GIT_DEBIAN_ICON 'freebsd.org' VCS_GIT_FREEBSD_ICON \
+			'freedesktop.org' VCS_GIT_FREEDESKTOP_ICON 'gitea.com|gitea.io' VCS_GIT_GITEA_ICON \
+			'github.com' VCS_GIT_GITHUB_ICON 'gitlab.com' VCS_GIT_GITLAB_ICON \
+			'gnome.org' VCS_GIT_GNOME_ICON 'gnu.org' VCS_GIT_GNU_ICON 'kde.org' VCS_GIT_KDE_ICON \
+			'kernel.org' VCS_GIT_LINUX_ICON 'sr.ht' VCS_GIT_SOURCEHUT_ICON; do
+			_npp_vcs_remote_icons+=('(|[A-Za-z0-9][A-Za-z0-9+.-]#://)(|[^:/?#]#[.@])((#i)'$domain')(|[/:?#]*)' $icon)
+		done
+		_npp_vcs_remote_icons+=('*' VCS_GIT_ICON)
+	fi
+}
+
+# The directory classes (p10k's default ETC/HOME/HOME_SUBFOLDER/DEFAULT).
+_npp_init_dir() {
+	if (( $+POWERLEVEL9K_DIR_CLASSES )); then
+		typeset -ga _npp_dir_classes=("${POWERLEVEL9K_DIR_CLASSES[@]}")
+		local -i i
+		for ((i = 3; i <= $#_npp_dir_classes; i += 3)); do
+			_npp_dir_classes[i]=${(g::)_npp_dir_classes[i]}
+		done
+	else
+		typeset -ga _npp_dir_classes=()
+		_npp_icon dir ETC ETC_ICON; _npp_dir_classes+=('/etc|/etc/*' ETC "$REPLY")
+		_npp_icon dir HOME HOME_ICON; _npp_dir_classes+=('~' HOME "$REPLY")
+		_npp_icon dir HOME_SUBFOLDER HOME_SUB_ICON; _npp_dir_classes+=('~/*' HOME_SUBFOLDER "$REPLY")
+		_npp_icon dir DEFAULT FOLDER_ICON; _npp_dir_classes+=('*' DEFAULT "$REPLY")
+	fi
+}
+
+# The icon of this system.
+_npp_init_os_icon() {
+	local name=LINUX_ICON
+	case $OSTYPE in
+		darwin*) name=APPLE_ICON;;
+		linux-android*) name=ANDROID_ICON;;
+		solaris*) name=SUNOS_ICON;;
+		cygwin*|msys*) name=WINDOWS_ICON;;
+		freebsd*|openbsd*|dragonfly*) name=FREEBSD_ICON;;
+		linux*)
+			local id=
+			if [[ -r /etc/os-release ]]; then
+				local -a lines=(${(M)${(f)"$(</etc/os-release)"}:#ID=*})
+				(( $#lines == 1 )) && id=${(Q)${lines[1]#ID=}}
+			elif [[ -e /etc/artix-release ]]; then
+				id=artix
+			fi
+			case $id in
+				*arch*) name=LINUX_ARCH_ICON;;
+				*raspbian*) name=LINUX_RASPBIAN_ICON;;
+				*debian*) [[ -f /etc/apt/sources.list.d/raspi.list ]] && name=LINUX_RASPBIAN_ICON || name=LINUX_DEBIAN_ICON;;
+				*ubuntu*) name=LINUX_UBUNTU_ICON;;
+				*elementary*) name=LINUX_ELEMENTARY_ICON;;
+				*fedora*) name=LINUX_FEDORA_ICON;;
+				*coreos*) name=LINUX_COREOS_ICON;;
+				*kali*) name=LINUX_KALI_ICON;;
+				*gentoo*) name=LINUX_GENTOO_ICON;;
+				*mageia*) name=LINUX_MAGEIA_ICON;;
+				*centos*) name=LINUX_CENTOS_ICON;;
+				*opensuse*|*tumbleweed*) name=LINUX_OPENSUSE_ICON;;
+				*sabayon*) name=LINUX_SABAYON_ICON;;
+				*slackware*) name=LINUX_SLACKWARE_ICON;;
+				*linuxmint*) name=LINUX_MINT_ICON;;
+				*alpine*) name=LINUX_ALPINE_ICON;;
+				*aosc*) name=LINUX_AOSC_ICON;;
+				*nixos*) name=LINUX_NIXOS_ICON;;
+				*devuan*) name=LINUX_DEVUAN_ICON;;
+				*manjaro*) name=LINUX_MANJARO_ICON;;
+				*void*) name=LINUX_VOID_ICON;;
+				*artix*) name=LINUX_ARTIX_ICON;;
+				*rhel*) name=LINUX_RHEL_ICON;;
+				amzn) name=LINUX_AMZN_ICON;;
+				endeavouros) name=LINUX_ENDEAVOUROS_ICON;;
+				rocky) name=LINUX_ROCKY_ICON;;
+				almalinux) name=LINUX_ALMALINUX_ICON;;
+				guix) name=LINUX_GUIX_ICON;;
+				neon) name=LINUX_NEON_ICON;;
+			esac
+			;;
+	esac
+	_npp_icon os_icon '' $name
+	typeset -g _npp_os_icon=$REPLY
+}
+
+# Which average to show, and the number of CPUs.
+_npp_init_load() {
+	case ${POWERLEVEL9K_LOAD_WHICH:-5} in
+		1) typeset -gi _npp_load_which=1;;
+		15) typeset -gi _npp_load_which=3;;
+		*) typeset -gi _npp_load_which=2;;
+	esac
+	if (( ! _npp_num_cpus )); then
+		if [[ -r /proc/cpuinfo ]]; then
+			typeset -gi _npp_num_cpus=${#${(@M)${(f)"$(</proc/cpuinfo)"}:#processor*}}
+		elif (( $+commands[sysctl] )); then
+			typeset -gi _npp_num_cpus="$(command sysctl -n hw.logicalcpu 2>/dev/null || command sysctl -n hw.ncpu 2>/dev/null)"
+		fi
+		(( _npp_num_cpus )) || _npp_num_cpus=1
+	fi
+}
+
+# Whether this is an SSH session (P9K_SSH, as p10k exports it).
+
+# The facts of a prompt.
+_npp_init_time() {
+	_npp_str TIME_FORMAT '%D{%H:%M:%S}'
+	typeset -g _npp_time_format=$REPLY
+}
+_npp_fetch_time() { _npp_time=${(%)_npp_time_format} }
+_npp_fetch_vcs() { _npp_vcs_query }
+_npp_fetch_load() { _npp_load_fetch }
+
+# SSH or not, as p10k's context tells them apart.
+_npp_init_context() {
+	[[ -z $P9K_SSH || $_P9K_SSH_TTY != $TTY ]] || return 0
+	typeset -gix P9K_SSH=0
+	typeset -gx _P9K_SSH_TTY=$TTY
+	if [[ -n $SSH_CLIENT || -n $SSH_TTY || -n $SSH_CONNECTION ]]; then
+		P9K_SSH=1
+	elif (( $+commands[who] )); then
+		local w ipv4='([0-9]{1,3}\.){3}[0-9]+' ipv6='(([0-9a-fA-F]+:)|:){2,}[0-9a-fA-F]+'
+		w="$(command who -m 2>/dev/null)"
+		[[ $w =~ "\(?($ipv4|$ipv6|([.][^. ]+){2})\)?\$" ]] && P9K_SSH=1
+	fi
+}
+
+
+# The toolbox/distrobox container name (p10k's _p9k_init_toolbox).
+_npp_init_toolbox() {
+	[[ -z $P9K_TOOLBOX_NAME ]] || return 0
+	if [[ -f /run/.containerenv && -r /run/.containerenv ]]; then
+		local name=(${(Q)${${(@M)${(f)"$(</run/.containerenv)"}:#name=*}#name=}})
+		[[ ${#name} -eq 1 && -n ${name[1]} ]] || return 0
+		typeset -g P9K_TOOLBOX_NAME=${name[1]}
+	elif [[ -n $DISTROBOX_ENTER_PATH ]]; then
+		local name=${(%):-%m}
+		if [[ -n $name && $name == $NAME* ]]; then
+			typeset -g P9K_TOOLBOX_NAME=$name
+		fi
+	fi
+}
+
+# Draws the name of the toolbox container the shell runs in.
+_npp_seg_toolbox() {
+	[[ -n $P9K_TOOLBOX_NAME ]] || return
+	_npp_segment '' "$_npp_color1" yellow TOOLBOX_ICON "$P9K_TOOLBOX_NAME"
+}
+
+# NordVPN status: p10k disables this segment (romkatv/powerlevel10k#2860,
+# prompt_nordvpn returns before doing anything), so it never draws.
+_npp_seg_nordvpn() {
+	return 1
+}
+
+# Draws the ranger nesting level when the shell was started from ranger.
+_npp_seg_ranger() {
+	[[ -n $RANGER_LEVEL ]] || return
+	_npp_segment '' "$_npp_color1" yellow RANGER_ICON "$RANGER_LEVEL"
+}
+
+# Draws the nnn nesting level when the shell was started from nnn.
+_npp_seg_nnn() {
+	[[ -n ${NNNLVL:#0} ]] || return
+	_npp_segment '' 6 "$_npp_color1" NNN_ICON "$NNNLVL"
+}
+
+# Draws the lf nesting level when the shell was started from lf.
+_npp_seg_lf() {
+	[[ -n ${LF_LEVEL:#0} ]] || return
+	_npp_segment '' 6 "$_npp_color1" LF_ICON "$LF_LEVEL"
+}
+
+# Marks a shell started from xplr.
+_npp_seg_xplr() {
+	[[ -n $XPLR_PID ]] || return
+	_npp_segment '' 6 "$_npp_color1" XPLR_ICON ''
+}
+
+# Marks a shell started from vim (:shell / :terminal).
+_npp_seg_vim_shell() {
+	[[ -n $VIMRUNTIME ]] || return
+	_npp_segment '' green "$_npp_color1" VIM_ICON ''
+}
+
+# Marks a shell started from Midnight Commander.
+_npp_seg_midnight_commander() {
+	[[ -n $MC_TMPDIR ]] || return
+	_npp_segment '' "$_npp_color1" yellow MIDNIGHT_COMMANDER_ICON ''
+}
+
+# Whether the nix_shell condition also looks for /nix/store on PATH.
+_npp_init_nix_shell() {
+	_npp_bool NIX_SHELL_INFER_FROM_PATH 0
+	typeset -gi _npp_indicators_nix_infer=$REPLY
+}
+
+# Draws the nix-shell kind (pure/impure) inside a nix shell.
+_npp_seg_nix_shell() {
+	if [[ -z ${IN_NIX_SHELL:#0} ]]; then
+		(( _npp_indicators_nix_infer )) && [[ -n ${path[(r)/nix/store/*]} ]] || return
+	fi
+	local k=${(M)IN_NIX_SHELL:#(pure|impure)}
+	_npp_segment '' 4 "$_npp_color1" NIX_SHELL_ICON "$k"
+}
+
+# Marks a shell started by `chezmoi cd`.
+_npp_seg_chezmoi_shell() {
+	[[ -n $CHEZMOI ]] || return
+	_npp_segment '' blue "$_npp_color1" CHEZMOI_ICON ''
+}
+
+# Draws whether oh-my-zsh per-directory-history uses the global or local history.
+_npp_seg_per_directory_history() {
+	[[ -n $PER_DIRECTORY_HISTORY_TOGGLE ]] || return
+	if [[ $_per_directory_history_is_global == true ]]; then
+		_npp_segment GLOBAL 3 "$_npp_color1" HISTORY_ICON global
+	else
+		_npp_segment LOCAL 5 "$_npp_color1" HISTORY_ICON local
+	fi
+}
+
+# Draws the proxy host when the proxy variables name exactly one.
+_npp_seg_proxy() {
+	[[ -n $all_proxy$http_proxy$https_proxy$ftp_proxy$ALL_PROXY$HTTP_PROXY$HTTPS_PROXY$FTP_PROXY ]] || return
+	local -U p=(
+		$all_proxy $http_proxy $https_proxy $ftp_proxy
+		$ALL_PROXY $HTTP_PROXY $HTTPS_PROXY $FTP_PROXY)
+	p=(${(@)${(@)${(@)p#*://}##*@}%%/*})
+	(( $#p == 1 )) || p=("")
+	_npp_segment '' "$_npp_color1" blue PROXY_ICON "$p[1]"
+}
+
+# todo.sh's binary and its TODO_FILE from the todo.txt config (p10k's init).
+_npp_init_todo() {
+	_npp_bool TODO_HIDE_ZERO_TOTAL 0; typeset -gi _npp_indicators_todo_hz_total=$REPLY
+	_npp_bool TODO_HIDE_ZERO_FILTERED 0; typeset -gi _npp_indicators_todo_hz_filtered=$REPLY
+	typeset -g _npp_indicators_todo_command= _npp_indicators_todo_file=
+	local todo_global=
+	if [[ -n ${_npp_indicators_todo_command::=${commands[todo.sh]}} ]]; then
+		todo_global=/etc/todo/config
+	elif [[ -n ${_npp_indicators_todo_command::=${commands[todo-txt]}} ]]; then
+		todo_global=/etc/todo-txt/config
+	fi
+	local cmd=$_npp_indicators_todo_command
+	[[ -n $cmd ]] || return 0
+	_npp_indicators_todo_file="$(exec -a $cmd ${commands[bash]:-:} 3>&1 &>/dev/null -c "
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=\$HOME/.todo/config
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=\$HOME/todo.cfg
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=\$HOME/.todo.cfg
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=\${XDG_CONFIG_HOME:-\$HOME/.config}/todo/config
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=${(qqq)cmd:h}/todo.cfg
+		[ -e \"\$TODOTXT_CFG_FILE\" ] || TODOTXT_CFG_FILE=\${TODOTXT_GLOBAL_CFG_FILE:-${(qqq)todo_global}}
+		[ -r \"\$TODOTXT_CFG_FILE\" ] || exit
+		source \"\$TODOTXT_CFG_FILE\"
+		printf "%s" \"\$TODO_FILE\" >&3")"
+}
+
+# Draws the todo.txt task count (filtered/total when they differ).
+_npp_seg_todo() {
+	unset P9K_TODO_TOTAL_TASK_COUNT P9K_TODO_FILTERED_TASK_COUNT
+	local file=$_npp_indicators_todo_file cmd=$_npp_indicators_todo_command
+	[[ -n $file && -r $file && -x $cmd ]] || return
+	_npp_cached_cmd 0 todo $file -- ${cmd:t} -p ls
+	local count=${${(f)REPLY}[-1]}
+	[[ $count == (#b)'TODO: '([[:digit:]]##)' of '([[:digit:]]##)' '* ]] || return
+	typeset -gi P9K_TODO_FILTERED_TASK_COUNT=$match[1]
+	typeset -gi P9K_TODO_TOTAL_TASK_COUNT=$match[2]
+	(( (P9K_TODO_TOTAL_TASK_COUNT || !_npp_indicators_todo_hz_total) &&
+		(P9K_TODO_FILTERED_TASK_COUNT || !_npp_indicators_todo_hz_filtered) )) || return
+	local text
+	if (( P9K_TODO_TOTAL_TASK_COUNT == P9K_TODO_FILTERED_TASK_COUNT )); then
+		text=$P9K_TODO_TOTAL_TASK_COUNT
+	else
+		text="$P9K_TODO_FILTERED_TASK_COUNT/$P9K_TODO_TOTAL_TASK_COUNT"
+	fi
+	_npp_segment '' grey50 "$_npp_color1" TODO_ICON "$text"
+}
+
+# Forgets the cached timewarrior state (p10k's _p9k_timewarrior_clear).
+_npp_indicators_timew_clear() {
+	typeset -g _npp_indicators_timew_dir= _npp_indicators_timew_file=
+	typeset -g _npp_indicators_timew_dir_mtime=0 _npp_indicators_timew_file_mtime=0
+	unset _npp_indicators_timew_tags
+}
+
+# Draws the tags of the running timewarrior interval, read from its data files.
+_npp_seg_timewarrior() {
+	(( $+commands[timew] )) || return
+	local dir
+	[[ -n ${dir::=$TIMEWARRIORDB} || -n ${dir::=~/.timewarrior}(#q-/N) ]] ||
+		dir=${XDG_DATA_HOME:-~/.local/share}/timewarrior
+	dir+=/data
+	local -a stat
+	[[ $dir == $_npp_indicators_timew_dir ]] || _npp_indicators_timew_clear
+	if [[ -n $_npp_indicators_timew_file ]]; then
+		zstat -A stat +mtime -- $dir $_npp_indicators_timew_file 2>/dev/null || stat=()
+		if [[ $stat[1] == $_npp_indicators_timew_dir_mtime && $stat[2] == $_npp_indicators_timew_file_mtime ]]; then
+			(( $+_npp_indicators_timew_tags )) || return
+			_npp_indicators_timew_draw
+			return
+		fi
+	fi
+	if [[ ! -d $dir ]]; then
+		_npp_indicators_timew_clear
+		return 1
+	fi
+	_npp_indicators_timew_dir=$dir
+	if [[ $stat[1] != $_npp_indicators_timew_dir_mtime ]]; then
+		local -a files=($dir/<->-<->.data(.N))
+		if (( ! $#files )); then
+			if (( $#stat )) || zstat -A stat +mtime -- $dir 2>/dev/null; then
+				_npp_indicators_timew_dir_mtime=$stat[1]
+				_npp_indicators_timew_file_mtime=$stat[1]
+				_npp_indicators_timew_file=$dir  # sic, as p10k
+				unset _npp_indicators_timew_tags
+			else
+				_npp_indicators_timew_clear
+			fi
+			return 1
+		fi
+		_npp_indicators_timew_file=${${(AO)files}[1]}
+	fi
+	if ! zstat -A stat +mtime -- $dir $_npp_indicators_timew_file 2>/dev/null; then
+		_npp_indicators_timew_clear
+		return 1
+	fi
+	_npp_indicators_timew_dir_mtime=$stat[1]
+	_npp_indicators_timew_file_mtime=$stat[2]
+	{ local tail=${${(Af)"$(<$_npp_indicators_timew_file)"}[-1]} } 2>/dev/null
+	if [[ $tail == (#b)'inc '[^\ ]##(|\ #\#(*)) ]]; then
+		typeset -g _npp_indicators_timew_tags=${${match[2]## #}%% #}
+		_npp_indicators_timew_draw
+	else
+		unset _npp_indicators_timew_tags
+		return 1
+	fi
+}
+
+# The timewarrior segment for the cached tags.
+_npp_indicators_timew_draw() {
+	local t=$_npp_indicators_timew_tags
+	_npp_segment '' grey 255 TIMEWARRIOR_ICON "${t//\%/%%}"
+}
+
+typeset -g _npp_indicators_task_functional=1
+typeset -gA _npp_indicators_task_counters=()
+
+# Whether taskrc and the data location are unchanged (p10k's _p9k_taskwarrior_check_meta).
+_npp_indicators_task_check_meta() {
+	[[ -n $_npp_indicators_task_meta_sig ]] || return
+	[[ -z $^_npp_indicators_task_meta_non_files(#qN) ]] || return
+	local -a stat
+	if (( $#_npp_indicators_task_meta_files )); then
+		zstat -A stat +mtime -- $_npp_indicators_task_meta_files 2>/dev/null || return
+	fi
+	[[ $_npp_indicators_task_meta_sig == ${(pj:\0:)stat}$'\0'$TASKRC$'\0'$TASKDATA ]] || return
+}
+
+# Asks task for its data location (p10k's _p9k_taskwarrior_init_meta).
+_npp_indicators_task_init_meta() {
+	{
+		local cfg
+		cfg="$(command task show data.location rc.color=0 rc._forcecolor=0 </dev/null 2>/dev/null)" || return
+		local lines=(${(@M)${(f)cfg}:#data.location[[:space:]]##[^[:space:]]*})
+		(( $#lines == 1 )) || return
+		local dir=${lines[1]##data.location[[:space:]]#}
+		: ${dir::=$~dir}
+		local -a stat files=(${TASKRC:-~/.taskrc})
+		typeset -ga _npp_indicators_task_meta_files=($^files(N))
+		typeset -ga _npp_indicators_task_meta_non_files=(${files:|_npp_indicators_task_meta_files})
+		if (( $#_npp_indicators_task_meta_files )); then
+			zstat -A stat +mtime -- $_npp_indicators_task_meta_files 2>/dev/null || stat=(-1)
+		fi
+		typeset -g _npp_indicators_task_meta_sig=${(pj:\0:)stat}$'\0'$TASKRC$'\0'$TASKDATA
+		typeset -g _npp_indicators_task_data_dir=$dir
+	} always {
+		if (( $? )); then
+			_npp_indicators_task_meta_files=()
+			_npp_indicators_task_meta_non_files=()
+			_npp_indicators_task_meta_sig=
+			_npp_indicators_task_data_dir=
+			_npp_indicators_task_functional=
+		fi
+	}
+}
+
+# Whether the task data is unchanged and no due date has passed (p10k's _p9k_taskwarrior_check_data).
+_npp_indicators_task_check_data() {
+	[[ -n $_npp_indicators_task_data_sig ]] || return
+	[[ -z $^_npp_indicators_task_data_non_files(#qN) ]] || return
+	local -a stat
+	if (( $#_npp_indicators_task_data_files )); then
+		zstat -A stat +mtime -- $_npp_indicators_task_data_files 2>/dev/null || return
+	fi
+	[[ $_npp_indicators_task_data_sig == ${(pj:\0:)stat}$'\0'$TASKRC$'\0'$TASKDATA ]] || return
+	(( _npp_indicators_task_next_due == 0 || _npp_indicators_task_next_due > EPOCHSECONDS )) || return
+}
+
+# Counts pending and overdue tasks (p10k's _p9k_taskwarrior_init_data).
+_npp_indicators_task_init_data() {
+	local -a stat files=(
+		$_npp_indicators_task_data_dir/{pending,completed}.data
+		$_npp_indicators_task_data_dir/taskchampion.sqlite3
+	)
+	typeset -ga _npp_indicators_task_data_files=($^files(N))
+	typeset -ga _npp_indicators_task_data_non_files=(${files:|_npp_indicators_task_data_files})
+	if (( $#_npp_indicators_task_data_files )); then
+		zstat -A stat +mtime -- $_npp_indicators_task_data_files 2>/dev/null || stat=(-1)
+		typeset -g _npp_indicators_task_data_sig=${(pj:\0:)stat}$'\0'
+	else
+		typeset -g _npp_indicators_task_data_sig=
+	fi
+	_npp_indicators_task_data_files+=($_npp_indicators_task_meta_files)
+	_npp_indicators_task_data_non_files+=($_npp_indicators_task_meta_non_files)
+	_npp_indicators_task_data_sig+=$_npp_indicators_task_meta_sig
+	local name val
+	for name in PENDING OVERDUE; do
+		val="$(command task +$name count rc.color=0 rc._forcecolor=0 </dev/null 2>/dev/null)" || continue
+		[[ $val == <1-> ]] || continue
+		_npp_indicators_task_counters[$name]=$val
+	done
+	typeset -gi _npp_indicators_task_next_due=0
+	if (( _npp_indicators_task_counters[PENDING] > _npp_indicators_task_counters[OVERDUE] )); then
+		local -a ts
+		ts=($(command task +PENDING -OVERDUE list rc.verbose=nothing rc.color=0 rc._forcecolor=0 \
+			rc.report.list.labels= rc.report.list.columns=due.epoch </dev/null 2>/dev/null)) || ts=()
+		if (( $#ts && ! ${#${(@)ts:#(|-)<->(|.<->)}} )); then
+			_npp_indicators_task_next_due=${${(on)ts}[1]}
+			(( _npp_indicators_task_next_due > EPOCHSECONDS )) || _npp_indicators_task_next_due=$((EPOCHSECONDS+60))
+		fi
+	fi
+}
+
+# Draws taskwarrior's overdue and pending counts (`!overdue/pending`).
+_npp_seg_taskwarrior() {
+	unset P9K_TASKWARRIOR_PENDING_COUNT P9K_TASKWARRIOR_OVERDUE_COUNT
+	[[ -n ${commands[task]:+$_npp_indicators_task_functional} ]] || return
+	if ! _npp_indicators_task_check_data; then
+		_npp_indicators_task_data_files=()
+		_npp_indicators_task_data_non_files=()
+		_npp_indicators_task_data_sig=
+		_npp_indicators_task_counters=()
+		_npp_indicators_task_next_due=0
+		_npp_indicators_task_check_meta || _npp_indicators_task_init_meta || return
+		_npp_indicators_task_init_data
+	fi
+	(( $#_npp_indicators_task_counters )) || return
+	local text c=$_npp_indicators_task_counters[OVERDUE]
+	if [[ -n $c ]]; then
+		typeset -g P9K_TASKWARRIOR_OVERDUE_COUNT=$c
+		text+="!$c"
+	fi
+	c=$_npp_indicators_task_counters[PENDING]
+	if [[ -n $c ]]; then
+		typeset -g P9K_TASKWARRIOR_PENDING_COUNT=$c
+		[[ -n $text ]] && text+='/'
+		text+=$c
+	fi
+	[[ -n $text ]] || return
+	_npp_segment '' 6 "$_npp_color1" TASKWARRIOR_ICON "$text"
+}
+
+
+# _npp_cloud_class VAR TEXT: REPLY = the upper-cased class of the first
+# POWERLEVEL9K_<VAR>_CLASSES pattern TEXT matches ('' for none), like p10k.
+_npp_cloud_class() {
+	local pat class
+	local -a classes
+	if (( ${(P)+${:-POWERLEVEL9K_$1_CLASSES}} )); then
+		classes=("${(@P)${:-POWERLEVEL9K_$1_CLASSES}}")
+	elif [[ $1 == GOOGLE_APP_CRED ]]; then
+		classes=('service_account:*' SERVICE_ACCOUNT)
+	fi
+	REPLY=
+	for pat class in "${classes[@]}"; do
+		if [[ $2 == ${~pat} ]]; then
+			[[ -n $class ]] && REPLY=${${(U)class}//İ/I}
+			break
+		fi
+	done
+}
+
+# The current kubectl context (and namespace/cloud cluster), from
+# `kubectl config view`, run again only when a KUBECONFIG file changes.
+_npp_seg_kubecontext() {
+	(( $+commands[kubectl] )) || return
+	local -a files=(${(s.:.)${KUBECONFIG:-$HOME/.kube/config}})
+	_npp_cached_cmd 0 "kubectl ${(j.:.)files}" $files -- kubectl config view -o=yaml || REPLY=
+	if [[ $_npp_kube_src != "$REPLY" || $_npp_kube_cfg != "$POWERLEVEL9K_KUBECONTEXT_SHOW_DEFAULT_NAMESPACE ${(j: :)POWERLEVEL9K_KUBECONTEXT_SHORTEN} ${(j: :)POWERLEVEL9K_KUBECONTEXT_CLASSES}" ]]; then
+		typeset -g _npp_kube_src=$REPLY
+		typeset -g _npp_kube_cfg="$POWERLEVEL9K_KUBECONTEXT_SHOW_DEFAULT_NAMESPACE ${(j: :)POWERLEVEL9K_KUBECONTEXT_SHORTEN} ${(j: :)POWERLEVEL9K_KUBECONTEXT_CLASSES}"
+		_npp_kube_parse
+	fi
+	typeset -g P9K_KUBECONTEXT_NAME=$_npp_kube_val[1]
+	typeset -g P9K_KUBECONTEXT_NAMESPACE=$_npp_kube_val[2]
+	typeset -g P9K_KUBECONTEXT_CLUSTER=$_npp_kube_val[3]
+	typeset -g P9K_KUBECONTEXT_USER=$_npp_kube_val[4]
+	typeset -g P9K_KUBECONTEXT_CLOUD_NAME=$_npp_kube_val[5]
+	typeset -g P9K_KUBECONTEXT_CLOUD_ACCOUNT=$_npp_kube_val[6]
+	typeset -g P9K_KUBECONTEXT_CLOUD_ZONE=$_npp_kube_val[7]
+	typeset -g P9K_KUBECONTEXT_CLOUD_CLUSTER=$_npp_kube_val[8]
+	[[ -n $_npp_kube_val[9] ]] || return
+	_npp_segment "$_npp_kube_val[10]" magenta white KUBERNETES_ICON "${_npp_kube_val[9]//\%/%%}"
+}
+
+# Parses $_npp_kube_src (kubectl's yaml) into _npp_kube_val the way p10k's
+# prompt_kubecontext does: name namespace cluster user cloud_{name,account,
+# zone,cluster} text state.
+_npp_kube_parse() {
+	local name namespace cluster user cloud_name cloud_account cloud_zone cloud_cluster text state
+	local -a cfg=(${(f)_npp_kube_src})
+	() {
+		(( $#cfg )) || return
+		local qstr='"*"'
+		local str='([^"'\''|>]*|'$qstr')'
+		local ctx=(${(@M)cfg:#current-context: $~str})
+		(( $#ctx == 1 )) || return
+		name=${ctx[1]#current-context: }
+		local -i pos=${cfg[(i)contexts:]}
+		{
+			(( pos <= $#cfg )) || return
+			shift $pos cfg
+			pos=${cfg[(i)  name: ${(b)name}]}
+			(( pos <= $#cfg )) || return
+			(( --pos ))
+			for ((; pos > 0; --pos)); do
+				local line=$cfg[pos]
+				if [[ $line == '- context:' ]]; then
+					return 0
+				elif [[ $line == (#b)'    cluster: '($~str) ]]; then
+					cluster=$match[1]
+					[[ $cluster == $~qstr ]] && cluster=$cluster[2,-2]
+				elif [[ $line == (#b)'    namespace: '($~str) ]]; then
+					namespace=$match[1]
+					[[ $namespace == $~qstr ]] && namespace=$namespace[2,-2]
+				elif [[ $line == (#b)'    user: '($~str) ]]; then
+					user=$match[1]
+					[[ $user == $~qstr ]] && user=$user[2,-2]
+				fi
+			done
+		} always {
+			[[ $name == $~qstr ]] && name=$name[2,-2]
+		}
+	}
+	if [[ -n $name ]]; then
+		: ${namespace:=default}
+		local -a shorten=($POWERLEVEL9K_KUBECONTEXT_SHORTEN)
+		if [[ $cluster == (#b)gke_(?*)_(asia|australia|europe|northamerica|southamerica|us)-([a-z]##<->)(-[a-z]|)_(?*) ]]; then
+			cloud_name=gke
+			cloud_account=$match[1]
+			cloud_zone=$match[2]-$match[3]$match[4]
+			cloud_cluster=$match[5]
+			(( ${shorten[(I)gke]} )) && text=$cloud_cluster
+		elif [[ $cluster == (#b)arn:aws[[:alnum:]-]#:eks:([[:alnum:]-]##):([[:digit:]]##):cluster/(?*) ]]; then
+			cloud_name=eks
+			cloud_zone=$match[1]
+			cloud_account=$match[2]
+			cloud_cluster=$match[3]
+			(( ${shorten[(I)eks]} )) && text=$cloud_cluster
+		fi
+		if [[ -z $text ]]; then
+			text=$name
+			if [[ $POWERLEVEL9K_KUBECONTEXT_SHOW_DEFAULT_NAMESPACE != false || $namespace != (default|$name) ]]; then
+				text+="/$namespace"
+			fi
+		fi
+		_npp_cloud_class KUBECONTEXT $text
+		state=$REPLY
+	fi
+	typeset -ga _npp_kube_val=("${(g::)name}" "${(g::)namespace}" "${(g::)cluster}" "${(g::)user}" "${(g::)cloud_name}" "${(g::)cloud_account}" "${(g::)cloud_zone}" "${(g::)cloud_cluster}" "${(g::)text}" "$state")
+}
+
+# The terraform workspace ($TF_WORKSPACE or .terraform/environment), hidden
+# for `default` unless TERRAFORM_SHOW_DEFAULT.
+_npp_seg_terraform() {
+	(( $+commands[terraform] )) || return
+	local ws=$TF_WORKSPACE
+	if [[ -z $TF_WORKSPACE ]] && _npp_read_file ${${TF_DATA_DIR:-.terraform}:A}/environment; then
+		local -a w=(${=REPLY})
+		ws=$w[1]
+	fi
+	[[ -z $ws || $ws == default && $POWERLEVEL9K_TERRAFORM_SHOW_DEFAULT != true ]] && return
+	_npp_cloud_class TERRAFORM $ws
+	_npp_segment "$REPLY" "$_npp_color1" blue TERRAFORM_ICON "$ws"
+}
+
+# The terraform version (per .terraform-version / tfenv selection).
+_npp_seg_terraform_version() {
+	(( $+commands[terraform] )) || return
+	local -a cfg
+	_npp_upglob .terraform-version -. && cfg=($_npp_parent_dirs[REPLY]/.terraform-version)
+	_npp_cached_cmd 0 "terraform $TFENV_TERRAFORM_VERSION $cfg" $cfg -- terraform --version || REPLY=
+	local v=${${REPLY#Terraform v}%%$'\n'*}
+	[[ -n $v ]] || return
+	_npp_segment '' "$_npp_color1" blue TERRAFORM_ICON "${v//\%/%%}"
+}
+
+# p10k's _p9k_parse_aws_config: reply = "$#profile:$profile:$region" for each
+# profile with a region in the AWS config file $1.
+_npp_aws_parse_config() {
+	typeset -ga reply=()
+	[[ -f $1 && -r $1 ]] || return
+	_npp_read_file $1 || return
+	local line profile
+	local -a match mbegin mend
+	for line in ${(f)REPLY}; do
+		if [[ $line == [[:space:]]#'[default]'[[:space:]]#(|'#'*) ]]; then
+			profile=default
+		elif [[ $line == (#b)'[profile'[[:space:]]##([^[:space:]]|[^[:space:]]*[^[:space:]])[[:space:]]#']'[[:space:]]#(|'#'*) ]]; then
+			profile=${(Q)match[1]}
+		elif [[ $line == (#b)[[:space:]]#region[[:space:]]#=[[:space:]]#([^[:space:]]|[^[:space:]]*[^[:space:]])[[:space:]]# ]]; then
+			if [[ -n $profile ]]; then
+				reply+=$#profile:$profile:$match[1]
+				profile=
+			fi
+		fi
+	done
+}
+
+# The AWS profile (P9K_AWS_PROFILE) and its region (P9K_AWS_REGION, from the
+# environment or the AWS config file).
+_npp_seg_aws() {
+	typeset -g P9K_AWS_PROFILE="${AWS_SSO_PROFILE:-${AWS_VAULT:-${AWSUME_PROFILE:-${AWS_PROFILE:-$AWS_DEFAULT_PROFILE}}}}"
+	[[ -n $P9K_AWS_PROFILE ]] || return
+	_npp_cloud_class AWS $P9K_AWS_PROFILE
+	local state=$REPLY
+	if [[ -n ${AWS_REGION:-$AWS_DEFAULT_REGION} ]]; then
+		typeset -g P9K_AWS_REGION=${AWS_REGION:-$AWS_DEFAULT_REGION}
+	else
+		local -a reply
+		_npp_aws_parse_config ${AWS_CONFIG_FILE:-~/.aws/config}
+		local prefix=$#P9K_AWS_PROFILE:$P9K_AWS_PROFILE:
+		local kv=$reply[(r)${(b)prefix}*]
+		typeset -g P9K_AWS_REGION=${kv#$prefix}
+	fi
+	_npp_segment "$state" red white AWS_ICON "${P9K_AWS_PROFILE//\%/%%}"
+}
+
+# The Elastic Beanstalk environment of the enclosing project (`eb list`).
+_npp_seg_aws_eb_env() {
+	(( $+commands[eb] )) || return
+	_npp_upglob .elasticbeanstalk -/ || return
+	local dir=$_npp_parent_dirs[REPLY]
+	_npp_cached_cmd 0 "eb $dir" $dir/.elasticbeanstalk/config.yml -- eb list || REPLY=
+	local env="${${(@M)${(@f)REPLY}:#\* *}#\* }"
+	[[ -n $env ]] || return
+	_npp_segment '' black green AWS_EB_ICON "${env//\%/%%}"
+}
+
+# The default Azure subscription (azureProfile.json via jq, else `az`).
+_npp_seg_azure() {
+	(( $+commands[az] )) || return
+	local name cfg=${AZURE_CONFIG_DIR:-$HOME/.azure}/azureProfile.json
+	if _npp_cached_cmd 0 "azure-jq $cfg" $cfg -- jq -r '[.subscriptions[]|select(.isDefault==true)|.name][]|strings' $cfg; then
+		name=${REPLY%%$'\n'*}
+	elif _npp_cached_cmd 0 "azure $cfg" $cfg -- az account show --query name --output tsv; then
+		name=$REPLY
+	fi
+	[[ -n $name ]] || return
+	_npp_cloud_class AZURE $name
+	_npp_segment "$REPLY" blue white AZURE_ICON "${name//\%/%%}"
+}
+
+# p10k's _p9k_gcloud_prefetch: the active gcloud configuration, its account
+# and project (P9K_GCLOUD_*), and the project's name fetched in the background.
+_npp_fetch_gcloud() {
+	unset P9K_GCLOUD_CONFIGURATION P9K_GCLOUD_ACCOUNT P9K_GCLOUD_PROJECT P9K_GCLOUD_PROJECT_ID P9K_GCLOUD_PROJECT_NAME
+	(( $+commands[gcloud] )) || return
+	local dir=${CLOUDSDK_CONFIG:-~/.config/gcloud}
+	_npp_read_file $dir/active_config || return
+	local -a w=(${=REPLY})
+	[[ -n $w[1] ]] || return
+	typeset -g P9K_GCLOUD_CONFIGURATION=$w[1]
+	local account= project_id=
+	if _npp_cached_cmd 0 "gcloud $dir $w[1]" $dir/configurations/config_$w[1] -- \
+		gcloud config configurations describe $w[1] --format=$'value[separator="\1"](properties.core.account,properties.core.project)'; then
+		IFS=$'\1' read account project_id <<<$REPLY
+	fi
+	[[ -n $account ]] && typeset -g P9K_GCLOUD_ACCOUNT=$account
+	if [[ -n $project_id ]]; then
+		typeset -g P9K_GCLOUD_PROJECT_ID=$project_id
+		typeset -g P9K_GCLOUD_PROJECT=$project_id
+	fi
+	[[ -n $P9K_GCLOUD_ACCOUNT && -n $P9K_GCLOUD_PROJECT_ID ]] || return
+	local id="$P9K_GCLOUD_CONFIGURATION"$'\1'"$P9K_GCLOUD_ACCOUNT"$'\1'"$P9K_GCLOUD_PROJECT_ID"
+	local -F refresh=${POWERLEVEL9K_GCLOUD_REFRESH_PROJECT_NAME_SECONDS:-60}
+	(( refresh < 0 )) && refresh=1e9
+	_npp_async "gcloud$id" $refresh _npp_gcloud_collect $commands[gcloud] "$P9K_GCLOUD_CONFIGURATION" "$P9K_GCLOUD_ACCOUNT" "$P9K_GCLOUD_PROJECT_ID"
+	[[ $_npp_gcloud_for == $id && -n $_npp_gcloud_name ]] && typeset -g P9K_GCLOUD_PROJECT_NAME=$_npp_gcloud_name
+}
+
+# Runs in the background: the name of gcloud project $4.
+_npp_gcloud_collect() {
+	local name
+	name=$($1 projects describe $4 --configuration=$2 --account=$3 --format='value(name)') || return
+	print -r -- "_npp_gcloud_for=${(qq):-$2$'\1'$3$'\1'$4}"
+	name=${name%$'\n'}
+	print -r -- "_npp_gcloud_name=${(qq)name}"
+	[[ -n $name ]] && print -r -- "P9K_GCLOUD_PROJECT_NAME=${(qq)name}"
+}
+
+# The gcloud account:project, PARTIAL until the project's name is known and
+# COMPLETE after.
+_npp_seg_gcloud() {
+	(( $+commands[gcloud] )) || return
+	local content="${P9K_GCLOUD_ACCOUNT//\%/%%}:${P9K_GCLOUD_PROJECT_ID//\%/%%}"
+	if [[ -z $P9K_GCLOUD_PROJECT_NAME ]]; then
+		[[ -n $P9K_GCLOUD_ACCOUNT$P9K_GCLOUD_PROJECT_ID ]] || return
+		_npp_segment PARTIAL blue white GCLOUD_ICON "$content"
+	else
+		_npp_segment COMPLETE blue white GCLOUD_ICON "$content"
+	fi
+}
+
+# The Google application credentials' type:project:client email.
+_npp_seg_google_app_cred() {
+	unset P9K_GOOGLE_APP_CRED_{TYPE,PROJECT_ID,CLIENT_EMAIL}
+	[[ -n $GOOGLE_APPLICATION_CREDENTIALS ]] && (( $+commands[jq] )) || return
+	_npp_cached_cmd 0 "gac $GOOGLE_APPLICATION_CREDENTIALS" $GOOGLE_APPLICATION_CREDENTIALS -- \
+		jq -r '[.type//"", .project_id//"", .client_email//"", 0][]' $GOOGLE_APPLICATION_CREDENTIALS || return
+	local -a lines=("${(@f)REPLY}")
+	(( $#lines == 4 )) || return
+	typeset -g P9K_GOOGLE_APP_CRED_TYPE=$lines[1]
+	typeset -g P9K_GOOGLE_APP_CRED_PROJECT_ID=$lines[2]
+	typeset -g P9K_GOOGLE_APP_CRED_CLIENT_EMAIL=$lines[3]
+	local text="${(j.:.)lines[1,-2]}"
+	_npp_cloud_class GOOGLE_APP_CRED $text
+	_npp_segment "$REPLY" blue white GCLOUD_ICON "$text"
+}
+
+
+# ---------------------------------------------------------------------------
+# System segments: disk_usage ram swap wifi battery ip public_ip vpn_ip
+# ---------------------------------------------------------------------------
+
+# REPLY = a byte count as p10k writes it (512 → 512B, 1800 → 1.76K).
+_npp_system_bytes() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local LC_ALL=C
+	local -F n=$1
+	local suf
+	for suf in B K M G T P E Z Y; do
+		(( n < 1024 )) && break
+		(( n /= 1024 ))
+	done
+	if (( n >= 100 )); then
+		printf -v REPLY '%.0f.' $n
+	elif (( n >= 10 )); then
+		printf -v REPLY '%.1f' $n
+	else
+		printf -v REPLY '%.2f' $n
+	fi
+	REPLY=${${REPLY%%0#}%.}$suf
+}
+
+# The disk usage thresholds.
+_npp_init_disk_usage() {
+	_npp_bool DISK_USAGE_ONLY_WARNING 0
+	typeset -gi _npp_system_disk_only_warning=REPLY
+	typeset -gi _npp_system_disk_warning=${POWERLEVEL9K_DISK_USAGE_WARNING_LEVEL:-90}
+	typeset -gi _npp_system_disk_critical=${POWERLEVEL9K_DISK_USAGE_CRITICAL_LEVEL:-95}
+	typeset -g _npp_system_disk_pct=
+}
+_npp_fetch_disk_usage() {
+	(( $+commands[df] )) && _npp_async disk_usage 0 _npp_system_disk_collect $_npp_cwd_a
+}
+
+# Runs in the background: how full the filesystem of the cwd is.
+_npp_system_disk_collect() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local pct=${${=${(f)"$(command df -P $1 2>/dev/null)"}[2]}[5]%%%}
+	[[ $pct == <0-100> ]] && print -r -- "_npp_system_disk_pct=${(qq)pct}"
+}
+
+# How full the disk is, colored by the warning and critical levels.
+_npp_seg_disk_usage() {
+	[[ -n $_npp_system_disk_pct ]] || return
+	local pct=$_npp_system_disk_pct
+	if (( pct >= _npp_system_disk_critical )); then
+		_npp_segment CRITICAL red white DISK_ICON "$pct%%"
+	elif (( pct >= _npp_system_disk_warning )); then
+		_npp_segment WARNING yellow "$_npp_color1" DISK_ICON "$pct%%"
+	elif (( ! _npp_system_disk_only_warning )); then
+		_npp_segment NORMAL "$_npp_color1" yellow DISK_ICON "$pct%%"
+	fi
+}
+
+# Where free memory comes from on this system; hidden where there is none.
+_npp_init_ram() {
+	typeset -g _npp_system_ram_free=
+	typeset -gi _npp_system_ram_on=1
+	if [[ $OSTYPE == darwin* ]]; then
+		(( $+commands[vm_stat] )) || _npp_system_ram_on=0
+	elif [[ $OSTYPE == *bsd* || $OSTYPE == dragonfly* ]]; then
+		[[ -r /var/run/dmesg.boot ]] || _npp_system_ram_on=0
+	else
+		[[ -r /proc/meminfo ]] || _npp_system_ram_on=0
+	fi
+}
+_npp_fetch_ram() {
+	(( _npp_system_ram_on )) || return 0
+	if [[ $OSTYPE == (darwin*|*bsd*|dragonfly*) ]]; then
+		_npp_async ram 0 _npp_system_ram_collect
+	else
+		# /proc/meminfo: no fork needed.
+		local stat
+		stat="$(</proc/meminfo)" 2>/dev/null || return 0
+		[[ $stat == (#b)*(MemAvailable:|MemFree:)[[:space:]]#(<->)* ]] || return 0
+		_npp_system_bytes $(( match[2] * 1024 ))
+		_npp_system_ram_free=$REPLY
+	fi
+}
+
+# Runs in the background: free memory from vm_stat (macOS) or dmesg.boot (BSD).
+_npp_system_ram_collect() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local -F free_bytes
+	local stat
+	if [[ $OSTYPE == darwin* ]]; then
+		stat="$(command vm_stat 2>/dev/null)" || return
+		[[ $stat =~ 'Pages free:[[:space:]]+([0-9]+)' ]] || return
+		(( free_bytes += match[1] ))
+		[[ $stat =~ 'Pages inactive:[[:space:]]+([0-9]+)' ]] || return
+		(( free_bytes += match[1] ))
+		if (( ! _npp_system_ram_pagesize )); then
+			local p
+			(( $+commands[pagesize] )) && p=$(command pagesize 2>/dev/null) && [[ $p == <1-> ]] || p=4096
+			print -r -- "_npp_system_ram_pagesize=$p"
+			local -i _npp_system_ram_pagesize=p
+		fi
+		(( free_bytes *= _npp_system_ram_pagesize ))
+	else
+		stat="$(command grep -F 'avail memory' /var/run/dmesg.boot 2>/dev/null)" || return
+		free_bytes=${${(A)=stat}[4]}
+	fi
+	_npp_system_bytes $free_bytes
+	print -r -- "_npp_system_ram_free=${(qq)REPLY}"
+}
+
+# Free memory.
+_npp_seg_ram() {
+	[[ -n $_npp_system_ram_free ]] || return
+	_npp_segment '' yellow "$_npp_color1" RAM_ICON "$_npp_system_ram_free"
+}
+
+# Hidden where there is no source of swap usage.
+_npp_init_swap() {
+	typeset -g _npp_system_swap_used=
+	typeset -gi _npp_system_swap_on=1
+	if [[ $OSTYPE == darwin* ]]; then
+		(( $+commands[sysctl] )) || _npp_system_swap_on=0
+	else
+		[[ -r /proc/meminfo ]] || _npp_system_swap_on=0
+	fi
+}
+_npp_fetch_swap() {
+	(( _npp_system_swap_on )) || return 0
+	if [[ $OSTYPE == darwin* ]]; then
+		_npp_async swap 0 _npp_system_swap_collect
+	else
+		# /proc/meminfo: no fork needed.
+		local meminfo
+		local -F used_bytes
+		meminfo="$(</proc/meminfo)" 2>/dev/null || return 0
+		[[ $meminfo =~ 'SwapTotal:[[:space:]]+([0-9]+)' ]] || return 0
+		(( used_bytes += match[1] ))
+		[[ $meminfo =~ 'SwapFree:[[:space:]]+([0-9]+)' ]] || return 0
+		(( used_bytes -= match[1] ))
+		(( used_bytes *= 1024 ))
+		(( used_bytes >= 0 || (used_bytes = 0) ))
+		_npp_system_bytes $used_bytes
+		_npp_system_swap_used=$REPLY
+	fi
+}
+
+# Runs in the background: used swap from sysctl vm.swapusage (macOS).
+_npp_system_swap_collect() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local -F used_bytes
+	[[ "$(command sysctl vm.swapusage 2>/dev/null)" =~ "used = ([0-9,.]+)([A-Z]+)" ]] || return
+	used_bytes=${match[1]//,/.}
+	case $match[2] in
+		K) (( used_bytes *= 1024 ));;
+		M) (( used_bytes *= 1048576 ));;
+		G) (( used_bytes *= 1073741824 ));;
+		T) (( used_bytes *= 1099511627776 ));;
+		*) return 0;;
+	esac
+	(( used_bytes >= 0 || (used_bytes = 0) ))
+	_npp_system_bytes $used_bytes
+	print -r -- "_npp_system_swap_used=${(qq)REPLY}"
+}
+
+# Used swap.
+_npp_seg_swap() {
+	[[ -n $_npp_system_swap_used ]] || return
+	_npp_segment '' yellow "$_npp_color1" SWAP_ICON "$_npp_system_swap_used"
+}
+
+# Wi-Fi facts (P9K_WIFI_*) come from airport (macOS) or /proc/net/wireless
+# with iw (Linux); hidden without either.
+_npp_init_wifi() {
+	typeset -gi _npp_system_wifi_ok=0
+	if [[ -x /System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport ||
+			-r /proc/net/wireless && -n $commands[iw] ]]; then
+		_npp_system_wifi_ok=1
+		typeset -g _npp_system_wifi_on= P9K_WIFI_LAST_TX_RATE= P9K_WIFI_SSID= P9K_WIFI_LINK_AUTH=
+		typeset -g P9K_WIFI_RSSI= P9K_WIFI_NOISE= P9K_WIFI_BARS=
+	fi
+}
+_npp_fetch_wifi() {
+	(( _npp_system_wifi_ok )) && _npp_async wifi 0 _npp_system_wifi_collect
+}
+
+# Runs in the background: the Wi-Fi link (p10k's _p9k_prompt_wifi_async).
+_npp_system_wifi_collect() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local airport=/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport
+	local last_tx_rate ssid link_auth rssi noise bars on out line v state iface
+	{
+		if [[ -x $airport ]]; then
+			out="$($airport -I)" || return 0
+			for line in ${${${(f)out}##[[:space:]]#}%%[[:space:]]#}; do
+				v=${line#*: }
+				case $line[1,-$#v-3] in
+					agrCtlRSSI) rssi=$v;;
+					agrCtlNoise) noise=$v;;
+					state) state=$v;;
+					lastTxRate) last_tx_rate=$v;;
+					link\ auth) link_auth=$v;;
+					SSID) ssid=$v;;
+				esac
+			done
+			[[ $state == running && $rssi == (0|-<->) && $noise == (0|-<->) ]] || return 0
+		elif [[ -r /proc/net/wireless && -n $commands[iw] ]]; then
+			local -a lines
+			lines=(${${(f)"$(</proc/net/wireless)"}:#*\|*}) || return 0
+			(( $#lines == 1 )) || return 0
+			local parts=(${=lines[1]})
+			iface=${parts[1]%:}
+			state=${parts[2]}
+			rssi=${parts[4]%.*}
+			noise=${parts[5]%.*}
+			[[ -n $iface && $state == 0## && $rssi == (0|-<->) && $noise == (0|-<->) ]] || return 0
+			lines=(${(f)"$(command iw dev $iface link)"}) || return 0
+			for line in $lines; do
+				if [[ $line == (#b)[[:space:]]#SSID:[[:space:]]##(*) ]]; then
+					ssid=$match[1]
+				elif [[ $line == (#b)[[:space:]]#'tx bitrate:'[[:space:]]##([^[:space:]]##)' MBit/s'* ]]; then
+					last_tx_rate=$match[1]
+					[[ $last_tx_rate == <->.<-> ]] && last_tx_rate=${${last_tx_rate%%0#}%.}
+				fi
+			done
+			[[ -n $ssid && -n $last_tx_rate ]] || return 0
+		else
+			return 0
+		fi
+		local -i snr_margin='rssi - noise'
+		if (( snr_margin >= 40 )); then
+			bars=4
+		elif (( snr_margin >= 25 )); then
+			bars=3
+		elif (( snr_margin >= 15 )); then
+			bars=2
+		elif (( snr_margin >= 10 )); then
+			bars=1
+		else
+			bars=0
+		fi
+		on=1
+	} always {
+		if (( ! on )); then
+			rssi= noise= ssid= last_tx_rate= bars= link_auth=
+		fi
+		print -r -- "_npp_system_wifi_on=${(qq)on}"
+		print -r -- "P9K_WIFI_LAST_TX_RATE=${(qq)last_tx_rate}"
+		print -r -- "P9K_WIFI_SSID=${(qq)ssid}"
+		print -r -- "P9K_WIFI_LINK_AUTH=${(qq)link_auth}"
+		print -r -- "P9K_WIFI_RSSI=${(qq)rssi}"
+		print -r -- "P9K_WIFI_NOISE=${(qq)noise}"
+		print -r -- "P9K_WIFI_BARS=${(qq)bars}"
+	}
+}
+
+# The Wi-Fi transmit rate while connected.
+_npp_seg_wifi() {
+	[[ -n $_npp_system_wifi_on ]] || return
+	_npp_segment '' green "$_npp_color1" WIFI_ICON "$P9K_WIFI_LAST_TX_RATE Mbps"
+}
+
+# The battery's thresholds, stages and level colors per state.
+_npp_init_battery() {
+	typeset -gi _npp_system_bat_low=${POWERLEVEL9K_BATTERY_LOW_THRESHOLD:-10}
+	local -i hide=${POWERLEVEL9K_BATTERY_HIDE_ABOVE_THRESHOLD:-999}
+	_npp_bool BATTERY_VERBOSE 1
+	typeset -gi _npp_system_bat_verbose=REPLY
+	local -a stages bgs fgs
+	case $parameters[POWERLEVEL9K_BATTERY_STAGES] in
+		scalar*) stages=("${(@s::)${(g::)POWERLEVEL9K_BATTERY_STAGES}}");;
+		array*) stages=("${(@g::)POWERLEVEL9K_BATTERY_STAGES}");;
+	esac
+	[[ $parameters[POWERLEVEL9K_BATTERY_LEVEL_BACKGROUND] == array* ]] &&
+		bgs=("${(@)POWERLEVEL9K_BATTERY_LEVEL_BACKGROUND}")
+	[[ $parameters[POWERLEVEL9K_BATTERY_LEVEL_FOREGROUND] == array* ]] &&
+		fgs=("${(@)POWERLEVEL9K_BATTERY_LEVEL_FOREGROUND}")
+	local state var
+	typeset -gA _npp_system_bat_hide=()
+	for state in CHARGED CHARGING LOW DISCONNECTED; do
+		var=POWERLEVEL9K_BATTERY_${state}_HIDE_ABOVE_THRESHOLD
+		_npp_system_bat_hide[$state]=${${(P)var}:-$hide}
+		var=POWERLEVEL9K_BATTERY_${state}_STAGES
+		case $parameters[$var] in
+			scalar*) typeset -ga _npp_system_bat_stages_$state; set -A _npp_system_bat_stages_$state "${(@s::)${(g::)${(P)var}}}";;
+			array*) typeset -ga _npp_system_bat_stages_$state; set -A _npp_system_bat_stages_$state "${(@g::)${(@P)var}}";;
+			*) typeset -ga _npp_system_bat_stages_$state; set -A _npp_system_bat_stages_$state "${(@)stages}";;
+		esac
+		var=POWERLEVEL9K_BATTERY_${state}_LEVEL_BACKGROUND
+		if [[ $parameters[$var] == array* ]]; then
+			typeset -ga _npp_system_bat_bg_$state; set -A _npp_system_bat_bg_$state "${(@P)var}"
+		else
+			typeset -ga _npp_system_bat_bg_$state; set -A _npp_system_bat_bg_$state "${(@)bgs}"
+		fi
+		var=POWERLEVEL9K_BATTERY_${state}_LEVEL_FOREGROUND
+		if [[ $parameters[$var] == array* ]]; then
+			typeset -ga _npp_system_bat_fg_$state; set -A _npp_system_bat_fg_$state "${(@P)var}"
+		else
+			typeset -ga _npp_system_bat_fg_$state; set -A _npp_system_bat_fg_$state "${(@)fgs}"
+		fi
+	done
+	typeset -g _npp_system_bat_state= _npp_system_bat_pct= _npp_system_bat_remain=
+	typeset -gi _npp_system_bat_src=0
+	if [[ $OSTYPE == darwin* ]] && (( $+commands[pmset] )); then
+		_npp_system_bat_src=1
+	elif [[ $OSTYPE == linux* ]] &&
+			[[ -n /sys/class/power_supply/(CMB*|BAT*|*battery)/(energy_full|charge_full|charge_counter)(#qN) ]]; then
+		_npp_system_bat_src=2
+	fi
+}
+_npp_fetch_battery() {
+	case $_npp_system_bat_src in
+		1) _npp_async battery 0 _npp_system_bat_pmset;;
+		2) _npp_system_bat_sysfs;;
+	esac
+}
+
+# Runs in the background: the battery from pmset (macOS).
+_npp_system_bat_pmset() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local state remain
+	local -i bat_percent
+	local raw_data=${${(Af)"$(command pmset -g batt 2>/dev/null)"}[2]}
+	if [[ $raw_data == *InternalBattery* ]]; then
+		remain=${${(s: :)${${(s:; :)raw_data}[3]}}[1]}
+		[[ $remain == *no* ]] && remain="..."
+		[[ $raw_data =~ '([0-9]+)%' ]] && bat_percent=$match[1]
+		case "${${(s:; :)raw_data}[2]}" in
+			'charging'|'finishing charge'|'AC attached')
+				if (( bat_percent == 100 )); then
+					state=CHARGED
+					remain=''
+				else
+					state=CHARGING
+				fi
+				;;
+			'discharging')
+				(( bat_percent < _npp_system_bat_low )) && state=LOW || state=DISCONNECTED
+				;;
+			*)
+				state=CHARGED
+				remain=''
+				;;
+		esac
+	fi
+	print -r -- "_npp_system_bat_state=${(qq)state}"
+	print -r -- "_npp_system_bat_pct=${(qq)bat_percent}"
+	print -r -- "_npp_system_bat_remain=${(qq)remain}"
+}
+
+# The battery from /sys/class/power_supply (Linux): plain reads, no fork.
+_npp_system_bat_sysfs() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	_npp_system_bat_state=
+	local -a bats=(/sys/class/power_supply/(CMB*|BAT*|*battery)/(FN))
+	(( $#bats )) || return 0
+	local -i energy_now energy_full power_now is_full=1 is_calculating is_charching
+	local dir f v bat_status remain state
+	for dir in $bats; do
+		f=($dir/status(N))
+		(( $#f )) && bat_status=$(<$f[1]) 2>/dev/null && [[ -n $bat_status ]] || continue
+		[[ $bat_status == Unknown ]] && continue
+		local -i pow=0 full=0
+		f=($dir/(energy_full|charge_full|charge_counter)(N))
+		if (( $#f )) && v=$(<$f[1]) 2>/dev/null && [[ -n $v ]]; then
+			(( energy_full += ${full::=v} ))
+		fi
+		f=($dir/(power|current)_now(N))
+		if (( $#f )) && v=$(<$f[1]) 2>/dev/null && [[ -n $v ]] && (( $#v < 9 )); then
+			(( power_now += ${pow::=v} ))
+		fi
+		f=($dir/capacity(N))
+		if (( $#f )) && v=$(<$f[1]) 2>/dev/null && [[ -n $v ]]; then
+			(( energy_now += v * full / 100. + 0.5 ))
+		else
+			f=($dir/(energy|charge)_now(N))
+			(( $#f )) && v=$(<$f[1]) 2>/dev/null && [[ -n $v ]] && (( energy_now += v ))
+		fi
+		[[ $bat_status != Full ]] && is_full=0
+		[[ $bat_status == Charging ]] && is_charching=1
+		[[ $bat_status == (Charging|Discharging) && $pow == 0 ]] && is_calculating=1
+	done
+	(( energy_full )) || return 0
+	local -i bat_percent=$(( 100. * energy_now / energy_full + 0.5 ))
+	(( bat_percent > 100 )) && bat_percent=100
+	if (( is_full || (bat_percent == 100 && is_charching) )); then
+		state=CHARGED
+	else
+		if (( is_charching )); then
+			state=CHARGING
+		elif (( bat_percent < _npp_system_bat_low )); then
+			state=LOW
+		else
+			state=DISCONNECTED
+		fi
+		if (( power_now > 0 )); then
+			local -i e
+			(( is_charching )) && e=$((energy_full - energy_now)) || e=energy_now
+			local -i minutes=$(( 60 * e / power_now ))
+			(( minutes > 0 )) && remain=$((minutes/60)):${(l#2##0#)$((minutes%60))}
+		elif (( is_calculating )); then
+			remain="..."
+		fi
+	fi
+	_npp_system_bat_state=$state
+	_npp_system_bat_pct=$bat_percent
+	_npp_system_bat_remain=$remain
+}
+
+# The battery level and time left, colored and iconed by state and level.
+_npp_seg_battery() {
+	local state=$_npp_system_bat_state
+	[[ -n $state ]] || return
+	local -i pct=_npp_system_bat_pct idx
+	(( pct >= _npp_system_bat_hide[$state] )) && return
+	local msg="$pct%%"
+	if (( _npp_system_bat_verbose )) && [[ -n $_npp_system_bat_remain ]]; then
+		msg+=" (${_npp_system_bat_remain//\%/%%})"
+	fi
+	local icon=BATTERY_ICON var=_npp_system_bat_stages_$state
+	idx=${#${(@P)var}}
+	if (( idx )); then
+		(( pct < 100 )) && idx=$((pct * idx / 100 + 1))
+		icon=$'\1'"${${(@P)var}[idx]}"
+	fi
+	local bg=$_npp_color1
+	var=_npp_system_bat_bg_$state
+	idx=${#${(@P)var}}
+	if (( idx )); then
+		(( pct < 100 )) && idx=$((pct * idx / 100 + 1))
+		bg=${${(@P)var}[idx]}
+	fi
+	local fg
+	case $state in
+		LOW) fg=red;;
+		CHARGING) fg=yellow;;
+		CHARGED) fg=green;;
+		*) fg=$_npp_color2;;
+	esac
+	var=_npp_system_bat_fg_$state
+	idx=${#${(@P)var}}
+	if (( idx )); then
+		(( pct < 100 )) && idx=$((pct * idx / 100 + 1))
+		fg=${${(@P)var}[idx]}
+	fi
+	_npp_segment $state "$bg" "$fg" $icon "$msg"
+}
+
+# Which interfaces ip, vpn_ip and public_ip look at (p10k's net_iface).
+_npp_system_net_init() {
+	typeset -g _npp_system_ip_re= _npp_system_vpn_re= _npp_system_pub_vpn_re=
+	if (( $_npp_used[(Ie)ip] )); then
+		_npp_system_ip_re=${POWERLEVEL9K_IP_INTERFACE:-'.*'}
+	fi
+	if (( $_npp_used[(Ie)vpn_ip] )); then
+		_npp_system_vpn_re=${POWERLEVEL9K_VPN_IP_INTERFACE-'(gpd|wg|(.*tun)|tailscale)[0-9]*|(zt.*)'}
+		: ${_npp_system_vpn_re:='.*'}
+	fi
+	if (( $_npp_used[(Ie)public_ip] )); then
+		_npp_system_pub_vpn_re=$POWERLEVEL9K_PUBLIC_IP_VPN_INTERFACE
+	fi
+	_npp_bool VPN_IP_SHOW_ALL 0
+	typeset -gi _npp_system_vpn_all=REPLY
+	typeset -g _npp_system_pub_vpn= _npp_system_pub_not_vpn= _npp_system_vpn_ips=
+	typeset -g P9K_IP_IP= P9K_IP_INTERFACE= P9K_IP_TX_BYTES= P9K_IP_RX_BYTES=
+	typeset -g P9K_IP_TX_BYTES_DELTA= P9K_IP_RX_BYTES_DELTA= P9K_IP_TX_RATE= P9K_IP_RX_RATE=
+	typeset -g _npp_system_ip_timestamp=
+	[[ -z $_npp_system_pub_vpn_re ]] && _npp_system_pub_not_vpn=1
+}
+_npp_system_net_fetch() {
+	[[ -n $_npp_system_ip_re$_npp_system_vpn_re$_npp_system_pub_vpn_re ]] &&
+		_npp_async net_iface 0 _npp_system_net_collect
+}
+
+# ifaces/ips = the pairs of iface2ip whose interface matches regex $1; 1 if none.
+_npp_system_net_match() {
+	local iface_regex="^($1)\$" iface ip
+	ips=()
+	ifaces=()
+	for iface ip in "${(@)iface2ip}"; do
+		[[ $iface =~ $iface_regex ]] || continue
+		ifaces+=$iface
+		ips+=$ip
+	done
+	return $(($#ips == 0))
+}
+
+# Runs in the background: interfaces and their IPv4 addresses from ip or
+# ifconfig, and the traffic of the one ip shows (p10k's net_iface_async).
+_npp_system_net_collect() {
+	emulate -L zsh -o extended_glob -o no_aliases
+	local iface ip line
+	local -a iface2ip ips ifaces
+	if (( $+commands[ip] )) && [[ $+commands[ifconfig] == 0 || $OSTYPE == linux* ]]; then
+		for line in ${(f)"$(command ip -4 a show 2>/dev/null)"}; do
+			if [[ $line == (#b)<->:[[:space:]]##([^:]##):[[:space:]]##\<([^\>]#)\>* ]]; then
+				[[ ,$match[2], == *,UP,* ]] && iface=$match[1] || iface=
+			elif [[ -n $iface && $line == (#b)[[:space:]]##inet[[:space:]]##([0-9.]##)* ]]; then
+				iface2ip+=($iface $match[1])
+				iface=
+			fi
+		done
+	elif (( $+commands[ifconfig] )); then
+		for line in ${(f)"$(command ifconfig 2>/dev/null)"}; do
+			if [[ $line == (#b)([^[:space:]]##):[[:space:]]##flags=([[:xdigit:]]##)'<'* ]]; then
+				[[ $match[2] == *[13579bdfBDF] ]] && iface=$match[1] || iface=
+			elif [[ -n $iface && $line == (#b)[[:space:]]##inet[[:space:]]##([0-9.]##)* ]]; then
+				iface2ip+=($iface $match[1])
+				iface=
+			fi
+		done
+	fi
+	local public_ip_vpn= public_ip_not_vpn=1
+	if _npp_system_net_match $_npp_system_pub_vpn_re; then
+		public_ip_vpn=1
+		public_ip_not_vpn=
+	fi
+	local ip_ip= ip_interface= ip_tx_bytes= ip_rx_bytes= ip_tx_rate= ip_rx_rate= ip_timestamp=
+	if _npp_system_net_match $_npp_system_ip_re; then
+		ip_ip=$ips[1] ip_interface=$ifaces[1] ip_timestamp=$EPOCHREALTIME
+		if [[ $OSTYPE == linux* ]]; then
+			local s=/sys/class/net/$ifaces[1]/statistics
+			if [[ -r $s/tx_bytes && -r $s/rx_bytes ]]; then
+				ip_tx_bytes=$(<$s/tx_bytes) 2>/dev/null
+				ip_rx_bytes=$(<$s/rx_bytes) 2>/dev/null
+				[[ $ip_tx_bytes == <-> && $ip_rx_bytes == <-> ]] || { ip_tx_bytes=; ip_rx_bytes=; }
+			fi
+		elif [[ $OSTYPE == (darwin*|*bsd*|dragonfly*) ]] && (( $+commands[netstat] )); then
+			local -a lines
+			if lines=(${(f)"$(command netstat -inbI $ifaces[1])"}); then
+				local header=($=lines[1])
+				local -i rx_idx=$header[(Ie)Ibytes] tx_idx=$header[(Ie)Obytes]
+				if (( rx_idx && tx_idx )); then
+					ip_tx_bytes=0
+					ip_rx_bytes=0
+					for line in ${lines:1}; do
+						(( ip_rx_bytes += ${line[(w)rx_idx]} ))
+						(( ip_tx_bytes += ${line[(w)tx_idx]} ))
+					done
+				fi
+			fi
+		fi
+		if [[ -n $ip_rx_bytes ]]; then
+			if [[ $ip_ip == $P9K_IP_IP && $ifaces[1] == $P9K_IP_INTERFACE ]]; then
+				local -F t='ip_timestamp - _npp_system_ip_timestamp'
+				if (( t <= 0 )); then
+					ip_tx_rate=${P9K_IP_TX_RATE:-0 B/s}
+					ip_rx_rate=${P9K_IP_RX_RATE:-0 B/s}
+				else
+					_npp_system_bytes $(((ip_tx_bytes - P9K_IP_TX_BYTES) / t))
+					[[ $REPLY == *B ]] && ip_tx_rate="$REPLY[1,-2] B/s" || ip_tx_rate="$REPLY[1,-2] $REPLY[-1]iB/s"
+					_npp_system_bytes $(((ip_rx_bytes - P9K_IP_RX_BYTES) / t))
+					[[ $REPLY == *B ]] && ip_rx_rate="$REPLY[1,-2] B/s" || ip_rx_rate="$REPLY[1,-2] $REPLY[-1]iB/s"
+				fi
+			else
+				ip_tx_rate='0 B/s'
+				ip_rx_rate='0 B/s'
+			fi
+		fi
+	fi
+	local -a vpn_ip_ips=()
+	if _npp_system_net_match $_npp_system_vpn_re; then
+		(( _npp_system_vpn_all )) && vpn_ip_ips=($ips) || vpn_ip_ips=($ips[1])
+	fi
+	local tx_delta= rx_delta=
+	[[ -n $ip_tx_bytes && -n $P9K_IP_TX_BYTES ]] && tx_delta=$((ip_tx_bytes - P9K_IP_TX_BYTES))
+	[[ -n $ip_rx_bytes && -n $P9K_IP_RX_BYTES ]] && rx_delta=$((ip_rx_bytes - P9K_IP_RX_BYTES))
+	print -r -- "_npp_system_pub_vpn=${(qq)public_ip_vpn}"
+	print -r -- "_npp_system_pub_not_vpn=${(qq)public_ip_not_vpn}"
+	print -r -- "P9K_IP_IP=${(qq)ip_ip}"
+	print -r -- "P9K_IP_INTERFACE=${(qq)ip_interface}"
+	print -r -- "P9K_IP_TX_BYTES=${(qq)ip_tx_bytes}"
+	print -r -- "P9K_IP_RX_BYTES=${(qq)ip_rx_bytes}"
+	print -r -- "P9K_IP_TX_BYTES_DELTA=${(qq)tx_delta}"
+	print -r -- "P9K_IP_RX_BYTES_DELTA=${(qq)rx_delta}"
+	print -r -- "P9K_IP_TX_RATE=${(qq)ip_tx_rate}"
+	print -r -- "P9K_IP_RX_RATE=${(qq)ip_rx_rate}"
+	print -r -- "_npp_system_ip_timestamp=${(qq)ip_timestamp}"
+	print -r -- "_npp_system_vpn_ips=${(qq)${(j: :)vpn_ip_ips}}"
+}
+
+_npp_init_ip() { _npp_system_net_init }
+_npp_fetch_ip() { _npp_system_net_fetch }
+
+# The IPv4 address of the first up interface matching IP_INTERFACE.
+_npp_seg_ip() {
+	[[ -n $P9K_IP_IP ]] || return
+	_npp_segment '' cyan "$_npp_color1" NETWORK_ICON "$P9K_IP_IP"
+}
+
+_npp_init_vpn_ip() { _npp_system_net_init }
+_npp_fetch_vpn_ip() { _npp_system_net_fetch }
+
+# One segment per address of a VPN interface (the first only unless SHOW_ALL).
+_npp_seg_vpn_ip() {
+	local ip
+	for ip in ${=_npp_system_vpn_ips}; do
+		_npp_segment '' cyan "$_npp_color1" VPN_ICON "$ip"
+	done
+}
+
+# How and how often to look up the public IP.
+_npp_init_public_ip() {
+	_npp_system_net_init
+	typeset -gF _npp_system_pub_timeout=${POWERLEVEL9K_PUBLIC_IP_TIMEOUT:-300}
+	if (( $+POWERLEVEL9K_PUBLIC_IP_METHODS )); then
+		typeset -ga _npp_system_pub_methods=($POWERLEVEL9K_PUBLIC_IP_METHODS)
+	else
+		typeset -ga _npp_system_pub_methods=(dig curl wget)
+	fi
+	_npp_str PUBLIC_IP_NONE ''
+	typeset -g _npp_system_pub_none=$REPLY
+	typeset -g _npp_system_pub_host=${POWERLEVEL9K_PUBLIC_IP_HOST-https://v4.ident.me/}
+	typeset -g _npp_system_pub_ip=
+	typeset -gF _npp_system_pub_next=0
+}
+_npp_fetch_public_ip() {
+	_npp_system_net_fetch
+	(( EPOCHREALTIME >= _npp_system_pub_next )) && _npp_async public_ip 0 _npp_system_pub_collect
+}
+
+# Runs in the background: the public IP from dig, curl or wget, tried in turn
+# (twice); retried in 5 s after a failure, else after PUBLIC_IP_TIMEOUT.
+_npp_system_pub_collect() {
+	local ip method
+	local -F start=EPOCHREALTIME
+	local -F next='start + 5'
+	for method in $_npp_system_pub_methods $_npp_system_pub_methods; do
+		case $method in
+			dig)
+				if (( $+commands[dig] )); then
+					ip="$(command dig +tries=1 +short -4 A myip.opendns.com @resolver1.opendns.com 2>/dev/null)"
+					[[ $ip == ';'* ]] && ip=
+					if [[ -z $ip ]]; then
+						ip="$(command dig +tries=1 +short -6 AAAA myip.opendns.com @resolver1.opendns.com 2>/dev/null)"
+						[[ $ip == ';'* ]] && ip=
+					fi
+				fi
+				;;
+			curl)
+				(( $+commands[curl] )) && ip="$(command curl --max-time 5 -w '\n' "$_npp_system_pub_host" 2>/dev/null)"
+				;;
+			wget)
+				(( $+commands[wget] )) && ip="$(command wget -T 5 -qO- "$_npp_system_pub_host" 2>/dev/null)"
+				;;
+		esac
+		[[ $ip =~ '^[0-9a-f.:]+$' ]] || ip=''
+		if [[ -n $ip ]]; then
+			next=$((start + _npp_system_pub_timeout))
+			break
+		fi
+	done
+	print -r -- "_npp_system_pub_next=$next"
+	print -r -- "_npp_system_pub_ip=${(qq)ip}"
+}
+
+# The public IP (or PUBLIC_IP_NONE), with the VPN icon while a
+# PUBLIC_IP_VPN_INTERFACE is up.
+_npp_seg_public_ip() {
+	local ip=${_npp_system_pub_ip:-$_npp_system_pub_none}
+	[[ -n $ip ]] || return
+	local text=$ip
+	ip=${ip//\%/%%}
+	if [[ -n $_npp_system_pub_vpn_re ]]; then
+		[[ -n $_npp_system_pub_not_vpn ]] &&
+			_npp_segment '' "$_npp_color1" "$_npp_color2" PUBLIC_IP_ICON "$ip"
+		[[ -n $_npp_system_pub_vpn ]] &&
+			_npp_segment '' "$_npp_color1" "$_npp_color2" VPN_ICON "$ip"
+	else
+		_npp_segment '' "$_npp_color1" "$_npp_color2" PUBLIC_IP_ICON "$ip"
+	fi
+}
+
+
+# ---------------------------------------------------------------------------
+# Version managers (p10k's asdf, *env, nvm, nodeenv, rvm, fvm, perlbrew,
+# haskell_stack)
+# ---------------------------------------------------------------------------
+
+# _npp_vermgr_decl TOOL ALWAYS SYSTEM [SOURCES...]: TOOL's PROMPT_ALWAYS_SHOW,
+# SHOW_SYSTEM and SOURCES parameters with p10k's defaults.
+_npp_vermgr_decl() {
+	local u=${(U)1}
+	_npp_bool ${u}_PROMPT_ALWAYS_SHOW $2
+	typeset -gi _npp_vermgr_${1}_always=REPLY
+	_npp_bool ${u}_SHOW_SYSTEM $3
+	typeset -gi _npp_vermgr_${1}_system=REPLY
+	local var=POWERLEVEL9K_${u}_SOURCES
+	typeset -ga _npp_vermgr_${1}_sources
+	if (( $+parameters[$var] )); then
+		set -A _npp_vermgr_${1}_sources "${(@P)var}"
+	else
+		set -A _npp_vermgr_${1}_sources "${@:4}"
+	fi
+}
+
+# The first word of a version file's first line (p10k's _p9k_read_word).
+_npp_vermgr_word() {
+	_npp_read_file $1 || return
+	local -a w=(${=${REPLY%%$'\n'*}})
+	REPLY=${w[1]%$'\r'}
+	[[ -n $REPLY ]]
+}
+
+# _npp_vermgr_pyfile FILE PREFIX: a pyenv-style version file, its versions
+# (first word of each non-comment line, PREFIX dropped) joined by `:` (p10k's
+# _p9k_read_pyenv_like_version_file).
+_npp_vermgr_pyfile() {
+	_npp_read_file $1 || return
+	local MATCH
+	local -a versions=(${${${${(f)REPLY[1,1024]}/(#m)*/${MATCH[(w)1]}}##\#*}#$2})
+	REPLY=${(j.:.)versions}
+	[[ -n $REPLY ]]
+}
+
+# _npp_vermgr_read FILE [PREFIX]: a version file, pyenv-style when PREFIX is set.
+_npp_vermgr_read() {
+	if [[ -n $2 ]]; then
+		_npp_vermgr_pyfile $1 $2
+	else
+		_npp_vermgr_word $1
+	fi
+}
+
+# _npp_vermgr_global TOOL [PREFIX]: TOOL's global version, `system` without one.
+_npp_vermgr_global() {
+	local root=${(P)${:-${(U)1}_ROOT}:-$HOME/.$1}
+	_npp_vermgr_read $root/version $2 || REPLY=system
+}
+
+# nodenv's version name as it names installs (p10k's
+# _p9k_nodeenv_version_transform); 1 when not installed.
+_npp_vermgr_node_transform() {
+	local dir=${NODENV_ROOT:-$HOME/.nodenv}/versions
+	[[ -z $1 || $1 == system ]] && REPLY=$1 && return
+	[[ -d $dir/$1 ]] && REPLY=$1 && return
+	[[ -d $dir/${1/v} ]] && REPLY=${1/v} && return
+	[[ -d $dir/${1#node-} ]] && REPLY=${1#node-} && return
+	[[ -d $dir/${1#node-v} ]] && REPLY=${1#node-v} && return
+	return 1
+}
+
+# _npp_vermgr_env TOOL FILE [PREFIX]: REPLY = the version an rbenv-like TOOL
+# selects (shell variable, FILE up the tree or from TOOL_DIR, global), 1 when
+# p10k hides the segment (p10k's prompt_rbenv and siblings).
+_npp_vermgr_env() {
+	local tool=$1 u=${(U)1} file=$2 pfx=$3
+	local -a src=("${(@P)${:-_npp_vermgr_${tool}_sources}}")
+	local -i always=${(P)${:-_npp_vermgr_${tool}_always}}
+	local -i system=${(P)${:-_npp_vermgr_${tool}_system}}
+	local v=${(P)${:-${u}_VERSION}}
+	[[ -n $pfx ]] && v=${(j.:.)${(@)${(s.:.)v}#$pfx}}
+	if [[ -n $v ]]; then
+		(( $src[(I)shell] )) || return
+	else
+		(( $src[(I)local|global] )) || return
+		REPLY=
+		local d=${(P)${:-${u}_DIR}} dir
+		if [[ $d != (|.) ]]; then
+			[[ $d == /* ]] && dir=$d || dir="$_npp_cwd_a/$d"
+			dir=${dir:A}
+			if [[ $dir != $_npp_cwd_a ]]; then
+				while true; do
+					if _npp_vermgr_read $dir/$file $pfx; then
+						(( $src[(I)local] )) || return
+						break
+					fi
+					REPLY=
+					[[ $dir == (/|.) ]] && break
+					dir=${dir:h}
+				done
+			fi
+		fi
+		if [[ -z $REPLY ]]; then
+			if _npp_upglob $file -. && _npp_vermgr_read $_npp_parent_dirs[REPLY]/$file $pfx; then
+				(( $src[(I)local] )) || return
+			else
+				REPLY=
+			fi
+		fi
+		if [[ -z $REPLY ]]; then
+			(( always )) || return
+			(( $src[(I)global] )) || return
+			_npp_vermgr_global $tool $pfx
+		fi
+		if [[ $tool == nodenv ]]; then
+			_npp_vermgr_node_transform $REPLY || return
+		fi
+		v=$REPLY
+	fi
+	if (( ! always )); then
+		_npp_vermgr_global $tool $pfx
+		if [[ $tool == nodenv ]]; then
+			_npp_vermgr_node_transform $REPLY && [[ $v == $REPLY ]] && return 1
+		else
+			[[ $v == $REPLY ]] && return 1
+		fi
+	fi
+	(( system )) || [[ $v != system ]] || return
+	REPLY=$v
+}
+
+# Whether a version manager is installed as a command or a shell function
+# (p10k's `${commands[x]:-${${+functions[x]}:#0}}` conditions).
+_npp_vermgr_has() {
+	(( $+commands[$1] || $+functions[$1] ))
+}
+
+_npp_init_pyenv() { _npp_vermgr_decl pyenv 0 1 shell local global }
+_npp_init_goenv() { _npp_vermgr_decl goenv 0 1 shell local global }
+_npp_init_nodenv() { _npp_vermgr_decl nodenv 0 1 shell local global }
+_npp_init_rbenv() { _npp_vermgr_decl rbenv 0 1 shell local global }
+_npp_init_luaenv() { _npp_vermgr_decl luaenv 0 1 shell local global }
+_npp_init_jenv() { _npp_vermgr_decl jenv 0 1 shell local global }
+_npp_init_plenv() { _npp_vermgr_decl plenv 0 1 shell local global }
+_npp_init_phpenv() { _npp_vermgr_decl phpenv 0 1 shell local global }
+_npp_init_scalaenv() { _npp_vermgr_decl scalaenv 0 1 shell local global }
+_npp_init_asdf() { _npp_vermgr_decl asdf 0 1 shell local global }
+_npp_init_haskell_stack() { _npp_vermgr_decl haskell_stack 1 1 shell local }
+
+# The python pyenv selects; sets P9K_PYENV_PYTHON_VERSION like p10k's
+# _p9k_pyenv_compute.
+_npp_seg_pyenv() {
+	unset P9K_PYENV_PYTHON_VERSION
+	_npp_vermgr_has pyenv || return
+	_npp_vermgr_env pyenv .python-version python- || return
+	local v=$REPLY versions=${PYENV_ROOT:-$HOME/.pyenv}/versions name version
+	versions=${versions:A}
+	for name in ${(s.:.)v}; do
+		version=$versions/$name
+		version=${version:A}
+		if [[ $version(#qN/) == (#b)$versions/([^/]##)* ]]; then
+			typeset -g P9K_PYENV_PYTHON_VERSION=$match[1]
+			break
+		fi
+	done
+	_npp_segment '' blue "$_npp_color1" PYTHON_ICON "${v//\%/%%}"
+}
+
+# The go goenv selects.
+_npp_seg_goenv() {
+	_npp_vermgr_has goenv || return
+	_npp_vermgr_env goenv .go-version go- || return
+	_npp_segment '' blue "$_npp_color1" GO_ICON "${REPLY//\%/%%}"
+}
+
+# The node nodenv selects.
+_npp_seg_nodenv() {
+	_npp_vermgr_has nodenv || return
+	_npp_vermgr_env nodenv .node-version || return
+	_npp_segment '' black green NODE_ICON "${REPLY//\%/%%}"
+}
+
+# The ruby rbenv selects.
+_npp_seg_rbenv() {
+	_npp_vermgr_has rbenv || return
+	_npp_vermgr_env rbenv .ruby-version || return
+	_npp_segment '' red "$_npp_color1" RUBY_ICON "${REPLY//\%/%%}"
+}
+
+# The lua luaenv selects.
+_npp_seg_luaenv() {
+	_npp_vermgr_has luaenv || return
+	_npp_vermgr_env luaenv .lua-version || return
+	_npp_segment '' blue "$_npp_color1" LUA_ICON "${REPLY//\%/%%}"
+}
+
+# The java jenv selects.
+_npp_seg_jenv() {
+	_npp_vermgr_has jenv || return
+	_npp_vermgr_env jenv .java-version || return
+	_npp_segment '' white red JAVA_ICON "${REPLY//\%/%%}"
+}
+
+# The perl plenv selects.
+_npp_seg_plenv() {
+	_npp_vermgr_has plenv || return
+	_npp_vermgr_env plenv .perl-version || return
+	_npp_segment '' blue "$_npp_color1" PERL_ICON "${REPLY//\%/%%}"
+}
+
+# The php phpenv selects.
+_npp_seg_phpenv() {
+	_npp_vermgr_has phpenv || return
+	_npp_vermgr_env phpenv .php-version || return
+	_npp_segment '' magenta "$_npp_color1" PHP_ICON "${REPLY//\%/%%}"
+}
+
+# The scala scalaenv selects.
+_npp_seg_scalaenv() {
+	_npp_vermgr_has scalaenv || return
+	_npp_vermgr_env scalaenv .scala-version || return
+	_npp_segment '' red "$_npp_color1" SCALA_ICON "${REPLY//\%/%%}"
+}
+
+# nvm's default version (p10k's _p9k_nvm_ls_default, `nvm_version default`
+# without forking); 1 when there is none.
+_npp_vermgr_nvm_default() {
+	local v=default target
+	local -a seen=($v)
+	while [[ -r $NVM_DIR/alias/$v ]]; do
+		target=
+		IFS='' read -r target <$NVM_DIR/alias/$v
+		target=${target%$'\r'}
+		[[ -z $target ]] && break
+		(( $seen[(I)$target] )) && return 1
+		seen+=$target
+		v=$target
+	done
+	case $v in
+		default|N/A) return 1;;
+		system|v) REPLY=system; return 0;;
+		iojs-[0-9]*) v=iojs-v${v#iojs-};;
+		[0-9]*) v=v$v;;
+	esac
+	if [[ $v == v*.*.* ]]; then
+		if [[ -x $NVM_DIR/versions/node/$v/bin/node || -x $NVM_DIR/$v/bin/node ]]; then
+			REPLY=$v
+			return 0
+		elif [[ -x $NVM_DIR/versions/io.js/$v/bin/node ]]; then
+			REPLY=iojs-$v
+			return 0
+		fi
+		return 1
+	fi
+	local -a dirs
+	case $v in
+		node|node-|stable)
+			dirs=($NVM_DIR/versions/node $NVM_DIR)
+			v='(v[1-9]*|v0.*[02468].*)'
+			;;
+		unstable)
+			dirs=($NVM_DIR/versions/node $NVM_DIR)
+			v='v0.*[13579].*'
+			;;
+		iojs*)
+			dirs=($NVM_DIR/versions/io.js)
+			v=v${${${v#iojs}#-}#v}'*'
+			;;
+		*)
+			dirs=($NVM_DIR/versions/node $NVM_DIR $NVM_DIR/versions/io.js)
+			v=v${v#v}'*'
+			;;
+	esac
+	local -a matches=(${^dirs}/${~v}(/N))
+	(( $#matches )) || return 1
+	local max p
+	for p in ${(Oa)matches}; do
+		[[ ${p:t} == (#b)v(*).(*).(*) ]] || continue
+		v=${(j::)${(@l:6::0:)match}}
+		[[ $v > $max ]] || continue
+		max=$v
+		REPLY=${p:t}
+		[[ ${p:h:t} != io.js ]] || REPLY=iojs-$REPLY
+	done
+	[[ -n $max ]]
+}
+
+# nvm's current version (p10k's _p9k_nvm_ls_current).
+_npp_vermgr_nvm_current() {
+	local node_path=${commands[node]:A}
+	[[ -n $node_path ]] || return
+	local nvm_dir=${NVM_DIR:A}
+	if [[ -n $nvm_dir && $node_path == $nvm_dir/versions/io.js/* ]]; then
+		_npp_cached_cmd 0 iojs -- iojs --version || return
+		REPLY=iojs-v${REPLY#v}
+	elif [[ -n $nvm_dir && $node_path == $nvm_dir/* ]]; then
+		_npp_cached_cmd 0 node -- node --version || return
+		REPLY=v${REPLY#v}
+	else
+		REPLY=system
+	fi
+}
+
+# The node nvm put on PATH, when it isn't nvm's default.
+_npp_seg_nvm() {
+	_npp_vermgr_has nvm || return
+	[[ -n $NVM_DIR ]] && _npp_vermgr_nvm_current || return
+	local current=$REPLY
+	_npp_bool NVM_SHOW_SYSTEM 1
+	(( REPLY )) || [[ $current != system ]] || return
+	_npp_bool NVM_PROMPT_ALWAYS_SHOW 0
+	if (( ! REPLY )); then
+		_npp_vermgr_nvm_default && [[ $REPLY == $current ]] && return
+	fi
+	local v=${current#v}
+	_npp_segment '' magenta black NODE_ICON "${v//\%/%%}"
+}
+
+# The active nodeenv environment, with its node version.
+_npp_seg_nodeenv() {
+	[[ -n $NODE_VIRTUAL_ENV ]] || return
+	local msg= ld rd
+	_npp_bool NODEENV_SHOW_NODE_VERSION 1
+	if (( REPLY )) && _npp_cached_cmd 0 node -- node --version; then
+		msg="${REPLY//\%/%%} "
+	fi
+	_npp_str NODEENV_LEFT_DELIMITER '['; ld=$REPLY
+	_npp_str NODEENV_RIGHT_DELIMITER ']'; rd=$REPLY
+	msg+="$ld${${NODE_VIRTUAL_ENV:t}//\%/%%}$rd"
+	_npp_segment '' black green NODE_ICON "$msg"
+}
+
+# The ruby (and gemset) rvm selected.
+_npp_seg_rvm() {
+	_npp_vermgr_has rvm-prompt || return
+	[[ $GEM_HOME == *rvm* && $ruby_string != $rvm_path/bin/ruby ]] || return
+	local v=${GEM_HOME:t}
+	[[ $POWERLEVEL9K_RVM_SHOW_GEMSET == true ]] || v=${v%%${rvm_gemset_separator:-@}*}
+	[[ $POWERLEVEL9K_RVM_SHOW_PREFIX == true ]] || v=${v#*-}
+	[[ -n $v ]] || return
+	_npp_segment '' 240 "$_npp_color1" RUBY_ICON "${v//\%/%%}"
+}
+
+# The flutter version fvm pinned for the project (.fvm/flutter_sdk, or the
+# old `fvm` link).
+_npp_seg_fvm() {
+	(( $+commands[fvm] )) || return
+	local sdk
+	if _npp_upglob .fvm/flutter_sdk @; then
+		sdk=$_npp_parent_dirs[REPLY]/.fvm/flutter_sdk
+		if [[ ${sdk:A} == (#b)*/versions/([^/]##) ]]; then
+			_npp_segment '' blue "$_npp_color1" FLUTTER_ICON "${match[1]//\%/%%}"
+			return
+		fi
+	fi
+	_npp_upglob fvm @ || return
+	sdk=$_npp_parent_dirs[REPLY]/fvm
+	if [[ ${sdk:A} == (#b)*/versions/([^/]##)/bin/flutter ]]; then
+		_npp_segment '' blue "$_npp_color1" FLUTTER_ICON "${match[1]//\%/%%}"
+	fi
+}
+
+# The perl perlbrew selected (in perl projects unless PROJECT_ONLY is off).
+_npp_seg_perlbrew() {
+	[[ -n $PERLBREW_PERL ]] || return
+	_npp_bool PERLBREW_PROJECT_ONLY 1
+	if (( REPLY )); then
+		_npp_upglob 'cpanfile|.perltidyrc|(|MY)META.(yml|json)|(Makefile|Build).PL|*.(pl|pm|t|pod)' -. || return
+	fi
+	local v=$PERLBREW_PERL
+	[[ $POWERLEVEL9K_PERLBREW_SHOW_PREFIX == true ]] || v=${v#*-}
+	[[ -n $v ]] || return
+	_npp_segment '' blue "$_npp_color1" PERL_ICON "${v//\%/%%}"
+}
+
+# The compiler stack resolves for a stack.yaml (p10k's
+# _p9k_haskell_stack_version, cached on stack's databases).
+_npp_vermgr_stack_version() {
+	local root=${STACK_ROOT:-$HOME/.stack}
+	_npp_cached_cmd 0 "haskell_stack $1" $root/{pantry/pantry.sqlite3,stack.sqlite3} $commands[stack] -- \
+		env STACK_YAML=$1 stack --silent --no-install-ghc --skip-ghc-check --no-terminal \
+		--color=never --lock-file=read-only query compiler actual || REPLY=
+}
+
+# The GHC version of the stack project (or the global one).
+_npp_seg_haskell_stack() {
+	(( $+commands[stack] )) || return
+	local -a src=($_npp_vermgr_haskell_stack_sources)
+	local root=${STACK_ROOT:-$HOME/.stack}
+	if [[ -n $STACK_YAML ]]; then
+		(( $src[(I)shell] )) || return
+		_npp_vermgr_stack_version $STACK_YAML
+	else
+		(( $src[(I)local|global] )) || return
+		if _npp_upglob stack.yaml -.; then
+			(( $src[(I)local] )) || return
+			_npp_vermgr_stack_version $_npp_parent_dirs[REPLY]/stack.yaml
+		else
+			(( _npp_vermgr_haskell_stack_always )) || return
+			(( $src[(I)global] )) || return
+			_npp_vermgr_stack_version $root/global-project/stack.yaml
+		fi
+	fi
+	[[ -n $REPLY ]] || return
+	local v=$REPLY
+	if (( ! _npp_vermgr_haskell_stack_always )); then
+		_npp_vermgr_stack_version $root/global-project/stack.yaml
+		[[ $v == $REPLY ]] && return
+	fi
+	_npp_segment '' yellow "$_npp_color1" HASKELL_ICON "${v//\%/%%}"
+}
+
+# asdf's plugins, their installed versions and legacy version files, rebuilt
+# when its config, plugins or installs change (p10k's _p9k_asdf_init_meta).
+_npp_vermgr_asdf_meta() {
+	local -a files stat
+	local -i legacy=0
+	local cfg=${ASDF_CONFIG_FILE:-$HOME/.asdfrc}
+	local root=${ASDF_DATA_DIR:-$HOME/.asdf}
+	files=($cfg $root/plugins)
+	local p
+	if [[ -d $root/plugins ]]; then
+		for p in $root/plugins/[^[:space:]]##(/N); do
+			files+=($root/installs/${p:t} $p/bin $p/bin/list-legacy-filenames $p/bin/parse-legacy-file)
+		done
+	fi
+	local -a present=($^files(N))
+	if (( $#present )); then
+		zstat -A stat +mtime -- $present 2>/dev/null || stat=()
+	fi
+	local sig=$ASDF_CONFIG_FILE$'\0'$ASDF_DATA_DIR$'\0'${(pj:\0:)present}$'\0'${(pj:\0:)stat}
+	[[ $sig == $_npp_vermgr_asdf_sig ]] && return
+	typeset -g _npp_vermgr_asdf_sig=$sig
+	typeset -gA _npp_vermgr_asdf_plugins=() _npp_vermgr_asdf_file_info=() _npp_vermgr_asdf_dir2files=() \
+		_npp_vermgr_asdf_file2versions=()
+	if [[ -f $cfg && -r $cfg ]]; then
+		local lines=(${(@M)${(@)${(f)"$(<$cfg)"}%$'\r'}:#[[:space:]]#legacy_version_file[[:space:]]#=*})
+		if [[ $#lines == 1 && ${${(s:=:)lines[1]}[2]} == [[:space:]]#yes[[:space:]]# ]]; then
+			legacy=1
+		fi
+	fi
+	[[ -d $root/plugins ]] || return 0
+	local name
+	for p in $root/plugins/[^[:space:]]##(/N); do
+		local -aU installed=($root/installs/${p:t}/[^[:space:]]##(/N:t) system)
+		_npp_vermgr_asdf_plugins[${p:t}]=${(j:|:)${(@b)installed}}
+		(( legacy )) || continue
+		[[ -x $p/bin/list-legacy-filenames ]] || continue
+		local -i has_parse=0
+		[[ -x $p/bin/parse-legacy-file ]] && has_parse=1
+		for name in ${$($p/bin/list-legacy-filenames 2>/dev/null)%$'\r'}; do
+			[[ $name == (*/*|.tool-versions) ]] && continue
+			_npp_vermgr_asdf_file_info[$name]+="${p:t} $has_parse "
+		done
+	done
+}
+
+# _npp_vermgr_asdf_parse FILE IS_LEGACY: adds the versions FILE pins to the
+# caller's `versions` (p10k's _p9k_asdf_parse_version_file).
+_npp_vermgr_asdf_parse() {
+	local file=$1
+	local -a stat
+	zstat -A stat +mtime $file 2>/dev/null || return
+	if (( $2 )); then
+		local plugin has_parse
+		for plugin has_parse in $=_npp_vermgr_asdf_file_info[$file:t]; do
+			local cached=$_npp_vermgr_asdf_file2versions[$plugin:$file]
+			if [[ $cached == $stat[1]:* ]]; then
+				local v=${cached#*:}
+			else
+				if (( has_parse )); then
+					local v=($(${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/$plugin/bin/parse-legacy-file $file 2>/dev/null))
+				else
+					{ local v=($(<$file)) } 2>/dev/null
+				fi
+				v=(${v%$'\r'})
+				v=${v[(r)$_npp_vermgr_asdf_plugins[$plugin]]:-$v[1]}
+				_npp_vermgr_asdf_file2versions[$plugin:$file]=$stat[1]:"$v"
+			fi
+			[[ -n $v ]] && : ${versions[$plugin]="$v"}
+		done
+	else
+		local cached=$_npp_vermgr_asdf_file2versions[:$file]
+		if [[ $cached == $stat[1]:* ]]; then
+			local file_versions=(${(0)${cached#*:}})
+		else
+			local file_versions=() line installed
+			{ local lines=(${(@)${(@)${(f)"$(<$file)"}%$'\r'}/\#*}) } 2>/dev/null
+			for line in $lines; do
+				local words=($=line)
+				(( $#words > 1 )) || continue
+				installed=$_npp_vermgr_asdf_plugins[$words[1]]
+				[[ -n $installed ]] || continue
+				file_versions+=($words[1] ${${words:1}[(r)$installed]:-$words[2]})
+			done
+			_npp_vermgr_asdf_file2versions[:$file]=$stat[1]:${(pj:\0:)file_versions}
+		fi
+		local plugin version
+		for plugin version in $file_versions; do
+			: ${versions[$plugin]=$version}
+		done
+	fi
+	return 0
+}
+
+# One segment per asdf tool whose version is pinned here (or globally, with
+# PROMPT_ALWAYS_SHOW), each in state <TOOL> with <TOOL>_ICON.
+_npp_seg_asdf() {
+	_npp_vermgr_has asdf || return
+	_npp_vermgr_asdf_meta
+	local -A versions local_versions
+	local -a stat
+	local -i has_global=0
+	local dirs=($_npp_parent_dirs) mtimes=($_npp_parent_mtimes)
+	if [[ $dirs[-1] != ~ ]]; then
+		zstat -A stat +mtime ~ 2>/dev/null || return
+		dirs+=(~)
+		mtimes+=($stat[1])
+	fi
+	local -i i
+	local dir file
+	for i in {1..$#dirs}; do
+		dir=$dirs[i]
+		local -a files
+		if [[ $_npp_vermgr_asdf_dir2files[$dir] == $mtimes[i]:* ]]; then
+			files=(${(0)${_npp_vermgr_asdf_dir2files[$dir]#*:}})
+		else
+			zstat -A stat +mtime $dir 2>/dev/null || return
+			files=($dir/.tool-versions(N) $dir/${(k)^_npp_vermgr_asdf_file_info}(N))
+			_npp_vermgr_asdf_dir2files[$dir]=$stat[1]:${(pj:\0:)files}
+		fi
+		if [[ ${files[1]:h} == ~ ]]; then
+			has_global=1
+			local_versions=("${(@kv)versions}")
+			versions=()
+		fi
+		for file in $files; do
+			[[ $file == */.tool-versions ]]
+			_npp_vermgr_asdf_parse $file $? || return
+		done
+	done
+	if (( ! has_global )); then
+		local_versions=("${(@kv)versions}")
+		versions=()
+	fi
+	if [[ -r $ASDF_DEFAULT_TOOL_VERSIONS_FILENAME ]]; then
+		_npp_vermgr_asdf_parse $ASDF_DEFAULT_TOOL_VERSIONS_FILENAME 0 || return
+	fi
+	local plugin upper version var
+	for plugin in ${(k)_npp_vermgr_asdf_plugins}; do
+		upper=${${(U)plugin//-/_}//İ/I}
+		var=POWERLEVEL9K_ASDF_${upper}_SOURCES
+		if (( $+parameters[$var] )); then
+			local -a sources=("${(@P)var}")
+		else
+			local -a sources=($_npp_vermgr_asdf_sources)
+		fi
+		var=ASDF_${upper}_VERSION
+		version=${(P)var}
+		if [[ -n $version ]]; then
+			(( $sources[(I)shell] )) || continue
+		else
+			version=$local_versions[$plugin]
+			if [[ -n $version ]]; then
+				(( $sources[(I)local] )) || continue
+			else
+				version=$versions[$plugin]
+				[[ -n $version ]] || continue
+				(( $sources[(I)global] )) || continue
+			fi
+		fi
+		if [[ $version == $versions[$plugin] ]]; then
+			var=POWERLEVEL9K_ASDF_${upper}_PROMPT_ALWAYS_SHOW
+			if (( $+parameters[$var] )); then
+				[[ ${(P)var} == true ]] || continue
+			else
+				(( _npp_vermgr_asdf_always )) || continue
+			fi
+		fi
+		if [[ $version == system ]]; then
+			var=POWERLEVEL9K_ASDF_${upper}_SHOW_SYSTEM
+			if (( $+parameters[$var] )); then
+				[[ ${(P)var} == true ]] || continue
+			else
+				(( _npp_vermgr_asdf_system )) || continue
+			fi
+		fi
+		_npp_icon asdf $upper ${upper}_ICON $plugin
+		_npp_segment $upper green "$_npp_color1" $'\1'$REPLY "${version//\%/%%}"
+	done
+}
+
+options[aliases]=$_npp_seg_aliases
+'builtin' 'unset' _npp_seg_aliases

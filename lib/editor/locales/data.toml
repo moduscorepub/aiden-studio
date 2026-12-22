@@ -1,0 +1,2007 @@
+[data_compare.region]
+en = "Compare with disk"
+fr = "Comparer avec la version sur disque"
+
+[data_compare.disk]
+en = "Disk"
+fr = "Disque"
+
+[data_compare.yours]
+en = "Yours"
+fr = "Votre version"
+
+[data_compare.use_disk_hint]
+en = "Replace your text with the disk version (undoable)"
+fr = "Remplacer votre texte par la version sur disque (opération annulable)"
+
+[data_compare.use_disk]
+en = "Use disk version"
+fr = "Utiliser la version sur le disque"
+
+[data_compare.done_hint]
+en = "Keep your text; the next save overwrites the disk"
+fr = "Conserver votre texte ; le prochain enregistrement écrasera la version sur disque"
+
+[data_compare.done]
+en = "Done"
+fr = "Terminer"
+
+[data_compare.keep_all]
+en = "Keep all mine"
+fr = "Conserver toute ma version"
+
+[data_compare.take_disk]
+en = "Take disk"
+fr = "Prendre la version sur disque"
+
+[data_compare.keep_mine]
+en = "Keep mine"
+fr = "Conserver ma version"
+
+[data_compare.lead]
+en = "Each difference: take the disk's or keep yours. Nothing is written until you leave."
+fr = "Pour chaque différence, choisissez la version sur disque ou conservez la vôtre. Rien n’est écrit tant que vous ne quittez pas cette vue."
+
+[data_compare.undo]
+en = "Undo"
+fr = "Annuler"
+
+[data_compare.on_disk]
+en = "On disk"
+fr = "Sur disque"
+
+[data_compare.empty]
+en = "(none)"
+fr = "(aucun)"
+
+[data_compare.summary]
+en = "{count, plural, =0 {disk = yours} one {disk ≠ yours · {count} difference} other {disk ≠ yours · {count} differences}}"
+fr = "{count, plural, =0 {disque = votre version} one {disque ≠ votre version · {count} différence} other {disque ≠ votre version · {count} différences}}"
+
+[data_compare.differences]
+en = "{count, plural, =0 {No differences left} one {{count} difference} other {{count} differences}}"
+fr = "{count, plural, =0 {Plus aucune différence} one {{count} différence} other {{count} différences}}"
+
+[data_compare.removed]
+en = "Removed after line {line}"
+fr = "Suppression après la ligne {line}"
+
+[data_compare.line]
+en = "Line {line}"
+fr = "Ligne {line}"
+
+[data_compare.lines]
+en = "Lines {first}–{last}"
+fr = "Lignes {first}–{last}"
+
+[data_compare.took]
+en = "Line {line} · took the disk's"
+fr = "Ligne {line} · version sur disque retenue"
+
+[data_compare.kept]
+en = "Line {line} · kept yours"
+fr = "Ligne {line} · votre version conservée"
+
+[data_compare.after_yours]
+en = "After line {line} · your edit"
+fr = "Après la ligne {line} · votre modification"
+
+[data_compare.position]
+en = "{n} of {total}"
+fr = "{n} sur {total}"
+
+[data_compare.more]
+en = "{count, plural, one {… {count} more lines} other {… {count} more lines}}"
+fr = "{count, plural, one {… {count} ligne de plus} other {… {count} lignes de plus}}"
+
+[data_compare.after_disk]
+en = "After line {line} · changed on disk"
+fr = "Après la ligne {line} · modification sur disque"
+
+[data_compare.line_yours]
+en = "Line {line} · your edit"
+fr = "Ligne {line} · votre modification"
+
+[data_compare.line_disk]
+en = "Line {line} · changed on disk"
+fr = "Ligne {line} · modification sur disque"
+
+[data_compare.lines_yours]
+en = "Lines {first}–{last} · your edit"
+fr = "Lignes {first}–{last} · votre modification"
+
+[data_compare.lines_disk]
+en = "Lines {first}–{last} · changed on disk"
+fr = "Lignes {first}–{last} · modification sur disque"
+
+[data_table.region]
+en = "Table"
+fr = "Tableau"
+
+[data_table.filter]
+en = "Filter rows"
+fr = "Filtrer les lignes"
+
+[data_table.done]
+en = "Done"
+fr = "Terminer"
+
+[data_table.add]
+en = "Add a row"
+fr = "Ajouter une ligne"
+
+[data_table.row]
+en = "Row"
+fr = "Ligne"
+
+[data_table.row_number]
+en = "#"
+fr = "#"
+
+[data_table.column]
+en = "column {column}"
+fr = "colonne {column}"
+
+[data_table.count]
+en = "{n} of {all}"
+fr = "{n} sur {all}"
+
+[data_table.copy_column]
+en = "Copy column"
+fr = "Copier la colonne"
+
+[data_table.hide]
+en = "Hide"
+fr = "Masquer"
+
+[data_table.show_columns]
+en = "Show all columns"
+fr = "Afficher toutes les colonnes"
+
+[data_hex.region]
+en = "Hex view"
+fr = "Vue hexadécimale"
+
+[data_hex.selection]
+en = "{count, plural, one {{count} bytes ({size}) at {offset}} other {{count} bytes ({size}) at {offset}}}"
+fr = "{count, plural, one {{count} octet ({size}) à la position {offset}} other {{count} octets ({size}) à la position {offset}}}"
+
+[data_hex.goto]
+en = "Go to offset (0x1f00)"
+fr = "Aller à la position (0x1f00)"
+
+[data_hex.fold_rows]
+en = "{count, plural, one { · {count} row of } other { · {count} rows of }}"
+fr = "{count, plural, one { · {count} ligne de } other { · {count} lignes de }}"
+
+[data_hex.inspector]
+en = "Byte inspector"
+fr = "Inspecteur d’octets"
+
+[data_hex.selected_byte]
+en = "Byte {address} · selected"
+fr = "Octet {address} · sélectionné"
+
+[data_hex.copy]
+en = "Copy"
+fr = "Copier"
+
+[data_hex.copied]
+en = "Copied"
+fr = "Copié"
+
+[data_hex.hex]
+en = "hex"
+fr = "hex"
+
+[data_hex.char]
+en = "char"
+fr = "caractère"
+
+[data_hex.u8]
+en = "u8"
+fr = "u8"
+
+[data_hex.u16_le]
+en = "u16 le"
+fr = "u16 le"
+
+[data_hex.i8]
+en = "i8"
+fr = "i8"
+
+[data_hex.u32_le]
+en = "u32 le"
+fr = "u32 le"
+
+[data_docx.document]
+en = "Document"
+fr = "Document"
+
+[data_docx.read_stopped]
+en = "The read stopped"
+fr = "La lecture s’est arrêtée"
+
+[data_docx.picture_missing]
+en = "not in the document"
+fr = "absent du document"
+
+[data_docx.read_failed]
+en = "Couldn't read this document"
+fr = "Impossible de lire ce document"
+
+[data_docx.no_document]
+en = "the package holds no Word document"
+fr = "le paquet ne contient aucun document Word"
+
+[data_docx.malformed_xml]
+en = "the document's XML is malformed: {detail}"
+fr = "le XML du document est mal formé : {detail}"
+
+[data_docx.not_utf8]
+en = "not UTF-8"
+fr = "non encodé en UTF-8"
+
+[data_docx.part_too_large]
+en = "the part is too large"
+fr = "la partie est trop volumineuse"
+
+[data_docx.no_root]
+en = "the part has no root element"
+fr = "la partie n’a pas d’élément racine"
+
+[data_docx.contents]
+en = "Contents"
+fr = "Sommaire"
+
+[data_docx.attachments]
+en = "Attachments"
+fr = "Pièces jointes"
+
+[data_markup.document]
+en = "Markup document"
+fr = "Document de balisage"
+
+[data_markup.no_converter]
+en = "No renderer is registered for this markup format"
+fr = "Aucun moteur de rendu n’est enregistré pour ce format de balisage"
+
+[data_markup.read_stopped]
+en = "The read stopped"
+fr = "La lecture s’est arrêtée"
+
+[data_markup.read_failed]
+en = "Couldn't render this document"
+fr = "Impossible d’afficher ce document"
+
+[data_archive.region]
+en = "Archive contents"
+fr = "Contenu de l’archive"
+
+[data_archive.read_stopped]
+en = "Reading the archive stopped."
+fr = "La lecture de l’archive s’est interrompue."
+
+[data_archive.read_failed]
+en = "Couldn’t open archive"
+fr = "Impossible d’ouvrir l’archive"
+
+[data_archive.unsupported_format]
+en = "This archive format isn’t supported yet."
+fr = "Ce format d’archive n’est pas encore pris en charge."
+
+[data_archive.empty]
+en = "This archive is empty."
+fr = "Cette archive est vide."
+
+[data_archive.no_matches]
+en = "No entries match your filter."
+fr = "Aucune entrée ne correspond au filtre."
+
+[data_archive.filter_placeholder]
+en = "Filter entries…"
+fr = "Filtrer les entrées…"
+
+[data_archive.filter_label]
+en = "Filter archive entries"
+fr = "Filtrer les entrées de l’archive"
+
+[data_archive.col_name]
+en = "Name"
+fr = "Nom"
+
+[data_archive.col_size]
+en = "Size"
+fr = "Taille"
+
+[data_archive.col_packed]
+en = "Packed"
+fr = "Compressé"
+
+[data_archive.col_method]
+en = "Method"
+fr = "Méthode"
+
+[data_archive.files_count]
+en = "{count} files"
+fr = "{count} fichiers"
+
+[data_archive.file_one]
+en = "1 file"
+fr = "1 fichier"
+
+[data_archive.saved_ratio]
+en = "{pct}% saved"
+fr = "{pct} % économisés"
+
+[data_archive.password_title]
+en = "Password required"
+fr = "Mot de passe requis"
+
+[data_archive.password_prompt]
+en = "Enter the password to unlock this archive."
+fr = "Saisissez le mot de passe pour déverrouiller cette archive."
+
+[data_archive.password_entry_prompt]
+en = "Enter the password to open {name}."
+fr = "Saisissez le mot de passe pour ouvrir {name}."
+
+[data_archive.password_placeholder]
+en = "Password"
+fr = "Mot de passe"
+
+[data_archive.unlock]
+en = "Unlock"
+fr = "Déverrouiller"
+
+[data_archive.encrypted]
+en = "Encrypted"
+fr = "Chiffré"
+
+[data_archive.extract_failed]
+en = "Couldn’t extract {name}"
+fr = "Impossible d’extraire {name}"
+
+[data_diagram.document]
+en = "Diagram"
+fr = "Diagramme"
+
+[data_diagram.parse_failed]
+en = "Couldn’t render this diagram"
+fr = "Impossible d’afficher ce diagramme"
+
+[data_slides.presentation]
+en = "Presentation"
+fr = "Présentation"
+
+[data_slides.slides]
+en = "Slides"
+fr = "Diapositives"
+
+[data_slides.speaker_notes]
+en = "Speaker notes"
+fr = "Notes de l’intervenant"
+
+[data_slides.toggle_slides]
+en = "Toggle slides"
+fr = "Afficher ou masquer les diapositives"
+
+[data_slides.previous_slide]
+en = "Previous slide"
+fr = "Diapositive précédente"
+
+[data_slides.next_slide]
+en = "Next slide"
+fr = "Diapositive suivante"
+
+[data_slides.toggle_notes]
+en = "Toggle speaker notes"
+fr = "Afficher ou masquer les notes de l’intervenant"
+
+[data_slides.no_slides]
+en = "No slides in this presentation"
+fr = "Aucune diapositive dans cette présentation"
+
+[data_slides.no_notes]
+en = "No speaker notes for this slide"
+fr = "Aucune note de l’intervenant pour cette diapositive"
+
+[data_slides.slide_number]
+en = "Slide {number}"
+fr = "Diapositive {number}"
+
+[data_slides.read_failed]
+en = "Couldn't read this presentation"
+fr = "Impossible de lire cette présentation"
+
+[data_slides.read_stopped]
+en = "The read stopped"
+fr = "La lecture s’est arrêtée"
+
+[data_slides.picture_missing]
+en = "not in the presentation"
+fr = "absent de la présentation"
+
+[data_slides.no_presentation]
+en = "the package holds no presentation"
+fr = "le paquet ne contient aucune présentation"
+
+[data_slides.malformed_xml]
+en = "the presentation's XML is malformed: {detail}"
+fr = "le XML de la présentation est mal formé : {detail}"
+
+[data_slides.not_utf8]
+en = "not UTF-8"
+fr = "non encodé en UTF-8"
+
+[data_slides.part_too_large]
+en = "the part is too large"
+fr = "la partie est trop volumineuse"
+
+[data_slides.no_root]
+en = "the part has no root element"
+fr = "la partie n’a pas d’élément racine"
+
+[data_font.region]
+en = "Font inspector"
+fr = "Inspecteur de police"
+
+[data_font.read_failed]
+en = "Couldn’t read font"
+fr = "Impossible de lire la police"
+
+[data_font.read_stopped]
+en = "Reading stopped"
+fr = "La lecture s’est arrêtée"
+
+[data_font.face]
+en = "Face"
+fr = "Fonte"
+
+[data_font.faces]
+en = "{count} faces"
+fr = "{count} fontes"
+
+[data_font.glyphs_count]
+en = "{count} glyphs"
+fr = "{count} glyphes"
+
+[data_font.specimen]
+en = "Specimen"
+fr = "Spécimen"
+
+[data_font.sample_input]
+en = "Sample text"
+fr = "Texte d’exemple"
+
+[data_font.sample_placeholder]
+en = "Type sample text…"
+fr = "Saisir un texte d’exemple…"
+
+[data_font.axes]
+en = "Variable Axes"
+fr = "Axes variables"
+
+[data_font.reset_axes]
+en = "Reset"
+fr = "Réinitialiser"
+
+[data_font.metrics]
+en = "Metrics"
+fr = "Métriques"
+
+[data_font.upem]
+en = "Units / EM"
+fr = "Unités / EM"
+
+[data_font.ascender]
+en = "Ascender"
+fr = "Ascendante"
+
+[data_font.descender]
+en = "Descender"
+fr = "Descendante"
+
+[data_font.line_gap]
+en = "Line gap"
+fr = "Interligne"
+
+[data_font.cap_height]
+en = "Cap height"
+fr = "Hauteur de capitale"
+
+[data_font.x_height]
+en = "x-height"
+fr = "Hauteur d’x"
+
+[data_font.glyph_count]
+en = "Glyphs"
+fr = "Glyphes"
+
+[data_font.format]
+en = "Format"
+fr = "Format"
+
+[data_font.names]
+en = "Information"
+fr = "Informations"
+
+[data_font.family]
+en = "Family"
+fr = "Famille"
+
+[data_font.subfamily]
+en = "Subfamily"
+fr = "Sous-famille"
+
+[data_font.full_name]
+en = "Full name"
+fr = "Nom complet"
+
+[data_font.postscript_name]
+en = "PostScript"
+fr = "PostScript"
+
+[data_font.version]
+en = "Version"
+fr = "Version"
+
+[data_font.designer]
+en = "Designer"
+fr = "Créateur"
+
+[data_font.manufacturer]
+en = "Manufacturer"
+fr = "Éditeur"
+
+[data_font.license]
+en = "License"
+fr = "Licence"
+
+[data_font.copyright]
+en = "Copyright"
+fr = "Droits d’auteur"
+
+[data_font.glyphs]
+en = "Glyphs"
+fr = "Glyphes"
+
+[data_font.filter_glyphs]
+en = "Filter by char, U+0041, or name…"
+fr = "Filtrer par caractère, U+0041 ou nom…"
+
+[data_font.prev_page]
+en = "Previous"
+fr = "Précédent"
+
+[data_font.next_page]
+en = "Next"
+fr = "Suivant"
+
+[data_font.page_of]
+en = "{page} / {pages}"
+fr = "{page} / {pages}"
+
+[data_font.no_glyphs]
+en = "No matching glyphs"
+fr = "Aucun glyphe correspondant"
+
+[data_outline.region]
+en = "Outline"
+fr = "Structure"
+
+[data_outline.not_a_format]
+en = "Not a format the outline reads"
+fr = "Format non pris en charge par la structure"
+
+[data_outline.not_a_format_hint]
+en = "Switch to Source to edit it as text."
+fr = "Passez à Source pour le modifier en tant que texte."
+
+[data_outline.loading]
+en = "Reading the file…"
+fr = "Lecture du fichier…"
+
+[data_outline.broken_title]
+en = "Line {line}: {message}"
+fr = "Ligne {line} : {message}"
+
+[data_outline.broken_kept]
+en = "Showing the last version that parsed"
+fr = "Affichage de la dernière version analysée"
+
+[data_outline.broken_go]
+en = "Go to line {line}"
+fr = "Aller à la ligne {line}"
+
+[data_outline.broken_partial]
+en = "Showing what was read before the error"
+fr = "Affichage de ce qui a été lu avant l’erreur"
+
+[data_outline.broken_card]
+en = "This file doesn’t parse"
+fr = "Ce fichier ne peut pas être analysé"
+
+[data_outline.read_only_broken]
+en = "Read-only until the text parses again"
+fr = "Lecture seule jusqu’à ce que le texte soit de nouveau analysable"
+
+[data_outline.filter_placeholder]
+en = "Filter keys and values"
+fr = "Filtrer les clés et les valeurs"
+
+[data_outline.filter_label]
+en = "Filter"
+fr = "Filtrer"
+
+[data_outline.filter_close]
+en = "Close the filter"
+fr = "Fermer le filtre"
+
+[data_outline.filter_count]
+en = "{count, plural, =0 {No matches} one {{count} match} other {{count} matches}}"
+fr = "{count, plural, =0 {Aucune correspondance} one {{count} correspondance} many {{count} de correspondances} other {{count} correspondances}}"
+
+[data_outline.edit_label]
+en = "Value"
+fr = "Valeur"
+
+[data_outline.reference]
+en = "Reference"
+fr = "Référence"
+
+[data_outline.items]
+en = "{count, plural, =0 {No items} one {{count} item} other {{count} items}}"
+fr = "{count, plural, =0 {Aucun élément} one {{count} élément} many {{count} d’éléments} other {{count} éléments}}"
+
+[data_outline.bytes]
+en = "{count, plural, one {{count} byte} other {{count} bytes}}"
+fr = "{count, plural, one {{count} octet} many {{count} d’octets} other {{count} octets}}"
+
+[data_outline.new_row]
+en = "New row"
+fr = "Nouvelle ligne"
+
+[data_outline.add_option]
+en = "Add option…"
+fr = "Ajouter une option…"
+
+[data_outline.add_option_more]
+en = "{count, plural, one {{count} more in the schema} other {{count} more in the schema}}"
+fr = "{count, plural, one {{count} autre dans le schéma} many {{count} d’autres dans le schéma} other {{count} autres dans le schéma}}"
+
+[data_outline.add_item]
+en = "Add item"
+fr = "Ajouter un élément"
+
+[data_outline.key_placeholder]
+en = "key"
+fr = "clé"
+
+[data_outline.did_you_mean]
+en = "Did you mean {name}?"
+fr = "Vouliez-vous dire {name} ?"
+
+[data_outline.fixes]
+en = "⌘. fixes"
+fr = "⌘. corrections"
+
+[data_outline.schema_label]
+en = "{name} schema"
+fr = "Schéma {name}"
+
+[data_outline.inherited_from]
+en = "Set in {name}"
+fr = "Défini dans {name}"
+
+[data_outline.grip]
+en = "Drag to reorder"
+fr = "Faites glisser pour réorganiser"
+
+[data_outline.insert_tip]
+en = "Insert after  ⌘⏎"
+fr = "Insérer après  ⌘⏎"
+
+[data_outline.more_bytes]
+en = "… {size, number, bytes} more"
+fr = "… {size, number, bytes} de plus"
+
+[data_outline.more]
+en = "More"
+fr = "Plus"
+
+[data_outline.hint_string]
+en = "string"
+fr = "chaîne"
+
+[data_outline.hint_integer]
+en = "integer"
+fr = "entier"
+
+[data_outline.hint_number]
+en = "number"
+fr = "nombre"
+
+[data_outline.hint_boolean]
+en = "boolean"
+fr = "booléen"
+
+[data_outline.hint_null]
+en = "null"
+fr = "null"
+
+[data_outline.hint_date]
+en = "date"
+fr = "date"
+
+[data_outline.hint_object]
+en = "object"
+fr = "objet"
+
+[data_outline.hint_array]
+en = "array"
+fr = "tableau"
+
+[data_outline.hint_value]
+en = "value"
+fr = "valeur"
+
+[data_outline.hint_key]
+en = "key"
+fr = "clé"
+
+[data_outline.hint_comment]
+en = "comment"
+fr = "commentaire"
+
+[data_outline.legend_edit]
+en = "edit"
+fr = "modifier"
+
+[data_outline.legend_next]
+en = "next value"
+fr = "valeur suivante"
+
+[data_outline.legend_reorder]
+en = "reorder"
+fr = "réorganiser"
+
+[data_outline.legend_duplicate]
+en = "duplicate"
+fr = "dupliquer"
+
+[data_outline.legend_comment]
+en = "comment"
+fr = "commentaire"
+
+[data_outline.legend_copy_path]
+en = "copy path"
+fr = "copier le chemin"
+
+[data_outline.legend_source]
+en = "source, same place"
+fr = "source, même endroit"
+
+[data_outline.menu_fix]
+en = "Apply Fix"
+fr = "Appliquer la correction"
+
+[data_outline.menu_edit]
+en = "Edit Value"
+fr = "Modifier la valeur"
+
+[data_outline.menu_rename]
+en = "Rename Key"
+fr = "Renommer la clé"
+
+[data_outline.menu_insert]
+en = "Insert After"
+fr = "Insérer après"
+
+[data_outline.menu_duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[data_outline.menu_move_up]
+en = "Move Up"
+fr = "Monter"
+
+[data_outline.menu_move_down]
+en = "Move Down"
+fr = "Descendre"
+
+[data_outline.menu_comment]
+en = "Comment…"
+fr = "Commenter…"
+
+[data_outline.menu_copy_path]
+en = "Copy Path"
+fr = "Copier le chemin"
+
+[data_outline.menu_copy_value]
+en = "Copy as JSON"
+fr = "Copier en JSON"
+
+[data_outline.menu_paste]
+en = "Paste"
+fr = "Coller"
+
+[data_outline.menu_delete]
+en = "Delete"
+fr = "Supprimer"
+
+[data_form.region]
+en = "Package manifest"
+fr = "Manifeste du paquet"
+
+[data_form.broken]
+en = "The manifest doesn’t read: fix it in Source to use the form."
+fr = "Le manifeste n’est pas lisible : corrigez-le dans Source pour utiliser le formulaire."
+
+[data_form.unnamed]
+en = "Unnamed package"
+fr = "Paquet sans nom"
+
+[data_form.name_hint]
+en = "name"
+fr = "nom"
+
+[data_form.version_hint]
+en = "version"
+fr = "version"
+
+[data_form.description_hint]
+en = "Add a description"
+fr = "Ajouter une description"
+
+[data_form.workspace]
+en = "workspace"
+fr = "workspace"
+
+[data_form.private]
+en = "private"
+fr = "privé"
+
+[data_form.public]
+en = "public"
+fr = "public"
+
+[data_form.esm]
+en = "ESM"
+fr = "ESM"
+
+[data_form.commonjs]
+en = "CommonJS"
+fr = "CommonJS"
+
+[data_form.edition]
+en = "edition {edition}"
+fr = "édition {edition}"
+
+[data_form.rust]
+en = "rust {version}"
+fr = "rust {version}"
+
+[data_form.rust_hint]
+en = "Rust version"
+fr = "Version de Rust"
+
+[data_form.license_hint]
+en = "License"
+fr = "Licence"
+
+[data_form.bump_patch]
+en = "Patch"
+fr = "Correctif"
+
+[data_form.bump_minor]
+en = "Minor"
+fr = "Mineure"
+
+[data_form.bump_major]
+en = "Major"
+fr = "Majeure"
+
+[data_form.bump_pre]
+en = "Prerelease"
+fr = "Préversion"
+
+[data_form.edit_version]
+en = "Edit…"
+fr = "Modifier…"
+
+[data_form.scripts]
+en = "Scripts"
+fr = "Scripts"
+
+[data_form.run]
+en = "Run {name}"
+fr = "Exécuter {name}"
+
+[data_form.command_hint]
+en = "command"
+fr = "commande"
+
+[data_form.running]
+en = "running · {time}"
+fr = "en cours · {time}"
+
+[data_form.passed]
+en = "✓ {time}"
+fr = "✓ {time}"
+
+[data_form.failed]
+en = "✕ failed {time}"
+fr = "✕ échec {time}"
+
+[data_form.secs]
+en = "{n}s"
+fr = "{n} s"
+
+[data_form.mins]
+en = "{n}m"
+fr = "{n} min"
+
+[data_form.hours]
+en = "{n}h"
+fr = "{n} h"
+
+[data_form.days]
+en = "{n}d"
+fr = "{n} j"
+
+[data_form.features]
+en = "Features"
+fr = "Fonctionnalités"
+
+[data_form.feature_hint]
+en = "feature"
+fr = "fonctionnalité"
+
+[data_form.enable_hint]
+en = "dep:name, name/feature or a feature"
+fr = "dep:nom, nom/fonctionnalité ou une fonctionnalité"
+
+[data_form.nothing_else]
+en = "nothing else"
+fr = "rien d’autre"
+
+[data_form.pulls]
+en = "{n, plural, =0 {Pulls in {deps}} one {Pulls in {deps} and {n} crate under them} other {Pulls in {deps} and {n} crates under them}}"
+fr = "{n, plural, =0 {Active {deps}} one {Active {deps} et {n} crate en dessous} many {Active {deps} et {n} crates en dessous} other {Active {deps} et {n} crates en dessous}}"
+
+[data_form.pulls_nothing]
+en = "Turns on no crates"
+fr = "N’active aucune crate"
+
+[data_form.remove_enable]
+en = "Remove {enable}"
+fr = "Supprimer {enable}"
+
+[data_form.more_fields]
+en = "More fields"
+fr = "Autres champs"
+
+[data_form.more]
+en = "More"
+fr = "Plus"
+
+[data_form.add_field]
+en = "Add field"
+fr = "Ajouter un champ"
+
+[data_form.field_hint]
+en = "key"
+fr = "clé"
+
+[data_form.group_prod]
+en = "Dependencies"
+fr = "Dépendances"
+
+[data_form.group_dev]
+en = "Dev"
+fr = "Dév."
+
+[data_form.group_peer]
+en = "Peer"
+fr = "Pair"
+
+[data_form.group_optional]
+en = "Optional"
+fr = "Optionnelles"
+
+[data_form.group_normal]
+en = "Normal"
+fr = "Normales"
+
+[data_form.group_build]
+en = "Build"
+fr = "Build"
+
+[data_form.group_target_kind]
+en = "{target} · {kind}"
+fr = "{target} · {kind}"
+
+[data_form.col_package]
+en = "Package"
+fr = "Paquet"
+
+[data_form.col_crate]
+en = "Crate"
+fr = "Crate"
+
+[data_form.col_range]
+en = "Range"
+fr = "Plage"
+
+[data_form.col_requires]
+en = "Requires"
+fr = "Requiert"
+
+[data_form.col_locked]
+en = "Locked"
+fr = "Verrouillée"
+
+[data_form.col_latest]
+en = "Latest"
+fr = "Dernière"
+
+[data_form.col_features]
+en = "Features"
+fr = "Fonctionnalités"
+
+[data_form.lock_missing]
+en = "No {lock}"
+fr = "Pas de {lock}"
+
+[data_form.lock_stale]
+en = "{lock} out of date"
+fr = "{lock} obsolète"
+
+[data_form.lock_sync]
+en = "{lock} in sync"
+fr = "{lock} à jour"
+
+[data_form.install]
+en = "Install"
+fr = "Installer"
+
+[data_form.optional]
+en = "optional"
+fr = "optionnel"
+
+[data_form.no_defaults]
+en = "no defaults"
+fr = "sans défauts"
+
+[data_form.also]
+en = "{versions} also in the lock · use {req}"
+fr = "{versions} aussi dans le verrou · utiliser {req}"
+
+[data_form.jump_patch]
+en = "patch"
+fr = "correctif"
+
+[data_form.jump_minor]
+en = "minor"
+fr = "mineure"
+
+[data_form.jump_major]
+en = "major"
+fr = "majeure"
+
+[data_form.bump_latest]
+en = "Update to {version}"
+fr = "Mettre à jour vers {version}"
+
+[data_form.actions]
+en = "Actions"
+fr = "Actions"
+
+[data_form.move_to]
+en = "Move to"
+fr = "Déplacer vers"
+
+[data_form.open_registry]
+en = "Open on {registry}"
+fr = "Ouvrir sur {registry}"
+
+[data_form.release_notes]
+en = "Release notes"
+fr = "Notes de version"
+
+[data_form.remove]
+en = "Remove"
+fr = "Supprimer"
+
+[data_form.add_package]
+en = "Add package…"
+fr = "Ajouter un paquet…"
+
+[data_form.add_crate]
+en = "Add crate…"
+fr = "Ajouter un crate…"
+
+[data_form.package_hint]
+en = "Package name"
+fr = "Nom du paquet"
+
+[data_form.crate_hint]
+en = "Crate name"
+fr = "Nom du crate"
+
+[data_form.range_hint]
+en = "Version range"
+fr = "Plage de versions"
+
+[data_form.cycles]
+en = "⇥ cycles"
+fr = "⇥ pour parcourir"
+
+[data_form.latest]
+en = "latest"
+fr = "dernière"
+
+[data_form.locked]
+en = "locked"
+fr = "verrouillée"
+
+[data_form.writes]
+en = "⏎ writes"
+fr = "⏎ écrit"
+
+[data_form.today]
+en = "today"
+fr = "aujourd’hui"
+
+[data_form.days_ago]
+en = "{n, plural, one {{n} day ago} other {{n} days ago}}"
+fr = "{n, plural, one {il y a {n} jour} many {il y a {n} jours} other {il y a {n} jours}}"
+
+[data_form.month_year]
+en = "{month} {year}"
+fr = "{month} {year}"
+
+[data_form.month_1]
+en = "Jan"
+fr = "janv."
+
+[data_form.month_2]
+en = "Feb"
+fr = "févr."
+
+[data_form.month_3]
+en = "Mar"
+fr = "mars"
+
+[data_form.month_4]
+en = "Apr"
+fr = "avr."
+
+[data_form.month_5]
+en = "May"
+fr = "mai"
+
+[data_form.month_6]
+en = "Jun"
+fr = "juin"
+
+[data_form.month_7]
+en = "Jul"
+fr = "juil."
+
+[data_form.month_8]
+en = "Aug"
+fr = "août"
+
+[data_form.month_9]
+en = "Sep"
+fr = "sept."
+
+[data_form.month_10]
+en = "Oct"
+fr = "oct."
+
+[data_form.month_11]
+en = "Nov"
+fr = "nov."
+
+[data_form.month_12]
+en = "Dec"
+fr = "déc."
+
+[data_form.catalog]
+en = "catalog"
+fr = "catalogue"
+
+[data_form.catalog_named]
+en = "catalog {name}"
+fr = "catalogue {name}"
+
+[data_form.members]
+en = "Members"
+fr = "Membres"
+
+[data_form.no_members]
+en = "No members found"
+fr = "Aucun membre trouvé"
+
+[data_form.member_of]
+en = "member of {name}"
+fr = "membre de {name}"
+
+[data_lock.region]
+en = "Lockfile packages"
+fr = "Paquets du fichier de verrouillage"
+
+[data_lock.filter]
+en = "{n, plural, one {Filter {n} package} other {Filter {n} packages}}"
+fr = "{n, plural, one {Filtrer {n} paquet} many {Filtrer {n} paquets} other {Filtrer {n} paquets}}"
+
+[data_lock.filter_label]
+en = "Filter packages"
+fr = "Filtrer les paquets"
+
+[data_lock.all]
+en = "All"
+fr = "Tout"
+
+[data_lock.since_head]
+en = "Since HEAD"
+fr = "Depuis HEAD"
+
+[data_lock.duplicates]
+en = "Duplicates"
+fr = "Doublons"
+
+[data_lock.updated]
+en = "{n} updated"
+fr = "{n} mis à jour"
+
+[data_lock.added]
+en = "{n} added"
+fr = "{n} ajouté(s)"
+
+[data_lock.removed]
+en = "{n} removed"
+fr = "{n} supprimé(s)"
+
+[data_lock.summary_all]
+en = "{n, plural, one {{n} package} other {{n} packages}} · {members, plural, one {{members} workspace member} other {{members} workspace members}}"
+fr = "{n, plural, one {{n} paquet} many {{n} paquets} other {{n} paquets}} · {members, plural, one {{members} membre de l’espace de travail} many {{members} membres de l’espace de travail} other {{members} membres de l’espace de travail}}"
+
+[data_lock.summary_dups]
+en = "{n, plural, =0 {Every name is locked once} one {{n} name locked at several versions} other {{n} names locked at several versions}}"
+fr = "{n, plural, =0 {Chaque nom n’est verrouillé qu’une fois} one {{n} nom verrouillé en plusieurs versions} many {{n} noms verrouillés en plusieurs versions} other {{n} noms verrouillés en plusieurs versions}}"
+
+[data_lock.empty]
+en = "No packages match"
+fr = "Aucun paquet ne correspond"
+
+[data_lock.failed]
+en = "Couldn’t read this lockfile: {error}"
+fr = "Impossible de lire ce fichier de verrouillage : {error}"
+
+[data_lock.reading]
+en = "Reading the lockfile…"
+fr = "Lecture du fichier de verrouillage…"
+
+[data_lock.downgrade]
+en = "downgrade"
+fr = "rétrogradation"
+
+[data_lock.added_chip]
+en = "added"
+fr = "ajouté"
+
+[data_lock.removed_chip]
+en = "removed"
+fr = "supprimé"
+
+[data_lock.release_notes]
+en = "Release notes"
+fr = "Notes de version"
+
+[data_lock.why]
+en = "Why it’s here"
+fr = "Pourquoi il est là"
+
+[data_lock.paths]
+en = "{n, plural, =0 {not reached from the workspace} one {{n} path from the workspace} other {{n} paths from the workspace}}"
+fr = "{n, plural, =0 {non atteint depuis l’espace de travail} one {{n} chemin depuis l’espace de travail} many {{n} chemins depuis l’espace de travail} other {{n} chemins depuis l’espace de travail}}"
+
+[data_lock.more_paths]
+en = "{n, plural, one {+ {n} more path} other {+ {n} more paths}}"
+fr = "{n, plural, one {+ {n} autre chemin} many {+ {n} autres chemins} other {+ {n} autres chemins}}"
+
+[data_lock.depends_on]
+en = "Depends on"
+fr = "Dépend de"
+
+[data_lock.required_by]
+en = "Required by"
+fr = "Requis par"
+
+[data_lock.nothing]
+en = "Nothing"
+fr = "Aucun"
+
+[data_lock.source]
+en = "Source"
+fr = "Source"
+
+[data_lock.checksum]
+en = "Checksum"
+fr = "Somme de contrôle"
+
+[data_lock.needs]
+en = "Needs"
+fr = "Nécessite"
+
+[data_lock.needs_rust]
+en = "Rust {need}"
+fr = "Rust {need}"
+
+[data_lock.fits]
+en = "Rust {need} · fits the workspace’s {have}"
+fr = "Rust {need} · compatible avec le {have} de l’espace de travail"
+
+[data_lock.too_new]
+en = "Rust {need} · newer than the workspace’s {have}"
+fr = "Rust {need} · plus récent que le {have} de l’espace de travail"
+
+[data_lock.workspace]
+en = "Workspace"
+fr = "Espace de travail"
+
+[data_lock.summary_members]
+en = "{n, plural, one {{n} member} other {{n} members}} · {outside, plural, one {{outside} external package} other {{outside} external packages}}"
+fr = "{n, plural, one {{n} membre} many {{n} membres} other {{n} membres}} · {outside, plural, one {{outside} paquet externe} many {{outside} paquets externes} other {{outside} paquets externes}}"
+
+[data_lock.workspace_deps]
+en = "Workspace dependencies"
+fr = "Dépendances de l’espace de travail"
+
+[data_lock.other_deps]
+en = "Other dependencies"
+fr = "Autres dépendances"
+
+[data_lock.pulls_in]
+en = "{n, plural, =0 {Pulls in no external packages} one {Pulls in {n} external package} other {Pulls in {n} external packages}}"
+fr = "{n, plural, =0 {N’apporte aucun paquet externe} one {Apporte {n} paquet externe} many {Apporte {n} paquets externes} other {Apporte {n} paquets externes}}"
+
+[data_lock.manifest]
+en = "Manifest"
+fr = "Manifeste"
+
+[data_lock.open_manifest]
+en = "Open {file}"
+fr = "Ouvrir {file}"
+
+[data_just.region]
+en = "Recipes"
+fr = "Recettes"
+
+[data_just.filter]
+en = "Filter recipes"
+fr = "Filtrer les recettes"
+
+[data_just.count]
+en = "{count, plural, one {{count} recipe} other {{count} recipes}}"
+fr = "{count, plural, one {{count} recette} many {{count} recettes} other {{count} recettes}}"
+
+[data_just.empty]
+en = "No recipes"
+fr = "Aucune recette"
+
+[data_just.no_match]
+en = "No recipes match"
+fr = "Aucune recette ne correspond"
+
+[data_just.error_line]
+en = "Line {line}: {why}"
+fr = "Ligne {line} : {why}"
+
+[data_just.run]
+en = "Run {name}"
+fr = "Exécuter {name}"
+
+[data_just.needs]
+en = "needs"
+fr = "requiert"
+
+[data_just.then]
+en = "then"
+fr = "puis"
+
+[data_just.go]
+en = "Go to {name}"
+fr = "Aller à {name}"
+
+[data_just.confirm]
+en = "confirm"
+fr = "confirmation"
+
+[data_just.confirm_default]
+en = "Run {name}?"
+fr = "Exécuter {name} ?"
+
+[data_just.alias]
+en = "alias {name}"
+fr = "alias {name}"
+
+[data_just.private]
+en = "{count} private"
+fr = "{count} privée(s)"
+
+[data_just.variables]
+en = "Variables"
+fr = "Variables"
+
+[data_just.export]
+en = "export"
+fr = "export"
+
+[data_just.imports]
+en = "Imports"
+fr = "Imports"
+
+[data_just.optional]
+en = "optional"
+fr = "optionnel"
+
+[data_just.open_beside]
+en = "Open beside"
+fr = "Ouvrir à côté"
+
+[data_just.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[data_just.ask_run]
+en = "Run"
+fr = "Exécution"
+
+[data_just.values]
+en = "values…"
+fr = "valeurs…"
+
+[data_just.running]
+en = "running · {time}"
+fr = "en cours · {time}"
+
+[data_just.passed]
+en = "✓ {time}"
+fr = "✓ {time}"
+
+[data_just.failed]
+en = "✕ failed {time}"
+fr = "✕ échec {time}"
+
+[data_just.secs]
+en = "{n}s"
+fr = "{n} s"
+
+[data_just.mins]
+en = "{n}m"
+fr = "{n} min"
+
+[data_just.hours]
+en = "{n}h"
+fr = "{n} h"
+
+[data_just.days]
+en = "{n}d"
+fr = "{n} j"
+
+[data_outline.read_only]
+en = "Read-only"
+fr = "Lecture seule"
+
+[data_outline.read_only_format]
+en = "{format} files are read-only here"
+fr = "Les fichiers {format} sont en lecture seule ici"
+
+[data_workflow.region]
+en = "Workflow"
+fr = "Workflow"
+
+[data_workflow.add_trigger]
+en = "Add a trigger"
+fr = "Ajouter un déclencheur"
+
+[data_workflow.remove_trigger]
+en = "Remove trigger"
+fr = "Supprimer le déclencheur"
+
+[data_workflow.branches_hint]
+en = "Branches: main, release/*"
+fr = "Branches : main, release/*"
+
+[data_workflow.cron_hint]
+en = "Cron: minute hour day month weekday"
+fr = "Cron : minute heure jour mois jour de la semaine"
+
+[data_workflow.cron_bad]
+en = "Not a cron expression"
+fr = "Expression cron invalide"
+
+[data_workflow.cron_keys]
+en = "⏎ saves · Esc cancels · next runs in local time"
+fr = "⏎ enregistre · Échap annule · prochaines exécutions en heure locale"
+
+[data_workflow.run_workflow]
+en = "Run workflow"
+fr = "Exécuter le workflow"
+
+[data_workflow.run_title]
+en = "#{number} · {branch} · {status}"
+fr = "#{number} · {branch} · {status}"
+
+[data_workflow.branch]
+en = "Branch"
+fr = "Branche"
+
+[data_workflow.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[data_workflow.run]
+en = "Run"
+fr = "Exécution"
+
+[data_workflow.passed]
+en = "passed"
+fr = "réussi"
+
+[data_workflow.failed]
+en = "failed"
+fr = "échec"
+
+[data_workflow.running]
+en = "running"
+fr = "en cours"
+
+[data_workflow.queued]
+en = "queued"
+fr = "en attente"
+
+[data_workflow.cancelled]
+en = "cancelled"
+fr = "annulé"
+
+[data_workflow.skipped]
+en = "skipped"
+fr = "ignoré"
+
+[data_workflow.failed_after]
+en = "failed after {time}"
+fr = "échoué après {time}"
+
+[data_workflow.just_now]
+en = "just now"
+fr = "à l'instant"
+
+[data_workflow.mins_ago]
+en = "{n}m ago"
+fr = "il y a {n} min"
+
+[data_workflow.hours_ago]
+en = "{n}h ago"
+fr = "il y a {n} h"
+
+[data_workflow.days_ago]
+en = "{n}d ago"
+fr = "il y a {n} j"
+
+[data_workflow.jobs]
+en = "Jobs"
+fr = "Jobs"
+
+[data_workflow.jobs_count]
+en = "{jobs, plural, one {{jobs} job} other {{jobs} jobs}} · {runs, plural, one {{runs} run a push} other {{runs} runs a push}}"
+fr = "{jobs, plural, one {{jobs} job} many {{jobs} jobs} other {{jobs} jobs}} · {runs, plural, one {{runs} exécution par push} many {{runs} exécutions par push} other {{runs} exécutions par push}}"
+
+[data_workflow.add_job]
+en = "Add job"
+fr = "Ajouter un job"
+
+[data_workflow.job_hint]
+en = "Job id"
+fr = "Identifiant du job"
+
+[data_workflow.problems]
+en = "Problems"
+fr = "Problèmes"
+
+[data_workflow.line]
+en = "line {n}"
+fr = "ligne {n}"
+
+[data_workflow.secrets]
+en = "Secrets and variables"
+fr = "Secrets et variables"
+
+[data_workflow.secrets_label]
+en = "secrets"
+fr = "secrets"
+
+[data_workflow.vars_label]
+en = "vars"
+fr = "variables"
+
+[data_workflow.permissions_label]
+en = "permissions"
+fr = "permissions"
+
+[data_workflow.no_jobs]
+en = "No jobs yet"
+fr = "Aucun job pour l'instant"
+
+[data_workflow.needs]
+en = "needs {jobs}"
+fr = "nécessite {jobs}"
+
+[data_workflow.calls]
+en = "Calls"
+fr = "Appelle"
+
+[data_workflow.open_log]
+en = "Open the log"
+fr = "Ouvrir le journal"
+
+[data_workflow.open_github]
+en = "Open on GitHub"
+fr = "Ouvrir sur GitHub"
+
+[data_workflow.action_hint]
+en = "owner/repo@v1"
+fr = "owner/repo@v1"
+
+[data_workflow.script_hint]
+en = "A command to run"
+fr = "Une commande à exécuter"
+
+[data_workflow.add_step]
+en = "Add step…"
+fr = "Ajouter une étape…"
+
+[data_workflow.add_step_kinds]
+en = "actions, scripts"
+fr = "actions, scripts"
+
+[data_workflow.add_action]
+en = "Action…"
+fr = "Action…"
+
+[data_workflow.add_script]
+en = "Script…"
+fr = "Script…"
+
+[data_workflow.update_to]
+en = "Update to {version}"
+fr = "Mettre à jour vers {version}"
+
+[data_workflow.pin]
+en = "Pin {version} to its commit"
+fr = "Épingler {version} à son commit"
+
+[data_workflow.looking_up]
+en = "Looking up versions…"
+fr = "Recherche des versions…"
+
+[data_workflow.releases]
+en = "Releases"
+fr = "Versions"
+
+[data_rules.region]
+en = "Rules"
+fr = "Règles"
+
+[data_rules.check_label]
+en = "Check a path"
+fr = "Vérifier un chemin"
+
+[data_rules.check_hint]
+en = "check a path"
+fr = "vérifier un chemin"
+
+[data_rules.filter]
+en = "Filter rules"
+fr = "Filtrer les règles"
+
+[data_rules.add_pattern]
+en = "Add a pattern…"
+fr = "Ajouter un motif…"
+
+[data_rules.comment]
+en = "Comment"
+fr = "Commentaire"
+
+[data_rules.attr_placeholder]
+en = "name, -name or name=value"
+fr = "nom, -nom ou nom=valeur"
+
+[data_rules.empty]
+en = "No rules yet"
+fr = "Aucune règle pour l'instant"
+
+[data_rules.no_hits]
+en = "No rules match the filter"
+fr = "Aucune règle ne correspond au filtre"
+
+[data_rules.verdict_ignored]
+en = "Ignored by"
+fr = "Ignoré par"
+
+[data_rules.verdict_kept]
+en = "Not ignored: kept by"
+fr = "Non ignoré : conservé par"
+
+[data_rules.verdict_none]
+en = "Not ignored: no rule matches"
+fr = "Non ignoré : aucune règle ne correspond"
+
+[data_rules.line_here]
+en = "line {line} of this file"
+fr = "ligne {line} de ce fichier"
+
+[data_rules.line_other]
+en = "line {line} of {file}"
+fr = "ligne {line} de {file}"
+
+[data_rules.missing]
+en = "no such path yet"
+fr = "ce chemin n'existe pas encore"
+
+[data_rules.files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} many {{count} fichiers} other {{count} fichiers}}"
+
+[data_rules.folders]
+en = "{count, plural, one {{count} folder} other {{count} folders}}"
+fr = "{count, plural, one {{count} dossier} many {{count} dossiers} other {{count} dossiers}}"
+
+[data_rules.all_files]
+en = "{count, plural, one {all {count} file} other {all {count} files}}"
+fr = "{count, plural, one {le fichier} many {les {count} fichiers} other {les {count} fichiers}}"
+
+[data_rules.at_least]
+en = "≥ {value}"
+fr = "≥ {value}"
+
+[data_rules.no_matches]
+en = "no matches"
+fr = "aucune correspondance"
+
+[data_rules.keeps]
+en = "{count, plural, one {keeps {count} file} other {keeps {count} files}}"
+fr = "{count, plural, one {conserve {count} fichier} many {conserve {count} fichiers} other {conserve {count} fichiers}}"
+
+[data_rules.tracked]
+en = "{count, plural, one {{count} file tracked} other {{count} files tracked}}"
+fr = "{count, plural, one {{count} fichier suivi} many {{count} fichiers suivis} other {{count} fichiers suivis}}"
+
+[data_rules.untrack]
+en = "Untrack…"
+fr = "Ne plus suivre…"
+
+[data_rules.fixes]
+en = "⌘. fixes"
+fr = "⌘. corrections"
+
+[data_rules.untracked]
+en = "Untracked, not ignored"
+fr = "Non suivis, non ignorés"
+
+[data_rules.suggest_tip]
+en = "Ignore {pattern}"
+fr = "Ignorer {pattern}"
+
+[data_rules.add_template]
+en = "Add template…"
+fr = "Ajouter un modèle…"
+
+[data_rules.large_title]
+en = "{count, plural, one {{count} file over 5 MB isn’t in Git LFS} other {{count} files over 5 MB aren’t in Git LFS}}"
+fr = "{count, plural, one {{count} fichier de plus de 5 Mo n’est pas dans Git LFS} many {{count} fichiers de plus de 5 Mo ne sont pas dans Git LFS} other {{count} fichiers de plus de 5 Mo ne sont pas dans Git LFS}}"
+
+[data_rules.track]
+en = "Track"
+fr = "Suivre"
+
+[data_rules.track_both]
+en = "Track both"
+fr = "Suivre les deux"
+
+[data_rules.track_all]
+en = "Track all"
+fr = "Tout suivre"
+
+[data_rules.lfs_chip]
+en = "Git LFS"
+fr = "Git LFS"
+
+[data_rules.line]
+en = "line {line}"
+fr = "ligne {line}"
+
+[data_rules.more]
+en = "{count, plural, one {+ {count} more} other {+ {count} more}}"
+fr = "{count, plural, one {+ {count} autre} many {+ {count} autres} other {+ {count} autres}}"
+
+[data_rules.counting]
+en = "Counting matches…"
+fr = "Comptage des correspondances…"
+
+[data_rules.no_selection]
+en = "Select a rule to see what it matches."
+fr = "Sélectionnez une règle pour voir ce qu’elle cible."
+
+[data_rules.rules_here]
+en = "Rules that apply here"
+fr = "Règles applicables ici"
+
+[data_rules.this_file]
+en = "this file"
+fr = "ce fichier"
+
+[data_rules.global]
+en = "global"
+fr = "global"
+
+[data_rules.rule_count]
+en = "{count, plural, one {{count} rule} other {{count} rules}}"
+fr = "{count, plural, one {{count} règle} many {{count} règles} other {{count} règles}}"
+
+[data_rules.strongest]
+en = "Strongest first; in a file, the last matching line wins."
+fr = "Les plus prioritaires d’abord ; dans un fichier, la dernière ligne correspondante l’emporte."
+
+[data_rules.standalone_title]
+en = "Gitignore-style matching"
+fr = "Correspondance de type gitignore"
+
+[data_rules.standalone]
+en = "This file isn’t in a git repository: its patterns are matched on their own, relative to its folder."
+fr = "Ce fichier n’est pas dans un dépôt git : ses motifs sont évalués seuls, relativement à son dossier."
+
+[data_rules.attrs_title]
+en = "Attributes of this path"
+fr = "Attributs de ce chemin"
+
+[data_rules.attrs_hint]
+en = "Check a path to see the attributes it gets."
+fr = "Vérifiez un chemin pour voir les attributs qu’il reçoit."
+
+[data_rules.attrs_none]
+en = "No attributes apply to this path."
+fr = "Aucun attribut ne s’applique à ce chemin."
+
+[data_rules.over]
+en = "line {line}, over line {over}"
+fr = "ligne {line}, prioritaire sur la ligne {over}"
+
+[data_rules.no_effect]
+en = "no effect"
+fr = "sans effet"
+
+[data_rules.no_effect_eol]
+en = "no effect: text is unset"
+fr = "sans effet : text est désactivé"
+
+[data_rules.state_set]
+en = "set"
+fr = "défini"
+
+[data_rules.state_unset]
+en = "unset"
+fr = "désactivé"
+
+[data_rules.state_unspecified]
+en = "unspecified"
+fr = "non spécifié"
+
+[data_rules.pointer]
+en = "In the index as an LFS pointer"
+fr = "Dans l’index comme pointeur LFS"
+
+[data_rules.not_pointer]
+en = "Not an LFS pointer in the index"
+fr = "Pas un pointeur LFS dans l’index"
+
+[data_rules.lfs_installed]
+en = "Git LFS installed · {files}, {size} tracked"
+fr = "Git LFS installé · {files}, {size} suivis"
+
+[data_rules.lfs_missing]
+en = "Git LFS isn’t installed"
+fr = "Git LFS n’est pas installé"
+
+[data_rules.rule_line]
+en = "Line {line}"
+fr = "Ligne {line}"
+
+[data_rules.store_lfs]
+en = "Store in Git LFS"
+fr = "Stocker dans Git LFS"
+
+[data_rules.lfs_off]
+en = "{count, plural, one {Off untracks {pattern}: {count} file goes back into git history} other {Off untracks {pattern}: {count} files go back into git history}}"
+fr = "{count, plural, one {Désactiver arrête le suivi de {pattern} : {count} fichier retourne dans l’historique git} many {Désactiver arrête le suivi de {pattern} : {count} fichiers retournent dans l’historique git} other {Désactiver arrête le suivi de {pattern} : {count} fichiers retournent dans l’historique git}}"
+
+[data_rules.lfs_on]
+en = "{count, plural, one {On stores {pattern} in Git LFS: {count} file leaves git history} other {On stores {pattern} in Git LFS: {count} files leave git history}}"
+fr = "{count, plural, one {Activer stocke {pattern} dans Git LFS : {count} fichier quitte l’historique git} many {Activer stocke {pattern} dans Git LFS : {count} fichiers quittent l’historique git} other {Activer stocke {pattern} dans Git LFS : {count} fichiers quittent l’historique git}}"
+
+[data_rules.show_four]
+en = "Show the four attributes"
+fr = "Afficher les quatre attributs"
+
+[data_rules.hide_four]
+en = "Hide the four attributes"
+fr = "Masquer les quatre attributs"
+
+[data_rules.add_attr]
+en = "Add attribute"
+fr = "Ajouter un attribut"
+
+[data_rules.state_set_menu]
+en = "Set"
+fr = "Défini"
+
+[data_rules.state_unset_menu]
+en = "Unset"
+fr = "Désactivé"
+
+[data_rules.state_unspecified_menu]
+en = "Unspecified"
+fr = "Non spécifié"
+
+[data_rules.state_value_menu]
+en = "Value…"
+fr = "Valeur…"
+
+[data_rules.attr_remove]
+en = "Remove"
+fr = "Supprimer"
+
+[data_rules.menu_fix]
+en = "Apply Fix"
+fr = "Appliquer la correction"
+
+[data_rules.menu_edit]
+en = "Edit Pattern"
+fr = "Modifier le motif"
+
+[data_rules.menu_insert]
+en = "Insert After"
+fr = "Insérer après"
+
+[data_rules.menu_comment]
+en = "Comment…"
+fr = "Commenter…"
+
+[data_rules.menu_move_up]
+en = "Move Up"
+fr = "Monter"
+
+[data_rules.menu_move_down]
+en = "Move Down"
+fr = "Descendre"
+
+[data_rules.menu_copy]
+en = "Copy Line"
+fr = "Copier la ligne"
+
+[data_rules.menu_delete]
+en = "Delete"
+fr = "Supprimer"
+
+[data_rules.keeps_folders]
+en = "{count, plural, one {keeps {count} folder} other {keeps {count} folders}}"
+fr = "{count, plural, one {conserve {count} dossier} many {conserve {count} dossiers} other {conserve {count} dossiers}}"
+
+[data_rules.tracked_note]
+en = "{count, plural, one {{count} matching file is tracked: ignoring doesn’t reach it until it’s untracked.} other {{count} matching files are tracked: ignoring doesn’t reach them until they’re untracked.}}"
+fr = "{count, plural, one {{count} fichier correspondant est suivi : l’ignorer ne l’affecte pas tant qu’il est suivi.} many {{count} fichiers correspondants sont suivis : les ignorer ne les affecte pas tant qu’ils sont suivis.} other {{count} fichiers correspondants sont suivis : les ignorer ne les affecte pas tant qu’ils sont suivis.}}"

@@ -1,0 +1,27 @@
+<meta name="width" content="320">
+<meta name="role" content="plugin.ci.run">
+<style global>
+[data-surface='plugin.ci.run'] dl.facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 2px 16px;
+	margin: 0;
+}
+
+[data-surface='plugin.ci.run'] .facts dt {
+	color: var(--t3);
+}
+
+[data-surface='plugin.ci.run'] .facts dd {
+	margin: 0;
+}
+
+[data-surface='plugin.ci.run'] .facts dd[data-tone='error'] {
+	color: var(--bad);
+}
+</style>
+<dl class="facts">
+<dt>Branch</dt><dd>main</dd>
+<dt>Commit</dt><dd title="4f2a9c1e0b…">4f2a9c1</dd>
+<dt>Status</dt><dd tone="error">failing</dd>
+</dl>

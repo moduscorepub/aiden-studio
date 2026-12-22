@@ -1,0 +1,42 @@
+E401 [*] Multiple imports on one line
+ --> app.py:1:1
+  |
+1 | import os, sys
+  | ^^^^^^^^^^^^^^
+2 | def f(x: int) -> str:
+3 |     return x + 1
+  |
+help: Split imports
+
+F401 [*] `os` imported but unused
+ --> app.py:1:8
+  |
+1 | import os, sys
+  |        ^^
+2 | def f(x: int) -> str:
+3 |     return x + 1
+  |
+help: Remove unused import
+
+F401 [*] `sys` imported but unused
+ --> app.py:1:12
+  |
+1 | import os, sys
+  |            ^^^
+2 | def f(x: int) -> str:
+3 |     return x + 1
+  |
+help: Remove unused import
+
+E741 Ambiguous variable name: `l`
+ --> app.py:4:1
+  |
+2 | def f(x: int) -> str:
+3 |     return x + 1
+4 | l = 1
+  | ^
+5 | y: int = "s"
+  |
+
+Found 4 errors.
+[*] 3 fixable with the `--fix` option.

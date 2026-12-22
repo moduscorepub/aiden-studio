@@ -1,0 +1,32 @@
+[0;1;32m●[0m nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2026-09-29 10:12:03 UTC; 1 day 2h ago
+       Docs: man:nginx(8)
+    Process: 812 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 830 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 845 (nginx)
+      Tasks: 3 (limit: 4557)
+     Memory: 9.8M
+        CPU: 1.204s
+     CGroup: /system.slice/nginx.service
+             ├─845 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─846 "nginx: worker process"
+             └─847 "nginx: worker process"
+
+Sep 29 10:12:03 web1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Sep 29 10:12:03 web1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Sep 30 08:01:44 web1 nginx[846]: [0;1;38;5;185m2026/09/30 08:01:44 [warn] 846#846: *41 an upstream response is buffered to a temporary file[0m
+Sep 30 09:15:02 web1 nginx[847]: [0;1;31m2026/09/30 09:15:02 [error] 847#847: *77 connect() failed (111: Connection refused) while connecting to upstream[0m
+
+[0;1;31m×[0m backup.service - Nightly backup
+     Loaded: loaded (/etc/systemd/system/backup.service; static)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Wed 2026-09-30 03:00:12 UTC; 7h ago
+   Duration: 11.402s
+    Process: 2210 ExecStart=/usr/local/bin/backup (code=exited, status=1/FAILURE)
+   Main PID: 2210 (code=exited, status=1/FAILURE)
+        CPU: 3.118s
+
+Sep 30 03:00:01 web1 systemd[1]: Starting backup.service - Nightly backup...
+Sep 30 03:00:12 web1 backup[2210]: [0;1;31mrsync: connection unexpectedly closed[0m
+Sep 30 03:00:12 web1 systemd[1]: [0;1;31mbackup.service: Main process exited, code=exited, status=1/FAILURE[0m
+Sep 30 03:00:12 web1 systemd[1]: [0;1;38;5;185mbackup.service: Failed with result 'exit-code'.[0m

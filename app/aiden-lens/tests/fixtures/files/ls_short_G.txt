@@ -1,0 +1,3 @@
+abcdefghijklmno [1m[36mDocuments[39;49m[0m       notes.txt
+[1m[36mApplications[39;49m[0m    [1m[36mDownloads[39;49m[0m       [1m[36mprojects[39;49m[0m
+[1m[36mDesktop[39;49m[0m         my file.txt     [1m[36mResearch[39;49m[0m

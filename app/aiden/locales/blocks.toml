@@ -1,0 +1,2834 @@
+# Application and plugin blocks.
+
+[blocks.board.add_card]
+en = "Add card"
+fr = "Ajouter une carte"
+
+[blocks.board.add_lane]
+en = "Add lane"
+fr = "Ajouter une colonne"
+
+[blocks.board.add_subtask]
+en = "Add subtask"
+fr = "Ajouter une sous-tâche"
+
+[blocks.board.add_tag]
+en = "Add tag"
+fr = "Ajouter une étiquette"
+
+[blocks.board.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[blocks.board.ambiguous_lane_title_use_its_id_from_read]
+en = "ambiguous lane title; use its id from read"
+fr = "Titre de colonne ambigu ; utiliser l’identifiant renvoyé par read"
+
+[blocks.board.board]
+en = "Board"
+fr = "Tableau"
+
+[blocks.board.board_changed_in_memory_but_autosave_failed_e]
+en = "board changed in memory but autosave failed: {e}"
+fr = "Tableau modifié en mémoire, mais échec de l’enregistrement automatique : {e}"
+
+[blocks.board.board_file_takes_no_changes_why]
+en = "board file takes no changes: {why}"
+fr = "Impossible de modifier le fichier du tableau : {why}"
+
+[blocks.board.board_has_no_file]
+en = "board has no file"
+fr = "Aucun fichier associé au tableau"
+
+[blocks.board.board_has_not_loaded]
+en = "board has not loaded"
+fr = "Le tableau n’a pas été chargé"
+
+[blocks.board.board_is_not_mounted]
+en = "board is not mounted"
+fr = "Le tableau n’est pas monté"
+
+[blocks.board.board_menu]
+en = "Board menu"
+fr = "Menu du tableau"
+
+[blocks.board.board_name]
+en = "Board {name}"
+fr = "Tableau {name}"
+
+[blocks.board.board_view_disappeared]
+en = "board view disappeared"
+fr = "La vue du tableau a disparu"
+
+[blocks.board.can_t_change_name]
+en = "Can't change {name}"
+fr = "Impossible de modifier {name}"
+
+[blocks.board.card]
+en = "Card"
+fr = "Carte"
+
+[blocks.board.card_details]
+en = "Card details"
+fr = "Détails de la carte"
+
+[blocks.board.card_title]
+en = "Card title"
+fr = "Titre de la carte"
+
+[blocks.board.clear]
+en = "Clear"
+fr = "Effacer"
+
+[blocks.board.close_board]
+en = "Close board"
+fr = "Fermer le tableau"
+
+[blocks.board.close_details]
+en = "Close details"
+fr = "Fermer les détails"
+
+[blocks.board.close_esc]
+en = "Close  esc"
+fr = "Fermer  esc"
+
+[blocks.board.copy]
+en = "Copy"
+fr = "Copier"
+
+[blocks.board.copy_as_markdown]
+en = "Copy as Markdown"
+fr = "Copier au format Markdown"
+
+[blocks.board.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[blocks.board.couldn_t_read_name]
+en = "Couldn't read {name}"
+fr = "Impossible de lire {name}"
+
+[blocks.board.couldn_t_save_name]
+en = "Couldn't save {name}"
+fr = "Impossible d’enregistrer {name}"
+
+[blocks.board.count_plural_0_delete_lane_one_delete_lane_and]
+en = "{count, plural, =0 {Delete lane} one {Delete lane and its card} other {Delete lane and its # cards}}"
+fr = "{count, plural, =0 {Supprimer la colonne} one {Supprimer la colonne et sa carte} other {Supprimer la colonne et ses # cartes}}"
+
+[blocks.board.created_name]
+en = "Created {name}"
+fr = "{name} : création réussie"
+
+[blocks.board.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[blocks.board.delete_lane]
+en = "Delete lane…"
+fr = "Supprimer la colonne…"
+
+[blocks.board.delete_lane_2]
+en = "Delete lane"
+fr = "Supprimer la colonne"
+
+[blocks.board.delete_title]
+en = "Delete “{title}”?"
+fr = "Supprimer « {title} » ?"
+
+[blocks.board.deleted_card]
+en = "Deleted card"
+fr = "Carte supprimée"
+
+[blocks.board.deleted_lane]
+en = "Deleted lane"
+fr = "Colonne supprimée"
+
+[blocks.board.deleted_subtask]
+en = "Deleted subtask"
+fr = "Sous-tâche supprimée"
+
+[blocks.board.details]
+en = "Details"
+fr = "Détails"
+
+[blocks.board.docs]
+en = "docs"
+fr = "Documentation"
+
+[blocks.board.done]
+en = "Done"
+fr = "Terminé"
+
+[blocks.board.done_all]
+en = "{done}/{all}"
+fr = "{done}/{all}"
+
+[blocks.board.done_lane_cards_moved_here_are_marked_done]
+en = "Done lane: cards moved here are marked done"
+fr = "Colonne « Terminé » : les cartes déplacées ici sont marquées comme terminées"
+
+[blocks.board.done_must_be_boolean]
+en = "done must be boolean"
+fr = "done doit être un booléen"
+
+[blocks.board.done_of_all_subtasks_done]
+en = "{done} of {all} subtasks done"
+fr = "{done} sous-tâches terminées sur {all}"
+
+[blocks.board.due_date]
+en = "Due date"
+fr = "Échéance"
+
+[blocks.board.due_due]
+en = "Due {due}"
+fr = "Échéance : {due}"
+
+[blocks.board.due_must_be_yyyy_mm_dd_or_false]
+en = "due must be YYYY-MM-DD or false"
+fr = "due doit être au format YYYY-MM-DD ou valoir false"
+
+[blocks.board.each_tag_must_be_text]
+en = "each tag must be text"
+fr = "Chaque étiquette doit être une chaîne de texte"
+
+[blocks.board.edit_title]
+en = "Edit title"
+fr = "Modifier le titre"
+
+[blocks.board.expected_a_card_or_lane_id_from_board_read]
+en = "expected a card or lane id from board:read"
+fr = "Identifiant de carte ou de colonne renvoyé par board:read attendu"
+
+[blocks.board.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[blocks.board.filter_cards]
+en = "Filter cards"
+fr = "Filtrer les cartes"
+
+[blocks.board.fold]
+en = "Fold"
+fr = "Replier"
+
+[blocks.board.fold_section]
+en = "Fold section"
+fr = "Replier la section"
+
+[blocks.board.has_notes]
+en = "Has notes"
+fr = "Avec des notes"
+
+[blocks.board.hide_filter]
+en = "Hide filter"
+fr = "Masquer le filtre"
+[blocks.board.hide_done]
+en = "Hide done"
+fr = "Masquer les terminées"
+
+[blocks.board.show_done]
+en = "Show done"
+fr = "Afficher les terminées"
+
+[blocks.board.holds_binary_content]
+en = "holds binary content"
+fr = "Contient des données binaires"
+
+[blocks.board.in_a_week]
+en = "In a week"
+fr = "Dans une semaine"
+
+[blocks.board.in_lane]
+en = "In {lane}"
+fr = "Dans {lane}"
+
+[blocks.board.invalid_tag]
+en = "invalid tag"
+fr = "Étiquette non valide"
+
+[blocks.board.key_must_be_nonempty_single_line_text]
+en = "{key} must be nonempty single-line text"
+fr = "{key} doit être un texte non vide sur une seule ligne"
+
+[blocks.board.lane]
+en = "Lane"
+fr = "Colonne"
+
+[blocks.board.lane_menu]
+en = "Lane menu"
+fr = "Menu de la colonne"
+
+[blocks.board.lane_must_be_its_exact_title_or_id]
+en = "lane must be its exact title or id"
+fr = "Indiquer le titre exact ou l’identifiant de la colonne"
+
+[blocks.board.lane_title]
+en = "Lane title"
+fr = "Titre de la colonne"
+
+[blocks.board.lanes]
+en = "Lanes"
+fr = "Colonnes"
+
+[blocks.board.lanes_are_the_file_s_headings_cards_are_the]
+en = "Lanes are the file's ## headings; cards are the list items under them."
+fr = "Les colonnes correspondent aux titres ## du fichier et les cartes aux éléments de liste sous chaque titre."
+
+[blocks.board.loading]
+en = "Loading"
+fr = "Chargement"
+
+[blocks.board.mark_done]
+en = "Mark done"
+fr = "Marquer comme terminée"
+
+[blocks.board.mark_done_space]
+en = "Mark done  space"
+fr = "Marquer comme terminée  espace"
+
+[blocks.board.mark_open]
+en = "Mark open"
+fr = "Marquer comme ouverte"
+
+[blocks.board.mark_open_space]
+en = "Mark open  space"
+fr = "Marquer comme ouverte  espace"
+
+[blocks.board.markdown_md]
+en = "Markdown (*.md)"
+fr = "Markdown (*.md)"
+
+[blocks.board.move]
+en = "Move"
+fr = "Déplacer"
+
+[blocks.board.move_2]
+en = "Move…"
+fr = "Déplacer…"
+
+[blocks.board.move_card]
+en = "Move card"
+fr = "Déplacer la carte"
+
+[blocks.board.move_to_another_lane]
+en = "Move to another lane"
+fr = "Déplacer vers une autre colonne"
+
+[blocks.board.move_to_bottom]
+en = "Move to bottom"
+fr = "Déplacer tout en bas"
+
+[blocks.board.move_to_top]
+en = "Move to top"
+fr = "Déplacer tout en haut"
+
+[blocks.board.moved_to_title]
+en = "Moved to {title}"
+fr = "Déplacée vers {title}"
+
+[blocks.board.name_changed_on_disk]
+en = "{name} changed on disk"
+fr = "{name} a été modifié sur le disque"
+
+[blocks.board.name_changed_on_disk_open_it_as_markdown_to]
+en = "{name} changed on disk; open it as Markdown to resolve it"
+fr = "{name} a été modifié sur le disque ; ouvrez-le en Markdown pour résoudre le conflit"
+
+[blocks.board.new_card]
+en = "New card"
+fr = "Nouvelle carte"
+
+[blocks.board.new_card_at_the_top]
+en = "New card at the top"
+fr = "Nouvelle carte en haut"
+
+[blocks.board.new_file]
+en = "New file"
+fr = "Nouveau fichier"
+
+[blocks.board.new_lane]
+en = "New lane"
+fr = "Nouvelle colonne"
+
+[blocks.board.new_tag]
+en = "New tag"
+fr = "Nouvelle étiquette"
+
+[blocks.board.no_board_block_has_focus]
+en = "no board block has focus"
+fr = "Aucun bloc de tableau n’a le focus"
+
+[blocks.board.no_card_is_selected]
+en = "no card is selected"
+fr = "Aucune carte n’est sélectionnée"
+
+[blocks.board.no_card_s_title_holds_text]
+en = "no card's title holds {text}"
+fr = "Aucun titre de carte ne contient {text}"
+
+[blocks.board.no_due_date]
+en = "No due date"
+fr = "Aucune échéance"
+
+[blocks.board.no_inline_edit_is_under_way]
+en = "no inline edit is under way"
+fr = "Aucune modification sur place n’est en cours"
+
+[blocks.board.no_lane_named_title]
+en = "no lane named {title}"
+fr = "Aucune colonne nommée {title}"
+
+[blocks.board.no_lanes_yet]
+en = "No lanes yet"
+fr = "Aucune colonne pour l’instant"
+
+[blocks.board.no_such_board_pane]
+en = "no such board pane"
+fr = "Volet de tableau introuvable"
+
+[blocks.board.no_such_card]
+en = "no such card"
+fr = "Carte introuvable"
+
+[blocks.board.no_such_lane]
+en = "no such lane"
+fr = "Colonne introuvable"
+
+[blocks.board.not_a_board_chord_s_id_move_right_toggle]
+en = "not a board chord's id (move_right, toggle, …)"
+fr = "Identifiant de raccourci du tableau non valide (move_right, toggle, …)"
+
+[blocks.board.notes]
+en = "Notes"
+fr = "Notes"
+
+[blocks.board.notes_in_markdown_lines_are_subtasks]
+en = "Notes in Markdown; - [ ] lines are subtasks"
+fr = "Notes en Markdown ; les lignes - [ ] sont des sous-tâches"
+
+[blocks.board.open]
+en = "Open"
+fr = "Ouvrir"
+
+[blocks.board.open_as_markdown]
+en = "Open as Markdown"
+fr = "Ouvrir en Markdown"
+
+[blocks.board.open_board]
+en = "Open board"
+fr = "Ouvrir le tableau"
+
+[blocks.board.open_open_done_done]
+en = "{open} open · {done} done"
+fr = "{open} en cours · {done} terminées"
+
+[blocks.board.open_open_done_done_hidden]
+en = "{open} open · {done} done hidden"
+fr = "{open} en cours · {done} terminées masquées"
+
+[blocks.board.place]
+en = "Place"
+fr = "Placer"
+
+[blocks.board.position_must_be_a_positive_integer]
+en = "position must be a positive integer"
+fr = "La position doit être un entier positif"
+
+[blocks.board.remove]
+en = "Remove"
+fr = "Retirer"
+
+[blocks.board.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[blocks.board.reorder]
+en = "Reorder"
+fr = "Réorganiser"
+
+[blocks.board.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[blocks.board.show_as]
+en = "Show as"
+fr = "Afficher sous forme de"
+
+[blocks.board.some_of_its_bytes_aren_t_text_in_its]
+en = "Some of its bytes aren't text in its encoding"
+fr = "Certains octets ne correspondent pas à du texte dans l’encodage du fichier"
+
+[blocks.board.stale_card_id_read_the_board_again]
+en = "stale card id; read the board again"
+fr = "Identifiant de carte obsolète ; relire le tableau"
+
+[blocks.board.stale_or_foreign_lane_id_read_the_board_again]
+en = "stale or foreign lane id; read the board again"
+fr = "Identifiant de colonne obsolète ou issu d’un autre tableau ; relire le tableau"
+
+[blocks.board.subtask_done_must_be_boolean]
+en = "subtask done must be boolean"
+fr = "Le champ done de la sous-tâche doit être un booléen"
+
+[blocks.board.subtask_must_be_single_line_text]
+en = "subtask must be single-line text"
+fr = "Une sous-tâche doit tenir sur une seule ligne de texte"
+
+[blocks.board.subtasks]
+en = "Subtasks"
+fr = "Sous-tâches"
+
+[blocks.board.subtasks_must_be_an_array]
+en = "subtasks must be an array"
+fr = "Les sous-tâches doivent être fournies dans un tableau"
+
+[blocks.board.tag]
+en = "Tag"
+fr = "Étiquette"
+
+[blocks.board.tag_2]
+en = "#{tag}"
+fr = "#{tag}"
+
+[blocks.board.tags]
+en = "Tags"
+fr = "Étiquettes"
+
+[blocks.board.tags_must_be_an_array]
+en = "tags must be an array"
+fr = "Les étiquettes doivent être fournies dans un tableau"
+
+[blocks.board.tasks]
+en = "Tasks"
+fr = "Tâches"
+
+[blocks.board.the_board_block_has_no_view]
+en = "the board block has no view"
+fr = "Le bloc de tableau n’a pas de vue"
+
+[blocks.board.there_is_no_lane_lane]
+en = "there is no lane {lane}"
+fr = "La colonne {lane} n’existe pas"
+
+[blocks.board.this_machine_is_not_attached]
+en = "this machine is not attached"
+fr = "Cette machine n’est pas rattachée"
+
+[blocks.board.title]
+en = "Title"
+fr = "Titre"
+
+[blocks.board.title_count_cards]
+en = "{title}, {count} cards"
+fr = "{title}, {count} cartes"
+
+[blocks.board.to_the_bottom]
+en = "To the bottom"
+fr = "Déplacer tout en bas"
+
+[blocks.board.to_the_top]
+en = "To the top"
+fr = "Déplacer tout en haut"
+
+[blocks.board.today]
+en = "Today"
+fr = "Aujourd’hui"
+
+[blocks.board.todo_doing_done]
+en = "Todo · Doing · Done"
+fr = "À faire · En cours · Terminé"
+
+[blocks.board.tomorrow]
+en = "Tomorrow"
+fr = "Demain"
+
+[blocks.board.undo]
+en = "Undo"
+fr = "Annuler"
+
+[blocks.board.undo_brings_it_back]
+en = "Undo brings it back"
+fr = "Annuler pour le restaurer"
+
+[blocks.board.unfold]
+en = "Unfold"
+fr = "Déplier"
+
+[blocks.board.unknown_board_operation_op]
+en = "unknown board operation {op}"
+fr = "Opération de tableau inconnue : {op}"
+
+[blocks.board.untitled]
+en = "Untitled"
+fr = "Sans titre"
+
+[blocks.board.written_with_the_first_change]
+en = "Written with the first change"
+fr = "Enregistré à la première modification"
+
+[blocks.board.yesterday]
+en = "Yesterday"
+fr = "Hier"
+
+[blocks.canvas.a_column_lines_up_at_edge_left_center_or]
+en = "a column lines up at `edge` left, center or right"
+fr = "Une colonne s’aligne selon `edge` : left, center ou right"
+
+[blocks.canvas.a_line_takes_key_x_y_arrows_attach_to]
+en = "a line takes `{key}` [x, y]; arrows attach to shapes"
+fr = "Une ligne prend `{key}` [x, y] ; les flèches s’attachent aux formes"
+
+[blocks.canvas.a_point_is_x_y]
+en = "a point is [x, y]"
+fr = "Un point se note [x, y]"
+
+[blocks.canvas.a_row_lines_up_at_edge_top_middle_or]
+en = "a row lines up at `edge` top, middle or bottom"
+fr = "Une rangée s’aligne selon `edge` : top, middle ou bottom"
+
+[blocks.canvas.add_takes_a_type_types]
+en = "add takes a `type`: {types}"
+fr = "add attend un `type` : {types}"
+
+[blocks.canvas.align]
+en = "align"
+fr = "Aligner"
+
+[blocks.canvas.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[blocks.canvas.an_area_is_x_y_w_h]
+en = "an area is {shape}"
+fr = "Une zone se note {shape}"
+
+[blocks.canvas.an_arrow_end_takes_shape_key_or_point_key]
+en = "an arrow end takes `{shape_key}` or `{point_key}`, not both"
+fr = "Une extrémité de flèche prend `{shape_key}` ou `{point_key}`, mais pas les deux"
+
+[blocks.canvas.an_arrow_takes_shape_key_or_point_key]
+en = "an arrow takes `{shape_key}` or `{point_key}`"
+fr = "Une flèche prend `{shape_key}` ou `{point_key}`"
+
+[blocks.canvas.an_edit_is_an_object]
+en = "an edit is an object"
+fr = "Une modification est un objet"
+
+[blocks.canvas.an_edit_needs_an_op_ops]
+en = "an edit needs an `op`: {ops}"
+fr = "Une modification requiert un `op` : {ops}"
+
+[blocks.canvas.axis_takes_horizontal_vertical]
+en = "`axis` takes horizontal, vertical"
+fr = "`axis` accepte horizontal ou vertical"
+
+[blocks.canvas.blank]
+en = "Blank"
+fr = "Vierge"
+
+[blocks.canvas.block_id_is_no_canvas_block]
+en = "block {id} is no canvas block"
+fr = "Le bloc {id} n’est pas un bloc de canevas"
+
+[blocks.canvas.block_id_is_what_canvas_blocks_whiteboards_open_open]
+en = "Block {id} is {what}. Canvas blocks (whiteboards) open: {open}; {OPEN}."
+fr = "Type du bloc {id} : {what}. Blocs de canevas ouverts : {open} ; {OPEN}."
+
+[blocks.canvas.bold]
+en = "bold"
+fr = "Gras"
+
+[blocks.canvas.can_t_read_path_a_browser_tab_has_no]
+en = "can't read {path}: a browser tab has no files"
+fr = "Impossible de lire {path} : un onglet de navigateur n’a pas accès aux fichiers"
+
+[blocks.canvas.can_t_read_path_e]
+en = "can't read {path}: {e}"
+fr = "Impossible de lire {path} : {e}"
+
+[blocks.canvas.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[blocks.canvas.canvas_block_id_can_t_open_reason]
+en = "canvas block {id} can't open: {reason}"
+fr = "Impossible d’ouvrir le bloc de canevas {id} : {reason}"
+
+[blocks.canvas.canvas_block_id_can_t_open_why]
+en = "canvas block {id} can't open: {why}"
+fr = "Impossible d’ouvrir le bloc de canevas {id} : {why}"
+
+[blocks.canvas.canvas_block_id_closed]
+en = "canvas block {id} closed"
+fr = "Bloc de canevas {id} fermé"
+
+[blocks.canvas.canvas_block_id_is_gone]
+en = "canvas block {id} is gone"
+fr = "Le bloc de canevas {id} n’existe plus"
+
+[blocks.canvas.canvas_block_id_is_still_opening]
+en = "canvas block {id} is still opening"
+fr = "Le bloc de canevas {id} est encore en cours d’ouverture"
+
+[blocks.canvas.canvas_block_id_is_still_opening_2]
+en = "Canvas block {id} is still opening."
+fr = "Le bloc de canevas {id} est encore en cours d’ouverture."
+
+[blocks.canvas.canvas_blocks_many_are_open_name_one]
+en = "Canvas blocks {many} are open; name one."
+fr = "Les blocs de canevas {many} sont ouverts ; indiquer lequel utiliser."
+
+[blocks.canvas.canvas_closed]
+en = "Canvas closed"
+fr = "Canevas fermé"
+
+[blocks.canvas.canvas_file]
+en = "Canvas file"
+fr = "Fichier de canevas"
+
+[blocks.canvas.canvas_file_2]
+en = "Canvas file…"
+fr = "Fichier canevas…"
+
+[blocks.canvas.canvas_files_stx]
+en = "Canvas files (*.stx)"
+fr = "Fichiers de canevas (*.stx)"
+
+[blocks.canvas.clean]
+en = "Clean"
+fr = "Net"
+
+[blocks.canvas.closed]
+en = "closed"
+fr = "Fermé"
+
+[blocks.canvas.cols_is_a_whole_number_1_or_more]
+en = "`cols` is a whole number, 1 or more"
+fr = "`cols` doit être un entier supérieur ou égal à 1"
+
+[blocks.canvas.copy_as]
+en = "Copy as"
+fr = "Copier en tant que"
+
+[blocks.canvas.copy_as_png]
+en = "Copy as PNG"
+fr = "Copier au format PNG"
+
+[blocks.canvas.copy_as_svg]
+en = "Copy as SVG"
+fr = "Copier au format SVG"
+
+[blocks.canvas.couldn_t_open_name]
+en = "Couldn't open {name}"
+fr = "Impossible d’ouvrir {name}"
+
+[blocks.canvas.couldn_t_open_this_canvas]
+en = "Couldn't open this canvas"
+fr = "Impossible d’ouvrir ce canevas"
+
+[blocks.canvas.couldn_t_write_name]
+en = "Couldn't write {name}"
+fr = "Impossible d’écrire dans {name}"
+
+[blocks.canvas.dash]
+en = "dash"
+fr = "Tirets"
+
+[blocks.canvas.distribute_with_a_gap_takes_two_or_more_shapes]
+en = "distribute with a `gap` takes two or more shapes"
+fr = "distribute avec `gap` requiert au moins deux formes"
+
+[blocks.canvas.dots]
+en = "Dots"
+fr = "Points"
+
+[blocks.canvas.end_head]
+en = "end_head"
+fr = "Extrémité de fin"
+
+[blocks.canvas.export]
+en = "Export"
+fr = "Exporter"
+
+[blocks.canvas.export_as]
+en = "Export as"
+fr = "Exporter en tant que"
+
+[blocks.canvas.export_as_png]
+en = "Export as PNG…"
+fr = "Exporter au format PNG…"
+
+[blocks.canvas.export_as_png_2]
+en = "Export as PNG"
+fr = "Exporter au format PNG"
+
+[blocks.canvas.export_as_svg]
+en = "Export as SVG…"
+fr = "Exporter au format SVG…"
+
+[blocks.canvas.export_as_svg_2]
+en = "Export as SVG"
+fr = "Exporter au format SVG"
+
+[blocks.canvas.export_canvas_file]
+en = "Export canvas file…"
+fr = "Exporter le fichier de canevas…"
+
+[blocks.canvas.gap_is_zero_or_more]
+en = "`gap` is zero or more"
+fr = "`gap` doit être supérieur ou égal à zéro"
+
+[blocks.canvas.grid]
+en = "Grid"
+fr = "Grille"
+
+[blocks.canvas.groups_is_a_list_of_id_lists]
+en = "`groups` is a list of id lists"
+fr = "`groups` est une liste de listes d’identifiants"
+
+[blocks.canvas.ids_is_empty]
+en = "`ids` is empty"
+fr = "`ids` est vide"
+
+[blocks.canvas.image_takes_a_path]
+en = "image takes a `path`"
+fr = "image attend un `path`"
+
+[blocks.canvas.images]
+en = "Images"
+fr = "Images"
+
+[blocks.canvas.insert]
+en = "Insert"
+fr = "Insérer"
+
+[blocks.canvas.insert_image]
+en = "Insert image…"
+fr = "Insérer une image…"
+
+[blocks.canvas.insert_image_2]
+en = "Insert image"
+fr = "Insérer une image"
+
+[blocks.canvas.italic]
+en = "italic"
+fr = "italique"
+
+[blocks.canvas.keep_this_canvas_change]
+en = "keep this canvas change"
+fr = "conserver cette modification du canevas"
+
+[blocks.canvas.keep_tool_after_drawing]
+en = "Keep tool after drawing"
+fr = "Garder l’outil actif après le tracé"
+
+[blocks.canvas.key_e]
+en = "`{key}`: {e}"
+fr = "`{key}` : {e}"
+
+[blocks.canvas.key_is_a_number]
+en = "`{key}` is a number"
+fr = "`{key}` est un nombre"
+
+[blocks.canvas.key_is_missing]
+en = "`{key}` is missing"
+fr = "`{key}` est manquant"
+
+[blocks.canvas.key_is_no_field_of_a_read_it_takes]
+en = "`{key}` is no field of a read; it takes ids, area, max_shapes"
+fr = "`{key}` n’est pas un champ de read ; les champs acceptés sont ids, area, max_shapes"
+
+[blocks.canvas.key_none_of_these_shapes_has_it_or_it]
+en = "`{key}`: none of these shapes has it, or it already matched"
+fr = "`{key}` : aucune de ces formes ne possède ce champ, ou sa valeur correspondait déjà"
+
+[blocks.canvas.kind_ext]
+en = "{kind} (*.{ext})"
+fr = "{kind} (*.{ext})"
+
+[blocks.canvas.kind_takes_points]
+en = "{kind} takes `points`"
+fr = "{kind} attend `points`"
+
+[blocks.canvas.layout_takes_axis_a_row_or_column_or_cols]
+en = "layout takes `axis` (a row or column) or `cols` (a grid)"
+fr = "layout attend `axis` (une ligne ou une colonne) ou `cols` (une grille)"
+
+[blocks.canvas.layout_takes_ids_or_groups_not_both]
+en = "layout takes `ids` or `groups`, not both"
+fr = "layout accepte `ids` ou `groups`, mais pas les deux"
+
+[blocks.canvas.lines]
+en = "Lines"
+fr = "Lignes"
+
+[blocks.canvas.look]
+en = "Look"
+fr = "Apparence"
+
+[blocks.canvas.look_takes_look]
+en = "look takes `look`"
+fr = "look attend `look`"
+
+[blocks.canvas.mono]
+en = "Mono"
+fr = "Chasse fixe"
+
+[blocks.canvas.move_takes_dx_dy_or_x_y]
+en = "move takes dx, dy or x, y"
+fr = "move attend dx, dy ou x, y"
+
+[blocks.canvas.no_block_id]
+en = "No block {id}."
+fr = "Aucun bloc {id}."
+
+[blocks.canvas.no_canvas_block_has_focus]
+en = "no canvas block has focus"
+fr = "aucun bloc de canevas n’a le focus"
+
+[blocks.canvas.no_canvas_block_is_open_open_beside_the_focused]
+en = "No canvas block is open; {OPEN} beside the focused block."
+fr = "Aucun bloc de canevas n’est ouvert ; {OPEN} à côté du bloc actif."
+
+[blocks.canvas.no_edits]
+en = "no edits"
+fr = "aucune modification"
+
+[blocks.canvas.no_shape_gone]
+en = "no shape {gone}"
+fr = "aucune forme {gone}"
+
+[blocks.canvas.no_shape_id]
+en = "no shape {id}"
+fr = "aucune forme {id}"
+
+[blocks.canvas.no_shapes]
+en = "no shapes"
+fr = "aucune forme"
+
+[blocks.canvas.not_a_canvas_chord_s_id_undo_group_copy]
+en = "not a canvas chord's id (undo, group, copy, …)"
+fr = "identifiant de séquence de touches du canevas non valide (undo, group, copy, …)"
+
+[blocks.canvas.not_a_tool_draw_rect_arrow_text]
+en = "not a tool (draw, rect, arrow, text, …)"
+fr = "outil non reconnu (draw, rect, arrow, text, …)"
+
+[blocks.canvas.not_two_or_more_x_y_points]
+en = "not two or more X,Y points"
+fr = "au moins deux points X,Y sont requis"
+
+[blocks.canvas.nothing_to_copy]
+en = "Nothing to copy"
+fr = "Rien à copier"
+
+[blocks.canvas.open]
+en = "Open"
+fr = "Ouvrir"
+
+[blocks.canvas.open_canvas_file]
+en = "Open canvas file"
+fr = "Ouvrir un fichier de canevas"
+
+[blocks.canvas.page]
+en = "Page"
+fr = "Page"
+
+[blocks.canvas.paper]
+en = "Paper"
+fr = "Papier"
+
+[blocks.canvas.paper_takes_paper]
+en = "paper takes `paper`"
+fr = "paper attend `paper`"
+
+[blocks.canvas.png]
+en = "PNG"
+fr = "PNG"
+
+[blocks.canvas.png_2]
+en = "PNG…"
+fr = "PNG…"
+
+[blocks.canvas.png_image]
+en = "PNG image"
+fr = "Image PNG"
+
+[blocks.canvas.point_key_is_a_point_x_y]
+en = "`{point_key}` is a point [x, y]"
+fr = "`{point_key}` est un point [x, y]"
+
+[blocks.canvas.resize_takes_w_or_h]
+en = "resize takes w or h"
+fr = "resize attend w ou h"
+
+[blocks.canvas.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[blocks.canvas.route]
+en = "route"
+fr = "routage"
+
+[blocks.canvas.run_restart_session_daemon]
+en = "Run Restart session daemon"
+fr = "Exécuter « Redémarrer le démon de session »"
+
+[blocks.canvas.save]
+en = "Save"
+fr = "Enregistrer"
+
+[blocks.canvas.save_as_canvas_file_2]
+en = "Save as canvas file"
+fr = "Enregistrer comme fichier de canevas"
+
+[blocks.canvas.shape_ids_are_strings]
+en = "shape ids are strings"
+fr = "les identifiants de forme sont des chaînes de caractères"
+
+[blocks.canvas.shape_key_is_a_shape_id_or_ref]
+en = "`{shape_key}` is a shape id or ref"
+fr = "`{shape_key}` est un identifiant ou une référence de forme"
+
+[blocks.canvas.shape_twice_is_in_the_layout_twice]
+en = "shape {twice} is in the layout twice"
+fr = "la forme {twice} figure deux fois dans la disposition"
+
+[blocks.canvas.share]
+en = "Share"
+fr = "Partager"
+
+[blocks.canvas.sketch]
+en = "Sketch"
+fr = "Croquis"
+
+[blocks.canvas.start_head]
+en = "start_head"
+fr = "Extrémité de début"
+
+[blocks.canvas.style]
+en = "Style"
+fr = "Style"
+
+[blocks.canvas.style_takes_style_fields]
+en = "style takes style fields"
+fr = "style attend des champs de style"
+
+[blocks.canvas.svg]
+en = "SVG"
+fr = "SVG"
+
+[blocks.canvas.svg_2]
+en = "SVG…"
+fr = "SVG…"
+
+[blocks.canvas.svg_image]
+en = "SVG image"
+fr = "Image SVG"
+
+[blocks.canvas.text_takes_one_id]
+en = "text takes one `id`"
+fr = "text attend un seul `id`"
+
+[blocks.canvas.text_takes_text]
+en = "text takes `text`"
+fr = "text attend `text`"
+
+[blocks.canvas.the_canvas_block_has_no_view]
+en = "the canvas block has no view"
+fr = "le bloc de canevas n’a pas de vue"
+
+[blocks.canvas.the_canvas_closed]
+en = "The canvas closed."
+fr = "Le canevas a été fermé."
+
+[blocks.canvas.the_canvas_is_empty]
+en = "The canvas is empty."
+fr = "Le canevas est vide."
+
+[blocks.canvas.the_click_started_no_text]
+en = "the click started no text"
+fr = "le clic n’a pas lancé la saisie de texte"
+
+[blocks.canvas.the_host_is_not_attached]
+en = "the host is not attached"
+fr = "l’hôte n’est pas rattaché"
+
+[blocks.canvas.this_canvas_change_needs_a_newer_session_daemon]
+en = "This canvas change needs a newer session daemon"
+fr = "Cette modification du canevas nécessite une version plus récente du démon de session"
+
+[blocks.canvas.this_edit_takes_ids]
+en = "this edit takes `ids`"
+fr = "cette modification attend `ids`"
+
+[blocks.canvas.tools]
+en = "Tools"
+fr = "Outils"
+
+[blocks.canvas.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[blocks.canvas.underline]
+en = "underline"
+fr = "soulignement"
+
+[blocks.canvas.undo]
+en = "Undo"
+fr = "Annuler"
+
+[blocks.canvas.unknown_op_op_ops_ops]
+en = "unknown op `{op}`; ops: {ops}"
+fr = "opération inconnue `{op}` ; opérations : {ops}"
+
+[blocks.canvas.unknown_type_other_types_types]
+en = "unknown type `{other}`; types: {types}"
+fr = "type inconnu `{other}` ; types : {types}"
+
+[blocks.canvas.update]
+en = "Update"
+fr = "Mettre à jour"
+
+[blocks.canvas.valign]
+en = "valign"
+fr = "alignement vertical"
+
+[blocks.canvas.w_and_h_must_be_positive]
+en = "w and h must be positive"
+fr = "w et h doivent être positifs"
+
+[blocks.draft.label_is_not_in_the_text_it_is_dropped]
+en = "{label} is not in the text: it is dropped when the draft goes back. Click to put it back"
+fr = "{label} ne figure pas dans le texte et sera supprimé au retour au brouillon. Cliquez pour le réinsérer"
+
+[blocks.draft.nothing_was_attached]
+en = "Nothing was attached"
+fr = "Aucun élément joint"
+
+[blocks.draft.select_label_in_the_text]
+en = "Select {label} in the text"
+fr = "Sélectionner {label} dans le texte"
+
+[blocks.draft.the_program_didn_t_take_what_was_pasted_or]
+en = "The program didn't take what was pasted or dropped"
+fr = "Le programme n’a pas accepté le contenu collé ou déposé"
+
+[blocks.hosts.back]
+en = "Back"
+fr = "Retour"
+
+[blocks.hosts.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[blocks.hosts.check_the_host]
+en = "Check the host"
+fr = "Vérifier l’hôte"
+
+[blocks.hosts.connect]
+en = "Connect"
+fr = "Se connecter"
+
+[blocks.hosts.connecting]
+en = "Connecting…"
+fr = "Connexion en cours…"
+
+[blocks.hosts.connecting_to_name]
+en = "Connecting to {name}…"
+fr = "Connexion à {name}…"
+
+[blocks.hosts.could_not_set_up_host]
+en = "Could not set up {host}"
+fr = "Impossible de configurer {host}"
+
+[blocks.hosts.could_not_update_name]
+en = "Could not update {name}"
+fr = "Impossible de mettre à jour {name}"
+
+[blocks.hosts.done]
+en = "done"
+fr = "terminé"
+
+[blocks.hosts.downloading_aiden_build_there]
+en = "Downloading Aiden {build} there…"
+fr = "Téléchargement de Aiden {build} sur l’hôte…"
+
+[blocks.hosts.downloading_aiden_build_there_done_of_total_mb]
+en = "Downloading Aiden {build} there: {done} of {total} MB"
+fr = "Téléchargement de Aiden {build} sur l’hôte : {done} sur {total} Mo"
+
+[blocks.hosts.failed]
+en = "failed"
+fr = "échec"
+
+[blocks.hosts.finding_the_newest_build]
+en = "Finding the newest build…"
+fr = "Recherche de la dernière version…"
+
+[blocks.hosts.in_progress]
+en = "in progress"
+fr = "en cours"
+
+[blocks.hosts.install_aiden]
+en = "Install Aiden"
+fr = "Installer Aiden"
+
+[blocks.hosts.installed_aiden_version_its_service_is_starting_again]
+en = "Installed Aiden {version}; its service is starting again"
+fr = "Aiden {version} a été installé ; son service redémarre"
+
+[blocks.hosts.it_runs_aiden_build_the_newest_build]
+en = "It runs Aiden {build}, the newest build"
+fr = "L’hôte utilise Aiden {build}, la dernière version"
+
+[blocks.hosts.its_service_starts_again_as_the_new_build_your]
+en = "Its service starts again as the new build; your sessions there carry on"
+fr = "Le service redémarre avec la nouvelle version sans interrompre vos sessions sur l’hôte"
+
+[blocks.hosts.label_said]
+en = "{label}, {said}"
+fr = "{label}, {said}"
+
+[blocks.hosts.log_in]
+en = "Log in"
+fr = "Se connecter"
+
+[blocks.hosts.name_is_up_to_date]
+en = "{name} is up to date"
+fr = "{name} est à jour"
+
+[blocks.hosts.open_in_terminal]
+en = "Open in terminal"
+fr = "Ouvrir dans le terminal"
+
+[blocks.hosts.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[blocks.hosts.run_aiden_remote_setup_in_a_new_tab_where]
+en = "Run aiden remote setup in a new tab, where ssh can ask for a password"
+fr = "Exécuter aiden remote setup dans un nouvel onglet pour que ssh puisse demander un mot de passe"
+
+[blocks.hosts.setting_up_host]
+en = "Setting up {host}"
+fr = "Configuration de {host}"
+
+[blocks.hosts.setup_steps]
+en = "Setup steps"
+fr = "Étapes de configuration"
+
+[blocks.hosts.start_the_service]
+en = "Start the service"
+fr = "Démarrer le service"
+
+[blocks.hosts.aiden_has_no_config_directory_to_pin_the_host]
+en = "Aiden has no config directory to pin the host's key in"
+fr = "Aiden n’a pas de dossier de configuration où enregistrer la clé de l’hôte pour la vérifier lors des prochaines connexions"
+
+[blocks.hosts.aiden_logs_in_with_ssh_installs_itself_there_for]
+en = "Aiden logs in with ssh, installs itself there for your user if it needs to, starts its service and pins the host's key."
+fr = "Aiden se connecte via ssh, s’installe au besoin pour votre compte sur l’hôte, démarre son service et enregistre la clé de l’hôte pour la vérifier lors des prochaines connexions."
+
+[blocks.hosts.to_do]
+en = "to do"
+fr = "à faire"
+
+[blocks.hosts.type_a_host_name_or_pick_one_below]
+en = "Type a host name or pick one below"
+fr = "Saisir un nom d’hôte ou en choisir un ci-dessous"
+
+[blocks.hosts.update_failed_why]
+en = "Update failed: {why}"
+fr = "Échec de la mise à jour : {why}"
+
+[blocks.hosts.updated_name_to_aiden_build]
+en = "Updated {name} to Aiden {build}"
+fr = "{name} a été mis à jour vers Aiden {build}"
+
+[blocks.notebook.add]
+en = "Add"
+fr = "Ajouter"
+
+[blocks.notebook.add_a_cell_to_start_code_runs_in_the]
+en = "Add a cell to start: code runs in the kernel, markdown renders in place."
+fr = "Ajouter une cellule pour commencer : le code s’exécute dans le noyau et le Markdown s’affiche dans la cellule."
+
+[blocks.notebook.add_a_code_cell_at_the_end]
+en = "Add a code cell at the end"
+fr = "Ajouter une cellule de code à la fin"
+
+[blocks.notebook.add_a_markdown_cell_at_the_end]
+en = "Add a markdown cell at the end"
+fr = "Ajouter une cellule Markdown à la fin"
+
+[blocks.notebook.add_a_tag]
+en = "Add a tag"
+fr = "Ajouter une étiquette"
+
+[blocks.notebook.add_tags]
+en = "Add tags"
+fr = "Ajouter des étiquettes"
+
+[blocks.notebook.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[blocks.notebook.an_empty_notebook]
+en = "An empty notebook"
+fr = "Un notebook vide"
+
+[blocks.notebook.asciidoc]
+en = "Asciidoc"
+fr = "Asciidoc"
+
+[blocks.notebook.automatic]
+en = "Automatic"
+fr = "Automatique"
+
+[blocks.notebook.bmp_image]
+en = "BMP image"
+fr = "Image BMP"
+
+[blocks.notebook.busy]
+en = "Busy"
+fr = "Occupé"
+
+[blocks.notebook.busy_2]
+en = "busy"
+fr = "occupé"
+
+[blocks.notebook.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[blocks.notebook.cannot_replace_a_queued_or_running_cell]
+en = "cannot replace a queued or running cell"
+fr = "Impossible de remplacer une cellule en attente ou en cours d’exécution"
+
+[blocks.notebook.cell]
+en = "Cell"
+fr = "Cellule"
+
+[blocks.notebook.cell_actions]
+en = "Cell actions"
+fr = "Actions de la cellule"
+
+[blocks.notebook.cell_is_already_queued_or_running]
+en = "cell is already queued or running"
+fr = "La cellule est déjà en file d’attente ou en cours d’exécution"
+
+[blocks.notebook.cell_metadata]
+en = "Cell metadata"
+fr = "Métadonnées de la cellule"
+
+[blocks.notebook.cell_removed_during_execution]
+en = "cell removed during execution"
+fr = "Cellule supprimée pendant l’exécution"
+
+[blocks.notebook.cell_replaced_during_execution]
+en = "cell replaced during execution"
+fr = "Cellule remplacée pendant l’exécution"
+
+[blocks.notebook.cell_type]
+en = "Cell type"
+fr = "Type de cellule"
+
+[blocks.notebook.cells]
+en = "Cells"
+fr = "Cellules"
+
+[blocks.notebook.change_kernel]
+en = "Change kernel…"
+fr = "Changer de noyau…"
+
+[blocks.notebook.changed_on_disk_since_it_was_opened]
+en = "changed on disk since it was opened."
+fr = "a été modifié sur le disque depuis son ouverture."
+
+[blocks.notebook.choose]
+en = "Choose…"
+fr = "Choisir…"
+
+[blocks.notebook.choose_a_python_interpreter]
+en = "Choose a Python interpreter"
+fr = "Choisir un interpréteur Python"
+
+[blocks.notebook.clear_output]
+en = "Clear output"
+fr = "Effacer la sortie"
+
+[blocks.notebook.click_into_a_notebook_block_first]
+en = "Click into a notebook block first."
+fr = "Cliquez d’abord dans un bloc du notebook."
+
+[blocks.notebook.click_to_change_the_interpreter]
+en = "\nClick to change the interpreter"
+fr = "\nCliquer pour changer d’interpréteur"
+
+[blocks.notebook.close_notebook]
+en = "Close notebook…"
+fr = "Fermer le notebook…"
+
+[blocks.notebook.close_notebook_2]
+en = "Close notebook"
+fr = "Fermer le notebook"
+
+[blocks.notebook.close_sheet]
+en = "Close sheet"
+fr = "Fermer la feuille"
+
+[blocks.notebook.code]
+en = "Code"
+fr = "Code"
+
+[blocks.notebook.code_cell]
+en = "Code cell"
+fr = "Cellule de code"
+
+[blocks.notebook.code_cell_prompt]
+en = "Code cell {prompt}"
+fr = "Cellule de code {prompt}"
+
+[blocks.notebook.code_keys]
+en = "Code keys"
+fr = "Touches de code"
+
+[blocks.notebook.collapse_input]
+en = "Collapse input"
+fr = "Replier l’entrée"
+
+[blocks.notebook.collapse_output]
+en = "Collapse output"
+fr = "Replier la sortie"
+
+[blocks.notebook.collapse_section]
+en = "Collapse section"
+fr = "Replier la section"
+
+[blocks.notebook.colon]
+en = "Colon"
+fr = "Deux-points"
+
+[blocks.notebook.completions]
+en = "Completions"
+fr = "Suggestions de complétion"
+
+[blocks.notebook.contextual_help]
+en = "Contextual help"
+fr = "Aide contextuelle"
+
+[blocks.notebook.copied_the_cell]
+en = "Copied the cell"
+fr = "Cellule copiée"
+
+[blocks.notebook.copied_the_image]
+en = "Copied the image"
+fr = "Image copiée"
+
+[blocks.notebook.copy]
+en = "Copy"
+fr = "Copier"
+
+[blocks.notebook.copy_image]
+en = "Copy image"
+fr = "Copier l’image"
+
+[blocks.notebook.copy_name]
+en = "Copy Name"
+fr = "Copier le nom"
+
+[blocks.notebook.copy_output]
+en = "Copy output"
+fr = "Copier la sortie"
+
+[blocks.notebook.copy_value]
+en = "Copy Value"
+fr = "Copier la valeur"
+
+[blocks.notebook.couldn_t_copy_the_image]
+en = "Couldn't copy the image"
+fr = "Impossible de copier l’image"
+
+[blocks.notebook.couldn_t_export_the_notebook]
+en = "Couldn't export the notebook"
+fr = "Impossible d’exporter le notebook"
+
+[blocks.notebook.couldn_t_list_the_interpreters]
+en = "Couldn't list the interpreters"
+fr = "Impossible de lister les interpréteurs"
+
+[blocks.notebook.couldn_t_make_a_notebook]
+en = "Couldn't make a notebook"
+fr = "Impossible de créer un notebook"
+
+[blocks.notebook.couldn_t_open_name]
+en = "Couldn't open {name}"
+fr = "Impossible d’ouvrir {name}"
+
+[blocks.notebook.couldn_t_read_the_checkpoint]
+en = "Couldn't read the checkpoint"
+fr = "Impossible de lire le point de contrôle"
+
+[blocks.notebook.couldn_t_read_the_output]
+en = "Couldn't read the output"
+fr = "Impossible de lire la sortie"
+
+[blocks.notebook.couldn_t_save_the_notebook]
+en = "Couldn't save the notebook"
+fr = "Impossible d’enregistrer le notebook"
+
+[blocks.notebook.couldn_t_save_the_noun]
+en = "Couldn't save the {noun}"
+fr = "Échec de l’enregistrement : {noun}"
+
+[blocks.notebook.count_noun]
+en = "{count} {noun}"
+fr = "{count} {noun}"
+
+[blocks.notebook.count_plural_one_cell_selected_other_cells_selected]
+en = "{count, plural, one {# cell selected} other {# cells selected}}"
+fr = "{count, plural, one {# cellule sélectionnée} other {# cellules sélectionnées}}"
+
+[blocks.notebook.count_plural_one_notebook_has_unsaved_changes_save_it]
+en = "{count, plural, one {# notebook has unsaved changes. Save it before closing?} other {# notebooks have unsaved changes. Save them before closing?}}"
+fr = "{count, plural, one {# notebook contient des modifications non enregistrées. L’enregistrer avant de le fermer ?} other {# notebooks contiennent des modifications non enregistrées. Les enregistrer avant de les fermer ?}}"
+
+[blocks.notebook.count_plural_one_variable_other_variables]
+en = "{count, plural, one {# variable} other {# variables}}"
+fr = "{count, plural, one {# variable} other {# variables}}"
+
+[blocks.notebook.cut]
+en = "Cut"
+fr = "Couper"
+
+[blocks.notebook.dead]
+en = "Dead"
+fr = "Arrêté"
+
+[blocks.notebook.dead_2]
+en = "dead"
+fr = "arrêté"
+
+[blocks.notebook.dead_restart_to_go_on]
+en = "Dead: restart to go on"
+fr = "Noyau arrêté : redémarrer pour continuer"
+
+[blocks.notebook.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[blocks.notebook.deleted_what]
+en = "Deleted {what}"
+fr = "Suppression de {what} effectuée"
+
+[blocks.notebook.don_t_ask_again]
+en = "Don't ask again"
+fr = "Ne plus demander"
+
+[blocks.notebook.don_t_save]
+en = "Don't Save"
+fr = "Ne pas enregistrer"
+
+[blocks.notebook.double_click_to_write_markdown]
+en = "Double-click to write Markdown"
+fr = "Double-cliquer pour écrire en Markdown"
+
+[blocks.notebook.double_quote]
+en = "Double quote"
+fr = "Guillemet double"
+
+[blocks.notebook.drag_to_move_the_cell]
+en = "Drag to move the cell"
+fr = "Faire glisser pour déplacer la cellule"
+
+[blocks.notebook.drag_to_resize]
+en = "Drag to resize"
+fr = "Faire glisser pour redimensionner"
+
+[blocks.notebook.drag_to_resize_double_click_to_reset]
+en = "Drag to resize · double-click to reset"
+fr = "Faire glisser pour redimensionner · double-cliquer pour réinitialiser"
+
+[blocks.notebook.e]
+en = "{e}"
+fr = "{e}"
+
+[blocks.notebook.equals]
+en = "Equals"
+fr = "Signe égal"
+
+[blocks.notebook.evaluating]
+en = "Evaluating…"
+fr = "Évaluation en cours…"
+
+[blocks.notebook.every_variable_the_notebook_defined_is_lost]
+en = "Every variable the notebook defined is lost."
+fr = "Toutes les variables définies dans le notebook sont perdues."
+
+[blocks.notebook.expand_section]
+en = "Expand section"
+fr = "Déplier la section"
+
+[blocks.notebook.expand_section_hides_hidden]
+en = "Expand section ({hides} hidden)"
+fr = "Déplier la section ({hides} en masqué)"
+
+[blocks.notebook.export]
+en = "Export"
+fr = "Exporter"
+
+[blocks.notebook.export_as]
+en = "Export as"
+fr = "Exporter au format"
+
+[blocks.notebook.export_as_html]
+en = "Export as HTML"
+fr = "Exporter au format HTML"
+
+[blocks.notebook.export_as_markdown]
+en = "Export as Markdown"
+fr = "Exporter au format Markdown"
+
+[blocks.notebook.export_as_python]
+en = "Export as Python"
+fr = "Exporter au format Python"
+
+[blocks.notebook.export_notebook_as_python]
+en = "Export Notebook as Python…"
+fr = "Exporter le notebook au format Python…"
+
+[blocks.notebook.exported_name]
+en = "Exported {name}"
+fr = "{name} exporté"
+
+[blocks.notebook.file]
+en = "File"
+fr = "Fichier"
+
+[blocks.notebook.file_changed_on_disk]
+en = "File changed on disk"
+fr = "Fichier modifié sur le disque"
+
+[blocks.notebook.file_too_large]
+en = "file too large"
+fr = "fichier trop volumineux"
+
+[blocks.notebook.filter_variables]
+en = "Filter variables"
+fr = "Filtrer les variables"
+
+[blocks.notebook.find_in_notebook]
+en = "Find in notebook"
+fr = "Rechercher dans le notebook"
+
+[blocks.notebook.find_in_notebook_2]
+en = "Find in Notebook…"
+fr = "Rechercher dans le notebook…"
+
+[blocks.notebook.gif_image]
+en = "GIF image"
+fr = "Image GIF"
+
+[blocks.notebook.has_unsaved_changes_in_another_view_of_it]
+en = "has unsaved changes in another view of it."
+fr = "comporte des modifications non enregistrées dans une autre vue."
+
+[blocks.notebook.heading_count]
+en = "{count, plural, one {# heading} other {# headings}}"
+fr = "{count, plural, one {# titre} other {# titres}}"
+
+[blocks.notebook.headings]
+en = "Headings"
+fr = "Titres"
+
+[blocks.notebook.help]
+en = "Help"
+fr = "Aide"
+
+[blocks.notebook.help_comes_from_the_kernel_start_it_then_put]
+en = "Help comes from the kernel: start it, then put the cursor on an object."
+fr = "L’aide est fournie par le noyau : démarrez-le, puis placez le curseur sur un objet."
+
+[blocks.notebook.help_follows_the_cursor]
+en = "Help follows the cursor"
+fr = "L’aide suit le curseur"
+
+[blocks.notebook.html]
+en = "HTML"
+fr = "HTML"
+
+[blocks.notebook.id]
+en = "Id"
+fr = "Identifiant"
+
+[blocks.notebook.id_2]
+en = "ID"
+fr = "ID"
+
+[blocks.notebook.idle]
+en = "Idle"
+fr = "Inactif"
+
+[blocks.notebook.idle_2]
+en = "idle"
+fr = "inactif"
+
+[blocks.notebook.image_too_large]
+en = "image too large"
+fr = "image trop volumineuse"
+
+[blocks.notebook.input]
+en = "Input"
+fr = "Entrée"
+
+[blocks.notebook.input_hidden]
+en = "Input hidden"
+fr = "Entrée masquée"
+
+[blocks.notebook.insert_below]
+en = "Insert below"
+fr = "Insérer en dessous"
+
+[blocks.notebook.insert_cell]
+en = "Insert cell"
+fr = "Insérer une cellule"
+
+[blocks.notebook.inspect]
+en = "Inspect"
+fr = "Inspecter"
+
+[blocks.notebook.inspection]
+en = "Inspection"
+fr = "Inspection"
+
+[blocks.notebook.inspector]
+en = "Inspector"
+fr = "Inspecteur"
+
+[blocks.notebook.interactive_output]
+en = "Interactive output"
+fr = "Sortie interactive"
+
+[blocks.notebook.interactive_output_couldn_t_load]
+en = "Interactive output couldn't load"
+fr = "Impossible de charger la sortie interactive"
+
+[blocks.notebook.interactive_output_needs_a_writable_runtime_folder]
+en = "Interactive output needs a writable runtime folder"
+fr = "La sortie interactive nécessite un dossier d’exécution accessible en écriture"
+
+[blocks.notebook.interpreter]
+en = "Interpreter"
+fr = "Interpréteur"
+
+[blocks.notebook.interrupt]
+en = "Interrupt"
+fr = "Interrompre"
+
+[blocks.notebook.interrupt_the_kernel]
+en = "Interrupt the kernel"
+fr = "Interrompre le noyau"
+
+[blocks.notebook.it_shows_nothing]
+en = "It shows nothing."
+fr = "Rien ne s’affiche."
+
+[blocks.notebook.jp_markdownheadingcollapsed]
+en = "jp-MarkdownHeadingCollapsed"
+fr = "jp-MarkdownHeadingCollapsed"
+
+[blocks.notebook.jpeg_image]
+en = "JPEG image"
+fr = "Image JPEG"
+
+[blocks.notebook.jupyter_notebooks_ipynb]
+en = "Jupyter notebooks (*.ipynb)"
+fr = "Notebooks Jupyter (*.ipynb)"
+
+[blocks.notebook.keep_mine]
+en = "Keep Mine"
+fr = "Conserver ma version"
+
+[blocks.notebook.kernel]
+en = "Kernel"
+fr = "Noyau"
+
+[blocks.notebook.kernel_died_during_restart]
+en = "kernel died during restart"
+fr = "le noyau s’est arrêté inopinément pendant le redémarrage"
+
+[blocks.notebook.kernel_label_state]
+en = "Kernel {label}: {state}"
+fr = "Noyau {label} : {state}"
+
+[blocks.notebook.kernel_stopped_or_restarted_again]
+en = "kernel stopped or restarted again"
+fr = "le noyau s’est de nouveau arrêté ou a redémarré"
+
+[blocks.notebook.kernel_stopped_or_restarted_during_execution]
+en = "kernel stopped or restarted during execution"
+fr = "le noyau s’est arrêté ou a redémarré pendant l’exécution"
+
+[blocks.notebook.kernel_title]
+en = "Kernel: {title}"
+fr = "Noyau : {title}"
+
+[blocks.notebook.kind_ext]
+en = "{kind} (*.{ext})"
+fr = "{kind} (*.{ext})"
+
+[blocks.notebook.label_after_n]
+en = "{label} · after [{n}]"
+fr = "{label} · après [{n}]"
+
+[blocks.notebook.label_state]
+en = "{label} — {state}"
+fr = "{label} — {state}"
+
+[blocks.notebook.last_run_took]
+en = "Last run took"
+fr = "Durée de la dernière exécution"
+
+[blocks.notebook.latex]
+en = "LaTeX"
+fr = "LaTeX"
+
+[blocks.notebook.left_bracket]
+en = "Left bracket"
+fr = "Crochet ouvrant"
+
+[blocks.notebook.left_parenthesis]
+en = "Left parenthesis"
+fr = "Parenthèse ouvrante"
+
+[blocks.notebook.listing_the_variables]
+en = "Listing the variables…"
+fr = "Énumération des variables…"
+
+[blocks.notebook.loading_variables]
+en = "Loading variables…"
+fr = "Chargement des variables…"
+
+[blocks.notebook.markdown]
+en = "Markdown"
+fr = "Markdown"
+
+[blocks.notebook.markdown_cell]
+en = "Markdown cell"
+fr = "Cellule Markdown"
+
+[blocks.notebook.markdown_headings_list_here]
+en = "Markdown headings list here."
+fr = "Les titres Markdown s’affichent ici."
+
+[blocks.notebook.markdown_headings_title_list_here_nested_by_level]
+en = "Markdown headings (# Title) list here, nested by level."
+fr = "Les titres Markdown (# Titre) s’affichent ici, hiérarchisés par niveau."
+
+[blocks.notebook.metadata]
+en = "Metadata"
+fr = "Métadonnées"
+
+[blocks.notebook.metadata_must_be_a_json_object]
+en = "Metadata must be a JSON object ({example})"
+fr = "Les métadonnées doivent être un objet JSON ({example})"
+
+[blocks.notebook.mixed]
+en = "Mixed"
+fr = "Mixte"
+
+[blocks.notebook.move_cell_down]
+en = "Move cell down"
+fr = "Déplacer la cellule vers le bas"
+
+[blocks.notebook.move_cell_up]
+en = "Move cell up"
+fr = "Déplacer la cellule vers le haut"
+
+[blocks.notebook.ms_ms]
+en = "{ms}ms"
+fr = "{ms} ms"
+
+[blocks.notebook.name]
+en = "Name"
+fr = "Nom"
+
+[blocks.notebook.name_changed_on_disk]
+en = "“{name}” changed on disk."
+fr = "« {name} » a été modifié sur le disque."
+
+[blocks.notebook.name_isn_t_connected]
+en = "{name} isn't connected"
+fr = "{name} n’est pas connecté"
+
+[blocks.notebook.name_isn_t_connected_cells_run_there_once_it]
+en = "{name} isn't connected\nCells run there once it is back."
+fr = "{name} n’est pas connecté\nLes cellules s’y exécuteront dès que la connexion sera rétablie."
+
+[blocks.notebook.name_what]
+en = "“{name}” {what}"
+fr = "« {name} » {what}"
+
+[blocks.notebook.new_notebook]
+en = "New Notebook"
+fr = "Nouveau notebook"
+
+[blocks.notebook.no_cell_is_being_edited_notebook_edit]
+en = "no cell is being edited (notebook edit)"
+fr = "aucune cellule en cours de modification (édition du notebook)"
+
+[blocks.notebook.no_cell_n]
+en = "no cell {n}"
+fr = "pas de cellule {n}"
+
+[blocks.notebook.no_cell_selected]
+en = "No cell selected"
+fr = "Aucune cellule sélectionnée"
+
+[blocks.notebook.no_cell_with_that_id]
+en = "no cell with that id"
+fr = "aucune cellule avec cet identifiant"
+
+[blocks.notebook.no_checkpoint_yet]
+en = "No checkpoint yet"
+fr = "Aucun point de contrôle pour l’instant"
+
+[blocks.notebook.no_completion_list_is_open]
+en = "no completion list is open"
+fr = "aucune liste de suggestions ouverte"
+
+[blocks.notebook.no_headings]
+en = "No headings"
+fr = "Aucun titre"
+
+[blocks.notebook.no_headings_yet]
+en = "No headings yet"
+fr = "Aucun titre pour l’instant"
+
+[blocks.notebook.no_help_found_for_name]
+en = "No help found for {name}."
+fr = "Aucune aide trouvée pour {name}."
+
+[blocks.notebook.no_interpreters_found]
+en = "No interpreters found"
+fr = "Aucun interpréteur trouvé"
+
+[blocks.notebook.no_kernel_running]
+en = "No kernel running"
+fr = "Aucun noyau en cours d’exécution"
+
+[blocks.notebook.no_kernel_yet]
+en = "No kernel yet"
+fr = "Aucun noyau pour l’instant"
+
+[blocks.notebook.no_matches]
+en = "No matches"
+fr = "Aucune correspondance"
+
+[blocks.notebook.no_notebook_block_has_focus]
+en = "no notebook block has focus"
+fr = "aucun bloc de notebook n’a le focus"
+
+[blocks.notebook.no_notebook_has_focus]
+en = "No notebook has focus"
+fr = "Aucun notebook n’a le focus"
+
+[blocks.notebook.no_notebook_in_that_block]
+en = "no notebook in that block"
+fr = "aucun notebook dans ce bloc"
+
+[blocks.notebook.no_renderer_for_formats]
+en = "No renderer for {formats}"
+fr = "Aucun moteur de rendu pour {formats}"
+
+[blocks.notebook.no_results]
+en = "No results"
+fr = "Aucun résultat"
+
+[blocks.notebook.no_variable_s_name_or_type_has_that_text]
+en = "No variable's name or type has that text."
+fr = "Aucun nom ni type de variable ne contient ce texte."
+
+[blocks.notebook.no_variables]
+en = "No variables"
+fr = "Aucune variable"
+
+[blocks.notebook.no_variables_yet]
+en = "No variables yet"
+fr = "Aucune variable pour l’instant"
+
+[blocks.notebook.no_window]
+en = "no window"
+fr = "aucune fenêtre"
+
+[blocks.notebook.none]
+en = "None"
+fr = "Aucun"
+
+[blocks.notebook.not_started_starts_on_the_first_run]
+en = "Not started: starts on the first run"
+fr = "Pas encore démarré : démarrera à la première exécution"
+
+[blocks.notebook.not_started_starts_on_the_first_run_2]
+en = "not started, starts on the first run"
+fr = "pas encore démarré, démarrera à la première exécution"
+
+[blocks.notebook.notebook]
+en = "Notebook"
+fr = "Notebook"
+
+[blocks.notebook.notebook_is_still_loading]
+en = "notebook is still loading"
+fr = "le notebook est encore en cours de chargement"
+
+[blocks.notebook.notebook_menu]
+en = "Notebook menu"
+fr = "Menu du notebook"
+
+[blocks.notebook.notebook_metadata]
+en = "Notebook metadata"
+fr = "Métadonnées du notebook"
+
+[blocks.notebook.notebook_name]
+en = "Notebook {name}"
+fr = "Notebook {name}"
+
+[blocks.notebook.notebook_request_refused]
+en = "Notebook request refused"
+fr = "Requête du notebook refusée"
+
+[blocks.notebook.number_headings]
+en = "Number headings"
+fr = "Numéroter les titres"
+
+[blocks.notebook.of_hidden]
+en = "of {hidden}"
+fr = "sur {hidden}"
+
+[blocks.notebook.open_another]
+en = "Open another…"
+fr = "En ouvrir un autre…"
+
+[blocks.notebook.open_in_browser_block]
+en = "Open in browser block"
+fr = "Ouvrir dans un bloc de navigateur"
+
+[blocks.notebook.open_notebook]
+en = "Open notebook"
+fr = "Ouvrir le notebook"
+
+[blocks.notebook.open_notebook_2]
+en = "Open Notebook…"
+fr = "Ouvrir un notebook…"
+
+[blocks.notebook.open_the_notebook_from_a_remote_host_to_run]
+en = "Open the notebook from a remote host to run it."
+fr = "Ouvrez le notebook depuis un hôte distant pour l’exécuter."
+
+[blocks.notebook.opening_name]
+en = "Opening {name}…"
+fr = "Ouverture de {name}…"
+
+[blocks.notebook.out]
+en = "Out"
+fr = "Sortie"
+
+[blocks.notebook.out_n]
+en = "Out[{n}]:"
+fr = "Sortie[{n}] :"
+
+[blocks.notebook.outline]
+en = "Outline"
+fr = "Plan"
+
+[blocks.notebook.output]
+en = "Output"
+fr = "Sortie"
+
+[blocks.notebook.output_cut_short_too_many_elements_to_show]
+en = "Output cut short: too many elements to show"
+fr = "Sortie tronquée : trop d’éléments à afficher"
+
+[blocks.notebook.output_hidden]
+en = "Output hidden"
+fr = "Sortie masquée"
+
+[blocks.notebook.overwrite]
+en = "Overwrite"
+fr = "Écraser"
+
+[blocks.notebook.overwriting_replaces_what_the_other_program_wrote_reloading_drops]
+en = "Overwriting replaces what the other program wrote; reloading drops your unsaved changes."
+fr = "Écraser le fichier remplace les changements de l’autre programme ; le recharger fait perdre vos modifications non enregistrées."
+
+[blocks.notebook.paste]
+en = "Paste"
+fr = "Coller"
+
+[blocks.notebook.pdf_document]
+en = "PDF document"
+fr = "Document PDF"
+
+[blocks.notebook.pdf_output]
+en = "PDF output"
+fr = "Sortie PDF"
+
+[blocks.notebook.png_image]
+en = "PNG image"
+fr = "Image PNG"
+
+[blocks.notebook.programs_exe]
+en = "Programs (*.exe)"
+fr = "Programmes (*.exe)"
+
+[blocks.notebook.properties]
+en = "Properties"
+fr = "Propriétés"
+
+[blocks.notebook.put_the_cursor_on_a_function_or_object_in]
+en = "Put the cursor on a function or object in a code cell to see its documentation."
+fr = "Placez le curseur sur une fonction ou un objet dans une cellule de code pour afficher sa documentation."
+
+[blocks.notebook.python]
+en = "Python"
+fr = "Python"
+
+[blocks.notebook.quote]
+en = "Quote"
+fr = "Citation"
+
+[blocks.notebook.raw]
+en = "Raw"
+fr = "Brut"
+
+[blocks.notebook.raw_cell]
+en = "Raw cell"
+fr = "Cellule brute"
+
+[blocks.notebook.raw_cell_2]
+en = "raw cell"
+fr = "cellule brute"
+
+[blocks.notebook.raw_format]
+en = "Raw format"
+fr = "Format brut"
+
+[blocks.notebook.reconnect_to_it_and_try_again]
+en = "Reconnect to it and try again."
+fr = "S’y reconnecter et réessayer."
+
+[blocks.notebook.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[blocks.notebook.refresh_variables]
+en = "Refresh variables"
+fr = "Actualiser les variables"
+
+[blocks.notebook.reload]
+en = "Reload"
+fr = "Recharger"
+
+[blocks.notebook.reload_it_dropping_your_unsaved_changes_or_keep_yours]
+en = "Reload it (dropping your unsaved changes), or keep yours."
+fr = "Recharger le notebook (en abandonnant les modifications non enregistrées) ou conserver votre version."
+
+[blocks.notebook.reload_name_from_disk]
+en = "Reload “{name}” from disk?"
+fr = "Recharger « {name} » depuis le disque ?"
+
+[blocks.notebook.reload_notebook]
+en = "Reload notebook"
+fr = "Recharger le notebook"
+
+[blocks.notebook.remove]
+en = "Remove"
+fr = "Retirer"
+
+[blocks.notebook.remove_tag_tag]
+en = "Remove tag {tag}"
+fr = "Retirer l’étiquette {tag}"
+
+[blocks.notebook.rename]
+en = "Rename"
+fr = "Renommer"
+
+[blocks.notebook.rename_notebook]
+en = "Rename notebook"
+fr = "Renommer le notebook"
+
+[blocks.notebook.renamed_to_name]
+en = "Renamed to {name}"
+fr = "Nouveau nom : {name}"
+
+[blocks.notebook.resize_output]
+en = "Resize output"
+fr = "Redimensionner la sortie"
+
+[blocks.notebook.rest]
+en = "reST"
+fr = "reST"
+
+[blocks.notebook.restart]
+en = "Restart…"
+fr = "Redémarrer…"
+
+[blocks.notebook.restart_2]
+en = "Restart"
+fr = "Redémarrer"
+
+[blocks.notebook.restart_and_run_all]
+en = "Restart and run all…"
+fr = "Redémarrer et tout exécuter…"
+
+[blocks.notebook.restart_kernel]
+en = "Restart kernel"
+fr = "Redémarrer le noyau"
+
+[blocks.notebook.restart_the_kernel]
+en = "Restart the kernel?"
+fr = "Redémarrer le noyau ?"
+
+[blocks.notebook.restart_the_kernel_and_clear_every_output]
+en = "Restart the kernel and clear every output?"
+fr = "Redémarrer le noyau et effacer toutes les sorties ?"
+
+[blocks.notebook.restart_the_kernel_and_run_every_cell]
+en = "Restart the kernel and run every cell?"
+fr = "Redémarrer le noyau et exécuter toutes les cellules ?"
+
+[blocks.notebook.revert]
+en = "Revert"
+fr = "Restaurer"
+
+[blocks.notebook.revert_name_to_its_checkpoint]
+en = "Revert “{name}” to its checkpoint?"
+fr = "Restaurer « {name} » à partir de son point de sauvegarde ?"
+
+[blocks.notebook.revert_to_checkpoint]
+en = "Revert to checkpoint"
+fr = "Restaurer à partir du point de sauvegarde"
+
+[blocks.notebook.reverted_to_the_checkpoint]
+en = "Reverted to the checkpoint"
+fr = "Restauration effectuée à partir du point de sauvegarde"
+
+[blocks.notebook.right_bracket]
+en = "Right bracket"
+fr = "Crochet fermant"
+
+[blocks.notebook.right_parenthesis]
+en = "Right parenthesis"
+fr = "Parenthèse fermante"
+
+[blocks.notebook.run]
+en = "Run"
+fr = "Exécution"
+
+[blocks.notebook.run_a_cell_that_defines_some]
+en = "Run a cell that defines some."
+fr = "Exécuter une cellule qui définit des variables."
+
+[blocks.notebook.run_a_cell_to_see_its_variables]
+en = "Run a cell to see its variables."
+fr = "Exécuter une cellule pour voir ses variables."
+
+[blocks.notebook.run_above]
+en = "Run above"
+fr = "Exécuter les cellules au-dessus"
+
+[blocks.notebook.run_all]
+en = "Run all"
+fr = "Tout exécuter"
+
+[blocks.notebook.run_below]
+en = "Run below"
+fr = "Exécuter les cellules en dessous"
+
+[blocks.notebook.run_cell]
+en = "Run cell"
+fr = "Exécuter la cellule"
+
+[blocks.notebook.run_notebooks_there]
+en = "run notebooks there"
+fr = "y exécuter des notebooks"
+
+[blocks.notebook.running]
+en = "Running"
+fr = "En cours d’exécution"
+
+[blocks.notebook.save]
+en = "Save"
+fr = "Enregistrer"
+
+[blocks.notebook.save_2]
+en = "Save…"
+fr = "Enregistrer…"
+
+[blocks.notebook.save_image_as]
+en = "Save image as…"
+fr = "Enregistrer l’image sous…"
+
+[blocks.notebook.save_image_as_2]
+en = "Save image as"
+fr = "Enregistrer l’image sous"
+
+[blocks.notebook.save_notebook_as]
+en = "Save Notebook As…"
+fr = "Enregistrer le notebook sous…"
+
+[blocks.notebook.save_notebook_as_2]
+en = "Save notebook as"
+fr = "Enregistrer le notebook sous"
+
+[blocks.notebook.save_pdf_as]
+en = "Save PDF as…"
+fr = "Enregistrer le PDF sous…"
+
+[blocks.notebook.save_pdf_as_2]
+en = "Save PDF as"
+fr = "Enregistrer le PDF sous"
+
+[blocks.notebook.save_s_to_keep_it]
+en = "Save (⌘S) to keep it."
+fr = "Enregistrer (⌘S) pour le conserver."
+
+[blocks.notebook.save_the_changes_to_name_before_closing]
+en = "Save the changes to “{name}” before closing?"
+fr = "Enregistrer les modifications de « {name} » avant de fermer ?"
+
+[blocks.notebook.save_the_pdf]
+en = "Save the PDF"
+fr = "Enregistrer le PDF"
+
+[blocks.notebook.saved_as_name]
+en = "Saved as {name}"
+fr = "Enregistré sous le nom {name}"
+
+[blocks.notebook.saved_the_noun]
+en = "Saved the {noun}"
+fr = "Enregistrement effectué : {noun}"
+
+[blocks.notebook.saving_s_writes_one]
+en = "Saving (⌘S) writes one."
+fr = "L’enregistrement (⌘S) en crée un."
+
+[blocks.notebook.search_outputs_too]
+en = "Search outputs too"
+fr = "Rechercher aussi dans les sorties"
+
+[blocks.notebook.select_a_single_cell_to_edit_its_metadata]
+en = "Select a single cell to edit its metadata."
+fr = "Sélectionner une seule cellule pour modifier ses métadonnées."
+
+[blocks.notebook.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[blocks.notebook.sheet]
+en = "Sheet"
+fr = "Feuille"
+
+[blocks.notebook.sheets]
+en = "Sheets"
+fr = "Feuilles"
+
+[blocks.notebook.show_input]
+en = "Show input"
+fr = "Afficher l’entrée"
+
+[blocks.notebook.show_output]
+en = "Show output"
+fr = "Afficher la sortie"
+
+[blocks.notebook.shut_down]
+en = "Shut down"
+fr = "Arrêter"
+
+[blocks.notebook.size]
+en = "Size"
+fr = "Taille"
+
+[blocks.notebook.start_kernel]
+en = "Start kernel"
+fr = "Démarrer le noyau"
+
+[blocks.notebook.starting]
+en = "Starting…"
+fr = "Démarrage…"
+
+[blocks.notebook.starting_2]
+en = "Starting"
+fr = "Démarrage"
+
+[blocks.notebook.starting_3]
+en = "starting"
+fr = "démarrage"
+
+[blocks.notebook.starts_on_the_first_run]
+en = "Starts on the first run"
+fr = "Démarre à la première exécution"
+
+[blocks.notebook.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[blocks.notebook.svg_image]
+en = "SVG image"
+fr = "Image SVG"
+
+[blocks.notebook.tab]
+en = "Tab"
+fr = "Onglet"
+
+[blocks.notebook.table_of_contents]
+en = "Table of contents"
+fr = "Table des matières"
+
+[blocks.notebook.tag_another]
+en = "tag, another"
+fr = "étiquette, autre"
+
+[blocks.notebook.tags]
+en = "Tags…"
+fr = "Étiquettes…"
+
+[blocks.notebook.tags_2]
+en = "Tags"
+fr = "Étiquettes"
+
+[blocks.notebook.the_checkpoint_from_modified_replaces_the_cells_save_to]
+en = "The checkpoint from {modified} replaces the cells; save to keep it."
+fr = "Le point de sauvegarde du {modified} remplace les cellules ; enregistrer pour conserver cette version."
+
+[blocks.notebook.the_checkpoint_isn_t_text]
+en = "The checkpoint isn't text."
+fr = "Le point de sauvegarde n’est pas au format texte."
+
+[blocks.notebook.the_file_isn_t_text]
+en = "The file isn't text."
+fr = "Le fichier n’est pas au format texte."
+
+[blocks.notebook.the_host]
+en = "The host"
+fr = "L’hôte"
+
+[blocks.notebook.the_kernel_didn_t_start]
+en = "The kernel didn't start"
+fr = "Le noyau n’a pas démarré"
+
+[blocks.notebook.the_kernel_died_again]
+en = "The kernel died again"
+fr = "Le noyau s’est de nouveau arrêté de façon inattendue"
+
+[blocks.notebook.the_kernel_died_and_was_restarted]
+en = "The kernel died and was restarted"
+fr = "Le noyau s’est arrêté de façon inattendue et a redémarré"
+
+[blocks.notebook.the_kernel_exited]
+en = "The kernel exited."
+fr = "Le noyau s’est arrêté."
+
+[blocks.notebook.the_kernel_exited_with_c]
+en = "The kernel exited with {c}."
+fr = "Le noyau s’est arrêté avec le code {c}."
+
+[blocks.notebook.the_kernel_isn_t_running_run_a_cell_first]
+en = "The kernel isn't running: run a cell first."
+fr = "Le noyau n’est pas actif : exécuter d’abord une cellule."
+
+[blocks.notebook.the_notebook_isn_t_loaded]
+en = "the notebook isn't loaded"
+fr = "le notebook n’est pas chargé"
+
+[blocks.notebook.the_text_is_missing]
+en = "the text is missing"
+fr = "le texte est manquant"
+
+[blocks.notebook.this_device_can_t_run_python]
+en = "This device can't run Python"
+fr = "Cet appareil ne peut pas exécuter Python"
+
+[blocks.notebook.title_detail]
+en = "{title}\n{detail}"
+fr = "{title}\n{detail}"
+
+[blocks.notebook.toggle_comment]
+en = "Toggle Comment"
+fr = "Commenter ou décommenter"
+
+[blocks.notebook.toggle_replace]
+en = "Toggle replace"
+fr = "Afficher ou masquer le remplacement"
+
+[blocks.notebook.toggle_replace_f]
+en = "Toggle replace  ⌥⌘F"
+fr = "Afficher ou masquer le remplacement  ⌥⌘F"
+
+[blocks.notebook.turn_into_code]
+en = "Turn into Code"
+fr = "Convertir en code"
+
+[blocks.notebook.turn_into_markdown]
+en = "Turn into Markdown"
+fr = "Convertir en Markdown"
+
+[blocks.notebook.type]
+en = "Type"
+fr = "Type"
+
+[blocks.notebook.undo]
+en = "Undo"
+fr = "Annuler"
+
+[blocks.notebook.unknown_image_format]
+en = "unknown image format"
+fr = "format d’image inconnu"
+
+[blocks.notebook.unsaved_changes]
+en = "Unsaved changes"
+fr = "Modifications non enregistrées"
+
+[blocks.notebook.unsaved_changes_s]
+en = "Unsaved changes  ⌘S"
+fr = "Modifications non enregistrées  ⌘S"
+
+[blocks.notebook.url_wasn_t_served]
+en = "{url} wasn't served"
+fr = "{url} n’a pas été servie"
+
+[blocks.notebook.use]
+en = "Use"
+fr = "Utiliser"
+
+[blocks.notebook.use_automatic]
+en = "Use automatic"
+fr = "Utiliser le mode automatique"
+
+[blocks.notebook.value]
+en = "Value"
+fr = "Valeur"
+
+[blocks.notebook.variables]
+en = "Variables"
+fr = "Variables"
+
+[blocks.notebook.w_h_px]
+en = "{w} × {h} px"
+fr = "{w} × {h} px"
+
+[blocks.notebook.webp_image]
+en = "WebP image"
+fr = "Image WebP"
+
+[blocks.notebook.widgets_need_ipython_s_widget_comms]
+en = "Widgets need IPython's widget comms"
+fr = "Les widgets nécessitent les canaux de communication d’IPython"
+
+[blocks.notebook.widgets_need_ipython_s_widget_comms_showing_text]
+en = "Widgets need IPython's widget comms; showing text"
+fr = "Les widgets nécessitent les canaux de communication d’IPython ; affichage en texte"
+
+[blocks.notebook.your_changes_are_lost_if_you_don_t_save]
+en = "Your changes are lost if you don't save them."
+fr = "Vos modifications seront perdues si vous ne les enregistrez pas."
+
+[blocks.notebook.your_unsaved_changes_are_lost]
+en = "Your unsaved changes are lost."
+fr = "Vos modifications non enregistrées seront perdues."
+
+[blocks.notebook.z]
+en = "⌘Z"
+fr = "⌘Z"
+
+[blocks.notebook.z_2]
+en = "⇧⌘Z"
+fr = "⇧⌘Z"
+
+[blocks.park.all_done]
+en = "All done"
+fr = "Tout est terminé"
+
+[blocks.park.asks_you_a_question]
+en = "asks you a question"
+fr = "vous pose une question"
+
+[blocks.park.back_to_the_terminal_esc]
+en = "Back to the terminal  Esc"
+fr = "Revenir au terminal  Esc"
+
+[blocks.park.block_n_cannot_move_to_session_n]
+en = "block {pane} runs on another host than session {space}"
+
+[blocks.park.block_n_has_its_tab_to_itself]
+en = "block {pane} has its tab to itself and parks only with it"
+
+[blocks.park.block_n_is_already_parked]
+en = "block {pane} is parked already"
+
+[blocks.park.block_n_is_not_parked]
+en = "block {pane} is not parked"
+
+[blocks.park.call_count]
+en = "{count, plural, one {# call} other {# calls}}"
+fr = "{count, plural, one {# appel} many {# d’appels} other {# appels}}"
+
+[blocks.park.card]
+en = "card"
+fr = "carte"
+
+[blocks.park.close_pane]
+en = "close pane"
+fr = "fermer le volet"
+
+[blocks.park.column]
+en = "column"
+fr = "colonne"
+
+[blocks.park.ctx]
+en = "ctx"
+fr = "ctx"
+
+[blocks.park.deal_into_this_tab]
+en = "deal into this tab"
+fr = "placer dans cet onglet"
+
+[blocks.park.exited_status]
+en = "exited {status}"
+fr = "terminé avec le code {status}"
+
+[blocks.park.failed_status]
+en = "failed · {status}"
+fr = "échec · {status}"
+
+[blocks.park.finished_not_seen_yet]
+en = "finished · not seen yet"
+fr = "terminé · pas encore consulté"
+
+[blocks.park.h_h_m_m]
+en = "{h}h {m}m"
+fr = "{h} h {m} min"
+
+[blocks.park.idle_last_said]
+en = "idle · last said"
+fr = "inactif · dernier message"
+
+[blocks.park.left_out]
+en = "+{left_out}"
+fr = "+{left_out}"
+
+[blocks.park.left_out_more_parked_panes]
+en = "{left_out} more parked panes"
+fr = "{left_out} volets mis de côté en plus"
+
+[blocks.park.m_m_s_s]
+en = "{m}m {s}s"
+fr = "{m} min {s} s"
+
+[blocks.park.needs_you_to_sign_in]
+en = "needs you to sign in"
+fr = "Vous devez vous connecter"
+
+[blocks.park.needs_your_approval]
+en = "needs your approval"
+fr = "Votre approbation est requise"
+
+[blocks.park.no_block_n_in_a_tab]
+en = "no tab of this window holds block {pane}"
+
+[blocks.park.no_pane_has_focus]
+en = "no pane has focus"
+fr = "Aucun volet n’est actif"
+
+[blocks.park.no_session_n]
+en = "this window has no session {space}"
+
+[blocks.park.nothing_is_parked]
+en = "nothing is parked"
+fr = "Aucun volet mis de côté"
+
+[blocks.park.p]
+en = "{p}%"
+fr = "{p} %"
+
+[blocks.park.park]
+en = "Park"
+fr = "Mettre de côté"
+
+[blocks.park.park_at_percent_past_100]
+en = "park at {percent}: past 100"
+fr = "Mise de côté à {percent} : valeur supérieure à 100"
+
+[blocks.park.park_size_percent_outside_50_to_200]
+en = "park size {percent}: outside 50 to 200"
+fr = "Taille du volet mis de côté : {percent}, hors de la plage de 50 à 200"
+
+[blocks.park.parked_panes]
+en = "Parked panes"
+fr = "Volets mis de côté"
+
+[blocks.park.percent]
+en = "{percent}%"
+fr = "{percent} %"
+
+[blocks.park.put_away]
+en = "put away"
+fr = "Ranger"
+
+[blocks.park.rang_the_bell]
+en = "rang the bell"
+fr = "A émis un signal sonore"
+
+[blocks.park.s_s]
+en = "{s}s"
+fr = "{s} s"
+
+[blocks.park.the_hand_has_no_card_n]
+en = "the hand has no card {n}"
+fr = "La main ne contient pas de carte {n}"
+
+[blocks.park.title_how]
+en = "{title} · {how}"
+fr = "{title} · {how}"
+
+[blocks.park.waiting_for_you]
+en = "waiting for you"
+fr = "Attend votre intervention"
+
+[blocks.workplane.the_plane_has_no_sheet]
+en = "the plane has no sheet {nth}"
+fr = "le plan n’a pas de feuille {nth}"
+
+[blocks.workplane.the_window_shows_no_workplane]
+en = "the window shows no Workplane"
+fr = "la fenêtre n’affiche aucun Workplane"
+
+[blocks.pip.a_picture_in_picture_is_1_2]
+en = "a picture in picture is #1, #2, …"
+fr = "Un bloc en incrustation porte le numéro #1, #2, …"
+
+[blocks.pip.behind]
+en = "+{behind}"
+fr = "+{behind}"
+
+[blocks.pip.dock]
+en = "Dock"
+fr = "Ancrer"
+
+[blocks.pip.corner]
+en = "Corner"
+fr = "Coin"
+
+[blocks.pip.count_plural_one_picture_in_picture_other_pictures_in]
+en = "{count, plural, one {# picture in picture} other {# pictures in picture}}, {corner}"
+fr = "{count, plural, one {# bloc en incrustation} many {# de blocs en incrustation} other {# blocs en incrustation}}, {corner}"
+
+[blocks.pip.dock_bottom]
+en = "Dock bottom"
+fr = "Ancrer en bas"
+
+[blocks.pip.dock_left]
+en = "Dock left"
+fr = "Ancrer à gauche"
+
+[blocks.pip.dock_right]
+en = "Dock right"
+fr = "Ancrer à droite"
+
+[blocks.pip.dock_top]
+en = "Dock top"
+fr = "Ancrer en haut"
+
+[blocks.pip.focus]
+en = "Focus"
+fr = "Activer"
+
+[blocks.pip.no_block_to_float_over]
+en = "No block to float over"
+fr = "Aucun bloc à survoler"
+
+[blocks.pip.no_picture_in_picture_is_held]
+en = "no picture in picture is held"
+fr = "Aucun bloc en incrustation sélectionné"
+
+[blocks.pip.no_picture_in_picture_to_act_on]
+en = "no picture in picture to act on"
+fr = "Aucun bloc en incrustation sur lequel agir"
+
+[blocks.pip.open_a_tab_first_t]
+en = "Open a tab first (⌘T)"
+fr = "Ouvrir d’abord un onglet (⌘T)"
+
+[blocks.pip.picture_in_picture]
+en = "picture in picture"
+fr = "Incrustation"
+
+[blocks.pip.picture_in_picture_needs_a_second_block]
+en = "Picture in picture needs a second block"
+fr = "L’incrustation nécessite un second bloc"
+
+[blocks.pip.resize_picture_in_picture]
+en = "Resize picture in picture"
+fr = "Redimensionner le bloc en incrustation"
+
+[blocks.pip.resize_picture_in_picture_height]
+en = "Resize picture in picture height"
+fr = "Ajuster la hauteur du bloc en incrustation"
+
+[blocks.pip.resize_picture_in_picture_width]
+en = "Resize picture in picture width"
+fr = "Ajuster la largeur du bloc en incrustation"
+
+[blocks.pip.return_to_split]
+en = "Return to split"
+fr = "Revenir à la vue fractionnée"
+
+[blocks.pip.show_all]
+en = "Show all"
+fr = "Tout afficher"
+
+[blocks.pip.show_all_label]
+en = "Show all · {label}"
+fr = "Tout afficher · {label}"
+
+[blocks.pip.show_name]
+en = "Show {name}"
+fr = "Afficher {name}"
+
+[blocks.pip.show_name_shortcut]
+en = "Show {name}  {shortcut}"
+fr = "Afficher {name}  {shortcut}"
+
+[blocks.pip.split_first_d_then_p_floats_a_block_over]
+en = "Split first (⌘D), then ⌃⌘P floats a block over the other"
+fr = "Fractionner d’abord la vue (⌘D), puis superposer un bloc à l’autre (⌃⌘P)"
+
+[blocks.pip.that_picture_in_picture_is_not_shown]
+en = "that picture in picture is not shown"
+fr = "Ce bloc en incrustation n’est pas affiché"
+
+[blocks.pip.the_focused_block_cannot_float_it_needs_a_second]
+en = "the focused block cannot float (it needs a second block)"
+fr = "Impossible d’incruster le bloc actif sans second bloc"
+
+[blocks.pip.size_not_floating]
+en = "size not applied: block is not floating"
+fr = "taille non appliquée : le bloc n’est pas incrusté"
+
+[blocks.pip.size_no_layout]
+en = "size not applied: the window has not laid out yet"
+fr = "taille non appliquée : la mise en page de la fenêtre n’est pas encore prête"
+
+[blocks.pip.size_no_cell]
+en = "size not applied: no terminal has measured its cell yet"
+fr = "taille non appliquée : aucun terminal n’a encore mesuré sa cellule"
+
+[blocks.pip.float_needs_tiled_block]
+en = "picture in picture needs another tiled block on the same host"
+fr = "l’incrustation nécessite un autre bloc disposé en mosaïque sur le même hôte"
+
+[blocks.pip.dock_needs_floating_block_and_leaf]
+en = "block is not floating, or target is not a leaf of its tab"
+fr = "le bloc n’est pas incrusté ou la cible n’est pas un bloc terminal de son onglet"

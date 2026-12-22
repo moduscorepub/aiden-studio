@@ -1,0 +1,15 @@
+/* The select's own sheet (`RetainedComponent::SHEET`,
+   `data-component="select"`). The shared `.sel-btn` chip recipe, its
+   `.sel-btn .v` value, the `.sel-ic` icon slot and the detached options menu
+   (`.pop.sel-menu`, reparented to the body) stay in controls.css for every
+   caller of the classes; this host exports the trigger's icon and value as
+   `::part()` points an app restyles without reaching into the subtree. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(value) {
+	flex: 1;
+	min-width: 0;
+}

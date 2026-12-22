@@ -1,0 +1,240 @@
+/* The Clock widget's card (view/widgets/cards/clock.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-clock-*`.
+
+   .wgc-clock-hero    the time (seconds dimmer) · the zone stacked right
+   .wgc-clock-cal     the month: heading with ‹ • ›, an 8-column grid
+                      (week number + Mo…Su), today an accent disc
+   .wgc-clock-forms   ISO 8601 · UTC · Unix rows, a click copies
+   .wgc-clock-foot    day of the year, or what a click copied */
+
+.wgc[data-widget='clock'] {
+	.wgc-clock-hero {
+		align-items: flex-end;
+		gap: 12px;
+		padding-bottom: 18px;
+	}
+	.wgc-clock-time {
+		display: flex;
+		flex: none;
+		align-items: baseline;
+	}
+	.wgc-num {
+		font-size: 28px;
+		line-height: 32px;
+	}
+	/* The time and the zone's last line end at their baselines, so the
+	   hero's flex-end sets them on one line (its padding then counts from
+	   the baseline). */
+	.wgc-num,
+	.wgc-clock-sec,
+	.wgc-clock-name {
+		text-box: trim-end cap alphabetic;
+	}
+	.wgc-clock-sec {
+		font: 500 16px/20px var(--sans);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.02em;
+		color: var(--t3);
+	}
+	.wgc-clock-zone {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: flex-end;
+		min-width: 0;
+	}
+	.wgc-clock-off {
+		font: 500 11.5px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--t2);
+	}
+	.wgc-clock-name {
+		max-width: 100%;
+		overflow: hidden;
+		font-size: 11.5px;
+		line-height: 16px;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+
+	.wgc-clock-cal {
+		padding: 6px 10px 10px;
+		.wgc-sh {
+			align-items: center;
+			margin: 0 0 4px 2px;
+		}
+		.wgc-tools {
+			margin-right: -2px;
+		}
+	}
+	.wgc-clock-month {
+		font-size: 12px;
+		font-weight: 550;
+		letter-spacing: -0.006em;
+		color: var(--t1);
+	}
+	/* On this month there is nowhere to come back to. */
+	.wgc-clock-here {
+		color: var(--t4);
+		pointer-events: none;
+		.wgc-clock-dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 999px;
+			background: currentColor;
+		}
+		&.away {
+			color: var(--accent-ink, var(--accent-ink));
+			pointer-events: auto;
+		}
+	}
+	.wgc-clock-grid {
+		display: grid;
+		grid-template-columns: 22px repeat(7, 1fr);
+		row-gap: 2px;
+		align-items: center;
+		justify-items: center;
+	}
+	.wgc-clock-wd {
+		height: 20px;
+		font-size: 11px;
+		line-height: 20px;
+		font-weight: 500;
+		color: var(--t3);
+	}
+	.wgc-clock-wk {
+		justify-self: start;
+		width: 22px;
+		height: 24px;
+		font: 10.5px/24px var(--sans);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		color: var(--t4);
+		&.wgc-clock-wd {
+			height: 20px;
+		}
+	}
+	.wgc-clock-day {
+		width: 30px;
+		height: 24px;
+		padding: 0;
+		border: 0;
+		border-radius: 6px;
+		font: 11.5px/24px var(--sans);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		color: var(--t1);
+		background: transparent;
+		transition: background-color 0.12s var(--ease);
+		&.weekend {
+			color: var(--t3);
+		}
+		&.out {
+			color: var(--t4);
+		}
+		&:hover {
+			background: var(--fill-2);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		&.today {
+			font-weight: 550;
+			color: white;
+			background: var(--accent-fill);
+			&:hover {
+				background: var(--accent-fill-hover);
+			}
+		}
+		&.today.out {
+			color: var(--accent-ink, var(--accent-ink));
+			background: var(--accent-tint);
+		}
+	}
+
+	.wgc-clock-forms {
+		padding: 4px 6px;
+	}
+	.wgc-clock-row {
+		align-items: center;
+		gap: 6px;
+		padding: 0 6px;
+		border-radius: 6px;
+		cursor: default;
+		.wgc-k {
+			flex: none;
+			width: 56px;
+		}
+		.wgc-v {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			text-align: right;
+			text-overflow: ellipsis;
+		}
+		&:hover {
+			background: var(--fill-2);
+			.wgc-clock-cp {
+				opacity: 1;
+			}
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	.wgc-clock-cp {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+		opacity: 0;
+		transition: opacity 0.12s var(--ease);
+		svg {
+			width: 12px;
+			height: 12px;
+		}
+	}
+
+	.wgc-clock-foot {
+		gap: 6px;
+		min-width: 0;
+	}
+	.wgc-clock-ok {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		color: var(--ok-ink);
+		svg {
+			width: 12px;
+			height: 12px;
+		}
+	}
+	.wgc-clock-note {
+		flex: none;
+		white-space: nowrap;
+		color: var(--t3);
+		&.copied {
+			color: var(--t2);
+		}
+	}
+	.wgc-clock-copied {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	/* Last, so it outranks the parts' own `display`. */
+	[hidden] {
+		display: none;
+	}
+}

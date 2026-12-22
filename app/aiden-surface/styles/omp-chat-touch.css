@@ -1,0 +1,579 @@
+/* The omp transcript under a finger (Aiden's phone shell, html.tn-phone): rows and
+   bars a thumb can hit, no hover-only chrome, the hold menu a long press opens
+   (hold.rs) and the full-screen code page (page.rs). The desktop never matches. */
+
+@scope (html.tn-phone) {
+	html.tn-phone {
+		/* a long press on a chat's transcript (a chat-styled `main`, view.rs `Chat::class`) opens
+		   the hold menu, not a word selection: its Select text… shows the turn's text to select (the
+		   kinds' own `user-select: text`, a markdown text's or a code block's, gives way here). Other
+		   programs' views (plugin blocks, lenses) select as in the wider layout. */
+		.sf-main:where(.sf-chat-reader, .sf-chat-spine, .sf-chat-console),
+		.sf-main:where(.sf-chat-reader, .sf-chat-spine, .sf-chat-console) :where(*) {
+			user-select: none;
+			-webkit-user-select: none;
+		}
+
+		/* a status segment's spinner (omp's working segment in the folded dock) keeps its own room:
+		   its braille frames never touch the elapsed time after it */
+		.sf-seg-k > .sf-spinner + .sf-elapsed {
+			margin-left: 4px;
+		}
+		/* whole-pixel frames: at a fractional line height a step of the strip shows a sliver of the
+		   frame beside it */
+		.sf-seg-k .sf-spin {
+			height: 16px;
+			.strip > span {
+				height: 16px;
+				line-height: 16px;
+			}
+		}
+
+		/* tool rows, the work fold's head and the show-all bars: 44pt to hit, the
+		   details in them (time, cost, counts) at their size */
+		.sf-main .sf-tool > .sf-tool-head,
+		.sf-chat-reader .sf-tool > .sf-tool-head,
+		.sf-main .sf-work-head {
+			min-height: var(--tp-row);
+		}
+		/* a card's More only while it clamps: `display` here would bring back the empty one
+		   omp-tools.css hides under every other card */
+		.sf-main :is(.sf-ansi-more, .sf-code-more, :where(.sf-tool.clamped) > .sf-tool-more) {
+			display: flex;
+			width: 100%;
+			height: 40px;
+			margin: 2px 0 0;
+			padding: 0 10px;
+			border-radius: 8px;
+		}
+		.sf-main .sf-ansi-more.tail {
+			margin: 0 0 2px;
+		}
+		/* what a long press opens the hold menu for (hold.rs) presses in under the finger: a reply,
+		   a tool card, a markdown text's code block; command blocks keep the host's menu */
+		.sf-main :is([data-chat-part='reply'], .sf-tool, .sf-md .md .code) {
+			-aiden-hold: var(--tp-hold-wide, 0.97);
+		}
+		/* a prompt is its bubble, as in Messages: the row beside it takes no touch, and the bubble
+		   alone presses in */
+		.sf-main [data-chat-part='prompt'] {
+			-aiden-hold: auto;
+			pointer-events: none;
+			> .sf-card-body {
+				-aiden-hold: var(--tp-hold-wide, 0.97);
+				pointer-events: auto;
+			}
+		}
+		/* a command block's hold is the host's menu: its reply stays put */
+		.sf-main .sf-block {
+			-aiden-hold: none;
+		}
+		/* no hover, so no hover actions: the hold menu carries them */
+		.sf-main :is(.sf-tool-copy, .sf-tool-acts) {
+			display: none;
+		}
+
+		/* Markdown's code and figure actions (Copy, Run, Clear; Source, Copy,
+		   Open) and a clamped card's More: 36pt targets, the head growing with
+		   them; labels stay their size */
+		.sf-md .md :is(.code-head, .code-out-foot, .mfig-head) {
+			min-height: 44px;
+		}
+		/* A fence mounted before the phone layout took over has no .head-shown. */
+		.sf-chat-console .sf-md .md .code-head > .code-copy {
+			opacity: 1;
+		}
+		.sf-md .md :is(.code-head > .btn, .code-out-clear, .mfig-head > .btn) {
+			min-width: 36px;
+			min-height: 36px;
+			padding: 0 12px;
+		}
+		/* a drawing's tools float over it on hover (content.css): a tap opens its viewer instead, which
+		   has them all */
+		.sf-md .md .mfig:is([data-m], .sfig):not(.source, :has(> .failed)) > .mfig-head {
+			display: none;
+		}
+		.sf-card.clamped > .sf-more {
+			height: 36px;
+			margin: 0 0 4px 24px;
+			padding: 0 12px;
+		}
+		/* a tool find opened says so */
+		.sf-main .sf-tool.sf-found-open > .sf-tool-head::after {
+			content: 'unfolded';
+			flex: none;
+			font: 500 11px/1 var(--sans);
+			color: var(--accent-ink, var(--accent-ink));
+		}
+
+		/* error recovery: flat 32px chips on 44px targets (Retry, Copy error, Switch model) */
+		[data-role='omp.error.actions'] {
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-left: 0;
+			font: 500 13px/1 var(--sans);
+		}
+		[data-role='omp.error.action'] {
+			height: 32px;
+			margin: 6px 0;
+			padding: 0 12px;
+			border-radius: var(--ctl-r-touch);
+			background-color: var(--fill-2);
+			box-shadow: none;
+			font-size: 14px;
+			&:active {
+				background-color: var(--fill-4);
+			}
+			.sf-kbd {
+				display: none;
+			}
+		}
+
+		/* rewind's Rewind here: the one solid primary, flat over the reader's accent gradient */
+		.sf-row[data-role='omp.rewind.bar'] .sf-row.sf-rw-primary.sf-act {
+			border-radius: var(--ctl-r-touch);
+			color: #fff;
+			background-color: var(--accent-fill);
+			background-image: none;
+			box-shadow: none;
+			.sf-text,
+			.ico {
+				color: #fff;
+			}
+		}
+
+		/* find docks over the keyboard in the composer's place */
+		#panel.ph-finding .sf-dock {
+			visibility: hidden;
+		}
+
+		/* ---------- the hold menu: the held turn or card lifted over the blurred chat */
+		.sf-hold {
+			position: absolute;
+			inset: 0;
+			pointer-events: auto;
+			animation: sfHoldIn 0.2s var(--out);
+			&.leaving {
+				opacity: 0;
+				transition: opacity 0.14s;
+			}
+		}
+		.sf-hold-scrim {
+			position: absolute;
+			inset: 0;
+			background: var(--modal-dim, rgb(0 0 0 / 30%));
+			backdrop-filter: blur(8px);
+		}
+		.sf-hold-card {
+			position: absolute;
+			left: 16px;
+			right: 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			animation: sfHoldLift 0.5s spring(0.4s, 0.3);
+		}
+		.sf-hold-head {
+			flex: none;
+			align-self: flex-end;
+			font: 400 12px/16px var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+		/* the held text whole: it gives way to the head and menu (the card's max-height, hold.rs)
+		   and scrolls */
+		.sf-hold-lift {
+			flex: 0 1 auto;
+			min-height: 0;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			padding: 10px 16px;
+			border-radius: 20px;
+			font: 400 15px/22px var(--sans);
+			color: var(--t1);
+			background: var(--bg-4);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 18px 50px -12px rgb(0 0 0 / 45%);
+			white-space: pre-wrap;
+			transform: scale(1.015);
+			.sf-hold-b + .sf-hold-b {
+				margin-top: 10px;
+			}
+			.sf-hold-b.item + .sf-hold-b.item {
+				margin-top: 4px;
+			}
+			.sf-hold-b.head {
+				font-weight: 550;
+			}
+			.sf-hold-b.code {
+				padding: 8px 10px;
+				border-radius: 10px;
+				background: var(--bg-4, var(--fill-2));
+				font: 400 13px/19px var(--mono);
+			}
+			&.user {
+				align-self: flex-end;
+				max-width: 88%;
+				background: var(--fill-3);
+			}
+			&.mono {
+				font: 400 13px/19px var(--mono);
+			}
+		}
+		.sf-hold-menu {
+			flex: none;
+			align-self: flex-end;
+			width: min(100%, 300px);
+			overflow: hidden;
+			border-radius: 14px;
+			background: var(--modal-fill);
+			backdrop-filter: var(--modal-filter);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 18px 50px -12px rgb(0 0 0 / 40%);
+			transform-origin: top right;
+			animation: sfHoldMenu 0.5s var(--out);
+		}
+		.sf-hold-row {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			width: 100%;
+			height: 46px;
+			padding: 0 16px;
+			border: 0;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			font: 400 var(--tp-text) / 1 var(--sans);
+			color: var(--t1);
+			text-align: left;
+			.ico {
+				flex: none;
+				width: 18px;
+				height: 18px;
+				color: var(--t2);
+			}
+			.sf-hold-label {
+				flex: 1;
+				min-width: 0;
+			}
+			.sf-hold-value {
+				flex: none;
+				font: 400 var(--tp-meta) / 1 var(--sans);
+				color: var(--t3);
+			}
+			&:last-child {
+				box-shadow: none;
+			}
+		}
+		/* the turn's usage, the size the desktop's hover line is */
+		.sf-hold-foot {
+			padding: 10px 16px 12px;
+			box-shadow: inset 0 1px 0 var(--l1);
+			font: 400 12px/17px var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+		/* Select text…: the turn's text to select, in place of the menu */
+		.sf-hold-text {
+			max-height: 52vh;
+			overflow-y: auto;
+			padding: 12px 16px;
+			border-radius: 14px;
+			background: var(--modal-fill);
+			backdrop-filter: var(--modal-filter);
+			box-shadow: 0 0 0 0.5px var(--pop-edge);
+			font: 400 15px/22px var(--sans);
+			color: var(--t1);
+			white-space: pre-wrap;
+			user-select: text;
+			-webkit-user-select: text;
+		}
+
+		/* ---------- the full-screen code / diff / output page (‹ Chat in the top bar) */
+		.sf-page {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			pointer-events: auto;
+			background: var(--bg-3, var(--bg-2));
+			animation: sfPageIn 0.5s var(--out);
+		}
+		.sf-page-head {
+			flex: none;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			min-height: 56px;
+			padding: 6px 12px 6px 16px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		.sf-page-titles {
+			flex: 1;
+			min-width: 0;
+		}
+		.sf-page-title {
+			overflow: hidden;
+			font: 400 14px/20px var(--sans);
+			color: var(--t1);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			.dim {
+				color: var(--t3);
+			}
+		}
+		.sf-page-sub {
+			font: 400 12px/16px var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+			.add {
+				color: var(--ok-ink);
+			}
+			.del {
+				color: var(--bad-ink);
+			}
+		}
+		.sf-page-wrap {
+			flex: none;
+			height: 32px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			font: 500 14px/1 var(--sans);
+			color: var(--t2);
+			background-color: var(--fill-2);
+			&.on {
+				color: var(--accent-ink, var(--accent-ink));
+				background-color: var(--accent-tint);
+			}
+		}
+		.sf-page-body {
+			flex: 1;
+			min-height: 0;
+			overflow: auto;
+			padding: 8px 0 96px;
+			font: 400 13px/20px var(--tv-font, var(--mono));
+			user-select: text;
+			-webkit-user-select: text;
+		}
+		.sf-pl {
+			display: flex;
+			min-height: 20px;
+			white-space: pre;
+			&.add {
+				background: var(--ok-tint);
+			}
+			&.del {
+				background: var(--bad-tint);
+			}
+			&.hit .sf-pl-t {
+				background: var(--accent-tint-strong);
+			}
+		}
+		.sf-pl-g {
+			flex: none;
+			width: 44px;
+			padding-right: 10px;
+			text-align: right;
+			color: var(--t4, var(--t3));
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		.sf-pl-m {
+			flex: none;
+			width: 14px;
+			color: var(--t3);
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		.sf-pl-t {
+			flex: 1;
+			min-width: 0;
+			padding-right: 16px;
+			color: var(--t1);
+		}
+		.sf-page-body.wrap .sf-pl {
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+		.sf-pl.gap {
+			align-items: center;
+			gap: 12px;
+			min-height: var(--tp-row, 44px);
+			margin: 6px 12px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: 10px;
+			background: var(--fill-2);
+			font: 400 12px/1 var(--sans);
+			color: var(--t3);
+			text-align: left;
+			white-space: nowrap;
+			.sf-pl-l {
+				flex: 1;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.sf-pl-x {
+				flex: none;
+				font: 500 13px/1 var(--sans);
+				color: var(--accent-ink, var(--accent-ink));
+			}
+			&.off .sf-pl-x {
+				color: var(--t3);
+			}
+		}
+		/* a run of unchanged lines opening in place */
+		.sf-pl.more {
+			animation: sfPageMore 0.4s var(--out);
+		}
+		.sf-pl.cur .sf-pl-t {
+			background: var(--accent-ring);
+		}
+		.sf-page-bar.sf-off {
+			display: none;
+		}
+		/* Find: a field over the keyboard in the bar's place */
+		.sf-page-find {
+			position: absolute;
+			left: 12px;
+			right: 12px;
+			bottom: calc(var(--tn-home, 0px) + 10px);
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			height: 48px;
+			padding: 0 4px 0 6px;
+			border-radius: 22px;
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 18px 50px -12px rgb(0 0 0 / 40%);
+			animation: sfHoldIn 0.2s var(--out);
+		}
+		.sf-page-q {
+			flex: 1;
+			min-width: 0;
+			height: 36px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			/* 16px: iOS never zooms into the field */
+			font: 400 16px/1 var(--sans);
+			color: var(--t1);
+			outline: none;
+		}
+		.sf-page-count {
+			flex: none;
+			min-width: 44px;
+			padding: 0 4px;
+			font: 400 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+			text-align: center;
+		}
+		.sf-page-step,
+		.sf-page-done {
+			flex: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 44px;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			background: none;
+			color: var(--t2);
+		}
+		.sf-page-step {
+			width: 40px;
+			.ico {
+				width: 16px;
+				height: 16px;
+			}
+		}
+		.sf-page-done {
+			padding: 0 12px;
+			font: 600 15px/1 var(--sans);
+			color: var(--accent-ink, var(--accent-ink));
+			-aiden-vibrancy: none;
+		}
+		.sf-page-bar {
+			position: absolute;
+			left: 12px;
+			right: 12px;
+			bottom: calc(var(--tn-home, 0px) + 10px);
+			display: flex;
+			gap: 8px;
+			padding: 6px;
+			border-radius: 22px;
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 18px 50px -12px rgb(0 0 0 / 40%);
+		}
+		.sf-page-btn {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			height: var(--tp-ctl);
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			font: 500 14px/1 var(--sans);
+			color: var(--t1);
+			background-color: var(--fill-2);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+			&.primary {
+				font-weight: 600;
+				color: #fff;
+				background-color: var(--accent-fill);
+			}
+			&.sf-hidden {
+				display: none;
+			}
+		}
+	}
+}
+
+@keyframes sfHoldIn {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes sfHoldLift {
+	from {
+		/* from the depth the press left the held node at */
+		transform: scale(0.97);
+	}
+}
+
+@keyframes sfHoldMenu {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+}
+
+@keyframes sfPageIn {
+	from {
+		opacity: 0;
+		transform: translateX(24px);
+	}
+}
+
+@keyframes sfPageMore {
+	from {
+		opacity: 0;
+	}
+}

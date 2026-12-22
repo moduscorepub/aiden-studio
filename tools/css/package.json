@@ -1,0 +1,10 @@
+{
+  "name": "aiden-css-tools",
+  "private": true,
+  "type": "module",
+  "description": "Stylesheet maintenance: nest.ts rewrites flat sheets into CSS Nesting form, proven cascade-equal by lib/css/examples/equiv.rs.",
+  "devDependencies": {
+    "postcss": "^8.5.6",
+    "postcss-selector-parser": "^7.1.0"
+  }
+}

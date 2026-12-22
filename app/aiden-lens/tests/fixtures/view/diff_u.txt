@@ -1,0 +1,9 @@
+--- old.txt	2026-09-30 00:53:55
++++ new.txt	2026-09-30 00:53:55
+@@ -1,4 +1,5 @@
+ alpha
+-beta
++BETA
+ gamma
+ delta
++epsilon

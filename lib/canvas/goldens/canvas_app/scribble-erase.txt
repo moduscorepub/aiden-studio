@@ -1,0 +1,69 @@
+# Scratch-out: with the pen, a tight back-and-forth scribble over ink
+# erases the ink it covers and itself in one undo step; the doomed ink
+# fades while the scribble is drawn. A scribble over empty canvas, and
+# handwriting over ink, stay ink. Run with --theme both.
+size 1280 800
+seed empty
+run tool_draw
+# A "word" and a line under it.
+pen down 200 220 pressure 0.25
+pen move 240 180 steps 6
+pen move 270 250 pressure 0.35 steps 8
+pen move 310 180 pressure 0.2 steps 8
+pen move 340 250 pressure 0.35 steps 8
+pen move 380 190 pressure 0.2 steps 8
+pen move 420 240 pressure 0.3 steps 8
+pen move 470 200 pressure 0.2 steps 8
+pen up
+pen down 200 300 pressure 0.25
+pen move 480 310 steps 30
+pen up
+# Handwriting over the line ("w"): stays ink, erases nothing.
+pen down 300 275 pressure 0.25
+pen move 320 340 steps 8
+pen move 340 290 steps 8
+pen move 360 340 steps 8
+pen move 380 275 steps 8
+pen up
+# Scratching the word out, still drawing: the word fades.
+pen down 190 170 pressure 0.3
+pen move 210 260 steps 6
+pen move 230 170 steps 6
+pen move 250 260 steps 6
+pen move 270 170 steps 6
+pen move 290 260 steps 6
+pen move 310 170 steps 6
+pen move 330 260 steps 6
+pen move 350 170 steps 6
+pen move 370 260 steps 6
+pen move 390 170 steps 6
+pen move 410 260 steps 6
+pen move 430 170 steps 6
+pen move 450 260 steps 6
+pen move 470 170 steps 6
+pen move 490 250 steps 6
+wait 50
+shot scribble-erase-live
+# Lifted: the word and the scribble are gone, the line stays.
+pen up
+wait 50
+shot scribble-erase
+# The same scribble over empty canvas stays ink.
+pen down 690 470 pressure 0.3
+pen move 710 560 steps 6
+pen move 730 470 steps 6
+pen move 750 560 steps 6
+pen move 770 470 steps 6
+pen move 790 560 steps 6
+pen move 810 470 steps 6
+pen move 830 560 steps 6
+pen move 850 470 steps 6
+pen move 870 560 steps 6
+pen up
+wait 50
+shot scribble-empty
+# One undo step brings the word back (after undoing the empty scribble).
+run undo
+run undo
+wait 100
+shot scribble-undone

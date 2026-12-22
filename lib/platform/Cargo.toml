@@ -1,0 +1,226 @@
+[package]
+name = "aiden-platform"
+description = "Host for Aiden: macOS window (integrated traffic lights, CAMetalLayer view, display link), Win32 window, Wayland toplevels or X11 windows, or a web canvas; input, IME, cursors, clipboard."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Observe and expose the system Reduce Transparency preference.
+reduce-transparency = []
+# Native web views (`Host::create_webview`, `Event::WebView`). `serde_json` is
+# what macOS speaks to a `WPEAgentHost` process in (`webengine::agent`).
+webview = [
+	"dep:objc2-io-surface",
+	"dep:objc2-web-kit",
+	"dep:serde_json",
+	"dep:webview2-com",
+	"dep:xkbcommon-dl",
+]
+# Driving web views' pages (`Host::webview_call`, `WebCall`).
+webview-drive = ["webview", "dep:getrandom", "dep:serde_json"]
+# The camera (`camera`).
+camera = ["dep:objc2-av-foundation", "dep:objc2-core-media", "dep:objc2-core-video"]
+# The system's secret store and safe storage (`secrets`).
+secrets = [
+	"dep:aes-gcm",
+	"dep:getrandom",
+	"dep:objc2-security",
+]
+# The system's spell checker (`spelling`).
+spelling = []
+# The share sheet and share menus (`Host::share`, `MenuItem::Share`).
+share = ["dep:windows-collections"]
+# System notifications (`Host::notify`, `Event::NotificationClicked`) and push
+# (`Host::register_push`; iOS keeps the push keys in the keychain, and opens
+# a pushed `clear` before acting on it).
+notifications = [
+	"dep:aes-gcm",
+	"dep:objc2-security",
+	"dep:objc2-user-notifications",
+	"dep:serde_json",
+]
+# Sound streamed out and what the computer plays recorded (`audio`): Apple's
+# AudioQueue and ScreenCaptureKit, Windows' waveOut and WASAPI loopback,
+# PulseAudio on Linux, AAudio on Android and Web Audio in browsers.
+audio = [
+	"dep:objc2-core-audio-types",
+	"dep:objc2-core-media",
+	"dep:objc2-screen-capture-kit",
+	"dep:web-time",
+	"web-sys/AudioBuffer",
+	"web-sys/AudioContext",
+	"web-sys/AudioContextOptions",
+	"web-sys/AudioDestinationNode",
+	"web-sys/AudioProcessingEvent",
+	"web-sys/ScriptProcessorNode",
+	"windows/Win32_Media_Audio",
+	"windows/Win32_Media_KernelStreaming",
+	"windows/Win32_Media_Multimedia",
+	"windows/Win32_System_Variant",
+]
+# Playing sounds (`Host::play_sound`), through `audio`.
+sound = ["audio"]
+# The global input monitor (`Host::set_input_monitor`, `Event::GlobalInput`).
+global-input = []
+# Registering file types and URL schemes with the system (`register_associations`).
+associations = []
+# Status items, notification-area icons, status notifier items (KDE Plasma's tray) and the Dock
+# menu (`Host::set_tray`, `Event::TrayClick`).
+tray = []
+# The user's languages and regional formats (`preferred_languages`, `number_format`, `hour12`).
+locale = []
+
+[dependencies]
+aiden-xml.workspace = true
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+accesskit.workspace = true
+bytemuck.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+aiden-color.workspace = true
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+aiden-input.workspace = true
+aiden-math.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+quick-xml.workspace = true
+serde_json.workspace = true
+# The `tray` example's log.
+aiden-trace.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The ABKit engine's folder, resolved once (`webengine::wpe`), without
+# Windows' `\\?\` prefix where the path fits.
+dunce.workspace = true
+flume.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+aes-gcm = { workspace = true, optional = true }
+block2.workspace = true
+dispatch2.workspace = true
+# The token of a driven WPE WebKit page's frame calls (`webengine::drive`).
+getrandom = { workspace = true, optional = true }
+libc.workspace = true
+objc2.workspace = true
+objc2-app-kit = { workspace = true, features = ["objc2-uniform-type-identifiers"] }
+objc2-core-audio-types = { workspace = true, optional = true }
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-core-media = { workspace = true, optional = true, features = [
+	"CMBase",
+	"CMBlockBuffer",
+	"objc2-core-audio-types",
+] }
+objc2-foundation.workspace = true
+# The HID system's idle time a windowless process reads (`mac::hid_idle`).
+objc2-io-kit.workspace = true
+objc2-io-surface = { workspace = true, optional = true }
+objc2-quartz-core.workspace = true
+objc2-screen-capture-kit = { workspace = true, optional = true }
+objc2-security = { workspace = true, optional = true }
+objc2-service-management.workspace = true
+objc2-uniform-type-identifiers.workspace = true
+objc2-user-notifications = { workspace = true, optional = true }
+objc2-web-kit = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+aiden-image.workspace = true
+# The keysyms of the keys WPE WebKit's pages get (`webengine::keys`).
+xkbcommon-dl = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# The display measurements its drawables feed (`drawables`).
+aiden-gfx.workspace = true
+objc2-core-graphics.workspace = true
+aes-gcm = { workspace = true, optional = true }
+block2.workspace = true
+dispatch2.workspace = true
+objc2.workspace = true
+objc2-av-foundation = { workspace = true, optional = true }
+objc2-core-foundation.workspace = true
+objc2-core-media = { workspace = true, optional = true }
+objc2-core-video = { workspace = true, optional = true }
+objc2-foundation.workspace = true
+objc2-quartz-core.workspace = true
+objc2-security = { workspace = true, optional = true }
+objc2-user-notifications = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+aiden-image.workspace = true
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+aiden-gfx.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+accesskit_windows.workspace = true
+serde_json = { workspace = true, optional = true }
+aiden-image.workspace = true
+windows.workspace = true
+windows-collections = { workspace = true, optional = true }
+windows-core.workspace = true
+windows-sys = { workspace = true, features = [
+	"Win32_Media",
+	"Win32_Media_Audio",
+	"Win32_UI_Accessibility",
+] }
+webview2-com = { workspace = true, optional = true }
+getrandom = { workspace = true, optional = true }
+xkbcommon-dl = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+aes-gcm = { workspace = true, optional = true }
+encoding_rs.workspace = true
+futures-core.workspace = true
+getrandom = { workspace = true, optional = true }
+libc.workspace = true
+pollster.workspace = true
+aiden-image.workspace = true
+wayland-backend.workspace = true
+wayland-client.workspace = true
+wayland-cursor.workspace = true
+wayland-protocols.workspace = true
+wayland-protocols-wlr.workspace = true
+x11rb.workspace = true
+xkbcommon-dl.workspace = true
+zbus.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity.workspace = true
+jni.workspace = true
+libc.workspace = true
+ndk.workspace = true
+ndk-sys.workspace = true
+rustls-platform-verifier.workspace = true
+aiden-image.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys.workspace = true
+aiden-image.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+# The silent audio sink's pacing clock (`std::time::Instant` panics there).
+web-time = { workspace = true, optional = true }
+web-sys = { workspace = true, features = ["HtmlImageElement"] }
+
+[[example]]
+name = "tray"
+required-features = ["tray"]
+
+[[example]]
+name = "window"
+required-features = ["tray"]
+
+[lints]
+workspace = true

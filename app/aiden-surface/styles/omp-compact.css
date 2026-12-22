@@ -1,0 +1,447 @@
+/* omp in a compact host (aiden_surface::Env::compact, `.sf-compact` on the regions): a pane that
+   grows with what the chat shows, Aiden's quick terminal as Summon. Reader only.
+
+   Empty, the card is the composer. Its glass bar flattens into the window, which is the glass: omp's
+   mark leads the editor row (the lockup's, laid over it from the welcome card under the bar) and the
+   version ends it; the context line runs along the card's top edge, where the horizon draws out in
+   omp's colors and fades into it; the intro's band drifts behind the bar's chips; omp's notices fold
+   into a chip in the bar (composer.rs `sync_notes`), a click opening them under the composer.
+   Talking, the lockup is a one-line rail at the transcript's head, the spacing tightens and the bar
+   floats a step closer to the card's edges; the host shows the latest exchange. */
+
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-compact {
+		/* the composer's inset and the mark beside its first line */
+		--cp-pad-x: 14px;
+		--cp-pad-top: 10px;
+		--cp-mark: 20px;
+		--cp-mark-gap: 9px;
+		/* the editor row's line: the lockup laid over it centers on it */
+		--cp-line: 22px;
+		/* the room the version keeps at the end of the editor row */
+		--cp-version: 64px;
+	}
+
+	/* ---------- empty: the composer is the card */
+	:scope.sf-main.sf-compact.sf-fresh {
+		--rd-gap: 0px;
+		padding: 0;
+		> .sf-spacer {
+			height: 0;
+		}
+		> .sf-card[data-role='omp.welcome'] {
+			position: relative;
+			/* the slot is as tall as the composer over it: no room around */
+			--rd-slot-gap: 0px;
+			> .sf-card-body {
+				position: absolute;
+				top: var(--cp-pad-top);
+				left: var(--cp-pad-x);
+				right: var(--cp-pad-x);
+				z-index: 1;
+				padding: 0;
+				align-items: stretch;
+				pointer-events: none;
+			}
+		}
+		[data-role='omp.welcome.lockup'] {
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			gap: 0;
+			height: var(--cp-line);
+		}
+		[data-role='omp.welcome.logo'] .sf-img-svg {
+			width: var(--cp-mark) !important;
+			height: calc(var(--cp-mark) * 45 / 52) !important;
+		}
+		[data-role='omp.welcome.mark'] {
+			align-self: center;
+		}
+		[data-role='omp.welcome.wordmark'],
+		[data-role='omp.welcome.tip'] {
+			display: none;
+		}
+		[data-role='omp.welcome.version'] {
+			font: 11px/1 var(--mono);
+			letter-spacing: 0;
+			color: var(--t4);
+		}
+		/* omp's notices wait in the bar's chip; opened, they line up under the composer's text */
+		> :is([data-role^='omp.notice.'], [data-role='omp.status-block']) {
+			display: none;
+		}
+		&.sf-notes-open > :is([data-role^='omp.notice.'], [data-role='omp.status-block']) {
+			display: flex;
+			max-width: none;
+			margin-bottom: 4px;
+			padding: 0 var(--cp-pad-x) 6px calc(var(--cp-pad-x) + var(--cp-mark) + var(--cp-mark-gap));
+			font-size: 12.5px;
+			animation: cp-note-in 0.28s var(--out) both;
+		}
+		/* the band: omp's sky drifting low across the bar's open middle, between its chips and its
+		   facts, fading out before either */
+		.sf-slot::before {
+			left: 26%;
+			right: 16%;
+			top: 40%;
+			bottom: 6%;
+			height: auto;
+			mask-image: linear-gradient(
+				90deg,
+				transparent,
+				rgb(0 0 0/45%) 35%,
+				rgb(0 0 0/45%) 65%,
+				transparent
+			);
+		}
+	}
+}
+@keyframes cp-note-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-dock.sf-compact.sf-fresh {
+		padding-top: 0;
+		/* the horizon draws out along the card's top edge, a light running across it, then gives the
+		   edge to the context line */
+		> .sf-col:not([data-role]):has(> [data-role^='omp.editor']) {
+			&::before,
+			&::after {
+				top: calc(-1 * var(--tv-py, 0px) / var(--sf-zoom, 1));
+			}
+			&::before {
+				animation:
+					rd-horizon 1.1s var(--out) both,
+					rd-gone 0.8s var(--ease) 2.2s forwards;
+			}
+			&::after {
+				animation:
+					rd-horizon 1.1s var(--out) both,
+					rd-sweep 1.8s var(--ease) 0.5s both,
+					rd-gone 0.8s var(--ease) 2.2s forwards;
+			}
+		}
+		.sf-col[data-role^='omp.editor'] {
+			width: 100%;
+			max-width: none;
+			margin: 0;
+			padding: var(--cp-pad-top) var(--cp-pad-x) 8px;
+			gap: 10px;
+			border-radius: 0;
+			background: none;
+			backdrop-filter: none;
+			box-shadow: none;
+			.sf-editor {
+				min-height: 0;
+			}
+		}
+		[data-role='omp.composer.line'] {
+			padding-left: calc(var(--cp-mark) + var(--cp-mark-gap));
+			padding-right: var(--cp-version);
+		}
+		/* the context line just inside the card's top edge; its share, window and omp's boundary
+		   icons come under the pointer, below the line */
+		.sf-meter[data-role='omp.composer.context'] {
+			top: calc(-1 * var(--tv-py, 0px) / var(--sf-zoom, 1) - 9.5px);
+			:is(.sf-mt-lbl, .sf-mt-total) {
+				top: 15px;
+				opacity: 0;
+				transition:
+					opacity 0.15s var(--ease),
+					color 0.15s var(--ease);
+			}
+			.sf-mt-mark.icon > svg {
+				top: calc(50% + 3px);
+				bottom: auto;
+				opacity: 0;
+			}
+			&:is(:hover, :focus-visible) {
+				:is(.sf-mt-lbl, .sf-mt-total) {
+					opacity: 1;
+				}
+				.sf-mt-mark.icon > svg {
+					opacity: 1;
+					transform: translateY(2px);
+				}
+			}
+		}
+	}
+
+	/* ---------- talking: the lockup a rail at the head, tighter rows, the bar closer to the edges */
+	:scope.sf-main.sf-compact:not(.sf-fresh) {
+		--rd-gap: 14px;
+		padding: 6px 14px 12px;
+		/* omp's room around the welcome card goes: the rail heads the transcript */
+		> .sf-spacer:has(+ .sf-card[data-role='omp.welcome']),
+		> .sf-card[data-role='omp.welcome'] + .sf-spacer {
+			height: 0;
+		}
+		> .sf-spacer + .sf-card[data-role='omp.welcome'] {
+			margin-top: calc(-1 * var(--rd-gap));
+		}
+		> .sf-card[data-role='omp.welcome'] > .sf-card-body {
+			align-items: flex-start;
+			padding: 4px 2px 0;
+		}
+		[data-role='omp.welcome.lockup'] {
+			justify-content: flex-start;
+			gap: 0 8px;
+			height: 22px;
+		}
+		[data-role='omp.welcome.logo'] .sf-img-svg {
+			width: 20px !important;
+			height: 17px !important;
+		}
+		[data-role='omp.welcome.mark'] {
+			flex-direction: row;
+			align-items: baseline;
+			gap: 6px;
+		}
+		[data-role='omp.welcome.wordmark'] {
+			font-size: 15px;
+			letter-spacing: -0.02em;
+		}
+		[data-role='omp.welcome.tip'] {
+			display: none;
+		}
+		.sf-card[data-role='omp.user'] > .sf-card-body {
+			padding: 8px 13px;
+			border-radius: 16px 16px 5px 16px;
+		}
+	}
+	/* ---------- talking, the composer: three floating pieces in a row, as a messenger's. The context
+	   ring (the session's share of the window, its percent inside; a comet runs round it while omp
+	   works; a click opens the context panel), the draft's capsule ending in the thinking level's ring
+	   and the model button (its vendor's logo, composer.rs `sync_provider`), and the send disc (stop
+	   while omp works). They pop in as the chat opens. The folder, the facts and the cost stay in the
+	   empty chat's bar; Keep as a tab and Clear are the host's */
+	:scope.sf-compact {
+		/* the row's height: the ring's and the disc's diameter, the capsule's least height */
+		--cp-row: 38px;
+		/* the model button in the capsule's end */
+		--cp-model: 30px;
+	}
+	:scope.sf-dock.sf-compact:not(.sf-fresh) {
+		padding-top: 10px;
+		.sf-col[data-role^='omp.editor'] {
+			display: grid;
+			grid-template-columns: var(--cp-row) minmax(0, 1fr) var(--cp-row);
+			align-items: end;
+			gap: 6px 8px;
+			width: calc(100% - 16px);
+			max-width: none;
+			min-height: 0;
+			margin: 0 auto 4px;
+			padding: 0;
+			border-radius: 0;
+			background: none;
+			backdrop-filter: none;
+			box-shadow: none;
+			animation: none;
+		}
+		/* the pieces share the glass of what floats */
+		.sf-meter[data-role='omp.composer.context'],
+		[data-role='omp.composer.line'],
+		[data-role='omp.composer.send'] .kbd,
+		[data-role='omp.composer.stop'] {
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow: var(--pop-shadow);
+		}
+		[data-role='omp.composer.chips'] {
+			grid-column: 1 / -1;
+		}
+		/* the capsule: the draft, clear of the buttons at its end */
+		[data-role='omp.composer.line'] {
+			grid-column: 2;
+			grid-row: 2;
+			align-items: center;
+			min-height: var(--cp-row);
+			padding: 8px calc(var(--cp-model) + 32px) 8px 15px;
+			border-radius: calc(var(--cp-row) / 2);
+			animation: cp-pop 0.42s spring(420ms, 0.18) 0.04s both;
+		}
+		.sf-col[data-role^='omp.editor']:has([data-role='omp.composer.dictation'])
+			[data-role='omp.composer.line'] {
+			padding-right: calc(var(--cp-model) + 62px);
+		}
+		/* the bar keeps only what the row holds: laid over the capsule's end and the disc's column */
+		[data-role='omp.composer.bar'] {
+			grid-column: 2 / 4;
+			grid-row: 2;
+			justify-self: end;
+			align-self: end;
+			gap: 0;
+			height: var(--cp-row);
+			padding: 0;
+			> :not(
+				[data-role='omp.composer.model'],
+				[data-role='omp.composer.effort'],
+				[data-role='omp.composer.dictation'],
+				[data-role='omp.composer.send'],
+				[data-role='omp.composer.stop']
+			) {
+				display: none;
+			}
+		}
+		/* the thinking level: its ring alone, before the model button; a click cycles it */
+		.sf-row[data-role='omp.composer.effort'] {
+			order: 1;
+			width: 24px;
+			height: 24px;
+			padding: 0;
+			justify-content: center;
+			border-radius: 12px;
+			background: none;
+			> :not(.sf-effort) {
+				display: none;
+			}
+			.sf-effort {
+				width: 15px;
+				height: 15px;
+			}
+		}
+		.sf-row[data-role='omp.composer.dictation'] {
+			order: 0;
+			min-width: 28px;
+			margin-right: 2px;
+		}
+		/* the model button: the vendor's logo on a disc in the capsule's end, its name in the tooltip */
+		.sf-row[data-role='omp.composer.model'] {
+			order: 2;
+			width: var(--cp-model);
+			height: var(--cp-model);
+			margin: 0 calc(8px + 4px) 0 2px;
+			padding: 0;
+			justify-content: center;
+			border-radius: 50%;
+			background: var(--fill-2);
+			transition:
+				background-color 0.15s var(--ease),
+				scale 0.15s var(--ease);
+			> :not(.sf-provider) {
+				display: none;
+			}
+			&:not(:has(> .sf-provider)) > .sf-icon:first-child {
+				display: flex;
+			}
+			.sf-provider .ico {
+				width: 16px;
+				height: 16px;
+			}
+			&:hover {
+				background: var(--fill-3);
+				transition-duration: 0s;
+			}
+			&:active {
+				scale: 0.94;
+			}
+		}
+		/* send and stop: the disc closing the row, send in the accent */
+		[data-role='omp.composer.send'],
+		[data-role='omp.composer.stop'] {
+			order: 3;
+			margin-left: 0;
+		}
+		[data-role='omp.composer.send'] .kbd {
+			width: var(--cp-row);
+			height: var(--cp-row);
+			border-radius: 50%;
+			color: #fff;
+			background: var(--accent-fill, var(--accent));
+			animation: cp-pop 0.42s spring(420ms, 0.18) 0.1s both;
+		}
+		[data-role='omp.composer.stop'] {
+			width: var(--cp-row);
+			height: var(--cp-row);
+			border-radius: 50%;
+		}
+		.sf-col[data-role^='omp.editor']:has([data-role='omp.composer.stop'])
+			[data-role='omp.composer.send'] {
+			display: none;
+		}
+		/* the context ring: the share in the ring, its percent inside */
+		.sf-meter[data-role='omp.composer.context'] {
+			position: relative;
+			top: auto;
+			left: auto;
+			right: auto;
+			grid-column: 1;
+			grid-row: 2;
+			display: grid;
+			place-items: center;
+			width: var(--cp-row);
+			height: var(--cp-row);
+			border-radius: 50%;
+			cursor: pointer;
+			animation: cp-pop 0.42s spring(420ms, 0.18) both;
+			--cp-share: light-dark(rgb(from var(--t1) r g b/55%), rgb(from var(--t1) r g b/70%));
+			&::before,
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 3px;
+				border-radius: 50%;
+				pointer-events: none;
+				mask-image: radial-gradient(
+					closest-side,
+					transparent calc(100% - 2.5px),
+					#000 calc(100% - 2px)
+				);
+			}
+			&::before {
+				background: conic-gradient(
+					var(--cp-share) calc(var(--sf-meter, 0) * 1turn),
+					var(--l2) 0
+				);
+			}
+			&[data-level='warn'] {
+				--cp-share: var(--warn);
+			}
+			&[data-level='bad'] {
+				--cp-share: var(--bad);
+			}
+			:is(.sf-mt-track, .sf-mt-total, .sf-mt-mark) {
+				display: none;
+			}
+			.sf-mt-lbl {
+				position: static;
+				width: auto;
+				margin: 0;
+				font: 500 10px/1 var(--sans);
+				letter-spacing: -0.02em;
+				color: var(--t2);
+			}
+			&:hover .sf-mt-lbl {
+				color: var(--t1);
+			}
+		}
+		/* omp working: a comet in omp's colors runs round the ring */
+		.sf-col[data-role^='omp.editor'][data-tone='pending']
+			.sf-meter[data-role='omp.composer.context']::after {
+			background: conic-gradient(
+				transparent 0 62%,
+				var(--data-3) 80%,
+				var(--data-7) 92%,
+				var(--data-4)
+			);
+			animation: cp-orbit 1.1s linear infinite;
+		}
+	}
+}
+@keyframes cp-pop {
+	from {
+		opacity: 0;
+		scale: 0.7;
+	}
+}
+
+@keyframes cp-orbit {
+	to {
+		rotate: 1turn;
+	}
+}

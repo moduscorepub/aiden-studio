@@ -1,0 +1,10 @@
+<sf-tool name="bash" title="Deploy" target="kubectl rollout status deploy/web" targetKind="command" status="done" :took="12400" collapsible collapsed :preview='{"tail":3}' :tools='[{"id":"copy","label":"Copy"},{"id":"rerun","label":"Rerun"}]'>
+<sf-ansi>
+Waiting for rollout: 0 of 4 replicas available
+Waiting for rollout: 1 of 4 replicas available
+Waiting for rollout: 2 of 4 replicas available
+Waiting for rollout: 3 of 4 replicas available
+Waiting for rollout: 4 of 4 replicas available
+deployment "web" successfully rolled out
+</sf-ansi>
+</sf-tool>

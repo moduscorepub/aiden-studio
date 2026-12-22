@@ -1,0 +1,7 @@
+{
+	"src": "1. first\n2. second\n10. tenth",
+	"skipTitle": false,
+	"html": "<ol><li><span class=\"li-t\">first</span></li><li><span class=\"li-t\">second</span></li><li><span class=\"li-t\">tenth</span></li></ol>",
+	"mermaid": [],
+	"heads": []
+}

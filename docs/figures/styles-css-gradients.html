@@ -1,0 +1,22 @@
+<meta name="width" content="460">
+<style>
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tile { display: flex; flex-direction: column; gap: 4px; color: var(--t3); }
+.swatch { height: 64px; border-radius: 8px; }
+.linear { background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.stripes { background: repeating-linear-gradient(45deg, var(--accent) 0 6px, transparent 6px 12px); }
+.radial { background: radial-gradient(circle closest-side, #fff, var(--accent) 70%, transparent 72%); }
+.rings { background: repeating-radial-gradient(circle, var(--accent) 0 3px, transparent 3px 8px); }
+.layers {
+	background:
+		radial-gradient(circle at 25% 30%, rgb(255 255 255 / 60%), transparent 40%),
+		linear-gradient(to right, var(--ok), var(--accent));
+}
+</style>
+<div class="tiles">
+<div class="tile"><div class="swatch linear"></div>linear</div>
+<div class="tile"><div class="swatch stripes"></div>stripes</div>
+<div class="tile"><div class="swatch radial"></div>radial</div>
+<div class="tile"><div class="swatch rings"></div>rings</div>
+<div class="tile"><div class="swatch layers"></div>layers</div>
+</div>

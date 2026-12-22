@@ -1,0 +1,27 @@
+<meta name="width" content="720">
+<sf-main gap="sm">
+<sf-text :spans='[{"t":"Deployments","s":"strong"}]'></sf-text>
+<sf-text :spans='[{"t":"6 services · prod","s":"muted"}]'></sf-text>
+<sf-list id="main.deploys" selected="main.deploys.api">
+<sf-item id="main.deploys.api" icon="host" label="api-gateway" detail="12 pods" value="v4.2.1"></sf-item>
+<sf-item id="main.deploys.auth" icon="host" label="auth" detail="4 pods" value="v2.8.0"></sf-item>
+<sf-item id="main.deploys.billing" icon="host" label="billing" detail="3 pods" value="v1.19.3"></sf-item>
+<sf-item id="main.deploys.search" icon="host" label="search" detail="6 pods" value="v3.0.0"></sf-item>
+<sf-item id="main.deploys.web" icon="host" label="web" detail="8 pods" value="v5.1.4"></sf-item>
+<sf-item id="main.deploys.worker" icon="host" label="worker" detail="2 pods" value="v0.9.7"></sf-item>
+</sf-list>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+</sf-main>
+<sf-layer>
+<sf-overlay id="layer.logs" side="bottom" :size="0.55" icon="terminal" head="Logs" meta="api-gateway" end="layer.logs.close">
+<sf-button id="layer.logs.close" size="sm" variant="quiet" icon="x" title="Close" :actions='{"click":"close"}'></sf-button>
+<sf-ansi>
+\e[2m14:02:11\e[0m GET /v1/users \e[32m200\e[0m 12ms
+\e[2m14:02:12\e[0m GET /v1/orders \e[32m200\e[0m 31ms
+\e[2m14:02:12\e[0m POST /v1/checkout \e[33m429\e[0m 4ms
+\e[2m14:02:14\e[0m GET /v1/users/42 \e[32m200\e[0m 9ms
+\e[2m14:02:15\e[0m POST /v1/login \e[31m502\e[0m 3004ms
+</sf-ansi>
+</sf-overlay>
+</sf-layer>

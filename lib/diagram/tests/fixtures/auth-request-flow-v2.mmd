@@ -1,0 +1,34 @@
+flowchart LR
+  client(["Client"])
+  subgraph server["src/server.ts"]
+    json["express.json()"]
+    router["routes/index.ts"]
+  end
+  limiter["rateLimit() · 10/min per IP"]:::accent
+  subgraph auth["src/auth"]
+    login["login.controller.ts"]
+    pw["password.ts"]
+    session["session.ts"]
+    tokens["tokens.ts"]
+    guard["requireSession"]
+  end
+  redis[("Redis · sess:*")]
+  pg[("Postgres")]
+  handlers["route handlers"]
+  client --> json
+  json --> router
+  router -->|"POST /login"| limiter
+  limiter --> login
+  login --> pw
+  login --> pg
+  login --> session
+  session --> redis
+  router -->|"POST /token/refresh"| tokens
+  tokens --> pg
+  router -->|"/api/*"| guard
+  guard --> redis
+  guard --> handlers
+  limiter -.->|"429 · Retry-After: 60"| client
+  classDef accent fill:#eef3ff,stroke:#3b6cff,color:#1c3a9e
+  linkStyle 2,3 stroke:#3b6cff,stroke-width:1.5px,stroke-dasharray:0
+  linkStyle 13 stroke:#3b6cff,stroke-dasharray:3 3

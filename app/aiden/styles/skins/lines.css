@@ -1,0 +1,118 @@
+/* The Scrollback widget in the bar (view/widgets/skins/lines.rs), over
+   widgets.css: `.wg[data-widget='lines']`, classes `.wg-lines-*`.
+
+   rail      .wg-lines-rail: svg.wg-lines-ticks (a tick per command, failed
+             ones red) under .wg-lines-win (the view's window, `.back`
+             accented while scrolled back), then .wg-lines-n
+   count     .wg-ico, .wg-lines-n, .wg-lines-up (`.on` while scrolled back:
+             an arrow and how far)
+   commands  .wg-lines-dots > .wg-lines-dot (`.ok` `.bad` `.live`, `.none`
+             for an empty slot), then .wg-lines-n
+   text      .wg-lines-t, in the room of the most lines the scrollback keeps
+
+   .wg-lines-n and .wg-lines-by are readings in the room of `9.9k`. */
+
+.wg[data-widget='lines'] {
+	.wg-lines-n {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* ---------- rail */
+	.wg-lines-rail {
+		position: relative;
+		flex: none;
+		width: 40px;
+		height: 10px;
+		overflow: hidden;
+		border-radius: 3px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.wg-lines-ticks {
+		position: absolute;
+		left: 0;
+		top: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke-width: 1;
+		.wg-lines-ok {
+			stroke: var(--t4);
+		}
+		.wg-lines-bad {
+			stroke: var(--bad);
+		}
+	}
+	.wg-lines-win {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		min-width: 3px;
+		box-sizing: border-box;
+		border-radius: 3px;
+		background: var(--fill-3);
+		box-shadow: inset 0 0 0 1px var(--l4);
+		transition:
+			left 0.3s var(--out),
+			width 0.3s var(--out),
+			background 0.15s var(--ease),
+			box-shadow 0.15s var(--ease);
+		&.back {
+			background: var(--accent-tint-strong);
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+		}
+	}
+
+	/* ---------- count */
+	.wg-lines-up {
+		display: none;
+		flex: none;
+		align-items: center;
+		gap: 2px;
+		height: 14px;
+		margin-left: -2px;
+		padding: 0 4px 0 3px;
+		border-radius: 4px;
+		font-size: 10.5px;
+		font-variant-numeric: tabular-nums;
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+		&.on {
+			display: inline-flex;
+		}
+	}
+	.wg-lines-arrow {
+		display: inline-flex;
+		svg {
+			width: 9px;
+			height: 9px;
+		}
+	}
+
+	/* ---------- commands */
+	.wg-lines-dots {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 2px;
+	}
+	.wg-lines-dot {
+		width: 5px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--t4);
+		transition: background 0.2s var(--ease);
+		&.none {
+			background: transparent;
+			box-shadow: inset 0 0 0 1px var(--l3);
+		}
+		&.bad {
+			background: var(--bad);
+		}
+		&.live {
+			background: var(--live);
+			box-shadow: 0 0 0 2px var(--live-border);
+		}
+	}
+}

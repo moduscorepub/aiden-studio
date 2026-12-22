@@ -1,0 +1,30 @@
+[package]
+name = "app"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "app"
+path = "src/main.rs"
+
+[dependencies]
+gpui = { version = "=0.3.0", default-features = false }
+# `font-kit`: CoreText text (without it GPUI draws no text). `runtime_shaders`:
+# Metal shaders compiled at launch, so the build needs no Xcode Metal toolchain.
+# `test-support`: the offscreen renderer and `HeadlessAppContext` `--shot` uses.
+gpui_platform = { version = "=0.3.0", default-features = false, features = [
+	"font-kit",
+	"runtime_shaders",
+	"test-support",
+] }
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false

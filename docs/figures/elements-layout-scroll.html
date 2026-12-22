@@ -1,0 +1,53 @@
+<meta name="width" content="780">
+<meta name="font" content="sans">
+<sf-row gap="md" align="start">
+<sf-card head="variant = bar" :grow="1" :basis="0.33">
+<sf-scroll bar="always" :max='{"h":"8lines"}'>
+<sf-text>src/main.rs</sf-text>
+<sf-text>src/view/scroll.rs</sf-text>
+<sf-text>src/view/mod.rs</sf-text>
+<sf-text>src/kit/scrollbar.rs</sf-text>
+<sf-text>styles/scroll.css</sf-text>
+<sf-text>tests/scroll.rs</sf-text>
+<sf-text>docs/elements/layout.md</sf-text>
+<sf-text>Cargo.toml</sf-text>
+<sf-text>Cargo.lock</sf-text>
+<sf-text>README.md</sf-text>
+<sf-text>CHANGELOG.md</sf-text>
+<sf-text>justfile</sf-text>
+<sf-text>.github/workflows/ci.yml</sf-text>
+<sf-text>rust-toolchain.toml</sf-text>
+</sf-scroll>
+</sf-card>
+<sf-card head="variant = fade" :grow="1" :basis="0.33">
+<sf-scroll variant="fade" noun="change" :max='{"h":"8lines"}'>
+<sf-text>Scroll areas stop cutting what runs past max.h</sf-text>
+<sf-text>Thin overlay scrollbar while scrolling</sf-text>
+<sf-text>Edge fades where content continues</sf-text>
+<sf-text>Logs and chats keep to their end</sf-text>
+<sf-text>Jump back to the latest in one click</sf-text>
+<sf-text>Streaming text keeps the pin</sf-text>
+<sf-text>Reduced motion: instant jumps</sf-text>
+<sf-text>Both themes from one rule</sf-text>
+<sf-text>Program scroll op reaches the view</sf-text>
+<sf-text>Counts in tabular mono</sf-text>
+<sf-text>Inert surfaces still scroll</sf-text>
+<sf-text>No new events to handle</sf-text>
+</sf-scroll>
+</sf-card>
+<sf-card head="stick = end" :grow="1" :basis="0.33">
+<sf-scroll stick="end" :pinned="false" noun="line" :max='{"h":"8lines"}'>
+<sf-text>Compiling aiden-ui v0.9.0</sf-text>
+<sf-text>Compiling aiden-kit v0.9.0</sf-text>
+<sf-text>Compiling aiden-surface v0.9.0</sf-text>
+<sf-text>Compiling aiden-term v0.9.0</sf-text>
+<sf-text>Compiling aiden v0.9.0</sf-text>
+<sf-text>Finished dev profile in 41.2s</sf-text>
+<sf-text>Running target/debug/aiden</sf-text>
+<sf-text>listening on 127.0.0.1:7878</sf-text>
+<sf-text>GET /health 200 0.4ms</sf-text>
+<sf-text>GET /api/runs 200 3.1ms</sf-text>
+<sf-text>POST /api/runs 201 12.8ms</sf-text>
+</sf-scroll>
+</sf-card>
+</sf-row>

@@ -1,0 +1,130 @@
+/* The Clock widget in the bar (view/widgets/skins/clock.rs), over
+   widgets.css: `.wg[data-widget='clock']`, classes `.wg-clock-*`.
+
+   .wg-clock-t       the time: .wg-clock-h, a dimmer .wg-clock-c colon,
+                     .wg-clock-m, and .wg-clock-ap (12-hour's AM/PM)
+   .wg-clock-date    `Sun 27` before it (date, the default)
+                     .wg-clock-h and .wg-clock-date are readings, in the
+                     room of `00` and `Wed 28`
+   svg.wg-clock-dial the analog dial: rim (shaded `.night`), quarter
+                     ticks, hour and minute hands, pin
+   .wg-clock-day     the time over a hairline track (.wg-clock-track >
+                     .wg-clock-gone) filled as far as the day has gone
+
+   The time reads a step above the bar's quiet meta (--t3 over --t4); a
+   hovered or open widget lifts it all with the bar's own ink. */
+
+.wg[data-widget='clock'] {
+	gap: 6px;
+	font: 11.5px var(--sans);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	.wg-clock-t {
+		display: inline-flex;
+		align-items: baseline;
+		color: var(--t3);
+		transition: color 0.15s var(--ease);
+	}
+	.wg-clock-c {
+		color: var(--t4);
+	}
+	.wg-clock-ap {
+		margin-left: 3px;
+		font: 500 9.5px var(--sans);
+		letter-spacing: 0.02em;
+		color: var(--t4);
+	}
+	.wg-clock-date {
+		color: var(--t4);
+		transition: color 0.15s var(--ease);
+	}
+
+	.wg-clock-dial {
+		flex: none;
+		width: 14px;
+		height: 14px;
+		fill: none;
+		stroke-linecap: round;
+		.wg-clock-rim {
+			stroke: var(--t4);
+			stroke-width: 1.2;
+			transition: fill 0.4s var(--ease);
+		}
+		.wg-clock-tick {
+			stroke: var(--l4);
+			stroke-width: 1;
+		}
+		.wg-clock-hh {
+			stroke: var(--t3);
+			stroke-width: 1.7;
+		}
+		.wg-clock-mh {
+			stroke: var(--t3);
+			stroke-width: 1.2;
+		}
+		.wg-clock-pin {
+			fill: var(--t3);
+			stroke: none;
+		}
+		&.night .wg-clock-rim {
+			fill: var(--l2);
+		}
+	}
+
+	.wg-clock-day {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2px;
+		padding-top: 1px;
+		.wg-clock-t {
+			line-height: 13px;
+		}
+	}
+	.wg-clock-track {
+		display: block;
+		position: relative;
+		height: 2px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--l2);
+	}
+	.wg-clock-gone {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--t4);
+		width: 100%;
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+
+	/* hovered or open: the bar lifts the widget's ink to --t1 */
+	&.on:hover,
+	&.carded:hover,
+	&.carded.open {
+		.wg-clock-t {
+			color: var(--t1);
+		}
+		.wg-clock-c,
+		.wg-clock-ap,
+		.wg-clock-date {
+			color: var(--t2);
+		}
+		.wg-clock-hh,
+		.wg-clock-mh {
+			stroke: var(--t1);
+		}
+		.wg-clock-pin {
+			fill: var(--t1);
+		}
+		.wg-clock-rim {
+			stroke: var(--t3);
+		}
+		.wg-clock-gone {
+			background: var(--t3);
+		}
+	}
+}

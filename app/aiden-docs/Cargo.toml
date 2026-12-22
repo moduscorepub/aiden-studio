@@ -1,0 +1,11 @@
+[package]
+name = "aiden-docs"
+description = "Aiden's book (`docs/src`) built into the binary: its pages in reading order, includes expanded, a lookup by path or title and a ranked full-text search, for `aiden docs` and omp's answers."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

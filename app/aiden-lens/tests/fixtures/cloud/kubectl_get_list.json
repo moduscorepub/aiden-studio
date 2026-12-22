@@ -1,0 +1,28 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "name": "web-7d4b9c6f8d-2xkqp",
+                "namespace": "default",
+                "labels": {"app": "web"}
+            },
+            "spec": {"containers": [{"name": "web", "image": "nginx:1.27"}]},
+            "status": {"phase": "Running", "podIP": "10.244.0.12"}
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "name": "worker-5c8f7b9d44-lq7wn",
+                "namespace": "default"
+            },
+            "spec": {"containers": [{"name": "worker", "image": "ghcr.io/acme/worker:2.3.0"}]},
+            "status": {"phase": "Pending"}
+        }
+    ],
+    "kind": "List",
+    "metadata": {"resourceVersion": ""}
+}

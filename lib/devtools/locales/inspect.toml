@@ -1,0 +1,787 @@
+[inspect.elements.reset]
+en = "Reset DOM edits"
+fr = "Réinitialiser les modifications du DOM"
+
+[inspect.elements.reset_title]
+en = "Restore all changes made in Elements"
+fr = "Annuler toutes les modifications effectuées dans Éléments"
+
+[inspect.elements.dom_tree]
+en = "DOM tree"
+fr = "Arborescence DOM"
+
+[inspect.elements.ancestors]
+en = "Ancestors"
+fr = "Ancêtres"
+
+[inspect.elements.find_by_string_selector_or_tag]
+en = "Find by string, selector, or tag"
+fr = "Rechercher par chaîne, sélecteur ou balise"
+
+[inspect.elements.find_in_dom_tree]
+en = "Find in DOM tree"
+fr = "Rechercher dans l’arborescence DOM"
+
+[inspect.elements.attribute_value]
+en = "Attribute value"
+fr = "Valeur de l’attribut"
+
+[inspect.elements.attribute_name]
+en = "Attribute name"
+fr = "Nom de l’attribut"
+
+[inspect.elements.new_attribute]
+en = "New attribute"
+fr = "Nouvel attribut"
+
+[inspect.elements.text]
+en = "Text"
+fr = "Texte"
+
+[inspect.elements.element]
+en = "Element"
+fr = "Élément"
+
+[inspect.elements.add_attribute]
+en = "Add attribute"
+fr = "Ajouter un attribut"
+
+[inspect.elements.edit_attribute]
+en = "Edit attribute"
+fr = "Modifier l’attribut"
+
+[inspect.elements.edit_text]
+en = "Edit text"
+fr = "Modifier le texte"
+
+[inspect.elements.duplicate_element]
+en = "Duplicate element"
+fr = "Dupliquer l’élément"
+
+[inspect.elements.hide_element]
+en = "Hide element"
+fr = "Masquer l’élément"
+
+[inspect.elements.delete_element]
+en = "Delete element"
+fr = "Supprimer l’élément"
+
+[inspect.elements.force_state]
+en = "Force state"
+fr = "Forcer l’état"
+
+[inspect.elements.expand_recursively]
+en = "Expand recursively"
+fr = "Développer récursivement"
+
+[inspect.elements.collapse_children]
+en = "Collapse children"
+fr = "Réduire les éléments enfants"
+
+[inspect.elements.scroll_into_view]
+en = "Scroll into view"
+fr = "Faire défiler jusqu’à l’élément"
+
+[inspect.elements.focus]
+en = "Focus"
+fr = "Donner le focus"
+
+[inspect.elements.copy]
+en = "Copy"
+fr = "Copier"
+
+[inspect.elements.store_as_global_variable]
+en = "Store as global variable"
+fr = "Stocker dans une variable globale"
+
+[inspect.elements.reveal_in_accessibility_panel]
+en = "Reveal in Accessibility panel"
+fr = "Afficher dans le panneau Accessibilité"
+
+[inspect.elements.show_overlay]
+en = "Show overlay"
+fr = "Afficher la superposition"
+
+[inspect.elements.list_the_ancestors_listeners_too]
+en = "List the ancestors' listeners too"
+fr = "Lister aussi les écouteurs des ancêtres"
+
+[inspect.elements.expand]
+en = "Expand  →"
+fr = "Développer  →"
+
+[inspect.elements.previous_match]
+en = "Previous match"
+fr = "Occurrence précédente"
+
+[inspect.elements.next_match]
+en = "Next match"
+fr = "Occurrence suivante"
+
+[inspect.elements.close_search]
+en = "Close search"
+fr = "Fermer la recherche"
+
+[inspect.elements.selected_element]
+en = "Selected element"
+fr = "Élément sélectionné"
+
+[inspect.elements.select_an_element_to_see_its_layout]
+en = "Select an element to see its layout"
+fr = "Sélectionnez un élément pour voir sa mise en page"
+
+[inspect.elements.select_an_element_to_see_its_listeners]
+en = "Select an element to see its listeners"
+fr = "Sélectionnez un élément pour voir ses écouteurs"
+
+[inspect.elements.no_event_listeners]
+en = "No event listeners"
+fr = "Aucun écouteur d’événement"
+
+[inspect.elements.select_an_element_to_see_its_properties]
+en = "Select an element to see its properties"
+fr = "Sélectionnez un élément pour voir ses propriétés"
+
+[inspect.elements.copy_element]
+en = "Copy element"
+fr = "Copier l’élément"
+
+[inspect.elements.copy_selector]
+en = "Copy selector"
+fr = "Copier le sélecteur"
+
+[inspect.elements.copy_lua_path]
+en = "Copy Lua path"
+fr = "Copier le chemin Lua"
+
+[inspect.elements.grid]
+en = "Grid"
+fr = "Grille"
+
+[inspect.elements.flexbox]
+en = "Flexbox"
+fr = "Flexbox"
+
+[inspect.elements.no_grid_containers]
+en = "No grid containers"
+fr = "Aucun conteneur Grid"
+
+[inspect.elements.no_flex_containers]
+en = "No flex containers"
+fr = "Aucun conteneur Flexbox"
+
+[inspect.elements.capture]
+en = "capture"
+fr = "capture"
+
+[inspect.elements.bubble]
+en = "bubble"
+fr = "remontée"
+
+[inspect.elements.no_matches]
+en = "No matches"
+fr = "Aucune occurrence"
+
+[inspect.elements.match_position]
+en = "{current} of {total}"
+fr = "{current} sur {total}"
+
+[inspect.elements.matches]
+en = "{count} matches"
+fr = "{count} correspondances"
+
+[inspect.elements.toggle_overlay]
+en = "Toggle the {overlay} overlay"
+fr = "Afficher ou masquer la superposition {overlay}"
+
+[inspect.elements.search_shortcut]
+en = "{label}  {keys}"
+fr = "{label}  {keys}"
+
+[inspect.elements.copy_property]
+en = "Copy {name}"
+fr = "Copier {name}"
+
+[inspect.elements.show_overlay_for]
+en = "Show the {overlay} overlay of {element}"
+fr = "Afficher la superposition {overlay} de {element}"
+
+[inspect.elements.remove_listeners]
+en = "Remove {event} listeners from {element}"
+fr = "Retirer de {element} les écouteurs de l’événement {event}"
+
+[inspect.elements.property_kind]
+en = "kind"
+fr = "type"
+
+[inspect.elements.property_parent]
+en = "parent"
+fr = "parent"
+
+[inspect.elements.property_children]
+en = "children"
+fr = "enfants"
+
+[inspect.elements.property_pseudo]
+en = "pseudo"
+fr = "pseudo"
+
+[inspect.elements.property_length]
+en = "length"
+fr = "longueur"
+
+[inspect.elements.property_state]
+en = "state"
+fr = "état"
+
+[inspect.elements.property_focused]
+en = "focused"
+fr = "avec le focus"
+
+[inspect.elements.property_value]
+en = "value"
+fr = "valeur"
+
+[inspect.elements.property_offset]
+en = "offset"
+fr = "décalage"
+
+[inspect.elements.property_box_size]
+en = "box size"
+fr = "dimensions de la boîte"
+
+[inspect.elements.property_client_size]
+en = "client size"
+fr = "dimensions de la zone cliente"
+
+[inspect.elements.property_client_rect]
+en = "client rect"
+fr = "rectangle de la zone cliente"
+
+[inspect.elements.property_border]
+en = "border"
+fr = "bordure"
+
+[inspect.elements.property_padding]
+en = "padding"
+fr = "marge intérieure"
+
+[inspect.elements.property_scroll]
+en = "scroll"
+fr = "défilement"
+
+[inspect.elements.property_scroll_size]
+en = "scroll size"
+fr = "dimensions de la zone défilable"
+
+[inspect.elements.property_intrinsic]
+en = "intrinsic"
+fr = "intrinsèque"
+
+[inspect.elements.property_painter]
+en = "painter"
+fr = "moteur de dessin"
+
+[inspect.elements.property_web_view]
+en = "web view"
+fr = "vue web"
+
+[inspect.elements.node]
+en = "Node"
+fr = "Nœud"
+
+[inspect.elements.attributes]
+en = "Attributes"
+fr = "Attributs"
+
+[inspect.elements.state]
+en = "State"
+fr = "État"
+
+[inspect.elements.layout]
+en = "Layout"
+fr = "Mise en page"
+
+[inspect.elements.none]
+en = "none"
+fr = "aucun"
+
+[inspect.elements.text_node]
+en = "text"
+fr = "texte"
+
+[inspect.elements.custom]
+en = "custom"
+fr = "personnalisé"
+
+[inspect.elements.element_kind]
+en = "element <{tag}>"
+fr = "élément <{tag}>"
+
+[inspect.elements.children_summary]
+en = "{elements} elements, {text} text, {pseudo} pseudo"
+fr = "{elements} éléments, {text} nœuds de texte, {pseudo} pseudo-éléments"
+
+[inspect.styles.styles]
+en = "Styles"
+fr = "Styles"
+
+[inspect.styles.toggle_element_state]
+en = "Toggle element state"
+fr = "Basculer l’état de l’élément"
+
+[inspect.styles.element_classes]
+en = "Element classes"
+fr = "Classes de l’élément"
+
+[inspect.styles.new_style_rule]
+en = "New style rule"
+fr = "Nouvelle règle de style"
+
+[inspect.styles.force_element_state]
+en = "Force element state"
+fr = "Forcer l’état de l’élément"
+
+[inspect.styles.add_new_class]
+en = "Add new class"
+fr = "Ajouter une classe"
+
+[inspect.styles.matched_rules]
+en = "Matched rules"
+fr = "Règles correspondantes"
+
+[inspect.styles.box_model]
+en = "Box model"
+fr = "Modèle de boîte"
+
+[inspect.styles.computed]
+en = "Computed"
+fr = "Calculés"
+
+[inspect.styles.computed_properties]
+en = "Computed properties"
+fr = "Propriétés calculées"
+
+[inspect.styles.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[inspect.styles.filter_styles]
+en = "Filter styles"
+fr = "Filtrer les styles"
+
+[inspect.styles.select_an_element_to_see_its_styles]
+en = "Select an element to see its styles"
+fr = "Sélectionnez un élément pour afficher ses styles"
+
+[inspect.styles.filter_computed_properties]
+en = "Filter computed properties"
+fr = "Filtrer les propriétés calculées"
+
+[inspect.styles.select_an_element_to_see_its_computed_styles]
+en = "Select an element to see its computed styles"
+fr = "Sélectionnez un élément pour afficher ses styles calculés"
+
+[inspect.styles.show_all]
+en = "Show all"
+fr = "Tout afficher"
+
+[inspect.styles.show_every_property_set_or_not]
+en = "Show every property, set or not"
+fr = "Afficher toutes les propriétés, définies ou non"
+
+[inspect.styles.overridden]
+en = "Overridden"
+fr = "Supplanté"
+
+[inspect.styles.not_inherited]
+en = "Not inherited"
+fr = "Non hérité"
+
+[inspect.styles.invalid_property_or_value]
+en = "Invalid property or value"
+fr = "Propriété ou valeur non valide"
+
+[inspect.styles.open_color_picker_click_to_change_format]
+en = "Open color picker  ·  ⇧-click to change format"
+fr = "Ouvrir le sélecteur de couleurs  ·  ⇧-clic pour changer de format"
+
+[inspect.styles.property_name]
+en = "Property name"
+fr = "Nom de la propriété"
+
+[inspect.styles.property_value]
+en = "Property value"
+fr = "Valeur de la propriété"
+
+[inspect.styles.selector]
+en = "Selector"
+fr = "Sélecteur"
+
+[inspect.styles.property_names]
+en = "Property names"
+fr = "Noms des propriétés"
+
+[inspect.styles.animating]
+en = "Animating"
+fr = "Animation en cours"
+
+[inspect.styles.inherited_from]
+en = "Inherited from {element}"
+fr = "Hérité de {element}"
+
+[inspect.styles.user_agent_stylesheet]
+en = "user agent stylesheet"
+fr = "feuille de style de l’agent utilisateur"
+
+[inspect.styles.presentation_attributes]
+en = "presentation attributes"
+fr = "attributs de présentation"
+
+[inspect.styles.presentation_attribute]
+en = "presentation attribute"
+fr = "attribut de présentation"
+
+[inspect.styles.reveal_element]
+en = "Reveal {element} in Elements"
+fr = "Afficher {element} dans Éléments"
+
+[inspect.styles.pseudo_element]
+en = "Pseudo {pseudo} element"
+fr = "Pseudo-élément {pseudo}"
+
+[inspect.styles.open_source_column]
+en = "Open {sheet}:{line}:{column} in Sources"
+fr = "Ouvrir {sheet}:{line}:{column} dans Sources"
+
+[inspect.styles.specificity]
+en = "Specificity: ({ids}, {classes}, {types})"
+fr = "Spécificité : ({ids}, {classes}, {types})"
+
+[inspect.styles.longhands]
+en = "Longhands of {property}"
+fr = "Propriétés détaillées de {property}"
+
+[inspect.styles.color]
+en = "Color {color}"
+fr = "Couleur {color}"
+
+[inspect.styles.setting_declarations]
+en = "Declarations setting {property}"
+fr = "Déclarations définissant {property}"
+
+[inspect.styles.inherited_trace]
+en = "inherited from {element}"
+fr = "hérité de {element}"
+
+[inspect.styles.open_source_line]
+en = "Open {sheet}:{line} in Sources"
+fr = "Ouvrir {sheet}:{line} dans Sources"
+
+[inspect.styles.content_size]
+en = "content {width} by {height}"
+fr = "contenu : {width} × {height}"
+
+[inspect.styles.box_sides]
+en = "{label} {top} {right} {bottom} {left}"
+fr = "{label} {top} {right} {bottom} {left}"
+
+[inspect.styles.disable_property]
+en = "Disable {property}"
+fr = "Désactiver {property}"
+
+[inspect.styles.enable_property]
+en = "Enable {property}"
+fr = "Activer {property}"
+
+[inspect.styles.margin]
+en = "margin"
+fr = "marge"
+
+[inspect.styles.border]
+en = "border"
+fr = "bordure"
+
+[inspect.styles.padding]
+en = "padding"
+fr = "marge intérieure"
+
+[inspect.styles.the_sheet_is_gone]
+en = "the sheet is gone"
+fr = "la feuille de style n’est plus disponible"
+
+[inspect.styles.invalid_selector]
+en = "invalid selector `{selector}`"
+fr = "sélecteur non valide : `{selector}`"
+
+[inspect.styles.no_rule_at]
+en = "no rule at {line}:{column}"
+fr = "aucune règle à la position {line}:{column}"
+
+[inspect.a11y.accessibility_tree]
+en = "Accessibility tree"
+fr = "Arbre d’accessibilité"
+
+[inspect.a11y.computed_properties]
+en = "Computed properties"
+fr = "Propriétés calculées"
+
+[inspect.a11y.role]
+en = "Role"
+fr = "Rôle"
+
+[inspect.a11y.name]
+en = "Name"
+fr = "Nom"
+
+[inspect.a11y.description]
+en = "Description"
+fr = "Description"
+
+[inspect.a11y.value]
+en = "Value"
+fr = "Valeur"
+
+[inspect.a11y.states]
+en = "States"
+fr = "États"
+
+[inspect.a11y.actions]
+en = "Actions"
+fr = "Actions"
+
+[inspect.a11y.bounds]
+en = "Bounds"
+fr = "Limites"
+
+[inspect.a11y.select_an_element_to_see_its_accessibility_node]
+en = "Select an element to see its accessibility node."
+fr = "Sélectionnez un élément pour afficher son nœud d’accessibilité."
+
+[inspect.a11y.select_this_element]
+en = "Select this element"
+fr = "Sélectionner cet élément"
+
+[inspect.a11y.not_exposed]
+en = "Not exposed: assistive technology skips this element (generic, hidden or aria-hidden); its content joins the nearest exposed ancestor above."
+fr = "Non exposé : les technologies d’assistance ignorent cet élément (générique, masqué ou aria-hidden) ; son contenu est rattaché à l’ancêtre exposé le plus proche."
+
+[inspect.a11y.node_count]
+en = "{count} nodes"
+fr = "{count} nœuds"
+
+[inspect.a11y.row_label]
+en = "{role} {name}"
+fr = "{role} {name}"
+
+[inspect.a11y.focusable]
+en = "focusable"
+fr = "peut recevoir le focus"
+
+[inspect.a11y.disabled]
+en = "disabled"
+fr = "désactivé"
+
+[inspect.a11y.hidden]
+en = "hidden"
+fr = "masqué"
+
+[inspect.a11y.readonly]
+en = "readonly"
+fr = "en lecture seule"
+
+[inspect.a11y.required]
+en = "required"
+fr = "obligatoire"
+
+[inspect.a11y.modal]
+en = "modal"
+fr = "modal"
+
+[inspect.a11y.busy]
+en = "busy"
+fr = "occupé"
+
+[inspect.a11y.expanded]
+en = "expanded"
+fr = "développé"
+
+[inspect.a11y.collapsed]
+en = "collapsed"
+fr = "replié"
+
+[inspect.a11y.selected]
+en = "selected"
+fr = "sélectionné"
+
+[inspect.a11y.checked]
+en = "checked"
+fr = "coché"
+
+[inspect.a11y.mixed]
+en = "mixed"
+fr = "mixte"
+
+[inspect.a11y.unchecked]
+en = "unchecked"
+fr = "décoché"
+
+[inspect.a11y.level]
+en = "level {level}"
+fr = "niveau {level}"
+
+[inspect.animations.speed_normal]
+en = "100%"
+fr = "100 %"
+
+[inspect.animations.speed_quarter]
+en = "25%"
+fr = "25 %"
+
+[inspect.animations.speed_tenth]
+en = "10%"
+fr = "10 %"
+
+[inspect.animations.animations]
+en = "Animations"
+fr = "Animations"
+
+[inspect.animations.clear_all]
+en = "Clear all"
+fr = "Tout effacer"
+
+[inspect.animations.pause_all]
+en = "Pause all"
+fr = "Tout mettre en pause"
+
+[inspect.animations.speed]
+en = "Speed"
+fr = "Vitesse"
+
+[inspect.animations.animation_groups]
+en = "Animation groups"
+fr = "Groupes d’animations"
+
+[inspect.animations.pause_group]
+en = "Pause group"
+fr = "Mettre le groupe en pause"
+
+[inspect.animations.replay_group]
+en = "Replay group"
+fr = "Rejouer le groupe"
+
+[inspect.animations.drag_to_scrub]
+en = "Drag to scrub  ← →"
+fr = "Faites glisser pour avancer ou reculer  ← →"
+
+[inspect.animations.animations_in_group]
+en = "Animations in group"
+fr = "Animations du groupe"
+
+[inspect.animations.reveal_in_elements]
+en = "Reveal in Elements"
+fr = "Afficher dans Éléments"
+
+[inspect.animations.listening_for_animations]
+en = "Listening for animations…"
+fr = "En attente d’animations…"
+
+[inspect.animations.playback_speed]
+en = "Playback speed"
+fr = "Vitesse de lecture"
+
+[inspect.animations.playhead]
+en = "Playhead"
+fr = "Tête de lecture"
+
+[inspect.animations.resume_all]
+en = "Resume all"
+fr = "Tout reprendre"
+
+[inspect.animations.play_group]
+en = "Play group"
+fr = "Lire le groupe"
+
+[inspect.animations.listening_description]
+en = "Transitions, CSS animations and animate() calls that start while this drawer is open show here."
+fr = "Les transitions, les animations CSS et les appels à animate() qui démarrent pendant que ce volet est ouvert s’affichent ici."
+
+[inspect.animations.group_count]
+en = "{count, plural, one {1 group} other {{count} groups}}"
+fr = "{count, plural, one {1 groupe} other {{count} groupes}}"
+
+[inspect.animations.animation_count]
+en = "{count, plural, one {1 animation} other {{count} animations}}"
+fr = "{count, plural, one {1 animation} other {{count} animations}}"
+
+[inspect.animations.group_tooltip]
+en = "{summary} · {duration}"
+fr = "{summary} · {duration}"
+
+[inspect.animations.group_label]
+en = "{summary}, {duration}"
+fr = "{summary}, {duration}"
+
+[inspect.animations.animation_label]
+en = "{element} {name}, {kind}"
+fr = "{element} {name}, {kind}"
+
+[inspect.animations.reverse]
+en = " reverse"
+fr = " reverse"
+
+[inspect.animations.alternate]
+en = " alternate"
+fr = " alternate"
+
+[inspect.animations.alternate_reverse]
+en = " alternate-reverse"
+fr = " alternate-reverse"
+
+[inspect.animations.fill_forwards]
+en = " · fill forwards"
+fr = " · remplissage forwards"
+
+[inspect.animations.fill_backwards]
+en = " · fill backwards"
+fr = " · remplissage backwards"
+
+[inspect.animations.fill_both]
+en = " · fill both"
+fr = " · remplissage both"
+
+[inspect.animations.delay]
+en = " · delay {duration}"
+fr = " · délai {duration}"
+
+[inspect.animations.css_transition]
+en = "CSS transition"
+fr = "Transition CSS"
+
+[inspect.animations.css_animation]
+en = "CSS animation"
+fr = "Animation CSS"
+
+[inspect.animations.web_animation]
+en = "Web animation"
+fr = "Animation web"
+
+[inspect.animations.milliseconds]
+en = "{value}ms"
+fr = "{value} ms"
+
+[inspect.animations.seconds]
+en = "{value}s"
+fr = "{value} s"
+
+[inspect.animations.timeline_clock]
+en = "{elapsed} / {duration}"
+fr = "{elapsed} / {duration}"
+
+[inspect.animations.group_caption]
+en = "{count} · {duration}"
+fr = "{count} · {duration}"
+
+[inspect.animations.effect_summary]
+en = "{name} · {duration} {easing}"
+fr = "{name} · {duration} {easing}"

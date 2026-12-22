@@ -1,0 +1,319 @@
+// The screen sharing protocol: what a viewer asks a host's session
+// (`Request`) and what the host tells it (`Event`). The Aiden daemon's wire
+// carries each one as the bytes of its `Screen` messages, per session.
+// `lib/screen/src/proto.rs` is the Rust side: its enums are the API,
+// this schema the bytes between builds.
+//
+// Compatibility. Every message is one `Request` or `Event`, and a build
+// never refuses another build's: fields it does not know are skipped,
+// fields the sender does not know read as their defaults, and a message
+// kind it does not know is ignored (`DecodeError::Unknown`). So:
+//
+// - Add a field: a new number, never a reused or renumbered one, and a
+//   default (0, empty, false, unset) that means what an older sender meant.
+// - Add a message kind: a new `oneof` number. An older peer ignores it, so
+//   whoever sends one that expects an answer first checks the peer's
+//   protocol level (the daemon's `Hello.version`, `Welcome.version`).
+// - Add an enum value: an older peer ignores the whole message, as for an
+//   unknown kind.
+// - Never change a field's type or meaning; retire a field by reserving
+//   its number instead.
+//
+// The daemon's `wire::VERSION` is the protocol level: bump it with each
+// such addition, so a window can tell the user its daemon is behind.
+syntax = "proto3";
+
+package aiden.screen;
+
+// The host's operating system.
+enum Os {
+  OS_UNSPECIFIED = 0;
+  // macOS (⌘ copies and pastes).
+  OS_MAC = 1;
+  // Windows (Ctrl).
+  OS_WINDOWS = 2;
+  // Linux (Ctrl).
+  OS_LINUX = 3;
+}
+
+// Why sharing (or input) failed.
+enum FailureKind {
+  FAILURE_KIND_UNSPECIFIED = 0;
+  // The host's privacy settings refuse screen capture.
+  FAILURE_KIND_CAPTURE_PERMISSION = 1;
+  // The host refuses injected input.
+  FAILURE_KIND_INPUT_PERMISSION = 2;
+  // This host cannot share a screen.
+  FAILURE_KIND_UNSUPPORTED = 3;
+  // The display went away.
+  FAILURE_KIND_DISPLAY_GONE = 4;
+  // Anything else.
+  FAILURE_KIND_OTHER = 5;
+}
+
+// How a frame's photographic tiles travel (flat ones are always solid
+// colors or LZ4).
+enum Codec {
+  CODEC_UNSPECIFIED = 0;
+  // Every tile lossless (LZ4).
+  CODEC_LOSSLESS = 1;
+  // Photographic tiles as JPEG.
+  CODEC_JPEG = 2;
+}
+
+// What a viewer asks frames to cost.
+message Quality {
+  Codec codec = 1;
+  // JPEG quality, 1 to 100 (IJG scale); 0: the host's default.
+  uint32 jpeg_quality = 2;
+  // The cap in kilobits a second; 0: no cap. Frames use what sound leaves,
+  // with a minimum so frames still flow.
+  uint32 bitrate = 3;
+}
+
+// A width and a height in pixels.
+message Size {
+  uint32 width = 1;
+  uint32 height = 2;
+}
+
+// A rectangle of pixels.
+message Rect {
+  uint32 x = 1;
+  uint32 y = 2;
+  uint32 width = 3;
+  uint32 height = 4;
+}
+
+// One display a host can share.
+message Display {
+  // Stable id on its host.
+  string id = 1;
+  // What people call it.
+  string name = 2;
+  // Width in pixels as captured.
+  uint32 width = 3;
+  // Height in pixels as captured.
+  uint32 height = 4;
+  // Pixels per point.
+  float scale = 5;
+  // The host's main display.
+  bool primary = 6;
+}
+
+// A failure with what the host said about it.
+message Failure {
+  // What failed.
+  FailureKind kind = 1;
+  // The host's explanation, for people.
+  string message = 2;
+}
+
+// One changed region of a frame.
+message Tile {
+  // Where, in frame px.
+  Rect rect = 1;
+  // Its pixels.
+  oneof data {
+    // Every pixel this color: `0x00RRGGBB`.
+    fixed32 solid = 2;
+    // Lossless: the tile's pixels, LZ4-compressed.
+    bytes lz4 = 3;
+    // Lossy: a JPEG of the tile.
+    bytes jpeg = 4;
+  }
+}
+
+// The pointer's shape.
+message Cursor {
+  // Width in display px.
+  uint32 width = 1;
+  // Height in display px.
+  uint32 height = 2;
+  // The point of the image at the pointer's position, from the left.
+  uint32 hotspot_x = 3;
+  // The point of the image at the pointer's position, from the top.
+  uint32 hotspot_y = 4;
+  // Straight-alpha RGBA rows, `width × height × 4` bytes.
+  bytes rgba = 5;
+}
+
+// The graphical session of a viewer running on the host itself: the
+// variables its process has that say where that session's compositor, X
+// server and D-Bus session bus are (`WAYLAND_DISPLAY`, `DISPLAY`,
+// `XDG_SESSION_TYPE`, `XDG_CURRENT_DESKTOP`, `DBUS_SESSION_BUS_ADDRESS`,
+// `XDG_RUNTIME_DIR`, `HYPRLAND_INSTANCE_SIGNATURE`).
+message SessionEnv {
+  // Each variable set (and not empty), by name.
+  map<string, string> vars = 1;
+}
+
+// Viewer → host.
+message Request {
+  // Starts sharing, or starts over.
+  message Open {
+    // The display's id; unset: the host's main display.
+    optional string display = 1;
+    // Frames fit within this size; unset: the display's own.
+    Size fit = 2;
+    // Photographic tiles may go as JPEG.
+    bool lossy = 3;
+    // The graphical session to share, from a viewer on the host itself (a
+    // Linux host started before that session, or outside it, has other
+    // variables or none); unset: the one the host's own process is in.
+    SessionEnv session = 4;
+    // How frames encode; unset (an older viewer): `lossy` says.
+    Quality quality = 5;
+    // Share the host's sound at this many kilobits a second; 0 (including
+    // an older viewer): no sound. Older hosts ignore this field.
+    uint32 audio = 6;
+  }
+  // Frames now fit within `size` (unset: the display's own).
+  message Fit {
+    Size size = 1;
+  }
+  // Frame `seq` and every one before it are shown.
+  message Ack {
+    uint64 seq = 1;
+  }
+  // The pointer is at (`x`, `y`) with `buttons` held.
+  message Pointer {
+    // Display px from the left.
+    float x = 1;
+    // Display px from the top.
+    float y = 2;
+    // Buttons held now, as `Button::bit`s.
+    uint32 buttons = 3;
+    // Modifiers held now, as `Mods` bits.
+    uint32 mods = 4;
+  }
+  // A scroll at (`x`, `y`).
+  message Wheel {
+    float x = 1;
+    float y = 2;
+    // Horizontal amount (positive: right).
+    float dx = 3;
+    // Vertical amount (positive: down).
+    float dy = 4;
+    // The amounts are lines, else pixels.
+    bool lines = 5;
+    // Modifiers held now, as `Mods` bits.
+    uint32 mods = 6;
+  }
+  // Key `code` went down or up.
+  message Key {
+    // The physical key (`keys::Code`).
+    uint32 code = 1;
+    // Pressed, else released.
+    bool down = 2;
+    // Modifiers held now, as `Mods` bits.
+    uint32 mods = 3;
+  }
+  // Text typed as is.
+  message Text {
+    string text = 1;
+  }
+  // Puts text on the host's clipboard.
+  message Clipboard {
+    string text = 1;
+  }
+  // The viewer let go: release everything held.
+  message Release {}
+  // Ends the session.
+  message Close {}
+  // Share the host's sound at `bitrate` kilobits a second without starting
+  // over, or stop sharing sound when `bitrate` is 0.
+  message Audio {
+    uint32 bitrate = 1;
+  }
+
+  oneof kind {
+    Open open = 1;
+    Fit fit = 2;
+    Ack ack = 3;
+    Pointer pointer = 4;
+    Wheel wheel = 5;
+    Key key = 6;
+    Text text = 7;
+    Clipboard clipboard = 8;
+    Release release = 9;
+    Close close = 10;
+    // Frames from now on encode as it says (no reconnect); sent only to a
+    // host that listed codecs (`Event.Host.codecs`).
+    Quality quality = 11;
+    // Sent only to a host that advertised sound (`Event.Host.audio`).
+    Audio audio = 12;
+  }
+}
+
+// Host → viewer.
+message Event {
+  // The host and its displays.
+  message Host {
+    Os os = 1;
+    repeated Display displays = 2;
+    // The codecs it encodes, which `Quality` may name; empty (an older
+    // host): it takes no `Quality` request, and `Open.lossy` alone picks.
+    // Values this build does not know are skipped, not the message.
+    repeated Codec codecs = 3;
+    // Whether the host can share its sound; false from older hosts.
+    bool audio = 4;
+  }
+  // Sharing `display` as frames of `width` × `height`.
+  message Started {
+    Display display = 1;
+    uint32 width = 2;
+    uint32 height = 3;
+  }
+  // What changed.
+  message Frame {
+    // Its number (from 1, per session).
+    uint64 seq = 1;
+    repeated Tile tiles = 2;
+  }
+  // The pointer's new shape; unset: viewers draw none.
+  message CursorShape {
+    Cursor cursor = 1;
+  }
+  // The host's pointer moved (display px).
+  message CursorAt {
+    float x = 1;
+    float y = 2;
+  }
+  // The host's clipboard now holds this text.
+  message Clipboard {
+    string text = 1;
+  }
+  // Set: the host refuses injected input; unset: input works again.
+  message Input {
+    Failure failure = 1;
+  }
+  // Sharing stopped.
+  message Failed {
+    Failure failure = 1;
+  }
+  // A 20 ms Opus packet (48 kHz stereo); does not use frame credit.
+  message Audio {
+    // From 1 per session, including across sound off/on. A jump is a gap.
+    uint64 seq = 1;
+    bytes data = 2;
+  }
+  // Set: sound cannot be shared; unset: sound flows again.
+  message AudioStatus {
+    Failure failure = 1;
+  }
+
+  oneof kind {
+    Host host = 1;
+    Started started = 2;
+    Frame frame = 3;
+    CursorShape cursor = 4;
+    CursorAt cursor_at = 5;
+    Clipboard clipboard = 6;
+    Input input = 7;
+    Failed failed = 8;
+    // Only sent in response to a request for sound. Older viewers ignore them.
+    Audio audio = 9;
+    AudioStatus audio_status = 10;
+  }
+}

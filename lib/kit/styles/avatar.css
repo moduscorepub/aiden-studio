@@ -1,0 +1,12 @@
+/* Avatars: the retained `Avatar` component sheet. This host exports its status
+   dot as `::part(dot)`. */
+
+:host {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+:host::part(dot) {
+	flex: none;
+}

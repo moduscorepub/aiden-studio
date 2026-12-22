@@ -1,0 +1,15 @@
+[error.not_enough_memory_to_process_the_patch]
+en = "not enough memory to process the patch"
+fr = "mémoire insuffisante pour traiter le correctif"
+
+[error.patch_i_o_failed]
+en = "patch I/O failed: {detail}"
+fr = "erreur d’entrée/sortie du correctif : {detail}"
+
+[error.the_patch_is_compressed_with_an_unsupported_method]
+en = "the patch is compressed with an unsupported method"
+fr = "le correctif utilise une méthode de compression non prise en charge"
+
+[error.the_patch_is_damaged_or_does_not_fit]
+en = "the patch is damaged or does not fit the old data"
+fr = "le correctif est endommagé ou ne correspond pas aux anciennes données"

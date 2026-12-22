@@ -1,0 +1,132 @@
+/* Quick pickers (view/picker.rs) on the palette's glass: Change interface
+   style, Go to directory, Insert path (anchored under the terminal cursor,
+   the window not dimmed), Move pane to tab, and plugins' questions
+   (anchored over the focused pane, the window not dimmed). Paths:
+   the parent dim, the name strong; fuzzy hits are tinted, not heavier. The
+   card is the palette's .tn-cmdk and follows the font size with it
+   (overlays.css); picker.rs places an anchored card over its zoom. */
+
+@layer defaults;
+
+@scope (#pick) {
+	:scope {
+		position: fixed;
+		inset: 0;
+		z-index: 95;
+		/* Esc and a pick fade it out (motion::leave keeps it drawn for --leave: the card's exit, overlays.css) */
+		--leave: var(--leave-modal);
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		&:not(.closing) {
+			animation: fadeIn 0.18s var(--ease);
+		}
+		&[hidden] {
+			display: none;
+		}
+		&.anchored {
+			--leave: var(--leave-pop);
+			background: transparent;
+			backdrop-filter: none;
+			&:not(.closing) {
+				animation: none;
+			}
+			/* placed by picker.rs without the centering translate the palette's
+		   cmdkIn slides from: it arrives like a popover */
+			.tn-pk {
+				width: min(540px, calc(100vw - 24px));
+				animation: tnGlassIn 0.22s var(--out);
+				transform-origin: 50% 0;
+				> * {
+					animation: tnFaceIn 0.16s var(--out) 0.04s backwards;
+				}
+				.ck-list {
+					max-height: min(320px, 44vh);
+				}
+			}
+		}
+	}
+	.tn-pk-ic {
+		display: grid;
+		place-items: center;
+		flex: none;
+		color: var(--t3);
+		.ico {
+			width: 17px;
+			height: 17px;
+		}
+	}
+	.tn-pk-path {
+		display: flex;
+		align-items: baseline;
+		min-width: 0;
+		padding: 9px 18px 1px;
+		font: 12px var(--sans);
+		white-space: nowrap;
+		overflow: hidden;
+		&[hidden] {
+			display: none;
+		}
+		.dim {
+			color: var(--t4);
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.nm {
+			flex: none;
+			color: var(--t1);
+			font-weight: 500;
+		}
+	}
+	.tn-pk-item .ck-label {
+		&.path {
+			color: var(--t1);
+		}
+		.dim {
+			color: var(--t4);
+		}
+	}
+	.tn-pk {
+		.ck-label mark {
+			background: none;
+			color: var(--accent-ink);
+			font-weight: inherit;
+		}
+		/* one row height across the palette's scopes */
+		.tn-pk-item {
+			height: 40px;
+		}
+		/* the palette's lead column (overlays.css .tn-pl-item), sized for a tab's Deck icon */
+		.ck-ic {
+			width: 26px;
+			height: 26px;
+			> .ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		/* a tab's app icons stand on their own, the front one filling the slot */
+		.ck-ic.deck {
+			background: none;
+			box-shadow: none;
+			.tn-dk {
+				--dk: 32px;
+				margin: -3px;
+			}
+		}
+	}
+	.tn-pk-check {
+		flex: none;
+		display: grid;
+		place-items: center;
+		color: var(--accent-ink);
+		.ico {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.tn-pk-empty {
+		padding: 30px 16px;
+		font-size: 13px;
+		color: var(--t3);
+	}
+}

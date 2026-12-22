@@ -1,0 +1,22 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-trace variant="summary" status="done" :took="12000" :lines='[
+ {"id":"1","icon":"clock","title":"Thought about the lockfile","status":"done"},
+ {"id":"2","icon":"terminal","target":"pnpm --version","status":"done"}
+]'></sf-trace>
+<sf-trace variant="summary" status="error" :took="12000" open :lines='[
+ {"id":"1","icon":"clock","title":"Thought about the lockfile","status":"done","took":5000},
+ {"id":"2","icon":"terminal","target":"pnpm --version","status":"done","took":420},
+ {"id":"3","icon":"terminal","target":"git diff --stat HEAD~1","status":"done","took":180},
+ {"id":"4","icon":"terminal","target":"pnpm install --frozen-lockfile","status":"error","took":3100},
+ {"id":"5","icon":"globe","title":"Read 2 sources","status":"done","sources":[
+  {"title":"pnpm install","href":"https://pnpm.io/cli/install","site":"pnpm.io"},
+  {"title":"Frozen lockfile in CI","href":"https://github.com/pnpm/pnpm/issues/1890","site":"github.com"}]}
+]'></sf-trace>
+<sf-trace variant="summary" status="running" :age="8300" open :lines='[
+ {"id":"1","icon":"clock","title":"Thought about the lockfile","status":"done","took":5000},
+ {"id":"2","icon":"terminal","target":"pnpm install --lockfile-only","status":"running","age":3300},
+ {"id":"3","title":"Commit the lockfile","status":"pending"}
+]'></sf-trace>
+</sf-col>

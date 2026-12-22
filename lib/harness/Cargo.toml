@@ -1,0 +1,50 @@
+[package]
+name = "aiden-harness"
+description = "The Aiden app harness: scenario scripts, the headless session on a virtual clock, the control protocol and live control hub, layout dumps, accessibility audits, recordings and the `shot`, `serve` and `ctl` commands every app's command line can add."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = ["dev-fixtures"]
+reduce-transparency = ["aiden-window/reduce-transparency", "aiden-ui/reduce-transparency", "aiden-platform/reduce-transparency"]
+# `fixture_root!` falls back to the calling crate's directory, found at run
+# time, when `AIDEN_FIXTURE_ROOT` is unset (never under
+# `cfg(aiden_shipping)`). Without it the variable is required.
+dev-fixtures = []
+
+[dependencies]
+aiden-checkout.workspace = true
+bytemuck.workspace = true
+flume.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-math = { workspace = true, features = ["serde"] }
+aiden-platform.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+aiden-time.workspace = true
+aiden-trace.workspace = true
+aiden-ui = { workspace = true, features = ["inspect"] }
+aiden-window.workspace = true
+tracing.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
+aiden-color.workspace = true
+aiden-film.workspace = true
+aiden-hash.workspace = true
+aiden-media.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

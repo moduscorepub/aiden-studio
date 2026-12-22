@@ -1,0 +1,293 @@
+/* Pagers (kinds/pager.rs): the control under a paged list or table.
+   range (default): "12–24 of 312" in mono, the counts strong and the words dim, with ‹ › joined
+   in one 28px capsule at the far end (a pager laid out full width puts them at the right).
+   pages: bare ‹ › around 28px mono pills; the current page an accent-tinted pill, gaps a dim
+   "…". The window keeps seven slots, so paging never moves the arrows.
+   more: a quiet row closing a list: an accent "Show 50 more" pill (chevron, a spinner while
+   loading) and the dim "· 262 left", centered; "All 312 shown" once nothing is left.
+   Words are Geist, numbers mono and tabular, whatever the region's font. */
+
+@scope (.sf-region, .sf-pager) {
+	.sf-pager {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+		min-height: 28px;
+		font: 400 13px/16px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		user-select: none;
+		-webkit-user-select: none;
+		/* the spinner: an accent ring and dot, whatever ink is around it */
+		--tc: var(--accent);
+		.sf-orbit {
+			color: var(--accent-ink);
+		}
+
+		/* ---------- the ‹ › steps (range and pages) */
+		.sf-pager-step {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 28px;
+			height: 28px;
+			border-radius: var(--ctl-r);
+			color: var(--t2);
+			/* the press lands at once; the hover fades out, the release settles */
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+			&.prev .ico {
+				transform: rotate(180deg);
+			}
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition-duration: 0s, 0s, 0.3s;
+			}
+			&:active {
+				transform: scale(0.92);
+				transition: transform 0.1s var(--out);
+			}
+			/* at a bound: drawn, dim and inert */
+			&.off {
+				color: var(--t4);
+			}
+			&.off:hover {
+				color: var(--t4);
+				background: transparent;
+			}
+			&.off:active {
+				transform: none;
+			}
+		}
+
+		/* ---------- range */
+		&[data-variant='range'] {
+			justify-content: space-between;
+		}
+		.sf-pager-range {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			min-width: 0;
+			overflow: hidden;
+			font: 500 13px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--t1);
+			.pre,
+			.of {
+				font-weight: 400;
+				color: var(--t3);
+			}
+			.of {
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.sf-orbit {
+				flex: none;
+			}
+		}
+		/* one capsule, a hairline between its halves */
+		.sf-pager-steps {
+			flex: none;
+			display: flex;
+			align-items: center;
+			height: 28px;
+			padding: 1px;
+			border-radius: var(--ctl-r);
+			background: var(--fill-2, var(--fill-2));
+			box-shadow: inset 0 0 0 1px var(--l2);
+			.sf-pager-step {
+				width: 31px;
+				height: 26px;
+				border-radius: 7px 3px 3px 7px;
+				&.next {
+					border-radius: 3px 7px 7px 3px;
+				}
+				&:hover {
+					background: var(--fill-3);
+				}
+				&.off:hover {
+					background: transparent;
+				}
+			}
+		}
+		.sf-pager-sep {
+			flex: none;
+			width: 1px;
+			height: 14px;
+			background: var(--l2);
+		}
+
+		/* ---------- pages */
+		&[data-variant='pages'] {
+			gap: 2px;
+		}
+		.sf-pager-list {
+			display: flex;
+			align-items: center;
+			gap: 2px;
+			min-width: 0;
+			/* every slot (gaps too) as wide as the widest page number (`data-w` characters, mono
+			   7.5px each plus the pill's padding), so paging never moves the arrows */
+			&[data-w='2'] > .sf-pager-pg {
+				min-width: 30px;
+			}
+			&[data-w='3'] > .sf-pager-pg {
+				min-width: 38px;
+			}
+			&[data-w='5'] > .sf-pager-pg {
+				min-width: 52px;
+			}
+			&[data-w='6'] > .sf-pager-pg {
+				min-width: 60px;
+			}
+			&[data-w='7'] > .sf-pager-pg {
+				min-width: 68px;
+			}
+			&[data-w='9'] > .sf-pager-pg {
+				min-width: 82px;
+			}
+			&[data-w='10'] > .sf-pager-pg {
+				min-width: 90px;
+			}
+			&[data-w='11'] > .sf-pager-pg {
+				min-width: 98px;
+			}
+		}
+		.sf-pager-pg {
+			position: relative;
+			flex: none;
+			display: grid;
+			place-items: center;
+			min-width: 28px;
+			height: 28px;
+			padding: 0 7px;
+			border-radius: var(--ctl-r);
+			font: 500 13px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t2);
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition-duration: 0s, 0s, 0s, 0.3s;
+			}
+			&:active {
+				transform: scale(0.94);
+				transition: transform 0.1s var(--out);
+			}
+			&.on {
+				font-weight: 600;
+				color: var(--accent-ink);
+				background: var(--accent-tint);
+				box-shadow: inset 0 0 0 1px var(--accent-border);
+			}
+			&.on:active {
+				transform: none;
+			}
+			&.gap {
+				padding: 0;
+				font-weight: 400;
+				color: var(--t4);
+			}
+			&.gap:hover {
+				background: transparent;
+			}
+			&.gap:active {
+				transform: none;
+			}
+			/* loading the current page: the ring in its pill, the number's room kept */
+			&.busy > .n {
+				opacity: 0;
+			}
+			> .sf-orbit {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				margin: -6px 0 0 -6px;
+			}
+		}
+
+		/* ---------- more */
+		/* a hairline like a table row's closes the list above */
+		&[data-variant='more'] {
+			justify-content: center;
+			gap: 0;
+			min-height: 40px;
+			padding: 6px 0 2px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.sf-pager-more {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			height: 28px;
+			padding: 0 12px 0 9px;
+			border-radius: 999px;
+			font: 500 13px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--accent-ink);
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				background: var(--accent-tint);
+				transition-duration: 0s, 0s, 0.3s;
+			}
+			&:active {
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			&.busy {
+				color: var(--t3);
+			}
+			&.busy:hover {
+				background: transparent;
+			}
+			&.busy:active {
+				transform: none;
+			}
+		}
+		.sf-pager-ic {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			height: 14px;
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.sf-pager-left,
+		.sf-pager-done {
+			flex: none;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--t3);
+		}
+		.sf-pager-left .dot {
+			margin: 0 6px 0 0;
+			color: var(--t3);
+		}
+		.sf-pager-left {
+			margin-left: -2px;
+		}
+	}
+}

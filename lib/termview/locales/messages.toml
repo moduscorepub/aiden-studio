@@ -1,0 +1,91 @@
+[grid.label]
+en = "Terminal"
+fr = "Terminal"
+
+[grid.input]
+en = "Terminal input"
+fr = "Saisie du terminal"
+
+[grid.copied]
+en = "Copied"
+fr = "Copié"
+
+[grid.back_to_live]
+en = "Back to the live screen"
+fr = "Revenir à l’affichage en direct"
+
+[grid.latest]
+en = "Latest"
+fr = "Le plus récent"
+
+[grid.lines_below]
+en = "{count, plural, one {{count} line below} other {{count} lines below}}"
+fr = "{count, plural, one {{count} ligne plus bas} other {{count} lignes plus bas}}"
+
+[grid.turn]
+en = "turn {count}"
+fr = "Tour {count}"
+
+[grid.turn_of]
+en = "turn {turn} of {total}"
+fr = "Tour {turn} sur {total}"
+
+[prompt.toolbar]
+en = "Prompts"
+fr = "Invites"
+
+[prompt.previous]
+en = "Previous prompt"
+fr = "Invite précédente"
+
+[prompt.next]
+en = "Next prompt"
+fr = "Invite suivante"
+
+[prompt.live]
+en = "Live"
+fr = "En direct"
+
+[prompt.new_lines]
+en = "{count} new"
+fr = "{count} en plus"
+
+[prompt.failed]
+en = "Command failed"
+fr = "Échec de la commande"
+
+[prompt.failed_actions]
+en = "Command failed: more actions"
+fr = "Échec de la commande : autres actions"
+
+[prompt.fold]
+en = "{count, plural, other {{digits} lines · Fold}}"
+fr = "{count, plural, other {{digits} lignes · Replier}}"
+
+[prompt.unfold]
+en = "{count, plural, other {{digits} lines folded · Unfold}}"
+fr = "{count, plural, other {{digits} lignes repliées · Déplier}}"
+
+[prompt.status_duration]
+en = "{status} · {duration}"
+fr = "{status} · {duration}"
+
+[duration.milliseconds]
+en = "{ms}ms"
+fr = "{ms} ms"
+
+[duration.seconds]
+en = "{seconds}.{tenths}s"
+fr = "{seconds},{tenths} s"
+
+[duration.minutes_seconds]
+en = "{minutes}m {seconds}s"
+fr = "{minutes} min {seconds} s"
+
+[link.open_command]
+en = "{url}  ⌘-click to open"
+fr = "{url}  ⌘ + clic pour ouvrir"
+
+[link.open_control]
+en = "{url}  Ctrl-click to open"
+fr = "{url}  Ctrl + clic pour ouvrir"

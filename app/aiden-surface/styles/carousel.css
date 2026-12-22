@@ -1,0 +1,372 @@
+/* Carousel (kinds/carousel.rs): slides shown one at a time on a track that slides sideways.
+   peek (default): the current slide with the next one peeking in, a glass "2 / 5" counter over
+   the slide and a caption row (title, small previous/next buttons) under it. arrows: round glass
+   arrows over the slide's edges, page dots below. strip: a filmstrip of thumbnails under the
+   slide, the current one ringed in the accent. The track moves by --sf-carousel-i (plus
+   --sf-carousel-pull while a swipe follows the fingers); slides are --sf-carousel-h tall. */
+@scope (.sf-region, .sf-carousel) {
+	.sf-carousel {
+		--sf-carousel-w: 100%;
+		--sf-carousel-gap: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		min-width: 0;
+
+		&[data-variant='peek'] {
+			--sf-carousel-w: 84%;
+			--sf-carousel-gap: 8px;
+		}
+
+		/* ---------- stage: the slides and what floats over them */
+		.sf-carousel-stage {
+			position: relative;
+			min-width: 0;
+		}
+		.sf-carousel-view {
+			overflow: hidden;
+			border-radius: var(--r-card);
+		}
+		.sf-carousel-track {
+			--sf-carousel-tail: 0px;
+			display: flex;
+			gap: var(--sf-carousel-gap);
+			transform: translateX(
+				calc(
+					(var(--sf-carousel-i, 0) + var(--sf-carousel-pull, 0)) *
+						(0px - var(--sf-carousel-w) - var(--sf-carousel-gap)) + var(--sf-carousel-tail)
+				)
+			);
+			transition: transform 0.32s var(--out);
+			&.drag {
+				transition: none;
+			}
+		}
+		.sf-carousel-slide {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			flex: 0 0 var(--sf-carousel-w);
+			min-width: 0;
+			height: var(--sf-carousel-h, 200px);
+			overflow: hidden;
+			border-radius: var(--r-card);
+			background: var(--bg-1);
+			transition: opacity 0.24s var(--ease);
+			/* a hairline over the picture, never under it */
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				box-shadow: inset 0 0 0 1px var(--l1);
+				pointer-events: none;
+			}
+			/* only the current slide's content takes the pointer */
+			> * {
+				flex: 1 1 auto;
+				min-height: 0;
+				pointer-events: none;
+			}
+			&.on > * {
+				pointer-events: auto;
+			}
+			/* anything but a picture sits inside the slide's margins */
+			> :not(.sf-image) {
+				padding: 14px 16px;
+				overflow: hidden;
+			}
+			/* a picture fills its slide */
+			> .sf-image {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			> .sf-image > .sf-img-frame {
+				width: 100%;
+				height: 100%;
+				max-width: none;
+				border-radius: 0;
+				box-shadow: none;
+			}
+		}
+		/* the last slide lines up with the right edge; the previous one peeks in from the left */
+		&[data-variant='peek'].at-end {
+			.sf-carousel-track {
+				--sf-carousel-tail: calc(100% - var(--sf-carousel-w));
+			}
+			.sf-carousel-count {
+				right: 10px;
+			}
+			.sf-carousel-foot {
+				margin-left: auto;
+			}
+		}
+		/* the next slide peeks in, quieter, and brings itself in on a click */
+		&[data-variant='peek'] .sf-carousel-slide {
+			opacity: 0.5;
+			&.on {
+				opacity: 1;
+			}
+			&.peek {
+				cursor: pointer;
+				&:hover {
+					opacity: 0.72;
+				}
+			}
+		}
+
+		/* ---------- clear glass over the slide: arrows (arrows) and counter (peek). Over media, so
+		   the glass is clear under a local dim and the glyphs are bold white */
+		.sf-carousel-arrow,
+		.sf-carousel-count {
+			position: absolute;
+			background: rgb(0 0 0 / 35%);
+			backdrop-filter: glass(clear);
+			box-shadow: var(--pop-shadow);
+			color: #fff;
+		}
+		.sf-carousel-arrow {
+			top: calc(50% - 15px);
+			display: none;
+			place-items: center;
+			width: 30px;
+			height: 30px;
+			padding: 0;
+			border: 0;
+			border-radius: 999px;
+			cursor: pointer;
+			transition:
+				opacity 0.2s var(--ease),
+				transform 0.16s var(--ease),
+				background-color 0.16s var(--ease);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+			&.prev {
+				left: 10px;
+				.ico {
+					transform: rotate(180deg);
+				}
+			}
+			&.next {
+				right: 10px;
+			}
+			&:hover {
+				background: rgb(0 0 0 / 45%);
+				transform: scale(1.06);
+			}
+			&:active {
+				transform: scale(0.94);
+			}
+			&[disabled] {
+				opacity: 0;
+				transform: scale(0.9);
+				pointer-events: none;
+			}
+		}
+		&[data-variant='arrows'] .sf-carousel-arrow {
+			display: grid;
+		}
+		/* text never runs under the arrows */
+		&[data-variant='arrows'] .sf-carousel-slide > :not(.sf-image) {
+			padding: 14px 52px;
+		}
+		.sf-carousel-count {
+			top: 10px;
+			/* over the current slide, clear of the peeking one */
+			right: calc(100% - var(--sf-carousel-w) + 10px);
+			display: none;
+			height: 22px;
+			padding: 0 9px;
+			border-radius: 999px;
+			font: 600 12px/22px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			pointer-events: none;
+		}
+		&[data-variant='peek'] .sf-carousel-count {
+			display: block;
+		}
+
+		/* ---------- caption row (peek) */
+		.sf-carousel-foot {
+			display: none;
+			align-items: center;
+			gap: 8px;
+			min-width: 0;
+			/* lined up with the current slide */
+			width: var(--sf-carousel-w);
+		}
+		&[data-variant='peek'] .sf-carousel-foot {
+			display: flex;
+		}
+		.sf-carousel-cap {
+			flex: 1 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			color: var(--t2);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.sf-carousel-nav {
+			display: flex;
+			flex: none;
+			gap: 2px;
+			margin-left: auto;
+		}
+		.sf-carousel-foot.solo .sf-carousel-nav {
+			display: none;
+		}
+		.sf-carousel-step {
+			display: inline-grid;
+			place-items: center;
+			width: 22px;
+			height: 22px;
+			padding: 0;
+			border: 0;
+			border-radius: var(--r-chip);
+			background: transparent;
+			color: var(--t2);
+			cursor: pointer;
+			transition:
+				background-color 0.12s var(--ease),
+				color 0.12s var(--ease),
+				transform 0.12s var(--ease);
+			.ico {
+				width: 13px;
+				height: 13px;
+			}
+			&.prev .ico {
+				transform: rotate(180deg);
+			}
+			&:hover {
+				background: var(--fill-2);
+				color: var(--t1);
+			}
+			&:active {
+				background: var(--fill-3);
+				transform: scale(0.92);
+			}
+			&[disabled] {
+				color: var(--t4);
+				background: transparent;
+				transform: none;
+				cursor: default;
+			}
+		}
+
+		/* ---------- page dots (arrows) */
+		.sf-carousel-dots {
+			display: none;
+			justify-content: center;
+			align-items: center;
+			gap: 2px;
+		}
+		&[data-variant='arrows'] .sf-carousel-dots {
+			display: flex;
+		}
+		.sf-carousel-dot {
+			display: grid;
+			place-items: center;
+			height: 16px;
+			min-width: 14px;
+			padding: 0 4px;
+			border: 0;
+			background: transparent;
+			cursor: pointer;
+			&::before {
+				content: '';
+				width: 6px;
+				height: 6px;
+				border-radius: 999px;
+				background: var(--fill-4);
+				transition:
+					width 0.28s var(--out),
+					background-color 0.2s var(--ease);
+			}
+			&:hover::before {
+				background: var(--t3);
+			}
+			&.on::before {
+				width: 18px;
+				background: var(--t2);
+			}
+		}
+
+		/* ---------- filmstrip (strip) */
+		.sf-carousel-strip {
+			display: none;
+			gap: 6px;
+			min-width: 0;
+		}
+		&[data-variant='strip'] .sf-carousel-strip {
+			display: flex;
+		}
+		.sf-carousel-thumb {
+			position: relative;
+			display: grid;
+			place-items: center;
+			flex: 1 1 0;
+			min-width: 32px;
+			max-width: 104px;
+			height: 44px;
+			padding: 0;
+			border: 0;
+			border-radius: var(--ctl-r);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			color: var(--t3);
+			opacity: 0.7;
+			cursor: pointer;
+			transition:
+				opacity 0.16s var(--ease),
+				box-shadow 0.2s var(--ease),
+				transform 0.12s var(--ease);
+			.sf-carousel-ph {
+				display: grid;
+				place-items: center;
+				.ico {
+					width: 15px;
+					height: 15px;
+				}
+			}
+			&.sf-thumb-ready .sf-carousel-ph {
+				display: none;
+			}
+			.sf-thumb {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			&:hover {
+				opacity: 0.9;
+			}
+			&:active {
+				transform: scale(0.96);
+			}
+			&.on {
+				opacity: 1;
+				box-shadow:
+					0 0 0 2px var(--accent),
+					0 0 0 4px var(--accent-border);
+			}
+		}
+	}
+}
+
+/* reduced motion: the track cuts to the slide and does not follow the fingers */
+@media (prefers-reduced-motion: reduce) {
+	.sf-carousel .sf-carousel-track {
+		--sf-carousel-pull: 0;
+	}
+}
+.sf-still .sf-carousel .sf-carousel-track {
+	--sf-carousel-pull: 0;
+}

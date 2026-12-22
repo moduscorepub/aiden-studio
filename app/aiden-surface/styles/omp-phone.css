@@ -1,0 +1,818 @@
+/* omp on a phone (html.tn-phone; kinds/phone_sheet.rs): the one sheet grammar every omp sheet
+   follows there. A card the program floats (`overlay` not anchored to a node or caret) is a
+   bottom sheet, `.sf-overlay.ph`: at the medium detent it floats inset on modal glass and hugs
+   its content, at the large one (`.ph-lg`, or `.ph-up` once pulled up) it turns solid and fills
+   the pane under the top bar, edge to edge with 12px top corners. A grabber
+   (`.sf-ov-grab`) tops it; the head is 54px with the title, and Done (`.sf-ov-done`) for the
+   panels that only show something. A drag on the grabber or head follows the finger
+   (`--ph-dy`, `.ph-held`) and springs back or closes. omp-phone-pickers.css,
+   omp-phone-panels.css and omp-phone-forms.css restyle what each sheet holds. */
+
+@scope (html.tn-phone) {
+	html.tn-phone {
+		/* the sheet's corner, spring and grabber are the phone shell's one
+		   sheet primitive (Aiden phone.css: --ph-sheet-*, --ph-spring, --ph-grab-*) */
+
+		.sf-overlay.ph {
+			flex-direction: column;
+			justify-content: flex-end;
+			align-items: stretch;
+			/* short of the top it floats, inset on glass; large, it runs solid edge to edge */
+			padding: 0 var(--ph-sheet-inset) var(--ph-sheet-inset);
+			> .sf-ov-card {
+				flex: none;
+				width: auto;
+				max-width: none;
+				max-height: 88%;
+				padding-top: 14px;
+				padding-bottom: max(14px, calc(var(--tn-home) - var(--ph-sheet-inset)));
+				border-radius: var(--ph-sheet-r);
+				transform: translateY(var(--ph-dy, 0px));
+				transform-origin: 50% 100%;
+				background: var(--modal-fill);
+				backdrop-filter: var(--modal-filter);
+				box-shadow: var(--ph-sheet-shadow);
+				/* a detent change carries the corners with it (no pop), and the glass turns
+				   solid or forms again on the way */
+				transition:
+					transform 0.5s var(--ph-spring),
+					border-radius 0.5s var(--ph-spring),
+					background-color 0.3s var(--ease),
+					backdrop-filter 0.3s var(--ease);
+				animation: ph-rise 0.8s var(--ph-spring);
+			}
+			&.ph-held > .sf-ov-card {
+				transition: none;
+			}
+			/* large: the whole pane under the top bar, edge to edge, the foot clear of the home indicator */
+			&:is(.ph-lg, .ph-up) {
+				padding: 6px 0 0;
+				> .sf-ov-card {
+					flex: 1;
+					max-height: none;
+					padding-bottom: var(--tn-home);
+					border-radius: var(--ph-sheet-top-r);
+					background: var(--bg-6);
+					backdrop-filter: none;
+				}
+			}
+			.sf-ov-grab {
+				position: absolute;
+				top: 6px;
+				left: 50%;
+				z-index: 21;
+				width: var(--ph-grab-w);
+				height: var(--ph-grab-h);
+				margin-left: -18px;
+				border-radius: 999px;
+				background: var(--ph-grab-bg);
+			}
+			.sf-ov-head {
+				min-height: 54px;
+				padding: 0 12px 0 20px;
+				font: 600 17px/1.25 var(--sans);
+				letter-spacing: -0.02em;
+				box-shadow: none;
+			}
+			.sf-ov-ic {
+				display: none;
+			}
+			.sf-ov-title {
+				flex: 1;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.sf-ov-meta {
+				font: 12px/1.3 var(--sans);
+				color: var(--t3);
+			}
+			/* Done: plain accent text (no shape) */
+			.sf-ov-done {
+				flex: none;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: var(--tp-ctl);
+				padding: 0 8px;
+				border: 0;
+				background: none;
+				font: 600 17px/1 var(--sans);
+				color: var(--accent-ink);
+				-aiden-vibrancy: none;
+			}
+			/* touch: no keycap hints and no tooltips' shortcuts in a sheet */
+			.sf-kbd {
+				display: none;
+			}
+		}
+		/* `/` and `@` suggestions (omp.autocomplete, anchored at the composer's caret on the desktop): a
+		   full-width glass strip that buds from the composer's top edge (overlay.rs places it, never off
+		   the screen). A row is an icon tile, the command or file name (mono, what was typed in accent)
+		   over its one-line description or folder, and a live value at the end; folders come first, as
+		   omp sends them, with a chevron; a tap on a file or folder inserts or opens it, on a command
+		   runs it, and a command's fill arrow (↖) at the row's end puts it in the prompt for its
+		   arguments. A press on the strip leaves the keyboard up (phone_sheet.rs Strip) */
+		.sf-overlay.ph-strip {
+			padding: 0;
+			> .sf-ov-card {
+				/* the layer less the strip's 8px insets either side (phone_sheet.rs STRIP_INSET),
+				   however wide its rows' text would have it */
+				width: auto;
+				min-width: 0;
+				max-width: none;
+				padding: 6px;
+				border-radius: 28px;
+				transform-origin: 50% 100%;
+				animation: ph-bud 0.5s var(--ph-spring);
+			}
+			.sf-ov-body {
+				padding: 0;
+			}
+			.sf-list {
+				--sf-row: 56px;
+			}
+			.sf-item {
+				display: grid;
+				grid-template-columns: 36px minmax(0, 1fr) auto;
+				grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+				column-gap: 12px;
+				min-height: 56px;
+				padding: 6px 14px 6px 10px;
+				border-radius: 22px;
+				/* the selection is a tint; the desktop's leading bar is a keyboard cursor */
+				&::after {
+					display: none;
+				}
+				&.sel {
+					background-color: var(--row-cur);
+				}
+			}
+			.sf-item-ic {
+				grid-row: 1 / 5;
+				align-self: center;
+				grid-column: 1;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 36px;
+				height: 36px;
+				border-radius: 10px;
+				background: var(--fill-2);
+				color: var(--t2);
+			}
+			.sf-item-label {
+				grid-row: 2;
+				grid-column: 2;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font: 16px/1.3 var(--sans);
+				color: var(--t1);
+				.sf-t-mark,
+				mark {
+					background: none;
+					color: var(--accent-ink);
+				}
+			}
+			.sf-item-detail {
+				grid-row: 3;
+				grid-column: 2;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font: var(--tp-meta) / 1.35 var(--sans);
+				color: var(--t3);
+			}
+			.sf-item-value {
+				grid-row: 1 / 5;
+				grid-column: 3;
+				align-self: center;
+				max-width: 120px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font: 13px/1 var(--sans);
+				color: var(--t3);
+			}
+			.sf-item-hint {
+				display: none;
+			}
+			/* the fill arrow: iOS's search suggestions' ↖, a whole-height 44px target running to the
+			   row's rounded end */
+			&:not(.ph-files) .sf-item {
+				grid-template-columns: 36px minmax(0, 1fr) auto auto;
+			}
+			&:not(.ph-files) .sf-item-fill {
+				display: flex;
+				grid-row: 1 / 5;
+				grid-column: 4;
+				align-self: stretch;
+				align-items: center;
+				justify-content: center;
+				width: 44px;
+				margin: -6px -14px -6px -6px;
+				padding: 0;
+				border: 0;
+				border-radius: 0 22px 22px 0;
+				background-color: transparent;
+				color: var(--t3);
+				svg {
+					width: 18px;
+					height: 18px;
+					transform: scaleX(-1);
+				}
+			}
+			/* All commands under a command strip's matches; the Commands head while it is the whole
+			   list (.ph-all) */
+			.ph-strip-all {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-height: 52px;
+				margin-top: 2px;
+				padding: 0 18px 0 10px;
+				border: 0;
+				border-radius: 22px;
+				background-color: transparent;
+				box-shadow: inset 0 1px 0 var(--l1);
+				font: 16px/1 var(--sans);
+				color: var(--t2);
+				.ic {
+					width: 36px;
+					text-align: center;
+					font: 18px/1 var(--sans);
+					color: var(--t3);
+				}
+				.t {
+					flex: 1;
+					text-align: left;
+				}
+				.n {
+					font: 13px/1 var(--sans);
+					font-variant-numeric: tabular-nums;
+					color: var(--t3);
+				}
+				.chev {
+					font-size: 18px;
+					color: var(--t3);
+				}
+			}
+			.ph-strip-head {
+				display: none;
+			}
+			/* inside a folder (`@src/`): the crumb back up, a 32px flat chip over the rows
+			   (kinds/mention_phone.rs) */
+			.ph-crumb:not(.sf-hidden) {
+				align-self: flex-start;
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				height: 32px;
+				margin: 6px 0 8px;
+				padding: 0 12px 0 8px;
+				border: 0;
+				border-radius: var(--ctl-r-touch);
+				background-color: var(--fill-2);
+				font: 14px/1 var(--sans);
+				color: var(--t1);
+				animation: ph-fade 0.2s linear;
+				.chev {
+					font: 400 22px/1 var(--sans);
+					color: var(--t2);
+				}
+			}
+			/* a long-pressed file's first lines, lifted in place of the rows; a tap puts it down */
+			.sf-ov-card.ph-peeking > :not(.ph-peek) {
+				display: none;
+			}
+			.ph-peek:not(.sf-hidden) {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				padding: 12px 14px 14px;
+				border-radius: 22px;
+				background-color: var(--fill-2);
+				animation: ph-bud 0.3s var(--ph-spring);
+				.ph-peek-h {
+					display: flex;
+					align-items: baseline;
+					gap: 10px;
+					min-width: 0;
+				}
+				.n {
+					flex: none;
+					font: 600 15px/1.3 var(--sans);
+					color: var(--t1);
+				}
+				.d {
+					flex: 1;
+					min-width: 0;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font: 13px/1.3 var(--sans);
+					color: var(--t3);
+				}
+				.ph-peek-code {
+					margin: 0;
+					max-height: 240px;
+					overflow: hidden;
+					white-space: pre;
+					font: 13px/1.5 var(--tv-font, var(--mono));
+					color: var(--t2);
+					&.loading,
+					&.failed {
+						color: var(--t3);
+					}
+				}
+			}
+			&.ph-all {
+				.ph-strip-head:not(.sf-hidden) {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					min-height: 54px;
+					padding: 0 6px 0 14px;
+					.t {
+						font: 600 17px/1.25 var(--sans);
+						color: var(--t1);
+					}
+					.n {
+						flex: 1;
+						font: 13px/1 var(--sans);
+						font-variant-numeric: tabular-nums;
+						color: var(--t3);
+					}
+					.sf-ov-done {
+						display: inline-flex;
+						align-items: center;
+						height: var(--tp-ctl);
+						padding: 0 8px;
+						border: 0;
+						background: none;
+						font: 600 17px/1 var(--sans);
+						color: var(--accent-ink);
+						-aiden-vibrancy: none;
+					}
+				}
+				.ph-strip-all {
+					display: none;
+				}
+			}
+		}
+		/* when omp asks (omp.editor.ask, in place of the composer; kinds/ask_phone.rs): a sheet at the
+		   medium detent with a grabber that parks it, the question as its title, Later (omp's Hide) at
+		   the head's end, answers as whole-row targets of at least 60px whose description wraps in
+		   full, and Note · Skip · Submit (the solid primary) in the footer */
+		/* a medium sheet: it floats in from the screen's sides and foot on glass, the phone's one
+		   sheet shape (aiden phone.css --ph-sheet-*), also over a folded dock */
+		.sf-region.sf-dock.sf-chat-reader .sf-col[data-role='omp.editor.ask'] {
+			margin: 0 var(--ph-sheet-inset) var(--ph-sheet-inset);
+		}
+		.sf-region.sf-dock .sf-col[data-role='omp.editor.ask'] {
+			position: relative;
+			gap: 10px;
+			margin: 0 var(--ph-sheet-inset) var(--ph-sheet-inset);
+			padding: 24px 12px max(10px, calc(var(--tn-home) * 0.4 + 10px - var(--ph-sheet-inset)));
+			border-radius: var(--ph-sheet-r);
+			animation: ph-rise 0.8s var(--ph-spring);
+			.ph-ask-grab {
+				position: absolute;
+				top: 0;
+				left: 50%;
+				z-index: 2;
+				width: 96px;
+				height: 22px;
+				margin-left: -48px;
+				&::before {
+					content: '';
+					position: absolute;
+					top: 7px;
+					left: 30px;
+					width: 36px;
+					height: 5px;
+					border-radius: 999px;
+					background: var(--fill-4);
+				}
+			}
+			/* the question keeps the whole width (its md lays its lines out at its own width); Later
+			   sits in the head strip above it (ask_phone.rs: `.ph-ask-later`) */
+			&.ph-ask-later {
+				padding-top: 64px;
+			}
+			/* the question takes taps (its links, code): at least a finger's 32px, one line or more */
+			> .sf-md[data-role='omp.ask.question'] {
+				padding: 0 8px;
+				> .md {
+					min-height: 32px;
+				}
+			}
+			/* several questions' step chips: finger-sized */
+			> .sf-row[data-role='omp.ask.head'] > .sf-tabs {
+				--ask-tab-x: 14px;
+				.sf-tab {
+					min-height: 40px;
+					font-size: 14px;
+				}
+			}
+			.sf-list[data-role='omp.ask.options'] {
+				--sf-row: 60px;
+				--ask-label-inset: 44px;
+				.sf-item {
+					flex-wrap: wrap;
+					align-items: flex-start;
+					min-height: 60px;
+					height: auto;
+					padding: 12px 14px 12px var(--ask-label-inset);
+					border-radius: 18px;
+					/* the marker keeps the card row's own inset */
+					&::before,
+					.sf-item-ic {
+						left: 14px;
+					}
+					/* Focus is neutral; the radio/check marker alone indicates an answer. */
+					&.sel,
+					&.sel:hover {
+						background-color: var(--fill-2);
+					}
+				}
+				:is(.sf-item-label, .sf-item-field) {
+					font: 500 16px/1.35 var(--sans);
+					white-space: normal;
+				}
+				.sf-item-detail {
+					flex: 1 1 100%;
+					font: 14px/1.4 var(--sans);
+					white-space: normal;
+					overflow: visible;
+					color: var(--t3);
+				}
+			}
+			/* one line: the timer, Later, Skip and Submit fit the sheet's width */
+			> .sf-row[data-role='omp.actions'] {
+				flex-wrap: nowrap;
+				min-height: 56px;
+				padding: 6px 10px 0;
+				box-shadow: none;
+			}
+			/* Keep Note available for the highlighted answer; wrap rather than overflow. */
+			> .sf-row[data-role='omp.actions']:has(> [data-id$='actions/note']) {
+				flex-wrap: wrap;
+				justify-content: flex-end;
+				row-gap: 8px;
+			}
+			[data-role='omp.btn'] {
+				min-height: 32px;
+				padding: 0 14px;
+				border: 0;
+				border-radius: var(--ctl-r-touch);
+				background-color: var(--fill-2);
+				box-shadow: none;
+				font: 500 14px/1 var(--sans);
+			}
+			/* Hide is Later, at the head's end. */
+			[data-role='omp.btn'].ph-later {
+				position: absolute;
+				top: 18px;
+				right: 12px;
+			}
+			/* the primary: solid accent, flat (`background` whole, over the themed primary's face) */
+			[data-role='omp.btn'][data-id$='actions/submit'] {
+				flex: none;
+				padding: 0 16px;
+				background: var(--accent-fill);
+				box-shadow: none;
+				font-weight: 600;
+				white-space: nowrap;
+				color: #fff;
+			}
+		}
+		/* parked: a peek bar above the composer's place, the question, how long it has waited and
+		   Show to answer, with the earlier choices kept */
+		.sf-region.sf-dock .sf-col[data-role='omp.editor.ask.hidden'] {
+			margin: 0 8px calc(var(--tn-home) * 0.4 + 8px);
+			padding: 8px 8px 8px 18px;
+			border-radius: 32px;
+			animation: ph-fade 0.25s linear;
+			> .sf-row[data-role='omp.actions'] {
+				min-height: 48px;
+				gap: 8px;
+			}
+			[data-role='omp.ask.summary'] {
+				flex: 1;
+				min-width: 0;
+				font: 500 15px/1.3 var(--sans);
+			}
+			[data-role='omp.btn'] {
+				min-height: 32px;
+				padding: 0 14px;
+				border: 0;
+				border-radius: var(--ctl-r-touch);
+				background-color: var(--fill-2);
+				box-shadow: none;
+				font: 500 14px/1 var(--sans);
+			}
+			[data-role='omp.btn'][data-id$='actions/show'] {
+				background: var(--accent-fill);
+				box-shadow: none;
+				font-weight: 600;
+				color: #fff;
+			}
+		}
+		/* An agent's question over the composer (omp-panels.css): an approval's command or diff
+		   scrolls in a shorter box; the answers at finger size. */
+		.sf-region.sf-dock
+			.sf-col[data-role='omp.dock.dialog']
+			> .sf-col:is(
+				[data-role='omp.overlay.permission'],
+				[data-role='omp.overlay.ask'],
+				[data-role='omp.overlay.login']
+			) {
+			--aq-x: 16px;
+			> .sf-col > :is(.sf-code > .sf-code-body, .sf-diff) {
+				max-height: min(calc(8 * var(--sf-lh) + 8px), 30vh);
+			}
+			> .sf-row[data-role='omp.actions']:last-child {
+				gap: 8px;
+				padding: 4px 16px;
+				[data-role='omp.btn'] {
+					min-height: 32px;
+					margin: 6px 0;
+					padding: 0 14px;
+					border-radius: var(--ctl-r-touch);
+					font: 500 14px/1 var(--sans);
+				}
+			}
+		}
+
+		/* ---------- the chat's own parts at finger size (no keys, no hover).
+		   Keycaps: a keycap that only names a key hides; one that is a button (Send) draws its icon
+		   (kinds/chips.rs: .sf-phone-hint, .sf-kbd-tap) */
+		.sf .sf-kbd.sf-phone-hint {
+			display: none;
+		}
+		.sf .sf-kbd.sf-kbd-tap {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			.ico {
+				width: 18px;
+				height: 18px;
+			}
+		}
+		/* Send: a 44px target drawn as the 32px disc it was (the disc its ::before), reaching 12px
+		   into the gap before it and over and under the bar, so it lays out as the disc did and the
+		   bar keeps room for its chips (bar.rs measures where it ends) */
+		.sf-chat-reader:not(.sf-folded) [data-role='omp.composer.send'].sf-kbd-tap {
+			position: relative;
+			width: var(--tp-ctl);
+			height: var(--tp-ctl);
+			margin: -6px 0 -6px -12px;
+			color: var(--t1);
+			&::before {
+				content: '';
+				position: absolute;
+				left: 12px;
+				top: 6px;
+				width: 32px;
+				height: 32px;
+				border-radius: 50%;
+				background: var(--fill-3);
+			}
+			.ico {
+				position: relative;
+				margin-left: 12px;
+				width: 16px;
+				height: 16px;
+			}
+		}
+		/* + (omp-chat-reader.css): Send's twin at the bar's other end, a 44px target drawn as a
+		   32px disc (its ::before) of the quiet fill, reaching 6px over and under the bar and into
+		   the gaps beside it, so it lays out as the disc does. It lies over the context meter's
+		   share and window, which run along the composer's foot under it */
+		.sf-chat-reader .sf-attach {
+			--sf-attach: var(--tp-ctl);
+			position: relative;
+			z-index: 4;
+			margin: -6px;
+			background: none;
+			box-shadow: none;
+			color: var(--t1);
+			&::before {
+				content: '';
+				position: absolute;
+				inset: 6px;
+				border-radius: 50%;
+				background: var(--fill-2);
+				transition: background-color 0.15s var(--ease);
+			}
+			&:active::before {
+				background: var(--fill-4);
+				transition-duration: 0s;
+			}
+			.ico {
+				position: relative;
+				width: 18px;
+				height: 18px;
+			}
+		}
+		/* the folded composer's caption (view/composer.rs `sync_caption`): the top bar names the
+		   session, so the pill says who a message goes to, quiet as a placeholder, or shows the draft
+		   waiting behind its pen. While omp works, its status (`sync_status`: the Spindle, the turn's
+		   time, what it is doing) leads the pill in their place at the pill's type size, a draft left
+		   meanwhile its pen alone after it */
+		.sf-chat-reader .sf-caption {
+			height: 24px;
+			margin-top: -12px;
+			gap: 8px;
+			.sf-caption-name {
+				color: var(--t3);
+			}
+			> .sf-col[data-role='omp.hud.status'] {
+				flex: 0 1 auto;
+				min-width: 0;
+			}
+			.sf-row:is([data-role='omp.working'], [data-role='omp.hint.retry']) {
+				height: 24px;
+				padding: 0;
+				gap: 8px;
+				font: 15px/1 var(--sans);
+				color: var(--t2);
+			}
+			[data-role='omp.working'] :is(.sf-shimmer, [data-role='omp.working.label']) {
+				font: 15px/24px var(--sans);
+				letter-spacing: -0.003em;
+			}
+			[data-role='omp.working'] .sf-elapsed {
+				font: 13px/24px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+			&.sf-busy > .sf-caption-name,
+			&.sf-busy .sf-caption-draft > span,
+			&.sf-drafted > .sf-caption-name {
+				display: none;
+			}
+		}
+		/* working, the caption is a grid: the Spindle, the turn's time over the cost (moved in from the
+		   bar's end, `sync_status`), a hairline down both, then what omp is doing, a draft's pen last */
+		.sf-chat-reader .sf-caption.sf-busy {
+			display: grid;
+			grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+			align-content: center;
+			gap: 0 8px;
+			height: 32px;
+			margin-top: -16px;
+			> .sf-col[data-role='omp.hud.status'],
+			.sf-row[data-role='omp.working'] {
+				display: contents;
+			}
+			.sf-row[data-role='omp.working'] > * {
+				grid-row: 1 / 3;
+				align-self: center;
+			}
+			.sf-row[data-role='omp.working']
+				> :not(.sf-spinner, .sf-elapsed, .sf-shimmer, [data-role^='omp.working.']) {
+				display: none;
+			}
+			.sf-row[data-role='omp.working'] > .sf-spinner {
+				grid-column: 1;
+			}
+			.sf-row[data-role='omp.working'] > .sf-elapsed {
+				grid-column: 2;
+				grid-row: 1;
+				align-self: end;
+				font: 12px/15px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t2);
+			}
+			> [data-role='omp.composer.usage'] {
+				grid-column: 2;
+				grid-row: 2;
+				align-self: start;
+				padding: 0;
+				font: 11px/13px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+			.sf-row[data-role='omp.working'] > [data-role='omp.working.sep'] {
+				grid-column: 3;
+				height: 22px;
+				margin: 0;
+			}
+			.sf-row[data-role='omp.working'] > :is(.sf-shimmer, [data-role='omp.working.label']) {
+				grid-column: 4;
+				display: block;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.sf-row[data-role='omp.hint.retry'] {
+				grid-column: 1 / 5;
+				grid-row: 1 / 3;
+			}
+			> .sf-caption-draft {
+				grid-column: 5;
+				grid-row: 1 / 3;
+			}
+		}
+		.sf-chat-reader [data-role='omp.composer.usage'] {
+			font-size: 11px;
+		}
+		/* the context meter keeps its look (the line on the composer's top edge, its share and window
+		   over it); folded, the pill under it is the target (a tap unfolds it), so a finger passes
+		   through the meter */
+		.sf-chat-reader.sf-folded .sf-meter[data-role='omp.composer.context'] {
+			pointer-events: none;
+		}
+		/* the HUD's chips: 44px to a finger, drawn where they were (their padding taken back by a
+		   negative margin) */
+		.sf-region.sf-dock .sf-row > .sf-text.sf-act.nowrap {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 44px;
+			min-height: 44px;
+			margin: -10px 0;
+		}
+		/* the dock's own box (its clear band over the transcript's end, the gaps between its parts)
+		   lets a finger through to the transcript under it; only its parts take taps: each row it
+		   holds, and of the two that span it with room to spare (the composer's column, the HUD row
+		   with its chips at one end) what they hold */
+		.tv-dock:has(> .sf-region.sf-dock.sf-chat-reader),
+		.sf-region.sf-dock.sf-chat-reader,
+		.sf-region.sf-dock.sf-chat-reader
+			> :is(.sf-col:not([data-role]), [data-role='omp.hud'], [data-role='omp.tray']) {
+			pointer-events: none;
+		}
+		.sf-region.sf-dock.sf-chat-reader > *,
+		.sf-region.sf-dock.sf-chat-reader
+			> :is(.sf-col:not([data-role]), [data-role='omp.hud'], [data-role='omp.tray'])
+			> * {
+			pointer-events: auto;
+		}
+		/* the status line under the composer: a 44px row, each segment its full height, on the
+		   page's ground (the transcript slides under the dock, not under its text) */
+		.sf-region.sf-dock > .sf-col > .sf-status {
+			height: 44px;
+			background: var(--tv-bg, var(--bg-2));
+			.sf-st-row,
+			:is(.sf-st-l, .sf-st-r) {
+				align-self: stretch;
+				align-items: stretch;
+			}
+			.sf-seg {
+				height: 44px;
+				align-items: center;
+			}
+		}
+		/* a link in the transcript: a 32px target over its line (reaching half into the line spacing
+		   either side), its look unchanged */
+		.sf-region.sf-main.sf-chat-reader :is(.md a, .sf-link) {
+			position: relative;
+			z-index: 1;
+			padding: 7px 0;
+			margin: -7px 0;
+		}
+		/* the inline ask's option pills: 36px to a finger, 8px apart, drawn a size up */
+		.sf-row[data-role='omp.ask.pills']
+			> .sf-button:is([data-role='omp.ask.pill'], [data-role='omp.ask.pill.more']) {
+			height: 36px;
+			padding: 0 14px;
+			font-size: 14px;
+		}
+		.sf-row[data-role='omp.ask.pills'] {
+			gap: 8px;
+		}
+		/* an answer's link keeps its underline: a finger has no hover to show it */
+		.sf-region.sf-main.sf-chat-reader [data-role^='omp.assistant'] > .sf-md .md a {
+			text-decoration-color: var(--accent-border);
+		}
+	}
+}
+
+@keyframes ph-rise {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes ph-bud {
+	from {
+		transform: translateY(12px) scaleY(0.6);
+		opacity: 0;
+	}
+}
+
+@keyframes ph-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* a file row of the @ strip holds for its peek (mention_phone.rs .ph-file) */
+@scope (html.tn-phone) {
+	html.tn-phone .sf-item.ph-file {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+}

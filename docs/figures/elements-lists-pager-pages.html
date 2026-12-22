@@ -1,0 +1,12 @@
+<meta name="width" content="560">
+<style>.r { display: flex; align-items: center; gap: 16px; } .cap { flex: none; width: 76px; font: 12px var(--sans); color: var(--t3); }</style>
+<sf-col gap="md">
+<div class="r"><span class="cap">First</span><sf-pager id="main.first" variant="pages" :page="1" :pages="26"></sf-pager></div>
+<div class="r"><span class="cap">Near start</span><sf-pager id="main.three" variant="pages" :page="3" :pages="26"></sf-pager></div>
+<div class="r"><span class="cap">Middle</span><sf-pager id="main.mid" variant="pages" :page="13" :pages="26"></sf-pager></div>
+<div class="r"><span class="cap">Last</span><sf-pager id="main.last" variant="pages" :page="26" :pages="26"></sf-pager></div>
+<div class="r"><span class="cap">Tiny</span><sf-pager id="main.tiny" variant="pages" :page="2" :pages="3"></sf-pager></div>
+<div class="r"><span class="cap">One page</span><sf-pager id="main.one" variant="pages" :page="1" :total="9" :size="25"></sf-pager></div>
+<div class="r"><span class="cap">Huge</span><sf-pager id="main.huge" variant="pages" :page="263" :total="1048576" :size="2000"></sf-pager></div>
+<div class="r"><span class="cap">Loading</span><sf-pager id="main.loading" variant="pages" :page="4" :pages="26" loading></sf-pager></div>
+</sf-col>

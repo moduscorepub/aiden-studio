@@ -1,0 +1,6 @@
+declare -x EDITOR="nvim"
+declare -x HOME="/Users/alice"
+declare -x OLDPWD
+declare -x PATH="/opt/homebrew/bin:/usr/bin:/bin"
+declare -x PROMPT_NOTE="say \"hi\" for \$5"
+declare -x GITHUB_TOKEN="ghp_example000000"

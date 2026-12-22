@@ -1,0 +1,12 @@
+==> Fetching downloads for: jq
+==> Downloading https://ghcr.io/v2/homebrew/core/jq/manifests/1.8.1
+######################################################################### 100.0%
+==> Fetching jq
+==> Downloading https://ghcr.io/v2/homebrew/core/jq/blobs/sha256:0f1d3c5e7a
+######################################################################### 100.0%
+==> Pouring jq--1.8.1.arm64_tahoe.bottle.tar.gz
+Warning: jq 1.8.0 is already installed, it's just not linked.
+🍺  /opt/homebrew/Cellar/jq/1.8.1: 19 files, 1.4MB
+==> Running `brew cleanup jq`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).

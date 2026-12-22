@@ -1,0 +1,279 @@
+/* Aiden Surface Protocol (aiden-surface): the `doc` kind (kinds/doc.rs) — a
+   Markdown document read, edited in place and commented on. The text is the
+   editor's `div.md` inside `.sf-doc-text`, which is also `.sf-md`, so the
+   prose looks as an `md` node's does where the doc sits (content.css and
+   the role sheets). The doc scrolls itself when its box is height-bound;
+   tints, the caret and selection, and the margin's cards are placed over
+   the scrolled content in px from the top left of `.sf-doc-scroll`'s
+   content, so they scroll with the text. */
+
+@scope (.sf-region, .sf-doc) {
+	.sf-doc {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+		--sf-doc-ink: var(--ink-pen, var(--warn));
+		--sf-doc-margin: 240px;
+	}
+	.sf-doc-scroll {
+		position: relative;
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.sf-doc-text {
+		position: relative;
+		z-index: 1;
+		min-width: 0;
+		cursor: text;
+		/* Every block lays out: tints and cards need the lines of the whole
+		   text (the editor's runs skip layout away from the viewport). */
+		.mde-chunk {
+			display: block;
+			content-visibility: visible !important;
+		}
+		.mde-chunk:first-child > :first-child {
+			margin-top: 0;
+		}
+		> .md {
+			outline: none;
+		}
+		> .md:focus-visible {
+			outline: none;
+			box-shadow: none;
+		}
+	}
+	.sf-doc.margin .sf-doc-text {
+		margin-right: calc(var(--sf-doc-margin) + 16px);
+	}
+	/* Narrow (a phone): no margin column. The text keeps the width; a tapped tint's card (and any
+	   orphan, and a draft) shows in a strip after the text that sticks to the bottom of what is in
+	   view, so no line is covered; the cards drop the margin's computed tops. */
+	.sf-doc.narrow .sf-doc-margin {
+		position: sticky;
+		top: auto;
+		/* clear of a footer docked over the scroller's foot (a phone sheet's) */
+		bottom: calc(var(--doc-foot, 0px) + 8px);
+		right: auto;
+		z-index: 3;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		width: auto;
+		margin-top: 8px;
+	}
+	.sf-doc.narrow .sf-doc-card {
+		position: static;
+		background: light-dark(var(--bg-4), var(--bg-5));
+		box-shadow: var(--pop-shadow);
+		&:not(.active, .orphan) {
+			display: none;
+		}
+	}
+	/* The tints behind the quoted text; the caret and selection over it. */
+	.sf-doc-hls,
+	.sf-doc-over {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 0;
+		height: 0;
+		pointer-events: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-doc-hls {
+		z-index: 0;
+	}
+	.sf-doc-over {
+		z-index: 2;
+	}
+	.sf-doc-hl {
+		position: absolute;
+		border-radius: 2px;
+		background: color-mix(in srgb, var(--sf-doc-ink) 18%, transparent);
+		box-shadow: inset 0 -1.5px 0 color-mix(in srgb, var(--sf-doc-ink) 55%, transparent);
+		transition: background-color 0.12s var(--ease);
+		&.active {
+			background: color-mix(in srgb, var(--sf-doc-ink) 34%, transparent);
+		}
+	}
+	.sf-doc-sel {
+		position: absolute;
+		border-radius: 3px;
+		background: var(--accent-tint-strong);
+	}
+	.sf-doc-caret {
+		position: absolute;
+		display: none;
+		width: 2px;
+		margin-left: -1px;
+		border-radius: 1px;
+		background: var(--tv-cur, var(--accent));
+		&.on {
+			display: block;
+			animation: sf-doc-blink 1.06s steps(2) infinite;
+		}
+	}
+	/* editing: a 2px bar down the text's left edge */
+	.sf-doc.editing .sf-doc-text::before {
+		content: '';
+		position: absolute;
+		top: 8px;
+		bottom: 8px;
+		left: -2px;
+		width: 2px;
+		background: var(--accent-ring);
+		pointer-events: none;
+	}
+}
+@keyframes sf-doc-blink {
+	0%,
+	48% {
+		opacity: 1;
+	}
+	52%,
+	100% {
+		opacity: 0;
+	}
+}
+
+/* IME composition at the caret, over the text after it. */
+@scope (.sf-region, .sf-doc) {
+	.sf-doc-preedit {
+		position: absolute;
+		white-space: pre;
+		background: var(--tv-bg, var(--bg));
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+	}
+	/* The margin: cards beside the lines they comment on. */
+	.sf-doc-margin {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 1;
+		width: var(--sf-doc-margin);
+	}
+	.sf-doc-card {
+		position: absolute;
+		left: 0;
+		right: 0;
+		display: flex;
+		align-items: flex-start;
+		gap: 6px;
+		padding: 8px 10px;
+		border-radius: 10px;
+		font: 13px/1.45 var(--sans);
+		color: var(--t1);
+		background: var(--bg-4);
+		box-shadow:
+			inset 0 0 0 1px var(--l2),
+			0 1px 2px rgb(0 0 0 / 6%);
+		cursor: pointer;
+		transition:
+			top 0.16s var(--ease),
+			box-shadow 0.12s var(--ease),
+			opacity 0.12s var(--ease);
+		&.active {
+			box-shadow:
+				inset 0 0 0 1px var(--l3),
+				0 6px 18px -6px rgb(0 0 0 / 24%);
+		}
+		&.orphan {
+			opacity: 0.6;
+		}
+		&.saved {
+			opacity: 0.55;
+			cursor: default;
+		}
+	}
+	.sf-doc-note {
+		flex: 1 1 auto;
+		min-width: 0;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		cursor: text;
+	}
+	.sf-doc-field {
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 38px;
+		padding: 0;
+		border: none;
+		outline: none;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		/* the active card's edge says where typing goes; the theme's focus ring would box the
+		   field inside it */
+		&:focus-visible {
+			box-shadow: none;
+		}
+	}
+	.sf-doc-del {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
+		border: none;
+		border-radius: 999px;
+		color: var(--t3);
+		background: transparent;
+		opacity: 0;
+		cursor: pointer;
+		transition: opacity 0.12s var(--ease);
+		.ico {
+			width: 10px;
+			height: 10px;
+			stroke-width: 2;
+		}
+		&:hover {
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+	}
+	.sf-doc-card:hover .sf-doc-del,
+	.sf-doc-card.draft .sf-doc-del,
+	.sf-doc-del:focus-visible {
+		opacity: 1;
+	}
+	/* The Comment bubble over a still selection. */
+	.sf-doc-bubble {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: 3;
+		display: none;
+		padding: 3px;
+		border-radius: calc(var(--ctl-r-sm) + 3px);
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		-aiden-backdrop-sense: auto;
+		&.on {
+			display: flex;
+		}
+	}
+	.sf-doc-bubble-comment,
+	.sf-doc-bubble-copy {
+		height: 26px;
+		padding: 0 12px;
+		border: none;
+		border-radius: var(--ctl-r-sm);
+		font: 500 13px/26px var(--sans);
+		color: var(--t1);
+		background: transparent;
+		cursor: pointer;
+		&:hover {
+			background: var(--fill-2);
+		}
+	}
+}

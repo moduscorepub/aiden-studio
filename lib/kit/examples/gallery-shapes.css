@@ -1,0 +1,24 @@
+/* gallery: the app-side shell the sidebar-shape windows borrow — the panel (an app's shell.css), a git sidebar's filter and hairline branch foot, a stand-in diff stage */
+#panel{position:fixed;top:var(--top);left:var(--side);right:8px;bottom:8px;z-index:10;display:flex;border-radius:var(--r-panel);background:var(--bg-3);overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 80px -40px rgba(24,30,70,.28);transition:left .5s var(--out)}
+[data-theme=dark] #panel{box-shadow:0 40px 120px -40px rgba(0,0,0,.9)}
+html.side-collapsed #panel{left:8px}
+.side-filter{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 10px;border-radius:8px;background:var(--bg-1);box-shadow:inset 0 0 0 1px var(--l2);color:var(--t3);flex:none}
+.side-filter .ico{width:14px;height:14px;flex:none}
+.side-filter input{all:unset;flex:1;min-width:0;font-size:13px;color:var(--t1);cursor:text}
+.side-filter input::placeholder{color:var(--t4)}
+.g-foot{display:flex;flex-direction:column;gap:1px;padding:10px 8px 0 10px;box-shadow:inset 0 1px 0 var(--l1)}
+html.side-float .g-foot{padding:10px 6px 0 8px}
+.g-foot .r1{display:flex;align-items:center;gap:8px;height:22px;font-size:13px;font-weight:500;color:var(--t1)}
+.g-foot .r1 .ico{width:14px;height:14px;color:var(--t3)}
+.g-foot .ab{margin-left:auto;font:11.5px var(--mono);color:var(--t3);font-variant-numeric:tabular-nums}
+.g-foot .r2{padding-left:22px;font-size:12px;color:var(--t3)}
+.g-stage{flex:1;min-width:0;display:flex;flex-direction:column}
+.g-head{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;box-shadow:inset 0 -1px 0 var(--l1);font-size:14px;font-weight:550;color:var(--t1)}
+.g-head .ico{color:var(--t3)}
+.g-head .st{font:500 12px var(--mono);color:var(--ok)}
+.g-body{padding:10px 0}
+.g-line{display:flex;white-space:pre;font:12px/20px var(--mono);color:var(--t2)}
+.g-line .gut{width:52px;flex:none;text-align:right;padding-right:14px;color:var(--t4);font-size:11px}
+.g-line.add{background:rgb(from var(--ok) r g b/7%)}
+.g-line.add .gut{box-shadow:inset 2px 0 0 rgb(from var(--ok) r g b/60%)}

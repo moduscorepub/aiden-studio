@@ -1,0 +1,151 @@
+//! Language Server widget: the focused file's server and its controls.
+
+use aiden_ui::{Document, NodeId, ui};
+use aiden_studio_icons::Icon;
+
+use super::{Card, Cx};
+use crate::view::{
+	commands::Command,
+	file::lsp::{Status, focused_server, restart},
+	prefs::{self, Page},
+};
+
+/// The focused source file's language server card.
+pub fn card() -> Box<dyn Card> {
+	Box::new(ServerCard::default())
+}
+
+#[derive(Default)]
+struct ServerCard {
+	state:   Option<Status>,
+	enabled: bool,
+	online:  bool,
+	facts:   [String; 4],
+	error:   String,
+}
+
+#[derive(Clone, Copy)]
+enum ServerAction {
+	Enable(bool),
+	Restart,
+	CopyError,
+	Settings,
+}
+
+/// Keep retained strings without allocating on unchanged widget syncs.
+fn update(slot: &mut String, text: &str) -> bool {
+	if slot == text {
+		return false;
+	}
+	text.clone_into(slot);
+	true
+}
+
+impl Card for ServerCard {
+	fn read(&mut self, cx: &Cx<'_>) -> bool {
+		let Some(s) = focused_server(cx.app) else {
+			// The face is blank; cards::give closes it without painting.
+			return false;
+		};
+		let mut changed =
+			self.state != Some(s.state) || self.enabled != s.enabled || self.online != s.online;
+		self.state = Some(s.state);
+		self.enabled = s.enabled;
+		self.online = s.online;
+		let host = cx
+			.app
+			.session
+			.host(s.host)
+			.map_or("Unknown host", |h| h.name.as_str());
+		for (slot, text) in self.facts.iter_mut().zip([
+			host,
+			s.language,
+			s.server.unwrap_or("Not reported"),
+			s.workspace.unwrap_or("Not reported"),
+		]) {
+			changed |= update(slot, text);
+		}
+		changed | update(&mut self.error, s.error.unwrap_or_default().trim())
+	}
+
+	fn paint(&mut self, doc: &mut Document, body: NodeId) {
+		let Some(state) = self.state else { return };
+		let hint = match state {
+			Status::Off if self.enabled => {
+				"Disabled in server overrides. Change the override in Settings."
+			},
+			_ if !self.online => "Reconnect the host to manage this server.",
+			Status::Waiting => "Waiting for the host to report server status.",
+			_ => "",
+		};
+		let restart_label = match state {
+			Status::Stopped => "Start server",
+			Status::Waiting | Status::Error => "Retry server",
+			_ => "Restart server",
+		};
+		let labels = ["Host", "Language", "Server", "Workspace"];
+		doc.memo::<ServerAction, _>(body, (), |doc, body| {
+			doc.on_action::<ServerAction>(body, |doc, &action| {
+				crate::view::defer(doc, move |app| match action {
+					ServerAction::Enable(enabled) => {
+						if focused_server(app).is_some_and(|s| s.enabled != enabled) {
+							Command::ToggleLsp.run(app);
+						}
+					},
+					ServerAction::Restart => {
+						if let Some(server) =
+							focused_server(app).filter(|s| s.enabled && s.online && s.state != Status::Off)
+						{
+							restart(app, Some(server.block));
+						}
+					},
+					ServerAction::CopyError => {
+						if let Some(error) = focused_server(app)
+							.and_then(|s| s.error)
+							.filter(|e| !e.trim().is_empty())
+						{
+							let error = error.to_owned();
+							app.ui.copy(error);
+						}
+					},
+					ServerAction::Settings => {
+						super::close(app);
+						prefs::open(app, Some(Page::Files));
+					},
+				});
+				true
+			});
+		});
+		ui!(patch doc, body =>
+			<div>
+				<div class="wgc-head">
+					<span class="wgc-ico" aria-hidden="true"><i:code/></span>
+					<span class="wgc-title">"Language server"</span>
+					<span class="wgc-meta wgc-lsp-state" role="status">{state.label()}</span>
+				</div>
+				<div class="wgc-sec wgc-lsp-facts">
+					for (label, text) in labels.into_iter().zip(&self.facts), key = label {
+						<div class="wgc-row"><span class="wgc-k">{label}</span><span class="wgc-v" title={text}>{text.as_str()}</span></div>
+					}
+				</div>
+				<div class="wgc-empty" hidden={hint.is_empty()}>{hint}</div>
+				<div class="wgc-sec" hidden={self.error.is_empty()}>
+					<div class="wgc-row"><span class="wgc-k">"Server error"</span>
+						<button class="wgc-btn wgc-lsp-copy" on:click={|doc, ev| { ev.stop(); doc.emit(ev.current, ServerAction::CopyError); }}><i:copy/>"Copy error"</button>
+					</div>
+					<div class="wgc-lsp-error">{self.error.as_str()}</div>
+				</div>
+				<div class="wgc-foot">
+					<button class="wgc-btn wgc-lsp-enable" hidden={self.enabled} title="Enable language servers for all files"
+						on:click={|doc, ev| { ev.stop(); doc.emit(ev.current, ServerAction::Enable(true)); }}>"Enable servers"</button>
+					<button class="wgc-btn wgc-lsp-restart" hidden={!self.online || !self.enabled || state == Status::Off}
+						on:click={|doc, ev| { ev.stop(); doc.emit(ev.current, ServerAction::Restart); }}>{restart_label}</button>
+					<button class="wgc-btn wgc-lsp-settings" title="Open language server settings"
+						on:click={|doc, ev| { ev.stop(); doc.emit(ev.current, ServerAction::Settings); }}>"Settings…"</button>
+					<button class="wgc-btn wgc-lsp-disable" hidden={!self.enabled} title="Disable language servers for all files"
+						on:click={|doc, ev| { ev.stop(); doc.emit(ev.current, ServerAction::Enable(false)); }}>"Disable servers"</button>
+				</div>
+			</div>
+		);
+	}
+}

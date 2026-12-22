@@ -1,0 +1,42 @@
+# Labels grow their shapes as they are typed: an ellipse, a star and a
+# diamond keep their proportion, a rectangle and a polygon grow down; the
+# text stays at its size. (Clicks stay left of the style panel a selected
+# shape opens.)
+size 1200 900
+seed empty
+look clean
+run tool_ellipse
+click 130 160
+run edit_text
+type "An ellipse with a label that needs several lines"
+key Escape
+run tool_star
+click 420 160
+run edit_text
+type "Stars keep their label over the inner pentagon"
+key Escape
+run tool_diamond
+click 720 160
+run edit_text
+type "Decide on the next step"
+key Escape
+run tool_rect
+click 130 520
+run edit_text
+type "A box takes as many lines as its label needs, growing down"
+key Escape
+run tool_polygon
+click 500 460
+click 700 480
+click 660 600
+click 520 580
+click 500 460
+run edit_text
+type "A polygon stretches from its top"
+key Escape
+select none
+wait 300
+shot shapes-labels
+look sketch
+wait 300
+shot shapes-labels-sketch

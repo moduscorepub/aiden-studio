@@ -1,0 +1,20 @@
+[2K[1G[1myarn add v1.22.22[22m
+[2K[1G[33mwarning[39m package.json: No license field
+[2K[1G[34minfo[39m No lockfile found.
+(node:39172) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2K[1G[33mwarning[39m y@1.0.0: No license field
+[2K[1G[2m[1/4][22m 🔍  Resolving packages...
+[1G[0K[1G[0K[1G[0K[1G[0K[1G[0K[2K[1G[2K[1G[2m[2/4][22m 🚚  Fetching packages...
+[2K[1G[1G[] 0/3[1G[] 1/3[2K[1G[2m[3/4][22m 🔗  Linking dependencies...
+[2K[1G[2K[1G[1G[] 0/3[2K[1G[2K[1G[1G[] 0/17[2K[1G[2K[1G[1G[] 0/5[2K[1G[2m[4/4][22m 🔨  Building fresh packages...
+[1B[2K[1G[32msuccess[39m Saved lockfile.
+[2K[1G[33mwarning[39m y@1.0.0: No license field
+[2K[1G[32msuccess[39m Saved 2 new dependencies.
+[2K[1G[34minfo[39m Direct dependencies
+[2K[1G├─ debug@3.2.7
+└─ ms@2.0.0
+[2K[1G[34minfo[39m All dependencies
+├─ debug@3.2.7
+└─ ms@2.0.0
+[2K[1G✨  Done in 0.58s.

@@ -1,0 +1,13 @@
+<meta name="width" content="420">
+<meta name="font" content="sans">
+<sf-col gap="md">
+<sf-questions id="q1" variant="inline" :answers='{"next":"deleg"}' :items='[
+ {"id":"next","prompt":"What should we prototype next?","other":{"placeholder":"or type an answer"},"choices":[
+  {"value":"deleg","label":"Delegation"},{"value":"ask","label":"Question prompts"},{"value":"both","label":"Both"}]}]'>
+</sf-questions>
+<sf-questions id="q2" variant="inline" :step="1" :answers='{"parts":["api","lua"]}' :items='[
+ {"id":"a","prompt":"First","choices":["x"]},
+ {"id":"parts","prompt":"Which parts ship first?","multi":true,"required":true,"choices":[
+  {"value":"api","label":"SDK API"},{"value":"book","label":"Book"},{"value":"lua","label":"Lua"}]}]'>
+</sf-questions>
+</sf-col>

@@ -1,0 +1,4 @@
+Checking formatting...
+src/app.js[2K[1G[warn] src/app.js
+src/util.js[2K[1G[warn] src/util.js
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.

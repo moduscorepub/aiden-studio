@@ -1,0 +1,23 @@
+[work_review_patch.unified]
+en = "Unified view"
+fr = "Vue unifiée"
+
+[work_review_patch.split]
+en = "Split view"
+fr = "Vue scindée"
+
+[work_review_patch.previous_change]
+en = "Previous change"
+fr = "Modification précédente"
+
+[work_review_patch.next_change]
+en = "Next change"
+fr = "Modification suivante"
+
+[work_review_patch.current_change]
+en = "Current change"
+fr = "Modification actuelle"
+
+[work_review_patch.lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"

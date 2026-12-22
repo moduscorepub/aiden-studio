@@ -1,0 +1,29 @@
+/* Command palette: the retained `Palette` component sheet. This host exports
+   its card, top bar, input, list and status as `::part()` points. */
+
+:host {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+}
+
+:host::part(card) {
+	min-height: 0;
+}
+
+:host::part(top) {
+	flex: none;
+}
+
+:host::part(input) {
+	flex: 1;
+	min-width: 0;
+}
+
+:host::part(list) {
+	min-height: 0;
+}
+
+:host::part(status) {
+	flex: none;
+}

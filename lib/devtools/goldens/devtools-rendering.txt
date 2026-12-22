@@ -1,0 +1,30 @@
+# devtools-rendering: the drawer's Rendering tab with paint flashing, layer borders and the frame
+# stats HUD on and prefers-color-scheme emulated dark; then Aiden opening the ⌘K palette: green
+# flashes over what changed, the HUD top-right (no layer outlines: Aiden paints its window into a
+# retained fragment, which the layer borders do not enter).
+size 1440 900
+ready
+wait 600
+estimate-frame-costs
+devtools
+target devtools
+key Escape
+wait 200
+click ".dt-drawer .dt-subtab:nth-child(3)"
+wait 200
+click ".rnd-row:nth-child(2) .sel-btn"
+wait 200
+click ".pop .mi:nth-child(2)"
+wait 1500
+click ".rnd-opt:nth-child(2) .cbx"
+click ".rnd-opt:nth-child(4) .cbx"
+click ".rnd-opt:nth-child(5) .cbx"
+wait 300
+shot devtools-rendering
+target main
+key Meta+k
+wait 200
+shot devtools-rendering-app
+# Headless documents paint only when shot: the layer borders come from that paint.
+wait 400
+shot devtools-rendering-layers

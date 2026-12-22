@@ -1,0 +1,207 @@
+[33mcommit 2d8aedcdbb8a2c263673dc22c4c14db1be8c2efe[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: rbcdev <dev@rbc.com>
+Date:   Wed Sep 30 00:27:48 2026 +0200
+
+    feat(daemon): implemented client-side error reporting and network retries
+    
+    - Introduced a `client-errors` channel to capture and log unhandled render failures in attached clients.
+    - Implemented `send_with_retry` for idempotent requests to improve robustness against transient connection drops and daemon restarts.
+    - Configured rate limiting on the new error reporting channel.
+    - Updated the pane error state to trigger report submission and added session resyncing for recovery on retry.
+
+[33mcommit c64b534433697410be847fa72c20280627020b03[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 23:51:50 2026 +0200
+
+    feat(aiden-web): updated demo page scenes and refine daemon networking
+    
+    - Implemented `Daemon` and `Graphics` scenes to visualize persistent sessions and native surface rendering, replacing deprecated components.
+    - Added procedural preview image generation support for the Aiden web demo.
+    - Refined the demo page intro, script, and speed scene copy to describe the current feature set.
+    - Optimized daemon networking by configuring connection health timeouts and keep-alive intervals in the transport overlay.
+
+[33mcommit 31ae9f96c3ba3f56f3beac16a838fc730a78971e[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:10 2026 +0200
+
+    fix(daemon): updated client registration and access documentation
+    
+    - Updated documentation for client registration and access checks.
+    - Added aiden-web to the managed clients list for connection tracking.
+    - Clarified that console, web, and mobile clients require explicit pairing before access.
+
+[33mcommit b362618264d106be374a09f8dd79641715cbc935[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:10 2026 +0200
+
+    feat(aiden-web): added aiden demo page
+    
+    - Created a comprehensive demo page for the Aiden application, featuring a scroll-driven series of interactive vignettes.
+    - Implemented sophisticated scene components to demonstrate key product capabilities including multi-device synchronization, remote session performance, and terminal protocol visualization.
+    - Developed a robust storyboard animation framework to coordinate synchronized UI state changes, layout transitions, and media-rich demo sequences.
+    - Updated documentation and application configuration to register the new Aiden route and include it in the web build.
+
+[33mcommit 0cb22764bea440f1a5dc33367e1d2febc15f862e[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:09 2026 +0200
+
+    feat(ui): upgraded UI layout engine and geometry primitives
+    
+    - Implemented a normalized `Shortcut` system with string parsing and canonical representation to replace hardcoded key-binding logic.
+    - Enhanced the accessibility layout engine to support coordinate transformations and coordinate mapping relative to scrollable space roots.
+    - Optimized geometry calculation and paint ordering by introducing incremental rescroll logic and a refined `Bounds` structure for selection operations.
+    - Refactored the internal tree representation and node management to include generation tracking and safer handling of removed node identifiers.
+
+[33mcommit 9b20eaa4dd0ce5b96705e3bc84b469d86c6fbaf1[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:07 2026 +0200
+
+    refactor(text): introduced RunGlyphs for cached glyph lookup parameters
+    
+    - Introduce `RunGlyphs` struct to encapsulate font sizing and coverage mask logic for glyph runs.
+    - Promote glyph key generation to a two-step process by moving the `key` method to `RunGlyphs`.
+    - Improve efficiency by resolving run-level font and mask parameters once rather than per-glyph.
+
+[33mcommit 483377003f8ffb21c7c62010ceb2f736513ba0c5[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:07 2026 +0200
+
+    refactor(termview): improved tail-locking and layout for dock composers
+    
+    - Implement auto-follow behavior when sending messages via Enter key from a docked editor.
+    - Restrict scrollbar track to end above the dock to prevent visual overlap.
+    - Update `set_caret` API to accept `NodeId`, allowing identification of composer focus within the dock.
+    - Refactor tail-locking logic into a unified `follow` method.
+
+[33mcommit 67524b1a218cd0cf721acfe4025a3442b4a0e483[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:07 2026 +0200
+
+    refactor(termview): removed unused swipe visibility check
+    
+    - Removed `Swipe::shown` method as it was no longer utilized within the view logic.
+    - Cleaned up conditional early-returns in `follow` and `rest` functions that relied on the removed check.
+
+[33mcommit 99cd418e423749ef2ec78223b519f7f92f042b80[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:07 2026 +0200
+
+    refactor(files): improved code readability and consistency
+    
+    - Improve consistency in bitwise flag definitions across the codebase.
+    - Apply uniform function formatting and argument indentation.
+    - Optimize match arms and conditional logic for clarity.
+    - Clean up module-level documentation and imports.
+
+[33mcommit 69288b4b1118b6a50efdf4257751da02cf3e4c8c[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:07 2026 +0200
+
+    feat(aiden): implemented iroh connectivity and dynamic keybinding system
+    
+    - Added native support for Iroh-based host connections, including endpoint ID identification, key pinning, and relay/pkarr integration.
+    - Introduced a centralized `Keymap` system to manage application-wide keyboard shortcuts, replacing hardcoded tables with dynamic, settings-driven resolution.
+    - Enhanced daemon robustness with support for graceful signal-based shutdown (SIGTERM, SIGINT, SIGHUP) and automated OMP session restoration.
+    - Refactored remote transport and rate-limiting infrastructure to unify direct QUIC and Iroh peer connectivity.
+
+[33mcommit 18ccf7f8f88654b6d6066c39e75b0b1156b58037[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 20:33:03 2026 +0200
+
+    build(deps): bumped dependencies and lockfile
+    
+    - Replaced quinn with noq to integrate with the iroh ecosystem for remoting.
+    - Added iroh for hole-punching and discovery functionality.
+    - Updated tokio to include signal support for clean service shutdowns.
+
+[33mcommit b0c29f0f766d7a88aa9d32c20c65ff9b88a332b1[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 19:14:12 2026 +0200
+
+    feat: implemented incremental accessibility and performance optimizations
+    
+    - Implemented incremental accessibility tree updates and cache invalidation for improved UI performance.
+    - Refactored git file processing and blob retrieval to use batched operations and state caching.
+    - Enhanced terminal link rendering to support path wrapping across multiple rows.
+    - Updated hit-testing and paint logic to utilize cached plans and granular node change tracking.
+
+[33mcommit dd681a96ef9d9aaf804938a1e9356407fc81b5d1[m
+Author: rbcdev <dev@rbc.com>
+Date:   Tue Sep 29 18:17:40 2026 +0200
+
+    feat: added aiden
+
+[33mcommit 40bb7858854eec7509e1631095995282637cf354[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 18:40:13 2026 +0200
+
+    feat: updated layout engine to compute containing block for absolute elements
+    
+    - Added `containing_block` method to determine the correct containing block for out-of-flow boxes, handling fixed and positioned ancestors.
+    - Modified absolute placement logic to use the new containing block and its origin.
+    - Added a test verifying that an absolutely positioned element inside a static wrapper resolves to the nearest positioned ancestor.
+
+[33mcommit 50d5bd87debf84fb95e5cfb1c8b0f8c620d33d63[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 18:37:17 2026 +0200
+
+    feat(view): integrated layout switching and commands
+    
+    - Added `NextLayout` and individual `Layout` commands to the command palette.
+    - Implemented layout switching via the `Aiden` session, including UI state updates.
+    - Exposed a `root()` node ID on `Stage` for correct element mounting.
+    - Enabled dynamic titlebar height synchronization based on the active layout.
+    - Added a keyboard shortcut (⌃⌘L) for cycling through available layouts.
+
+[33mcommit 2f6085805678a2dfbdd8920b9ab7c4fdbff5a9d5[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 18:37:17 2026 +0200
+
+    feat(ui): implemented flexible layout system
+    
+    - Introduce tabbar module to manage tab rendering and status line across multiple layout modes.
+    - Enable runtime layout switching via css classes on the document root.
+    - Add tabbar support for edge, strip, rail, float, and tiles layout presets.
+    - Implement auto-hiding tab pill in float layout when typing.
+    - Provide status line updates for cwd, running commands, and scrollback metrics.
+
+[33mcommit 30b97617b41f043caf6c61a9e69aaa7beea16b45[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 18:37:16 2026 +0200
+
+    feat(platform): implemented dynamic titlebar height adjustments
+    
+    - Add Host::set_titlebar_height to update traffic light centering dynamically.
+    - Wrap titlebar_height in Cell to allow mutable updates within the view configuration.
+    - Trigger traffic light relayout on macOS when titlebar height changes.
+    - Implement no-op set_titlebar_height for web and windows hosts to maintain cross-platform API parity.
+
+[33mcommit 5ebc2e00a4a735b3082f7b9e1f786293291a1392[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 18:37:16 2026 +0200
+
+    feat(settings): added runtime window chrome configurations
+    
+    - Introduce `Layout` enum to support six distinct window chrome styles (Classic, Edge, Strip, Rail, Float, Tiles).
+    - Enable runtime layout switching and persistence via the `layout` command and `settings.json`.
+    - Expose current layout status in the `Aiden` state object for external UI synchronization.
+
+[33mcommit a0b73962a9819df310c214df43398ea3e58b547c[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:50:53 2026 +0200
+
+    feat: added glass translucency support for windows
+    
+    - Added `set_glass` API in `kit` and called it from aiden-console and Aiden boot code to enable translucent pages on HUD-material windows.
+    - Updated CSS for kit and both applications to define `html.glass` styles and adjusted component layouts, including replacing the side-card with a foot element.
+    - Revised the design guidelines to describe the new glass main windows feature.
+
+[33mcommit ce6bcb569277db20f04df76d707740170c448f51[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:25:56 2026 +0200
+
+    feat: added Fill tracking and replace highlight loops with conditional calls
+    
+    - Introduced a `Fill::new` constructor and a `Drop` implementation that update the UNAPPLIED counter, providing runtime tracking of active fills.
+    - Updated documentation and replaced repeated `while` loops with single `if` calls to `highlight::settle` in examples, window pane, and tests.
+    - Simplified scheduling logic by removing manual counter updates, leveraging the new drop handling.

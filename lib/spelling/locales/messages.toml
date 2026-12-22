@@ -1,0 +1,23 @@
+[command.empty_line]
+en = "an empty line"
+fr = "une ligne vide"
+
+[command.spelling]
+en = "spell-check the target document's text fields against a dictionary in which exactly the WORDs are misspelled (GUESSes: their suggestions; off: no spell checking)"
+fr = "vérifier l’orthographe des champs de texte du document cible avec un dictionnaire où seuls les mots WORD sont considérés comme mal orthographiés (GUESS : suggestions de correction ; off : désactiver la vérification)"
+
+[command.unknown]
+en = "{command}: not a command of aiden-spelling"
+fr = "{command} : ce n’est pas une commande de aiden-spelling"
+
+[menu.ignore]
+en = "Ignore Spelling"
+fr = "Ignorer ce mot"
+
+[menu.learn]
+en = "Learn Spelling"
+fr = "Ajouter au dictionnaire"
+
+[menu.no_guesses]
+en = "No Guesses Found"
+fr = "Aucune suggestion"

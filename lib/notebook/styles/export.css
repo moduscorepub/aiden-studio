@@ -1,0 +1,145 @@
+:root {
+	--fg: #1f2328;
+	--bg: #fff;
+	--muted: #6e7781;
+	--line: #d0d7de;
+	--code: #f6f8fa;
+	--err: #fff0f0;
+	--stderr: #fdf6e3;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--fg: #e6edf3;
+		--bg: #0d1117;
+		--muted: #8b949e;
+		--line: #30363d;
+		--code: #161b22;
+		--err: #2d1214;
+		--stderr: #272115;
+	}
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font:
+		15px/1.55 -apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Helvetica,
+		Arial,
+		sans-serif;
+}
+main {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 32px 24px 64px;
+}
+.cell {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr);
+	column-gap: 12px;
+	margin: 10px 0;
+}
+.cell > * {
+	grid-column: 2;
+}
+.prompt {
+	grid-column: 1;
+	color: var(--muted);
+	font:
+		12px/1.9 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		monospace;
+	text-align: right;
+	white-space: nowrap;
+}
+.row {
+	display: contents;
+}
+pre,
+code {
+	font:
+		13px/1.5 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		Consolas,
+		monospace;
+}
+pre {
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.source {
+	background: var(--code);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	padding: 8px 10px;
+}
+.output {
+	padding: 4px 0;
+	overflow-x: auto;
+}
+.output pre {
+	padding: 2px 0;
+}
+.stderr {
+	background: var(--stderr);
+	padding: 2px 6px !important;
+	border-radius: 4px;
+}
+.error {
+	background: var(--err);
+	padding: 6px 8px !important;
+	border-radius: 4px;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+	line-height: 1.25;
+	margin: 0.8em 0 0.4em;
+}
+.markdown pre {
+	background: var(--code);
+	padding: 8px 10px;
+	border-radius: 6px;
+}
+.markdown code {
+	background: var(--code);
+	padding: 0.1em 0.3em;
+	border-radius: 4px;
+}
+.markdown pre code {
+	background: none;
+	padding: 0;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+table {
+	border-collapse: collapse;
+	font-size: 13px;
+	margin: 4px 0;
+}
+th,
+td {
+	border: 1px solid var(--line);
+	padding: 4px 8px;
+	text-align: right;
+	vertical-align: top;
+}
+th {
+	font-weight: 600;
+}
+blockquote {
+	margin: 0;
+	padding: 0 1em;
+	color: var(--muted);
+	border-left: 3px solid var(--line);
+}

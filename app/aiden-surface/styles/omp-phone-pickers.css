@@ -1,0 +1,1105 @@
+/* omp pickers on a phone (html.tn-phone; kinds/picker_phone.rs): every picker as a phone sheet in
+   the grammar of omp-phone.css. The sheet is glass edge to edge (12px top corners, square bottom),
+   fitting its content at the medium detent (md pickers) or filling the pane under the top bar at the
+   large one (`.ph-lg`, `.ph-up` once pulled up or the search tapped); a grabber tops it; the 54px
+   head has the centered title over a mono subtitle and Done as accent text (the esc keycap). The
+   search is a 44pt well, scopes an outlined segmented group (Models | Roles) or a
+   joined track, tabs a joined track that scrolls and fades. Rows are 52px (one line) or 64px (two):
+   tags and facts on the second line, the current row tinted with a green check. The footer is one
+   solid primary and one quiet action or a bare ⋯; the model sheet's is the thinking level (seven
+   stops on a joined track). A long press lifts a preview card over a menu
+   (`.pk-peek`); the roles scope pushes a role page (`.pk-page`) with an undo toast. Also the
+   composer effort chip's level pull-down (`.sf-eff-pull`, kinds/effort.rs). */
+
+@scope (html.tn-touch) {
+	.sf-unfocused .sf-picker .pk-search .caret {
+		display: none;
+	}
+}
+
+@scope (html.tn-phone) {
+	html.tn-phone {
+		.sf-picker.ph {
+			justify-content: flex-end;
+			align-items: stretch;
+			/* short of the top it floats, inset on glass; large, it runs solid edge to edge */
+			padding: 0 var(--ph-sheet-inset) var(--ph-sheet-inset);
+			font-size: var(--tp-text, 15px);
+			> .pk-sheet {
+				width: auto;
+				max-width: none;
+				height: auto;
+				max-height: 88%;
+				margin: 0;
+				padding-top: 14px;
+				padding-bottom: max(14px, calc(var(--tn-home, 0px) - var(--ph-sheet-inset)));
+				border-radius: var(--ph-sheet-r);
+				transform: translateY(var(--ph-dy, 0px));
+				transform-origin: 50% 100%;
+				background: var(--modal-fill);
+				backdrop-filter: var(--modal-filter);
+				box-shadow: var(--ph-sheet-shadow);
+				/* a detent change carries the corners with it (no pop), and the glass turns
+				   solid or forms again on the way */
+				transition:
+					transform 0.5s var(--ph-spring),
+					border-radius 0.5s var(--ph-spring),
+					background-color 0.3s var(--ease),
+					backdrop-filter 0.3s var(--ease);
+				animation: ph-rise 0.8s var(--ph-spring);
+			}
+			&.sz-md > .pk-sheet {
+				height: min(var(--pk-fit, 540px), 88%);
+				margin: 0;
+			}
+			&.ph-held > .pk-sheet {
+				transition: none;
+			}
+			/* large: the pane under the top bar, attached to the bottom edge */
+			&:is(.ph-lg, .ph-up) {
+				padding: 6px 0 0;
+				> .pk-sheet {
+					flex: 1;
+					height: auto;
+					max-height: none;
+					padding-bottom: var(--tn-home, 0px);
+					border-radius: var(--ph-sheet-top-r);
+					background: var(--bg-6);
+					backdrop-filter: none;
+				}
+			}
+			.pk-grab {
+				position: absolute;
+				top: 6px;
+				left: 50%;
+				z-index: 31;
+				width: var(--ph-grab-w);
+				height: var(--ph-grab-h);
+				margin-left: -18px;
+				border-radius: 999px;
+				background: var(--ph-grab-bg);
+				touch-action: none;
+			}
+
+			/* head: the title centered on the sheet over its subtitle, Done right
+			   (absolute: its ~76 + its 12 inset + a 12 gap kept clear on both sides) */
+			.pk-head {
+				position: relative;
+				height: 54px;
+				padding: 0 100px;
+				justify-content: center;
+				box-shadow: none;
+				touch-action: none;
+				/* a search in the head: the title leads, the search takes the rest
+				   up to Done */
+				&:has(> .pk-search:not(.sf-hidden)) {
+					justify-content: flex-start;
+					gap: 12px;
+					padding-left: 20px;
+					> .pk-title {
+						flex: 0 1 auto;
+						min-width: 0;
+						max-width: 45%;
+						align-items: flex-start;
+						text-align: left;
+					}
+					> .pk-search {
+						flex: 1 1 0;
+						min-width: 0;
+						margin: 0;
+					}
+					/* head actions sit absolute at the left: the title and search
+					   start past them (their 12 inset + one 44 button + a 12 gap) */
+					&:has(> .pk-hacts:not(.sf-hidden)) {
+						padding-left: calc(24px + var(--tp-ctl, 44px));
+					}
+				}
+			}
+			.pk-ic,
+			.pk-count,
+			.pk-scopebtn,
+			.pk-scopes,
+			.pk-pv,
+			.pk-colhead,
+			.pk-selbar,
+			.sf-kbd,
+			.kbds {
+				display: none;
+			}
+			.pk-title {
+				flex: none;
+				max-width: 100%;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+				gap: 1px;
+				.t {
+					max-width: 100%;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font: 600 17px/22px var(--sans);
+					letter-spacing: -0.02em;
+				}
+				.sub {
+					max-width: 100%;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font: 12px/1.3 var(--sans);
+					color: var(--t3);
+				}
+			}
+			.pk-esc,
+			.pk-esc.dup {
+				position: absolute;
+				right: 12px;
+				top: 5px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: var(--tp-ctl, 44px);
+				padding: 0 8px;
+				border: 0;
+				background: none;
+				font: 600 17px/1 var(--sans);
+				color: var(--accent-ink);
+				-aiden-vibrancy: none;
+			}
+			.pk-esc .kbd {
+				display: none;
+			}
+			.pk-done {
+				display: inline;
+			}
+			/* head actions (the switcher's Task / Main) at the left, Done's mirror */
+			.pk-hacts {
+				position: absolute;
+				left: 12px;
+				top: 5px;
+			}
+			.pk-hact {
+				width: var(--tp-ctl, 44px);
+				height: var(--tp-ctl, 44px);
+				border-radius: var(--ctl-r-touch);
+				background: none;
+				box-shadow: none;
+				color: var(--t2);
+				&:active {
+					background: var(--fill-2);
+				}
+				.ico {
+					width: 20px;
+					height: 20px;
+				}
+			}
+
+			.pk-search {
+				flex: none;
+				display: flex;
+				align-items: center;
+				height: var(--tp-ctl, 44px);
+				margin: 4px 16px 8px;
+				padding: 0 14px;
+				border-radius: var(--ctl-r-touch);
+				background: var(--bg-1);
+				box-shadow: inset 0 0 0 1px var(--l1);
+				font-size: 16px;
+				&.sf-hidden {
+					display: none;
+				}
+				.ph {
+					color: var(--t3);
+				}
+			}
+
+			/* scopes: Models | Roles as an outlined group with a divider, or a joined track */
+			.pk-seg {
+				flex: none;
+				margin: 2px 16px 8px;
+				&.two .pk-seg-in {
+					display: flex;
+					overflow: hidden;
+					border-radius: var(--ctl-r-touch);
+					background: none;
+					box-shadow: inset 0 0 0 1px var(--l2);
+				}
+				&.two .pk-segb {
+					flex: 1;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					height: 34px;
+					border-radius: 0;
+					font: 500 14px/1 var(--sans);
+					color: var(--t3);
+					& + .pk-segb {
+						box-shadow: inset 1px 0 0 var(--l2);
+					}
+					&.on {
+						background-color: var(--fill-2);
+						color: var(--t1);
+					}
+				}
+				&.chips {
+					-webkit-mask: linear-gradient(90deg, #000 85%, transparent);
+					mask: linear-gradient(90deg, #000 85%, transparent);
+				}
+				&.chips .pk-seg-in {
+					display: flex;
+					gap: 0;
+					overflow-x: auto;
+					padding: 2px;
+					border-radius: var(--ctl-r-touch);
+					background: var(--fill-2);
+					scrollbar-width: none;
+				}
+				&.chips .pk-segb {
+					flex: none;
+					height: 32px;
+					padding: 0 14px;
+					border-radius: 6px;
+					font: 500 14px/1 var(--sans);
+					color: var(--t2);
+					&.on {
+						background-color: var(--fill-3);
+						color: var(--t1);
+					}
+				}
+				.pk-segb {
+					border: 0;
+					background-color: transparent;
+					transition: color 0.2s;
+				}
+			}
+
+			/* the desktop's column heads: facts ride each row's second line here */
+			.pk-colhead,
+			.pk-row.grp .pk-facts,
+			.pk-sticky .pk-facts {
+				display: none;
+			}
+			/* tabs: a joined track that scrolls and fades at the edge */
+			.pk-tabs {
+				flex: none;
+				padding: 0 16px 6px;
+				-webkit-mask: linear-gradient(90deg, #000 85%, transparent);
+				mask: linear-gradient(90deg, #000 85%, transparent);
+				.pk-tabs-in {
+					flex-wrap: nowrap;
+					gap: 0;
+					overflow-x: auto;
+					padding: 2px;
+					border-radius: var(--ctl-r-touch);
+					background: var(--fill-2);
+					box-shadow: none;
+					scrollbar-width: none;
+				}
+				.pk-tab {
+					flex: none;
+					height: 32px;
+					padding: 0 14px;
+					border-radius: 6px;
+					box-shadow: none;
+					font: 500 14px/1 var(--sans);
+					color: var(--t2);
+					background-color: transparent;
+					.n {
+						font: 12px/1 var(--sans);
+						font-variant-numeric: tabular-nums;
+					}
+					&.on {
+						background-color: var(--fill-3);
+						color: var(--t1);
+					}
+				}
+			}
+
+			/* rows: 52 / 64px, tags and facts on a second line */
+			.pk-rows {
+				margin: 0 8px;
+			}
+			.pk-row {
+				gap: 12px;
+				padding: 0 16px;
+				border-radius: 12px;
+				transition: none;
+				&:not(.grp):hover {
+					background-color: transparent;
+				}
+				/* the chosen model: a neutral plate; its check says which */
+				&.cur {
+					background-color: var(--fill-3);
+				}
+				&.grp {
+					padding: 0 16px 8px;
+				}
+			}
+			.pk-gl {
+				font-size: 14px;
+			}
+			.pk-gc {
+				font-size: 12px;
+			}
+			.pk-sticky {
+				height: 40px;
+				padding: 0 24px 8px;
+			}
+			.pk-txt {
+				gap: 4px;
+			}
+			.pk-label {
+				font-size: 16px;
+			}
+			.pk-l2 {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				min-width: 0;
+				height: 22px;
+				overflow: hidden;
+				font: 13px/1 var(--sans);
+				color: var(--t3);
+				.pk-tags {
+					flex: none;
+					height: 22px;
+				}
+				.pk-detail {
+					flex: 1 1 auto;
+					height: auto;
+					margin: 0;
+					font: 14px/1.2 var(--sans);
+					&::before {
+						display: none;
+					}
+				}
+				.pk-facts {
+					flex: 0 1 auto;
+					min-width: 0;
+					gap: 0;
+				}
+				.pk-fact {
+					width: auto !important;
+					font-size: 13px;
+					color: var(--t3);
+					&.nil {
+						display: none;
+					}
+					&:not(.nil) + .pk-fact:not(.nil)::before {
+						content: ' · ';
+						color: var(--t4);
+					}
+					.u {
+						color: var(--t3);
+					}
+				}
+				.pk-l2t {
+					font: 14px/1.2 var(--sans);
+					color: var(--t3);
+				}
+			}
+			.pk-badge,
+			.pk-chip {
+				height: 22px;
+				padding: 0 8px;
+				/* controls-lint: allow data chip (row tags, not a control) */
+				border-radius: 999px;
+				font-size: 13px;
+			}
+			/* the current row: tinted pill with a green check */
+			&.has-cur .pk-cur {
+				width: 20px;
+				height: 20px;
+				color: var(--ok-ink);
+				.ico {
+					width: 18px;
+					height: 18px;
+				}
+			}
+			/* a role: model leaf and chevron on the right */
+			.pk-val {
+				flex: 0 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				font: 15px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t2);
+				.auto {
+					color: var(--t4);
+				}
+			}
+			.pk-go {
+				flex: none;
+				display: inline-flex;
+				color: var(--t4);
+				.ico {
+					width: 14px;
+					height: 14px;
+				}
+			}
+			&.ph-roles .pk-tags {
+				flex: none;
+			}
+
+			/* footer: one solid primary, one quiet action or a bare ⋯ */
+			.pk-bar {
+				height: auto;
+				min-height: 64px;
+				padding: 10px 16px;
+				gap: 8px;
+				box-shadow: none;
+				.pk-btn {
+					height: var(--tp-ctl, 44px);
+					padding: 0 16px;
+					border-radius: var(--ctl-r-touch);
+					box-shadow: none;
+					font-size: 16px;
+					&.ph-x {
+						display: none;
+					}
+					&.primary {
+						padding: 0 24px;
+						background: var(--accent-fill);
+						font-weight: 600;
+						color: #fff;
+					}
+				}
+			}
+			.pk-btn.esc {
+				display: none;
+			}
+			&.ph-nobar .pk-bar,
+			&.ph-think .pk-bar {
+				display: none;
+			}
+			.pk-more {
+				flex: none;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: var(--tp-ctl, 44px);
+				height: var(--tp-ctl, 44px);
+				border: 0;
+				border-radius: var(--ctl-r-touch);
+				background: none;
+				color: var(--t2);
+				&:active {
+					background: var(--fill-2);
+				}
+			}
+			.pk-strip {
+				padding: 10px 16px;
+				.pk-strip-chips {
+					flex-wrap: nowrap;
+					overflow-x: auto;
+					scrollbar-width: none;
+				}
+				.pk-schip {
+					flex: none;
+					height: 32px;
+					padding: 0 12px;
+					border-radius: var(--ctl-r-touch);
+					background-color: var(--fill-2);
+					box-shadow: none;
+					font-size: 14px;
+				}
+			}
+
+			/* the model sheet's footer: the session's thinking level */
+			.pk-think {
+				flex: none;
+				padding: 12px 16px 12px;
+				box-shadow: inset 0 1px 0 var(--l1);
+			}
+			.pk-think-h {
+				padding: 0 6px 10px;
+				font: 14px/1.2 var(--sans);
+				color: var(--t3);
+				.m {
+					font-weight: 600;
+					color: var(--t1);
+				}
+			}
+			/* the levels: one joined track, the current one a flat plate; each stop as wide as its
+			   label at least, the track scrolling when they outgrow the sheet */
+			.pk-stops {
+				display: flex;
+				padding: 2px;
+				border-radius: var(--ctl-r-touch);
+				background: var(--fill-2);
+				overflow-x: auto;
+				scrollbar-width: none;
+				touch-action: pan-x;
+			}
+			.pk-stop {
+				flex: 1 0 auto;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				height: 40px;
+				padding: 0 10px;
+				border: 0;
+				border-radius: 6px;
+				background-color: transparent;
+				font: 14px/1 var(--sans);
+				color: var(--t2);
+				transition:
+					background-color 0.2s,
+					color 0.2s;
+				&.on {
+					background-color: var(--fill-3);
+					color: var(--t1);
+				}
+			}
+
+			/* long press: the preview card over a menu */
+			.pk-peek {
+				position: absolute;
+				inset: 0;
+				z-index: 40;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				gap: 14px;
+				padding: 24px 12px;
+				animation: ph-fade 0.15s linear;
+				&.sf-hidden {
+					display: none;
+				}
+			}
+			.pk-peek-bg {
+				position: absolute;
+				inset: 0;
+				background: rgb(0 0 0 / 35%);
+				backdrop-filter: blur(18px);
+			}
+			/* the preview is content, solid; the menu under it floats on glass */
+			.pk-pcard,
+			.pk-pmenu {
+				position: relative;
+				border-radius: 28px;
+				background: var(--bg-6);
+				box-shadow:
+					0 0 0 0.5px var(--pop-edge),
+					0 24px 60px -16px rgb(0 0 0 / 70%);
+			}
+			.pk-pmenu {
+				background: var(--pop-fill);
+				backdrop-filter: var(--pop-filter);
+			}
+			.pk-pcard {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				padding: 18px 20px;
+				animation: pk-lift 0.5s spring(500ms, 0.15);
+				.pk-label {
+					font-size: 16px;
+				}
+				.pc-t {
+					font: 600 17px/1.2 var(--sans);
+				}
+				.pc-d {
+					font-size: 14px;
+					color: var(--t3);
+				}
+			}
+			.pc-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+			}
+			.pc-facts {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 10px 16px;
+			}
+			.pc-f {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				min-width: 0;
+				.k {
+					flex: none;
+					font-size: 14px;
+					color: var(--t3);
+				}
+				.v {
+					display: inline-flex;
+					align-items: center;
+					gap: 6px;
+					min-width: 0;
+					overflow: hidden;
+					font: 15px/1.2 var(--sans);
+					font-variant-numeric: tabular-nums;
+					color: var(--t1);
+				}
+				.u,
+				.n {
+					color: var(--t3);
+				}
+			}
+			.pk-pmenu {
+				align-self: flex-start;
+				min-width: 250px;
+				max-width: 86%;
+				overflow: hidden;
+				transform-origin: 0 0;
+				animation: pk-grow 0.5s spring(500ms, 0.15);
+			}
+			.pm-i {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-height: 52px;
+				padding: 0 20px;
+				font-size: 17px;
+				color: var(--t1);
+				box-shadow: inset 0 -1px 0 var(--l1);
+				&:last-child {
+					box-shadow: none;
+				}
+				.l {
+					flex: 1;
+				}
+				.ic {
+					display: inline-flex;
+					color: var(--t3);
+					.ico {
+						width: 16px;
+						height: 16px;
+					}
+				}
+				&.danger {
+					color: var(--bad-ink);
+				}
+			}
+
+			/* the role page, pushed inside the sheet; the roles list's footer (New role) stays on the list */
+			&.ph-page {
+				.pk-head,
+				.pk-seg,
+				.pk-search,
+				.pk-body,
+				.pk-bar {
+					display: none;
+				}
+			}
+			.pk-page {
+				flex: 1;
+				min-height: 0;
+				display: flex;
+				flex-direction: column;
+				animation: pk-push 0.5s spring(500ms, 0);
+				&.sf-hidden {
+					display: none;
+				}
+			}
+			.pg-head {
+				position: relative;
+				flex: none;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				height: 54px;
+				padding: 0 12px;
+			}
+			.pg-back,
+			.pg-done {
+				position: absolute;
+				top: 5px;
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				height: var(--tp-ctl, 44px);
+				padding: 0 8px;
+				border: 0;
+				background: none;
+				font: 17px/1 var(--sans);
+				color: var(--t2);
+				-aiden-vibrancy: none;
+			}
+			.pg-back {
+				left: 12px;
+				padding-left: 0;
+			}
+			.pg-done {
+				right: 12px;
+				font-weight: 600;
+				color: var(--accent-ink);
+			}
+			.pg-chev {
+				display: inline-flex;
+				transform: scaleX(-1);
+				.ico {
+					width: 16px;
+					height: 16px;
+				}
+			}
+			.pg-title {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				max-width: calc(100% - 220px);
+				.t {
+					font: 600 17px/1.2 var(--sans);
+				}
+				.sub {
+					max-width: 100%;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					font: 12px/1.3 var(--sans);
+					color: var(--t3);
+				}
+			}
+			.pg-scroll {
+				flex: 1;
+				min-height: 0;
+				overflow-y: auto;
+				padding: 4px 16px 24px;
+			}
+			.pg-sec {
+				display: block;
+				padding: 16px 4px 8px;
+				font-size: 14px;
+				color: var(--t3);
+			}
+			.pg-group {
+				border-radius: 22px;
+				background: var(--fill-2);
+			}
+			.pg-row {
+				position: relative;
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-height: 52px;
+				padding: 0 16px;
+				font-size: 16px;
+				color: var(--t1);
+				box-shadow: inset 16px -1px 0 -15px var(--l2);
+				transform: translateY(var(--pg-dy, 0px));
+				transition: transform 0.5s spring(500ms, 0);
+				&:last-child {
+					box-shadow: none;
+				}
+				&.pg-model,
+				&.pg-fb {
+					min-height: 64px;
+				}
+				&.lift {
+					z-index: 2;
+					transition: none;
+					border-radius: 16px;
+					background-color: var(--fill-3);
+					box-shadow: 0 12px 30px -8px rgb(0 0 0 / 60%);
+				}
+				&.pg-danger {
+					color: var(--bad-ink);
+				}
+			}
+			.pg-n {
+				flex: none;
+				width: 14px;
+				font: 14px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+			.pg-txt {
+				flex: 1;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				.pk-label {
+					font-size: 15px;
+				}
+			}
+			.pg-sub {
+				font-size: 13px;
+				color: var(--t3);
+			}
+			.pg-l {
+				flex: 1;
+			}
+			.pg-val {
+				font: 15px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+			.pg-grip {
+				flex: none;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 44px;
+				height: 44px;
+				margin-right: -10px;
+				color: var(--t3);
+				touch-action: none;
+			}
+			.pg-add {
+				color: var(--accent-ink);
+				.pg-plus {
+					display: inline-flex;
+					width: 14px;
+				}
+			}
+			.pg-sw {
+				flex: none;
+				position: relative;
+				width: 51px;
+				height: 31px;
+				border-radius: 999px;
+				background: var(--fill-4);
+				transition: background-color 0.2s;
+				> i {
+					position: absolute;
+					top: 2px;
+					left: 2px;
+					width: 27px;
+					height: 27px;
+					border-radius: 50%;
+					background: light-dark(var(--bg-3), var(--t1));
+					box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+					transition: transform 0.5s spring(500ms, 0.15);
+				}
+				&.on {
+					background: var(--ok-fill);
+					> i {
+						transform: translateX(20px);
+					}
+				}
+			}
+
+			/* the undo toast of a removed fallback; it leaving sends the removal */
+			.pk-toast {
+				position: absolute;
+				left: 50%;
+				bottom: calc(var(--tn-home, 0px) + 20px);
+				z-index: 41;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				height: 48px;
+				padding: 0 8px 0 18px;
+				border-radius: 999px;
+				/* over the sheet's glass: solid, never a second glass */
+				background: var(--bg-6);
+				box-shadow:
+					0 0 0 0.5px var(--pop-edge),
+					0 16px 40px -12px rgb(0 0 0 / 70%);
+				font-size: 16px;
+				white-space: nowrap;
+				transform: translateX(-50%);
+				&.sf-hidden {
+					display: none;
+				}
+				&.on-a {
+					animation: pk-toast-a 4s linear both;
+				}
+				&.on-b {
+					animation: pk-toast-b 4s linear both;
+				}
+				.ic {
+					display: inline-flex;
+					color: var(--ok-ink);
+				}
+				.undo {
+					height: 40px;
+					padding: 0 14px;
+					border: 0;
+					border-radius: var(--ctl-r-touch);
+					background-color: transparent;
+					font: 600 16px/1 var(--sans);
+					color: var(--accent-ink);
+				}
+			}
+		}
+
+		/* the composer's effort chip opens the levels as a pull-down */
+		[data-role='omp.composer.effort'],
+		[data-role='omp.composer.model.effort'] {
+			touch-action: none;
+		}
+		.sf-eff-pull {
+			&.sf-hidden {
+				display: none;
+			}
+		}
+		.sf-eff-scrim {
+			position: fixed;
+			inset: 0;
+			z-index: 60;
+		}
+		.sf-eff-menu {
+			position: fixed;
+			left: max(8px, var(--eff-x, 8px));
+			bottom: var(--eff-b, 80px);
+			z-index: 61;
+			width: 180px;
+			padding: 6px;
+			border-radius: 22px;
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 20px 50px -12px rgb(0 0 0 / 70%);
+			transform-origin: 20% 100%;
+			animation: pk-grow 0.5s spring(500ms, 0.15);
+		}
+		.sf-eff-opt {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			height: 44px;
+			padding: 0 14px;
+			border-radius: 16px;
+			font: 15px/1 var(--sans);
+			color: var(--t1);
+			> i {
+				flex: none;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+			}
+			.l {
+				flex: 1;
+			}
+			.ck {
+				display: none;
+				color: var(--accent-ink);
+				.ico {
+					width: 16px;
+					height: 16px;
+				}
+			}
+			&.on .ck {
+				display: inline-flex;
+			}
+			&.hover {
+				background-color: var(--fill-3);
+			}
+		}
+	}
+}
+
+@keyframes pk-lift {
+	from {
+		transform: scale(0.97);
+		opacity: 0;
+	}
+}
+
+@keyframes pk-grow {
+	from {
+		transform: scale(0.6);
+		opacity: 0;
+	}
+}
+
+@keyframes pk-push {
+	from {
+		transform: translateX(30%);
+		opacity: 0;
+	}
+}
+
+@keyframes pk-toast-a {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	8%,
+	92% {
+		opacity: 1;
+	}
+}
+
+@keyframes pk-toast-b {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	8%,
+	92% {
+		opacity: 1;
+	}
+}
+
+/* a long press lifts a row's card or a fallback's menu (picker_phone.rs): the row presses in */
+@scope (html.tn-phone) {
+	html.tn-phone .sf-picker.ph :is(.pk-row[data-pk='row']:not(.off), .pg-fb) {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+
+	/* the exit (view.rs `Ghost`, which keeps a dropped layer node for its `--sf-exit`): the sheet sinks back the
+	   way it rose on the sheets' spring while the dim lifts; the picker's own parts declare none */
+	html.tn-phone .sf-picker.ph {
+		--sf-exit: 280ms;
+		* {
+			--sf-exit: 0s;
+		}
+	}
+	html.tn-phone .sf-picker.ph.sf-ghost {
+		pointer-events: none;
+		> .pk-sheet {
+			animation: ph-sink 280ms var(--ph-spring) both;
+		}
+		> .pk-dim {
+			animation: ph-dim-out 200ms var(--ease) both;
+		}
+	}
+}
+@keyframes ph-sink {
+	to {
+		transform: translateY(calc(100% + 16px));
+	}
+}
+
+@keyframes ph-dim-out {
+	to {
+		opacity: 0;
+	}
+}
+
+/* omp's mention bar (`@`, `^`, `#`: `modal: false`, `search: "bar"`; picker.rs `.pk-tap`): no phone
+   sheet but the desktop's list and scope bar (omp-pickers.css), docked above the composer as wide as
+   the screen less 8px (picker/fit.rs), at touch sizes: 44px one-line rows (picker.rs `TAP_ROW_H`),
+   a 40px bar (bar.rs `TAP_HEIGHT`) whose bubbles a finger hits, the label at the phone's text size.
+   No hover tint where a finger taps */
+@scope (html.tn-phone) {
+	html.tn-phone .sf-picker.pk-tap {
+		&.sz-md.sq-bar.at-composer {
+			--pk-sbar: 46px;
+			.pk-sbar {
+				height: 40px;
+			}
+		}
+		.pk-sheet {
+			border-radius: 20px;
+		}
+		.pk-rows {
+			margin: 0 6px;
+		}
+		.pk-rows .pk-row:not(.grp) {
+			gap: 12px;
+			padding: 0 12px 0 14px;
+			border-radius: 14px;
+			&:hover {
+				background: none;
+			}
+		}
+		.pk-selbar {
+			border-radius: 14px;
+		}
+		.pk-label {
+			font-size: var(--tp-text, 15px);
+		}
+		.pk-sb-pill .pk-search {
+			font-size: var(--tp-text, 15px);
+		}
+	}
+}

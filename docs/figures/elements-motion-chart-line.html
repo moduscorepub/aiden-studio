@@ -1,0 +1,6 @@
+<meta name="width" content="520">
+<sf-col gap="lg">
+<sf-chart kind="line" unit="ms" :labels='["Mon","","","","Wed","","","","","Fri","","","","Sun"]' :series='[118,126,114,138,131,149,144,158,149,166,160,174,168,182]' summary="p95 latency, last 7 days"></sf-chart>
+<sf-chart kind="line" size="sm" token="success" unit="req/s" :series='[{"value":42,"label":"09:00"},{"value":48,"label":"10:00"},{"value":45,"label":"11:00"},{"value":61,"label":"12:00"},{"value":58,"label":"13:00"},{"value":66,"label":"14:00"}]'></sf-chart>
+<sf-chart kind="line" size="lg" unit="%" :max="100" :labels='["Jan","","Mar","","May","","Jul","","Sep","","Nov",""]' :series='[38,41,null,47,52,49,58,63,61,70,74,79]' :marks='[{"value":75,"tone":"success","title":"Goal 75%"}]' summary="Coverage this year: a gap in March, the goal at 75%"></sf-chart>
+</sf-col>

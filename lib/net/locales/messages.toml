@@ -1,0 +1,575 @@
+[cli.bench.listen]
+en = "cannot serve the bench protocol"
+fr = "impossible de servir le protocole de test de performance"
+
+[cli.bench.serving]
+en = "serving {protocol} on udp {bound}; Ctrl-C stops"
+fr = "écoute de {protocol} en UDP sur {bound} ; Ctrl-C pour arrêter"
+
+[cli.bench.udp_way]
+en = "{flag} must be a {scheme} way"
+fr = "{flag} doit utiliser une adresse {scheme}"
+
+[cli.bind]
+en = "cannot bind the node"
+fr = "impossible de lier le nœud à son adresse"
+
+[cli.cause]
+en = "  because: {error}"
+fr = "  cause : {error}"
+
+[cli.cold_connects]
+en = "{samples} cold connects to {node} over {way}"
+fr = "{samples} connexions à froid à {node} via {way}"
+
+[cli.connect]
+en = "cannot connect to the server"
+fr = "impossible de se connecter au serveur"
+
+[cli.echoes]
+en = "{samples} echoes on one connection"
+fr = "{samples} échos sur une seule connexion"
+
+[cli.field_help]
+en = "A WAY is {udp} or {relay} (the retired {iroh} reads as {relay}). A client dialing\n{relay} without {relay_flag} uses Aiden's relay; {ca_flag} pins a DER or PEM certificate in\nplace of the OS trust store; an {http} relay URL (a test relay) gets a plain link.\n{name_flag} marks a process for the runbook (which kills by it) and names a row's output lines."
+fr = "WAY vaut {udp} ou {relay} (l’ancien {iroh} est interprété comme {relay}). Un client qui se connecte via\n{relay} sans {relay_flag} utilise le relais de Aiden ; {ca_flag} impose un certificat DER ou PEM à la\nplace du magasin de confiance du système ; une URL de relais {http} (relais de test) utilise une liaison non chiffrée.\n{name_flag} identifie le processus pour que le script d’exécution puisse l’arrêter et nomme les lignes de sortie de l’entrée."
+
+[cli.flag_error]
+en = "{flag}: {error}"
+fr = "{flag} : {error}"
+
+[cli.invalid_value]
+en = "{flag} {value}: {error}"
+fr = "{flag} {value} : {error}"
+
+[cli.minimum_one]
+en = "{flag} must be at least 1"
+fr = "{flag} doit valoir au moins 1"
+
+[cli.key]
+en = "cannot make or load the node key"
+fr = "impossible de créer ou de charger la clé du nœud"
+
+[cli.needs_value]
+en = "{flag} needs a value"
+fr = "{flag} nécessite une valeur"
+
+[cli.no_command]
+en = "no command"
+fr = "aucune commande"
+
+[cli.one_of]
+en = "{flag} is one of {choices}"
+fr = "{flag} doit être l’une des valeurs suivantes : {choices}"
+
+[cli.receive_bytes]
+en = "{bytes} bytes back from the server over one stream"
+fr = "{bytes} octets renvoyés par le serveur sur un seul flux"
+
+[cli.required]
+en = "{command} needs {flag}"
+fr = "{command} nécessite {flag}"
+
+[cli.runtime]
+en = "cannot start a runtime: {error}"
+fr = "impossible de démarrer un environnement d’exécution : {error}"
+
+[cli.send_bytes]
+en = "{bytes} bytes over one stream"
+fr = "{bytes} octets sur un seul flux"
+
+[cli.stream]
+en = "cannot open a stream"
+fr = "impossible d’ouvrir un flux"
+
+[cli.unexpected]
+en = "unexpected {flag}"
+fr = "option inattendue : {flag}"
+
+[cli.unknown_command]
+en = "unknown command {command}"
+fr = "commande inconnue {command}"
+
+[cli.unknown_flag]
+en = "unknown flag {flag}"
+fr = "option inconnue {flag}"
+
+[cli.usage]
+en = "usage:"
+fr = "utilisation :"
+
+[cli.field.alpns]
+en = "{flag} is 1 to {maximum}"
+fr = "{flag} doit être compris entre 1 et {maximum}"
+
+[cli.field.blob_interval]
+en = "{flag} must be more than 0"
+fr = "{flag} doit être supérieur à 0"
+
+[cli.field.cert_file]
+en = "cannot read or write the certificate {path}"
+fr = "impossible de lire ou d’écrire le certificat {path}"
+
+[cli.field.cert_pem]
+en = "no certificate in {path}"
+fr = "aucun certificat dans {path}"
+
+[cli.field.frame_limit]
+en = "a frame is at most {size} bytes"
+fr = "une trame ne peut pas dépasser {size} octets"
+
+[cli.field.link_down]
+en = "the link did not come up within {duration}"
+fr = "la liaison n’a pas été établie dans le délai de {duration}"
+
+[cli.field.listen]
+en = "cannot serve a protocol"
+fr = "impossible de mettre un protocole en écoute"
+
+[cli.field.metrics]
+en = "cannot write the metrics file"
+fr = "impossible d’écrire le fichier de métriques"
+
+[cli.field.no_peers]
+en = "no peers"
+fr = "aucun pair"
+
+[cli.field.only_none]
+en = "{flag} {value}: only {none}"
+fr = "{flag} {value} : seule la valeur {none} est autorisée"
+
+[cli.field.pause]
+en = "the pause must end before {flag}"
+fr = "la pause doit se terminer avant {flag}"
+
+[cli.field.peer_no_way]
+en = "no way to {node}"
+fr = "aucune route vers {node}"
+
+[cli.field.peers_file]
+en = "cannot read the peers file {path}"
+fr = "impossible de lire le fichier des pairs {path}"
+
+[cli.field.proxy_bind]
+en = "cannot bind the proxy"
+fr = "impossible de mettre le proxy en écoute"
+
+[cli.field.relay]
+en = "cannot start the UDP relay"
+fr = "impossible de démarrer le relais UDP"
+
+[cli.field.send_bytes]
+en = "{bytes} bytes over one stream, for at most {limit}"
+fr = "{bytes} octets sur un seul flux, pendant au plus {limit}"
+
+[cli.field.silent]
+en = "nothing heard on the link within {duration}"
+fr = "rien reçu sur la liaison dans un délai de {duration}"
+
+[cli.field.stdout]
+en = "cannot write to standard output"
+fr = "impossible d’écrire sur la sortie standard"
+
+[cli.field.task]
+en = "a measurement failed"
+fr = "une mesure a échoué"
+
+[cli.field.tried]
+en = "  tried {way}: {error}"
+fr = "  tentative via {way} : {error}"
+
+[connect.busy]
+en = "the peer is busy on {alpn}"
+fr = "le pair est occupé sur {alpn}"
+
+[connect.closed]
+en = "this node is shut down"
+fr = "ce nœud est arrêté"
+
+[connect.no_protocol]
+en = "the peer does not speak {alpn}"
+fr = "le pair ne prend pas en charge {alpn}"
+
+[connect.no_ways]
+en = "no way to the node is known"
+fr = "aucune route connue vers ce nœud"
+
+[connect.not_serving]
+en = "the peer does not serve {alpn} now"
+fr = "le pair ne propose pas {alpn} pour le moment"
+
+[connect.refused]
+en = "refused by the peer: {reason}"
+fr = "refusé par le pair : {reason}"
+
+[connect.unreachable]
+en = "unreachable on {count} ways"
+fr = "injoignable par les {count} routes essayées"
+
+[frame.too_large]
+en = "frame too large"
+fr = "trame trop volumineuse"
+
+[join.denied]
+en = "the target refused: {reason}"
+fr = "la cible a opposé un refus : {reason}"
+
+[join.exporter]
+en = "no TLS exporter on the connection"
+fr = "aucun exportateur TLS sur la connexion"
+
+[join.malformed]
+en = "the target sent a malformed message"
+fr = "la cible a envoyé un message mal formé"
+
+[join.sign]
+en = "the key could not sign"
+fr = "impossible de signer avec la clé"
+
+[join.stream]
+en = "the join stream failed"
+fr = "le flux d’adhésion a échoué"
+
+[join.unexpected]
+en = "the target answered out of turn"
+fr = "la cible a répondu dans le désordre"
+
+[listen.already_claimed]
+en = "the protocol is already served by a live listener"
+fr = "le protocole est déjà pris en charge par un service d’écoute actif"
+
+[listen.closed]
+en = "the node is shut down"
+fr = "le nœud est arrêté"
+
+[listen.not_declared]
+en = "the protocol was not declared when the node bound"
+fr = "le protocole n’a pas été déclaré lors de la mise en écoute du nœud"
+
+[network.mesh]
+en = "Cloudflare Mesh"
+fr = "Cloudflare Mesh"
+
+[network.tailscale]
+en = "Tailscale"
+fr = "Tailscale"
+
+[node_id.expected]
+en = "a node id: 64 or 66 hex digits, or 32 or 33 bytes"
+fr = "identifiant de nœud : 64 ou 66 chiffres hexadécimaux, ou 32 ou 33 octets"
+
+[node_id.invalid_encoding]
+en = "not a node id (64 or 66 hex digits, or 52 or 53 base32 characters)"
+fr = "pas un identifiant de nœud (64 ou 66 chiffres hexadécimaux, ou 52 ou 53 caractères base32)"
+
+[node_id.invalid_key]
+en = "not a node id (no Ed25519 public key)"
+fr = "identifiant de nœud invalide (pas de clé publique Ed25519)"
+
+[node_id.not_ed25519]
+en = "not an Ed25519 key"
+fr = "ce n’est pas une clé Ed25519"
+
+[node_key.not_hybrid]
+en = "not a hybrid node key (the PKCS#8 document of a 32-byte master seed)"
+fr = "pas une clé de nœud hybride (le document PKCS#8 d’une graine maîtresse de 32 octets)"
+
+[parse_way.expected]
+en = "a way: {udp} or {relay}"
+fr = "route : {udp} ou {relay}"
+
+[parse_way.invalid]
+en = "a way is {udp} or {relay}"
+fr = "une route doit être de la forme {udp} ou {relay}"
+
+[parse_way.invalid_host]
+en = "not a host (an IPv6 address goes in brackets)"
+fr = "hôte invalide (placez toute adresse IPv6 entre crochets)"
+
+[parse_way.invalid_port]
+en = "not a port"
+fr = "port invalide"
+
+[parse_way.iroh_id]
+en = "not a node id after {prefix}"
+fr = "identifiant de nœud invalide après {prefix}"
+
+[parse_way.no_host]
+en = "no host before the port"
+fr = "aucun hôte avant le port"
+
+[parse_way.no_port]
+en = "no port after the host"
+fr = "aucun port après l’hôte"
+
+[parse_way.zero_port]
+en = "port 0 is no port to dial"
+fr = "impossible de se connecter au port 0"
+
+[paths.error]
+en = "{path}: {error}"
+fr = "{path} : {error}"
+
+[pins.bad_fingerprint]
+en = "{fingerprint} is not a {prefix} fingerprint"
+fr = "{fingerprint} n’est pas une empreinte {prefix}"
+
+[pins.no_file_name]
+en = "known hosts path has no file name"
+fr = "le chemin du fichier des hôtes connus ne contient pas de nom de fichier"
+
+[pins.not_directory]
+en = "{path} is not a directory"
+fr = "{path} n’est pas un répertoire"
+
+[pins.not_regular]
+en = "{path} is not a regular file"
+fr = "{path} n’est pas un fichier ordinaire"
+
+[pins.owned_by_other]
+en = "owned by another user"
+fr = "appartient à un autre utilisateur"
+
+[pins.owned_by_uid]
+en = "owned by uid {uid}"
+fr = "appartient à l’utilisateur d’UID {uid}"
+
+[pins.writable_by_others]
+en = "writable by others (mode {mode})"
+fr = "modifiable par d’autres utilisateurs (mode {mode})"
+
+[policy.file]
+en = "{path} ({rules})"
+fr = "{path} ({rules})"
+
+[policy.inline]
+en = "the access policy ({rules})"
+fr = "la stratégie d’accès ({rules})"
+
+[policy.missing]
+en = "{path} (missing: every login is refused)"
+fr = "{path} (fichier manquant : toute authentification est refusée)"
+
+[policy.no_rules]
+en = "no {directive} rules: every login is refused"
+fr = "aucune règle {directive} : toute authentification est refusée"
+
+[policy.one_rule]
+en = "1 {directive} rule"
+fr = "1 règle {directive}"
+
+[policy.own_keys]
+en = "the built-in user-mode policy (any key in your own {file})"
+fr = "la stratégie intégrée du mode utilisateur (toute clé de votre fichier {file})"
+
+[policy.rules]
+en = "{count} {directive} rules"
+fr = "{count} règles {directive}"
+
+[proxy.invalid]
+en = "{var} names no proxy URL"
+fr = "{var} ne contient pas d’URL de proxy"
+
+[proxy.scheme]
+en = "{var}={proxy}: only {http} and {https} proxies are supported"
+fr = "{var}={proxy} : seuls les proxys {http} et {https} sont pris en charge"
+
+[relay.bad_url]
+en = "the relay URL {url} is not {https} (or {http} for a test relay)"
+fr = "l’URL {url} du relais doit utiliser {https} (ou {http} pour un relais de test)"
+
+[relay.broken]
+en = "the link to the relay broke"
+fr = "la liaison avec le relais a été interrompue"
+
+[relay.closed]
+en = "the relay closed the link ({reason})"
+fr = "le relais a fermé la liaison ({reason})"
+
+[relay.ended]
+en = "the relay ended the link"
+fr = "le relais a mis fin à la liaison"
+
+[relay.hybrid_only]
+en = "the relay registers only Ed25519 node ids (protocol v1 to v3), and this node has none it may use"
+fr = "le relais n’enregistre que des identifiants de nœud Ed25519 (protocole v1 à v3), et ce nœud n’en a aucun qu’il puisse utiliser"
+
+[relay.https_proxy]
+en = "the proxy {proxy} is {https}; only an {http} proxy can carry the relay link"
+fr = "le proxy {proxy} utilise {https} ; seul un proxy {http} peut acheminer la liaison avec le relais"
+
+[relay.no_id]
+en = "a relay way needs the id of the node to reach"
+fr = "une route via un relais nécessite l’identifiant du nœud à joindre"
+
+[relay.no_peer]
+en = "node {node} has no link to the relay"
+fr = "le nœud {node} n’est pas connecté au relais"
+
+[relay.no_relay]
+en = "this node has no relay"
+fr = "ce nœud n’a pas de relais"
+
+[relay.protocol]
+en = "the relay broke the protocol"
+fr = "le relais n’a pas respecté le protocole"
+
+[relay.proxy]
+en = "the proxy refused the tunnel: {status}"
+fr = "le proxy a refusé le tunnel : {status}"
+
+[relay.proxy_no_answer]
+en = "no answer"
+fr = "aucune réponse"
+
+[relay.proxy_setting]
+en = "the proxy setting cannot be used"
+fr = "le paramètre de proxy est inutilisable"
+
+[relay.timeout]
+en = "the relay did not answer within {duration}"
+fr = "le relais n’a pas répondu dans un délai de {duration}"
+
+[relay.tls]
+en = "the TLS handshake with the relay failed"
+fr = "la négociation TLS avec le relais a échoué"
+
+[relay.unreachable]
+en = "cannot reach {at}"
+fr = "impossible de joindre {at}"
+
+[relay.untrusted]
+en = "the relay's certificate is not trusted (a TLS-inspecting proxy without its root installed?)"
+fr = "le certificat du relais n’est pas approuvé (proxy d’inspection TLS dont le certificat racine n’est pas installé ?)"
+
+[relay.upgrade]
+en = "the relay refused the WebSocket upgrade"
+fr = "le relais a refusé le passage à WebSocket"
+
+[relay_frame.bad_body]
+en = "relay frame type {kind} has a malformed body"
+fr = "la trame de relais de type {kind} a un corps mal formé"
+
+[relay_frame.truncated]
+en = "a relay frame runs past the end of its message"
+fr = "une trame de relais dépasse la fin de son message"
+
+[relay_hint.proxy]
+en = "behind an HTTP proxy? give the service {https_proxy} (and {no_proxy})"
+fr = "vous utilisez un proxy HTTP ? Définissez {https_proxy} (et {no_proxy}) pour le service"
+
+[relay_hint.trust]
+en = "a TLS-inspecting proxy (Zscaler and the like)? install its root certificate in the system trust store (the System keychain on macOS)"
+fr = "vous utilisez un proxy d’inspection TLS (Zscaler ou équivalent) ? Installez son certificat racine dans le magasin de certificats de confiance du système (le trousseau Système sur macOS)"
+
+[ssh.encrypted]
+en = "encrypted; add it to {agent}"
+fr = "clé chiffrée ; ajoutez-la à {agent}"
+
+[ssh.no_agent]
+en = "no {agent} ({socket} unset or {config})"
+fr = "aucun {agent} ({socket} non défini ou {config})"
+
+[ssh.security_key]
+en = "a security key signs through {agent}; add it there"
+fr = "une clé de sécurité signe via {agent} ; ajoutez-la à cet agent"
+
+[ssh.short_rsa]
+en = "{bits}-bit RSA key ({minimum} bits or more are needed)"
+fr = "clé RSA de {bits} bits (au moins {minimum} bits requis)"
+
+[ssh.signature]
+en = "ssh-agent answered an unusable {algorithm} signature"
+fr = "ssh-agent a renvoyé une signature {algorithm} inutilisable"
+
+[ssh.unreadable]
+en = "unreadable public key: {error}"
+fr = "clé publique illisible : {error}"
+
+[ssh.unsupported]
+en = "{algorithm} keys are not supported"
+fr = "les clés {algorithm} ne sont pas prises en charge"
+
+[ssh_agent.malformed]
+en = "malformed ssh-agent message"
+fr = "message ssh-agent mal formé"
+
+[ssh_agent.refused]
+en = "the agent refused to sign"
+fr = "l’agent a refusé de signer"
+
+[ssh_agent.too_large]
+en = "message too large"
+fr = "message trop volumineux"
+
+[tailscale.json]
+en = "malformed JSON ({error}): {head}"
+fr = "JSON mal formé ({error}) : {head}"
+
+[tailscale.local_api]
+en = "LocalAPI {at}: {error}"
+fr = "LocalAPI {at} : {error}"
+
+[tailscale.malformed]
+en = "malformed answer: {head}"
+fr = "réponse mal formée : {head}"
+
+[tailscale.no_json]
+en = "no JSON in the answer: {head}"
+fr = "aucun JSON dans la réponse : {head}"
+
+[tailscale.no_principal]
+en = "the peer has no login or tag"
+fr = "le pair n’a ni identifiant de connexion ni étiquette"
+
+[tailscale.not_installed]
+en = "tailscale is not installed (no LocalAPI, no CLI)"
+fr = "tailscale n’est pas installé (ni LocalAPI ni CLI)"
+
+[tailscale.timeout]
+en = "tailscale timed out"
+fr = "délai d’attente dépassé pour tailscale"
+
+[tailscale.too_large]
+en = "answer too large"
+fr = "réponse trop volumineuse"
+
+[tls.legacy_refused]
+en = "the peer's key is a legacy Ed25519 key, which is no longer accepted"
+fr = "la clé du pair est une ancienne clé Ed25519, qui n’est plus acceptée"
+
+[tls.no_exporter]
+en = "no keying material for this connection"
+fr = "aucun matériel de clés pour cette connexion"
+
+[way.connect]
+en = "cannot start a connection"
+fr = "impossible d’initier une connexion"
+
+[way.connection]
+en = "the connection failed"
+fr = "la connexion a échoué"
+
+[way.no_address]
+en = "no address"
+fr = "aucune adresse"
+
+[way.relay]
+en = "the relay could not reach the node"
+fr = "le relais n’a pas pu joindre le nœud"
+
+[way.resolve]
+en = "cannot resolve {host}"
+fr = "impossible de résoudre {host}"
+
+[way.timeout]
+en = "no answer within {duration}"
+fr = "aucune réponse dans un délai de {duration}"
+
+[way.tls]
+en = "cannot make the TLS configuration"
+fr = "impossible de créer la configuration TLS"
+
+[way.wrong_key]
+en = "the key there is {seen}, not node {expected}'s"
+fr = "la clé reçue est {seen}, et non celle du nœud {expected}"

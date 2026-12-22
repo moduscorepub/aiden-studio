@@ -1,0 +1,293 @@
+{
+	"about": "move: reorder, reparent, and every rejection (root, own subtree, before itself, bad before, unknown parent)",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"t0",
+						"main",
+						null,
+						{
+							"id": "t0",
+							"k": "text",
+							"p": {
+								"text": "a"
+							}
+						}
+					],
+					[
+						"add",
+						"t1",
+						"main",
+						null,
+						{
+							"id": "t1",
+							"k": "text",
+							"p": {
+								"text": "b"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"move",
+						"t1",
+						"main",
+						"c1"
+					],
+					[
+						"move",
+						"t0",
+						"c1",
+						null
+					],
+					[
+						"move",
+						"h1",
+						"c1",
+						"a1"
+					],
+					[
+						"move",
+						"a1",
+						"c1",
+						"h1"
+					],
+					[
+						"move",
+						"s1",
+						"main",
+						null
+					],
+					[
+						"move",
+						"main",
+						"c1",
+						null
+					],
+					[
+						"move",
+						"c1",
+						"c1",
+						null
+					],
+					[
+						"move",
+						"t1",
+						"main",
+						"t1"
+					],
+					[
+						"move",
+						"t1",
+						"main",
+						"dock"
+					],
+					[
+						"move",
+						"t1",
+						"ghost",
+						null
+					],
+					[
+						"move",
+						"t1",
+						"main"
+					],
+					[
+						"move",
+						"ghost",
+						"main",
+						null
+					],
+					[
+						"move",
+						"t1",
+						"main",
+						null
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								},
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "t0",
+									"k": "text",
+									"p": {
+										"text": "a"
+									}
+								}
+							]
+						},
+						{
+							"id": "t1",
+							"k": "text",
+							"p": {
+								"text": "b"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 4,
+				"msg": "cannot move the root"
+			},
+			{
+				"s": 2,
+				"op": 5,
+				"msg": "cannot move main into its own subtree"
+			},
+			{
+				"s": 2,
+				"op": 6,
+				"msg": "cannot move c1 into its own subtree"
+			},
+			{
+				"s": 2,
+				"op": 7,
+				"msg": "move before itself"
+			},
+			{
+				"s": 2,
+				"op": 8,
+				"msg": "dock is not a child of main"
+			},
+			{
+				"s": 2,
+				"op": 9,
+				"msg": "unknown id ghost"
+			},
+			{
+				"s": 2,
+				"op": 10,
+				"msg": "undefined is not a child of main"
+			},
+			{
+				"s": 2,
+				"op": 11,
+				"msg": "unknown id ghost"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

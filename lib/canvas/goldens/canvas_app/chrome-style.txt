@@ -1,0 +1,25 @@
+# The style panel for a selected box: label placement and the Shape
+# picker (swap a rectangle for another closed form), then the object
+# menu's Arrange submenu for two shapes. Narrow: the Style button wears
+# the current color.
+size 1440 900
+seed demo
+select 1
+wait 300
+shot style-box
+click ".cv-pick"
+wait 300
+shot style-forms
+key Escape
+select all
+object-menu 700 520
+wait 300
+hover ".pop .mi[aria-haspopup]"
+wait 700
+shot object-menu-arrange
+key Escape
+key Escape
+size 860 700
+run tool_draw
+wait 300
+shot style-narrow

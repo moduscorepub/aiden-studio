@@ -1,0 +1,425 @@
+/* trace (kinds/trace.rs): an agent's steps. `rail` (lines on a vertical rail), `summary` (one
+   line that unfolds into a compact list), `card` (a bare reasoning card: shimmering head, prose,
+   source chips). Status tints the glyphs: pending --t4, running --live, done --t2 (a bare check
+   --ok), error --bad. */
+@scope (.sf-region, .sf-trace) {
+	.sf-trace {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+
+		/* ---------- glyphs */
+		.sf-trace-g {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 16px;
+			height: 16px;
+			color: var(--t3);
+			transition: color 0.2s var(--ease);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+			&.tick {
+				color: var(--omp-success, var(--ok-ink));
+			}
+			.hollow {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				box-shadow: inset 0 0 0 1.5px var(--t4);
+			}
+		}
+		.sf-trace-spin {
+			position: relative;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			box-shadow: inset 0 0 0 1.5px var(--live-border);
+			animation: sf-turn 0.9s linear infinite;
+			&::after {
+				content: '';
+				position: absolute;
+				left: 4.5px;
+				top: 0;
+				width: 3px;
+				height: 3px;
+				border-radius: 50%;
+				background: var(--live);
+			}
+		}
+
+		/* ---------- time */
+		.sf-trace-time {
+			flex: none;
+			margin-left: auto;
+			padding-left: 8px;
+			font: 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t4);
+		}
+
+		/* ---------- head (summary, card, a titled rail) */
+		> .sf-trace-head {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 28px;
+			padding: 0 6px;
+			margin: 0 -6px;
+			border-radius: var(--ctl-r);
+			.sf-trace-title {
+				min-width: 0;
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				font-weight: 500;
+				color: var(--t1);
+			}
+			.sf-trace-n {
+				flex: none;
+				color: var(--t3);
+				font-variant-numeric: tabular-nums;
+			}
+			.sf-trace-sp {
+				flex: 1;
+			}
+			.sf-chev {
+				transform: rotate(-90deg);
+			}
+			&[role='button'] {
+				cursor: default;
+				transition: background 0.15s var(--ease);
+				&:hover {
+					background: var(--fill-2);
+					transition-duration: 0s;
+					.sf-chev {
+						color: var(--t2);
+					}
+				}
+				&:active {
+					background: var(--fill-3);
+				}
+			}
+		}
+		&.open > .sf-trace-head .sf-chev {
+			transform: none;
+		}
+		&.st-running > .sf-trace-head .sf-trace-g {
+			color: var(--live-ink);
+		}
+		&.st-running > .sf-trace-head .sf-trace-time {
+			color: var(--t2);
+		}
+		&.st-error > .sf-trace-head .sf-trace-g {
+			color: var(--bad-ink);
+		}
+
+		/* ---------- folds: rows collapse to nothing, the content fades */
+		.sf-trace-fold,
+		.sf-trace-body {
+			display: grid;
+			grid-template-rows: 1fr;
+			transition: grid-template-rows 0.26s var(--out);
+			> .sf-trace-in {
+				min-height: 0;
+				overflow: hidden;
+				transition: opacity 0.2s var(--ease);
+			}
+		}
+		&:not(.open) > .sf-trace-fold,
+		.sf-trace-line:not(.open) > .sf-trace-body {
+			grid-template-rows: 0fr;
+			> .sf-trace-in {
+				opacity: 0;
+			}
+		}
+		.sf-trace-in {
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* ---------- lines */
+		.sf-trace-lines {
+			display: flex;
+			flex-direction: column;
+		}
+		.sf-trace-line {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			/* the rail: from under this glyph to the next one */
+			&::before {
+				content: '';
+				position: absolute;
+				left: 7.5px;
+				top: 23px;
+				bottom: -3px;
+				width: 1px;
+				border-radius: 1px;
+				background: var(--l2);
+			}
+			&.last::before {
+				display: none;
+			}
+			&.st-running::before {
+				background: linear-gradient(var(--live-ring), var(--l2));
+			}
+			&.st-pending .sf-trace-g {
+				color: var(--t4);
+			}
+			&.st-pending .sf-trace-title {
+				color: var(--t3);
+			}
+			&.st-running .sf-trace-g {
+				color: var(--live-ink);
+			}
+			&.st-running .sf-trace-time {
+				color: var(--t2);
+			}
+			&.st-error .sf-trace-g,
+			&.st-error .sf-trace-title {
+				color: var(--bad-ink);
+			}
+			&.st-error .sf-trace-target {
+				color: var(--bad-ink);
+			}
+		}
+		.sf-trace-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 26px;
+			padding-right: 6px;
+			border-radius: var(--r-chip);
+			.sf-chev {
+				margin-left: 2px;
+				transform: rotate(-90deg);
+				opacity: 0;
+				transition:
+					opacity 0.15s var(--ease),
+					transform 0.2s var(--out);
+			}
+			&[role='button'] {
+				cursor: default;
+				transition: background 0.15s var(--ease);
+				&:hover {
+					background: var(--fill-2);
+					transition-duration: 0s;
+					.sf-chev {
+						opacity: 1;
+					}
+				}
+				&:active {
+					background: var(--fill-3);
+				}
+			}
+		}
+		.sf-trace-line.open > .sf-trace-row .sf-chev {
+			opacity: 1;
+			transform: none;
+		}
+		.sf-trace-t {
+			flex: 1;
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.sf-trace-row .sf-trace-title {
+			flex: none;
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t1);
+		}
+		.sf-trace-target {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-family: var(--sans);
+			font-size: 13px;
+			color: var(--t2);
+		}
+		.sf-trace-detail {
+			padding: 0 6px 4px 24px;
+			font-size: 12px;
+			line-height: 17px;
+			color: var(--t3);
+		}
+		.sf-trace-line > .sf-trace-srcs {
+			padding: 2px 0 6px 24px;
+		}
+		.sf-trace-body > .sf-trace-in > * {
+			margin: 2px 0 6px 24px;
+		}
+
+		/* ---------- prose (a card's body) */
+		.sf-trace-prose {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			&.sf-hidden {
+				display: none;
+			}
+		}
+
+		/* ---------- source chips */
+		.sf-trace-srcs {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px;
+		}
+		.sf-trace-srcs-l {
+			margin-right: 2px;
+			font-size: 12px;
+			color: var(--t3);
+		}
+		.sf-trace-src {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			height: 22px;
+			max-width: 220px;
+			padding: 0 9px 0 8px;
+			border: none;
+			border-radius: 999px;
+			background: var(--fill-2);
+			font-size: 12px;
+			color: var(--t2);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			cursor: default;
+			transition:
+				background 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				background: var(--fill-3);
+				color: var(--t1);
+				transition:
+					background 0s,
+					color 0s,
+					transform 0.3s var(--out);
+			}
+			&:active {
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			.dot {
+				flex: none;
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--accent);
+			}
+			&[data-hue='1'] .dot {
+				background: var(--ok);
+			}
+			&[data-hue='2'] .dot {
+				background: var(--warn-mark, var(--warn));
+			}
+			&[data-hue='3'] .dot {
+				background: var(--live);
+			}
+			&[data-hue='4'] .dot {
+				background: var(--bad);
+			}
+			&[data-hue='5'] .dot {
+				background: var(--t3);
+			}
+		}
+
+		/* ---------- A: rail */
+		&.rail > .sf-trace-head {
+			margin-bottom: 2px;
+		}
+
+		/* ---------- B: summary */
+		&.summary {
+			> .sf-trace-head {
+				align-self: flex-start;
+				max-width: 100%;
+				.sf-trace-title {
+					flex: 0 1 auto;
+				}
+				.sf-trace-sp {
+					display: none;
+				}
+			}
+			&.st-done > .sf-trace-head .sf-trace-g {
+				color: var(--omp-success, var(--ok-ink));
+			}
+			> .sf-trace-fold > .sf-trace-in {
+				padding: 2px 0 0 8px;
+			}
+			.sf-trace-line::before {
+				display: none;
+			}
+			.sf-trace-row {
+				min-height: 24px;
+			}
+			.sf-trace-row .sf-trace-title {
+				color: var(--t2);
+			}
+			.sf-trace-detail,
+			.sf-trace-line > .sf-trace-srcs {
+				padding-left: 24px;
+			}
+		}
+
+		/* ---------- C: card (bare: head, prose on a hairline, sources) */
+		&.card {
+			gap: 0;
+			> .sf-trace-head .sf-trace-g {
+				color: var(--accent-ink);
+			}
+			> .sf-trace-head .sf-trace-title {
+				font-weight: 400;
+			}
+			> .sf-trace-head .sf-trace-time {
+				color: var(--t3);
+			}
+			&.st-done > .sf-trace-head .sf-trace-g {
+				color: var(--t3);
+			}
+			> .sf-trace-fold > .sf-trace-in {
+				gap: 10px;
+				padding: 4px 0 2px 7px;
+			}
+			.sf-trace-lines,
+			.sf-trace-prose {
+				padding-left: 16px;
+				border-left: 1.5px solid var(--l2);
+			}
+			.sf-trace-prose {
+				font-style: italic;
+				line-height: 1.5;
+				color: var(--t2);
+			}
+			> .sf-trace-fold > .sf-trace-in > .sf-trace-srcs {
+				padding: 2px 0 0 17px;
+			}
+		}
+	}
+}
+
+/* ---------- reduced motion: Aiden's setting and the system's */
+.sf-still .sf-trace {
+	.sf-trace-spin {
+		animation: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sf-trace {
+		.sf-trace-spin {
+			animation: none !important;
+		}
+	}
+}

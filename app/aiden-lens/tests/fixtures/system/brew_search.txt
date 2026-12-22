@@ -1,0 +1,5 @@
+==> Formulae
+ripgrep			ripgrep-all		rig			rip2
+
+==> Casks
+ripx

@@ -1,0 +1,7 @@
+# A demo board in the clean look, then in the sketch look.
+seed demo
+wait 400
+shot demo-clean
+look sketch
+wait 400
+shot demo-sketch

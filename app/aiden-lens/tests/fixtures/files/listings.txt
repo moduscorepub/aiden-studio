@@ -1,0 +1,1456 @@
+$ base ls
+app.log		docs		new.txt		README.md	src		sub
+big.bin		my notes.txt	readme-link	run.sh		staged.txt
+$ base ls -1
+app.log
+big.bin
+docs
+my notes.txt
+new.txt
+readme-link
+README.md
+run.sh
+src
+staged.txt
+sub
+$ base ls -G
+app.log		docs		new.txt		README.md	src		sub
+big.bin		my notes.txt	readme-link	run.sh		staged.txt
+$ base ls -x
+app.log		big.bin		docs		my notes.txt	new.txt		readme-link	README.md	run.sh		src		staged.txt
+sub
+$ base ls -F
+app.log		docs/		new.txt		README.md	src/		sub/
+big.bin		my notes.txt	readme-link@	run.sh*		staged.txt
+$ base ls -m
+app.log, big.bin, docs, my notes.txt, new.txt, readme-link, README.md, run.sh, src, staged.txt, sub
+$ base ls -i
+570760332 app.log	570760322 docs		570760378 new.txt	570760326 README.md	570760323 src		570760324 sub
+570760330 big.bin	570760327 my notes.txt	570760329 readme-link	570760328 run.sh	570760379 staged.txt
+$ base ls -s
+total 648
+  8 app.log		  0 docs		  8 new.txt		  8 README.md		  0 src			  0 sub
+600 big.bin		  8 my notes.txt	  0 readme-link		  8 run.sh		  8 staged.txt
+$ base ls -is
+total 648
+570760332   8 app.log		570760327   8 my notes.txt	570760326   8 README.md		570760379   8 staged.txt
+570760330 600 big.bin		570760378   8 new.txt		570760328   8 run.sh		570760324   0 sub
+570760322   0 docs		570760329   0 readme-link	570760323   0 src
+$ base ls -l
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel      64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 sub
+$ base ls -lh
+total 648
+-rw-r--r--  1 can  wheel     2B Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel   300K Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel    64B Jan 15  2024 docs
+-rw-r--r--  1 can  wheel     2B Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel     4B Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel     9B Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel    11B Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel    10B Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel    96B Oct 29 00:18 src
+-rw-r--r--  1 can  wheel     2B Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel    96B Oct 29 00:18 sub
+$ dots ls -la
+total 656
+drwx------    15 can   wheel     480 Oct 29 00:51 .
+drwxrwxrwt  3285 root  wheel  105120 Oct 29 00:51 ..
+drwxr-xr-x@   14 can   wheel     448 Oct 29 00:51 .git
+-rw-r--r--     1 can   wheel       6 Oct 29 00:18 .gitignore
+-rw-r--r--     1 can   wheel       2 Oct 29 00:18 app.log
+-rw-r--r--     1 can   wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x     2 can   wheel      64 Jan 15  2024 docs
+-rw-r--r--     1 can   wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+    1 can   wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x     1 can   wheel       9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@    1 can   wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x     1 can   wheel      10 Oct 29 00:18 run.sh
+drwxr-xr-x     3 can   wheel      96 Oct 29 00:18 src
+-rw-r--r--     1 can   wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x     3 can   wheel      96 Oct 29 00:18 sub
+$ all ls -lA
+total 656
+drwxr-xr-x@ 14 can  wheel     448 Oct 29 00:51 .git
+-rw-r--r--   1 can  wheel       6 Oct 29 00:18 .gitignore
+-rw-r--r--   1 can  wheel       2 Oct 29 00:18 app.log
+-rw-r--r--   1 can  wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x   2 can  wheel      64 Jan 15  2024 docs
+-rw-r--r--   1 can  wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+  1 can  wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x   1 can  wheel       9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@  1 can  wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x   1 can  wheel      10 Oct 29 00:18 run.sh
+drwxr-xr-x   3 can  wheel      96 Oct 29 00:18 src
+-rw-r--r--   1 can  wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x   3 can  wheel      96 Oct 29 00:18 sub
+$ base ls -lG
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel      64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 sub
+$ base ls -lT
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18:00 2026 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:18:00 2026 big.bin
+drwxr-xr-x  2 can  wheel      64 Jan 15 12:30:00 2024 docs
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18:00 2026 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:18:00 2026 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:18:00 2026 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:18:00 2026 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:18:00 2026 run.sh
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18:00 2026 src
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18:00 2026 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18:00 2026 sub
+$ base ls -lF
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel      64 Jan 15  2024 docs/
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:18 readme-link@ -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:18 run.sh*
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 src/
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 sub/
+$ base ls -lO
+total 648
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  - 307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel  -     64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel  -      4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel  -      9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel  -     11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel  -     10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel  -     96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel  -     96 Oct 29 00:18 sub
+$ base ls -lisn
+total 648
+570760332   8 -rw-r--r--  1 501  0       2 Oct 29 00:18 app.log
+570760330 600 -rw-r--r--  1 501  0  307200 Oct 29 00:18 big.bin
+570760322   0 drwxr-xr-x  2 501  0      64 Jan 15  2024 docs
+570760327   8 -rw-r--r--  1 501  0       2 Oct 29 00:18 my notes.txt
+570760378   8 -rw-r--r--+ 1 501  0       4 Oct 29 00:18 new.txt
+570760329   0 lrwxr-xr-x  1 501  0       9 Oct 29 00:18 readme-link -> README.md
+570760326   8 -rw-r--r--@ 1 501  0      11 Oct 29 00:18 README.md
+570760328   8 -rwxr-xr-x  1 501  0      10 Oct 29 00:18 run.sh
+570760323   0 drwxr-xr-x  3 501  0      96 Oct 29 00:18 src
+570760379   8 -rw-r--r--  1 501  0       2 Oct 29 00:18 staged.txt
+570760324   0 drwxr-xr-x  3 501  0      96 Oct 29 00:18 sub
+$ base ls -le@O
+total 648
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  - 307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel  -     64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel  -      4 Oct 29 00:18 new.txt
+ 0: group:everyone deny delete
+lrwxr-xr-x  1 can  wheel  -      9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel  -     11 Oct 29 00:18 README.md
+	com.example.note	     2 
+-rwxr-xr-x  1 can  wheel  -     10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel  -     96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel  -      2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel  -     96 Oct 29 00:18 sub
+$ base ls -lgo
+total 648
+-rw-r--r--  1        2 Oct 29 00:18 app.log
+-rw-r--r--  1   307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2       64 Jan 15  2024 docs
+-rw-r--r--  1        2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1        4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1        9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1       11 Oct 29 00:18 README.md
+-rwxr-xr-x  1       10 Oct 29 00:18 run.sh
+drwxr-xr-x  3       96 Oct 29 00:18 src
+-rw-r--r--  1        2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3       96 Oct 29 00:18 sub
+$ base ls -l -,
+total 648
+-rw-r--r--  1 can  wheel        2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  307,200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel       64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel        2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel        4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel        9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel       11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel       10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel       96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel        2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel       96 Oct 29 00:18 sub
+$ base,nodate ls -l -D %s
+total 648
+-rw-r--r--  1 can  wheel       2 1793229480 app.log
+-rw-r--r--  1 can  wheel  307200 1793229480 big.bin
+drwxr-xr-x  2 can  wheel      64 1705318200 docs
+-rw-r--r--  1 can  wheel       2 1793229480 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 1793229480 new.txt
+lrwxr-xr-x  1 can  wheel       9 1793229480 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 1793229480 README.md
+-rwxr-xr-x  1 can  wheel      10 1793229480 run.sh
+drwxr-xr-x  3 can  wheel      96 1793229480 src
+-rw-r--r--  1 can  wheel       2 1793229480 staged.txt
+drwxr-xr-x  3 can  wheel      96 1793229480 sub
+$ base,nodate ls -lc
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:51 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:51 big.bin
+drwxr-xr-x  2 can  wheel      64 Oct 29 00:51 docs
+-rw-r--r--  1 can  wheel       2 Oct 29 00:51 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:51 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:51 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:51 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:51 run.sh
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:51 src
+-rw-r--r--  1 can  wheel       2 Oct 29 00:51 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:51 sub
+$ pair ls -ld docs src
+drwxr-xr-x  2 can  wheel  64 Jan 15  2024 docs
+drwxr-xr-x  3 can  wheel  96 Oct 29 00:18 src
+$ rec ls -R
+app.log		docs		new.txt		README.md	src		sub
+big.bin		my notes.txt	readme-link	run.sh		staged.txt
+
+./docs:
+
+./src:
+main.rs
+
+./sub:
+deep
+
+./sub/deep:
+$ rec ls -lR
+total 648
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 app.log
+-rw-r--r--  1 can  wheel  307200 Oct 29 00:18 big.bin
+drwxr-xr-x  2 can  wheel      64 Jan 15  2024 docs
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 my notes.txt
+-rw-r--r--+ 1 can  wheel       4 Oct 29 00:18 new.txt
+lrwxr-xr-x  1 can  wheel       9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r--@ 1 can  wheel      11 Oct 29 00:18 README.md
+-rwxr-xr-x  1 can  wheel      10 Oct 29 00:18 run.sh
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 src
+-rw-r--r--  1 can  wheel       2 Oct 29 00:18 staged.txt
+drwxr-xr-x  3 can  wheel      96 Oct 29 00:18 sub
+
+./docs:
+total 0
+
+./src:
+total 8
+-rw-r--r--  1 can  wheel  12 Oct 29 00:18 main.rs
+
+./sub:
+total 0
+drwxr-xr-x  2 can  wheel  64 Oct 29 00:18 deep
+
+./sub/deep:
+total 0
+$ base gls
+ app.log   big.bin   docs  'my notes.txt'   new.txt   readme-link   README.md   run.sh	 src   staged.txt   sub
+$ base gls --color=always
+ app.log   big.bin   [0m[1;36mdocs[0m  'my notes.txt'   new.txt   [35mreadme-link[0m   README.md   [31mrun.sh[0m   [1;36msrc[0m   staged.txt   [1;36msub[0m
+$ base gls -x
+ app.log   big.bin   docs  'my notes.txt'   new.txt   readme-link   README.md   run.sh	 src   staged.txt   sub
+$ base gls -1
+app.log
+big.bin
+docs
+'my notes.txt'
+new.txt
+readme-link
+README.md
+run.sh
+src
+staged.txt
+sub
+$ base gls -m
+app.log, big.bin, docs, 'my notes.txt', new.txt, readme-link, README.md, run.sh, src, staged.txt, sub
+$ base gls -i
+570760332  app.log  570760322  docs	      570760378  new.txt      570760326  README.md  570760323  src	   570760324  sub
+570760330  big.bin  570760327 'my notes.txt'  570760329  readme-link  570760328  run.sh     570760379  staged.txt
+$ base gls -s
+total 324
+  4  app.log  300  big.bin    0  docs    4 'my notes.txt'    4  new.txt    0  readme-link    4  README.md    4  run.sh	  0  src    4  staged.txt    0  sub
+$ base gls -sh
+total 324K
+4.0K  app.log     0  docs	    4.0K  new.txt      4.0K  README.md	   0  src	     0  sub
+300K  big.bin  4.0K 'my notes.txt'     0  readme-link  4.0K  run.sh	4.0K  staged.txt
+$ base gls -isZ
+total 324
+570760332   4 ?  app.log  570760327   4 ? 'my notes.txt'  570760326   4 ?  README.md  570760379   4 ?  staged.txt
+570760330 300 ?  big.bin  570760378   4 ?  new.txt	  570760328   4 ?  run.sh     570760324   0 ?  sub
+570760322   0 ?  docs	  570760329   0 ?  readme-link	  570760323   0 ?  src
+$ base gls -l --color=always
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  [0m[1;36mdocs[0m
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  [35mreadme-link[0m -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  [31mrun.sh[0m
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  [1;36msrc[0m
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  [1;36msub[0m
+$ base gls -lh
+total 324K
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 300K Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel   64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel    4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel    9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel   11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel   10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel   96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel   96 Oct 29 00:18  sub
+$ dots gls -la
+total 328
+drwx------   15 can  wheel    480 Oct 29 00:51  .
+drwxrwxrwt 3285 root wheel 105120 Oct 29 00:51  ..
+drwxr-xr-x   14 can  wheel    448 Oct 29 00:51  .git
+-rw-r--r--    1 can  wheel      6 Oct 29 00:18  .gitignore
+-rw-r--r--    1 can  wheel      2 Oct 29 00:18  app.log
+-rw-r--r--    1 can  wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x    2 can  wheel     64 Jan 15  2024  docs
+-rw-r--r--    1 can  wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r--    1 can  wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x    1 can  wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r--    1 can  wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x    1 can  wheel     10 Oct 29 00:18  run.sh
+drwxr-xr-x    3 can  wheel     96 Oct 29 00:18  src
+-rw-r--r--    1 can  wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x    3 can  wheel     96 Oct 29 00:18  sub
+$ all gls -lA --group-directories-first
+total 328
+drwxr-xr-x 14 can wheel    448 Oct 29 00:51  .git
+drwxr-xr-x  2 can wheel     64 Jan 15  2024  docs
+drwxr-xr-x  3 can wheel     96 Oct 29 00:18  src
+drwxr-xr-x  3 can wheel     96 Oct 29 00:18  sub
+-rw-r--r--  1 can wheel      6 Oct 29 00:18  .gitignore
+-rw-r--r--  1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r--  1 can wheel 307200 Oct 29 00:18  big.bin
+-rw-r--r--  1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r--  1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x  1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r--  1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x  1 can wheel     10 Oct 29 00:18  run.sh
+-rw-r--r--  1 can wheel      2 Oct 29 00:18  staged.txt
+$ base gls -lisZ --author
+total 324
+570760332   4 -rw-r--r-- 1 can wheel can ?      2 Oct 29 00:18  app.log
+570760330 300 -rw-r--r-- 1 can wheel can ? 307200 Oct 29 00:18  big.bin
+570760322   0 drwxr-xr-x 2 can wheel can ?     64 Jan 15  2024  docs
+570760327   4 -rw-r--r-- 1 can wheel can ?      2 Oct 29 00:18 'my notes.txt'
+570760378   4 -rw-r--r-- 1 can wheel can ?      4 Oct 29 00:18  new.txt
+570760329   0 lrwxr-xr-x 1 can wheel can ?      9 Oct 29 00:18  readme-link -> README.md
+570760326   4 -rw-r--r-- 1 can wheel can ?     11 Oct 29 00:18  README.md
+570760328   4 -rwxr-xr-x 1 can wheel can ?     10 Oct 29 00:18  run.sh
+570760323   0 drwxr-xr-x 3 can wheel can ?     96 Oct 29 00:18  src
+570760379   4 -rw-r--r-- 1 can wheel can ?      2 Oct 29 00:18  staged.txt
+570760324   0 drwxr-xr-x 3 can wheel can ?     96 Oct 29 00:18  sub
+$ base gls -lD
+  total 324
+  -rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+  -rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+  drwxr-xr-x 2 can wheel     64 Jan 15  2024  docs
+  -rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+  -rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+  lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+  -rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+  -rwxr-xr-x 1 can wheel     10 Oct 29 00:18  run.sh
+  drwxr-xr-x 3 can wheel     96 Oct 29 00:18  src
+  -rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+  drwxr-xr-x 3 can wheel     96 Oct 29 00:18  sub
+//DIRED// 58 65 112 119 166 170 216 230 277 284 331 342 402 411 458 464 511 514 561 571 618 621
+//DIRED-OPTIONS// --quoting-style=shell-escape
+$ base gls -lgo
+total 324
+-rw-r--r-- 1      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2     64 Jan 15  2024  docs
+-rw-r--r-- 1      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3     96 Oct 29 00:18  src
+-rw-r--r-- 1      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3     96 Oct 29 00:18  sub
+$ base gls -lG
+total 324
+-rw-r--r-- 1 can      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can     64 Jan 15  2024  docs
+-rw-r--r-- 1 can      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can     96 Oct 29 00:18  src
+-rw-r--r-- 1 can      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can     96 Oct 29 00:18  sub
+$ base gls -ln
+total 324
+-rw-r--r-- 1 501 0      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 501 0 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 501 0     64 Jan 15  2024  docs
+-rw-r--r-- 1 501 0      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 501 0      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 501 0      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 501 0     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 501 0     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 501 0     96 Oct 29 00:18  src
+-rw-r--r-- 1 501 0      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 501 0     96 Oct 29 00:18  sub
+$ base gls -lk
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  sub
+$ base gls -l --si
+total 332k
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 308k Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel   64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel    4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel    9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel   11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel   10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel   96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel    2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel   96 Oct 29 00:18  sub
+$ base gls -l --block-size=\'1
+total 331,776
+-rw-r--r-- 1 can wheel       2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307,200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel      64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel       2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel       4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel       9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel      11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel      10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel      96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel       2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel      96 Oct 29 00:18  sub
+$ base gls -lF
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  docs/
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  run.sh*
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  src/
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  sub/
+$ base gls -lQ
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "app.log"
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18 "big.bin"
+drwxr-xr-x 2 can wheel     64 Jan 15  2024 "docs"
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "my notes.txt"
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18 "new.txt"
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18 "readme-link" -> "README.md"
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18 "README.md"
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18 "run.sh"
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 "src"
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "staged.txt"
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 "sub"
+$ base gls -lb
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18 big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024 docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 my\ notes.txt
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18 new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18 README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18 run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 sub
+$ base gls -lN
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18 big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024 docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 my notes.txt
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18 new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18 readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18 README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18 run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 sub
+$ base gls -l --quoting-style=c
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "app.log"
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18 "big.bin"
+drwxr-xr-x 2 can wheel     64 Jan 15  2024 "docs"
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "my notes.txt"
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18 "new.txt"
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18 "readme-link" -> "README.md"
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18 "README.md"
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18 "run.sh"
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 "src"
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 "staged.txt"
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 "sub"
+$ base gls -l --quoting-style=locale
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 ‘app.log’
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18 ‘big.bin’
+drwxr-xr-x 2 can wheel     64 Jan 15  2024 ‘docs’
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 ‘my notes.txt’
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18 ‘new.txt’
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18 ‘readme-link’ -> ‘README.md’
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18 ‘README.md’
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18 ‘run.sh’
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 ‘src’
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 ‘staged.txt’
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18 ‘sub’
+$ base gls -l --hyperlink=always
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/app.log\app.log]8;;\
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/big.bin\big.bin]8;;\
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  ]8;;file://studio/private/tmp/listings.QkLc6Z/docs\docs]8;;\
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 ']8;;file://studio/private/tmp/listings.QkLc6Z/my%20notes.txt\my notes.txt]8;;\'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/new.txt\new.txt]8;;\
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/README.md\readme-link]8;;\ -> ]8;;file://studio/private/tmp/listings.QkLc6Z/README.md\README.md]8;;\
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/README.md\README.md]8;;\
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/run.sh\run.sh]8;;\
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/src\src]8;;\
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/staged.txt\staged.txt]8;;\
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  ]8;;file://studio/private/tmp/listings.QkLc6Z/sub\sub]8;;\
+$ base gls -l --full-time
+total 324
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18:00.000000000 +0100  app.log
+-rw-r--r-- 1 can wheel 307200 2026-10-29 00:18:00.000000000 +0100  big.bin
+drwxr-xr-x 2 can wheel     64 2024-01-15 12:30:00.000000000 +0100  docs
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18:00.000000000 +0100 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 2026-10-29 00:18:00.000000000 +0100  new.txt
+lrwxr-xr-x 1 can wheel      9 2026-10-29 00:18:00.000000000 +0100  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 2026-10-29 00:18:00.000000000 +0100  README.md
+-rwxr-xr-x 1 can wheel     10 2026-10-29 00:18:00.000000000 +0100  run.sh
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18:00.000000000 +0100  src
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18:00.000000000 +0100  staged.txt
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18:00.000000000 +0100  sub
+$ base gls -l --time-style=long-iso
+total 324
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 2026-10-29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 2024-01-15 12:30  docs
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 2026-10-29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 2026-10-29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 2026-10-29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 2026-10-29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18  src
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18  sub
+$ base gls -l --time-style=iso
+total 324
+-rw-r--r-- 1 can wheel      2 10-29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 10-29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 2024-01-15   docs
+-rw-r--r-- 1 can wheel      2 10-29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 10-29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 10-29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 10-29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 10-29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 10-29 00:18  src
+-rw-r--r-- 1 can wheel      2 10-29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 10-29 00:18  sub
+$ base gls -l --time-style=locale
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  sub
+$ base gls -l '--time-style=+%Y-%m-%d %H:%M'
+total 324
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 2026-10-29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 2024-01-15 12:30  docs
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 2026-10-29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 2026-10-29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 2026-10-29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 2026-10-29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18  src
+-rw-r--r-- 1 can wheel      2 2026-10-29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 2026-10-29 00:18  sub
+$ base,nodate gls -l --time-style=+%s
+total 324
+-rw-r--r-- 1 can wheel      2 1793229480  app.log
+-rw-r--r-- 1 can wheel 307200 1793229480  big.bin
+drwxr-xr-x 2 can wheel     64 1705318200  docs
+-rw-r--r-- 1 can wheel      2 1793229480 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 1793229480  new.txt
+lrwxr-xr-x 1 can wheel      9 1793229480  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 1793229480  README.md
+-rwxr-xr-x 1 can wheel     10 1793229480  run.sh
+drwxr-xr-x 3 can wheel     96 1793229480  src
+-rw-r--r-- 1 can wheel      2 1793229480  staged.txt
+drwxr-xr-x 3 can wheel     96 1793229480  sub
+$ base,nodate gls -lc
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:51  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:51  big.bin
+drwxr-xr-x 2 can wheel     64 Oct 29 00:51  docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:51 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:51  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:51  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:51  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:51  run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:51  src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:51  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:51  sub
+$ rec gls -lR
+.:
+total 324
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  app.log
+-rw-r--r-- 1 can wheel 307200 Oct 29 00:18  big.bin
+drwxr-xr-x 2 can wheel     64 Jan 15  2024  docs
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18 'my notes.txt'
+-rw-r--r-- 1 can wheel      4 Oct 29 00:18  new.txt
+lrwxr-xr-x 1 can wheel      9 Oct 29 00:18  readme-link -> README.md
+-rw-r--r-- 1 can wheel     11 Oct 29 00:18  README.md
+-rwxr-xr-x 1 can wheel     10 Oct 29 00:18  run.sh
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  src
+-rw-r--r-- 1 can wheel      2 Oct 29 00:18  staged.txt
+drwxr-xr-x 3 can wheel     96 Oct 29 00:18  sub
+
+./docs:
+total 0
+
+./src:
+total 4
+-rw-r--r-- 1 can wheel 12 Oct 29 00:18 main.rs
+
+./sub:
+total 0
+drwxr-xr-x 2 can wheel 64 Oct 29 00:18 deep
+
+./sub/deep:
+total 0
+$ base eza
+app.log  docs            new.txt      README.md  src         sub
+big.bin  'my notes.txt'  readme-link  run.sh     staged.txt
+$ base eza -1
+app.log
+big.bin
+docs
+'my notes.txt'
+new.txt
+readme-link -> README.md
+README.md
+run.sh
+src
+staged.txt
+sub
+$ base eza -x
+app.log  big.bin  docs  'my notes.txt'  new.txt  readme-link  README.md  run.sh  src  staged.txt
+sub
+$ base eza -F
+app.log  docs/           new.txt       README.md  src/        sub/
+big.bin  'my notes.txt'  readme-link@  run.sh*    staged.txt
+$ base eza --icons=always
+ app.log   docs             new.txt      󰂺 README.md  󰣞 src          sub
+ big.bin   'my notes.txt'  󰡯 readme-link   run.sh      staged.txt
+$ base eza -l
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh
+drwxr-xr-x     - can 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 sub
+$ base eza -l --icons=always
+.rw-r--r--     2 can 29 Oct 00:18  app.log
+.rw-r--r--  307k can 29 Oct 00:18  big.bin
+drwxr-xr-x     - can 15 Jan  2024  docs
+.rw-r--r--     2 can 29 Oct 00:18  'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18  new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 󰡯 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 󰂺 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18  run.sh
+drwxr-xr-x     - can 29 Oct 00:18 󰣞 src
+.rw-r--r--     2 can 29 Oct 00:18  staged.txt
+drwxr-xr-x     - can 29 Oct 00:18  sub
+$ all eza -la
+drwxr-xr-x@    - can 29 Oct 00:51 .git
+.rw-r--r--     6 can 29 Oct 00:18 .gitignore
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh
+drwxr-xr-x     - can 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 sub
+$ dots eza -laa
+drwx------     - can  29 Oct 00:51 .
+drwxrwxrwt     - root 29 Oct 00:51 ..
+drwxr-xr-x@    - can  29 Oct 00:51 .git
+.rw-r--r--     6 can  29 Oct 00:18 .gitignore
+.rw-r--r--     2 can  29 Oct 00:18 app.log
+.rw-r--r--  307k can  29 Oct 00:18 big.bin
+drwxr-xr-x     - can  15 Jan  2024 docs
+.rw-r--r--     2 can  29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can  29 Oct 00:18 new.txt
+lrwxr-xr-x     - can  29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can  29 Oct 00:18 README.md
+.rwxr-xr-x    10 can  29 Oct 00:18 run.sh
+drwxr-xr-x     - can  29 Oct 00:18 src
+.rw-r--r--     2 can  29 Oct 00:18 staged.txt
+drwxr-xr-x     - can  29 Oct 00:18 sub
+$ all,git eza -lah --icons=auto --git
+Permissions Size User Date Modified Git Name
+drwxr-xr-x@    - can  29 Oct 00:51   -I  .git
+.rw-r--r--     6 can  29 Oct 00:18   -- 󰊢 .gitignore
+.rw-r--r--     2 can  29 Oct 00:18   -I  app.log
+.rw-r--r--  307k can  29 Oct 00:18   -N  big.bin
+drwxr-xr-x     - can  15 Jan  2024   --  docs
+.rw-r--r--     2 can  29 Oct 00:18   -N  'my notes.txt'
+.rw-r--r--     4 can  29 Oct 00:18   -N  new.txt
+lrwxr-xr-x     - can  29 Oct 00:18   -M 󰡯 readme-link -> README.md
+.rw-r--r--@   11 can  29 Oct 00:18   -M 󰂺 README.md
+.rwxr-xr-x    10 can  29 Oct 00:18   -N  run.sh
+drwxr-xr-x     - can  29 Oct 00:18   -- 󰣞 src
+.rw-r--r--     2 can  29 Oct 00:18   N-  staged.txt
+drwxr-xr-x     - can  29 Oct 00:18   --  sub
+$ base,git eza -l --git
+.rw-r--r--     2 can 29 Oct 00:18 -I app.log
+.rw-r--r--  307k can 29 Oct 00:18 -N big.bin
+drwxr-xr-x     - can 15 Jan  2024 -- docs
+.rw-r--r--     2 can 29 Oct 00:18 -N 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 -N new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 -M readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 -M README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 -N run.sh
+drwxr-xr-x     - can 29 Oct 00:18 -- src
+.rw-r--r--     2 can 29 Oct 00:18 N- staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 -- sub
+$ base,git eza -lh --git --icons=always
+Permissions Size User Date Modified Git Name
+.rw-r--r--     2 can  29 Oct 00:18   -I  app.log
+.rw-r--r--  307k can  29 Oct 00:18   -N  big.bin
+drwxr-xr-x     - can  15 Jan  2024   --  docs
+.rw-r--r--     2 can  29 Oct 00:18   -N  'my notes.txt'
+.rw-r--r--     4 can  29 Oct 00:18   -N  new.txt
+lrwxr-xr-x     - can  29 Oct 00:18   -M 󰡯 readme-link -> README.md
+.rw-r--r--@   11 can  29 Oct 00:18   -M 󰂺 README.md
+.rwxr-xr-x    10 can  29 Oct 00:18   -N  run.sh
+drwxr-xr-x     - can  29 Oct 00:18   -- 󰣞 src
+.rw-r--r--     2 can  29 Oct 00:18   N-  staged.txt
+drwxr-xr-x     - can  29 Oct 00:18   --  sub
+$ base,git eza -l -i -o -H -S -g -O -Z --git
+570760332 0644 .rw-r--r--  1    2 4.1k can wheel - 29 Oct 00:18 -I app.log
+570760330 0644 .rw-r--r--  1 307k 307k can wheel - 29 Oct 00:18 -N big.bin
+570760322 0755 drwxr-xr-x  2    -    - can wheel - 15 Jan  2024 -- docs
+570760327 0644 .rw-r--r--  1    2 4.1k can wheel - 29 Oct 00:18 -N 'my notes.txt'
+570760378 0644 .rw-r--r--  1    4 4.1k can wheel - 29 Oct 00:18 -N new.txt
+570760329 0755 lrwxr-xr-x  1    -    - can wheel - 29 Oct 00:18 -M readme-link -> README.md
+570760326 0644 .rw-r--r--@ 1   11 4.1k can wheel - 29 Oct 00:18 -M README.md
+570760328 0755 .rwxr-xr-x  1   10 4.1k can wheel - 29 Oct 00:18 -N run.sh
+570760323 0755 drwxr-xr-x  3    -    - can wheel - 29 Oct 00:18 -- src
+570760379 0644 .rw-r--r--  1    2 4.1k can wheel - 29 Oct 00:18 N- staged.txt
+570760324 0755 drwxr-xr-x  3    -    - can wheel - 29 Oct 00:18 -- sub
+$ base,git,nodate eza -lh --no-time --git
+Permissions Size User Git Name
+.rw-r--r--     2 can   -I app.log
+.rw-r--r--  307k can   -N big.bin
+drwxr-xr-x     - can   -- docs
+.rw-r--r--     2 can   -N 'my notes.txt'
+.rw-r--r--     4 can   -N new.txt
+lrwxr-xr-x     - can   -M readme-link -> README.md
+.rw-r--r--@   11 can   -M README.md
+.rwxr-xr-x    10 can   -N run.sh
+drwxr-xr-x     - can   -- src
+.rw-r--r--     2 can   N- staged.txt
+drwxr-xr-x     - can   -- sub
+$ base,git eza -l --git-repos
+.rw-r--r--     2 can 29 Oct 00:18 - - app.log
+.rw-r--r--  307k can 29 Oct 00:18 - - big.bin
+drwxr-xr-x     - can 15 Jan  2024 - - docs
+.rw-r--r--     2 can 29 Oct 00:18 - - 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 - - new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 - - readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 - - README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 - - run.sh
+drwxr-xr-x     - can 29 Oct 00:18 - - src
+.rw-r--r--     2 can 29 Oct 00:18 - - staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 - - sub
+$ base,git eza -l --git-repos-no-status
+.rw-r--r--     2 can 29 Oct 00:18 - - app.log
+.rw-r--r--  307k can 29 Oct 00:18 - - big.bin
+drwxr-xr-x     - can 15 Jan  2024 -   docs
+.rw-r--r--     2 can 29 Oct 00:18 - - 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 - - new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 - - readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 - - README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 - - run.sh
+drwxr-xr-x     - can 29 Oct 00:18 -   src
+.rw-r--r--     2 can 29 Oct 00:18 - - staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 -   sub
+$ base eza -l -m -u -U --changed
+.rw-r--r--     2 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 29 Oct 00:51 15 Jan  2024 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 run.sh
+drwxr-xr-x     - can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 29 Oct 00:51 29 Oct 00:18 29 Oct 00:18 sub
+$ base eza -l --time-style=iso
+.rw-r--r--     2 can 10-29 00:18 app.log
+.rw-r--r--  307k can 10-29 00:18 big.bin
+drwxr-xr-x     - can 2024-01-15  docs
+.rw-r--r--     2 can 10-29 00:18 'my notes.txt'
+.rw-r--r--     4 can 10-29 00:18 new.txt
+lrwxr-xr-x     - can 10-29 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 10-29 00:18 README.md
+.rwxr-xr-x    10 can 10-29 00:18 run.sh
+drwxr-xr-x     - can 10-29 00:18 src
+.rw-r--r--     2 can 10-29 00:18 staged.txt
+drwxr-xr-x     - can 10-29 00:18 sub
+$ base eza -l --time-style=long-iso
+.rw-r--r--     2 can 2026-10-29 00:18 app.log
+.rw-r--r--  307k can 2026-10-29 00:18 big.bin
+drwxr-xr-x     - can 2024-01-15 12:30 docs
+.rw-r--r--     2 can 2026-10-29 00:18 'my notes.txt'
+.rw-r--r--     4 can 2026-10-29 00:18 new.txt
+lrwxr-xr-x     - can 2026-10-29 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 2026-10-29 00:18 README.md
+.rwxr-xr-x    10 can 2026-10-29 00:18 run.sh
+drwxr-xr-x     - can 2026-10-29 00:18 src
+.rw-r--r--     2 can 2026-10-29 00:18 staged.txt
+drwxr-xr-x     - can 2026-10-29 00:18 sub
+$ base eza -l --time-style=full-iso
+.rw-r--r--     2 can 2026-10-29 00:18:00.000000000 +0100 app.log
+.rw-r--r--  307k can 2026-10-29 00:18:00.000000000 +0100 big.bin
+drwxr-xr-x     - can 2024-01-15 12:30:00.000000000 +0100 docs
+.rw-r--r--     2 can 2026-10-29 00:18:00.000000000 +0100 'my notes.txt'
+.rw-r--r--     4 can 2026-10-29 00:18:00.000000000 +0100 new.txt
+lrwxr-xr-x     - can 2026-10-29 00:18:00.000000000 +0100 readme-link -> README.md
+.rw-r--r--@   11 can 2026-10-29 00:18:00.000000000 +0100 README.md
+.rwxr-xr-x    10 can 2026-10-29 00:18:00.000000000 +0100 run.sh
+drwxr-xr-x     - can 2026-10-29 00:18:00.000000000 +0100 src
+.rw-r--r--     2 can 2026-10-29 00:18:00.000000000 +0100 staged.txt
+drwxr-xr-x     - can 2026-10-29 00:18:00.000000000 +0100 sub
+$ base eza -l '--time-style=+%Y-%m-%d %H:%M'
+.rw-r--r--     2 can 2026-10-29 00:18 app.log
+.rw-r--r--  307k can 2026-10-29 00:18 big.bin
+drwxr-xr-x     - can 2024-01-15 12:30 docs
+.rw-r--r--     2 can 2026-10-29 00:18 'my notes.txt'
+.rw-r--r--     4 can 2026-10-29 00:18 new.txt
+lrwxr-xr-x     - can 2026-10-29 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 2026-10-29 00:18 README.md
+.rwxr-xr-x    10 can 2026-10-29 00:18 run.sh
+drwxr-xr-x     - can 2026-10-29 00:18 src
+.rw-r--r--     2 can 2026-10-29 00:18 staged.txt
+drwxr-xr-x     - can 2026-10-29 00:18 sub
+$ base,nodate eza -l --time-style=relative
+.rw-r--r--     2 can 33 minutes app.log
+.rw-r--r--  307k can 33 minutes big.bin
+drwxr-xr-x     - can 2 years    docs
+.rw-r--r--     2 can 33 minutes 'my notes.txt'
+.rw-r--r--     4 can 33 minutes new.txt
+lrwxr-xr-x     - can 33 minutes readme-link -> README.md
+.rw-r--r--@   11 can 33 minutes README.md
+.rwxr-xr-x    10 can 33 minutes run.sh
+drwxr-xr-x     - can 33 minutes src
+.rw-r--r--     2 can 33 minutes staged.txt
+drwxr-xr-x     - can 33 minutes sub
+$ base,nodate eza -l --time-style=+%s
+.rw-r--r--     2 can 1793229480 app.log
+.rw-r--r--  307k can 1793229480 big.bin
+drwxr-xr-x     - can 1705318200 docs
+.rw-r--r--     2 can 1793229480 'my notes.txt'
+.rw-r--r--     4 can 1793229480 new.txt
+lrwxr-xr-x     - can 1793229480 readme-link -> README.md
+.rw-r--r--@   11 can 1793229480 README.md
+.rwxr-xr-x    10 can 1793229480 run.sh
+drwxr-xr-x     - can 1793229480 src
+.rw-r--r--     2 can 1793229480 staged.txt
+drwxr-xr-x     - can 1793229480 sub
+$ base,nodate eza -l --time-style=+%c
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 app.log
+.rw-r--r--  307k can Thu Oct 29 00:18:00 2026 big.bin
+drwxr-xr-x     - can Mon Jan 15 12:30:00 2024 docs
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 'my notes.txt'
+.rw-r--r--     4 can Thu Oct 29 00:18:00 2026 new.txt
+lrwxr-xr-x     - can Thu Oct 29 00:18:00 2026 readme-link -> README.md
+.rw-r--r--@   11 can Thu Oct 29 00:18:00 2026 README.md
+.rwxr-xr-x    10 can Thu Oct 29 00:18:00 2026 run.sh
+drwxr-xr-x     - can Thu Oct 29 00:18:00 2026 src
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 staged.txt
+drwxr-xr-x     - can Thu Oct 29 00:18:00 2026 sub
+$ base,nodate eza -l --no-quotes --time-style=+%c
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 app.log
+.rw-r--r--  307k can Thu Oct 29 00:18:00 2026 big.bin
+drwxr-xr-x     - can Mon Jan 15 12:30:00 2024 docs
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 my notes.txt
+.rw-r--r--     4 can Thu Oct 29 00:18:00 2026 new.txt
+lrwxr-xr-x     - can Thu Oct 29 00:18:00 2026 readme-link -> README.md
+.rw-r--r--@   11 can Thu Oct 29 00:18:00 2026 README.md
+.rwxr-xr-x    10 can Thu Oct 29 00:18:00 2026 run.sh
+drwxr-xr-x     - can Thu Oct 29 00:18:00 2026 src
+.rw-r--r--     2 can Thu Oct 29 00:18:00 2026 staged.txt
+drwxr-xr-x     - can Thu Oct 29 00:18:00 2026 sub
+$ base eza -l --no-quotes
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 my notes.txt
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh
+drwxr-xr-x     - can 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 sub
+$ base,nosize,nomode eza -l --no-permissions --no-filesize --no-user
+29 Oct 00:18 app.log
+29 Oct 00:18 big.bin
+15 Jan  2024 docs
+29 Oct 00:18 'my notes.txt'
+29 Oct 00:18 new.txt
+29 Oct 00:18 readme-link -> README.md
+29 Oct 00:18 README.md
+29 Oct 00:18 run.sh
+29 Oct 00:18 src
+29 Oct 00:18 staged.txt
+29 Oct 00:18 sub
+$ base,nodate eza -l --no-time
+.rw-r--r--     2 can app.log
+.rw-r--r--  307k can big.bin
+drwxr-xr-x     - can docs
+.rw-r--r--     2 can 'my notes.txt'
+.rw-r--r--     4 can new.txt
+lrwxr-xr-x     - can readme-link -> README.md
+.rw-r--r--@   11 can README.md
+.rwxr-xr-x    10 can run.sh
+drwxr-xr-x     - can src
+.rw-r--r--     2 can staged.txt
+drwxr-xr-x     - can sub
+$ base eza -lG
+.rw-r--r--     2 can 29 Oct 00:18  app.log           .rw-r--r--     4 can 29 Oct 00:18  new.txt        drwxr-xr-x     - can 29 Oct 00:18  src
+.rw-r--r--  307k can 29 Oct 00:18  big.bin           lrwxr-xr-x     - can 29 Oct 00:18  readme-link    .rw-r--r--     2 can 29 Oct 00:18  staged.txt
+drwxr-xr-x     - can 15 Jan  2024  docs              .rw-r--r--@   11 can 29 Oct 00:18  README.md      drwxr-xr-x     - can 29 Oct 00:18  sub
+.rw-r--r--     2 can 29 Oct 00:18  'my notes.txt'    .rwxr-xr-x    10 can 29 Oct 00:18  run.sh
+$ base eza -l -@
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+                                  └── com.example.note: "hi"
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh
+drwxr-xr-x     - can 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 sub
+$ base eza -lb
+.rw-r--r--      2 can 29 Oct 00:18 app.log
+.rw-r--r--  300Ki can 29 Oct 00:18 big.bin
+drwxr-xr-x      - can 15 Jan  2024 docs
+.rw-r--r--      2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--      4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x      - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@    11 can 29 Oct 00:18 README.md
+.rwxr-xr-x     10 can 29 Oct 00:18 run.sh
+drwxr-xr-x      - can 29 Oct 00:18 src
+.rw-r--r--      2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x      - can 29 Oct 00:18 sub
+$ base eza -lB
+.rw-r--r--        2 can 29 Oct 00:18 app.log
+.rw-r--r--  307,200 can 29 Oct 00:18 big.bin
+drwxr-xr-x        - can 15 Jan  2024 docs
+.rw-r--r--        2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--        4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x        - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@      11 can 29 Oct 00:18 README.md
+.rwxr-xr-x       10 can 29 Oct 00:18 run.sh
+drwxr-xr-x        - can 29 Oct 00:18 src
+.rw-r--r--        2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x        - can 29 Oct 00:18 sub
+$ base eza -l --total-size
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     0 can 15 Jan  2024 docs
+.rw-r--r--     2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh
+drwxr-xr-x    12 can 29 Oct 00:18 src
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     0 can 29 Oct 00:18 sub
+$ base eza -l -n
+.rw-r--r--     2 501 29 Oct 00:18 app.log
+.rw-r--r--  307k 501 29 Oct 00:18 big.bin
+drwxr-xr-x     - 501 15 Jan  2024 docs
+.rw-r--r--     2 501 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 501 29 Oct 00:18 new.txt
+lrwxr-xr-x     - 501 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 501 29 Oct 00:18 README.md
+.rwxr-xr-x    10 501 29 Oct 00:18 run.sh
+drwxr-xr-x     - 501 29 Oct 00:18 src
+.rw-r--r--     2 501 29 Oct 00:18 staged.txt
+drwxr-xr-x     - 501 29 Oct 00:18 sub
+$ base eza -lF
+.rw-r--r--     2 can 29 Oct 00:18 app.log
+.rw-r--r--  307k can 29 Oct 00:18 big.bin
+drwxr-xr-x     - can 15 Jan  2024 docs/
+.rw-r--r--     2 can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 run.sh*
+drwxr-xr-x     - can 29 Oct 00:18 src/
+.rw-r--r--     2 can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 sub/
+$ base eza -l --hyperlink
+.rw-r--r--     2 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/app.log\app.log]8;;\
+.rw-r--r--  307k can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/big.bin\big.bin]8;;\
+drwxr-xr-x     - can 15 Jan  2024 ]8;;file:///private/tmp/listings.QkLc6Z/docs\docs]8;;\
+.rw-r--r--     2 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/my%20notes.txt\'my notes.txt']8;;\
+.rw-r--r--     4 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/new.txt\new.txt]8;;\
+lrwxr-xr-x     - can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/README.md\readme-link]8;;\ -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/README.md\README.md]8;;\
+.rwxr-xr-x    10 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/run.sh\run.sh]8;;\
+drwxr-xr-x     - can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/src\src]8;;\
+.rw-r--r--     2 can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/staged.txt\staged.txt]8;;\
+drwxr-xr-x     - can 29 Oct 00:18 ]8;;file:///private/tmp/listings.QkLc6Z/sub\sub]8;;\
+$ base eza -l --smart-group -g
+.rw-r--r--     2 can wheel 29 Oct 00:18 app.log
+.rw-r--r--  307k can wheel 29 Oct 00:18 big.bin
+drwxr-xr-x     - can wheel 15 Jan  2024 docs
+.rw-r--r--     2 can wheel 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 can wheel 29 Oct 00:18 new.txt
+lrwxr-xr-x     - can wheel 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 can wheel 29 Oct 00:18 README.md
+.rwxr-xr-x    10 can wheel 29 Oct 00:18 run.sh
+drwxr-xr-x     - can wheel 29 Oct 00:18 src
+.rw-r--r--     2 can wheel 29 Oct 00:18 staged.txt
+drwxr-xr-x     - can wheel 29 Oct 00:18 sub
+$ base eza -l --loc
+.rw-r--r--     2 -        -     - can 29 Oct 00:18 app.log
+.rw-r--r--  307k -        -     - can 29 Oct 00:18 big.bin
+drwxr-xr-x     - -        -     - can 15 Jan  2024 docs
+.rw-r--r--     2 -        -     - can 29 Oct 00:18 'my notes.txt'
+.rw-r--r--     4 -        -     - can 29 Oct 00:18 new.txt
+lrwxr-xr-x     - -        -     - can 29 Oct 00:18 readme-link -> README.md
+.rw-r--r--@   11 Markdown 2 66.7% can 29 Oct 00:18 README.md
+.rwxr-xr-x    10 Shell    0  0.0% can 29 Oct 00:18 run.sh
+drwxr-xr-x     - -        -     - can 29 Oct 00:18 src
+.rw-r--r--     2 -        -     - can 29 Oct 00:18 staged.txt
+drwxr-xr-x     - -        -     - can 29 Oct 00:18 sub
+$ dirs eza -lD
+drwxr-xr-x - can 15 Jan  2024 docs
+drwxr-xr-x - can 29 Oct 00:18 src
+drwxr-xr-x - can 29 Oct 00:18 sub
+$ rec eza -lh -R
+Permissions Size User Date Modified Name
+.rw-r--r--     2 can  29 Oct 00:18  app.log
+.rw-r--r--  307k can  29 Oct 00:18  big.bin
+drwxr-xr-x     - can  15 Jan  2024  docs
+.rw-r--r--     2 can  29 Oct 00:18  'my notes.txt'
+.rw-r--r--     4 can  29 Oct 00:18  new.txt
+lrwxr-xr-x     - can  29 Oct 00:18  readme-link -> README.md
+.rw-r--r--@   11 can  29 Oct 00:18  README.md
+.rwxr-xr-x    10 can  29 Oct 00:18  run.sh
+drwxr-xr-x     - can  29 Oct 00:18  src
+.rw-r--r--     2 can  29 Oct 00:18  staged.txt
+drwxr-xr-x     - can  29 Oct 00:18  sub
+
+./docs:
+
+./src:
+Permissions Size User Date Modified Name
+.rw-r--r--    12 can  29 Oct 00:18  main.rs
+
+./sub:
+Permissions Size User Date Modified Name
+drwxr-xr-x     - can  29 Oct 00:18  deep
+
+./sub/deep:
+$ tree eza -T
+.
+├── app.log
+├── big.bin
+├── docs
+├── 'my notes.txt'
+├── new.txt
+├── readme-link -> README.md
+├── README.md
+├── run.sh
+├── src
+│   └── main.rs
+├── staged.txt
+└── sub
+    └── deep
+$ tree eza -lT
+drwx------     - can 29 Oct 00:51 .
+.rw-r--r--     2 can 29 Oct 00:18 ├── app.log
+.rw-r--r--  307k can 29 Oct 00:18 ├── big.bin
+drwxr-xr-x     - can 15 Jan  2024 ├── docs
+.rw-r--r--     2 can 29 Oct 00:18 ├── 'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 ├── new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 ├── readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 ├── README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 ├── run.sh
+drwxr-xr-x     - can 29 Oct 00:18 ├── src
+.rw-r--r--    12 can 29 Oct 00:18 │   └── main.rs
+.rw-r--r--     2 can 29 Oct 00:18 ├── staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 └── sub
+drwxr-xr-x     - can 29 Oct 00:18     └── deep
+$ tree,git eza -lT --git --icons=always
+drwx------     - can 29 Oct 00:51 NN  .
+.rw-r--r--     2 can 29 Oct 00:18 -I ├──  app.log
+.rw-r--r--  307k can 29 Oct 00:18 -N ├──  big.bin
+drwxr-xr-x     - can 15 Jan  2024 -- ├──  docs
+.rw-r--r--     2 can 29 Oct 00:18 -N ├──  'my notes.txt'
+.rw-r--r--     4 can 29 Oct 00:18 -N ├──  new.txt
+lrwxr-xr-x     - can 29 Oct 00:18 -M ├── 󰡯 readme-link -> README.md
+.rw-r--r--@   11 can 29 Oct 00:18 -M ├── 󰂺 README.md
+.rwxr-xr-x    10 can 29 Oct 00:18 -N ├──  run.sh
+drwxr-xr-x     - can 29 Oct 00:18 -- ├── 󰣞 src
+.rw-r--r--    12 can 29 Oct 00:18 -- │   └──  main.rs
+.rw-r--r--     2 can 29 Oct 00:18 N- ├──  staged.txt
+drwxr-xr-x     - can 29 Oct 00:18 -- └──  sub
+drwxr-xr-x     - can 29 Oct 00:18 --     └──  deep
+$ base lsd
+ app.log
+ big.bin
+ docs
+ 'my notes.txt'
+ new.txt
+ readme-link
+ README.md
+ run.sh
+󱧼 src
+ staged.txt
+ sub
+$ base lsd -1
+ app.log
+ big.bin
+ docs
+ 'my notes.txt'
+ new.txt
+ readme-link ⇒ README.md
+ README.md
+ run.sh
+󱧼 src
+ staged.txt
+ sub
+$ base lsd -l
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+$ dots lsd -la
+drwx------ can  wheel 480 B  Thu Oct 29 00:51:53 2026  .
+drwxrwxrwt root wheel 103 KB Thu Oct 29 00:51:55 2026  ..
+drwxr-xr-x can  wheel 448 B  Thu Oct 29 00:51:53 2026  .git
+.rw-r--r-- can  wheel   6 B  Thu Oct 29 00:18:00 2026  .gitignore
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can  wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can  wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can  wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can  wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can  wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can  wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can  wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can  wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+$ dots,git lsd -la --git
+drwx------ can  wheel 480 B  Thu Oct 29 00:51:53 2026 NM  .
+drwxrwxrwt root wheel 103 KB Thu Oct 29 00:51:55 2026 NM  ..
+drwxr-xr-x can  wheel 448 B  Thu Oct 29 00:51:53 2026 --  .git
+.rw-r--r-- can  wheel   6 B  Thu Oct 29 00:18:00 2026 --  .gitignore
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026 .I  app.log
+.rw-r--r-- can  wheel 300 KB Thu Oct 29 00:18:00 2026 .?  big.bin
+drwxr-xr-x can  wheel  64 B  Mon Jan 15 12:30:00 2024 --  docs
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026 .?  'my notes.txt'
+.rw-r--r-- can  wheel   4 B  Thu Oct 29 00:18:00 2026 .?  new.txt
+lrwxr-xr-x can  wheel   9 B  Thu Oct 29 00:18:00 2026 .M  readme-link ⇒ README.md
+.rw-r--r-- can  wheel  11 B  Thu Oct 29 00:18:00 2026 .M  README.md
+.rwxr-xr-x can  wheel  10 B  Thu Oct 29 00:18:00 2026 .?  run.sh
+drwxr-xr-x can  wheel  96 B  Thu Oct 29 00:18:00 2026 -- 󱧼 src
+.rw-r--r-- can  wheel   2 B  Thu Oct 29 00:18:00 2026 N.  staged.txt
+drwxr-xr-x can  wheel  96 B  Thu Oct 29 00:18:00 2026 --  sub
+$ base,git lsd -lg
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 .I  app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026 .?  big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024 --  docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 .?  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026 .?  new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026 .M  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026 .M  README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026 .?  run.sh
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 -- 󱧼 src
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 N.  staged.txt
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 --  sub
+$ base lsd -l --header
+[4mPermissions[0m [4mUser[0m [4mGroup[0m [4m Size [0m [4m     Date Modified      [0m [4m          Name           [0m
+.rw-r--r--  can  wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r--  can  wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x  can  wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r--  can  wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r--  can  wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x  can  wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r--  can  wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x  can  wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x  can  wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r--  can  wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x  can  wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+$ base lsd -li
+570760332 .rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+570760330 .rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+570760322 drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+570760327 .rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+570760378 .rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+570760329 lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+570760326 .rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+570760328 .rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+570760323 drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+570760379 .rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+570760324 drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+$ base lsd -l --icon never
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026 big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024 docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026 new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026 readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026 README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026 run.sh
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 src
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 staged.txt
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 sub
+$ base lsd -l --size short
+.rw-r--r-- can wheel   2B Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can wheel 300K Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can wheel  64B Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can wheel   2B Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can wheel   4B Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can wheel   9B Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11B Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can wheel  10B Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can wheel  96B Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can wheel   2B Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can wheel  96B Thu Oct 29 00:18:00 2026  sub
+$ base lsd -l --size bytes
+.rw-r--r-- can wheel      2  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can wheel 307200  Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can wheel     64  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can wheel      2  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can wheel      4  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can wheel      9  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can wheel     11  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can wheel     10  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can wheel     96  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can wheel      2  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can wheel     96  Thu Oct 29 00:18:00 2026  sub
+$ base lsd -l --total-size
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can wheel 108 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can wheel 160 B  Thu Oct 29 00:18:00 2026  sub
+$ base lsd -l --permission octal
+.0644 can wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.0644 can wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+d0755 can wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.0644 can wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.0644 can wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+l0755 can wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.0644 can wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.0755 can wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+d0755 can wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.0644 can wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+d0755 can wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+$ base lsd -l --blocks permission,user,size,date,name
+.rw-r--r-- can   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can  96 B  Thu Oct 29 00:18:00 2026  sub
+$ base,git,nosize,nodate,nomode lsd -l --blocks inode,links,git,name
+570760332 1 .I  app.log
+570760330 1 .?  big.bin
+570760322 2 --  docs
+570760327 1 .?  'my notes.txt'
+570760378 1 .?  new.txt
+570760329 1 .M  readme-link ⇒ README.md
+570760326 1 .M  README.md
+570760328 1 .?  run.sh
+570760323 3 -- 󱧼 src
+570760379 1 N.  staged.txt
+570760324 3 --  sub
+$ base,nodate lsd -l --date relative
+.rw-r--r-- can wheel   2 B  33 minutes ago  app.log
+.rw-r--r-- can wheel 300 KB 33 minutes ago  big.bin
+drwxr-xr-x can wheel  64 B  2 years ago     docs
+.rw-r--r-- can wheel   2 B  33 minutes ago  'my notes.txt'
+.rw-r--r-- can wheel   4 B  33 minutes ago  new.txt
+lrwxr-xr-x can wheel   9 B  33 minutes ago  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  33 minutes ago  README.md
+.rwxr-xr-x can wheel  10 B  33 minutes ago  run.sh
+drwxr-xr-x can wheel  96 B  33 minutes ago 󱧼 src
+.rw-r--r-- can wheel   2 B  33 minutes ago  staged.txt
+drwxr-xr-x can wheel  96 B  33 minutes ago  sub
+$ base,nodate lsd -l --date +%s
+.rw-r--r-- can wheel   2 B  1793229480  app.log
+.rw-r--r-- can wheel 300 KB 1793229480  big.bin
+drwxr-xr-x can wheel  64 B  1705318200  docs
+.rw-r--r-- can wheel   2 B  1793229480  'my notes.txt'
+.rw-r--r-- can wheel   4 B  1793229480  new.txt
+lrwxr-xr-x can wheel   9 B  1793229480  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  1793229480  README.md
+.rwxr-xr-x can wheel  10 B  1793229480  run.sh
+drwxr-xr-x can wheel  96 B  1793229480 󱧼 src
+.rw-r--r-- can wheel   2 B  1793229480  staged.txt
+drwxr-xr-x can wheel  96 B  1793229480  sub
+$ base,nodate lsd -l --date locale
+.rw-r--r-- can wheel   2 B  Thu 29 Oct 2026 12:18:00 AM +01:00  app.log
+.rw-r--r-- can wheel 300 KB Thu 29 Oct 2026 12:18:00 AM +01:00  big.bin
+drwxr-xr-x can wheel  64 B  Mon 15 Jan 2024 12:30:00 PM +01:00  docs
+.rw-r--r-- can wheel   2 B  Thu 29 Oct 2026 12:18:00 AM +01:00  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu 29 Oct 2026 12:18:00 AM +01:00  new.txt
+lrwxr-xr-x can wheel   9 B  Thu 29 Oct 2026 12:18:00 AM +01:00  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu 29 Oct 2026 12:18:00 AM +01:00  README.md
+.rwxr-xr-x can wheel  10 B  Thu 29 Oct 2026 12:18:00 AM +01:00  run.sh
+drwxr-xr-x can wheel  96 B  Thu 29 Oct 2026 12:18:00 AM +01:00 󱧼 src
+.rw-r--r-- can wheel   2 B  Thu 29 Oct 2026 12:18:00 AM +01:00  staged.txt
+drwxr-xr-x can wheel  96 B  Thu 29 Oct 2026 12:18:00 AM +01:00  sub
+$ rec lsd -lR
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026  big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024  docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026  new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026  README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026  run.sh
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 󱧼 src
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026  staged.txt
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026  sub
+
+./docs:
+
+./src:
+.rw-r--r-- can wheel 12 B Thu Oct 29 00:18:00 2026  main.rs
+
+./sub:
+drwxr-xr-x can wheel 64 B Thu Oct 29 00:18:00 2026  deep
+
+./sub/deep:
+$ tree lsd --tree
+ .
+├──  app.log
+├──  big.bin
+├──  docs
+├──  'my notes.txt'
+├──  new.txt
+├──  readme-link ⇒ README.md
+├──  README.md
+├──  run.sh
+├── 󱧼 src
+│   └──  main.rs
+├──  staged.txt
+└──  sub
+    └──  deep
+$ tree lsd -l --tree
+drwx------ can wheel 480 B  Thu Oct 29 00:51:53 2026  .
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 ├──  app.log
+.rw-r--r-- can wheel 300 KB Thu Oct 29 00:18:00 2026 ├──  big.bin
+drwxr-xr-x can wheel  64 B  Mon Jan 15 12:30:00 2024 ├──  docs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 ├──  'my notes.txt'
+.rw-r--r-- can wheel   4 B  Thu Oct 29 00:18:00 2026 ├──  new.txt
+lrwxr-xr-x can wheel   9 B  Thu Oct 29 00:18:00 2026 ├──  readme-link ⇒ README.md
+.rw-r--r-- can wheel  11 B  Thu Oct 29 00:18:00 2026 ├──  README.md
+.rwxr-xr-x can wheel  10 B  Thu Oct 29 00:18:00 2026 ├──  run.sh
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 ├── 󱧼 src
+.rw-r--r-- can wheel  12 B  Thu Oct 29 00:18:00 2026 │   └──  main.rs
+.rw-r--r-- can wheel   2 B  Thu Oct 29 00:18:00 2026 ├──  staged.txt
+drwxr-xr-x can wheel  96 B  Thu Oct 29 00:18:00 2026 └──  sub
+drwxr-xr-x can wheel  64 B  Thu Oct 29 00:18:00 2026     └──  deep

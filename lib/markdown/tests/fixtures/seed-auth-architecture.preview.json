@@ -1,0 +1,16 @@
+{
+	"src": "\nHow `src/auth` signs people in, keeps them signed in, and what every other module is allowed to assume. Owned by the platform team; questions go to #platform-auth.\n\n> [!NOTE]\n> This page describes `api` as deployed on v2.14. `POST /login` has no rate limit yet; see the [Incident 0412 postmortem](docs/incident-0412-postmortem.md).\n\n## Modules\n\n| Module | Responsibility | Exports |\n| --- | --- | --- |\n| `login.controller.ts` | `POST /login` and `POST /logout` | `login`, `logout` |\n| `session.ts` | Issues and checks cookie sessions | `issueSession`, `requireSession` |\n| `tokens.ts` | Signs, verifies and rotates refresh tokens | `signRefresh`, `verifyRefresh` |\n| `password.ts` | bcrypt hashing, 12 rounds | `hashPassword`, `checkPassword` |\n\nEverything outside `src/auth` goes through `requireSession`; nothing imports `session.ts` directly.\n\n## Session model\n",
+	"skipTitle": false,
+	"html": "<p>How <code>src/auth</code> signs people in, keeps them signed in, and what every other module is allowed to assume. Owned by the platform team; questions go to #platform-auth.</p>\n<div class=\"callout note\"><svg class=\"ico co-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M8 7.25v3.75M8 4.9v.1\"/></svg><div class=\"co-body\"><div class=\"co-title\">Note</div><p>This page describes <code>api</code> as deployed on v2.14. <code>POST /login</code> has no rate limit yet; see the <span class=\"ilink\" data-go=\"docs/incident-0412-postmortem.md\">Incident 0412 postmortem</span>.</p></div></div>\n<h2 id=\"h-modules\">Modules</h2>\n<div class=\"tbl\"><table><thead><tr><th>Module</th><th>Responsibility</th><th>Exports</th></tr></thead><tbody><tr><td><code>login.controller.ts</code></td><td><code>POST /login</code> and <code>POST /logout</code></td><td><code>login</code>, <code>logout</code></td></tr><tr><td><code>session.ts</code></td><td>Issues and checks cookie sessions</td><td><code>issueSession</code>, <code>requireSession</code></td></tr><tr><td><code>tokens.ts</code></td><td>Signs, verifies and rotates refresh tokens</td><td><code>signRefresh</code>, <code>verifyRefresh</code></td></tr><tr><td><code>password.ts</code></td><td>bcrypt hashing, 12 rounds</td><td><code>hashPassword</code>, <code>checkPassword</code></td></tr></tbody></table></div>\n<p>Everything outside <code>src/auth</code> goes through <code>requireSession</code>; nothing imports <code>session.ts</code> directly.</p>\n<h2 id=\"h-session-model\">Session model</h2>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "modules",
+			"text": "Modules"
+		},
+		{
+			"id": "session-model",
+			"text": "Session model"
+		}
+	]
+}

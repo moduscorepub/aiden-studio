@@ -1,0 +1,29 @@
+[package]
+name = "aiden-web"
+description = "Aiden's web client as a WebAssembly module: the terminal on a `<canvas>` rendered with WebGPU, attached to the session daemon `aiden web serve` fronts."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+# Empty on native targets; on wasm32 Aiden's own `mount` (`#[app]`).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+aiden.workspace = true
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["HtmlCanvasElement"] }
+
+# The shared wasm-player Cargo profile selects wasm-pack's custom profile.
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-Oz", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals", "--enable-reference-types", "--enable-multivalue", "--enable-simd"]
+
+[lints]
+workspace = true

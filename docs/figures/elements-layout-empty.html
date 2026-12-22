@@ -1,0 +1,11 @@
+<meta name="width" content="760">
+<sf-row gap="md" align="start">
+<sf-card head="Deployments" :grow="1">
+<sf-empty icon="inbox" title="No deployments yet" text="Push to main or run aiden deploy."><sf-button variant="primary" text="New deployment" icon="rocket"></sf-button></sf-empty>
+</sf-card>
+<sf-col gap="sm" :grow="1">
+<sf-empty variant="inline" frame icon="check" text="No open issues"><sf-button variant="quiet" size="sm" text="Refresh" icon="repeat"></sf-button></sf-empty>
+<sf-empty variant="inline" frame icon="search" text="Nothing matches “zzz”"><sf-button variant="quiet" size="sm" text="Clear" :keys='["esc"]'></sf-button></sf-empty>
+<sf-empty variant="inline" frame tone="error" title="Offline" text="Could not reach the registry."><sf-button variant="quiet" size="sm" text="Retry" icon="repeat"></sf-button></sf-empty>
+</sf-col>
+</sf-row>

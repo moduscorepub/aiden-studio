@@ -1,0 +1,174 @@
+{
+	"about": "checklist: phases replace wholesale on set; mode and note are plain props",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c",
+						"main",
+						null,
+						{
+							"id": "c",
+							"k": "checklist",
+							"p": {
+								"mode": "full",
+								"phases": [
+									{
+										"id": "p1",
+										"title": "Explore",
+										"items": [
+											{
+												"id": "a",
+												"text": "Read the spec",
+												"status": "done"
+											},
+											{
+												"id": "b",
+												"text": "Map the kinds",
+												"status": "active"
+											}
+										]
+									},
+									{
+										"id": "p2",
+										"title": "Build",
+										"items": [
+											{
+												"id": "c",
+												"text": "Tool kind",
+												"status": "blocked",
+												"note": "waiting on wire"
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"c",
+						{
+							"phases": [
+								{
+									"id": "p1",
+									"title": "Explore",
+									"collapsed": true,
+									"items": [
+										{
+											"id": "a",
+											"text": "Read the spec",
+											"status": "done"
+										},
+										{
+											"id": "b",
+											"text": "Map the kinds",
+											"status": "done"
+										}
+									]
+								}
+							],
+							"mode": "reminder",
+							"note": "reminder 1/3"
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c",
+							"k": "checklist",
+							"p": {
+								"mode": "reminder",
+								"phases": [
+									{
+										"id": "p1",
+										"title": "Explore",
+										"collapsed": true,
+										"items": [
+											{
+												"id": "a",
+												"text": "Read the spec",
+												"status": "done"
+											},
+											{
+												"id": "b",
+												"text": "Map the kinds",
+												"status": "done"
+											}
+										]
+									}
+								],
+								"note": "reminder 1/3"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

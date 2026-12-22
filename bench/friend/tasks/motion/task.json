@@ -1,0 +1,15 @@
+{
+	"frames": [0, 160, 400, 1100, 1760, 2150, 2600],
+	"checks": [
+		{ "id": "card", "check": "In every frame: a white card about 520×272 centered in the window, with a light 1px border and rounded corners; the header (status mark, title, counter on the right), the bar below it and the step rows below that sit where the reference has them." },
+		{ "id": "t0", "check": "0 ms: spinner, 'Deploying web', '0%', an empty bar, and no step row visible." },
+		{ "id": "t160", "check": "160 ms: 'Cloning repository' partly faded in (fainter, slightly below its final place) and 'Installing dependencies' at most barely visible; '8%' and the bar about 8% filled in blue." },
+		{ "id": "t400", "check": "400 ms: 'Cloning repository' fully in, 'Installing dependencies' nearly in, 'Building' partly faded in, 'Deploying to edge' not visible; all circles empty rings; '20%'." },
+		{ "id": "t1100", "check": "1100 ms: all four rows fully in; the first two circles solid green, the last two empty rings; '55%' and the bar a little over half filled in blue." },
+		{ "id": "t1760", "check": "1760 ms: the first three circles solid green, the last an empty ring; '88%'." },
+		{ "id": "t2150", "check": "2150 ms: 'Deployed web', the spinner replaced by a solid green circle, all four circles green, '100%', the bar full in a color midway between blue and green (teal)." },
+		{ "id": "t2600", "check": "2600 ms: as at 2150 ms, but the bar is fully green." },
+		{ "id": "spinner", "check": "Before 2000 ms the spinner is a light gray ring with a dark quarter arc, turned clockwise as in the reference: centered on 12 o'clock at 0 ms, about 72° at 160 ms, 180° (bottom) at 400 ms, 135° at 1100 ms, 72° at 1760 ms." },
+		{ "id": "style", "check": "In every frame: typography (Geist sizes and weights), colors, circle and bar sizes match the reference, and nothing the reference lacks appears." }
+	]
+}

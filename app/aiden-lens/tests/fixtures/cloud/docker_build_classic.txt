@@ -1,0 +1,15 @@
+Sending build context to Docker daemon  18.43kB
+Step 1/4 : FROM alpine:3.20
+ ---> 91ef0af61f39
+Step 2/4 : RUN apk add --no-cache curl
+ ---> Using cache
+ ---> 5d0e4b1a2c33
+Step 3/4 : COPY app.sh /usr/local/bin/app
+ ---> 8f1e2d3c4b5a
+Step 4/4 : RUN /usr/local/bin/app --check
+ ---> Running in 2c4e6a8b0d1f
+check ok
+Removing intermediate container 2c4e6a8b0d1f
+ ---> e3f5a7c9b1d3
+Successfully built e3f5a7c9b1d3
+Successfully tagged acme/app:dev

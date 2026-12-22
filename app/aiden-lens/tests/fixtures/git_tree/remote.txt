@@ -1,0 +1,6 @@
+local	/tmp/gt/r (fetch)
+local	/tmp/gt/r (push)
+origin	/tmp/gt/origin.git (fetch)
+origin	/tmp/gt/origin.git (push)
+upstream	https://github.com/example/r.git (fetch)
+upstream	git@github.com:me/r.git (push)

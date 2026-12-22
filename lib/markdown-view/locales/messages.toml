@@ -1,0 +1,55 @@
+[controls.copied]
+en = "Copied"
+fr = "Copié"
+
+[controls.copy]
+en = "Copy"
+fr = "Copier"
+
+[controls.open]
+en = "Open"
+fr = "Ouvrir"
+
+[controls.show_drawing]
+en = "Show the drawing"
+fr = "Afficher le dessin"
+
+[controls.show_source]
+en = "Show the source"
+fr = "Afficher le code source"
+
+[controls.source]
+en = "Source"
+fr = "Source"
+
+[diff.side_by_side]
+en = "Side by side"
+fr = "Côte à côte"
+
+[diff.unified]
+en = "Unified"
+fr = "Unifié"
+
+[fence.text]
+en = "text"
+fr = "texte"
+
+[figure.diagram]
+en = "diagram"
+fr = "diagramme"
+
+[figure.mermaid_heading]
+en = "mermaid · {kind}"
+fr = "mermaid · {kind}"
+
+[figure.mermaid_label]
+en = "Mermaid {kind}"
+fr = "Mermaid {kind}"
+
+[figure.svg]
+en = "SVG figure"
+fr = "Figure SVG"
+
+[figure.tikz]
+en = "TikZ figure"
+fr = "Figure TikZ"

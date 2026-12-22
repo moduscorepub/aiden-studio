@@ -1,0 +1,15 @@
+<meta name="width" content="560">
+<sf-col>
+<sf-message id="m1" side="end" time="09:41">
+<sf-md>Summarize the failing tests.</sf-md>
+</sf-message>
+<sf-message id="m2" author="omp" time="09:41" avatar="m2.av" reveal="always" :actions='[{"act":"copy"},{"act":"retry","title":"Regenerate"}]'>
+<sf-avatar id="m2.av" icon="omp" title="omp" size="sm"></sf-avatar>
+<sf-md>
+Two tests fail in `surface/tests/view.rs`, both on the new **fold** timing:
+
+- `a_card_toggles_locally` waits 120 ms, the fold now takes 160
+- `toggle_keeps_key` expects the old event order
+</sf-md>
+</sf-message>
+</sf-col>

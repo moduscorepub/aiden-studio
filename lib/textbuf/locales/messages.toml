@@ -1,0 +1,39 @@
+[change.base_len]
+en = "change set expects {expected} bytes, text has {actual}"
+fr = "L’ensemble de modifications attend {expected} octets, mais le texte en contient {actual}"
+
+[change.char_boundary]
+en = "offset {at} is not a char boundary"
+fr = "Le décalage {at} ne correspond pas à une frontière de caractère"
+
+[change.out_of_bounds]
+en = "edit {range} is past the end ({base_len} bytes)"
+fr = "La modification {range} dépasse la fin du texte ({base_len} octets)"
+
+[change.unordered]
+en = "edit {range} is out of order or overlaps"
+fr = "La modification {range} est hors séquence ou en chevauche une autre"
+
+[encoding.mixed]
+en = "Mixed"
+fr = "Mixte"
+
+[encoding.restart]
+en = "not {assumed}: decode again as {fallback}"
+fr = "L’encodage n’est pas {assumed} : décoder à nouveau en {fallback}"
+
+[ot.base_len]
+en = "change expects {actual} bytes, text had {expected}"
+fr = "La modification attend {actual} octets, mais le texte en contenait {expected}"
+
+[ot.future]
+en = "base {base} is ahead of version {version}"
+fr = "La version de base {base} est plus récente que la version {version}"
+
+[ot.stale]
+en = "base {base} is older than {oldest}"
+fr = "la base {base} est antérieure à {oldest}"
+
+[search.multiline]
+en = "patterns match within one line"
+fr = "les motifs ne correspondent qu’au sein d’une même ligne"

@@ -1,0 +1,39 @@
+[package]
+name = "aiden-vcs"
+description = "In-process git reads on gitoxide: repository discovery, ref resolution, git-format diffs and patch application, plus Jujutsu workspace detection."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+aiden-i18n.workspace = true
+
+# A browser has no filesystem to discover repositories in: only `types` and
+# `error` build for wasm32.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+gix.workspace = true
+parking_lot.workspace = true
+# The rules-file model a census and a path check answer in.
+aiden-data.workspace = true
+aiden-hash.workspace = true
+aiden-os.workspace = true
+# `console::windowless`: git starts without a console window on Windows.
+aiden-thread.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Private name for the overlapped stdout pipe.
+getrandom.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

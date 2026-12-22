@@ -1,0 +1,122 @@
+# No `-Z threads` in rustflags: the parallel frontend made .rmeta output
+# nondeterministic (`cango audit`: 19 crates), which changed the keys of 137
+# dependent units across checkouts.
+
+# Link the MSVC C runtime statically: a dynamic one needs VCRUNTIME140.dll,
+# which a clean Windows install (and Aiden's installer) does not provide. Its
+# objects name a .pdb the CRT does not ship, which a linker writing a .pdb
+# (profile.ci) would warn about once per object (LNK4099).
+# The main thread reserves the 8 MiB stack macOS and Linux give it, not
+# Windows' default 1 MiB: the UI runs there, and aiden-ui's layout
+# (aiden-layout) recurses once per DOM level, ~1.9 KB a level, so 1 MiB
+# fits ~550 levels and 8 MiB ~4400.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = [
+	"-C", "target-feature=+crt-static",
+	"-C", "link-arg=/IGNORE:4099",
+	"-C", "link-arg=/STACK:8388608",
+]
+
+# Profiles' stack samples (aiden-trace's sampler) walk frame pointers, which
+# Linux and Android code otherwise omits; Apple's ABIs keep them, and Windows
+# unwinds by its tables.
+[target.'cfg(any(target_os = "linux", target_os = "android"))']
+rustflags = ["-C", "force-frame-pointers=yes"]
+
+# Clippy takes Android's thread locals, emulated in a `thread_local!` of
+# another expansion, for ones whose `const { … }` initializer is missing.
+[target.'cfg(target_os = "android")']
+rustflags = ["-A", "clippy::missing_const_for_thread_local"]
+
+# Share generic instantiations on mobile cross-builds (macOS/Linux hosts set
+# this in ~/.cargo/config.toml).
+[target.'cfg(any(target_os = "ios", target_os = "android"))']
+rustflags = ["-Zshare-generics=y"]
+
+# WebAssembly SIMD on every wasm32 build (Aiden's web client and player):
+# std::simd lanes (aiden-math) and tiny-skia's `wide` vectors compile to
+# v128 instructions instead of one scalar op per lane. Every browser since
+# Safari 16.4 (2023) runs it; the wasm-opt flags in the wasm crates'
+# manifests enable it to match.
+[target.'cfg(target_arch = "wasm32")']
+rustflags = ["-C", "target-feature=+simd128"]
+
+# One macOS deployment target for Rust and C. rustc defaults to 11.0 on
+# aarch64, but cc-rs (onig_sys, zstd-sys, …) falls back to the Xcode SDK's
+# DefaultDeploymentTarget, i.e. the host OS (27.2), and the linker then warns
+# once per C object "built for newer 'macOS' version than being linked". An
+# exported MACOSX_DEPLOYMENT_TARGET still wins (no `force`).
+[env]
+MACOSX_DEPLOYMENT_TARGET = "11.0"
+
+[build]
+# Freshness by content checksum instead of mtime: concurrent agent sessions,
+# git operations, and no-op formatter rewrites stop invalidating artifacts
+# whose sources did not actually change. `-Zchecksum-freshness` alone only
+# unlocks this key; without it cargo keeps comparing mtimes.
+fingerprint = "content"
+# Cargo turns incremental off when `CI` is set, and agent shells set it: their
+# builds then hash to other units than an interactive shell's, so neither
+# reuses the other's artifacts and each rebuilds whatever the other built.
+# Pinned on for every shell; release CI opts out with CARGO_INCREMENTAL=0
+# (tools/build/package-aiden.sh).
+incremental = true
+
+[unstable]
+# Store each crate's metadata only in its .rmeta instead of duplicating it into
+# every rlib. The accepted spelling is toolchain-coupled: cargo took
+# `"DoNotEmbed"` before ~2026-08 and a bare boolean after. This matches
+# nightly-2026-12-13; if you bump rust-toolchain.toml backwards, switch to
+# `"DoNotEmbed"`.
+embed-metadata = false
+# Enables the `hint-mostly-unused` profile key: a broad API crate (objc2
+# framework bindings) defers codegen to the consumers that actually call it.
+profile-hint-mostly-unused = true
+# Enables per-profile and per-package `rustflags`.
+profile-rustflags = true
+# Enables `build.fingerprint = "content"` above.
+checksum-freshness = true
+# Deduplicate identical build artifacts across checkouts via reflinks/hardlinks.
+shared-object-storage = true
+# Enables [resolver] feature-unification below.
+feature-unification = true
+
+# Resolve features as if the whole workspace were built at once, so
+# `cargo <cmd> -p <crate>` and `--workspace` invocations share one artifact per
+# dependency instead of compiling per-invocation feature variants.
+[resolver]
+feature-unification = "workspace"
+
+# Config profiles outrank manifest profiles, so a user-global
+# ~/.cargo/config.toml [profile.dev] cannot override the workspace decision.
+# Pinned here, mirrored in Cargo.toml.
+[profile.dev]
+# Downstream cache keys depend on crate metadata. Remap it as well as objects.
+trim-paths = "all"
+opt-level = 1
+debug = false
+lto = "off"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+trim-paths = "all"
+debug = false
+split-debuginfo = "off"
+[profile.release.package."*"]
+opt-level = 3
+codegen-units = 16
+
+# A user-global config may turn `release` LTO off for fast local builds. The
+# profiles that must match what ships pin Cargo.toml's thin LTO back on (`ci`
+# is what CI ships, `release-profiling` profiles it, `ship` is the global
+# config's "release as the repo defines it").
+[profile.ci]
+lto = "thin"
+[profile.release-profiling]
+lto = "thin"
+[profile.ship]
+inherits = "release"
+lto = "thin"

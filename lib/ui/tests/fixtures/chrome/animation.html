@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Whether grid-auto-* interpolate in Chrome (grid-template-rows for contrast), and whether a transition starts; then, at 25%, the
+     properties the engine marks not animatable whose values it could blend. Results in cssom.expected.txt. -->
+<div id="t" style="display:grid"></div><script>
+const t=document.getElementById('t');const L=[];
+for (const [p,a,b] of [['gridAutoRows','10px 20px','30px 40px'],['gridAutoRows','10px','30px'],['gridAutoColumns','10px','30px'],['gridTemplateRows','10px 20px','30px 40px'],['gridTemplateRows','10px','30px']]) {
+ for (const at of [250,499,500]) { const x=t.animate([{[p]:a},{[p]:b}],{duration:1000,fill:'both'}); x.pause(); x.currentTime=at; L.push(`${p} ${a} -> ${b} @${at} => ${getComputedStyle(t)[p]}`); x.cancel(); }
+}
+t.style.transition='grid-auto-rows 1s linear'; t.style.gridAutoRows='10px'; getComputedStyle(t).gridAutoRows; t.style.gridAutoRows='30px';
+L.push('transition running: '+document.getAnimations().length + ' => ' + getComputedStyle(t).gridAutoRows);
+t.style.transition='';
+for (const [p,a,b] of [['zoom','1','3'],['lineClamp','1','5'],['webkitLineClamp','1','5'],['scrollPaddingTop','0px','40px'],['containIntrinsicWidth','10px','50px'],['scrollbarColor','red blue','blue red'],['maskImage','linear-gradient(red, blue)','linear-gradient(blue, red)'],['listStyleImage','linear-gradient(red, blue)','linear-gradient(blue, red)'],['gridRow','1','5'],['strokeLinecap','butt','round'],['animationDuration','1s','5s'],['transitionDuration','1s','5s']]) {
+ const x=t.animate([{[p]:a},{[p]:b}],{duration:1000,fill:'both'}); x.pause(); x.currentTime=250; L.push(`${p} ${a} -> ${b} @250 => ${getComputedStyle(t)[p]}`); x.cancel();
+}
+window.__out=L.join('\n');
+</script>

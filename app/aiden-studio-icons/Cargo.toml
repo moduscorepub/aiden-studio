@@ -1,0 +1,20 @@
+[package]
+name = "aiden-studio-icons"
+description = "Aiden's icon set: aiden-icons' glyphs plus Aiden's own (app tiles, program and model provider logos, the Aiden, omp and Aiden marks) as one `Icon` for Aiden, its terminal view, surfaces, agent chat and Companion."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-icons.workspace = true
+
+[build-dependencies]
+aiden-icons-build.workspace = true
+
+[dev-dependencies]
+aiden-svg.workspace = true
+
+[lints]
+workspace = true

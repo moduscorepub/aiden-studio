@@ -1,0 +1,198 @@
+/* The Memory widget's card (view/widgets/cards/memory.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-memory-*`.
+
+   .wgc-memory-press      the head's pressure badge (`data-p`)
+   .wgc-memory-main       everything under the head once a sample came
+   .wgc-memory-bar        the segmented bar (`.wgc-memory-seg[data-part]`)
+   .wgc-memory-keys       its legend, two columns
+   .wgc-memory-apps       the top apps, rows with a share gauge
+
+   The parts of memory read as one ink at falling strengths (app strongest,
+   cached files faintest, free the bare track); past the warn and alarm
+   levels the ink turns `--warn` / `--bad`. */
+
+.wgc[data-widget='memory'] {
+	--wgc-memory-ink: var(--t1);
+	width: 320px;
+
+	.wgc-memory-press {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		height: 20px;
+		padding: 0 8px 0 7px;
+		margin-right: -2px;
+		border-radius: 999px;
+		font-size: 11.5px;
+		color: var(--t2);
+		background: var(--fill-2);
+		--wgc-memory-dot: var(--ok);
+		&[data-p='elevated'] {
+			--wgc-memory-dot: var(--warn);
+			color: var(--t1);
+			background: var(--warn-tint);
+		}
+		&[data-p='critical'] {
+			--wgc-memory-dot: var(--bad);
+			color: var(--t1);
+			background: var(--bad-tint);
+		}
+	}
+	.wgc-memory-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--wgc-memory-dot);
+		box-shadow: 0 0 0 2px rgb(from var(--wgc-memory-dot) r g b / 18%);
+	}
+
+	.wgc-memory-main {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.wgc-unit {
+		font: 11.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.wgc-memory-split {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 0 12px 10px;
+		&[data-level] {
+			--wgc-memory-ink: var(--wgc-fill);
+		}
+	}
+
+	.wgc-memory-bar {
+		position: relative;
+		--seg-gap: 2px;
+		height: 8px;
+		overflow: hidden;
+		border-radius: 3px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 0.5px var(--l2);
+	}
+	.wgc-memory-seg {
+		/* spans the bar; shows [--a, --b] less the gap after it, so shares move without layout */
+		position: absolute;
+		inset: 0;
+		background: rgb(from var(--wgc-memory-ink) r g b / 78%);
+		clip-path: inset(0 calc((1 - var(--b, 0)) * 100% + min(var(--seg-gap), (1 - var(--b, 0)) * 1000 * var(--seg-gap))) 0 calc(var(--a, 0) * 100%));
+		transition: clip-path var(--spring, spring(500ms, 0));
+	}
+
+	[data-part='app'],
+	[data-part='used'] {
+		background: rgb(from var(--wgc-memory-ink) r g b / 78%);
+	}
+	[data-part='wired'] {
+		background: rgb(from var(--wgc-memory-ink) r g b / 52%);
+	}
+	[data-part='compressed'] {
+		background: rgb(from var(--wgc-memory-ink) r g b / 32%);
+	}
+	[data-part='cached'] {
+		background: rgb(from var(--wgc-memory-ink) r g b / 15%);
+	}
+	[data-part='free'] {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 0.5px var(--l3);
+	}
+
+	.wgc-memory-keys {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 16px;
+	}
+	.wgc-memory-key {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		height: 20px;
+	}
+	.wgc-memory-swatch {
+		flex: none;
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+	}
+	.wgc-memory-label {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	.wgc-memory-value {
+		flex: none;
+		font: 11.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+	}
+
+	.wgc-memory-peak,
+	.wgc-memory-procs {
+		font: 400 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.wgc-memory-spark {
+		height: 32px;
+		margin: 4px 0 2px;
+		color: rgb(from var(--wgc-memory-ink) r g b / 70%);
+		&[data-level] {
+			color: var(--wgc-fill);
+		}
+	}
+
+	.wgc-memory-app {
+		gap: 6px;
+	}
+	.wgc-memory-name {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t1);
+	}
+	.wgc-memory-count {
+		flex: 1;
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.wgc-memory-gauge {
+		position: relative;
+		flex: none;
+		align-self: center;
+		width: 48px;
+		height: 4px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--fill-2);
+	}
+	.wgc-memory-fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: 999px;
+		background: rgb(from var(--wgc-memory-ink) r g b / 55%);
+		width: 100%;
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+	.wgc-memory-app .wgc-v {
+		min-width: 50px;
+		text-align: right;
+	}
+}

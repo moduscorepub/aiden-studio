@@ -1,0 +1,59 @@
+/* Browser extensions in the browser block's toolbar (view/webext.rs, macOS): a button per running extension that
+   declares an action, between the address field and the profile button, as Chrome's pinned extensions. Each wears
+   the extension's icon (a puzzle piece when it has none) and its badge over the icon's top-right corner; its title is
+   the tooltip. The toolbar's round buttons size them (kit browser.css .kit-web-bar .kit-web-btn). */
+
+@layer defaults;
+
+.bw-ext {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	&[hidden] {
+		display: none;
+	}
+}
+.bw-ext-btn {
+	position: relative;
+	display: grid;
+	place-items: center;
+}
+.bw-ext-face {
+	width: 16px;
+	height: 16px;
+	background-position: center;
+	background-size: contain;
+	background-repeat: no-repeat;
+	&.glyph {
+		display: grid;
+		place-items: center;
+		color: var(--t2);
+		.ico {
+			width: 15px;
+			height: 15px;
+		}
+	}
+}
+/* the badge: a count or a word the extension sets, in ink over the icon's corner */
+.bw-ext-badge {
+	position: absolute;
+	top: 1px;
+	right: -1px;
+	display: grid;
+	place-items: center;
+	min-width: 14px;
+	height: 14px;
+	padding: 0 3px;
+	border-radius: 999px;
+	font: 600 var(--fs-cap) var(--sans);
+	font-variant-numeric: tabular-nums;
+	text-box: trim-both cap alphabetic;
+	white-space: nowrap;
+	color: var(--bg-3);
+	background: var(--t1);
+	pointer-events: none;
+	&[hidden] {
+		display: none;
+	}
+}

@@ -1,0 +1,85 @@
+{
+	"about": "suspend and resume hand the pane to the grid and back",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"suspend"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"resume"
+					],
+					[
+						"suspend"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": "suspended",
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col"
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": true
+	}
+}

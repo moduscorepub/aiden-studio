@@ -1,0 +1,25 @@
+# Small boxes keep clean selections: a short box drops its side middles, a
+# sliver keeps two corners and no rotate handle, a dot one corner.
+size 900 600
+seed empty
+run tool_rect
+down 300 200
+move 340 214
+move 380 228
+up 380 228
+wait 300
+shot select-small-short
+run tool_rect
+down 300 300
+move 315 305
+move 330 312
+up 330 312
+wait 300
+shot select-small-sliver
+run tool_rect
+down 300 400
+move 306 406
+move 312 412
+up 312 412
+wait 300
+shot select-small-dot

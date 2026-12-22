@@ -1,0 +1,9 @@
+<meta name="width" content="620">
+<meta name="font" content="sans">
+<sf-card id="main.confirm" tone="error" icon="history" head="Roll back api-gateway to 2.3.0?" end="main.confirm.end">
+<sf-row id="main.confirm.end" gap="sm">
+<sf-button variant="quiet" :keys='["esc"]' :actions='{"click":"cancel"}'>Cancel</sf-button>
+<sf-button variant="danger" :keys='["enter"]' :actions='{"click":"rollback-confirm"}'>Roll back</sf-button>
+</sf-row>
+<sf-text :spans='[{"t": "Traffic moves to ", "s": "muted"}, {"t": "2.3.0", "s": "mono"}, {"t": " at once; the current version keeps running for 10 minutes.", "s": "muted"}]'></sf-text>
+</sf-card>

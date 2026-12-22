@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant A as Attacker
+  participant LB as Load balancer
+  participant API as login.controller.ts
+  A->>LB: POST /login (1,934 IPs)
+  LB->>API: forwarded, no limit
+  API-->>A: 401 × 41,000
+  API-->>A: 200 × 212

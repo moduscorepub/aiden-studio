@@ -1,0 +1,18 @@
+flowchart LR
+  browser(["Browser"]) --> cdn["CDN · static assets"]
+  browser -->|"HTTPS"| lb["Load balancer"]
+  lb --> api["api · express"]
+  subgraph src["src/"]
+    auth["auth"]
+    billing["billing"]
+    projects["projects"]
+  end
+  api --> auth
+  api --> billing
+  api --> projects
+  auth --> redis[("Redis")]
+  auth --> pg[("Postgres")]
+  billing --> pg
+  projects --> pg
+  api --> queue["jobs queue"]
+  queue --> workers["workers"]

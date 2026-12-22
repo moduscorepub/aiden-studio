@@ -1,0 +1,8 @@
+<meta name="width" content="760">
+<meta name="font" content="sans">
+<style>.room { height: 220px } .pair { display: flex; gap: 230px; align-items: flex-start }</style>
+<div class="pair">
+<sf-menu id="release" icon="rocket" caret open active="promote" :items='[{"id": "promote", "label": "Promote", "icon": "rocket", "detail": "Copy staging to production"}, {"id": "rollback", "label": "Roll back", "icon": "undo", "detail": "Restore the previous release"}, {"id": "pause", "label": "Pause rollout", "icon": "eye", "detail": "Hold at 25% of hosts"}]'>Release</sf-menu>
+<sf-menu id="run" trigger="primary" icon="play" caret variant="dense" open :items='[{"id": "run", "label": "Run now", "icon": "play", "detail": "On this machine", "keys": ["cmd", "enter"]}, {"id": "schedule", "label": "Schedule", "icon": "repeat", "detail": "Every night at 02:00"}, "-", {"id": "cancel", "label": "Cancel queued", "icon": "trash", "detail": "3 runs waiting", "danger": true}]'>Run</sf-menu>
+</div>
+<div class="room"></div>

@@ -1,0 +1,50 @@
+HTTP/2 200 
+date: Tue, 29 Sep 2026 22:53:38 GMT
+content-type: application/json; charset=utf-8
+cache-control: public, max-age=60, s-maxage=60
+vary: Accept,Accept-Encoding, Accept, X-Requested-With
+etag: W/"f1b164a642e42a1f2490e7fadf51b08dbdffab9026048b7a303fb2fc860fc3d8"
+last-modified: Tue, 29 Sep 2026 22:13:03 GMT
+x-github-media-type: github.v3; format=json
+x-github-api-version-selected: 2022-11-28
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'
+server: github.com
+accept-ranges: bytes
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 49
+x-ratelimit-used: 11
+x-ratelimit-resource: core
+x-ratelimit-reset: 1790726016
+content-length: 528
+x-github-request-id: C578:AA0FA:12E061F:12DDCE0:6ABC4171
+x-github-edge-region: fra
+
+{
+  "id": 724712,
+  "name": "rust",
+  "full_name": "rust-lang/rust",
+  "private": false,
+  "html_url": "https://github.com/rust-lang/rust",
+  "description": "Empowering everyone to build reliable and efficient software.",
+  "fork": false,
+  "created_at": "2010-06-16T20:39:03Z",
+  "stargazers_count": 119309,
+  "language": "Rust",
+  "topics": [
+    "compiler",
+    "language",
+    "rust"
+  ],
+  "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0"
+  },
+  "default_branch": "main"
+}

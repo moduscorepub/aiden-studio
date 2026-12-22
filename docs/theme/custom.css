@@ -1,0 +1,1340 @@
+/* Aiden SDK docs theme: Aiden's own look (the aiden.rbc.com landing and the app) laid over
+   mdBook. Near-black canvas lit by the teal → periwinkle eclipse, frosted glass where chrome
+   floats, Geist for prose, Ioskeley Mono for code, hairlines instead of borders, the house
+   16px stroke icons in place of Font Awesome. Restyles mdBook's `navy` (dark, the default)
+   and `light` themes; coal, ayu and rust keep their own palettes under the same layout.
+   `page.js` adds the page actions, kicker and pager this sheet styles (`.tn-*`). */
+
+:root {
+	--sidebar-target-width: 272px;
+	--menu-bar-height: 56px;
+	--content-max-width: 760px;
+	--page-padding: 24px;
+	--mono-font: 'Ioskeley Mono Term', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas,
+		monospace;
+	--code-font-size: 0.86em;
+
+	--tn-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI',
+		system-ui, sans-serif;
+	--tn-teal: #34e4c9;
+	--tn-peri: #8f9bff;
+	--tn-grad: linear-gradient(100deg, var(--tn-teal), var(--tn-peri));
+	--tn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--tn-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* House icons (Aiden's icon set, 16px grid, 1.45 stroke) as masks; print is drawn to
+	   match. */
+	--tn-i-sidebar: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><rect x='1.75' y='2.75' width='12.5' height='10.5' rx='2'/><path d='M6 2.75v10.5'/></svg>");
+	--tn-i-palette: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><path d='M8 1.75a6.25 6.25 0 0 0 0 12.5c.6 0 1.05-.47 1.05-1.07 0-.28-.11-.53-.28-.72a1 1 0 0 1-.28-.71c0-.59.47-1.06 1.06-1.06h1.27a3.53 3.53 0 0 0 3.53-3.54C14.35 4.3 11.5 1.75 8 1.75z'/><circle cx='5' cy='7.6' r='.55'/><circle cx='6.6' cy='4.75' r='.55'/><circle cx='9.7' cy='4.75' r='.55'/></svg>");
+	--tn-i-search: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='7' r='4.75'/><path d='m10.5 10.5 3.25 3.25'/></svg>");
+	--tn-i-print: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><path d='M4.75 5.75v-3h6.5v3'/><path d='M4.25 11.25h-1a1.5 1.5 0 0 1-1.5-1.5v-2.5a1.5 1.5 0 0 1 1.5-1.5h9.5a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1-1.5 1.5h-1'/><rect x='4.75' y='9.25' width='6.5' height='4.5' rx='.75'/></svg>");
+	--tn-i-copy: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><rect x='5.25' y='5.25' width='8.5' height='8.5' rx='1.5'/><path d='M10.75 5.25v-1.5a1.5 1.5 0 0 0-1.5-1.5h-5.5a1.5 1.5 0 0 0-1.5 1.5v5.5a1.5 1.5 0 0 0 1.5 1.5h1.5'/></svg>");
+	--tn-i-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='m3.5 8.5 3 3 6-7'/></svg>");
+	--tn-i-prev: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><path d='M13 8H3'/><path d='m7 4-4 4 4 4'/></svg>");
+	--tn-i-next: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h10'/><path d='m9 4 4 4-4 4'/></svg>");
+	--tn-i-aiden: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><path d='M1.75 5.5c2.4-1.05 4.55-.45 6.25 2.35 1.7-2.8 3.85-3.4 6.25-2.35'/><path d='M5.75 12.25h4.5'/></svg>");
+}
+
+/* ---------- palette: navy = Aiden dark ---------- */
+
+.navy {
+	--bg: #08090d;
+	--fg: #c9cdd5;
+
+	--sidebar-bg: rgba(13, 14, 20, 0.6);
+	--sidebar-fg: #9aa0ab;
+	--sidebar-non-existant: #565b66;
+	--sidebar-active: #f5f6f8;
+	--sidebar-spacer: rgba(255, 255, 255, 0.07);
+	--sidebar-header-border-color: rgba(255, 255, 255, 0.08);
+
+	--scrollbar: rgba(255, 255, 255, 0.14);
+
+	--icons: #8a909b;
+	--icons-hover: #f5f6f8;
+
+	--links: #a5aeff;
+
+	--inline-code-color: #e8eaef;
+
+	--theme-popup-bg: rgba(22, 24, 32, 0.82);
+	--theme-popup-border: rgba(255, 255, 255, 0.1);
+	--theme-hover: rgba(255, 255, 255, 0.06);
+
+	--quote-bg: rgba(255, 255, 255, 0.03);
+	--quote-border: rgba(255, 255, 255, 0.08);
+	--warning-border: #f0b72f;
+
+	--table-border-color: rgba(255, 255, 255, 0.08);
+	--table-header-bg: rgba(255, 255, 255, 0.03);
+	--table-alternate-bg: transparent;
+
+	--searchbar-border-color: rgba(255, 255, 255, 0.1);
+	--searchbar-bg: rgba(255, 255, 255, 0.04);
+	--searchbar-fg: #f5f6f8;
+	--searchbar-shadow-color: transparent;
+	--searchresults-header-fg: #7b818e;
+	--searchresults-border-color: rgba(255, 255, 255, 0.08);
+	--searchresults-li-bg: rgba(255, 255, 255, 0.05);
+	--search-mark-bg: rgba(52, 228, 201, 0.28);
+
+	--footnote-highlight: #8f9bff;
+	--overlay-bg: rgba(0, 0, 0, 0.5);
+
+	--blockquote-note-color: #8f9bff;
+	--blockquote-tip-color: #34e4c9;
+	--blockquote-important-color: #c4a1ff;
+	--blockquote-warning-color: #f0b72f;
+	--blockquote-caution-color: #f87171;
+
+	--tn-ink: #f5f6f8;
+	--tn-ink-2: #b3b8c3;
+	--tn-ink-3: #7b818e;
+	--tn-ink-4: #565b66;
+	--tn-line: rgba(255, 255, 255, 0.08);
+	--tn-line-2: rgba(255, 255, 255, 0.14);
+	--tn-fill: rgba(255, 255, 255, 0.035);
+	--tn-fill-2: rgba(255, 255, 255, 0.07);
+	--tn-glass: rgba(8, 9, 13, 0.66);
+	--tn-accent: #34e4c9;
+	--tn-heading: linear-gradient(180deg, #fff 35%, rgba(255, 255, 255, 0.66));
+	--tn-glow-a: rgba(52, 228, 201, 0.075);
+	--tn-glow-b: rgba(143, 155, 255, 0.09);
+	--tn-shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 12px 32px -8px rgba(0, 0, 0, 0.7),
+		0 32px 64px -24px rgba(0, 0, 0, 0.6);
+
+	/* Code blocks are Aiden windows: deep glass, a cool wash from the corners. */
+	--tn-code-bg: #0b0e16;
+	--tn-code-tint: radial-gradient(85% 120% at 100% 0%, rgba(22, 60, 116, 0.22), transparent 70%),
+		radial-gradient(70% 100% at 0% 100%, rgba(38, 30, 96, 0.14), transparent 70%);
+	--tn-code-fg: #d7dae0;
+	--tn-code-ring: 0 0 0 1px rgba(255, 255, 255, 0.075), inset 0 1px 0 rgba(255, 255, 255, 0.04),
+		0 24px 48px -28px rgba(0, 0, 0, 0.9);
+
+	--tn-syn-keyword: #a5aeff;
+	--tn-syn-string: #6ee7d3;
+	--tn-syn-number: #f2b26b;
+	--tn-syn-title: #7cc4ff;
+	--tn-syn-attr: #d6a4ff;
+	--tn-syn-section: #f5f6f8;
+	--tn-syn-comment: #666d79;
+	--tn-syn-deletion: #f87683;
+}
+
+/* ---------- palette: light, Apple paper ---------- */
+
+.light {
+	--bg: #fbfbfd;
+	--fg: #3a3d45;
+
+	--sidebar-bg: rgba(243, 244, 247, 0.72);
+	--sidebar-fg: #5b606b;
+	--sidebar-non-existant: #a3a7b0;
+	--sidebar-active: #15171c;
+	--sidebar-spacer: rgba(0, 0, 0, 0.06);
+	--sidebar-header-border-color: rgba(0, 0, 0, 0.08);
+
+	--scrollbar: rgba(0, 0, 0, 0.18);
+
+	--icons: #6e737d;
+	--icons-hover: #15171c;
+
+	--links: #4a55d1;
+
+	--inline-code-color: #1d1f24;
+
+	--theme-popup-bg: rgba(255, 255, 255, 0.84);
+	--theme-popup-border: rgba(0, 0, 0, 0.08);
+	--theme-hover: rgba(0, 0, 0, 0.05);
+
+	--quote-bg: rgba(0, 0, 0, 0.025);
+	--quote-border: rgba(0, 0, 0, 0.07);
+	--warning-border: #b7791f;
+
+	--table-border-color: rgba(0, 0, 0, 0.08);
+	--table-header-bg: rgba(0, 0, 0, 0.025);
+	--table-alternate-bg: transparent;
+
+	--searchbar-border-color: rgba(0, 0, 0, 0.1);
+	--searchbar-bg: rgba(255, 255, 255, 0.8);
+	--searchbar-fg: #15171c;
+	--searchbar-shadow-color: transparent;
+	--searchresults-header-fg: #6e737d;
+	--searchresults-border-color: rgba(0, 0, 0, 0.08);
+	--searchresults-li-bg: rgba(0, 0, 0, 0.04);
+	--search-mark-bg: rgba(18, 184, 160, 0.22);
+
+	--footnote-highlight: #4a55d1;
+	--overlay-bg: rgba(20, 22, 28, 0.25);
+
+	--blockquote-note-color: #4a55d1;
+	--blockquote-tip-color: #0b7f6e;
+	--blockquote-important-color: #7c4dde;
+	--blockquote-warning-color: #a86a12;
+	--blockquote-caution-color: #d23c3c;
+
+	--tn-ink: #15171c;
+	--tn-ink-2: #4a4e57;
+	--tn-ink-3: #6e737d;
+	--tn-ink-4: #a3a7b0;
+	--tn-line: rgba(0, 0, 0, 0.08);
+	--tn-line-2: rgba(0, 0, 0, 0.14);
+	--tn-fill: rgba(0, 0, 0, 0.03);
+	--tn-fill-2: rgba(0, 0, 0, 0.055);
+	--tn-glass: rgba(251, 251, 253, 0.72);
+	--tn-accent: #0b7f6e;
+	--tn-heading: linear-gradient(180deg, #15171c 35%, #4a4e57);
+	--tn-glow-a: rgba(52, 228, 201, 0.1);
+	--tn-glow-b: rgba(143, 155, 255, 0.13);
+	--tn-shadow-pop: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(20, 22, 40, 0.18),
+		0 32px 64px -24px rgba(20, 22, 40, 0.14);
+
+	--tn-code-bg: #f4f5f8;
+	--tn-code-tint: linear-gradient(transparent, transparent);
+	--tn-code-fg: #24272e;
+	--tn-code-ring: 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+	--tn-syn-keyword: #4a55d1;
+	--tn-syn-string: #0b7f6e;
+	--tn-syn-number: #b35c00;
+	--tn-syn-title: #1f6feb;
+	--tn-syn-attr: #8a3ffc;
+	--tn-syn-section: #15171c;
+	--tn-syn-comment: #8a8f98;
+	--tn-syn-deletion: #c62f3c;
+}
+
+/* Stock themes keep their colors and highlight.js palettes; the layout reads these. */
+.coal,
+.ayu,
+.rust {
+	--tn-ink: var(--fg);
+	--tn-ink-2: var(--fg);
+	--tn-ink-3: var(--icons);
+	--tn-ink-4: var(--sidebar-non-existant);
+	--tn-line: color-mix(in srgb, var(--fg) 12%, transparent);
+	--tn-line-2: color-mix(in srgb, var(--fg) 20%, transparent);
+	--tn-fill: color-mix(in srgb, var(--fg) 5%, transparent);
+	--tn-fill-2: color-mix(in srgb, var(--fg) 9%, transparent);
+	--tn-glass: color-mix(in srgb, var(--bg) 82%, transparent);
+	--tn-accent: var(--links);
+	--tn-glow-a: transparent;
+	--tn-glow-b: transparent;
+	--tn-shadow-pop: 0 0 0 1px var(--theme-popup-border), 0 12px 32px -8px rgba(0, 0, 0, 0.3);
+	--tn-code-bg: color-mix(in srgb, var(--fg) 5%, var(--bg));
+	--tn-code-tint: linear-gradient(transparent, transparent);
+	--tn-code-fg: var(--fg);
+	--tn-code-ring: 0 0 0 1px var(--tn-line);
+}
+
+/* ---------- canvas ---------- */
+
+html {
+	font-family: var(--tn-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	scrollbar-width: thin;
+}
+
+/* The eclipse's light, fixed behind the page: teal rising bottom-left as on the landing,
+   periwinkle from the top-right. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(70vmax 55vmax at 0% 100%, var(--tn-glow-a), transparent 62%),
+		radial-gradient(60vmax 45vmax at 100% 0%, var(--tn-glow-b), transparent 62%);
+}
+
+.page-wrapper {
+	background: transparent;
+}
+
+::selection {
+	background: color-mix(in srgb, var(--tn-accent) 28%, transparent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--tn-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- menu bar ---------- */
+
+#mdbook-menu-bar {
+	align-items: center;
+	flex-wrap: nowrap;
+	height: var(--menu-bar-height);
+	background: transparent;
+	-webkit-backdrop-filter: blur(20px) saturate(1.6);
+	backdrop-filter: blur(20px) saturate(1.6);
+	border-block-end-color: transparent;
+	transition:
+		background-color 0.2s var(--tn-ease),
+		border-color 0.2s var(--tn-ease);
+}
+
+/* Clear at the top of the page; frosted with a hairline once content scrolls under it
+   (mdBook sets `bordered`). */
+#mdbook-menu-bar.bordered {
+	background: var(--tn-glass);
+	border-block-end-color: var(--tn-line);
+}
+
+.left-buttons {
+	align-items: center;
+	gap: 2px;
+	margin: 0 10px;
+}
+
+.right-buttons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 12px;
+}
+
+#mdbook-menu-bar .icon-button,
+.right-buttons > a {
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: 8px;
+	line-height: 0;
+	color: var(--icons);
+	transition: color 0.15s var(--tn-ease), background-color 0.15s var(--tn-ease);
+}
+
+#mdbook-menu-bar .icon-button:hover,
+.right-buttons > a:hover {
+	background: var(--tn-fill-2);
+	color: var(--icons-hover);
+}
+
+#mdbook-menu-bar .fa-svg {
+	padding: 0;
+	line-height: 0;
+	color: inherit;
+}
+
+#mdbook-menu-bar .fa-svg svg {
+	display: none;
+}
+
+#mdbook-menu-bar .fa-svg::before {
+	content: '';
+	display: block;
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: var(--tn-icon) center / 16px no-repeat;
+	mask: var(--tn-icon) center / 16px no-repeat;
+}
+
+#mdbook-sidebar-toggle {
+	--tn-icon: var(--tn-i-sidebar);
+}
+
+#mdbook-theme-toggle {
+	--tn-icon: var(--tn-i-palette);
+}
+
+#mdbook-search-toggle {
+	--tn-icon: var(--tn-i-search);
+}
+
+#print-button {
+	--tn-icon: var(--tn-i-print);
+}
+
+.menu-title {
+	display: block;
+	padding-inline: 10px;
+	font-size: 1.5rem;
+	font-weight: 600;
+	letter-spacing: -0.012em;
+	text-align: start;
+	color: var(--tn-ink);
+}
+
+/* Aiden's mark in the landing's gradient. */
+.menu-title::before {
+	content: '';
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	margin-inline-end: 9px;
+	vertical-align: -5px;
+	background: var(--tn-grad);
+	-webkit-mask: var(--tn-i-aiden) center / 20px no-repeat;
+	mask: var(--tn-i-aiden) center / 20px no-repeat;
+}
+
+/* Page actions (`page.js`): copy the page's Markdown, or open it. */
+.tn-actions {
+	display: flex;
+	align-items: center;
+	padding: 2px;
+	border-radius: 999px;
+	background: var(--tn-fill);
+	box-shadow: inset 0 0 0 1px var(--tn-line);
+}
+
+.tn-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 11px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--tn-ink-2);
+	font: 500 1.25rem/1 var(--tn-sans);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		color 0.15s var(--tn-ease),
+		background-color 0.15s var(--tn-ease),
+		transform 0.12s var(--tn-ease);
+}
+
+.right-buttons a.tn-action {
+	color: var(--tn-ink-2);
+}
+
+.tn-action:hover,
+.right-buttons a.tn-action:hover {
+	background: var(--tn-fill-2);
+	color: var(--tn-ink);
+	text-decoration: none;
+}
+
+.tn-action:active {
+	transform: scale(0.96);
+}
+
+.tn-action svg {
+	flex: none;
+	width: 14px;
+	height: 14px;
+}
+
+.tn-action + .tn-action {
+	margin-inline-start: 1px;
+}
+
+.tn-action-md {
+	font-family: var(--mono-font);
+	font-size: 1.15rem;
+}
+
+.tn-action .tn-i-check,
+.tn-action[data-state='done'] .tn-i-copy {
+	display: none;
+}
+
+.tn-action[data-state='done'] .tn-i-check {
+	display: block;
+}
+
+.tn-action[data-state='done'] {
+	color: var(--tn-accent);
+}
+
+.tn-action[data-state='fail'] {
+	color: var(--blockquote-caution-color);
+}
+
+/* ---------- search ---------- */
+
+.searchbar-outer {
+	padding-block: 6px 2px;
+}
+
+#mdbook-searchbar {
+	margin-block-start: 8px;
+	padding: 10px 14px 10px 38px;
+	border-radius: 10px;
+	background: var(--searchbar-bg)
+		url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237b818e' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='7' r='4.75'/><path d='m10.5 10.5 3.25 3.25'/></svg>")
+		13px 50% / 16px no-repeat;
+	font: 1.5rem var(--tn-sans);
+	transition: border-color 0.15s var(--tn-ease), box-shadow 0.15s var(--tn-ease);
+}
+
+#mdbook-searchbar:focus,
+#mdbook-searchbar.active {
+	outline: none;
+	border-color: color-mix(in srgb, var(--tn-accent) 60%, transparent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--tn-accent) 16%, transparent);
+}
+
+.spinner-wrapper {
+	background: transparent;
+}
+
+.searchresults-header {
+	font-size: 1.3rem;
+	font-weight: 500;
+	padding-inline-start: 4px;
+}
+
+.searchresults-outer {
+	border-block-end: 1px solid var(--tn-line);
+}
+
+ul#mdbook-searchresults {
+	padding-inline-start: 0;
+}
+
+ul#mdbook-searchresults li {
+	margin: 4px 0;
+	padding: 10px 14px;
+	border-radius: 10px;
+}
+
+ul#mdbook-searchresults li.focus {
+	box-shadow: inset 0 0 0 1px var(--tn-line);
+}
+
+ul#mdbook-searchresults span.teaser {
+	margin-inline-start: 0;
+	color: var(--tn-ink-3);
+	font-size: 1.35rem;
+	line-height: 1.55;
+}
+
+ul#mdbook-searchresults span.teaser em {
+	color: var(--tn-ink);
+	font-weight: 500;
+}
+
+mark {
+	border-radius: 4px;
+	color: inherit;
+}
+
+/* ---------- sidebar ---------- */
+
+.sidebar {
+	font-size: 1.35rem;
+	background: var(--sidebar-bg);
+	-webkit-backdrop-filter: blur(24px) saturate(1.4);
+	backdrop-filter: blur(24px) saturate(1.4);
+	border-inline-end: 1px solid var(--tn-line);
+}
+
+.sidebar .sidebar-scrollbox {
+	padding: 18px 12px 40px;
+	scrollbar-width: thin;
+}
+
+.sidebar-resize-handle .sidebar-resize-indicator {
+	opacity: 0;
+	transition: opacity 0.15s var(--tn-ease);
+}
+
+.sidebar-resize-handle:hover .sidebar-resize-indicator {
+	opacity: 1;
+}
+
+.chapter {
+	line-height: 1.4;
+}
+
+.chapter li.chapter-item {
+	margin-block-start: 1px;
+	line-height: 1.4;
+}
+
+.chapter li.part-title {
+	margin: 22px 10px 6px;
+	color: var(--tn-ink-3);
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.chapter li a {
+	flex: 1;
+	display: block;
+	padding: 5px 10px;
+	border-radius: 8px;
+	color: var(--sidebar-fg);
+	transition: color 0.15s var(--tn-ease), background-color 0.15s var(--tn-ease);
+}
+
+.chapter li a:hover {
+	background: var(--tn-fill);
+	color: var(--tn-ink);
+	text-decoration: none;
+}
+
+.chapter li a.active {
+	color: var(--sidebar-active);
+	font-weight: 500;
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--tn-teal) 14%, transparent),
+		color-mix(in srgb, var(--tn-peri) 9%, transparent)
+	);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tn-peri) 18%, transparent);
+}
+
+.chapter .section {
+	padding-inline-start: 12px;
+}
+
+.chapter-fold-toggle {
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	font-size: 0.8em;
+	color: var(--tn-ink-4);
+}
+
+/* The open chapter's headings: one straight hairline rail, a short bar where the reader is. */
+.on-this-page {
+	margin: 4px 0 8px 12px;
+	padding-left: 0;
+	border-inline-start: 1px solid var(--tn-line);
+}
+
+.chapter .on-this-page .section {
+	padding-inline-start: 0;
+}
+
+.chapter li.header-item {
+	margin: 0;
+	line-height: 1.4;
+}
+
+.chapter .on-this-page a {
+	position: relative;
+	padding: 4px 10px 4px 14px;
+	border-radius: 0;
+	color: var(--tn-ink-3);
+	font-size: 1.25rem;
+}
+
+.chapter .on-this-page .section .section a {
+	padding-inline-start: 26px;
+}
+
+.chapter .on-this-page a:hover {
+	background: none;
+	color: var(--tn-ink);
+}
+
+.chapter .on-this-page a.current-header {
+	color: var(--tn-ink);
+}
+
+.chapter .on-this-page a.current-header::before {
+	content: '';
+	position: absolute;
+	inset-block: 5px;
+	inset-inline-start: -1px;
+	width: 2px;
+	border-radius: 1px;
+	background: var(--tn-accent);
+}
+
+/* ---------- content ---------- */
+
+.content {
+	padding: 0 8px 72px;
+}
+
+.content main {
+	font-size: 1.6rem;
+}
+
+.content :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--tn-ink);
+	font-weight: 600;
+	text-wrap: balance;
+}
+
+.content :is(h1, h2, h3, h4, h5, h6) > a.header:is(:link, :visited) {
+	color: var(--tn-ink);
+}
+
+.content h1 {
+	margin: 44px 0 20px;
+	font-size: 4rem;
+	letter-spacing: -0.035em;
+	line-height: 1.08;
+}
+
+:is(.navy, .light) .content h1 > a.header:is(:link, :visited) {
+	background: var(--tn-heading);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.content h2 {
+	margin-block: 2.2em 0.6em;
+	font-size: 2.5rem;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+.content h3 {
+	margin-block: 2em 0.5em;
+	font-size: 1.9rem;
+	letter-spacing: -0.015em;
+	line-height: 1.3;
+}
+
+.content h4 {
+	margin-block: 1.8em 0.4em;
+	font-size: 1.6rem;
+	letter-spacing: -0.01em;
+}
+
+.content :is(h5, h6) {
+	font-size: 1.4rem;
+}
+
+.content :is(h2, h3, h4) > a.header::after {
+	content: '#';
+	margin-inline-start: 0.35em;
+	color: var(--tn-ink-4);
+	font-weight: 400;
+	opacity: 0;
+	transition: opacity 0.15s var(--tn-ease);
+}
+
+.content :is(h2, h3, h4) > a.header:hover::after {
+	opacity: 1;
+}
+
+:is(h1, h2, h3, h4, h5, h6, dt):target::before {
+	display: none;
+}
+
+/* The chapter's part over its title (`page.js`), as the landing's kickers. */
+.tn-kicker {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 48px 0 0;
+	color: var(--tn-accent);
+	font-family: var(--mono-font);
+	font-size: 1.1rem;
+	letter-spacing: 0.14em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.tn-kicker::after {
+	content: '';
+	width: 48px;
+	height: 1px;
+	background: linear-gradient(90deg, var(--tn-line-2), transparent);
+}
+
+.content .tn-kicker + h1 {
+	margin-block-start: 14px;
+}
+
+.content p,
+.content ol,
+.content ul {
+	line-height: 1.7;
+}
+
+.content li {
+	margin-block: 0.3em;
+}
+
+.content li::marker {
+	color: var(--tn-ink-4);
+}
+
+.content strong {
+	color: var(--tn-ink);
+	font-weight: 600;
+}
+
+.content a:not(.header) {
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	transition: color 0.15s var(--tn-ease);
+}
+
+.content a:not(.header):hover {
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--links) 50%, transparent);
+}
+
+.content img {
+	border-radius: 12px;
+}
+
+/* Figures: Aiden's own renders of a view (`just aiden-sdk-figures`, sources in
+   `docs/figures`), one 2x PNG per theme; the page's theme shows its own, and
+   `loading="lazy"` keeps the hidden one (and figures far below the fold) from downloading
+   until they show or the page prints (`page.js`):
+   <figure class="tn-figure">
+   <img class="tn-light" loading="lazy" decoding="async" src="../figures/x.light.png" srcset="../figures/x.light.png 2x" alt="…">
+   <img class="tn-dark" loading="lazy" decoding="async" src="../figures/x.dark.png" srcset="../figures/x.dark.png 2x" alt="…">
+   <figcaption>…</figcaption>
+   </figure> */
+.tn-figure {
+	margin: 1.5em 0;
+}
+
+.tn-figure img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	box-shadow: 0 0 0 1px var(--tn-line-2);
+}
+
+html:not(.light, .rust) .tn-figure .tn-light,
+html:is(.light, .rust) .tn-figure .tn-dark {
+	display: none;
+}
+
+.tn-figure figcaption {
+	margin-top: 0.7em;
+	color: var(--tn-ink-3);
+	font-size: 0.88em;
+}
+
+hr {
+	height: 1px;
+	margin: 3em 0;
+	border: 0;
+	background: var(--tn-line);
+}
+
+kbd {
+	min-width: 1.6em;
+	padding: 0.15em 0.45em;
+	border: 0;
+	border-radius: 5px;
+	background: var(--tn-fill-2);
+	box-shadow: inset 0 0 0 1px var(--tn-line-2), inset 0 -1px 0 var(--tn-line-2);
+	color: var(--tn-ink);
+	font: 500 0.8em/1.4 var(--mono-font);
+	text-align: center;
+	vertical-align: 0.1em;
+}
+
+/* ---------- code ---------- */
+
+/* Ioskeley Mono's `calt` draws `->` as an arrow; docs show the characters a reader types. */
+code {
+	font-variant-ligatures: none;
+}
+
+.content :not(pre) > code {
+	padding: 0.12em 0.38em;
+	border-radius: 5px;
+	background: var(--tn-fill-2);
+	box-shadow: inset 0 0 0 1px var(--tn-line);
+	color: var(--inline-code-color);
+}
+
+.content a > code {
+	color: var(--links);
+}
+
+/* Code in a heading is just the heading in mono (and joins the title's gradient). */
+.content :is(h1, h2, h3, h4, h5, h6) code {
+	padding: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+
+.content pre {
+	position: relative;
+	margin: 1.4em 0;
+	line-height: 1.6;
+}
+
+.content pre > code {
+	padding: 16px 20px;
+	border-radius: 12px;
+	background: var(--tn-code-tint), var(--tn-code-bg);
+	box-shadow: var(--tn-code-ring);
+	color: var(--tn-code-fg);
+	scrollbar-width: thin;
+}
+
+/* Fence language, top-right; the copy button takes its place on hover. */
+.content pre::after {
+	position: absolute;
+	top: 12px;
+	right: 16px;
+	color: var(--tn-ink-4);
+	font: 500 1rem/1 var(--mono-font);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	pointer-events: none;
+	transition: opacity 0.15s var(--tn-ease);
+}
+
+.content pre:has(> code.language-lua)::after {
+	content: 'luau';
+}
+
+.content pre:has(> code.language-toml)::after {
+	content: 'toml';
+}
+
+.content pre:has(> code.language-sh)::after {
+	content: 'shell';
+}
+
+.content pre:has(> code.language-json)::after {
+	content: 'json';
+}
+
+.content pre:has(> code.language-css)::after {
+	content: 'css';
+}
+
+.content pre:has(> code.language-html)::after {
+	content: 'html';
+}
+
+.content pre:hover::after {
+	opacity: 0;
+}
+
+.content pre > .buttons {
+	top: 8px;
+	right: 8px;
+	padding: 0;
+}
+
+.content pre > .buttons button {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: var(--tn-glass);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	box-shadow: inset 0 0 0 1px var(--tn-line-2);
+	color: var(--tn-ink-3);
+	font-size: 0;
+}
+
+.content pre > .buttons button:hover {
+	background: var(--tn-fill-2);
+	color: var(--tn-ink);
+}
+
+.content pre > .buttons button.clip-button::before,
+.content pre > .buttons button.clip-button:hover::before {
+	content: '';
+	width: 15px;
+	height: 15px;
+	background: currentColor;
+	filter: none;
+	-webkit-mask: var(--tn-i-copy) center / 15px no-repeat;
+	mask: var(--tn-i-copy) center / 15px no-repeat;
+}
+
+.content pre > .buttons button.clip-button.tooltipped {
+	color: var(--tn-accent);
+}
+
+.content pre > .buttons button.clip-button.tooltipped::before {
+	-webkit-mask-image: var(--tn-i-check);
+	mask-image: var(--tn-i-check);
+}
+
+.content pre > .buttons .tooltiptext {
+	top: 50%;
+	left: auto;
+	right: calc(100% + 6px);
+	margin: 0;
+	padding: 5px 8px;
+	border-radius: 6px;
+	background: var(--theme-popup-bg);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	box-shadow: var(--tn-shadow-pop);
+	color: var(--tn-ink);
+	font: 500 1.15rem/1.2 var(--tn-sans);
+	font-style: normal;
+	white-space: nowrap;
+	transform: translateY(-50%);
+}
+
+@media (hover: none) {
+	.content pre > .buttons {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	.content pre::after {
+		display: none;
+	}
+}
+
+/* Syntax: the Aiden palette over highlight.js (navy and light only). */
+:is(.navy, .light) .hljs {
+	color: var(--tn-code-fg);
+}
+
+:is(.navy, .light) :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-meta) {
+	color: var(--tn-syn-keyword);
+}
+
+:is(.navy, .light) :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-selector-attr) {
+	color: var(--tn-syn-string);
+}
+
+:is(.navy, .light) :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link) {
+	color: var(--tn-syn-number);
+}
+
+:is(.navy, .light) :is(.hljs-title, .hljs-built_in, .hljs-selector-id, .hljs-type) {
+	color: var(--tn-syn-title);
+}
+
+:is(.navy, .light)
+	:is(.hljs-attr, .hljs-attribute, .hljs-name, .hljs-selector-class, .hljs-selector-pseudo, .hljs-variable, .hljs-template-variable) {
+	color: var(--tn-syn-attr);
+}
+
+:is(.navy, .light) :is(.hljs-section, .hljs-strong) {
+	color: var(--tn-syn-section);
+	font-weight: 500;
+}
+
+:is(.navy, .light) :is(.hljs-comment, .hljs-quote, .hljs-doctag) {
+	color: var(--tn-syn-comment);
+	font-style: normal;
+}
+
+:is(.navy, .light) .hljs-deletion {
+	color: var(--tn-syn-deletion);
+}
+
+:is(.navy, .light) :is(.hljs-params, .hljs-tag, .hljs-function, .hljs-subst) {
+	color: inherit;
+}
+
+:is(.navy, .light) .hljs-emphasis {
+	font-style: normal;
+	text-decoration: underline;
+	text-decoration-color: var(--tn-line-2);
+}
+
+/* Diagrams (`mermaid.js`) sit on the same glass as code. */
+.content pre.mermaid {
+	padding: 20px;
+	border-radius: 12px;
+	background: var(--tn-code-tint), var(--tn-code-bg);
+	box-shadow: var(--tn-code-ring);
+	text-align: center;
+}
+
+/* ---------- tables ---------- */
+
+.content .table-wrapper {
+	margin: 1.5em 0;
+	border: 1px solid var(--tn-line);
+	border-radius: 12px;
+	scrollbar-width: thin;
+}
+
+.content table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	font-size: 1.45rem;
+	line-height: 1.55;
+}
+
+.content table thead tr {
+	border: 0;
+}
+
+.content table th {
+	padding: 10px 16px;
+	border-block-end: 1px solid var(--tn-line);
+	color: var(--tn-ink-3);
+	font-size: 1.3rem;
+	font-weight: 500;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.content table td {
+	padding: 10px 16px;
+	border: 0;
+	border-block-start: 1px solid var(--tn-line);
+	vertical-align: top;
+}
+
+.content table tbody tr:first-child td {
+	border-block-start: 0;
+}
+
+.content table tbody tr:hover {
+	background: var(--tn-fill);
+}
+
+/* ---------- callouts ---------- */
+
+.content blockquote {
+	margin: 1.5em 0;
+	padding: 14px 20px;
+	border: 0;
+	border-radius: 12px;
+	background:
+		linear-gradient(var(--tn-teal), var(--tn-peri)) 0 0 / 2px 100% no-repeat,
+		var(--quote-bg);
+	box-shadow: inset 0 0 0 1px var(--quote-border);
+	color: var(--tn-ink-2);
+}
+
+.content blockquote > :first-child {
+	margin-block-start: 0;
+}
+
+.content blockquote > :last-child {
+	margin-block-end: 0;
+}
+
+.content .blockquote-tag {
+	--tn-tag: var(--blockquote-note-color);
+	border: 0;
+	background:
+		linear-gradient(var(--tn-tag), var(--tn-tag)) 0 0 / 2px 100% no-repeat,
+		color-mix(in srgb, var(--tn-tag) 6%, transparent);
+}
+
+.content .blockquote-tag-tip {
+	--tn-tag: var(--blockquote-tip-color);
+}
+
+.content .blockquote-tag-important {
+	--tn-tag: var(--blockquote-important-color);
+}
+
+.content .blockquote-tag-warning {
+	--tn-tag: var(--blockquote-warning-color);
+}
+
+.content .blockquote-tag-caution {
+	--tn-tag: var(--blockquote-caution-color);
+}
+
+/* ---------- pager ---------- */
+
+/* The side chevrons give way to cards under the page, titled by `page.js`; the arrow keys
+   still follow `rel=prev|next`. */
+.nav-wide-wrapper {
+	display: none;
+}
+
+#mdbook-page-wrapper #mdbook-content .nav-wrapper {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	max-width: var(--content-max-width);
+	margin: 72px auto 0;
+}
+
+.nav-wrapper > div {
+	display: none;
+}
+
+.content .mobile-nav-chapters {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	width: auto;
+	min-height: 40px;
+	float: none;
+	padding: 14px 18px;
+	border-radius: 12px;
+	background: var(--tn-fill);
+	box-shadow: inset 0 0 0 1px var(--tn-line);
+	font-size: 1.5rem;
+	text-align: start;
+	text-decoration: none;
+	transition: background-color 0.15s var(--tn-ease), box-shadow 0.15s var(--tn-ease);
+}
+
+.content .mobile-nav-chapters.next {
+	grid-column: 2;
+	align-items: flex-end;
+	text-align: end;
+}
+
+.content .mobile-nav-chapters:hover {
+	background: var(--tn-fill-2);
+	box-shadow: inset 0 0 0 1px var(--tn-line-2);
+	text-decoration: none;
+}
+
+.tn-pager-dir {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--tn-ink-3);
+	font-size: 1.25rem;
+}
+
+.previous .tn-pager-dir::before,
+.next .tn-pager-dir::after {
+	content: '';
+	width: 14px;
+	height: 14px;
+	background: currentColor;
+	-webkit-mask: var(--tn-i-prev) center / 14px no-repeat;
+	mask: var(--tn-i-prev) center / 14px no-repeat;
+	transition: transform 0.2s var(--tn-out);
+}
+
+.next .tn-pager-dir::after {
+	-webkit-mask-image: var(--tn-i-next);
+	mask-image: var(--tn-i-next);
+}
+
+.previous:hover .tn-pager-dir::before {
+	transform: translateX(-2px);
+}
+
+.next:hover .tn-pager-dir::after {
+	transform: translateX(2px);
+}
+
+.tn-pager-title {
+	color: var(--tn-ink);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+/* ---------- popups ---------- */
+
+.theme-popup {
+	top: calc(var(--menu-bar-height) - 6px);
+	min-width: 148px;
+	padding: 5px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--theme-popup-bg);
+	-webkit-backdrop-filter: blur(24px) saturate(1.6);
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow: var(--tn-shadow-pop);
+	font-size: 1.35rem;
+}
+
+.theme-popup .theme {
+	padding: 6px 12px 6px 30px;
+	border-radius: 7px;
+	line-height: 1.35;
+}
+
+.theme-popup .theme:hover {
+	background: var(--tn-fill-2);
+}
+
+.theme-selected::before {
+	content: '';
+	width: 14px;
+	height: 14px;
+	margin-inline: -20px 6px;
+	vertical-align: -2px;
+	background: var(--tn-accent);
+	-webkit-mask: var(--tn-i-check) center / 14px no-repeat;
+	mask: var(--tn-i-check) center / 14px no-repeat;
+}
+
+#mdbook-help-popup {
+	padding: 18px 26px;
+	border: 0;
+	border-radius: 16px;
+	background: var(--theme-popup-bg);
+	-webkit-backdrop-filter: blur(24px) saturate(1.6);
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow: var(--tn-shadow-pop);
+	font-size: 1.45rem;
+}
+
+.mdbook-help-title {
+	color: var(--tn-ink);
+	font-size: 1.7rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+/* ---------- small screens, preferences, print ---------- */
+
+@media (max-width: 760px) {
+	.tn-action {
+		padding: 0 8px;
+	}
+
+	.tn-action-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.content h1 {
+		font-size: 3.2rem;
+	}
+
+	#mdbook-page-wrapper #mdbook-content .nav-wrapper {
+		grid-template-columns: 1fr;
+	}
+
+	.content .mobile-nav-chapters.next {
+		grid-column: auto;
+	}
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 1ms !important;
+	}
+}
+
+@media print {
+	body::before {
+		display: none;
+	}
+
+	:is(.navy, .light) .content h1 > a.header:is(:link, :visited) {
+		background: none;
+		color: inherit;
+	}
+
+	.content pre::after {
+		display: none;
+	}
+}

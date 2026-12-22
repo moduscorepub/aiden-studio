@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- grid-auto-flow: row / column, sparse / dense, with spans and a mix of
+     placed and auto-placed items. Measured in Chrome; results in
+     grid-auto.cases.txt (border boxes relative to each `.case`). Every
+     track is fixed: 50px columns (x = 50·(column − 1)), 10px rows
+     (y = 10·(row − 1)), so a box's position names its cell. -->
+<style>
+	html, body { margin: 0 }
+	* { box-sizing: border-box }
+	.case { margin-bottom: 20px; display: grid; justify-content: start; align-content: start; grid-auto-columns: 50px; grid-auto-rows: 10px }
+	.c3 { grid-template-columns: repeat(3, 50px) }
+	.r3 { grid-template-rows: repeat(3, 10px) }
+	.w2 { grid-column: span 2 }
+	.h2 { grid-row: span 2 }
+</style>
+
+<!-- Row flow, sparse: a span-2 item that does not fit wraps and leaves a hole the cursor never revisits. -->
+<div class="case c3" id="row-sparse" data-note="3 columns; a, b span 2, c, d span 2, e">
+	<div id="a"></div><div id="b" class="w2"></div><div id="c"></div><div id="d" class="w2"></div><div id="e"></div>
+</div>
+
+<!-- Row dense: later items fill earlier holes. -->
+<div class="case c3" id="row-dense" style="grid-auto-flow: row dense" data-note="3 columns; row dense; a, b span 2, c, d span 2, e">
+	<div id="a"></div><div id="b" class="w2"></div><div id="c"></div><div id="d" class="w2"></div><div id="e"></div>
+</div>
+
+<!-- `dense` alone means `row dense`. -->
+<div class="case c3" id="dense-alone" style="grid-auto-flow: dense" data-note="3 columns; dense; same items">
+	<div id="a"></div><div id="b" class="w2"></div><div id="c"></div><div id="d" class="w2"></div><div id="e"></div>
+</div>
+
+<!-- Column flow: fills each column top to bottom, adding implicit columns (grid-auto-columns). -->
+<div class="case r3" id="column-sparse" style="grid-auto-flow: column" data-note="3 rows; column; a, b span-2 rows, c, d span-2 rows, e">
+	<div id="a"></div><div id="b" class="h2"></div><div id="c"></div><div id="d" class="h2"></div><div id="e"></div>
+</div>
+
+<!-- Column dense. -->
+<div class="case r3" id="column-dense" style="grid-auto-flow: column dense" data-note="3 rows; column dense; same items">
+	<div id="a"></div><div id="b" class="h2"></div><div id="c"></div><div id="d" class="h2"></div><div id="e"></div>
+</div>
+
+<!-- `dense column` (either order). -->
+<div class="case r3" id="dense-column" style="grid-auto-flow: dense column" data-note="3 rows; dense column; same items">
+	<div id="a"></div><div id="b" class="h2"></div><div id="c"></div><div id="d" class="h2"></div><div id="e"></div>
+</div>
+
+<!-- Column flow without a row template: one implicit row; every item a new column. -->
+<div class="case" id="column-no-rows" style="grid-auto-flow: column" data-note="no template; column; 3 items">
+	<div id="a"></div><div id="b"></div><div id="c"></div>
+</div>
+
+<!-- Column flow with an item spanning more rows than the explicit grid: implicit rows appear (grid-auto-rows). -->
+<div class="case r3" id="column-tall-span" style="grid-auto-flow: column; grid-auto-rows: 7px" data-note="3 rows of 10; auto-rows 7px; column; a, b span 5 rows, c">
+	<div id="a"></div><div id="b" style="grid-row: span 5"></div><div id="c"></div>
+</div>
+
+<!-- Row flow, sparse, mixing placed items: fully placed first, then row-locked items, then the rest from the cursor. -->
+<div class="case c3" id="row-mixed-sparse" data-note="3 columns; p fixed at row 1 col 2; r row 2 auto column (x2); k column 1 auto row; a, b, c auto">
+	<div id="a"></div>
+	<div id="p" style="grid-row: 1; grid-column: 2"></div>
+	<div id="b"></div>
+	<div id="r1" style="grid-row: 2"></div>
+	<div id="k" style="grid-column: 1"></div>
+	<div id="r2" style="grid-row: 2"></div>
+	<div id="c" class="w2"></div>
+	<div id="d"></div>
+</div>
+
+<!-- The same items in row dense. -->
+<div class="case c3" id="row-mixed-dense" style="grid-auto-flow: row dense" data-note="row dense; same items">
+	<div id="a"></div>
+	<div id="p" style="grid-row: 1; grid-column: 2"></div>
+	<div id="b"></div>
+	<div id="r1" style="grid-row: 2"></div>
+	<div id="k" style="grid-column: 1"></div>
+	<div id="r2" style="grid-row: 2"></div>
+	<div id="c" class="w2"></div>
+	<div id="d"></div>
+</div>
+
+<!-- Row-locked items in sparse mode go after earlier auto-placed items of that row; in dense mode they start at the row's start. -->
+<div class="case c3" id="row-locked-sparse" data-note="sparse; x at row 1 col 3; y row 1 auto; z row 1 auto">
+	<div id="x" style="grid-row: 1; grid-column: 3"></div>
+	<div id="y" style="grid-row: 1"></div>
+	<div id="z" style="grid-row: 1"></div>
+</div>
+<div class="case c3" id="row-locked-sparse-2" data-note="sparse; y row 1 auto col; x at row 1 col 1 (placed first); z row 1 auto">
+	<div id="y" style="grid-row: 1"></div>
+	<div id="x" style="grid-row: 1; grid-column: 1"></div>
+	<div id="z" style="grid-row: 1"></div>
+</div>
+<div class="case c3" id="row-locked-dense-2" style="grid-auto-flow: row dense" data-note="dense; same as row-locked-sparse-2">
+	<div id="y" style="grid-row: 1"></div>
+	<div id="x" style="grid-row: 1; grid-column: 1"></div>
+	<div id="z" style="grid-row: 1"></div>
+</div>
+
+<!-- Column-locked items (definite column, auto row) under row flow, sparse: the cursor's column must move forward or a new row starts. -->
+<div class="case c3" id="col-locked-sparse" data-note="sparse; a, b auto; k column 1; m column 3; n column 2">
+	<div id="a"></div><div id="b"></div>
+	<div id="k" style="grid-column: 1"></div>
+	<div id="m" style="grid-column: 3"></div>
+	<div id="n" style="grid-column: 2"></div>
+</div>
+<div class="case c3" id="col-locked-dense" style="grid-auto-flow: row dense" data-note="dense; same items">
+	<div id="a"></div><div id="b"></div>
+	<div id="k" style="grid-column: 1"></div>
+	<div id="m" style="grid-column: 3"></div>
+	<div id="n" style="grid-column: 2"></div>
+</div>
+
+<!-- Column flow mixing: row-locked items (definite row, auto column) are the "other axis" locked ones. -->
+<div class="case r3" id="column-mixed-sparse" style="grid-auto-flow: column" data-note="column; p fixed row 2 col 1; c column 2 auto row (x2); r row 1 auto col; a, b auto, w span 2 rows">
+	<div id="a"></div>
+	<div id="p" style="grid-row: 2; grid-column: 1"></div>
+	<div id="c1" style="grid-column: 2"></div>
+	<div id="r" style="grid-row: 1"></div>
+	<div id="c2" style="grid-column: 2"></div>
+	<div id="w" class="h2"></div>
+	<div id="b"></div>
+</div>
+<div class="case r3" id="column-mixed-dense" style="grid-auto-flow: column dense" data-note="column dense; same items">
+	<div id="a"></div>
+	<div id="p" style="grid-row: 2; grid-column: 1"></div>
+	<div id="c1" style="grid-column: 2"></div>
+	<div id="r" style="grid-row: 1"></div>
+	<div id="c2" style="grid-column: 2"></div>
+	<div id="w" class="h2"></div>
+	<div id="b"></div>
+</div>
+
+<!-- Implicit tracks before the explicit grid: auto-placement starts at the implicit grid's start. -->
+<div class="case c3" id="row-negative-start" style="grid-auto-flow: row dense" data-note="row dense; n at column -5/-4 (2 implicit columns before), row 2; a, b, c, d auto">
+	<div id="n" style="grid-column: -5 / -4; grid-row: 2"></div>
+	<div id="a"></div><div id="b"></div><div id="c"></div><div id="d" class="w2"></div>
+</div>
+<div class="case r3" id="column-negative-start" style="grid-auto-flow: column" data-note="column; n at row -5/-4, column 2; a..d auto">
+	<div id="n" style="grid-row: -5 / -4; grid-column: 2"></div>
+	<div id="a"></div><div id="b"></div><div id="c"></div><div id="d"></div>
+</div>
+
+<!-- An auto item wider than the grid in row dense. -->
+<div class="case c3" id="row-dense-too-wide" style="grid-auto-flow: row dense" data-note="row dense; a; w span 4; b">
+	<div id="a"></div><div id="w" style="grid-column: span 4"></div><div id="b"></div>
+</div>
+
+<!-- Holes: sparse leaves them, dense fills them. -->
+<div class="case c3" id="row-holes-sparse" data-note="3 columns; a span 2, b span 2, c, d">
+	<div id="a" class="w2"></div><div id="b" class="w2"></div><div id="c"></div><div id="d"></div>
+</div>
+<div class="case c3" id="row-holes-dense" style="grid-auto-flow: row dense" data-note="row dense; same items">
+	<div id="a" class="w2"></div><div id="b" class="w2"></div><div id="c"></div><div id="d"></div>
+</div>
+<div class="case r3" id="column-holes-sparse" style="grid-auto-flow: column" data-note="column; a span 2 rows, b span 2 rows, c, d">
+	<div id="a" class="h2"></div><div id="b" class="h2"></div><div id="c"></div><div id="d"></div>
+</div>
+<div class="case r3" id="column-holes-dense" style="grid-auto-flow: column dense" data-note="column dense; same items">
+	<div id="a" class="h2"></div><div id="b" class="h2"></div><div id="c"></div><div id="d"></div>
+</div>
+
+<!-- Row-locked items: sparse goes past the row's earlier row-locked items, dense takes the earliest gap. -->
+<div class="case c3" id="row-locked-hole-sparse" data-note="sparse; x fixed row 1 col 2; y row 1 span 2; z row 1">
+	<div id="x" style="grid-row: 1; grid-column: 2"></div>
+	<div id="y" style="grid-row: 1; grid-column: span 2"></div>
+	<div id="z" style="grid-row: 1"></div>
+</div>
+<div class="case c3" id="row-locked-hole-dense" style="grid-auto-flow: row dense" data-note="dense; same items">
+	<div id="x" style="grid-row: 1; grid-column: 2"></div>
+	<div id="y" style="grid-row: 1; grid-column: span 2"></div>
+	<div id="z" style="grid-row: 1"></div>
+</div>
+
+<!-- Sparse: the cursor never moves back, even past a hole left by a span; definite-column items too. -->
+<div class="case c3" id="row-cursor-sparse" data-note="sparse; a, w span 3, k column 1, b">
+	<div id="a"></div><div id="w" style="grid-column: span 3"></div><div id="k" style="grid-column: 1"></div><div id="b"></div>
+</div>
+<div class="case c3" id="row-cursor-dense" style="grid-auto-flow: row dense" data-note="dense; same items">
+	<div id="a"></div><div id="w" style="grid-column: span 3"></div><div id="k" style="grid-column: 1"></div><div id="b"></div>
+</div>
+
+<!-- Order: auto-placement follows order-modified document order. -->
+<div class="case c3" id="row-order" data-note="sparse; a order 2, b, c order -1">
+	<div id="a" style="order: 2"></div><div id="b"></div><div id="c" style="order: -1"></div>
+</div>

@@ -1,0 +1,20 @@
+<meta name="width" content="520">
+<sf-main gap="sm">
+<sf-text>Inbox</sf-text>
+<sf-text :spans='[{"t":"3 notes marked","s":"muted"}]'></sf-text>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+</sf-main>
+<sf-layer gap="sm">
+<sf-overlay id="layer.confirm" icon="trash" :head='[{"t":"Delete 3 notes?"}]' size="sm" modal foot="layer.confirm.foot">
+<sf-text :spans='[{"t":"This can\u0027t be undone.","s":"muted"}]'></sf-text>
+<sf-row id="layer.confirm.foot" gap="sm" justify="end">
+<sf-button variant="quiet" :keys='["esc"]' :actions='{"click":"cancel"}'>Cancel</sf-button>
+<sf-button variant="danger" :keys='["enter"]' :actions='{"click":"delete"}'>Delete</sf-button>
+</sf-row>
+</sf-overlay>
+</sf-layer>

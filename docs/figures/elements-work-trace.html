@@ -1,0 +1,24 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-trace :lines='[
+ {"id":"think","icon":"clock","title":"Thought for 5s","status":"done","took":5000},
+ {"id":"v","icon":"terminal","title":"Ran","target":"pnpm --version","status":"done","took":420},
+ {"id":"diff","icon":"terminal","title":"Ran","target":"git diff --stat HEAD~1","status":"done","took":180,"open":true},
+ {"id":"inst","icon":"terminal","title":"Failed","target":"pnpm install --frozen-lockfile","status":"error","took":3100,"detail":"ERR_PNPM_OUTDATED_LOCKFILE: lockfile not up to date with package.json"},
+ {"id":"src","icon":"globe","title":"Used 2 sources","status":"done","sources":[
+  {"title":"pnpm install","href":"https://pnpm.io/cli/install","site":"pnpm.io"},
+  {"title":"Frozen lockfile in CI","href":"https://github.com/pnpm/pnpm/issues/1890","site":"github.com"}]}
+]'>
+<sf-code key="diff" lang="text">
+package.json | 2 +-
+1 file changed, 1 insertion(+), 1 deletion(-)
+</sf-code>
+</sf-trace>
+<sf-trace title="Fixing the lockfile" status="running" :age="14200" :lines='[
+ {"id":"a","icon":"search","title":"Searched","target":"\"packageManager\"","status":"done","took":310},
+ {"id":"b","icon":"terminal","title":"Running","target":"pnpm install --lockfile-only","status":"running","age":6400},
+ {"id":"c","title":"Commit the updated lockfile","status":"pending"},
+ {"id":"d","title":"Re-run CI","status":"pending"}
+]'></sf-trace>
+</sf-col>

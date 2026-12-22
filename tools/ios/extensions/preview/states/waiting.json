@@ -1,0 +1,11 @@
+{
+	"state": "waiting",
+	"working": 0,
+	"waiting": 1,
+	"age_s": 47,
+	"text": {
+		"host": "studio",
+		"label": "omp · api",
+		"message": "Which of the two migrations should run first?"
+	}
+}

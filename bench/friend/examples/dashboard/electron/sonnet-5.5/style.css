@@ -1,0 +1,136 @@
+@font-face {
+	font-family: Geist;
+	src: url("fonts/GeistVariable.ttf");
+	font-weight: 100 900;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	width: 1280px;
+	height: 800px;
+	background: #fff;
+	overflow: hidden;
+}
+
+body {
+	font-family: Geist;
+	color: #171717;
+	-webkit-font-smoothing: antialiased;
+}
+
+.window { display: flex; width: 1280px; height: 800px; background: #fff; }
+
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.blue { background: #0070F3; }
+.purple { background: #7928CA; }
+.amber { background: #F5A623; }
+.green { background: #29A383; }
+.red { background: #E5484D; }
+
+/* sidebar */
+.sidebar {
+	position: relative;
+	width: 240px;
+	height: 800px;
+	flex: none;
+	background: #FAFAFA;
+	border-right: 1px solid #EAEAEA;
+	padding: 16px;
+}
+.workspace { display: flex; align-items: center; height: 36px; }
+.logo {
+	width: 28px; height: 28px; border-radius: 8px; background: #171717; color: #fff;
+	font-size: 14px; line-height: 20px; font-weight: 600;
+	display: flex; align-items: center; justify-content: center; margin-right: 10px;
+}
+.ws-name { font-size: 14px; line-height: 20px; font-weight: 600; }
+.ws-plan { font-size: 12px; line-height: 16px; color: #8F8F8F; }
+.nav { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
+.item {
+	height: 32px; padding-left: 10px; border-radius: 6px;
+	font-size: 14px; line-height: 32px; color: #666; font-weight: 400;
+}
+.item.selected { background: #EDEDED; color: #171717; font-weight: 500; }
+.projects { margin-top: 24px; }
+.plabel { font-size: 12px; line-height: 16px; font-weight: 500; color: #8F8F8F; padding-left: 10px; margin-bottom: 8px; }
+.prow { height: 32px; display: flex; align-items: center; padding-left: 10px; gap: 10px; font-size: 14px; line-height: 20px; color: #666; }
+.account {
+	position: absolute; left: 16px; right: 16px; bottom: 16px;
+	border-top: 1px solid #EAEAEA; padding-top: 16px;
+	display: flex; align-items: center; height: 53px;
+}
+.avatar {
+	width: 32px; height: 32px; border-radius: 50%; background: #EBEBEB;
+	font-size: 12px; line-height: 16px; font-weight: 600;
+	display: flex; align-items: center; justify-content: center; margin-right: 10px;
+}
+.acc-name { font-size: 13px; line-height: 20px; font-weight: 500; }
+.acc-mail { font-size: 12px; line-height: 16px; color: #8F8F8F; }
+
+/* main */
+.main { width: 1040px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.header { height: 56px; display: flex; align-items: center; justify-content: space-between; flex: none; }
+h1 { margin: 0 0 4px; font-size: 24px; line-height: 32px; font-weight: 600; }
+.sub { margin: 0; font-size: 14px; line-height: 20px; color: #666; }
+.actions { display: flex; gap: 12px; align-items: center; }
+.search {
+	width: 240px; height: 36px; border: 1px solid #EAEAEA; border-radius: 8px; background: #fff;
+	padding-left: 12px; font-size: 14px; line-height: 34px; color: #8F8F8F;
+}
+.button {
+	height: 36px; padding: 0 16px; border-radius: 8px; background: #171717; color: #fff;
+	font-size: 14px; line-height: 36px; font-weight: 500;
+}
+
+.card { background: #fff; border: 1px solid #EAEAEA; border-radius: 12px; }
+.stats { display: flex; gap: 16px; height: 138px; flex: none; }
+.stat { width: 232px; height: 138px; padding: 20px; }
+.slabel { font-size: 13px; line-height: 18px; color: #666; }
+.svalue { margin-top: 8px; font-size: 28px; line-height: 36px; font-weight: 600; }
+.pill {
+	margin-top: 12px; display: inline-block; height: 22px; border-radius: 11px; padding: 0 8px;
+	font-size: 12px; line-height: 22px; font-weight: 500;
+}
+.pill.green { background: #E9F8EE; color: #1A7F37; }
+.pill.red { background: #FDECEC; color: #CD2B31; }
+
+.bottom { display: flex; gap: 16px; flex: 1; min-height: 0; }
+.deploys { width: 640px; overflow: hidden; }
+.usage { width: 320px; padding: 20px; }
+
+.title { font-size: 16px; line-height: 24px; font-weight: 600; }
+.dhead { height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+.viewall { font-size: 13px; line-height: 20px; color: #666; }
+.cols {
+	height: 36px; padding: 0 20px; display: flex; align-items: center;
+	background: #FAFAFA; border-top: 1px solid #EAEAEA; border-bottom: 1px solid #EAEAEA;
+	font-size: 12px; line-height: 16px; font-weight: 500; color: #8F8F8F;
+}
+.row { height: 65px; padding: 0 20px; display: flex; align-items: center; border-bottom: 1px solid #EAEAEA; }
+.row:last-child { border-bottom: 0; height: 64px; }
+.c-project { width: 240px; }
+.c-status { width: 130px; display: flex; align-items: center; gap: 8px; }
+.c-branch { width: 148px; }
+.c-age { width: 80px; text-align: right; }
+.cols .c-status { display: block; }
+.row .c-status { font-size: 14px; line-height: 20px; }
+.row .c-branch { font-size: 13px; line-height: 20px; color: #666; }
+.row .c-age { font-size: 13px; line-height: 20px; color: #8F8F8F; }
+.pname { font-size: 14px; line-height: 20px; font-weight: 500; }
+.commit { margin-top: 2px; font-size: 12px; line-height: 16px; color: #8F8F8F; }
+
+.uhead { height: 24px; display: flex; align-items: center; justify-content: space-between; }
+.range { font-size: 13px; line-height: 20px; color: #8F8F8F; }
+.meters { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+.mline { display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; margin-bottom: 8px; }
+.ma { color: #666; }
+.track { height: 6px; border-radius: 3px; background: #EDEDED; }
+.fill { height: 6px; border-radius: 3px; }
+.spend { margin-top: 20px; border-top: 1px solid #EAEAEA; padding-top: 20px; }
+.spend-line { display: flex; justify-content: space-between; align-items: center; height: 20px; }
+.sname { font-size: 14px; line-height: 20px; font-weight: 500; }
+.switch { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #0070F3; }
+.switch i { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.salert { margin-top: 4px; font-size: 12px; line-height: 16px; color: #8F8F8F; }

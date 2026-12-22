@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aiden's APK (tools/android/build.sh fills in the version): a
+     NativeActivity running libtern.so. The activity keeps itself through
+     rotation, resizing and theme changes (configChanges), and its window
+     shrinks above the software keyboard (adjustResize).
+
+     What stands between a PUSH_BEGIN and a PUSH_END marker line stays only in
+     an APK built with a Firebase project ($AIDEN_ANDROID_GOOGLE_SERVICES): it is
+     merged by hand from the manifests of the Firebase and Play services AARs
+     build.sh pins, each entry naming the AAR that declares it. Update it with
+     those pins. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ca.rbc.aidenstudio"
+    android:versionCode="@VERSION_CODE@"
+    android:versionName="@VERSION@">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
+    <!-- The in-app scanner reads pairing codes; phones without a camera
+         still install it. Declaring it has the system refuse the camera
+         app's captures (Take Photo) until it is held, so that asks for it
+         too. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!-- Remote hosts: their direct and relayed connections, and finding
+         them on the local network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Reading an omp folder in shared storage (Settings › Advanced ›
+         omp folder), asked for only when the user taps Allow there: all
+         files access from Android 11, the read permission (with legacy
+         storage on Android 10) before. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- Telling the user an agent waits on them: asked for when the first
+         notification is due, or ahead of it (Android 13+; granted at install
+         before). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- What a host's agents do, as a Live Update (Android 16+): the ongoing
+         notification may ask for the status bar chip and its place atop the
+         shade and the lock screen. Granted at install; the user can turn the
+         promotion off in the app's notification settings. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <!-- @PUSH_BEGIN@ -->
+    <!-- Pushed notifications: what a remote host tells the phone while Aiden
+         does not run. firebase-messaging and play-services-cloud-messaging:
+         receiving Play services' messages, and staying awake while one is
+         handled. (Their INTERNET, ACCESS_NETWORK_STATE and POST_NOTIFICATIONS
+         are asked for above.) -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- @PUSH_END@ -->
+
+    <application
+        android:label="Aiden"
+        android:icon="@mipmap/ic_launcher"
+        android:hasCode="true"
+        android:extractNativeLibs="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <activity
+            android:name="ca.rbc.aidenstudio.platform.AidenActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+            <meta-data android:name="android.app.lib_name" android:value="aiden" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Connect from mobile" codes (aiden://pair?…): the camera app
+                 or a browser opens them in Aiden. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="aiden" />
+            </intent-filter>
+            <!-- Pictures shared from another app (Photos, a screenshot, Files…):
+                 Aiden copies them and asks which agent chat they go to. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <!-- A notification's buttons answer it without opening Aiden; only
+             Aiden's own notifications may send to it. -->
+        <receiver
+            android:name="ca.rbc.aidenstudio.platform.NotificationReceiver"
+            android:exported="false" />
+        <!-- Take Photo: lends the system's camera app the file in Aiden's
+             cache its picture is written to, by the capture intent's grant
+             alone; no other app reaches it, and the picture never joins the
+             gallery. -->
+        <provider
+            android:name="ca.rbc.aidenstudio.platform.AidenCaptureProvider"
+            android:authorities="ca.rbc.aidenstudio.capture"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- Share and Open: lends the app picked in the share sheet the files
+             shared with it, and the app a file opens in that file, read-only,
+             by the intent's grant alone. -->
+        <provider
+            android:name="ca.rbc.aidenstudio.platform.AidenShareProvider"
+            android:authorities="ca.rbc.aidenstudio.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- @PUSH_BEGIN@ -->
+        <!-- firebase-messaging: Play services, the only holder of the SEND
+             permission, delivers a pushed message to this receiver, which
+             starts the messaging service. -->
+        <receiver
+            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+            <meta-data
+                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+                android:value="true" />
+        </receiver>
+        <!-- firebase-messaging declares its own FirebaseMessagingService for
+             this action as a fallback (priority -500); Aiden's subclass stands
+             in its place. It opens a host's message with the key the app
+             stored and posts the notification, with no activity and no
+             native code. Unlike the fallback it is not directBootAware: the
+             keys are out of reach until the phone was unlocked once. -->
+        <service
+            android:name="ca.rbc.aidenstudio.platform.AidenMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- firebase-common: the service whose meta-data names each
+             library's components. firebase-messaging and
+             firebase-installations (the app instance a token belongs to)
+             name theirs. -->
+        <service
+            android:name="com.google.firebase.components.ComponentDiscoveryService"
+            android:directBootAware="true"
+            android:exported="false">
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data
+                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+        </service>
+        <!-- firebase-common: sets Firebase up from the APK's string resources
+             (build.sh writes them from google-services.json) in every
+             process of the app, the one started for a message included. -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="ca.rbc.aidenstudio.firebaseinitprovider"
+            android:directBootAware="true"
+            android:exported="false"
+            android:initOrder="100" />
+        <!-- play-services-basement: the Play services client these libraries
+             were built against. -->
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+        <!-- Aiden's own, read by firebase-messaging: no registration with
+             Google until the app asks for the token (the user turned pushed
+             notifications on), where the library would register at the first
+             launch. -->
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+        <!-- @PUSH_END@ -->
+    </application>
+</manifest>

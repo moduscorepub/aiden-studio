@@ -1,0 +1,19 @@
+[1/2] cc -Wall -fcolor-diagnostics -c broken.c -o broken.o
+FAILED: [code=1] broken.o 
+cc -Wall -fcolor-diagnostics -c broken.c -o broken.o
+broken.c:4:6: warning: unused variable 'spare' [-Wunused-variable]
+    4 |         int spare;
+      |             ^~~~~
+broken.c:9:6: error: incompatible pointer to integer conversion initializing 'int' with an expression of type 'char[6]' [-Wint-conversion]
+    9 |         int count = "three";
+      |             ^       ~~~~~~~
+broken.c:10:17: error: use of undeclared identifier 'missing'
+   10 |         printf("%d\n", missing);
+      |                        ^~~~~~~
+broken.c:11:22: error: expected ';' after return statement
+   11 |         return helper(count)
+      |                             ^
+      |                             ;
+1 warning and 3 errors generated.
+[2/2] cc -Wall -fcolor-diagnostics -c ok.c -o ok.o
+ninja: build stopped: subcommand failed.

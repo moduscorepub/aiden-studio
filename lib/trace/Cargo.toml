@@ -1,0 +1,46 @@
+[package]
+name = "aiden-trace"
+description = "Diagnostics for every Aiden process: the tracing subscriber behind the `tracing` facade every crate logs through. A rotating log file written off the logging thread, standard error, panics with backtraces and bounded crash reports, `log` records, and Chrome/Perfetto profiles recorded on demand: spans, in-process stack samples and counters."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+jiff.workspace = true
+libc.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+# Profiles' stack samples: their frames' names (`sample`).
+rustc-demangle.workspace = true
+# Crash reports: the build service's JSON body (`crash`).
+serde.workspace = true
+serde_json.workspace = true
+aiden-hash.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+tracing-log.workspace = true
+
+# `image_base` of a panic's log entry.
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+# The browser console, and `localStorage.AIDEN_LOG` for directives.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+web-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

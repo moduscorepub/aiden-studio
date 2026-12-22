@@ -1,0 +1,13 @@
+<meta name="width" content="460">
+<meta name="role" content="plugin.todo.list">
+<style global>
+.sf-main[data-surface='plugin.todo.list'] .sf-card[data-role='todo.day'] {
+	border-radius: 10px;
+	background: rgb(from var(--tc) r g b/6%);
+	box-shadow: inset 0 0 0 1px var(--l2);
+}
+</style>
+<sf-row gap="md">
+<sf-card head="Yesterday" :grow="1" :basis="0"><sf-text>Aiden's card</sf-text></sf-card>
+<sf-card head="Today" role="todo.day" :grow="1" :basis="0"><sf-text>3 open</sf-text></sf-card>
+</sf-row>

@@ -1,0 +1,6 @@
+/* product tokens: the review pen's ink, which review marks, counts and the apps' own pen strokes paint with */
+:root {
+	--ink-pen: light-dark(#e8552d, #ff7040);
+	/* the pen's ink under white text or glyphs: contrast-safe, as the theme's --*-fill tones */
+	--ink-pen-fill: light-dark(#b43f1e, #a9391b);
+}

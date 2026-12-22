@@ -1,0 +1,862 @@
+/* the widgets' base skins (Button, IconButton, Kbd/Kbds, Segmented, Menu, NavGroup/NavRow, Badge, StatusDot) and the accessibility media policy, in the theme's tokens; kit adds it after a theme's tokens and before its skins, which carry the theme's deltas */
+
+/* segmented (Segmented, .seg.mode-seg): an outlined group, a hairline around segments sized to their labels and between
+   them, the chosen one on a flat plate. The plate (the thumb) covers the chosen segment's box, placed by the layout
+   pass (Segmented / slide_thumb: glide_to), which glides it from segment to segment. A segment's ink answers the pointer at once and eases
+   back; a press tints it on the pointerdown frame (a segment never dips: the plate is what moves) */
+.seg.mode-seg,
+.pf-seg {
+	position: relative;
+	display: grid;
+	grid-auto-columns: auto;
+	grid-template-rows: 100%;
+	height: var(--ctl-h);
+	border-radius: var(--ctl-r);
+	overflow: hidden;
+	box-shadow: inset 0 0 0 1px var(--l2);
+	margin-right: 10px;
+	flex: none;
+}
+.mode-seg,
+.pf-seg {
+	button {
+		position: relative;
+		z-index: 1;
+		grid-row: 1;
+		/* the label centered in its segment, however wide the row stretches it */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		white-space: nowrap;
+		/* the full row's height even under a host's shorter `height`, so the label centers in the outline */
+		height: 100%;
+		min-height: 100%;
+		padding: 0 12px;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--t3);
+		transition:
+			color 0.15s var(--ease),
+			background-color 0.15s var(--ease);
+		&:hover {
+			color: var(--t2);
+			transition:
+				color 0s,
+				background-color 0s;
+		}
+		&:active {
+			background-color: var(--fill-2);
+			transition: none;
+		}
+		/* the chosen segment sits on the plate: nothing to press */
+		&.on {
+			color: var(--t1);
+			background-color: transparent;
+		}
+		/* an icon segment (Segmented::icon_option): the glyph centered */
+		&.ico-seg {
+			display: grid;
+			place-items: center;
+			padding: 0 9px;
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+		}
+	}
+	/* the dividers: a hairline before every segment but the first, drawn over the plate */
+	> button:not(:first-of-type) {
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	/* every segment in its own column of the one row; the plate in the chosen one's */
+	> button:nth-of-type(1) {
+		grid-column: 1;
+	}
+	> button:nth-of-type(2) {
+		grid-column: 2;
+	}
+	> button:nth-of-type(3) {
+		grid-column: 3;
+	}
+	> button:nth-of-type(4) {
+		grid-column: 4;
+	}
+	> button:nth-of-type(5) {
+		grid-column: 5;
+	}
+	> button:nth-of-type(6) {
+		grid-column: 6;
+	}
+	> button:nth-of-type(7) {
+		grid-column: 7;
+	}
+	> button:nth-of-type(8) {
+		grid-column: 8;
+	}
+	/* the flat plate, inside the outline; held, it lifts into clear glass (the track shows through
+	   it) and settles back to the plate on release */
+	.mthumb {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 0;
+		/* inside the outline */
+		clip-path: inset(1px 0);
+		background: var(--fill-2);
+		transition:
+			background-color 0.3s var(--out),
+			backdrop-filter 0.3s var(--out);
+	}
+	&:active > .mthumb {
+		background-color: transparent;
+		/* controls-lint: allow the held thumb lifts into glass, as Apple's segmented control does */
+		backdrop-filter: glass(clear);
+		transition:
+			background-color 0.12s var(--ease),
+			backdrop-filter 0.12s var(--ease);
+	}
+	/* a group still without its plate (a host that never called slide_thumb): the chosen segment wears the fill */
+	&:not(:has(> .mthumb)) button.on {
+		background: var(--fill-2);
+	}
+}
+/* stretched across a row (a stacked settings row, a dialog's tabs): the spare width shared out, labels never crowded */
+.pf-row.stack .pf-seg,
+.mdl .seg.mode-seg {
+	grid-auto-columns: minmax(max-content, 1fr);
+}
+/* a small segmented control (Segmented::small): the dense tier */
+.seg.mode-seg.sm,
+.pf-seg.sm {
+	height: var(--ctl-h-sm);
+	border-radius: var(--ctl-r-sm);
+	button {
+		padding: 0 9px;
+		font-size: 12px;
+	}
+}
+/* keycaps (Kbd, Kbds): flat, a fill and nothing else; one cap per chord */
+.kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.3em;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border-radius: var(--ctl-r-sm);
+	font: 500 var(--fs-cap)/1 var(--sans);
+	color: var(--t2);
+	background: var(--fill-2);
+}
+/* a chord PCs name in words keeps its keys apart inside the cap, a hairline between them (`Ctrl | ⇧ | T`); the
+   Windows key is its logo at the text's size */
+.kbd-cap {
+	display: inline-flex;
+	align-items: center;
+	> svg {
+		width: 0.85em;
+		height: 0.85em;
+	}
+}
+.kbd-cap + .kbd-cap {
+	padding-left: 0.3em;
+	border-left: 1px solid var(--l3);
+}
+.kbds {
+	display: inline-flex;
+	gap: 3px;
+}
+/* chords drawn flat (Kbds::plain): menus and dense rows, where text does the rest. A sequence's chords and a PC
+   chord's keys stand a space apart (`Ctrl ⇧ T`) */
+.kbds.plain {
+	gap: 0.3em;
+	font: 400 var(--fs-chrome)/var(--lh-chrome) var(--sans);
+	letter-spacing: 0.02em;
+	color: var(--t3);
+	white-space: nowrap;
+	.kbd {
+		min-width: 0;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		font: inherit;
+		color: inherit;
+		background: none;
+	}
+	.kbd-cap + .kbd-cap {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+.kbd-then {
+	display: inline-flex;
+	align-items: center;
+	font: 500 var(--fs-cap)/1 var(--sans);
+	color: var(--t4);
+}
+/* buttons (Button: .sm, .quiet, .on, .accent; IconButton). One feel for both: the hover lands with the pointer and eases
+   out behind it, a press dips on the pointerdown frame and lets go slowly; a button its row reveals fades with the row */
+.btn,
+.icon-btn {
+	transition:
+		background 0.15s var(--ease),
+		color 0.15s var(--ease),
+		box-shadow 0.15s var(--ease),
+		opacity 0.15s var(--ease),
+		transform 0.3s var(--out);
+	&:hover {
+		transition:
+			background 0s,
+			color 0s,
+			box-shadow 0s,
+			opacity 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	&:active {
+		transform: scale(0.97);
+		transition: none;
+	}
+}
+/* a text button is a small flat chip: an ink-alpha fill (--fill-2), never a rim, a shadow or a capsule, tinted by its
+   role (.tint constructive, .bad destructive, .on pressed); the one primary action (.accent) is solid. Tiers: .sm 24px
+   (r4), regular 28px (r6), .lg 32px (the hero action). --btn-shadow stays empty so the focus ring stacks alone */
+.btn {
+	height: var(--ctl-h);
+	padding: 0 10px;
+	border-radius: var(--ctl-r);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--fs-chrome);
+	font-weight: 500;
+	color: var(--t1);
+	background: var(--fill-2);
+	--btn-shadow: 0 0 0 0 transparent;
+	box-shadow: var(--btn-shadow);
+	white-space: nowrap;
+	&:hover {
+		background: var(--fill-3);
+	}
+	&:active {
+		background: var(--fill-4);
+	}
+	&:focus-visible {
+		box-shadow:
+			0 0 0 2px var(--accent),
+			var(--btn-shadow);
+	}
+	&[hidden] {
+		display: none;
+	}
+}
+.btn {
+	&.sm {
+		height: var(--ctl-h-sm);
+		padding: 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font-size: 12px;
+		gap: 5px;
+		.ico {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	&.lg {
+		height: var(--ctl-h-lg);
+		padding: 0 14px;
+	}
+	&.quiet {
+		background: transparent;
+		--btn-shadow: 0 0 0 0 transparent;
+		color: var(--t2);
+		&:hover {
+			background: var(--fill-2);
+			color: var(--t1);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	/* role tints: constructive (.tint) and pressed (.on) in the accent, destructive (.bad) in the danger's ink */
+	&.tint,
+	&.on {
+		background: var(--accent-tint);
+		color: var(--accent-ink);
+		&:hover {
+			background: var(--accent-tint-strong);
+		}
+		&:active {
+			background: var(--accent-tint-strong);
+		}
+	}
+	&.bad {
+		background: var(--bad-tint);
+		color: var(--bad-ink);
+		&:hover {
+			background: var(--bad-tint-strong);
+		}
+		&:active {
+			background: var(--bad-tint-strong);
+		}
+	}
+	/* the one primary action: solid, white ink; it darkens (light) or lightens (dark) a step under the pointer */
+	&.accent {
+		color: #fff;
+		background: var(--accent-fill);
+		&:hover {
+			background: var(--accent-fill-hover);
+		}
+		&:active {
+			background: var(--accent-fill-press);
+		}
+		&.bad {
+			background: var(--bad-fill);
+			&:hover {
+				background: var(--bad-fill-hover);
+			}
+			&:active {
+				background: var(--bad-fill-press);
+			}
+		}
+	}
+	/* keycaps inside: bare glyphs at 70% of the button's own ink, set tight (`⌘T`), never caps of their own (a box in
+	   a box); the tooltip and hint rows still draw them as caps */
+	.kbds {
+		gap: 1px;
+		margin-left: 4px;
+	}
+	.kbd {
+		min-width: 0;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		font: 500 12px/1 var(--sans);
+		color: inherit;
+		opacity: 0.7;
+		background: none;
+		box-shadow: none;
+	}
+	.kbd-cap + .kbd-cap {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+.icon-btn {
+	width: var(--ctl-h-sm);
+	height: var(--ctl-h-sm);
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+	color: var(--t2);
+	&:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	&:active {
+		background: var(--fill-3);
+	}
+}
+/* popovers (.pop: Menu, Select, ColorPicker) and menu rows (.mi, .mi-row, .sep) */
+.pop {
+	position: fixed;
+	z-index: 95;
+	min-width: 220px;
+	padding: var(--menu-pad);
+	border-radius: 12px;
+	/* floating glass with the float shadow (heavier over a busy backdrop) */
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	box-shadow: var(--pop-shadow);
+	-aiden-backdrop-sense: auto;
+	&:-aiden-backdrop-busy {
+		box-shadow: var(--pop-shadow-busy);
+	}
+	--leave: var(--leave-pop);
+	/* the material ramps in (glassIn, motion.css) while the card grows from its anchor */
+	animation:
+		glassIn 0.22s var(--out),
+		popMove 0.22s var(--out);
+	/* grows from its top-left corner */
+	transform-origin: 0 0;
+}
+/* the plain card arrival other sheets still name (omp prefs) */
+@keyframes popIn {
+	from {
+		opacity: 0;
+		transform: scale(0.97) translateY(-3px);
+	}
+}
+@keyframes popMove {
+	from {
+		transform: scale(0.97) translateY(-3px);
+	}
+}
+/* a menu leaving after a choice (MenuHandle, menu.rs marks it inert on that frame): the chosen item's highlight goes
+   out for half a blink and comes back, then the card fades in half its entrance, a plain fade. Esc and input outside
+   it remove it at once. `body >` outranks a menu class that drops the entrance (a context menu's `animation: none`) */
+body > .pop.closing {
+	animation: popOut var(--leave-pop) var(--ease) both;
+	&.chose {
+		animation: popOut var(--leave-pop) var(--ease) 0.1s both;
+	}
+	.mi.chosen {
+		animation: miBlink 0.05s steps(1);
+	}
+}
+@keyframes popOut {
+	to {
+		opacity: 0;
+		filter: blur(2px);
+	}
+}
+@keyframes miBlink {
+	from {
+		background-color: transparent;
+	}
+}
+.pop {
+	.mi {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		width: 100%;
+		height: var(--menu-row);
+		padding: 0 9px;
+		border-radius: var(--row-r);
+		font-size: var(--fs-chrome);
+		line-height: var(--lh-chrome);
+		color: var(--t1);
+		white-space: nowrap;
+		&:hover {
+			background: var(--fill-2);
+		}
+		/* one leading slot: a check, an icon or an avatar all center in 20px, so labels share one column */
+		> .mi-ck,
+		> .mi-lead {
+			width: 20px;
+			height: 20px;
+			flex: none;
+			display: grid;
+			place-items: center;
+			margin-left: -4px;
+		}
+		> .mi-lead > :is(.ico, svg) {
+			width: 16px;
+			height: 16px;
+		}
+		> .ico,
+		> svg {
+			width: 16px;
+			height: 16px;
+			flex: none;
+			margin: 0 2px 0 -2px;
+		}
+		.sub {
+			margin-left: auto;
+			font: var(--fs-meta) var(--sans);
+			color: var(--t3);
+		}
+		/* a row's shortcut is drawn flat (Kbds::plain) in --t3, beside any note still written as text; a host's boxed
+		   caps flatten the same way */
+		> .sub {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding-left: 20px;
+			.kbd-cap + .kbd-cap {
+				padding-left: 0;
+				border-left: 0;
+			}
+			.kbd {
+				min-width: 0;
+				height: auto;
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+				font: 400 var(--fs-chrome)/var(--lh-chrome) var(--sans);
+				color: var(--t3);
+			}
+		}
+		.ico {
+			color: var(--t2);
+		}
+		/* the row under the pointer or the keys reads at full strength: its symbol and its shortcut step up a tier with
+		   the plate, as a native menu's highlighted row does (apple-craft §5). A danger or disabled row keeps its own ink */
+		&:is(:hover, .sel, .open):not(.danger, .dis) {
+			.ico {
+				color: var(--t1);
+			}
+			> .sub,
+			> .sub .kbd {
+				color: var(--t2);
+			}
+		}
+	}
+	.mi.rich {
+		height: auto;
+		min-height: 40px;
+		padding-top: 4px;
+		padding-bottom: 4px;
+	}
+	.mi-text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.mi-detail {
+		font-size: var(--fs-meta);
+		line-height: 16px;
+		color: var(--t3);
+	}
+	.mi-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: var(--menu-row);
+		padding: 0 9px;
+		font-size: var(--fs-chrome);
+		color: var(--t1);
+		.sub {
+			display: flex;
+			align-items: center;
+			margin-left: auto;
+		}
+		.ico {
+			color: var(--t3);
+		}
+		/* no label: the controls take the row */
+		&.bare {
+			height: auto;
+			padding-top: 4px;
+			padding-bottom: 4px;
+			.sub {
+				flex: 1;
+				margin-left: 0;
+			}
+		}
+	}
+	/* an 11px block, inset to the labels' column */
+	.sep {
+		height: 1px;
+		background: var(--l2);
+		margin: 5px 9px;
+	}
+}
+/* navigation (NavGroup: head, count, action, collapsing items; NavRow) */
+.nav-group {
+	display: flex;
+	flex-direction: column;
+}
+.nav-head {
+	height: 28px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 10px;
+	font-size: var(--fs-meta);
+	font-weight: 500;
+	color: var(--t3);
+	width: 100%;
+	border-radius: 6px;
+	transition: color 0.15s var(--ease);
+	&:hover {
+		color: var(--t2);
+		transition: color 0s;
+	}
+	.chev {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		transition:
+			transform 0.3s var(--out),
+			opacity 0.15s var(--ease);
+		opacity: 0.6;
+	}
+	/* a long name ends in an ellipsis so the count and action keep their place */
+	.lbl {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+}
+.nav-group {
+	&:hover .nav-head .chev {
+		opacity: 1;
+	}
+	&.collapsed .nav-head .chev {
+		transform: rotate(-90deg);
+		opacity: 1;
+	}
+}
+.nav-head {
+	.n {
+		margin-left: auto;
+		font: var(--fs-meta) var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	/* the action fades in beside the count (which keeps its place) while the group is hovered */
+	.act {
+		width: 22px;
+		height: 22px;
+		margin: 0 -6px 0 auto;
+		border-radius: 6px;
+		display: grid;
+		place-items: center;
+		color: var(--t3);
+		opacity: 0;
+		transition:
+			opacity 0.15s var(--ease),
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+		.ico {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.n,
+	.act {
+		flex: none;
+	}
+}
+.nav-head .n + .act {
+	margin-left: 4px;
+}
+.nav-group:hover .nav-head .act,
+.nav-head .act:focus-visible {
+	opacity: 1;
+}
+.nav-head .act {
+	&:hover {
+		background: var(--fill-3);
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	&:active {
+		transform: scale(0.97);
+		transition: none;
+	}
+}
+.nav-items {
+	display: grid;
+	grid-template-rows: 1fr;
+	transition: grid-template-rows 0.35s var(--out);
+	> div {
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+	}
+	.nav-group.collapsed & {
+		grid-template-rows: 0fr;
+	}
+}
+/* a row answers like a button (the tint lands with the pointer and eases out behind it) but never dips: a press deepens
+   the tint on the pointerdown frame. transform stays in the list for the icon-sized skins that do dip (a tab strip, a rail) */
+.nav-row {
+	--nav-row-h: 32px;
+	height: var(--nav-row-h);
+	width: 100%;
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 8px 0 10px;
+	border-radius: 8px;
+	color: var(--t2);
+	font-size: var(--fs-chrome);
+	line-height: var(--lh-chrome);
+	position: relative;
+	transition:
+		background-color 0.15s var(--ease),
+		color 0.15s var(--ease),
+		transform 0.3s var(--out);
+	white-space: nowrap;
+	.ico {
+		color: var(--t3);
+		transition: color 0.15s var(--ease);
+	}
+	.lbl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	&:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+		.ico {
+			color: var(--t2);
+			transition: color 0s;
+		}
+	}
+	&:active {
+		background: var(--fill-3);
+		transition: none;
+	}
+	&.on {
+		background: var(--sel-bg);
+		color: var(--t1);
+		box-shadow: var(--sel-shadow);
+		/* the card's own shadow would replace the theme's focus ring */
+		&:focus-visible {
+			box-shadow:
+				0 0 0 1px var(--accent),
+				0 0 0 4px var(--accent-border);
+		}
+	}
+	.meta {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font: var(--fs-meta) var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		flex: none;
+		&.status {
+			font: var(--fs-meta) var(--sans);
+			color: var(--t3);
+		}
+	}
+}
+/* badges (Badge) and status dots (StatusDot: .live pings, .done) */
+.badge {
+	height: 18px;
+	padding: 0 6px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	font: 500 11px/1 var(--sans);
+	color: var(--accent-ink);
+	background: var(--accent-tint);
+	box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.sdot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--t4);
+	flex: none;
+	position: relative;
+	display: inline-block;
+	&.done {
+		background: var(--ok);
+	}
+	/* it pings as it goes live, then holds: a dot left live for hours (a running command) draws nothing */
+	&.live {
+		background: var(--live);
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: 50%;
+			background: var(--live);
+			animation: dotPing 1.6s var(--ease) 3 both;
+		}
+	}
+}
+@keyframes dotPing {
+	0% {
+		transform: scale(1);
+		opacity: 0.55;
+	}
+	100% {
+		transform: scale(2.8);
+		opacity: 0;
+	}
+}
+/* a row arriving (NavRowHandle::arrive) and an icon bumping (NavRowHandle::bump) */
+.nav-row.arrive {
+	animation: rowIn 0.45s var(--out) both;
+}
+@keyframes rowIn {
+	0% {
+		height: 0;
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+	45% {
+		height: var(--nav-row-h);
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+	100% {
+		height: var(--nav-row-h);
+		opacity: 1;
+		transform: none;
+	}
+}
+.nav-row.arrive::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--accent-tint-strong), var(--accent-tint));
+	animation: rowGlow 0.9s 0.15s var(--ease) both;
+	pointer-events: none;
+}
+@keyframes rowGlow {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+.nav-row.bump .ico {
+	animation: bump 0.9s var(--out);
+}
+@keyframes bump {
+	30% {
+		transform: scale(1.25);
+		color: var(--accent-ink);
+	}
+}
+
+/* overview rails (aiden_kit::rail): the colors the painter draws the viewport and the marks in, inherited color
+   longhands kit registers (so they transition); a host restyles its rail's element (size, track, fading) and overrides
+   or transitions any of them there */
+:root {
+	-aiden-rail-thumb: var(--l2);
+	-aiden-rail-add: var(--ok);
+	-aiden-rail-del: var(--bad);
+	-aiden-rail-mod: var(--warn);
+	-aiden-rail-find: light-dark(#eab308, #facc15);
+	-aiden-rail-occur: light-dark(rgb(0 0 0 / 30%), rgb(255 255 255 / 32%));
+	-aiden-rail-mark: var(--t4);
+	-aiden-rail-lit: var(--accent);
+	-aiden-rail-hover: var(--t1);
+}
+
+/* accessibility, whatever the theme: under reduced motion (the system's, or Settings › Appearance › Reduce motion) the
+   engine drops travel itself (a transform, inset or size change lands at once, arrivals hold their resting place and
+   fade over at most 150ms); here looping motion stops: spinners, pulses and shimmers run once and rest */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-iteration-count: 1 !important;
+	}
+	.sdot.live::after {
+		animation: none;
+	}
+}
+/* a scroll container whose content passes under chrome or a floating bar: its top and bottom edges fade
+   (Scroll::fade_edges adds it) */
+.kit-scroll-fade {
+	mask-image: linear-gradient(transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}

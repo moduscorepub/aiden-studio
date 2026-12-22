@@ -1,0 +1,9 @@
+Collecting six==1.16.0
+  Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+Collecting idna
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Installing collected packages: six, idna
+
+Successfully installed idna-3.20 six-1.16.0

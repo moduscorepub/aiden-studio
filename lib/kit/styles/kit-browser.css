@@ -1,0 +1,27 @@
+/* Browser view (`.kit-web`): the retained `BrowserView` component sheet. The
+   skin stays in browser.css for every caller of the classes; this host exports
+   its tabs, toolbar, address bar and pages as `::part()` points. */
+
+:host {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+:host::part(tabs) {
+	flex: none;
+}
+
+:host::part(toolbar) {
+	flex: none;
+}
+
+:host::part(address) {
+	flex: 1;
+	min-width: 0;
+}
+
+:host::part(pages) {
+	flex: 1;
+	min-height: 0;
+}

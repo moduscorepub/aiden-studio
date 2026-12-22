@@ -1,0 +1,50 @@
+# Pen pressure: ramps from a feather touch to full force, ordinary iPad
+# writing (force/max 0.1–0.35) and pressure pulses draw visibly thin to
+# thick, and a hovering pen shows its nib (a faint dot of the ink, the
+# highlighter's chisel) where it would draw. Run with --theme both.
+size 1280 800
+seed empty
+run tool_draw
+# A feather touch to full force, and back.
+pen down 160 140 pressure 0.02
+pen move 560 140 pressure 1 steps 48
+pen up
+pen down 600 140 pressure 1
+pen move 1000 140 pressure 0.02 steps 48
+pen up
+# Ordinary writing, light to heavy: about 1.5 times as wide at the end.
+pen down 160 240 pressure 0.1
+pen move 1120 240 pressure 0.35 steps 60
+pen up
+# A wave with pressure pulses.
+pen down 160 360 pressure 0.15
+pen move 380 420 pressure 0.5 steps 20
+pen move 600 340 pressure 0.1 steps 20
+pen move 820 420 pressure 0.6 steps 20
+pen move 1040 360 pressure 0.2 steps 20
+pen up
+# Loops pressed harder on the downstrokes, like handwriting.
+pen down 160 520 pressure 0.12
+pen move 200 470 pressure 0.15 steps 8
+pen move 230 560 pressure 0.4 steps 10
+pen move 270 470 pressure 0.15 steps 10
+pen move 300 560 pressure 0.4 steps 10
+pen move 340 470 pressure 0.15 steps 10
+pen move 370 560 pressure 0.4 steps 10
+pen move 410 500 pressure 0.12 steps 8
+pen up
+# The hovering pen's nib.
+pen hover 620 520
+wait 50
+shot pressure
+# The highlighter's chisel, then the nib zoomed in a step (150%).
+run tool_highlight
+pen hover 620 520
+wait 50
+shot pressure-marker-tip
+run tool_draw
+run zoom_in
+wait 400
+pen hover 640 520
+wait 50
+shot pressure-zoomed

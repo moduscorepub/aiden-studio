@@ -1,0 +1,31 @@
+# Fingers on an iPad: a tap on the canvas sizes the chrome for touch
+# (40px tools, roomier style options) and the empty hint drops its keys.
+# The wider bars take the narrow layout sooner: an 11-inch iPad in
+# landscape is narrow, a 13-inch one wide. A mouse press brings the
+# compact chrome back.
+size 1366 1024
+touch down 1 600 300
+touch up 1 600 300
+wait 300
+shot touch-empty
+run tool_rect
+wait 300
+shot touch-style
+size 1180 820
+wait 300
+shot touch-11in
+# A finger on the Style button (the narrow tool bar's tenth button).
+touch down 2 764 776
+touch up 2 764 776
+wait 300
+shot touch-11in-style
+key Escape
+size 390 844
+run tool_draw
+wait 300
+shot touch-phone
+size 1180 820
+run tool_select
+click 600 300
+wait 300
+shot touch-mouse-again

@@ -1,0 +1,17 @@
+<sf-col gap="sm">
+<sf-tool name="bash" title="Deploy" target="kubectl apply -f k8s/web.yaml" targetKind="command" :badges='[{"text":"prod","tone":"info"}]' status="pending"></sf-tool>
+<sf-tool name="bash" title="Build" target="cargo build --release 2>&amp;1 | tee build.log" targetKind="command" status="running" :age="4200">
+<sf-ansi>
+   Compiling aiden-css v0.1.0
+   Compiling aiden-ui v0.1.0
+   Compiling aiden-surface v0.1.0
+</sf-ansi>
+</sf-tool>
+<sf-tool name="edit" title="Edit" target="src/deploy/plan.rs:13-36" targetKind="path" :meta='["+8 −1"]' status="done" :took="640"></sf-tool>
+<sf-tool name="bash" title="Test" target="cargo test -p deploy" targetKind="command" status="error" :exit="101" :took="3100" note="2 failed">
+<sf-ansi>
+test plan::rollback ... \e[31mFAILED\e[0m
+test plan::canary ... \e[31mFAILED\e[0m
+</sf-ansi>
+</sf-tool>
+</sf-col>

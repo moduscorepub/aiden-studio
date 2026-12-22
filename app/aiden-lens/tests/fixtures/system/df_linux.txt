@@ -1,0 +1,7 @@
+Filesystem      Size  Used Avail Use% Mounted on
+udev            7.8G     0  7.8G   0% /dev
+tmpfs           1.6G  2.1M  1.6G   1% /run
+/dev/nvme0n1p2  468G  401G   44G  91% /
+tmpfs           7.8G  124M  7.7G   2% /dev/shm
+/dev/nvme0n1p1  511M  6.1M  505M   2% /boot/efi
+/dev/sdb1       1.8T  1.5T  290G  84% /mnt/My Backups

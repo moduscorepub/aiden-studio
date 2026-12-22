@@ -1,0 +1,5910 @@
+/* omp panels: usage, context, agent hub preview, plan
+   review, ask, login, hotkeys, session info, jobs, stats, and the `chart`
+   kind. Role styles over the kinds' own look; unknown roles fall back.
+   Tokens: the theme's omp tokens through --omp-*, Aiden's --t* / --l* for text and
+   hairlines, kit --ink-pen/--grad/--warn with fallbacks. */
+
+/* ---------- sheets: every panel overlay is a glass sheet on the ⌘K palette's anatomy (kit
+   palette.css, omp-pickers.css): a dim, blurred backdrop; the head over a hairline; a Geist body
+   (mono where the content is a machine string); the action row that ends the body as its footer,
+   full-bleed under a hairline and pinned while the body scrolls. A chat style retunes the card's
+   corner (--ov-r), the pinned footer's blur of what scrolls under it (--ov-frost, a plain scroll-edge
+   blur; the footer itself paints nothing unless the style paints it) and the body's insets
+   (--ov-x sides, --ov-start a different left, --ov-y top, --ov-end bottom)
+   instead of restating the rules. */
+@scope (.sf-region, .sf-overlay) {
+	.sf-overlay[data-role^='omp.overlay.'] {
+		--ov-r: 16px;
+		--ov-x: 18px;
+		--ov-y: 16px;
+		--ov-end: 16px;
+		--ov-frost: blur(24px);
+		.sf-ov-card {
+			border-radius: var(--ov-r);
+			font: 13px/1.4 var(--sans);
+			letter-spacing: -0.003em;
+		}
+		.sf-ov-head {
+			min-height: 52px;
+			padding: 0 var(--ov-x) 0 var(--ov-start, var(--ov-x));
+			font: 550 14px/1.3 var(--sans);
+			letter-spacing: -0.012em;
+		}
+		/* the bottom inset is the root col's padding, not the body's: the footer's negative margin
+		   cancels it inside the col, so the body's scroll height ends at the footer (a body padding
+		   would still count below the footer's margin and scroll it off the card's edge) */
+		.sf-ov-body {
+			gap: 16px;
+			padding: var(--ov-y) var(--ov-x) 0 var(--ov-start, var(--ov-x));
+			> .sf-col:last-child {
+				padding-bottom: var(--ov-end);
+			}
+			> :not(.sf-col):last-child {
+				margin-bottom: var(--ov-end);
+			}
+		}
+		/* lists: the palette's rows (the theme's palette.css .ck-item), roomy and rounded, the selection a
+		   neutral fill with the brand-gradient edge (list.css draws it); the ask's option rows keep their
+		   own gutter for the radio (`omp.ask.options` below) */
+		.sf-list:not(.virtual) {
+			--sf-row: 32px;
+		}
+		.sf-ov-card .sf-list:where(:not([data-role='omp.ask.options'])) .sf-item {
+			gap: 10px;
+			padding: 0 10px;
+			border-radius: 8px;
+		}
+		.sf-ov-card .sf-list .sf-item.sel {
+			background-color: var(--fill-2);
+		}
+		.sf-ov-card .sf-list .sf-item.sel::after {
+			display: block;
+			top: 9px;
+			bottom: 9px;
+		}
+		/* Plan Contents: the selected row is a lifted card, as in kit .nav-row.on. */
+		.sf-ov-card .sf-list[data-role='omp.plan.toc'] .sf-item {
+			border-radius: var(--ctl-r);
+			&.sel {
+				color: var(--t1);
+				background-color: var(--sel-bg);
+				box-shadow: var(--sel-shadow);
+			}
+			&.sel::after {
+				display: none;
+			}
+		}
+		/* code keeps the pane's mono, a step under the Geist around it */
+		.sf-t-code {
+			font: 13px var(--tv-font, var(--mono));
+		}
+		.sf-ov-body > .sf-col > .sf-row[data-role='omp.actions']:last-child {
+			position: sticky;
+			bottom: 0;
+			margin: 4px calc(0px - var(--ov-x)) calc(0px - var(--ov-end))
+				calc(0px - var(--ov-start, var(--ov-x)));
+			padding: 9px 12px;
+			border-radius: 0 0 var(--ov-r) var(--ov-r);
+			/* a scroll edge over the card's own glass, never a second glass */
+			background: transparent;
+			backdrop-filter: var(--ov-frost);
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	/* a sheet's button says what it does; its key is in its tooltip (`Close  esc`), not repeated on
+	   it. Sheets: panel overlays, dock sheets (extension input and editor, btw), the ask (docked or
+	   inline) and the prefs editor card. A bare keycap button (no label) keeps its key. Every `omp.btn` rule
+	   matches both omp's `button` nodes and the rows older omp builds send. */
+	:is(
+			.sf-overlay[data-role^='omp.overlay.'],
+			.sf-col[data-role^='omp.overlay.'],
+			.sf-col[data-role^='omp.editor.ask'],
+			.sf-col[data-role='omp.approval'],
+			.sf-col[data-role='omp.ask.card']
+		)
+		:is(.sf-row, .sf-button)[data-role='omp.btn']
+		> :is(.sf-text, .sf-btn-label)
+		+ .sf-kbd,
+	.sf-prefs
+		.pf-editor
+		> .sf-col
+		:is(.sf-row, .sf-button)[data-role='omp.btn']
+		> :is(.sf-text, .sf-btn-label)
+		+ .sf-kbd {
+		display: none;
+	}
+	/* the ask's tabs and countdown belong on the head line: they sit flush under it */
+	.sf-row[data-role='omp.ask.head'] {
+		gap: 6px;
+		margin-top: -6px;
+		justify-content: space-between;
+	}
+	.sf-overlay.sz-lg[data-role^='omp.overlay.'] .sf-ov-card {
+		width: min(960px, 100%);
+	}
+	.sf-overlay.sz-md[data-role^='omp.overlay.'] .sf-ov-card {
+		width: min(560px, 100%);
+	}
+	/* acpchat's alert (`omp.overlay.alert`: the one-time "Open Claude Code in Aiden?") is drawn like
+	   Aiden's own alerts (kit dialog.css `.mdl-alert`): a narrow card, the icon on an accent tile over
+	   the title and the copy, centered; the primary action a full-width capsule over the plain one,
+	   their keys left to the tooltips. A phone keeps its bottom sheet. */
+	.sf-overlay[data-role='omp.overlay.alert']:not(.ph) {
+		--ov-r: 32px;
+		.sf-ov-card {
+			width: 280px;
+			padding: 24px 16px 12px;
+			text-align: center;
+		}
+		.sf-ov-head {
+			flex-direction: column;
+			gap: 14px;
+			min-height: 0;
+			padding: 0 8px;
+			overflow: visible;
+			white-space: normal;
+			font-size: 15px;
+			box-shadow: none;
+		}
+		.sf-ov-ic {
+			width: 52px;
+			height: 52px;
+			border-radius: 16px;
+			color: #fff;
+			background: linear-gradient(180deg, var(--accent-fill-hover), var(--accent-fill));
+			box-shadow:
+				inset 0 1px 0 rgba(255, 255, 255, 0.3),
+				0 6px 14px -4px rgb(0 0 0/24%);
+			:is(.ico, svg) {
+				width: 26px;
+				height: 26px;
+			}
+		}
+		.sf-ov-title {
+			overflow: visible;
+			text-wrap: balance;
+		}
+		:is(.sf-ov-meta, .sf-ov-end):empty {
+			display: none;
+		}
+		.sf-ov-body {
+			gap: 6px;
+			padding: 6px 8px 0;
+			overflow: visible;
+			> :last-child {
+				margin-bottom: 0;
+			}
+		}
+		.sf-ov-foot {
+			padding: 20px 0 0;
+			background: none;
+			backdrop-filter: none;
+			box-shadow: none;
+			> .sf-col {
+				gap: 4px;
+			}
+			.sf-button {
+				align-self: stretch;
+				height: 32px;
+				border-radius: var(--ctl-r);
+				> .sf-kbd {
+					display: none;
+				}
+			}
+		}
+	}
+
+	/* omp's interactive console: a black terminal (`.tv-night`) floating at the pane's top over the live
+	   transcript, as wide as its grid and as tall as its output. One title line, no rule under it: the
+	   whole card is the terminal */
+	.sf-overlay[data-role='omp.overlay.console'] {
+		--ov-x: 14px;
+		--ov-y: 4px;
+		--ov-end: 14px;
+		&.modal .sf-ov-card.tv-night {
+			--t1: var(--glass-t1);
+			--t2: var(--glass-t2);
+			--t3: var(--glass-t3);
+			--t4: var(--glass-t4);
+			background: var(--tv-bg);
+			backdrop-filter: none;
+			box-shadow:
+				inset 0 0 0 1px var(--l2),
+				var(--modal-shadow);
+		}
+		&.at-top:not(.ph) {
+			--ov-r: 12px;
+			padding-top: 12px;
+			.sf-ov-card.tv-night {
+				width: auto;
+				border-radius: var(--ov-r);
+			}
+		}
+		.sf-row[data-role='omp.console.head'] {
+			min-height: 32px;
+			/* the buttons' glyphs, not their hit boxes, end on the screen's edge */
+			margin-right: calc(0px - var(--ov-x) / 2);
+		}
+		.sf-text[data-role='omp.console.command'] {
+			font: 12px var(--tv-font, var(--mono));
+			color: var(--t2);
+		}
+		.sf-button[data-role='omp.btn'] {
+			color: var(--t3);
+			background: transparent;
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			&[data-variant='danger']:hover {
+				color: var(--bad-ink);
+				background: var(--bad-tint);
+			}
+		}
+	}
+
+	/* inline dock panels (btw, omfg, cleanse): the same glass sheet without the overlay wrapper */
+	.sf-col[data-role^='omp.overlay.'] {
+		position: relative;
+		gap: 12px;
+		margin: 0 0 8px;
+		padding: 14px 20px 16px;
+		border-radius: 14px;
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+	}
+	[data-role='omp.sheet.head'] {
+		gap: 8px;
+		font: 550 14px/1.3 var(--sans);
+		color: var(--t1);
+	}
+	/* panel cards (omp's `overlayCard`: prompts and pickers as one card, e.g. the ask's custom
+	   answer in the dock): no role icon, so the body lines up with the head, titled like a sheet */
+	.sf-card[data-role^='omp.overlay.'] {
+		> .sf-card-head .sf-head {
+			font: 550 14px/1.3 var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+		}
+		> .sf-card-body {
+			gap: 10px;
+			padding: 2px 12px 12px;
+		}
+	}
+	/* codex reset fireworks: a one-shot confetti burst from the pane's top edge */
+	.sf-overlay[data-role='omp.overlay.fireworks']::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 220px;
+		pointer-events: none;
+		color: var(--accent-ink);
+		-aiden-particles: particles(confetti, 37, 32, 1400ms, 90);
+		-aiden-time: 0s;
+		animation: omp-confetti 1.4s linear both;
+	}
+}
+@keyframes omp-confetti {
+	from {
+		-aiden-time: 0s;
+	}
+	to {
+		-aiden-time: 1.4s;
+	}
+}
+/* a dock dialog rising out of the composer under it (`omp.dock.dialog`); its fade is the layout
+   transition's */
+@keyframes omp-dock-dialog-rise {
+	from {
+		transform: translateY(10px) scale(0.97);
+	}
+	to {
+		transform: none;
+	}
+}
+@keyframes omp-dock-dialog-sink {
+	to {
+		transform: translateY(10px) scale(0.97);
+	}
+}
+
+/* error banner: an error-tinted strip in the dock with its Details action */
+@scope (.sf-region, .sf-overlay) {
+	.sf-row[data-role='omp.errorBanner'] {
+		gap: 10px;
+		margin: 0 0 8px;
+		padding: 8px 10px 8px 14px;
+		border-radius: 10px;
+		color: var(--t1);
+		background: var(--bad-tint);
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+		> .sf-text:first-child {
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+	}
+
+	/* ---------- buttons and action bars */
+	/* a button's glyph (layout.rs): shown only where the button reads as its glyph */
+	.sf-row[data-role='omp.btn'] > .sf-btn-ic {
+		display: none;
+	}
+	.sf-row[data-role='omp.actions'] {
+		gap: 6px;
+		padding-top: 4px;
+		flex-wrap: wrap;
+	}
+	:is(.sf-row, .sf-button)[data-role='omp.btn'] {
+		flex: none;
+		gap: 6px;
+		height: 28px;
+		padding: 0 10px;
+		border-radius: var(--ctl-r);
+		user-select: none;
+		-webkit-user-select: none;
+		font: 500 13px/1 var(--sans);
+		letter-spacing: inherit;
+		color: var(--t1);
+		background: var(--fill-2);
+		box-shadow: none;
+		/* the tint lands with the pointer and eases out behind it; the press dips on the pointer's frame
+		   and lets go slowly. The picker footer's buttons (omp-pickers.css .pk-btn) keep the same times */
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			filter 0.15s var(--ease),
+			transform 0.3s var(--out);
+		&:hover {
+			background: var(--fill-3);
+			transition:
+				background-color 0s,
+				color 0s,
+				filter 0s,
+				transform 0.3s var(--out);
+		}
+		&:active {
+			background: var(--fill-4);
+			transform: scale(0.97);
+			transition: transform 0.1s var(--out);
+		}
+		/* keyboard focus: a 1px accent line, no halo */
+		&:focus-visible {
+			outline: none;
+			box-shadow: 0 0 0 1px var(--accent) !important;
+		}
+		&[data-tone='accent'] {
+			color: #fff;
+			background: var(--accent-fill);
+			&:hover {
+				background: var(--accent-fill-hover);
+			}
+			&:active {
+				background: var(--accent-fill-press);
+			}
+		}
+		&[data-tone='error'] {
+			color: var(--bad-ink);
+			background: var(--bad-tint);
+			&:hover {
+				color: var(--bad-ink);
+				background: var(--bad-tint-strong);
+			}
+			&:active {
+				background: var(--bad-tint-strong);
+			}
+		}
+		.sf-text {
+			white-space: pre;
+		}
+	}
+	/* a `button` node's label is never cut short with an ellipsis, as a row's text isn't; quiet text
+	   buttons (omp-apps.css) too */
+	.sf-button:is([data-role='omp.btn'], [data-role='omp.app.qbtn']) > .sf-btn-label {
+		overflow: visible;
+	}
+
+	/* ---------- chart kind */
+	.sf-chart {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-width: 0;
+		--chart-c: var(--accent);
+		/* the colors further series take (line, area, donut) when they name no token: turns of
+		   the first series' hue a sixth of the wheel apart (triad first), so they never repeat
+		   it or each other whatever the theme's status colors are (titanium's live and warn are
+		   both orange) */
+		--chart-2: oklch(from var(--chart-c) l max(c, 0.11) calc(h + 120));
+		--chart-3: oklch(from var(--chart-c) l max(c, 0.11) calc(h + 240));
+		--chart-4: oklch(from var(--chart-c) l max(c, 0.11) calc(h + 60));
+		--chart-5: oklch(from var(--chart-c) l max(c, 0.11) calc(h + 180));
+		--chart-6: oklch(from var(--chart-c) l max(c, 0.11) calc(h + 300));
+		/* past six: hues turned from the theme's own colors, so each stays apart in both themes */
+		--chart-7: var(--data-5);
+		--chart-8: var(--data-6);
+		--chart-9: var(--data-8);
+		--chart-10: var(--data-9);
+		--cell: 11px;
+		--gap: 3px;
+		/* a heatmap's day-label column */
+		--rls: 19px;
+		/* a line or area plot's height, a donut's diameter */
+		--ph: 112px;
+		--ring: 112px;
+		&[data-size='sm'] {
+			--cell: 8px;
+			--gap: 2px;
+			--ph: 60px;
+			--ring: 76px;
+		}
+		&[data-size='lg'] {
+			--cell: 13px;
+			--ph: 176px;
+			--ring: 152px;
+		}
+		.hm {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			max-width: 100%;
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
+		.mls {
+			position: relative;
+			flex: none;
+			height: 14px;
+			margin-left: calc(var(--rls) + var(--gap));
+		}
+		.ml {
+			position: absolute;
+			top: 0;
+			left: calc(var(--at) * (var(--cell) + var(--gap)));
+			font: 11px/14px var(--sans);
+			color: var(--t4);
+			white-space: nowrap;
+		}
+		.grid {
+			display: flex;
+			flex-direction: row;
+			gap: var(--gap);
+		}
+		.rls,
+		.wk {
+			display: flex;
+			flex-direction: column;
+			flex: none;
+			gap: var(--gap);
+		}
+		.rls {
+			width: var(--rls);
+		}
+		.rl {
+			height: var(--cell);
+			font: 10px/var(--cell) var(--sans);
+			color: var(--t4);
+			white-space: nowrap;
+		}
+		.wk {
+			animation: omp-cell 0.4s var(--out) both;
+			animation-delay: calc(var(--x) * 8ms);
+		}
+		.c {
+			flex: none;
+			width: var(--cell);
+			height: var(--cell);
+			border-radius: 3px;
+			background: color-mix(in srgb, var(--chart-c) var(--p), transparent);
+			&:hover {
+				box-shadow: 0 0 0 1.5px var(--t2);
+			}
+			&[data-l='0'] {
+				background: var(--fill-2);
+				--p: 0%;
+			}
+			&[data-l='n'] {
+				background: transparent;
+				--p: 0%;
+			}
+			&[data-l='1'] {
+				--p: 20%;
+			}
+			&[data-l='2'] {
+				--p: 40%;
+			}
+			&[data-l='3'] {
+				--p: 65%;
+			}
+			&[data-l='4'] {
+				--p: 100%;
+			}
+		}
+		.bars {
+			position: relative;
+			display: flex;
+			align-items: flex-end;
+			gap: 3px;
+			height: calc(var(--sf-lh) * 4);
+		}
+		&[data-size='sm'] .bars {
+			height: calc(var(--sf-lh) * 2);
+		}
+		&[data-size='lg'] .bars {
+			height: calc(var(--sf-lh) * 8);
+		}
+		.b {
+			flex: 1 1 0;
+			min-width: 2px;
+			max-width: 24px;
+			height: calc(var(--v) * 100%);
+			min-height: 1px;
+			border-radius: 3px 3px 1px 1px;
+			background: var(--chart-c);
+			transform-origin: bottom;
+			animation: omp-bar 0.6s var(--out) both;
+			animation-delay: calc(min(var(--x), 24) * 20ms);
+			/* a live series' kept bars ease to their new height */
+			transition: height 0.3s var(--out);
+		}
+		&[data-kind='spark'] .bars {
+			gap: 1px;
+			height: var(--sf-lh);
+		}
+		&[data-kind='spark'] .b {
+			max-width: 4px;
+			border-radius: 1px;
+			opacity: 0.85;
+		}
+		/* a bar in its own tone (a failing run, a slow model) */
+		.b[data-tone] {
+			background: var(--tc);
+		}
+		/* a reference line across (a target): dashed in quiet ink or its tone, a few px tall so the
+		   pointer finds it for its tooltip, centered on its value */
+		.mk {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: calc(var(--v) * 100%);
+			height: 7px;
+			margin-bottom: -3px;
+			--mk-c: var(--t3);
+			&[data-tone] {
+				--mk-c: var(--tc);
+			}
+			&::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 3px;
+				border-top: 1px dashed var(--mk-c);
+				opacity: 0.9;
+			}
+			&:hover::before {
+				border-top-width: 2px;
+				top: 2.5px;
+				opacity: 1;
+			}
+		}
+		.sum {
+			font: 12px/1.3 var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+		.off {
+			display: none;
+		}
+
+		/* line and area: legend chips (several series), the plot over faint gridlines, x labels under
+		   it, the last value beside it; each series' parts carry its color in --sc */
+		.lg {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.lgi {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			height: 22px;
+			padding: 0 10px 0 8px;
+			border-radius: 999px;
+			background: rgb(from var(--sc) r g b / 12%);
+			font: 12px/22px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t1);
+			white-space: nowrap;
+			animation: sf-chart-fade 0.32s var(--out) backwards;
+		}
+		.dot {
+			flex: none;
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: var(--sc);
+		}
+		.ln {
+			display: flex;
+			align-items: stretch;
+			gap: 12px;
+			min-width: 0;
+		}
+		.pc {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			flex: 1 1 auto;
+			min-width: 96px;
+		}
+		.plot {
+			position: relative;
+			height: var(--ph);
+		}
+		.gl,
+		.ov {
+			position: absolute;
+			inset: 0;
+		}
+		.gl {
+			pointer-events: none;
+		}
+		/* One full-height hover target per category. A stack shares one slot. */
+		.plot > .bars {
+			position: absolute;
+			inset: 0;
+			height: auto;
+			gap: 0;
+		}
+		.band {
+			flex: 1 1 0;
+			min-width: 0;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			gap: 2px;
+			box-sizing: border-box;
+			padding-inline: 4px;
+			transform-origin: bottom;
+			animation: omp-bar 0.6s var(--out) both;
+			animation-delay: calc(min(var(--x, 0), 24) * 20ms);
+			&:hover {
+				background: var(--fill-2);
+			}
+		}
+		.band > .slot {
+			position: relative;
+			flex: 1 1 0;
+			min-width: 0;
+			max-width: 24px;
+			pointer-events: none;
+		}
+		.slot > .b {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: calc(var(--base) * 100%);
+			min-width: 0;
+			min-height: 0;
+			border-radius: 0;
+			animation: none;
+			transition:
+				height 0.3s var(--out),
+				bottom 0.3s var(--out);
+			&:not([data-tone]) {
+				background: var(--sc);
+			}
+			/* not `.cap`: that is the donut's caption */
+			&.top {
+				border-radius: 3px 3px 0 0;
+			}
+		}
+		/* every y label in one grid cell, so the column is as wide as the widest; each moves down to
+		   its tick by the plot's height as drawn (`--plot-h`, chart.rs's fit), else as sized (`--ph`), so a
+		   host may let the plot flex (the picker's aside card) */
+		.ya {
+			flex: none;
+			display: grid;
+			grid-template-columns: auto;
+			grid-template-rows: auto;
+			> * {
+				grid-row: 1;
+				grid-column: 1;
+				justify-self: end;
+				align-self: start;
+			}
+		}
+		.y,
+		.yn,
+		.xn {
+			font: 11px/14px var(--sans);
+			color: var(--t3);
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+		}
+		.y {
+			translate: 0 calc((1 - var(--v)) * var(--plot-h, var(--ph)) - 7px);
+		}
+		.g {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: calc(var(--g) * 100%);
+			border-top: 1px dashed var(--l2);
+			&:first-child {
+				border-top: 1px solid var(--l3);
+			}
+		}
+		.sv {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			pointer-events: none;
+		}
+		.st {
+			fill: none;
+			stroke: var(--sc);
+			stroke-width: 1.75;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			/* drawn on from the left, series after series */
+			animation: sf-chart-draw 0.9s var(--out) backwards;
+			animation-delay: calc(var(--i) * 90ms);
+		}
+		&[data-size='sm'] .st {
+			stroke-width: 1.5;
+		}
+		&[data-size='lg'] .st {
+			stroke-width: 2;
+		}
+		.fa {
+			animation: sf-chart-fade 0.6s var(--out) backwards;
+			animation-delay: calc(0.25s + var(--i) * 90ms);
+		}
+		/* a line's soft area, an area's fuller fill: the series color fading to the baseline */
+		.s0 {
+			stop-color: var(--sc);
+			stop-opacity: 0.18;
+		}
+		.s1 {
+			stop-color: var(--sc);
+			stop-opacity: 0;
+		}
+		&[data-kind='area'] {
+			.s0 {
+				stop-opacity: 0.36;
+			}
+			.s1 {
+				stop-opacity: 0.05;
+			}
+		}
+		/* each series' last point */
+		.end {
+			position: absolute;
+			left: calc(var(--x) * 100%);
+			bottom: calc(var(--v) * 100%);
+			width: 7px;
+			height: 7px;
+			translate: -50% 50%;
+			border-radius: 50%;
+			background: var(--sc);
+			box-shadow: 0 0 0 3px rgb(from var(--sc) r g b / 22%);
+			pointer-events: none;
+			animation: sf-chart-pop 0.36s var(--out) backwards;
+			animation-delay: calc(0.6s + var(--i) * 90ms);
+			&.off {
+				display: none;
+			}
+		}
+		/* a hover band per point: a hairline down the plot and a dot on every series, the values in
+		   its tooltip */
+		.col {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc(var(--x0) * 100%);
+			width: calc((var(--x1) - var(--x0)) * 100%);
+			&:hover {
+				.vl,
+				.pd {
+					opacity: 1;
+				}
+				.pd {
+					scale: 1;
+				}
+			}
+		}
+		.vl {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc(var(--px) * 100%);
+			border-left: 1px solid var(--l3);
+			opacity: 0;
+			transition: opacity 0.12s var(--ease);
+		}
+		.pd {
+			position: absolute;
+			left: calc(var(--px) * 100%);
+			bottom: calc(var(--v) * 100%);
+			width: 8px;
+			height: 8px;
+			translate: -50% 50%;
+			border-radius: 50%;
+			background: var(--sc);
+			box-shadow: 0 0 0 3px rgb(from var(--sc) r g b / 24%);
+			opacity: 0;
+			scale: 0.5;
+			transition:
+				opacity 0.12s var(--ease),
+				scale 0.18s var(--out);
+		}
+		.xl {
+			position: relative;
+			height: 14px;
+		}
+		.x {
+			position: absolute;
+			top: 0;
+			left: calc(var(--x) * 100%);
+			translate: -50% 0;
+			font: 11px/14px var(--sans);
+			color: var(--t3);
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+			&.s {
+				translate: 0 0;
+			}
+			&.e {
+				translate: -100% 0;
+			}
+		}
+		/* the last value, level with its dot (the x labels' row below keeps it in the plot's height) */
+		.sd {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+		}
+		.lv {
+			--lv-at: clamp(0px, calc(var(--v) * var(--ph) - 9px), calc(var(--ph) - 18px));
+			margin-bottom: calc(20px + var(--lv-at));
+			font: 500 12px/18px var(--sans);
+			color: var(--t1);
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+			animation: sf-chart-fade 0.36s var(--out) backwards;
+			animation-delay: 0.6s;
+			&.nx {
+				margin-bottom: var(--lv-at);
+			}
+		}
+
+		/* donut: the ring with the total in its middle and the caption under it, a legend list with
+		   values beside it, level with the ring's top so a long legend doesn't strand the ring */
+		.dn {
+			display: flex;
+			align-items: flex-start;
+			gap: 20px;
+			min-width: 0;
+		}
+		.fig {
+			flex: none;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+		}
+		.ring {
+			position: relative;
+			flex: none;
+			width: var(--ring);
+			height: var(--ring);
+		}
+		.dv {
+			display: block;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			animation: sf-chart-spin 0.7s var(--out) backwards;
+		}
+		.tr {
+			fill: none;
+			stroke: var(--l1);
+		}
+		.sg {
+			fill: none;
+			stroke: var(--sc);
+			transition: stroke-width 0.16s var(--ease);
+			animation: sf-chart-fade 0.5s var(--out) backwards;
+			animation-delay: calc(var(--i) * 60ms);
+			&:hover {
+				stroke-width: 15;
+			}
+			&.off {
+				display: none;
+			}
+		}
+		&[data-size='sm'] .sg:hover {
+			stroke-width: 17;
+		}
+		&[data-size='lg'] .sg:hover {
+			stroke-width: 13;
+		}
+		.dv.rd .sg {
+			stroke-linecap: round;
+		}
+		/* the hole: the ring's inner edge sits about 17% in; the total keeps clear of it */
+		.ctr {
+			position: absolute;
+			inset: 0 19%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			pointer-events: none;
+		}
+		.tot {
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 600 18px/22px var(--sans);
+			letter-spacing: -0.02em;
+			color: var(--t1);
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+		}
+		.cap {
+			max-width: calc(var(--ring) + 24px);
+			font: 12px/16px var(--sans);
+			color: var(--t3);
+			text-align: center;
+			text-wrap: balance;
+			&.off {
+				display: none;
+			}
+		}
+		&[data-size='sm'] {
+			.tot {
+				font-size: 12px;
+				line-height: 16px;
+				letter-spacing: -0.02em;
+			}
+			.cap {
+				font-size: 12px;
+				line-height: 14px;
+			}
+			.lr {
+				height: 22px;
+				.t {
+					font-size: 13px;
+				}
+				.v {
+					font-size: 12px;
+				}
+			}
+		}
+		&[data-size='lg'] {
+			.tot {
+				font-size: 24px;
+				line-height: 28px;
+			}
+			.cap {
+				font-size: 13px;
+				line-height: 16px;
+			}
+		}
+		.leg {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			flex: 1 1 auto;
+			min-width: 120px;
+			max-width: 260px;
+		}
+		.lr {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			height: 26px;
+			margin: 0 -8px;
+			padding: 0 8px;
+			border-radius: var(--r-chip);
+			transition: background 0.12s var(--ease);
+			animation: sf-chart-fade 0.32s var(--out) backwards;
+			animation-delay: calc(120ms + var(--i) * 50ms);
+			&:hover {
+				background: var(--fill-2);
+			}
+			.dot {
+				width: 8px;
+				height: 8px;
+			}
+			.t {
+				flex: 1 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font-size: 13px;
+				color: var(--t1);
+			}
+			.v {
+				font: 12px/16px var(--sans);
+				color: var(--t2);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+	}
+	/* scatter: the y labels' column beside the plot, dots over faint gridlines at the ticks, the frontier
+	   line through the points none beats, labels beside the frontier's, tagged and selected dots (placed
+	   and thinned by the renderer in --lx/--ly px); each dot carries its group's color in --sc, its
+	   radius in --r px */
+	.sf-chart[data-kind='scatter'] {
+		.sc {
+			display: flex;
+			align-items: stretch;
+			gap: 8px;
+			min-width: 0;
+			/* room above the top dots' tags */
+			padding-top: 4px;
+		}
+		.yn,
+		.xn {
+			color: var(--t4);
+		}
+		.xn {
+			position: absolute;
+			top: 0;
+			right: 0;
+		}
+		.plot {
+			border-left: 1px solid var(--l3);
+			border-bottom: 1px solid var(--l3);
+		}
+		.gy {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: calc(var(--v) * 100%);
+			border-top: 1px dashed var(--l2);
+		}
+		.gx {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc(var(--x) * 100%);
+			border-left: 1px dashed var(--l2);
+		}
+		.fl {
+			fill: none;
+			stroke: var(--t3);
+			stroke-width: 1.25;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			animation: sf-chart-draw 0.9s var(--out) backwards;
+			animation-delay: 0.2s;
+		}
+		.pt {
+			position: absolute;
+			left: calc(var(--x) * 100%);
+			bottom: calc(var(--v) * 100%);
+			width: calc(var(--r) * 2px);
+			height: calc(var(--r) * 2px);
+			translate: -50% 50%;
+			border-radius: 50%;
+			background: var(--sc);
+			transition:
+				opacity 0.16s var(--ease),
+				scale 0.16s var(--out);
+			animation: sf-chart-pop 0.36s var(--out) backwards;
+			animation-delay: calc(min(var(--i), 40) * 10ms);
+			/* a few px of reach around the smallest dots for the pointer */
+			&::before {
+				content: '';
+				position: absolute;
+				inset: -4px;
+				border-radius: 50%;
+			}
+			&[data-item] {
+				cursor: pointer;
+			}
+			&.dim {
+				opacity: 0.3;
+			}
+			&.fr {
+				z-index: 1;
+				box-shadow: 0 0 0 1.5px rgb(from var(--sc) r g b / 25%);
+			}
+			&.sel {
+				z-index: 2;
+				opacity: 1;
+				box-shadow:
+					0 0 0 2px rgb(from var(--sc) r g b / 30%),
+					0 0 0 3.5px var(--t1);
+			}
+			&:hover {
+				z-index: 3;
+				opacity: 1;
+				scale: 1.3;
+			}
+		}
+		/* the dots' order stays among the dots: every label paints over them */
+		.ov {
+			z-index: 0;
+		}
+		.lb {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+		}
+		.pl {
+			position: absolute;
+			left: calc(var(--lx) * 1px);
+			top: calc(var(--ly) * 1px);
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			white-space: nowrap;
+			animation: sf-chart-fade 0.32s var(--out) backwards;
+			animation-delay: 0.3s;
+			&.lf {
+				align-items: flex-end;
+			}
+		}
+		/* over the frontier line and the dimmed dots, a host's backdrop color (`--chart-halo`) keeps the
+		   text legible */
+		.tg,
+		.lt {
+			padding: 0 2px;
+			border-radius: 3px;
+			background: var(--chart-halo, transparent);
+		}
+		.tg {
+			font: 600 10px/12px var(--sans);
+			letter-spacing: 0.02em;
+			color: var(--tc, var(--t3));
+		}
+		.lt {
+			font: 11px/14px var(--sans);
+			color: var(--t2);
+		}
+		.pl.sel .lt {
+			font-weight: 500;
+			color: var(--t1);
+		}
+		/* the groups: quiet dots and names under the plot */
+		.lg {
+			gap: 4px 12px;
+		}
+		.lgi {
+			height: 16px;
+			padding: 0;
+			gap: 5px;
+			background: none;
+			font: 11px/16px var(--sans);
+			color: var(--t2);
+			animation: none;
+			.dot {
+				width: 6px;
+				height: 6px;
+			}
+		}
+		/* last, over the display each part sets */
+		.off {
+			display: none;
+		}
+		.hid {
+			visibility: hidden;
+		}
+	}
+}
+@keyframes sf-chart-draw {
+	from {
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes sf-chart-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes sf-chart-pop {
+	from {
+		opacity: 0;
+		scale: 0;
+	}
+}
+
+@keyframes sf-chart-spin {
+	from {
+		opacity: 0;
+		transform: rotate(-80deg) scale(0.9);
+	}
+}
+
+/* the HUD jobs segment's mini chart: 2px columns 1px apart (16 of them: 47px), as wide as its
+   columns so none spill past the pill's round end, no summary line */
+@scope (.sf-region, .sf-overlay) {
+	.sf-chart[data-role='omp.hud.spark'] {
+		flex: none;
+		width: auto;
+		gap: 0;
+		.bars {
+			height: 12px;
+			gap: 1px;
+		}
+		.b {
+			flex: 0 0 2px;
+			min-width: 2px;
+			max-width: 2px;
+			border-radius: 1px 1px 0 0;
+		}
+		.sum {
+			display: none;
+		}
+	}
+
+	/* ---------- job widgets (omp's wait card, the HUD hover card, the jobs sheet): a head line (title,
+	   stage, headline figure), then blocks: a column chart with its latest value and target labels at
+	   its side, labelled meters per key, a stat line, wrapping status badges */
+	.sf-col[data-role='omp.job.widget'] {
+		min-width: 0;
+		font-size: 12px;
+		--sf-fs: 12px;
+	}
+	.sf-row[data-role='omp.job.widget.head'] {
+		min-width: 0;
+		[data-role='omp.job.widget.title'] {
+			font: 550 13px/1.35 var(--sans);
+			color: var(--t1);
+		}
+		[data-role='omp.job.widget.stage'] {
+			font: 12px/1.35 var(--sans);
+			color: var(--t3);
+		}
+		[data-role='omp.job.widget.headline'] {
+			margin-left: auto;
+			font: 12px/1.35 var(--sans);
+			font-variant-numeric: tabular-nums;
+		}
+	}
+	.sf-row[data-role='omp.job.widget.spark'] {
+		align-items: flex-end;
+		min-width: 0;
+		> .sf-chart {
+			min-width: 0;
+			gap: 0;
+		}
+		> .sf-chart .sum {
+			display: none;
+		}
+		/* a tuning run has a handful of points: let them read as columns, not slivers */
+		> .sf-chart .b {
+			max-width: 40px;
+		}
+		.sf-col[data-role='omp.job.widget.side'] {
+			flex: none;
+			min-width: calc(9 * var(--sf-cw, 7.2px));
+			white-space: nowrap;
+			font: 12px/1.35 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+	}
+	.sf-col[data-role='omp.job.widget.bars'],
+	.sf-col[data-role='omp.job.widget.grid'] {
+		gap: 4px;
+		min-width: 0;
+	}
+	[data-role='omp.job.widget.caption'] {
+		font: 11px/1.3 var(--sans);
+		color: var(--t4);
+	}
+	.sf-row:is([data-role='omp.job.widget.bar'], [data-role='omp.job.widget.meter']) {
+		min-width: 0;
+		font: 12px/1.3 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	[data-role='omp.job.widget.stat'],
+	[data-role='omp.job.widget.text'] {
+		font: 12px/1.35 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	/* ---------- job tiles (omp's wait card, the HUD hover card): one quiet well of equal tiles, each
+	   a status and title line, a big figure, its chart, meter, bars or status dots, then quiet lines
+	   of stats and stage. Tiles wrap onto more rows and draw their hairlines just outside their left
+	   and top edges, so the well's clip hides the first column's and the first row's */
+	.sf-row[data-role='omp.job.tiles'] {
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0;
+		margin: 2px 0;
+		overflow: hidden;
+		border-radius: 12px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-col[data-role='omp.job.tile'] {
+		flex: 1 1 240px;
+		min-width: 0;
+		gap: 3px;
+		padding: 11px 16px 13px;
+		box-shadow:
+			-1px 0 0 var(--l1),
+			0 -1px 0 var(--l1);
+	}
+	.sf-row[data-role='omp.job.tile.head'] {
+		min-width: 0;
+		gap: 6px;
+		font: 500 12px/16px var(--sans);
+		color: var(--t3);
+		[data-role='omp.job.tile.dot'] {
+			flex: none;
+			font-size: 10px;
+		}
+		/* a subagent's name is the title; a command's title gives way before its id */
+		[data-role='omp.job.tile.title'] {
+			min-width: 0;
+			color: var(--t1);
+		}
+		> :is([data-role='omp.job.tile.id'], .sf-elapsed) {
+			flex: none;
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t4);
+		}
+	}
+	/* nothing to chart: what the job is doing, in its own words, is the tile's body */
+	[data-role='omp.job.tile.lead'] {
+		margin-top: 3px;
+		font: 13px/18px var(--sans);
+		color: var(--t2);
+	}
+	/* a task's own completion estimate: a ring whose hue walks from blue to the success green as it
+	   fills (the oklch hue of --ok turned by the part still to go). Hovering its tile redraws the arc
+	   from empty and slides the percentage out beside it in the ring's hue */
+	.sf-meter[data-role='omp.job.tile.ring'] {
+		flex: none;
+		gap: 0;
+		--mt: var(--ok);
+		.sf-mt-ring {
+			width: 13px;
+			height: 13px;
+		}
+		.sf-mt-ring .track {
+			stroke: var(--l2);
+			stroke-width: 3;
+		}
+		.sf-mt-ring .arc {
+			stroke-width: 3;
+			stroke-linecap: round;
+		}
+		.sf-mt-lbl {
+			max-width: 0;
+			overflow: hidden;
+			opacity: 0;
+			font: 600 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--mt);
+			white-space: nowrap;
+			transition:
+				max-width 0.3s var(--out),
+				margin 0.3s var(--out),
+				opacity 0.2s var(--ease);
+		}
+	}
+	.sf-col[data-role='omp.job.tile']:hover .sf-meter[data-role='omp.job.tile.ring'] {
+		.sf-mt-ring .arc {
+			animation: omp-ring-sweep 0.7s var(--out);
+		}
+		.sf-mt-lbl {
+			max-width: 36px;
+			margin-left: 6px;
+			opacity: 1;
+		}
+	}
+}
+@keyframes omp-ring-sweep {
+	from {
+		stroke-dasharray: 0 1;
+	}
+}
+
+@scope (.sf-region, .sf-overlay) {
+	[data-role='omp.job.tile.figure'] {
+		min-width: 0;
+		font: 550 22px/30px var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		.sf-t-dim {
+			font-size: 13px;
+			font-weight: 400;
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		:is(.sf-t-success, .sf-t-error, .sf-t-muted) {
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0;
+		}
+	}
+	.sf-chart[data-role='omp.job.tile.chart'] {
+		gap: 0;
+		margin-top: 3px;
+		.bars {
+			height: 30px;
+			gap: 2px;
+		}
+		.b {
+			max-width: 28px;
+			min-height: 2px;
+			border-radius: 2px 2px 1px 1px;
+		}
+		.sum {
+			display: none;
+		}
+	}
+	.sf-meter[data-role='omp.job.tile.meter'] {
+		margin: 6px 0 2px;
+	}
+	.sf-col[data-role='omp.job.tile.bars'] {
+		gap: 3px;
+		min-width: 0;
+		margin-top: 3px;
+	}
+	.sf-row[data-role='omp.job.tile.bar'] {
+		min-width: 0;
+		font: 12px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		[data-role='omp.job.tile.key'] {
+			flex: none;
+			width: 76px;
+			color: var(--t3);
+		}
+		> .sf-meter {
+			flex: 1 1 auto;
+			margin: 0;
+		}
+		[data-role='omp.job.tile.num'] {
+			flex: none;
+			color: var(--t2);
+		}
+	}
+	[data-role='omp.job.tile.more'] {
+		font: 11px/14px var(--sans);
+		color: var(--t4);
+	}
+	[data-role='omp.job.tile.grid'] {
+		margin-top: 3px;
+		font: 12px/19px var(--sans);
+		color: var(--t3);
+	}
+	:is([data-role='omp.job.tile.stats'], [data-role='omp.job.tile.note']) {
+		margin-top: 2px;
+		font: 12px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+	}
+	[data-role='omp.job.tile.stage'] {
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+	}
+	[data-role='omp.wait.more'] {
+		font: 11px/1.3 var(--sans);
+		color: var(--t4);
+	}
+	/* the HUD hover card: its tiles fill the card edge to edge, two to a row, the count of the rest
+	   on a footer line */
+	.sf-col[data-role='omp.jobs.hovercard'] {
+		gap: 0;
+		min-width: 0;
+		margin: calc(0px - var(--hc-y)) calc(0px - var(--hc-x));
+		> .sf-row[data-role='omp.job.tiles'] {
+			margin: 0;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+		}
+		.sf-col[data-role='omp.job.tile'] {
+			flex-basis: 170px;
+			padding: 10px 12px 11px;
+		}
+		[data-role='omp.job.tile.figure'] {
+			font-size: 19px;
+			line-height: 26px;
+		}
+		[data-role='omp.job.tile.id'] {
+			display: none;
+		}
+	}
+	[data-role='omp.jobs.hovercard.more'] {
+		padding: 7px 12px 8px;
+		box-shadow: inset 0 1px 0 var(--l1);
+		font: 11px/1.3 var(--sans);
+		color: var(--t4);
+	}
+}
+
+@keyframes omp-cell {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes omp-bar {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+/* ---------- usage: a toolbar (Overview/Details as a segmented control, freshness, Refresh),
+   a well of four headline figures, the quota rows (provider column · label · meter · left ·
+   reset, aligned across providers, hairlines between), the year's activity calendar */
+@scope (.sf-region, .sf-overlay) {
+	.sf-col[data-role='omp.usage.body'] {
+		gap: 24px;
+	}
+	.sf-row[data-role='omp.usage.head'] {
+		gap: 12px;
+		min-height: 30px;
+		> .sf-tabs {
+			flex: none;
+			gap: 0;
+			height: 28px;
+			padding: 0;
+			border-radius: var(--ctl-r);
+			background: transparent;
+			box-shadow: inset 0 0 0 1px var(--l2);
+			overflow: hidden;
+			/* the segmented recipe (kit .seg.mode-seg): an outlined group, hairline dividers, a flat
+			   plate under the selected option */
+			.sf-tab {
+				height: 28px;
+				padding: 0 12px;
+				border-radius: 0;
+				font: 500 13px/1 var(--sans);
+				color: var(--t3);
+				background: transparent;
+				box-shadow: none;
+				&:hover {
+					color: var(--t2);
+					background: transparent;
+				}
+				&.on {
+					color: var(--t1);
+					background: var(--fill-2);
+				}
+			}
+			.sf-tab + .sf-tab {
+				box-shadow: inset 1px 0 0 var(--l2);
+			}
+		}
+		/* the freshness ("Updated 25s ago", "Refreshing…") reads as one quiet phrase */
+		> .sf-row:not([data-role]) {
+			gap: 4px;
+			> * {
+				font: 12px/1.3 var(--sans);
+				color: var(--t4);
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+		}
+	}
+	/* headline figures: one quiet well, four tiles between hairlines */
+	.sf-row[data-role='omp.usage.stats'] {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		align-items: stretch;
+		gap: 0;
+		padding: 14px 0;
+		border-radius: 12px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-col[data-role='omp.usage.stat'] {
+		gap: 3px;
+		min-width: 0;
+		padding: 0 18px;
+		box-shadow: inset 1px 0 0 var(--l1);
+		&:first-child {
+			box-shadow: none;
+		}
+		> .sf-row {
+			gap: 12px;
+			min-width: 0;
+		}
+		.sf-chart[data-kind='spark'] {
+			flex: 1 1 auto;
+			min-width: 0;
+			max-width: 150px;
+			margin-bottom: 5px;
+			.bars {
+				height: 22px;
+			}
+			.b {
+				min-height: 2px;
+			}
+		}
+	}
+	[data-role='omp.usage.stat.label'] {
+		font: 500 12px/16px var(--sans);
+		color: var(--t3);
+	}
+	[data-role='omp.usage.stat.value'] {
+		font: 550 22px/30px var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		[data-role='omp.overlay.usage'] & .sf-t-mono {
+			font: inherit;
+		}
+		.sf-t-dim {
+			font-size: 13px;
+			font-weight: 400;
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+	}
+	[data-role='omp.usage.stat.sub'] {
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* a section: its title over its rows, quiet facts at the right */
+	.sf-col:is([data-role='omp.usage.quotas'], [data-role='omp.usage.activity']) {
+		gap: 0;
+	}
+	.sf-row[data-role='omp.usage.section'] {
+		gap: 8px;
+		min-height: 28px;
+		padding-bottom: 4px;
+		> [data-role='omp.usage.section.title'] {
+			font: 550 13px/1.3 var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+		}
+		> :is([data-role='omp.usage.section.meta'], .sf-spinner) {
+			font: 12px/1.3 var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+	}
+	/* a provider: who in the left column, its quota windows on the right; the footnotes under the
+	   providers keep the same columns */
+	.sf-row:is([data-role='omp.usage.provider'], [data-role='omp.usage.footnote']) {
+		display: grid;
+		grid-template-columns: 188px minmax(0, 1fr);
+		column-gap: 24px;
+	}
+	.sf-row[data-role='omp.usage.provider'] {
+		row-gap: 4px;
+		align-items: start;
+		padding: 10px 0;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-col[data-role='omp.usage.provider.head'] {
+		gap: 1px;
+		min-width: 0;
+		padding-top: 4px;
+		> .sf-row {
+			gap: 6px;
+		}
+	}
+	[data-role='omp.usage.dot'] {
+		flex: none;
+		width: 10px;
+		font-size: 10px;
+		line-height: 20px;
+		text-align: center;
+	}
+	[data-role='omp.usage.provider.name'] {
+		font: 550 13px/20px var(--sans);
+		letter-spacing: -0.006em;
+		color: var(--t1);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	[data-role='omp.usage.provider.meta'] {
+		padding-left: 16px;
+		font: 12px/18px var(--sans);
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-col[data-role='omp.usage.windows'] {
+		gap: 0;
+		min-width: 0;
+	}
+	/* a window: label · meter · what's left · when it resets, on one 28px line whose
+	   tracks line up with every other provider's */
+	.sf-row[data-role='omp.usage.window'] {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(96px, 1.3fr) 72px 104px;
+		column-gap: 16px;
+		min-height: 28px;
+		align-items: center;
+		> * {
+			grid-row: 1;
+			min-width: 0;
+		}
+		> :is(.sf-meter, .sf-progress) {
+			grid-column: 2;
+		}
+		/* color means trouble: a healthy window fills in quiet ink, pressure and exhaustion in their tones */
+		> .sf-meter[data-tone='accent'] {
+			--mt: var(--t3);
+		}
+	}
+	[data-role='omp.usage.label'] {
+		grid-column: 1;
+		font: 13px/1.3 var(--sans);
+		color: var(--t2);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	[data-role='omp.usage.pct'] {
+		grid-column: 3;
+		font: 12px/1.3 var(--sans);
+		color: var(--t1);
+		text-align: right;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	[data-role='omp.usage.reset'] {
+		grid-column: 4;
+		font: 12px/1.3 var(--sans);
+		color: var(--t4);
+		text-align: right;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	[data-role='omp.usage.amount'] {
+		grid-column: 2 / span 3;
+		font: 12px/1.3 var(--sans);
+		color: var(--t3);
+		text-align: right;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	:is([data-role='omp.usage.more'], [data-role='omp.usage.none']) {
+		padding: 6px 0;
+		font: 13px/1.4 var(--sans);
+		color: var(--t3);
+	}
+	/* providers without a row (untouched, unreadable, quota-less): a quiet line each on the same columns */
+	.sf-row[data-role='omp.usage.footnote'] {
+		align-items: baseline;
+		padding: 2px 0;
+		font: 13px/1.4 var(--sans);
+		color: var(--t2);
+		> [data-role='omp.usage.footnote.k'] {
+			padding-left: 16px;
+			color: var(--t3);
+		}
+	}
+	.sf-row[data-role='omp.usage.provider'] + .sf-row[data-role='omp.usage.footnote'] {
+		margin-top: 0;
+		padding-top: 10px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	/* the calendar: cells sized to fill the sheet; the summary line is the figure's name only,
+	   the foot says active days and the streak beside a Less–More legend */
+	.sf-col[data-role='omp.usage.activity'] {
+		gap: 8px;
+		.sf-chart[data-kind='heatmap'] {
+			--cell: 13px;
+			--gap: 3px;
+			.sum {
+				display: none;
+			}
+		}
+	}
+	.sf-row[data-role='omp.usage.activity.foot'] {
+		gap: 12px;
+		font: 12px/1.3 var(--sans);
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-row[data-role='omp.usage.legend'] {
+		flex: none;
+		gap: 6px;
+		.sf-chart {
+			--cell: 10px;
+			gap: 0;
+			.mls,
+			.rls {
+				display: none;
+			}
+			.c:hover {
+				box-shadow: none;
+			}
+		}
+	}
+	/* nothing used anywhere: one centered empty state */
+	.sf-col[data-role='omp.usage.empty'] {
+		gap: 6px;
+		padding: 52px 24px 44px;
+		text-align: center;
+		> .sf-icon {
+			display: grid;
+			place-items: center;
+			width: 44px;
+			height: 44px;
+			margin-bottom: 8px;
+			border-radius: 12px;
+			color: var(--t3);
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			.ico {
+				width: 20px;
+				height: 20px;
+			}
+		}
+		> [data-role='omp.usage.empty.title'] {
+			font: 550 15px/1.3 var(--sans);
+			letter-spacing: -0.014em;
+			color: var(--t1);
+		}
+		> [data-role='omp.usage.empty.body'] {
+			max-width: 380px;
+			font: 13px/1.45 var(--sans);
+			color: var(--t3);
+		}
+		> .sf-col {
+			margin-top: 14px;
+		}
+		.sf-row[data-role='omp.usage.footnote'] {
+			display: flex;
+			justify-content: center;
+			gap: 6px;
+			> [data-role='omp.usage.footnote.k'] {
+				padding-left: 0;
+			}
+		}
+	}
+	/* details: one block per provider, its head like the overview's provider column, then its table */
+	.sf-col[data-role='omp.usage.report'] {
+		gap: 8px;
+		+ .sf-col[data-role='omp.usage.report'] {
+			padding-top: 22px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	.sf-row[data-role='omp.usage.report.head'] {
+		gap: 6px;
+		min-height: 24px;
+		> [data-role='omp.usage.provider.meta'] {
+			padding-left: 4px;
+		}
+	}
+	.sf-table[data-role='omp.usage.limits'] {
+		font: 13px/1.4 var(--sans);
+		.sf-tbl-c {
+			font-variant-numeric: tabular-nums;
+		}
+	}
+	@media (max-width: 1100px) {
+		.sf-col[data-role='omp.usage.activity'] .sf-chart[data-kind='heatmap'] {
+			--cell: 11px;
+		}
+	}
+	@media (max-width: 860px) {
+		.sf-row[data-role='omp.usage.stats'] {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 14px;
+		}
+		.sf-col[data-role='omp.usage.stat']:nth-child(3) {
+			box-shadow: none;
+		}
+		.sf-row[data-role='omp.usage.provider'] {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.sf-col[data-role='omp.usage.provider.head'] {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: baseline;
+			column-gap: 10px;
+			> [data-role='omp.usage.provider.meta'] {
+				padding-left: 0;
+			}
+		}
+		.sf-row[data-role='omp.usage.footnote'] {
+			grid-template-columns: 132px minmax(0, 1fr);
+			column-gap: 12px;
+		}
+		.sf-col[data-role='omp.usage.activity'] .sf-chart[data-kind='heatmap'] {
+			--cell: 8px;
+			--gap: 2px;
+			.c {
+				border-radius: 2px;
+			}
+		}
+	}
+	@media (max-width: 640px) {
+		.sf-row[data-role='omp.usage.window'] {
+			grid-template-columns: minmax(0, 1fr) 64px 96px;
+			column-gap: 12px;
+			row-gap: 4px;
+			padding: 4px 0;
+			> :is(.sf-meter, .sf-progress) {
+				grid-row: 2;
+				grid-column: 1 / span 3;
+			}
+		}
+		[data-role='omp.usage.pct'] {
+			grid-column: 2;
+		}
+		[data-role='omp.usage.reset'] {
+			grid-column: 3;
+		}
+		.sf-col[data-role='omp.usage.activity'] .sf-chart[data-kind='heatmap'] {
+			--cell: 7px;
+		}
+	}
+
+	/* ---------- agent hub preview */
+	[data-role='omp.hub.title'] {
+		gap: 8px;
+		font: 600 15px/1.3 var(--sans);
+		color: var(--t1);
+	}
+	.sf-kv[data-role='omp.hub.kv'] {
+		row-gap: 4px;
+		font-size: 13px;
+		.sf-kv-k {
+			font-family: var(--sans);
+		}
+	}
+	[data-role='omp.hub.activity'] {
+		gap: 0;
+	}
+	.sf-row[data-role='omp.hub.activity.row'] {
+		gap: 8px;
+		height: 22px;
+		font-size: 12px;
+		white-space: nowrap;
+		> :first-child {
+			flex: none;
+			font-family: var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+		> :last-child {
+			flex: 1 1 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t3);
+		}
+		border-radius: 5px;
+		padding: 0 4px;
+		margin: 0 -4px;
+		&:hover {
+			background: var(--fill-2);
+		}
+	}
+	[data-role='omp.agents.prompt'] .sf-code {
+		max-height: calc(12 * var(--sf-lh) + 16px);
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+		mask-image: linear-gradient(180deg, #000 calc(100% - 40px), transparent);
+	}
+
+	/* ---------- plan review */
+	/* a sheet wider than the other lg sheets: prose keeps its measure, tables and code take the rest */
+	.sf-overlay.sz-lg[data-role='omp.overlay.planReview'] .sf-ov-card {
+		width: min(1120px, 100%);
+	}
+	/* the sheet is a grid: the plan (the Contents rail and the body, each scrolling on its own and
+	   fading out at its foot) takes the height the rest leaves; under it a flat footer under a
+	   hairline: the decisions as 28px chips (the first the solid primary), the plan's tools (Copy,
+	   Edit) as chips at the row's end. An older tree's model picker and picked model hang along the
+	   decisions' foot, laid over their bottom padding (z-index: omp sends the tools first). The key
+	   hints, as keycaps, sit quiet under it. The prompt line goes: the footer says what it is. A phone
+	   sheet lays the plan out as one column (omp-phone-panels.css). That is the older omp's tree; a
+	   newer one sends the plan as a `doc` (it scrolls itself, the body holds it still) and the footer
+	   as its own row (`omp.plan.dock`): the Approve split, the model chip, then Save and Cancel */
+	.sf-overlay[data-role='omp.overlay.planReview']:not(.ph) .sf-ov-body {
+		gap: 12px;
+		> .sf-col {
+			--dock-pad: 10px;
+			--dock-foot: 30px;
+			flex: 1 1 auto;
+			min-height: 0;
+			display: grid;
+			grid-template-columns: auto auto minmax(0, 1fr) auto;
+			grid-template-rows: minmax(0, 1fr);
+			gap: 10px 8px;
+			> * {
+				grid-column: 1 / -1;
+			}
+			> :is(.sf-row:not([data-role]), [data-role='omp.plan.body']) {
+				min-height: 0;
+			}
+			> .sf-row:not([data-role]) {
+				align-items: stretch;
+			}
+			> .sf-row:not([data-role]) > *,
+			> [data-role='omp.plan.body'] {
+				min-height: 0;
+				overflow-y: auto;
+				scrollbar-width: thin;
+				-webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 24px), transparent);
+				mask-image: linear-gradient(180deg, #000 calc(100% - 24px), transparent);
+			}
+			> [data-role='omp.plan.prompt'] {
+				display: none;
+			}
+			> .sf-row:not([data-role]) > [data-role='omp.plan.body']:has(> .sf-doc),
+			> [data-role='omp.plan.body']:has(> .sf-doc) {
+				overflow: hidden;
+				-webkit-mask-image: none;
+				mask-image: none;
+			}
+			> [data-role='omp.plan.dock'] {
+				flex-wrap: nowrap;
+				gap: 8px;
+				min-width: 0;
+				padding-top: var(--dock-pad);
+				box-shadow: inset 0 1px 0 var(--l1);
+				> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+					flex: none;
+				}
+			}
+			/* the decisions and the tools share the footer's row, one hairline over both (the tools
+			   reach back over the column gap) */
+			> [data-role='omp.plan.options'] {
+				grid-row: 2;
+				grid-column: 1 / 4;
+				padding-top: var(--dock-pad);
+				box-shadow: inset 0 1px 0 var(--l1);
+				&:has(~ [data-role='omp.plan.slider']) {
+					padding-bottom: calc(var(--dock-pad) + var(--dock-foot));
+				}
+			}
+			> :is([data-role='omp.plan.slider'], [data-role='omp.plan.slider'] + .sf-text) {
+				position: relative;
+				z-index: 1;
+				grid-row: 2;
+				align-self: end;
+				height: var(--dock-foot);
+				margin-bottom: var(--dock-pad);
+			}
+			> [data-role='omp.plan.slider'] {
+				grid-column: 1;
+			}
+			/* the picked model beside the picker, a mono fact like the composer bar's: no `↳`, it no
+			   longer hangs under it */
+			> [data-role='omp.plan.slider'] + .sf-text {
+				grid-column: 2;
+				display: flex;
+				align-items: center;
+				margin-left: 4px;
+				font: 12px/16px var(--sans);
+				color: var(--t3);
+				> .sf-t-dim:first-child {
+					display: none;
+				}
+			}
+			/* Copy and Edit: their glyphs, the title the tooltip */
+			> [data-role='omp.plan.tools'] > .sf-row[data-role='omp.btn']:has(> .sf-btn-ic) {
+				width: 28px;
+				padding: 0;
+				justify-content: center;
+				color: var(--t2);
+				&:hover {
+					color: var(--t1);
+				}
+				> :not(.sf-btn-ic) {
+					display: none;
+				}
+				> .sf-btn-ic {
+					display: grid;
+					place-items: center;
+					.ico {
+						width: 15px;
+						height: 15px;
+					}
+				}
+			}
+			> [data-role='omp.plan.tools'] {
+				grid-row: 2;
+				grid-column: 4;
+				align-self: stretch;
+				align-items: flex-start;
+				gap: 6px;
+				justify-content: flex-end;
+				height: auto;
+				margin: 0 0 0 -8px;
+				padding: var(--dock-pad) 0 0 8px;
+				box-shadow: inset 0 1px 0 var(--l1);
+			}
+			/* no key hints: the plan's keys are the ones everybody knows, the rest live in tooltips */
+			> [data-role='omp.overlay.hints'] {
+				display: none;
+			}
+		}
+	}
+	.sf-row[data-role='omp.plan.slider'] > .sf-text {
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+	}
+	/* the plan as a `doc` fills the body and scrolls on its own, fading out at its foot */
+	.sf-col[data-role='omp.plan.body'] > .sf-doc[data-role='omp.plan.doc'] {
+		flex: 1 1 auto;
+		min-height: 0;
+		-webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 24px), transparent);
+		mask-image: linear-gradient(180deg, #000 calc(100% - 24px), transparent);
+	}
+	/* with comments the text takes the prose's measure (a table or code block scrolls in it) and the
+	   comment cards sit right beside it, not at the sheet's far edge across a gap */
+	.sf-col[data-role='omp.plan.body'] > .sf-doc[data-role='omp.plan.doc'].margin:not(.narrow) {
+		--plan-measure: min(640px, calc(100% - var(--sf-doc-margin) - 16px));
+		.sf-doc-text {
+			width: var(--plan-measure);
+			margin-right: 0;
+		}
+		.sf-doc-margin {
+			right: auto;
+			left: calc(var(--plan-measure) + 16px);
+		}
+	}
+	/* Approve ▾: one solid fill, the action and its options (buttons.css), at the footer's 28px */
+	.sf-buttons[data-variant='split'][data-role='omp.plan.approve'] {
+		flex: none;
+		align-self: center;
+		> .sf-button {
+			height: 28px;
+			padding: 0 10px 0 14px;
+			font: 500 13px/1 var(--sans);
+		}
+		> .sf-menu:last-child:not(:first-child) > .sf-menu-trigger {
+			width: 32px;
+			min-height: 28px;
+		}
+		/* its options are words over a line, no icon: no empty tile before them */
+		.sf-menu-item.rich {
+			padding-left: 10px;
+			> .sf-menu-lead:empty {
+				display: none;
+			}
+		}
+	}
+	/* the model that executes the plan: the composer's model chip (omp-composer.css), its caret turning
+	   over while the menu shows, the name truncating before anything else in the dock gives */
+	.sf-menu[data-role='omp.plan.model'] {
+		flex: 0 1 auto;
+		min-width: 0;
+		align-self: center;
+		> .sf-menu-trigger {
+			min-width: 0;
+			max-width: 100%;
+			gap: 5px;
+			height: 28px;
+			padding: 0 8px 0 10px;
+			border-radius: 8px;
+			font: 500 12px/1 var(--sans);
+			letter-spacing: -0.003em;
+			color: var(--t1);
+			background: var(--fill-2);
+			box-shadow: none;
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			&:active {
+				transform: none;
+				scale: 0.97;
+			}
+			> .sf-btn-label {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: pre;
+			}
+		}
+		&.open > .sf-menu-trigger {
+			background: var(--fill-3);
+			box-shadow: none;
+		}
+		.sf-menu-caret {
+			margin-right: 0;
+			color: var(--t3);
+		}
+		/* a tier over its model: the radio dot in a bare column, no tile */
+		.sf-menu-item.rich {
+			gap: 10px;
+			padding-left: 10px;
+			> .sf-menu-lead,
+			&:is(:hover, .active) > .sf-menu-lead {
+				width: 16px;
+				height: 16px;
+				background: none;
+				box-shadow: none;
+			}
+		}
+	}
+	.sf-list[data-role='omp.plan.toc'] {
+		flex: none;
+		width: 220px;
+		font: 13px/1.3 var(--sans);
+		.sf-item {
+			min-height: 26px;
+			border-radius: 6px;
+			padding-left: 10px;
+			color: var(--t2);
+			&[data-role='omp.plan.toc.depth1'] {
+				padding-left: 22px;
+			}
+			&[data-role='omp.plan.toc.depth2'] {
+				padding-left: 34px;
+			}
+			&[data-role='omp.plan.toc.depth3'] {
+				padding-left: 46px;
+			}
+			&.sel {
+				color: var(--t1);
+			}
+		}
+		.sf-item-value {
+			height: 16px;
+			padding: 0 6px;
+			border-radius: 999px;
+			font: 500 11px/16px var(--sans);
+			color: var(--ink-pen, var(--warn-ink));
+			background: color-mix(in srgb, var(--ink-pen) 12%, transparent);
+		}
+	}
+	.sf-col[data-role='omp.plan.body'] {
+		flex: 1 1 auto;
+		min-width: 0;
+		gap: 10px;
+		/* prose and notes keep a reading measure; a table or code block takes the body's width */
+		> * > [data-role='omp.plan.note'],
+		.sf-md .md > :not(.tbl, pre) {
+			max-width: 640px;
+		}
+		.sf-md {
+			font-family: var(--sans);
+			font-size: 14px;
+			line-height: 1.55;
+		}
+	}
+	[data-role='omp.plan.prompt'] {
+		font: 550 13px/1.3 var(--sans);
+		color: var(--t2);
+	}
+	.sf-md[data-role='omp.plan.body'] {
+		max-width: 640px;
+		font-family: var(--sans);
+		font-size: 14px;
+		line-height: 1.55;
+		.md > h1:first-child {
+			font: 600 20px/1.3 var(--sans);
+			letter-spacing: -0.015em;
+			color: var(--t1);
+		}
+	}
+	[data-role='omp.plan.note'] {
+		margin: 4px 0 6px;
+		padding: 6px 10px;
+		border-radius: 8px;
+		font: 13px/1.45 var(--sans);
+		color: var(--t1);
+		background: rgb(from var(--ink-pen, var(--warn)) r g b/8%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--ink-pen, var(--warn)) r g b/22%);
+	}
+	.sf-list[data-role='omp.plan.options'] {
+		> .sf-list-scroll > .sf-list-slot,
+		.sf-list-slot {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.sf-item {
+			height: 28px;
+			min-height: 28px;
+			padding: 0 12px;
+			border-radius: var(--ctl-r);
+			font: 500 13px/1 var(--sans);
+			color: var(--t1);
+			background: var(--fill-2);
+			box-shadow: none;
+			.sf-item-detail {
+				display: none;
+			}
+			/* the key suffix (controls.css) centers on the label's caps, not its line box */
+			.sf-item-hint .kbd {
+				text-box: trim-both cap alphabetic;
+			}
+			&:hover {
+				background: var(--fill-3);
+			}
+			/* the keyboard's option: the hover plate and a 1px accent focus line a step out, no halo;
+			   the primary keeps its solid fill, so moving the keys never moves the primary */
+			&.sel {
+				background: var(--fill-3);
+				outline: 1px solid var(--accent);
+				outline-offset: 2px;
+			}
+			/* the action, Approve ▾: its variants behind the chevron segment at its end (list.css
+			   .sf-list-more) */
+			&:first-child {
+				padding-right: 0;
+				color: #fff;
+				background: var(--accent-fill);
+				&:hover {
+					background: var(--accent-fill-hover);
+				}
+			}
+		}
+	}
+	[data-role='omp.plan.feedback'] {
+		min-height: 64px;
+		align-items: flex-start;
+		padding: 8px 10px;
+		border-radius: 8px;
+		font-family: var(--sans);
+	}
+
+	/* ---------- agent questions: what an ACP agent waits on in Aiden's own chat (acpchat) — a
+	   permission (`omp.overlay.permission`), a form, Cursor's questions or plan, a sign-in or
+	   sign-out (`omp.overlay.ask`), a page to open (`omp.overlay.login`) — docked over the composer
+	   in `omp.dock.dialog`, which the composer folds under while the question holds the keys. The
+	   question and what it is about (the command or diff, the form, the plan, the steps) scroll as
+	   one body inside the dialog's height; the answers stay under them, full-bleed under a
+	   hairline, labels only (keys in the tooltips). A chat style sets the insets (--aq-x sides).
+	   The form shares omp's ask roles; its checked rows are `success`-toned. */
+	.sf-col[data-role='omp.dock.dialog']
+		> .sf-col:is(
+			[data-role='omp.overlay.permission'],
+			[data-role='omp.overlay.ask'],
+			[data-role='omp.overlay.login']
+		) {
+		--aq-x: 18px;
+		gap: 0;
+		max-height: 60vh;
+		padding: 0;
+		overflow: hidden;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		> * {
+			flex-shrink: 0;
+		}
+		> .sf-text[data-role='omp.sheet.head'] {
+			padding: 14px var(--aq-x) 0;
+			font: 550 14px/1.35 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		/* the body: everything between the head and the answers, scrolling as a whole */
+		> .sf-col {
+			flex: 0 1 auto;
+			min-height: 0;
+			gap: 12px;
+			padding: 14px var(--aq-x) 16px;
+			overflow-y: auto;
+			overscroll-behavior-y: contain;
+			scroll-padding: 12px 0;
+		}
+		> .sf-text[data-role='omp.sheet.head'] + .sf-col {
+			padding-top: 10px;
+		}
+		> .sf-col > .sf-md[data-role='omp.ask.question'] {
+			font: 550 14px/1.4 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			gap: 8px;
+			padding: 9px 10px 9px 12px;
+			flex-wrap: nowrap;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	/* an approval's command or diff scrolls in its own box, so the question stays in sight over it */
+	.sf-col[data-role='omp.dock.dialog']
+		> .sf-col[data-role='omp.overlay.permission']
+		> .sf-col
+		> :is(.sf-code > .sf-code-body, .sf-diff) {
+		max-height: min(calc(12 * var(--sf-lh) + 8px), 40vh);
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+	}
+	/* the form: a field per question, the optional Other its question's last row */
+	.sf-col[data-role='omp.dock.dialog'] > .sf-col[data-role='omp.overlay.ask'] {
+		> .sf-col[data-role='omp.ask.form'] {
+			gap: 8px;
+			> [data-role='omp.ask.field'] {
+				margin-top: 12px;
+			}
+			> [data-role='omp.ask.other'] {
+				flex-direction: row;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px;
+				> .sf-input {
+					flex: 1 1 200px;
+				}
+				> :is([data-role='omp.ask.note'], [data-role='omp.ask.error']) {
+					order: 1;
+					flex: 1 0 100%;
+				}
+			}
+			/* Keep the recommendation beside a long label, not on a line of its own. */
+			.sf-list[data-role='omp.ask.options'] .sf-item-label {
+				flex: 1 1 0;
+				font-weight: 400;
+			}
+		}
+	}
+
+	/* ---------- ask: the agent's questions in the composer's place, in its shell (omp's
+	   `omp.editor.ask`; collapsed, `omp.editor.ask.hidden`): the question tabs, the question as the
+	   title, the answers as the palette's rows (a neutral fill and the gradient edge on the
+	   highlighted one) with a radio or check that marks what is chosen (the `accent`-toned rows,
+	   apart from the highlight), the Review tab's answers, and the action bar as a full-bleed footer
+	   under a hairline — labels only, keys in the tooltips. A chat style sets the shell's insets
+	   (--ask-t top, --ask-x sides) and the rows' metrics. acpchat's questions (above) share the
+	   content roles. */
+	/* the question and its preview are text to read and copy, in the composer's place (whose pane
+	   selects nothing by default) or a sheet */
+	.sf-md:is([data-role='omp.ask.question'], [data-role='omp.ask.preview']) {
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-dock .sf-col[data-role='omp.editor.ask'] {
+		--ask-t: 12px;
+		--ask-x: 8px;
+		gap: 10px;
+		padding: var(--ask-t) var(--ask-x) 0;
+		/* a tall ask stays in its pane: the dock shrinks it to the pane (surface.css .sf-dock) and a
+		   tall pane caps it at the window's 60vh; the question, preview, options and Review's answers
+		   scroll, the tabs and actions stay. A long question keeps one line and the preview none
+		   before the options give way, so the actions never leave the ask */
+		max-height: 60vh;
+		overflow: hidden;
+		> * {
+			flex-shrink: 0;
+		}
+		> .sf-md[data-role='omp.ask.question'],
+		> .sf-md[data-role='omp.ask.preview'],
+		> .sf-list[data-role='omp.ask.options'],
+		> .sf-kv[data-role='omp.ask.answers'] {
+			flex: 0 1 auto;
+			min-height: 3em;
+			overflow-y: auto;
+			overscroll-behavior-y: contain;
+		}
+		> .sf-md[data-role='omp.ask.question'] {
+			min-height: 1.8em;
+		}
+		> .sf-md[data-role='omp.ask.preview'] {
+			min-height: 0;
+		}
+		/* what is brought into view in the list (a form's focused field, the highlighted answer)
+		   keeps the label over it in sight, and some air under it */
+		> .sf-list[data-role='omp.ask.options'] {
+			scroll-padding: 32px 0 8px;
+		}
+		/* the question tabs run to the shell's edges; the first rests with its label on the edge of
+		   the text under it (the shell's inset and that text's 12px, less the tab's own padding) */
+		> .sf-row[data-role='omp.ask.head'] {
+			margin: 0 calc(0px - var(--ask-x));
+			padding: 0;
+			justify-content: flex-start;
+			> .sf-tabs {
+				--ask-edge: calc(var(--ask-x) + 12px - var(--ask-tab-x));
+			}
+		}
+		> .sf-md[data-role='omp.ask.question'] {
+			padding: 2px 12px 2px;
+		}
+		> .sf-md[data-role='omp.ask.preview'] {
+			margin: 0 12px;
+			padding: 10px 12px;
+			border-radius: 10px;
+			background: var(--fill-2);
+			font-size: 13px;
+		}
+		> [data-role='omp.ask.notice'] {
+			padding: 0 12px;
+			font: 13px/18px var(--sans);
+			color: var(--t3);
+		}
+		/* the footer: full-bleed under a hairline; the countdown and Hide apart from the answer actions */
+		> .sf-row[data-role='omp.actions']:last-child {
+			gap: 8px;
+			margin: 2px calc(0px - var(--ask-x)) 0;
+			padding: 10px calc(var(--ask-x) + 4px);
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	/* the composer bar's model and effort chips, read-only in the footer while the ask holds the
+	   composer's place (view.rs sync_ask_bar): quiet chips, no pointer; the model's name gives way
+	   first */
+	.sf-col[data-role='omp.editor.ask'] > .sf-row[data-role='omp.actions'] > .sf-ask-bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		font: 500 12px/1 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+		white-space: nowrap;
+		> :is(.sf-ask-model, .sf-ask-effort) {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			flex: none;
+			height: 22px;
+			padding: 0 8px;
+			border-radius: 8px;
+			background: var(--fill-2);
+		}
+		> .sf-ask-model {
+			flex: 0 1 auto;
+			min-width: 0;
+			color: var(--t2);
+			> :last-child {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.ico {
+				flex: none;
+				width: 13px;
+				height: 13px;
+			}
+		}
+	}
+	/* collapsed: one line in the composer's place — the countdown, the question, Skip and Show */
+	.sf-dock .sf-col[data-role='omp.editor.ask.hidden'] {
+		> .sf-row[data-role='omp.actions'] {
+			gap: 8px;
+		}
+	}
+	/* the ask is a form in the composer's place, not its glass (omp-composer.css): an opaque face, so
+	   the transcript behind it is neither frosted nor seen through it */
+	.sf-col[data-role^='omp.editor.ask'] {
+		background: var(--bg-5);
+		backdrop-filter: none;
+		:is(.sf-row, .sf-button)[data-role='omp.btn'][data-id$='/hide'] {
+			color: var(--t3);
+			box-shadow: none;
+		}
+		:is(.sf-row, .sf-button)[data-role='omp.btn'][data-id$='/hide']:hover {
+			color: var(--t1);
+		}
+		.sf-row[data-role='omp.actions'] > .sf-meter {
+			margin-right: 2px;
+		}
+		/* the countdown ring: omp sends its value once a second and the arc steps there; a sweep
+		   would redraw the window at the display's rate for half of every second the question waits */
+		.sf-meter[data-id$='/timer'] .sf-mt-ring .arc {
+			transition: stroke 0.3s var(--ease);
+		}
+		[data-role='omp.ask.summary'] {
+			flex: 1 1 0;
+			min-width: 0;
+			font: 13px/20px var(--sans);
+			color: var(--t1);
+		}
+	}
+	/* the question tabs, a joined track: quiet words on one --l1 track, the active one on a flat
+	   plate, an answered one checked */
+	.sf-tabs[data-role='omp.ask.questions'] {
+		--ask-tab-x: 10px;
+		gap: 0;
+		box-shadow: none;
+		.sf-tab {
+			height: 26px;
+			padding: 0 var(--ask-tab-x);
+			border-radius: var(--ctl-r-sm);
+			font: 500 13px/1 var(--sans);
+			color: var(--t3);
+			&.on,
+			&.on:hover {
+				color: var(--t1);
+				background-color: var(--fill-3);
+				box-shadow: none;
+			}
+			.sf-t-success {
+				color: var(--ok-ink);
+			}
+		}
+	}
+	/* more tabs than fit scroll sideways: the far end fades a short word deep, the near end over the
+	   strip's inset (--ask-edge), and the active tab is brought clear of both (scroll-padding:
+	   surface's `tabs` reveals it there). Under its head row, so it outranks a chat style's own
+	   strip padding */
+	.sf-row[data-role='omp.ask.head'] > .sf-tabs {
+		--ask-fade: 56px;
+		padding: 0 var(--ask-fade) 0 var(--ask-edge, 0px);
+		overflow-x: auto;
+		scrollbar-width: none;
+		scroll-padding: 0 var(--ask-fade) 0 var(--ask-edge, 0px);
+		mask-image: linear-gradient(
+			90deg,
+			transparent,
+			#000 var(--ask-edge, 0px),
+			#000 calc(100% - var(--ask-fade)),
+			transparent
+		);
+	}
+	.sf-md[data-role='omp.ask.question'] {
+		font: 550 15px/1.45 var(--sans);
+		letter-spacing: -0.012em;
+		color: var(--t1);
+	}
+	/* ---------- ask form: an agent-written HTML form, in the ask shell of older omp builds (omp's
+	   `omp.ask.form`, the one row of the `omp.ask.options` list that scrolls it inside
+	   `omp.editor.ask`'s cap; the footer stays) or the inline ask card (`omp.ask.card`,
+	   omp-transcript.css). All of it in the UI face: each fieldset a titled group (its legend as the
+	   title, in the question's type, no disclosure rail), the context as quiet prose, each field a
+	   label over its control — choices as the ask's option rows, text as the login prompt's tinted
+	   wells. */
+	.sf-col[data-role='omp.editor.ask'] .sf-col[data-role='omp.ask.form'] {
+		gap: 24px;
+		padding: 6px 12px 4px;
+	}
+	.sf-col:is([data-role='omp.ask.form'], [data-role='omp.ask.card']) {
+		/* a list marker's column and, of it, the space omp writes after the marker, in the text's
+		   face; a list of ten items or more numbers in two digits, which take the wide column */
+		--ask-hang: 1.15em;
+		--ask-hang-wide: 1.75em;
+		--ask-hang-space: 0.25em;
+		font: 13px/19px var(--sans);
+		color: var(--t1);
+		[data-role='omp.ask.section'] {
+			gap: 14px;
+		}
+		.sf-section[data-role='omp.ask.section'] {
+			> .sf-section-head {
+				min-height: 0;
+				font: 550 15px/20px var(--sans);
+				letter-spacing: -0.012em;
+				color: var(--t1);
+				.sf-chev {
+					display: none;
+				}
+			}
+			> .sf-section-body {
+				gap: 14px;
+				margin: 0;
+				padding: 0;
+				box-shadow: none;
+			}
+		}
+		[data-role='omp.ask.text'] {
+			font: 14px/20px var(--sans);
+			letter-spacing: -0.003em;
+			color: var(--t2);
+		}
+		[data-role='omp.ask.heading'] {
+			font: 550 14px/20px var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+		}
+		/* a list item hangs from its marker: the marker (omp's leading muted span, then a space) takes
+		   a fixed column in the item's inset, so wrapped lines start under the text, not the bullet */
+		[data-role='omp.ask.bullets'] {
+			gap: 6px;
+			&:has(> .sf-text:nth-child(10)) {
+				--ask-hang: var(--ask-hang-wide);
+			}
+			> .sf-text {
+				padding-left: var(--ask-hang);
+				> .sf-t-muted:first-child {
+					display: inline-block;
+					min-width: calc(var(--ask-hang) - var(--ask-hang-space));
+					white-space: nowrap;
+					margin-left: calc(0px - var(--ask-hang));
+					color: var(--t4);
+				}
+			}
+		}
+		.sf-t-strong {
+			font-weight: 550;
+		}
+		.sf-t-code {
+			font: 13px var(--tv-font, var(--mono));
+			padding: 1px 4px;
+			border-radius: 4px;
+			background: var(--fill-2);
+			box-shadow: none;
+		}
+		[data-role='omp.ask.pre'] {
+			border-radius: 10px;
+			background: var(--fill-2);
+		}
+		[data-role='omp.ask.table'] {
+			font: 13px/18px var(--sans);
+		}
+		[data-role='omp.ask.field'] {
+			gap: 6px;
+		}
+		/* a caption above a choice group and the group read as one question */
+		[data-role='omp.ask.text'] + [data-role='omp.ask.field'] {
+			margin-top: -8px;
+		}
+		[data-role='omp.ask.label'] {
+			font: 500 13px/18px var(--sans);
+			color: var(--t1);
+		}
+		[data-role='omp.ask.error'] {
+			font: 13px/17px var(--sans);
+			color: var(--bad-ink);
+		}
+		/* the option rows bleed to the shell's inset, their markers on the edge of the text above */
+		.sf-list[data-role='omp.ask.options'] {
+			margin: 0 -12px;
+		}
+		/* a text field without focus: its value (or placeholder) in the same well; a click focuses it */
+		:is([data-role='omp.ask.well'], [data-role='omp.ask.well.multi']) {
+			display: block;
+			padding: 8px 12px;
+			border-radius: var(--ctl-r);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			font: 14px/20px var(--sans);
+			color: var(--t1);
+			cursor: text;
+			transition: box-shadow 0.15s var(--ease);
+			&:hover {
+				box-shadow: inset 0 0 0 1px var(--l3);
+			}
+		}
+		[data-role='omp.ask.well'] {
+			height: 36px;
+			white-space: nowrap;
+		}
+		[data-role='omp.ask.well.multi'] {
+			min-height: 72px;
+			white-space: pre-wrap;
+		}
+		/* `.sf` so the well outranks input.css's `.sf-*[data-variant='field']` ring on focus */
+		.sf-input.sf,
+		.sf-editor.sf {
+			border-radius: var(--ctl-r);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			/* the well's focus: the line turns accent, no glow */
+			&.focused {
+				box-shadow: inset 0 0 0 1px var(--accent-ring);
+			}
+		}
+		.sf-input.sf {
+			height: 36px;
+			padding: 0 12px;
+		}
+		.sf-editor.sf {
+			min-height: 72px;
+			padding: 8px 12px;
+			&[data-role='omp.ask.note.editor'] {
+				min-height: 0;
+			}
+		}
+		/* A form in the composer's place still uses the form's line, including its line cap. */
+		.sf-ed-scroll {
+			font: 14px/20px var(--sans);
+		}
+		.sf-ed-prompt {
+			display: none;
+		}
+		/* an answer typed in its option's place (Other): the option's text after its prompt, no well */
+		.sf-item-field {
+			> :is(.sf-input, .sf-editor).sf {
+				height: auto;
+				min-height: 0;
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+			}
+			.sf-ed-scroll {
+				font: inherit;
+			}
+			.sf-ed-prompt {
+				display: inline;
+			}
+		}
+	}
+	/* list.css's `.sf-list .sf-item.sel:hover` is nearer the row; carry `.sf-list`'s own `.sf` */
+	.sf.sf-list[data-role='omp.ask.options'] {
+		--ask-row-y: 8px;
+		--ask-mark: 16px;
+		--ask-line: 20px;
+		.sf-list-slot {
+			gap: 2px;
+			> [data-role='omp.field'] {
+				margin: 0 12px 4px var(--ask-label-inset, 38px);
+			}
+		}
+		.sf-item {
+			position: relative;
+			flex-wrap: wrap;
+			align-items: baseline;
+			column-gap: 10px;
+			row-gap: 1px;
+			min-height: 36px;
+			padding: var(--ask-row-y) 12px var(--ask-row-y) var(--ask-label-inset, 38px);
+			border-radius: 10px;
+			/* the radio (a check is a rounded square): a ring until chosen, on the edge of the
+			   question's text (the row's 12px, as the question's) */
+			&::before {
+				content: '';
+				position: absolute;
+				left: 12px;
+				top: calc(var(--ask-row-y) + (var(--ask-line) - var(--ask-mark)) / 2);
+				width: var(--ask-mark);
+				height: var(--ask-mark);
+				border-radius: 50%;
+				box-shadow: inset 0 0 0 1.5px var(--l4);
+				/* no transition: a choice made with a key lands on its frame, and the ring never
+				   trails the highlight down the list */
+			}
+			/* a row with an icon of its own (a sign-in method) shows the icon in the mark's place,
+			   without the ring; a chosen row's check still fills it */
+			&:where(:not([data-tone]):has(> .sf-item-ic:not(.sf-hidden)))::before {
+				content: none;
+			}
+			&:hover {
+				background-color: color-mix(in srgb, var(--fill-2) 60%, transparent);
+			}
+			&:hover::before {
+				box-shadow: inset 0 0 0 1.5px var(--t3);
+			}
+			/* the highlight: the neutral plate, never a choice */
+			&.sel,
+			&.sel:hover {
+				background-color: var(--row-cur);
+				box-shadow: none;
+			}
+			&:is([data-role='omp.ask.check'], [data-role='omp.ask.other.check'])::before {
+				border-radius: 5px;
+			}
+			/* chosen: a filled radio with a dot, a filled check with the item's check glyph */
+			&:is([data-tone='accent'], [data-tone='success'])::before {
+				background: radial-gradient(circle, #fff 0 2.5px, var(--accent-fill) 3px);
+				box-shadow: none;
+			}
+			&:is([data-role='omp.ask.check'], [data-role='omp.ask.other.check']):is(
+					[data-tone='accent'],
+					[data-tone='success']
+				)::before {
+				background: var(--accent-fill);
+			}
+			.sf-item-ic {
+				position: absolute;
+				left: 12px;
+				top: calc(var(--ask-row-y) + (var(--ask-line) - var(--ask-mark)) / 2);
+				width: var(--ask-mark);
+				height: var(--ask-mark);
+				color: var(--t2);
+				.ico {
+					width: 12px;
+					height: 12px;
+				}
+			}
+			&[data-tone] .sf-item-ic {
+				color: #fff;
+			}
+		}
+		.sf-item-label {
+			flex: 0 1 auto;
+		}
+		/* an answer typed in an option's place takes its label's type */
+		:is(.sf-item-label, .sf-item-field) {
+			font: 500 14px/20px var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+			white-space: normal;
+		}
+		.sf-item-detail {
+			order: 9;
+			flex: 1 0 100%;
+			font: 13px/18px var(--sans);
+			color: var(--t3);
+			white-space: normal;
+			.sf-t-em {
+				font-style: normal;
+				color: var(--t2);
+			}
+		}
+		.sf-item-value {
+			margin-left: auto;
+			height: 20px;
+			padding: 0 8px;
+			border-radius: 999px;
+			font: 500 12px/20px var(--sans);
+			color: var(--accent-ink, var(--accent-ink));
+			background: var(--accent-tint);
+			.sf-t-accent {
+				color: inherit;
+			}
+		}
+		/* Other…: quieter until it holds an answer, which reads as one */
+		.sf-item[data-role^='omp.ask.other'] {
+			.sf-item-label {
+				color: var(--t2);
+			}
+			&:is([data-tone='accent'], [data-tone='success']) .sf-item-detail {
+				color: var(--t1);
+			}
+		}
+	}
+	/* Review: one hairline-ruled row per question, its answer under its name. A name is a tab's word
+	   or a form label a sentence long: stacked, either leaves the answer the whole row (the kind's
+	   key column, as wide as the widest key, would leave a long label's answer none) */
+	/* its rows' `gap`/`display` must beat data.css's `.sf-kv.inline > .sf-kv-item` */
+	.sf.sf-kv[data-role='omp.ask.answers'] {
+		row-gap: 0;
+		margin: 0 4px;
+		.sf-kv-item {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			padding: 9px 8px 10px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			&:last-child {
+				box-shadow: none;
+			}
+		}
+		.sf-kv-k {
+			font: 13px/18px var(--sans);
+			color: var(--t3);
+			white-space: normal;
+		}
+		.sf-kv-v {
+			font: 500 14px/20px var(--sans);
+			color: var(--t1);
+			.sf-t-dim {
+				font-weight: 400;
+				color: var(--t3);
+			}
+			.sf-t-em {
+				font-weight: 400;
+				font-style: normal;
+				color: var(--t2);
+			}
+		}
+	}
+	.sf-list[data-role='omp.plan.options'] .sf-item.sel::after {
+		display: none;
+	}
+
+	/* ---------- login: one sentence saying what to do, the device code large in a click-to-copy
+	   well, the sign-in link as a read-only field with Copy, the questions as a label over a field,
+	   then the flow's status (finished stages checked and quiet, the running one with a spinner).
+	   The footer carries Cancel and the one primary action. acpchat's URL sheet shares the roles
+	   (steps/step/code/url/waiting), so they read the same there. */
+	:is(.sf-overlay, .sf-col)[data-role='omp.overlay.login'] {
+		/* where text after the link field's icon starts, so the shortcut line hangs under the URL */
+		--login-field-x: 10px;
+		--login-hang: calc(var(--login-field-x) + 24px);
+		:is([data-role='omp.login.body'], [data-role='omp.login.steps']) {
+			gap: 14px;
+		}
+		[data-role='omp.login.step'] {
+			gap: 10px;
+		}
+		[data-role='omp.login.lead'] {
+			font: 14px/20px var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t2);
+		}
+		[data-role='omp.login.code'] {
+			--login-track: 0.16em;
+			position: relative;
+			justify-content: center;
+			align-items: center;
+			height: 76px;
+			border-radius: 12px;
+			cursor: copy;
+			text-align: center;
+			color: var(--t1);
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			transition:
+				background-color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease),
+				transform 0.15s var(--ease);
+			.sf-t-mono,
+			&.sf-text {
+				font: 600 28px/76px var(--sans);
+				letter-spacing: var(--login-track);
+				font-variant-numeric: tabular-nums;
+			}
+			/* the tracking trails the last glyph; give it back so the code sits centered */
+			> .sf-text {
+				margin-right: calc(0px - var(--login-track));
+			}
+			> .sf-icon {
+				position: absolute;
+				right: 14px;
+				top: 30px;
+				color: var(--t4);
+				transition: color 0.15s var(--ease);
+			}
+			&:hover {
+				background: var(--fill-3);
+				box-shadow: inset 0 0 0 1px var(--l2);
+				> .sf-icon {
+					color: var(--t2);
+				}
+			}
+			&:active {
+				transform: scale(0.99);
+			}
+		}
+		[data-role='omp.login.link'] {
+			gap: 8px;
+			height: 36px;
+			padding: 0 4px 0 var(--login-field-x);
+			border-radius: var(--ctl-r);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			> .sf-icon {
+				flex: none;
+				color: var(--t3);
+			}
+			> [data-role='omp.login.url'] {
+				flex: 1 1 auto;
+			}
+			> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+				height: 28px;
+				padding: 0 10px;
+				border-radius: 7px;
+			}
+		}
+		[data-role='omp.login.url'] {
+			min-width: 0;
+			color: var(--t2);
+			.sf-t-mono {
+				font-size: 12px;
+				color: inherit;
+				text-decoration: none;
+			}
+			&:hover {
+				color: var(--t1);
+			}
+		}
+		[data-role='omp.login.shortcut'] {
+			margin-top: -6px;
+			padding-left: var(--login-hang);
+			font: 12px/16px var(--sans);
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t2);
+				text-decoration: none;
+			}
+		}
+		[data-role='omp.login.answer'] {
+			gap: 10px;
+			font: 13px/18px var(--sans);
+			> .sf-text:first-child {
+				flex: 0 1 auto;
+				max-width: 60%;
+				color: var(--t3);
+			}
+			> .sf-text:last-child {
+				flex: 1 1 0;
+				min-width: 0;
+				color: var(--t1);
+			}
+		}
+		[data-role='omp.login.prompt'] {
+			gap: 8px;
+			[data-role='omp.form.field'] {
+				gap: 6px;
+			}
+			.sf-input {
+				height: 36px;
+				padding: 0 12px;
+				border-radius: var(--ctl-r);
+				background: var(--bg-1);
+				box-shadow: inset 0 0 0 1px var(--l1);
+				&.focused {
+					box-shadow: inset 0 0 0 1px var(--accent-ring);
+				}
+			}
+			/* the terminal's `> ` belongs to the TUI; the field's well already says "type here" */
+			.sf-ed-prompt {
+				display: none;
+			}
+			.sf-ed-text,
+			.sf-ed-ph {
+				font: 13px var(--sans);
+			}
+			.sf-ed-ph {
+				color: var(--t4);
+			}
+			/* the field's error: one line under it */
+			[data-role='omp.form.field'] > .sf-text {
+				font: 13px/17px var(--sans);
+				color: var(--bad-ink);
+			}
+		}
+		[data-role='omp.login.label'] {
+			font: 500 13px/18px var(--sans);
+			color: var(--t1);
+		}
+		[data-role='omp.login.status'] {
+			gap: 6px;
+			font: 13px/18px var(--sans);
+			color: var(--t3);
+		}
+		:is([data-role='omp.login.done'], [data-role='omp.login.waiting']) {
+			gap: 8px;
+			align-items: center;
+			min-height: 18px;
+		}
+		[data-role='omp.login.done'] {
+			> .sf-icon {
+				flex: none;
+				color: var(--t4);
+			}
+			&[data-tone] > .sf-icon {
+				color: var(--warn);
+			}
+			> .sf-text {
+				min-width: 0;
+			}
+		}
+		[data-role='omp.login.waiting'] {
+			color: var(--t2);
+			.sf-spinner {
+				gap: 8px;
+			}
+			/* the 12px ring centered in the 16px column the finished stages' icons use */
+			.sf-orbit {
+				margin: 0 2px;
+			}
+		}
+	}
+
+	/* ---------- hotkeys */
+	.sf-overlay[data-role='omp.overlay.hotkeys'] .sf-ov-body {
+		> .sf-col {
+			flex-direction: row;
+			flex-wrap: wrap;
+			flex-shrink: 0;
+			column-gap: 32px;
+			row-gap: 16px;
+			align-items: flex-start;
+			> [data-role='omp.hotkeys.group'] {
+				flex: 1 1 400px;
+				min-width: 0;
+			}
+		}
+		/* the groups and the Close row share one wrapping column (no wrapper to scroll on its own), so the
+	     row sticks to the sheet's bottom edge while the groups scroll under it; it carries the body's
+	     bottom padding, and blurs what scrolls under it (the footer's scroll edge, --ov-frost), faded in
+	     over its top */
+		> .sf-col > .sf-row[data-role='omp.actions'] {
+			flex: 1 0 100%;
+			justify-content: flex-end;
+			position: sticky;
+			bottom: 0;
+			z-index: 1;
+			padding: 12px 0 20px;
+			background: transparent;
+			backdrop-filter: var(--ov-frost);
+			mask-image: linear-gradient(transparent, #000 12px);
+		}
+	}
+	[data-role='omp.hotkeys.group'] > .sf-section-head {
+		font: 550 12px/1.3 var(--sans);
+		color: var(--t3);
+	}
+	.sf-table[data-role='omp.hotkeys.table'] {
+		.sf-tbl {
+			grid-template-columns: 180px minmax(0, 1fr) !important;
+		}
+		/* block cells centered by line-height, not flex: a flex cell's text is an anonymous
+		   flex item, which text-overflow never cuts with an ellipsis */
+		.sf-tbl-c {
+			height: 30px;
+			padding-top: 0;
+			padding-bottom: 0;
+			line-height: 30px;
+			box-shadow: none;
+			&:not(:first-child) {
+				color: var(--t2);
+				font-family: var(--sans);
+			}
+		}
+		.sf-t-key {
+			display: inline-flex;
+			align-items: center;
+			vertical-align: middle;
+			height: 20px;
+			min-width: 20px;
+			padding: 0 6px;
+			margin-right: 3px;
+			border-radius: var(--ctl-r-sm);
+			font: 500 12px/1 var(--sans);
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+		.sf-tbl-row.head {
+			display: none;
+		}
+		.sf-tbl-h {
+			display: none;
+		}
+	}
+
+	/* ---------- jobs, stats */
+	.sf-card[data-role='omp.jobs'] > .sf-card-body {
+		gap: 6px;
+	}
+	[data-role='omp.stats'] {
+		color: var(--t2);
+	}
+
+	/* ---------- pause: the hold at a glance. A hero (the pause tile in the attention ink — the
+	   session waits on you — beside the live hold clock and the session it holds) over a hairline,
+	   then four facts on what the hold means; the footer reassures beside Resume */
+	.sf-overlay[data-role='omp.overlay.pause'] {
+		.sf-ov-body > .sf-col {
+			gap: 18px;
+		}
+		.sf-row[data-role='omp.pause.hero'] {
+			gap: 14px;
+			padding: 2px 0 18px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			> .sf-col {
+				min-width: 0;
+			}
+		}
+		.sf-icon[data-role='omp.pause.glyph'] {
+			flex: none;
+			width: 44px;
+			height: 44px;
+			border-radius: 12px;
+			color: var(--ink-pen, var(--warn));
+			background: rgb(from var(--ink-pen, var(--warn)) r g b/12%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--ink-pen, var(--warn)) r g b/18%);
+			.ico {
+				width: 20px;
+				height: 20px;
+				stroke-width: 2.2;
+			}
+		}
+		.sf-elapsed[data-role='omp.pause.clock'] {
+			font: 550 28px/1.15 var(--sans);
+			letter-spacing: -0.03em;
+			font-variant-numeric: tabular-nums;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.pause.session'] {
+			font-size: 13px;
+			.sf-t-muted {
+				color: var(--t2);
+			}
+		}
+		.sf-col[data-role='omp.pause.facts'] {
+			gap: 14px;
+		}
+		.sf-row[data-role='omp.pause.fact'] {
+			gap: 12px;
+			> .sf-icon {
+				flex: none;
+				margin-top: 1px;
+				color: var(--t3);
+			}
+			.sf-t-strong {
+				font-weight: 500;
+				color: var(--t1);
+			}
+			.sf-t-muted {
+				font-size: 13px;
+				line-height: 1.45;
+				color: var(--t3);
+			}
+		}
+		.sf-text[data-role='omp.pause.note'] {
+			flex: 0 1 auto;
+			min-width: 0;
+			padding-left: 8px;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			font-size: 13px;
+			.sf-t-muted {
+				color: var(--t3);
+			}
+		}
+	}
+
+	/* ---------- report: a read-only command report (/context, /changelog, /tools, /mcp …) set on
+	   the reading measure — a 720px sheet whose plain-text and markdown bodies read as Geist copy
+	   with calm, ink-colored headings. /context leads with the tokens used as a figure beside the
+	   room left before auto-compaction, one stacked bar ticked where compaction fires, then the
+	   breakdown as quiet 28px rows (swatch · name · mono tokens · share, the exact count in the
+	   tooltip) with free space and the buffer under a hairline, and snapcompact's estimate as a
+	   titled group under another. */
+	.sf-overlay.sz-lg[data-role='omp.overlay.report'] .sf-ov-card {
+		width: min(720px, 100%);
+	}
+	/* Summon's report hugs short content. A long report scrolls on its own
+	   reading measure, leaving the title and the Close row outside it. */
+	.sf-compact
+		.sf-overlay:not(.sz-full, .at-side, .ph)[data-role='omp.overlay.report']
+		[data-role='omp.report.body'] {
+		max-height: 360px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		> * {
+			flex-shrink: 0;
+		}
+	}
+	.sf-overlay[data-role='omp.overlay.report'] {
+		.sf-col[data-role='omp.report.body'] {
+			min-width: 0;
+			> :is(.sf-text, .sf-md) {
+				font: 14px/21px var(--sans);
+				letter-spacing: -0.003em;
+				color: var(--t1);
+			}
+		}
+		.sf-md .md {
+			p {
+				margin: 0 0 12px;
+			}
+			:is(h1, h2, h3, h4) {
+				color: var(--t1);
+			}
+			li {
+				margin: 0 0 6px;
+			}
+			li::marker {
+				color: var(--t4);
+			}
+		}
+		.sf-region:not(.sf-h-annotated) & .sf-md .md {
+			:is(h1, h2, h3) {
+				margin: 24px 0 8px;
+				letter-spacing: -0.014em;
+			}
+			h1 {
+				font: 600 17px/1.3 var(--sans);
+			}
+			h2 {
+				font: 600 15px/1.3 var(--sans);
+			}
+			h3 {
+				margin: 14px 0 6px;
+				font: 550 13px/1.3 var(--sans);
+				letter-spacing: 0;
+				color: var(--t3);
+			}
+			> :is(h1, h2, h3):first-child {
+				margin-top: 0;
+			}
+		}
+		.sf-col[data-role='omp.context'] {
+			gap: 0;
+		}
+		.sf-row[data-role='omp.context.summary'] {
+			gap: 4px 16px;
+			margin-bottom: 14px;
+		}
+		.sf-text[data-role='omp.context.used'] {
+			font: 13px/28px var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+			.sf-t-strong {
+				margin-right: 2px;
+				font: 600 28px/28px var(--sans);
+				letter-spacing: -0.032em;
+				color: var(--t1);
+			}
+			.sf-t-dim {
+				color: var(--t3);
+			}
+		}
+		.sf-text[data-role='omp.context.room'] {
+			font: 13px/1.3 var(--sans);
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+		}
+		.sf-col[data-role='omp.context'] > .sf-meter {
+			margin-bottom: 16px;
+		}
+		.sf-col[data-role='omp.context.cats'] {
+			gap: 0;
+		}
+		.sf-layer.sf-short-list & .sf-col[data-role='omp.context.cats'] {
+			flex: none;
+			max-height: calc(var(--sf-popup-rows) * 28px);
+			overflow-y: auto;
+			overflow-x: hidden;
+			scrollbar-width: thin;
+			> .sf-row {
+				flex: none;
+				margin: 0;
+			}
+			/* Keep the free-space divider inside its row, not in an extra
+			   gap that would cut off the last visible category. */
+			> .sf-row[data-role='omp.context.cat'] + .sf-row[data-role^='omp.context.cat.'] {
+				margin-top: 0;
+				&::before {
+					top: 0;
+				}
+			}
+		}
+		.sf-row:is(
+			[data-role='omp.context.cat'],
+			[data-role^='omp.context.cat.'],
+			[data-role='omp.context.snap.row']
+		) {
+			position: relative;
+			gap: 10px;
+			height: 28px;
+			margin: 0 -8px;
+			padding: 0 8px;
+			border-radius: 8px;
+			transition: background-color 0.15s var(--ease);
+			&:hover {
+				background-color: var(--fill-2);
+			}
+		}
+		/* free space and the buffer are what's left of the window, not what fills it */
+		.sf-row[data-role='omp.context.cat'] + .sf-row[data-role^='omp.context.cat.'] {
+			margin-top: 9px;
+			&::before {
+				content: '';
+				position: absolute;
+				top: -5px;
+				left: 8px;
+				right: 8px;
+				height: 1px;
+				background: var(--l1);
+			}
+		}
+		.sf-text[data-role='omp.context.swatch'] {
+			flex: none;
+			display: flex;
+			> span {
+				width: 10px;
+				height: 10px;
+				border-radius: 3px;
+				font-size: 0;
+				line-height: 0;
+				background-color: currentColor;
+			}
+		}
+		.sf-row[data-role='omp.context.cat.free'] .sf-text[data-role='omp.context.swatch'] > span {
+			background-color: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l4);
+		}
+		.sf-row[data-role='omp.context.cat.buffer'] .sf-text[data-role='omp.context.swatch'] > span {
+			background-image: repeating-linear-gradient(
+				135deg,
+				rgb(255 255 255 / 45%) 0 1.5px,
+				transparent 1.5px 4px
+			);
+		}
+		.sf-text[data-role='omp.context.label'] {
+			font: 13px/1.3 var(--sans);
+			color: var(--t1);
+		}
+		.sf-row[data-role^='omp.context.cat.'] .sf-text[data-role='omp.context.label'] {
+			color: var(--t2);
+		}
+		.sf-text:is([data-role='omp.context.tokens'], [data-role='omp.context.share']) {
+			flex: none;
+			min-width: 52px;
+			font: 13px/1.3 var(--sans);
+			font-variant-numeric: tabular-nums;
+			text-align: right;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.context.share'] {
+			min-width: 56px;
+			font-size: 12px;
+			color: var(--t3);
+		}
+		.sf-col[data-role='omp.context.snap'] {
+			gap: 0;
+			margin-top: 14px;
+			padding-top: 14px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.sf-text[data-role='omp.context.snap.head'] {
+			margin-bottom: 4px;
+			font: 13px/20px var(--sans);
+			color: var(--t3);
+			.sf-t-strong {
+				font-weight: 550;
+				color: var(--t2);
+			}
+			.sf-t-dim {
+				color: var(--t3);
+			}
+		}
+		.sf-text[data-role='omp.context.snap.note'] {
+			font: 13px/20px var(--sans);
+			color: var(--t3);
+		}
+		.sf-row[data-role='omp.context.snap.row'] {
+			.sf-text[data-role='omp.context.label'] {
+				flex: none;
+			}
+			.sf-text[data-role='omp.context.detail'] {
+				min-width: 0;
+				font: 13px/1.3 var(--sans);
+				text-align: right;
+				color: var(--t3);
+				font-variant-numeric: tabular-nums;
+			}
+			.sf-text[data-role='omp.context.tokens'] .sf-t-strong {
+				font-weight: 600;
+			}
+		}
+	}
+
+	/* ---------- hook-editor: the multi-line prompt an extension asks for (and the ask's custom answer
+	   and note). Its parts: a heading (the title over its muted detail lines, or the prompt's name
+	   over the question), the text written straight on the sheet — no box in a box, the caret says
+	   where it goes — and Open in editor · Cancel · Submit. Keys live in the buttons' tooltips.
+	   In the dock, in the composer's place, it is the chat style's dock sheet (glass, paper, box)
+	   laid out as the palette is: the heading over a hairline, the footer under one, full-bleed,
+	   both inset by --he-x (a chat style retunes it). Embedded in another sheet (the advisor's
+	   instructions page) it is a flat column in its host's frame. */
+	.sf-col[data-role='omp.overlay.hook-editor'] {
+		--he-lh: 22px;
+		--he-x: 20px;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		> .sf-col[data-role='omp.hook-editor.head'] {
+			gap: 3px;
+			min-width: 0;
+		}
+		.sf-text[data-role='omp.hook-editor.title'] {
+			font: 550 14px/1.35 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.hook-editor.detail'] {
+			font: 13px/1.45 var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		.sf-text[data-role='omp.hook-editor.eyebrow'] {
+			font: 500 12px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		/* the text: prose on the sheet's own paper, a line box the composer's height */
+		:is([data-role='omp.hook-editor.field'], [data-role='omp.hook-editor.line']) {
+			min-width: 0;
+			.sf-editor,
+			.sf-editor.focused {
+				--sf-lh: var(--he-lh);
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+				font: 14px/22px var(--sans);
+				letter-spacing: -0.006em;
+				color: var(--t1);
+			}
+			.sf-ed-ph {
+				color: var(--t4);
+			}
+		}
+		/* a message (a commit, instructions) gets room for three lines before it grows; an answer one */
+		[data-role='omp.hook-editor.field'] .sf-editor {
+			min-height: calc(3 * var(--he-lh));
+		}
+		.sf-row[data-role='omp.actions'] {
+			gap: 6px;
+			padding-top: 0;
+			flex-wrap: nowrap;
+		}
+	}
+	/* region-qualified to outrank the chat styles' dock-sheet insets */
+	.sf-region.sf-dock .sf-col[data-role='omp.overlay.hook-editor'] {
+		gap: 0;
+		padding: 0;
+		> .sf-col[data-role='omp.hook-editor.head'] {
+			padding: 14px var(--he-x) 12px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		> :is([data-role='omp.hook-editor.field'], [data-role='omp.hook-editor.line']) {
+			padding: 12px var(--he-x) 14px;
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			padding: 9px 10px 9px 12px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	.sf-region.sf-layer .sf .sf-col[data-role='omp.overlay.hook-editor'] {
+		gap: 14px;
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		backdrop-filter: none;
+		box-shadow: none;
+		animation: none;
+	}
+
+	/* ---------- sessionInfo: three tiers. Who the session is (the id and file as one soft well of
+	   copyable mono fields), how full its context window is (a figure over a full-width meter), then
+	   the report as quiet palette group labels over hairline rows: key/value rows for the provider
+	   and servers, counts in a two-column grid whose figures right-align in tabular mono and whose
+	   Total sits last over a stronger hairline. */
+	.sf-overlay[data-role='omp.overlay.sessionInfo'] {
+		.sf-ov-body > .sf-col {
+			gap: 20px;
+		}
+		.sf-col[data-role='omp.info.identity'] {
+			gap: 0;
+			border-radius: 10px;
+			background: var(--fill-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+		.sf-row[data-role='omp.info.field'] {
+			gap: 10px;
+			min-height: 36px;
+			padding: 0 6px 0 12px;
+			& + .sf-row[data-role='omp.info.field'] {
+				box-shadow: inset 0 1px 0 var(--l1);
+			}
+			> .sf-text {
+				min-width: 0;
+			}
+		}
+		.sf-text[data-role='omp.info.label'] {
+			width: 32px;
+			color: var(--t3);
+		}
+		/* a click anywhere on the value copies it, the glyph says so. Hover and press tint at
+		   once and ease out; the press is a second tint (an inset fill) so its release eases on
+		   its own clock while the hover stays */
+		.sf-row[data-role='omp.info.copy'] {
+			min-width: 0;
+			height: 26px;
+			margin: 0 0 0 -6px;
+			padding: 0 6px;
+			border-radius: 7px;
+			transition:
+				background-color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease);
+			&:hover {
+				background: var(--fill-2);
+				transition:
+					background-color 0s,
+					box-shadow 0.3s var(--ease);
+			}
+			&:active {
+				box-shadow: inset 0 0 0 99px var(--l1);
+				transition: box-shadow 0s;
+			}
+			&:hover > .sf-icon {
+				color: var(--t1);
+				transition: color 0s;
+			}
+		}
+		.sf-icon[data-role='omp.info.copy.ic'] {
+			flex: none;
+			width: 14px;
+			height: 14px;
+			color: var(--t4);
+			user-select: none;
+			-webkit-user-select: none;
+			transition: color 0.15s var(--ease);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		/* the session id reads as the sheet's subject; the path's directory steps back */
+		.sf-row[data-role='omp.info.field'] .sf-t-mono {
+			color: var(--t1);
+		}
+		.sf-row[data-role='omp.info.field'] .sf-t-path {
+			color: var(--t1);
+			.dir {
+				color: var(--t3);
+			}
+		}
+		.sf-col[data-role='omp.info.context'] {
+			gap: 8px;
+		}
+		/* group labels: the palette's (kit .ck-group), quiet sans over the first hairline */
+		.sf-row[data-role='omp.info.contextHead'],
+		.sf-section[data-role='omp.info.group'] > .sf-section-head {
+			min-height: 0;
+			gap: 8px;
+			padding: 0 0 6px;
+			font: 500 12px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		.sf-row[data-role='omp.info.contextHead'] {
+			padding: 0;
+			.sf-t-muted {
+				color: var(--t3);
+			}
+			.sf-t-strong {
+				margin-left: 4px;
+				font-weight: 550;
+				color: var(--t1);
+			}
+		}
+		.sf-section[data-role='omp.info.group'] {
+			> .sf-section-head .sf-chev {
+				display: none;
+			}
+			> .sf-section-body {
+				gap: 0;
+				margin: 0;
+				padding: 0;
+				box-shadow: none;
+			}
+		}
+		/* rows: 28px on hairlines, keys in sans --t2, values --t1 (mono where the report's values
+		   are machine strings; server names are keys in mono) */
+		.sf-kv:is(
+			[data-role='omp.info.kv'],
+			[data-role='omp.info.names'],
+			[data-role='omp.info.nums'],
+			[data-role='omp.info.total']
+		) {
+			row-gap: 0;
+			column-gap: 16px;
+			font-size: 13px;
+			.sf-kv-item {
+				padding: 6px 0;
+				line-height: 16px;
+				box-shadow: inset 0 1px 0 var(--l1);
+			}
+			.sf-kv-k {
+				font-family: var(--sans);
+				line-height: 16px;
+				color: var(--t2);
+			}
+			.sf-kv-v {
+				line-height: 16px;
+				color: var(--t1);
+			}
+		}
+		.sf-kv[data-role='omp.info.names'] .sf-kv-k {
+			font: 13px/16px var(--sans);
+			color: var(--t1);
+		}
+		.sf-kv:is([data-role='omp.info.nums'], [data-role='omp.info.total']) {
+			.sf-kv-item {
+				grid-template-columns: minmax(0, 1fr) max-content;
+			}
+			.sf-kv-k {
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.sf-kv-v {
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+			}
+		}
+		.sf-kv[data-role='omp.info.total'] {
+			.sf-kv-item {
+				box-shadow: inset 0 1px 0 var(--l2);
+			}
+			.sf-kv-k,
+			.sf-kv-v,
+			.sf-kv-v .sf-t-mono {
+				font-weight: 550;
+				color: var(--t1);
+			}
+		}
+		.sf-text[data-role='omp.info.note'] {
+			padding: 6px 0;
+			line-height: 16px;
+			color: var(--t3);
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.sf-row[data-role='omp.info.stats'] {
+			gap: 20px 28px;
+		}
+		.sf-col[data-role='omp.info.column'] {
+			flex: 1 1 200px;
+			min-width: 0;
+			gap: 20px;
+		}
+	}
+
+	/* ---------- btwHistory: a mail-style reader. The sheet keeps one height while the selection moves;
+	   the past questions sit in a full-height column of two-line palette rows (the question, then its
+	   time, follow-ups and any status but answered) beside a hairline, and the selected one reads on
+	   the right as a short document: the question as its title, a quiet meta line, the answer as Geist
+	   prose on a reading measure, each follow-up under a hairline, the follow-up field under the last.
+	   Both panes scroll on their own, so the list stays put through a long answer; while the reader
+	   has the keys the list's selection rests as a plain fill. Empty: a palette-sized sheet saying how
+	   to ask one. */
+	.sf-overlay[data-role='omp.overlay.btwHistory'] {
+		&.sz-lg .sf-ov-card {
+			height: min(720px, 100%);
+		}
+		/* the panes run edge to edge: the body has no insets, so the footer bleeds without margins */
+		.sf-ov-body {
+			--ov-x: 0px;
+			--ov-start: 0px;
+			--ov-y: 0px;
+			--ov-end: 0px;
+			gap: 0;
+			overflow: hidden;
+		}
+		.sf-ov-body > .sf-col {
+			flex: 1;
+			min-height: 0;
+		}
+		.sf-row[data-role='omp.btw.body'] {
+			flex: 1;
+			min-height: 0;
+			align-items: stretch;
+			gap: 0;
+		}
+		.sf-col[data-role='omp.btw.history'] {
+			flex: none;
+			width: min(300px, 38%);
+			padding: 8px;
+			overflow-y: auto;
+			scrollbar-width: thin;
+			box-shadow: inset -1px 0 0 var(--l1);
+		}
+		.sf-list[data-role^='omp.btw.list'] {
+			--sf-row: 50px;
+			.sf-list-slot {
+				gap: 2px;
+			}
+			.sf-item {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto;
+				align-content: center;
+				column-gap: 10px;
+				row-gap: 2px;
+				padding: 0 12px;
+			}
+			.sf-item-label {
+				grid-column: 1 / -1;
+				font: 13px/18px var(--sans);
+				letter-spacing: -0.003em;
+				color: var(--t1);
+			}
+			.sf-item.sel .sf-item-label {
+				font-weight: 500;
+			}
+			.sf-item-detail,
+			.sf-item-value {
+				grid-row: 2;
+				font: 12px/16px var(--sans);
+				color: var(--t3);
+			}
+			.sf-item-value {
+				grid-column: 2;
+				max-width: none;
+			}
+			:is(.sf-item-label, .sf-item-detail) .sf-t-mono {
+				font-size: 12px;
+			}
+			.sf-item-detail .sf-t-mono {
+				font-size: 12px;
+			}
+		}
+		/* the reader has the keys: the selection rests, no gradient edge */
+		.sf-ov-card .sf-list[data-role='omp.btw.list.idle'] .sf-item.sel {
+			background-color: var(--fill-2);
+		}
+		.sf-ov-card .sf-list[data-role='omp.btw.list.idle'] .sf-item.sel::after {
+			display: none;
+		}
+		.sf-col[data-role='omp.btw.reader'] {
+			overflow-y: auto;
+			scrollbar-width: thin;
+			padding: 22px 32px 28px;
+		}
+		.sf-col[data-role='omp.btw.thread'] {
+			width: 100%;
+			max-width: 680px;
+			margin: 0 auto;
+		}
+		.sf-col[data-role='omp.btw.turn'] {
+			gap: 0;
+		}
+		.sf-col[data-role='omp.btw.turn'] + .sf-col[data-role='omp.btw.turn'] {
+			margin-top: 22px;
+			padding-top: 20px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.sf-md:is([data-role='omp.btw.question'], [data-role='omp.btw.followup']) .md {
+			color: var(--t1);
+			p {
+				margin: 0;
+			}
+			code {
+				padding: 1px 5px;
+				border-radius: 5px;
+				font: 0.86em var(--tv-font, var(--mono));
+				background: var(--fill-3);
+				box-shadow: none;
+			}
+		}
+		.sf-md[data-role='omp.btw.question'] {
+			font: 600 17px/1.35 var(--sans);
+			letter-spacing: -0.016em;
+		}
+		.sf-md[data-role='omp.btw.followup'] {
+			font: 550 15px/1.4 var(--sans);
+			letter-spacing: -0.01em;
+		}
+		.sf-text[data-role='omp.btw.meta'] {
+			margin: 4px 0 14px;
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		/* the answer: Geist prose, as the chat reads its replies */
+		.sf-col[data-role='omp.btw.answer'] > .sf-md {
+			gap: 12px;
+			font: 14px/1.6 var(--sans);
+			letter-spacing: -0.006em;
+			.md {
+				font: inherit;
+			}
+			.md p {
+				margin: 0 0 12px;
+			}
+			.md > :last-child {
+				margin-bottom: 0;
+			}
+			.md :not(pre) > code {
+				padding: 1px 6px;
+				border-radius: 6px;
+				font: 13px/1 var(--tv-font, var(--mono));
+				background: var(--fill-3);
+				box-shadow: none;
+			}
+			.md :is(ul, ol) {
+				margin: 0 0 12px;
+				padding-left: 22px;
+			}
+			.md li {
+				margin: 0 0 6px;
+				padding-left: 4px;
+			}
+			.md li:last-child {
+				margin-bottom: 0;
+			}
+			.md a {
+				text-decoration-color: rgb(from var(--sf-link) r g b/22%);
+			}
+		}
+		.sf-text[data-role='omp.btw.pending'] {
+			font: italic 14px/1.6 var(--sans);
+		}
+		.sf-text[data-role='omp.btw.error'] {
+			margin-top: 4px;
+			padding: 8px 12px;
+			border-radius: 10px;
+			font: 13px/1.45 var(--sans);
+			background: var(--bad-tint);
+			box-shadow: inset 0 0 0 1px var(--bad-border);
+		}
+		.sf-text[data-role='omp.btw.note'] {
+			margin-top: 8px;
+			font: 13px/1.4 var(--sans);
+		}
+		.sf-col[data-role='omp.btw.composer'] {
+			margin-top: 22px;
+			padding-top: 18px;
+			box-shadow: inset 0 1px 0 var(--l1);
+			.sf-input {
+				height: 38px;
+				padding: 0 12px;
+				border-radius: 10px;
+				font: 14px var(--sans);
+			}
+			.sf-ed-prompt {
+				font-weight: 500;
+			}
+		}
+		.sf-text[data-role='omp.btw.notice'] {
+			font: 13px/1.4 var(--sans);
+		}
+		.sf-text[data-role='omp.btw.copied'] {
+			padding: 0 4px;
+			font: 500 13px/1 var(--sans);
+			white-space: pre;
+		}
+		.sf-col[data-role='omp.btw.empty'] {
+			gap: 6px;
+			padding: 40px 32px 36px;
+			text-align: center;
+		}
+		.sf-text[data-role='omp.btw.empty.title'] {
+			font: 550 15px/1.3 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.btw.empty.hint'] {
+			max-width: 360px;
+			font: 13px/1.5 var(--sans);
+			color: var(--t3);
+		}
+	}
+
+	/* ---------- spotlight: how Spotlight shaped a tool result. A sheet nine tenths of the pane (a
+	   narrow pane gets it full size), one column: the parameters Spotlight was asked with (collapsed
+	   to the intent, a muted name before each value, the toggle at the row's end), the summary legend
+	   (a tinted swatch and muted count per class of line) with the budget at its end, then the
+	   original output as one code element filling the rest (the overview strip across its top, folds
+	   over what the model did not see, each row washed by its rank score), the notes the model saw,
+	   and the footer with the wash's key beside Close. The body doesn't scroll; the code's own lines do
+	   (both ways, the gutter staying with its lines). */
+	.sf-overlay[data-role='omp.overlay.spotlight'] {
+		&.sz-lg .sf-ov-card {
+			width: 90%;
+			height: 90%;
+		}
+		.sf-ov-body {
+			gap: 0;
+			overflow: hidden;
+		}
+		.sf-ov-body > .sf-col {
+			flex: 1;
+			min-height: 0;
+			gap: 12px;
+			> :not(.sf-code) {
+				flex: none;
+			}
+		}
+		/* the request: a muted name column, the value beside it, the toggle at the first row's end */
+		.sf-col[data-role='omp.spotlight.params'] {
+			gap: 3px;
+		}
+		.sf-row[data-role='omp.spotlight.param'] {
+			gap: 12px;
+			> .sf-text:first-child {
+				flex: none;
+				width: 64px;
+				padding: 0 2px;
+				font: 500 12px/18px var(--sans);
+				letter-spacing: 0;
+				color: var(--t3);
+			}
+			> .sf-text:nth-child(2) {
+				flex: 1 1 0;
+				min-width: 0;
+				font: 13px/18px var(--sans);
+				color: var(--t2);
+			}
+		}
+		.sf-text[data-role='omp.spotlight.more'] {
+			flex: none;
+			margin-left: auto;
+			font: 500 12px/18px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+			cursor: pointer;
+			white-space: nowrap;
+			transition: color 0.15s var(--ease);
+			&:hover {
+				color: var(--t1);
+				text-decoration: underline;
+			}
+		}
+		/* the legends (the summary's classes of line, the footer's key to the rows' wash): a swatch
+		   in its tone, or the heat ramp, before a muted label */
+		.sf-row[data-role='omp.spotlight.summary'] {
+			gap: 6px 16px;
+			padding: 0 2px;
+		}
+		.sf-row[data-role='omp.spotlight.legend'] {
+			gap: 16px;
+			padding-left: 6px;
+		}
+		.sf-row[data-role='omp.spotlight.key'] {
+			flex: none;
+			gap: 6px;
+			> .sf-text:last-child {
+				font: 11px/16px var(--sans);
+				letter-spacing: 0;
+				color: var(--t3);
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+		}
+		.sf-text[data-role='omp.spotlight.swatch'] {
+			flex: none;
+			font: 10px/16px var(--sans);
+			color: var(--t3);
+			&[data-tone] {
+				color: var(--tc);
+			}
+		}
+		.sf-text[data-role='omp.spotlight.ramp'] {
+			flex: none;
+			width: 28px;
+			height: 8px;
+			border-radius: 2px;
+			background: linear-gradient(90deg, var(--sf-heat-lo), var(--sf-heat-hi));
+			opacity: 0.7;
+		}
+		.sf-text[data-role='omp.spotlight.budget'] {
+			font: 11px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
+		/* the original: the code fills the column and scrolls its own lines under the overview strip */
+		.sf-code[data-role='omp.spotlight.code'] {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 0;
+			min-height: 0;
+			/* inset by margins, not padding: the strip's fixed height holds its bars and band, and
+			   the bracket places itself in the same box they do */
+			> .sf-code-map {
+				flex: none;
+				width: auto;
+				margin: 10px 12px 8px;
+			}
+			> .sf-code-body {
+				flex: 1 1 0;
+				min-height: 0;
+				overflow: auto;
+			}
+			> .sf-code-map:not(.sf-hidden) + .sf-code-body {
+				border-top: 1px solid var(--l1);
+			}
+		}
+		/* the notes the model saw: a muted label over the notes in small mono */
+		.sf-col[data-role='omp.spotlight.notes'] {
+			gap: 2px;
+			padding: 0 2px;
+			> .sf-text {
+				font: 12px/17px var(--sans);
+				color: var(--t3);
+			}
+			> .sf-text:first-child {
+				font: 500 11px/16px var(--sans);
+			}
+		}
+	}
+
+	/* the sheet's code and the hot line in a fold's hover card (drawn in the layer, outside the sheet)
+	   are code: the terminal's mono face and size, not the sheet's Geist */
+	.sf-code[data-role='omp.spotlight.code'],
+	[data-role='omp.spotlight.card'] .sf-code {
+		font-family: var(--tv-font, var(--mono)), 'Ioskeley Mono Term', monospace;
+		font-size: var(--sf-fs, 12px);
+		line-height: var(--sf-lh, 17px);
+		letter-spacing: 0;
+	}
+	/* why a line stayed or went, one hue each wherever the sheet draws it (legend swatches, gutter
+	   edges and numbers, overview bars, rank segments): the theme's tones would draw attention and
+	   context in near hues and structure in plain ink. Attention blue, structure violet, context
+	   teal; named (`user`) and cut though hot (`error`) keep the theme's tones. */
+	.sf-overlay[data-role='omp.overlay.spotlight'] [data-tone='accent'],
+	[data-role='omp.spotlight.card'] [data-tone='accent'] {
+		--tc: var(--accent);
+	}
+	.sf-overlay[data-role='omp.overlay.spotlight'] [data-tone='neutral'],
+	[data-role='omp.spotlight.card'] [data-tone='neutral'] {
+		--tc: var(--data-7);
+	}
+	.sf-overlay[data-role='omp.overlay.spotlight'] [data-tone='info'],
+	[data-role='omp.spotlight.card'] [data-tone='info'] {
+		--tc: var(--data-4);
+	}
+	/* attention marks keep their full hue here (search-match accents are capped elsewhere); the edge
+	   says why, so the numbers stay muted but for a hot line the budget cut */
+	.sf-overlay[data-role='omp.overlay.spotlight'] .sf-ln.mk[data-tone='accent'],
+	[data-role='omp.spotlight.card'] .sf-ln.mk[data-tone='accent'] {
+		--mk: var(--tc);
+	}
+	.sf-overlay[data-role='omp.overlay.spotlight'] .sf-ln.mk:not([data-tone='error']) > .sf-gut,
+	[data-role='omp.spotlight.card'] .sf-ln.mk:not([data-tone='error']) > .sf-gut {
+		color: var(--t4);
+	}
+	/* the overview's band (the lines the model saw) in the attention hue */
+	.sf-overlay[data-role='omp.overlay.spotlight'] .sf-map-band > .r {
+		background: var(--accent);
+		opacity: 0.45;
+	}
+	/* the sheet's code and the card's line: the wash carries the score and the gutter the tone (its
+	   edge and number), so a row the wash leaves bare (a blank line) loses its tone's tint too */
+	.sf-code[data-role='omp.spotlight.code'] .sf-code-lines > .sf-ln.mk:not(.wash):not(.sf-fold),
+	[data-role='omp.spotlight.card'] .sf-code-lines > .sf-ln.mk:not(.wash):not(.sf-fold) {
+		background: none;
+	}
+
+	/* ---------- jobs: one strip with a fixed icon and independently scrolling tabs */
+	.sf-overlay[data-role='omp.overlay.jobs'] {
+		--ov-y: 8px;
+		.sf-ov-body > .sf-col {
+			gap: 0;
+		}
+		.sf-row[data-role='omp.jobs.bar'] {
+			--job-tab-h: 28px;
+			align-items: center;
+			gap: 8px;
+			padding: 0 10px 8px;
+			margin-inline: calc(0px - var(--ov-start, var(--ov-x))) calc(0px - var(--ov-x));
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		.sf-icon[data-role='omp.jobs.prefix'] {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 24px;
+			color: var(--t2);
+		}
+		.sf-tabs[data-role='omp.jobs.tabs'] {
+			display: flex;
+			flex: 1;
+			flex-wrap: nowrap;
+			align-items: center;
+			overflow-x: auto;
+			overflow-y: hidden;
+			overscroll-behavior: contain;
+			box-shadow: none;
+			gap: 4px;
+			:is(.sf-tab, .kit-tab-item) {
+				flex: none;
+				height: var(--job-tab-h);
+				border-radius: 6px;
+			}
+			.sf-tab {
+				display: flex;
+				align-items: center;
+				min-width: 0;
+				max-width: min(224px, 52vw);
+				padding: 0 8px;
+				gap: 6px;
+				box-shadow: none;
+				&.on {
+					color: var(--t1);
+				}
+				&:focus-visible {
+					box-shadow: var(--row-focus);
+				}
+			}
+			.sf-tab.on,
+			.kit-tab-item:has(> .sf-tab.on) {
+				background-color: var(--sel-bg);
+			}
+			.kit-tab-item > .sf-tab {
+				border-radius: 6px 0 0 6px;
+				&.on {
+					background: none;
+				}
+			}
+			.kit-tab-label {
+				display: block;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			/* the elapsed time: a quiet regular weight under the medium label */
+			.kit-tab-badge {
+				margin: 0;
+				font-size: 11px;
+				font-weight: 400;
+				font-variant-numeric: tabular-nums;
+			}
+			.kit-tab-close {
+				display: grid;
+				place-items: center;
+				width: var(--job-tab-h);
+				height: var(--job-tab-h);
+				border-radius: 0 6px 6px 0;
+				font-size: 16px;
+				&:hover {
+					color: var(--bad-ink);
+					background-color: var(--fill-2);
+				}
+			}
+		}
+		/* a phone sheet's head names the jobs and holds Done (phone_sheet.rs): the strip drops its
+		   icon and lines its first tab's label up under the title */
+		&.ph .sf-row[data-role='omp.jobs.bar'] {
+			--job-tab-h: 44px;
+			padding-inline-start: 12px;
+			.sf-icon[data-role='omp.jobs.prefix'] {
+				display: none;
+			}
+		}
+		/* on a phone it opens at the medium detent on the glass (phone_sheet.rs MEDIUM) at one
+		   height whichever job is open, its body scrolling, so switching tabs never jumps the sheet;
+		   pulled up it fills the pane and turns solid (omp-phone.css .ph-up). No jobs sits centered */
+		&.ph:not(.ph-up) > .sf-ov-card {
+			height: 60%;
+		}
+		&.ph .sf-ov-body > .sf-col {
+			flex-grow: 1;
+		}
+		&.ph .sf-col[data-role='omp.jobs.empty'] {
+			margin-block: auto;
+		}
+		.sf-col[data-role='omp.jobs.detail'] {
+			gap: 8px;
+			padding-top: 8px;
+		}
+		.sf-col[data-role='omp.jobs.about'] {
+			gap: 3px;
+			> .sf-text {
+				display: -webkit-box;
+				-webkit-box-orient: vertical;
+				-webkit-line-clamp: 2;
+				overflow: hidden;
+			}
+		}
+		.sf-text[data-role='omp.jobs.title'] {
+			font: 550 15px/1.4 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.jobs.caption'] {
+			font-size: 13px;
+			line-height: 1.45;
+		}
+		.sf-code[data-role='omp.jobs.command'] {
+			padding-inline: 0;
+			font: 13px/1.6 var(--tv-font, var(--mono));
+		}
+		.sf-shell[data-role='omp.jobs.command'] {
+			padding-inline-start: 20px;
+		}
+		.sf-kv[data-role='omp.jobs.facts'] {
+			font-size: 11px;
+			row-gap: 4px;
+			.sf-kv-k {
+				color: var(--t3);
+			}
+			.sf-kv-v {
+				color: var(--t2);
+			}
+			.sf-kv-v .sf-t-num {
+				color: inherit;
+			}
+			.sf-kv-item {
+				gap: 6px;
+			}
+		}
+		/* the output pane: one header line over its text (with nothing yet, the same well holds one
+		   quiet centered line). The header names the shown source in a quiet menu of every place the
+		   command writes (its own output, each pipe, each redirected file), then where that is in muted
+		   mono, cut with an ellipsis before it can push the right edge off, and at the right edge how
+		   the pane picks: "Following" (its dot pulses while the followed source flows, tone pending),
+		   or "Follow live" while the user pinned a step in the command above */
+		.sf-col[data-role='omp.jobs.out'] {
+			gap: 6px;
+		}
+		.sf-ansi[data-role='omp.jobs.output'] {
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+		}
+		.sf-row[data-role='omp.jobs.source'] {
+			flex-wrap: nowrap;
+			align-items: center;
+			gap: 8px;
+			min-width: 0;
+			min-height: 24px;
+			> .sf-menu {
+				flex: none;
+				align-self: center;
+				margin-left: -6px;
+				> .sf-menu-trigger {
+					display: flex;
+					align-items: center;
+					gap: 4px;
+					height: 22px;
+					padding: 0 6px;
+					border-radius: 6px;
+					font: 500 12px/1 var(--sans);
+					color: var(--t1);
+				}
+			}
+			> .sf-spacer {
+				flex: 1 0 0;
+				min-width: 0;
+				height: 0;
+			}
+			> .sf-button {
+				height: 22px;
+				padding: 0 8px;
+				margin-right: -8px;
+				border-radius: 6px;
+				font: 500 12px/1 var(--sans);
+				color: var(--accent-ink);
+			}
+		}
+		.sf-text[data-role='omp.jobs.stream'] {
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+			}
+		}
+		.sf-row[data-role='omp.jobs.source'] > .sf-text[data-role='omp.jobs.stream'] {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.sf-text[data-role='omp.jobs.follow'] {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font: 500 12px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+			white-space: nowrap;
+			&::before {
+				content: '';
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--t4);
+			}
+			&[data-tone='pending'] {
+				color: var(--t2);
+				&::before {
+					background: var(--live);
+					box-shadow: 0 0 0 3px var(--live-border);
+					animation: sf-pulse 1.6s var(--ease) infinite;
+				}
+			}
+		}
+		.sf-text[data-role='omp.jobs.label'] {
+			font: 500 12px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		.sf-text[data-role='omp.jobs.nooutput'] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 76px;
+			font-size: 13px;
+			color: var(--t3);
+		}
+		.sf-col[data-role='omp.jobs.widget'] {
+			padding: 8px 10px;
+			border-radius: 8px;
+			background: var(--bg-3);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+		/* the command, its output and the job's widgets read on the pane's own ground, the
+		   background the theme's syntax and output colors are tuned for: paper on the glass in
+		   light, the terminal's dark in dark. An ink wash over the glass (--bg-4) dims that
+		   ground toward the ink and the colored code with it */
+		.sf-col[data-role='omp.jobs.run'] {
+			background: var(--bg-3);
+		}
+		/* no jobs: what the sheet is for, centered */
+		.sf-col[data-role='omp.jobs.empty'] {
+			gap: 6px;
+			padding: 52px 24px 48px;
+			text-align: center;
+			> .sf-icon {
+				display: grid;
+				place-items: center;
+				width: 44px;
+				height: 44px;
+				margin-bottom: 10px;
+				border-radius: 12px;
+				color: var(--t3);
+				background: var(--fill-2);
+				.ico {
+					width: 20px;
+					height: 20px;
+				}
+			}
+		}
+		.sf-text[data-role='omp.jobs.empty.title'] {
+			font: 550 14px/1.3 var(--sans);
+			letter-spacing: -0.01em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.jobs.empty.note'] {
+			max-width: 340px;
+			font-size: 13px;
+			line-height: 1.5;
+			color: var(--t3);
+		}
+	}
+	/* ---------- autoresearch: a research session at a glance. The goal as a sentence over one quiet
+	   setup line; the headline numbers (best, baseline, confidence, runs) between hairlines with the
+	   secondary metrics at the best run; what runs now as a tinted strip (--live while a benchmark
+	   runs, the attention ink while a finished run waits to be logged); the metric per run as soft
+	   bars; every run newest first, numbers in mono at one precision per column */
+	.sf-overlay[data-role='omp.overlay.autoresearch'] {
+		.sf-ov-body > .sf-col {
+			gap: 18px;
+		}
+		.sf-t-strong {
+			font-weight: 550;
+		}
+		.sf-col[data-role='omp.autoresearch.intro'] {
+			gap: 4px;
+		}
+		.sf-text[data-role='omp.autoresearch.goal'] {
+			max-width: 620px;
+			font: 14px/20px var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.autoresearch.meta'] {
+			font: 12px/18px var(--sans);
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t2);
+			}
+			.sf-t-success {
+				color: var(--ok-ink);
+			}
+			.sf-t-warning {
+				color: var(--warn-ink);
+			}
+		}
+		/* now: a tinted strip, the spinner and clock in its ink, the command a quiet mono tail */
+		.sf-row:is([data-role='omp.autoresearch.running'], [data-role='omp.autoresearch.pending']) {
+			gap: 10px;
+			min-height: 36px;
+			padding: 0 12px;
+			border-radius: 10px;
+			color: var(--t1);
+			background: rgb(from var(--tc) r g b/7%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--tc) r g b/16%);
+			> .sf-text {
+				min-width: 0;
+			}
+		}
+		.sf-row[data-role='omp.autoresearch.running'] {
+			--tc: var(--live);
+			.sf-spinner {
+				flex: none;
+				color: var(--tc);
+				font-weight: 500;
+			}
+			.sf-elapsed {
+				flex: none;
+				font: 12px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t2);
+			}
+		}
+		.sf-text[data-role='omp.autoresearch.command'] {
+			flex: 1 1 0;
+			padding-left: 6px;
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t3);
+			}
+		}
+		.sf-row[data-role='omp.autoresearch.pending'] {
+			--tc: var(--ink-pen, var(--warn));
+			.sf-t-mono {
+				font-size: 12px;
+			}
+		}
+		.sf-text[data-role='omp.autoresearch.next'] {
+			flex: 1 1 0;
+			text-align: right;
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t2);
+			}
+		}
+		/* the headline numbers: four figures sharing the width, two by two in a narrow pane */
+		.sf-col[data-role='omp.autoresearch.summary'] {
+			gap: 12px;
+			padding: 16px 0;
+			box-shadow:
+				inset 0 1px 0 var(--l1),
+				inset 0 -1px 0 var(--l1);
+		}
+		.sf-row[data-role='omp.autoresearch.stats'] {
+			flex-wrap: wrap;
+			align-items: flex-start;
+			gap: 16px 28px;
+		}
+		.sf-col[data-role='omp.autoresearch.stat'] {
+			flex: 1 1 200px;
+			min-width: 0;
+			gap: 2px;
+		}
+		.sf-text[data-role='omp.autoresearch.stat.k'] {
+			font: 12px/16px var(--sans);
+			color: var(--t3);
+		}
+		.sf-text[data-role='omp.autoresearch.stat.v'] {
+			font: 550 24px/30px var(--sans);
+			letter-spacing: -0.028em;
+			font-variant-numeric: tabular-nums;
+			color: var(--t1);
+			.sf-t-muted {
+				margin-left: 2px;
+				font-size: 15px;
+				font-weight: 500;
+				letter-spacing: -0.006em;
+				color: var(--t3);
+			}
+			.sf-t-success {
+				color: var(--ok-ink);
+			}
+			.sf-t-warning {
+				color: var(--warn-ink);
+			}
+			.sf-t-error {
+				color: var(--bad-ink);
+			}
+		}
+		.sf-text[data-role='omp.autoresearch.stat.sub'] {
+			font: 12px/16px var(--sans);
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+			}
+			.sf-t-success {
+				color: var(--ok-ink);
+			}
+			.sf-t-error {
+				color: var(--bad-ink);
+			}
+		}
+		.sf-meter[data-role='omp.autoresearch.tally'] {
+			max-width: 200px;
+			margin: 7px 0 5px;
+		}
+		.sf-text[data-role='omp.autoresearch.secondary'] {
+			font: 12px/18px var(--sans);
+			color: var(--t3);
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t2);
+			}
+			.sf-t-mono.sf-t-muted {
+				color: var(--t3);
+			}
+		}
+		/* the metric per run: soft bars in the program's accent, full ink under the pointer */
+		.sf-chart[data-role='omp.autoresearch.trend'] {
+			gap: 8px;
+			.bars {
+				gap: 4px;
+				height: 56px;
+			}
+			.b {
+				max-width: 28px;
+				border-radius: 4px 4px 2px 2px;
+				background: rgb(from var(--chart-c) r g b/45%);
+				transition: background-color 0.15s var(--ease);
+				&:hover {
+					background: var(--chart-c);
+				}
+			}
+			.sum {
+				font: 12px/16px var(--sans);
+				color: var(--t3);
+			}
+		}
+		/* runs: the change made reads as the row's sentence; numbers and commits are quieter mono */
+		.sf-table[data-role='omp.autoresearch.runs'] {
+			.sf-tbl-h .sf-t-mono {
+				font-size: 11px;
+				color: var(--t3);
+			}
+			.sf-tbl-c {
+				font-size: 13px;
+				color: var(--t1);
+				.sf-t-mono {
+					font-size: 12px;
+					color: var(--t2);
+				}
+				.sf-t-muted {
+					color: var(--t4);
+				}
+				.sf-t-dim {
+					color: var(--t4);
+				}
+				.sf-t-success {
+					color: var(--ok-ink);
+				}
+				.sf-t-error {
+					color: var(--bad-ink);
+				}
+				.sf-t-strong {
+					color: var(--t1);
+				}
+				/* the outcome's dot (the only sans spans in these tones) */
+				> :is(.sf-t-success, .sf-t-error, .sf-t-dim):not(.sf-t-mono) {
+					font-size: 10px;
+					vertical-align: 2px;
+					margin-right: 4px;
+				}
+			}
+		}
+		.sf-text[data-role='omp.autoresearch.note'] {
+			font: 12px/16px var(--sans);
+			color: var(--t3);
+		}
+		/* an empty segment says what the dashboard waits for */
+		.sf-col[data-role='omp.autoresearch.empty'] {
+			gap: 4px;
+			padding: 40px 0 32px;
+			text-align: center;
+			box-shadow: inset 0 1px 0 var(--l1);
+			> .sf-text[data-role='omp.autoresearch.note'] {
+				margin-top: 10px;
+			}
+		}
+		.sf-text[data-role='omp.autoresearch.empty.title'] {
+			font: 550 15px/20px var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		.sf-text[data-role='omp.autoresearch.empty.detail'] {
+			max-width: 380px;
+			font: 13px/19px var(--sans);
+			color: var(--t3);
+		}
+	}
+
+	/* ---------- dock dialog: a question omp asks over its composer (`omp.dock.dialog`: a selector, a
+	   yes/no question, a prompt). The composer stays and folds to its one row under it, the draft in
+	   its caption (omp folds it while the dialog holds the keys; a click there takes them back). The
+	   dialog wears the composer's material at the composer's width, 8px over it, so the two read as
+	   one object grown upward: it rises out of the composer's top edge (a short lift from a slightly
+	   smaller scale while the composer column's layout transition fades it in) and, answered, fades
+	   back over its place as the composer opens again. Whatever the dialog is (a prompt column, a
+	   card) gives its own chrome up to it. The composer's context line, which stands on the
+	   composer's top edge, steps aside while the dialog sits there. */
+	.sf-col[data-role='omp.dock.dialog'] {
+		position: relative;
+		isolation: isolate;
+		margin: 0 12px 8px;
+		border-radius: 16px;
+		overflow: hidden;
+		background: var(--composer-face);
+		backdrop-filter: var(--composer-filter);
+		-aiden-rim: var(--rim);
+		-aiden-backdrop-sense: auto;
+		box-shadow: var(--pop-shadow);
+		transform-origin: 50% 100%;
+		animation: omp-dock-dialog-rise 0.32s var(--out) backwards;
+		/* `.sf.sf-col` outranks the chat styles' `:scope` dock-panel glass on the dialog itself */
+		&.sf > .sf {
+			margin: 0;
+			border-radius: 0;
+			background: none;
+			backdrop-filter: none;
+			-aiden-rim: none;
+			box-shadow: none;
+		}
+	}
+	.sf-col[data-role='omp.dock.dialog']
+		+ .sf-col[data-role^='omp.editor']
+		> .sf-meter[data-role='omp.composer.context'] {
+		opacity: 0;
+		pointer-events: none;
+	}
+	/* answered, it leaves the column at once (the composer opens in its place): it fades riding on
+	   the column's top edge, which rises with the opening composer, and sinks into it */
+	.sf-col.sf-leaving[data-role='omp.dock.dialog'] {
+		top: auto !important;
+		bottom: 100%;
+		margin-bottom: 8px !important;
+		animation: omp-dock-dialog-sink 0.2s var(--ease) forwards;
+	}
+
+	/* ---------- hook prompts: what an extension or omp asks over the composer — a line of text
+	   (`omp.overlay.hook-input`), a pick from a list (`omp.overlay.hook-select`) or a yes/no question
+	   (`omp.overlay.hook-confirm`). The palette's anatomy at prompt scale and the extension editor's
+	   grammar: the title (its countdown at the line's end in quiet mono) over its detail lines, a
+	   hairline, the answer — written straight on the sheet like the palette's query (no box in a
+	   box: the caret says where it goes), or one of the palette's rows —, then the buttons under a
+	   hairline, full-bleed. A yes/no question has nothing between: its question runs into its
+	   buttons, the answers themselves, with no hairline. A refused submit tints the field's band with
+	   a leading error edge and says why under the text. Keys live in the buttons' tooltips. */
+	.sf-col:is(
+		[data-role='omp.overlay.hook-input'],
+		[data-role='omp.overlay.hook-select'],
+		[data-role='omp.overlay.hook-confirm']
+	) {
+		--hi-x: 18px;
+		gap: 0;
+		padding: 0;
+		border-radius: 16px;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		> .sf-col:is([data-role='omp.hook-input.head'], [data-role='omp.hook-select.head']) {
+			gap: 3px;
+			min-width: 0;
+			padding: 14px var(--hi-x) 12px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		.sf-text:is([data-role='omp.hook-input.title'], [data-role='omp.hook-select.title']) {
+			min-width: 0;
+			font: 550 14px/1.35 var(--sans);
+			letter-spacing: -0.012em;
+			color: var(--t1);
+		}
+		.sf-row:is([data-role='omp.hook-input.timer'], [data-role='omp.hook-select.timer']) {
+			flex: none;
+			.sf-elapsed {
+				font: 12px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+		}
+		.sf-text:is([data-role='omp.hook-input.detail'], [data-role='omp.hook-select.detail']) {
+			font: 13px/1.45 var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		/* the options: the palette's rows, inset by the sheet's own 6px */
+		> .sf-list[data-role='omp.hook-select.options'] {
+			padding: 6px;
+			.sf-list-slot {
+				gap: 1px;
+			}
+			.sf-item {
+				column-gap: 10px;
+				min-height: 34px;
+				padding: 0 12px;
+				border-radius: 10px;
+				font: 14px/20px var(--sans);
+				letter-spacing: -0.006em;
+			}
+			.sf-item-detail {
+				font-size: 13px;
+				color: var(--t3);
+			}
+		}
+		/* a pasted secret's heading: the title, then the value as a mono chip — its first and last
+		   characters around a blurred run of noise that stands for the body (never the body) — and its
+		   kind and length, wrapping under the title when the line is narrow */
+		.sf-row[data-role='omp.secret-paste.line'] {
+			flex-wrap: wrap;
+			gap: 4px 10px;
+		}
+		.sf-row[data-role='omp.secret-paste.value'] {
+			flex: none;
+			overflow: hidden;
+			padding: 1px 7px;
+			border-radius: 6px;
+			background: var(--fill-2);
+			font: 12.5px/18px var(--mono);
+			color: var(--t2);
+		}
+		.sf-text[data-role='omp.secret-paste.censor'] {
+			margin: 0 1px;
+			filter: blur(2.6px);
+			font-weight: 700;
+			color: var(--t1);
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		.sf-text[data-role='omp.secret-paste.facts'] {
+			flex: none;
+			font-size: 13px;
+			color: var(--t3);
+		}
+		/* a typed answer in an option's place (a pasted secret's name, `omp.hook-select.field`): a
+		   palette row with no box — its icon, the text (the placeholder, `ephemeral`, in italics) and
+		   what Enter does with it, or why it refused, at the row's end. Highlighted as a row while
+		   Enter takes it; the options continue under it. */
+		> .sf-row[data-role='omp.hook-select.field'] {
+			column-gap: 10px;
+			min-height: 34px;
+			margin: 6px 6px 0;
+			padding: 0 12px;
+			border-radius: 10px;
+			font: 14px/20px var(--sans);
+			letter-spacing: -0.006em;
+			cursor: text;
+			> .sf-icon {
+				color: var(--t3);
+			}
+			.sf-input,
+			.sf-input.focused {
+				--sf-lh: 20px;
+				flex: 1 1 0;
+				min-width: 64px;
+				height: 20px;
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+				font: inherit;
+				color: var(--t1);
+			}
+			.sf-ed-prompt {
+				display: none;
+			}
+			.sf-ed-ph {
+				font-style: italic;
+				color: var(--t3);
+			}
+			/* Enter answers with the row under it: no caret says otherwise (typing brings the field back) */
+			&:not([data-tone]) .sf-caret {
+				visibility: hidden;
+			}
+			> .sf-text[data-role='omp.hook-select.field-detail'] {
+				flex: 0 1 auto;
+				min-width: 0;
+				font-size: 13px;
+				color: var(--t3);
+			}
+			&[data-tone='accent'] {
+				background-color: var(--row-cur);
+				> .sf-icon {
+					color: var(--accent-ink);
+				}
+			}
+			&[data-tone='error'] {
+				background: var(--bad-tint);
+				> .sf-text[data-role='omp.hook-select.field-detail'] {
+					color: var(--bad-ink);
+				}
+			}
+			+ .sf-list[data-role='omp.hook-select.options'] {
+				padding-top: 1px;
+			}
+		}
+		/* a search typed into a long list, under it */
+		> .sf-text:not([data-role]) {
+			padding: 0 var(--hi-x) 8px;
+			color: var(--t3);
+		}
+		> .sf-col[data-role='omp.hook-input.field'] {
+			padding: 8px var(--hi-x) 10px;
+			transition:
+				background-color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease);
+			.sf-col {
+				gap: 2px;
+			}
+			.sf-input,
+			.sf-input.focused {
+				--sf-lh: 22px;
+				height: 36px;
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+				font: 15px/22px var(--sans);
+				letter-spacing: -0.01em;
+				color: var(--t1);
+			}
+			.sf-ed-prompt {
+				display: none;
+			}
+			.sf-ed-ph {
+				color: var(--t4);
+			}
+			/* the only text under the field is the reason a submit was refused */
+			.sf-text {
+				padding-bottom: 4px;
+				font: 13px/1.4 var(--sans);
+				letter-spacing: 0;
+				color: var(--bad-ink);
+			}
+			&[data-tone='error'] {
+				background: var(--bad-tint);
+			}
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			gap: 6px;
+			padding: 9px 10px 9px 12px;
+			flex-wrap: nowrap;
+			box-shadow: inset 0 1px 0 var(--l1);
+			/* help beside the buttons (the paste menu's "Esc pastes inline") */
+			> .sf-text {
+				min-width: 0;
+				padding-left: calc(var(--hi-x) - 12px);
+				color: var(--t3);
+			}
+		}
+	}
+	/* a yes/no question is one band: the question at the start, its answers at the end (under it
+	   once the band is too narrow for both) */
+	.sf-col[data-role='omp.overlay.hook-confirm'] {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		> .sf-col[data-role='omp.hook-select.head'] {
+			flex: 1 1 260px;
+			box-shadow: none;
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			flex: 0 0 auto;
+			margin-left: auto;
+			padding: 10px 14px 10px 0;
+			box-shadow: none;
+		}
+	}
+
+	/* ---------- tool approval: omp's `omp.approval`, in `omp.dock.dialog` over the folded composer
+	   like the hook prompts (above). The call is a small terminal running to the card's edges, dark
+	   in either appearance: a title strip (the tool's icon and name, the countdown, Show all where the full
+	   prompt holds more), the origin or reason as `#` comments, then the command after a `$` as the
+	   transcript draws it (a compound command's segment rules under it) or the call's details, all
+	   mono, scrolling past eight lines. The other scopes (remember, a grant, the session), when the
+	   call offers any, are the palette's rows; then the actions full-bleed under a hairline: Deny and
+	   Approve at the end. The choice Enter takes is the filled one — Approve in the accent, Deny in
+	   the error (a draft's Enter denies) — or a row's plate, never both. Keys live in the buttons'
+	   tooltips. */
+	.sf-col[data-role='omp.approval'] {
+		--ap-x: 18px;
+		gap: 0;
+		padding: 0;
+		/* the terminal runs to the card's edges: its corners are the card's */
+		overflow: hidden;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		/* the theme's own terminal: its face and ink, the ink in four steps, and the shell tokens
+		   and segment marks in the theme's syntax colors */
+		> .sf-col[data-role='omp.approval.term'] {
+			--t1: var(--tv-fg);
+			--t2: rgb(from var(--tv-fg) r g b/78%);
+			--t3: rgb(from var(--tv-fg) r g b/52%);
+			--t4: rgb(from var(--tv-fg) r g b/34%);
+			--l1: rgb(from var(--tv-fg) r g b/6%);
+			--l2: rgb(from var(--tv-fg) r g b/10%);
+			--sf-c-muted: var(--t3);
+			--sf-c-dim: var(--t3);
+			min-width: 0;
+			overflow: hidden;
+			background: var(--tv-bg);
+			color: var(--t1);
+		}
+		.sf-row[data-role='omp.approval.bar'] {
+			min-width: 0;
+			min-height: 34px;
+			padding: 0 6px 0 12px;
+			background: var(--fill-1);
+			box-shadow: inset 0 -1px 0 var(--l1);
+			.sf-icon,
+			.ico {
+				flex: none;
+				width: 14px;
+				height: 14px;
+				color: var(--t3);
+			}
+		}
+		.sf-text[data-role='omp.approval.title'] {
+			min-width: 0;
+			font: 600 12.5px/1 var(--mono);
+			letter-spacing: 0;
+			color: var(--t2);
+		}
+		.sf-row[data-role='omp.approval.timer'] .sf-elapsed {
+			font: 12px/1 var(--mono);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		/* Show all / Show less: a quiet control on the strip */
+		.sf-button[data-role='omp.btn'][data-id$='/expand'] {
+			height: 24px;
+			padding: 0 8px;
+			font: 500 12px/1 var(--sans);
+			color: var(--t3);
+			background: transparent;
+			box-shadow: none;
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+			}
+		}
+		.sf-text[data-role='omp.approval.notes'] {
+			padding: 10px 14px 0;
+			font: 12.5px/19px var(--mono);
+			letter-spacing: 0;
+			color: var(--t3);
+		}
+		/* the command or details: eight of their lines before they scroll (`max` counts --sf-row) */
+		.sf-list[data-role='omp.approval.code'] {
+			--sf-row: 19px;
+			--sf-lh: 19px;
+			padding: 10px 0 12px;
+			user-select: text;
+			-webkit-user-select: text;
+			> .sf-list-scroll {
+				padding: 0 14px;
+			}
+			.sf-col[data-role='omp.approval.details'] {
+				gap: 2px;
+			}
+			.sf-text,
+			.sf-shell {
+				font: 12.5px/19px var(--mono);
+				letter-spacing: 0;
+				color: var(--t1);
+			}
+			.sf-text {
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+			.sf-text[data-role='omp.approval.ps1'] {
+				flex: none;
+				color: var(--t3);
+				user-select: none;
+				-webkit-user-select: none;
+			}
+			/* the transcript's command, without its Raw/Pseudo switch: nothing to switch here */
+			.sf-shell {
+				--sv-tools-w: 0px;
+				flex: 1 1 0;
+			}
+			.sf-shell-toolbar,
+			.sf-shell-tools-gap {
+				display: none;
+			}
+			.sf-text[data-role='omp.approval.segment'] {
+				color: var(--t2);
+			}
+		}
+		/* the other scopes: the palette's rows, inset by the sheet's own 6px */
+		> .sf-list[data-role='omp.approval.choices'] {
+			padding: 6px;
+			box-shadow: inset 0 1px 0 var(--l1);
+			.sf-list-slot {
+				gap: 1px;
+			}
+			.sf-item {
+				column-gap: 10px;
+				min-height: 34px;
+				padding: 0 12px;
+				border-radius: 10px;
+				font: 14px/20px var(--sans);
+				letter-spacing: -0.006em;
+			}
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			gap: 6px;
+			padding: 8px 10px 8px 12px;
+			flex-wrap: nowrap;
+			box-shadow: inset 0 1px 0 var(--l1);
+			> .sf-button[data-role='omp.btn'] {
+				height: 28px;
+				padding: 0 11px;
+				border-radius: 8px;
+				font: 500 13px/1 var(--sans);
+			}
+		}
+		.sf-text[data-role='omp.approval.hint'] {
+			min-width: 0;
+			padding-left: 4px;
+			font: 12.5px/1.3 var(--sans);
+			color: var(--t3);
+		}
+		/* Deny highlighted (a draft's Enter, or the arrows): the error's fill, as Approve takes the accent's */
+		.sf-button[data-role='omp.btn'][data-variant='danger'] {
+			color: #fff;
+			background: var(--bad-fill);
+			&:hover {
+				background: var(--bad-fill-hover);
+			}
+			&:active {
+				background: var(--bad-fill-press);
+			}
+		}
+	}
+
+	/* ---------- advisor: the review-interval field over the advisors' prefs page (the page and its
+	   choice sheets are the prefs and picker kinds'). A count, so a short mono field, not a line. */
+	.sf-card[data-role='omp.overlay.advisor.interval'] .sf-input {
+		width: 96px;
+		font: 13px var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* ---------- mcpAdd: the add-server wizard, one question per step. A phase strip on top (thin bars
+	   with their names: the phases behind filled, the current one on the brand gradient and named in
+	   ink, Auth dashed when the server needed none), the question as a title over one lead line, then
+	   one thing to do: a mono field (a refusal rings it red and says why under it), the palette's
+	   choice rows (icon · label · dim detail · a mono tag), a status line (spinner or toned icon, the
+	   tool's own error in a mono well) or the review as hairline rows. Cancel · Back · the one primary
+	   action under the footer hairline; keys live in the tooltips. */
+	.sf-overlay[data-role='omp.overlay.mcpAdd'] {
+		.sf-ov-body > .sf-col {
+			gap: 18px;
+		}
+	}
+	.sf-row[data-role='omp.mcpAdd.progress'] {
+		gap: 4px;
+	}
+	.sf-col[data-role='omp.mcpAdd.phase'] {
+		flex: 1 1 0;
+		min-width: 0;
+		gap: 7px;
+		font: 500 12px/1.2 var(--sans);
+		letter-spacing: 0;
+		color: var(--t4);
+		&::before {
+			content: '';
+			display: block;
+			height: 3px;
+			border-radius: 2px;
+			background: var(--fill-3);
+		}
+		> .sf-text {
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		&[data-tone='success'] {
+			color: var(--t3);
+			&::before {
+				background: var(--accent-ring);
+			}
+		}
+		&[data-tone='accent'] {
+			font-weight: 550;
+			color: var(--t1);
+			&::before {
+				background: var(--accent-fill);
+			}
+		}
+		&[data-tone='neutral'] {
+			color: var(--t4);
+			&::before {
+				background: repeating-linear-gradient(90deg, var(--l3) 0 4px, transparent 4px 7px);
+			}
+		}
+	}
+	.sf-col[data-role='omp.mcpAdd.head'] {
+		gap: 4px;
+		min-width: 0;
+	}
+	.sf-text[data-role='omp.mcpAdd.title'] {
+		min-width: 0;
+		font: 550 17px/1.3 var(--sans);
+		letter-spacing: -0.018em;
+		color: var(--t1);
+		text-wrap: balance;
+	}
+	.sf-text[data-role='omp.mcpAdd.tag'] {
+		flex: none;
+		height: 20px;
+		padding: 0 8px;
+		border-radius: 999px;
+		font: 500 11px/20px var(--sans);
+		letter-spacing: 0;
+		color: var(--t3);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-text[data-role='omp.mcpAdd.lead'] {
+		font: 13px/1.45 var(--sans);
+		color: var(--t2);
+	}
+	.sf-col[data-role='omp.mcpAdd.field'] {
+		gap: 7px;
+		/* `.sf` so the field outranks input.css's field ring */
+		.sf-input.sf {
+			--sf-lh: 20px;
+			height: 38px;
+			padding: 0 12px;
+			border-radius: var(--ctl-r);
+			font: 13px/20px var(--sans);
+			color: var(--t1);
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+		.sf-input.focused {
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+		}
+		.sf-ed-prompt {
+			display: none;
+		}
+		.sf-ed-ph {
+			color: var(--t4);
+		}
+		&[data-tone='error'] .sf-input,
+		&[data-tone='error'] .sf-input.focused {
+			box-shadow: inset 0 0 0 1px var(--bad-ring);
+		}
+	}
+	.sf-text[data-role='omp.mcpAdd.note'] {
+		font: 12px/1.4 var(--sans);
+		letter-spacing: 0;
+		color: var(--t3);
+		.sf-t-error {
+			color: var(--bad-ink);
+		}
+	}
+	/* choices: the palette's rows a step roomier, each a label, the detail after it, a mono tag */
+	.sf-list[data-role='omp.mcpAdd.choices'] {
+		--sf-row: 38px;
+		margin: 0 -12px;
+		.sf-item {
+			gap: 12px;
+			padding: 0 12px;
+		}
+		.sf-item-ic,
+		.sf-item-ic .ico {
+			width: 16px;
+			height: 16px;
+		}
+		.sf-item-label {
+			font: 500 14px/1.3 var(--sans);
+			letter-spacing: -0.006em;
+		}
+		.sf-item-detail {
+			font: 13px/1.3 var(--sans);
+			.sf-t-mono {
+				font-size: 12px;
+				color: var(--t3);
+			}
+		}
+		.sf-item-value {
+			height: 20px;
+			padding: 0 7px;
+			border-radius: 6px;
+			font: 12px/20px var(--sans);
+			color: var(--t3);
+			background: var(--fill-2);
+		}
+		.sf-item.sel .sf-item-value {
+			color: var(--t2);
+			background: var(--fill-3);
+		}
+	}
+	.sf-col[data-role='omp.mcpAdd.checks'] {
+		gap: 6px;
+	}
+	.sf-row[data-role='omp.mcpAdd.status'] {
+		gap: 10px;
+		min-height: 24px;
+		font: 500 14px/1.4 var(--sans);
+		color: var(--t1);
+		> .sf-icon,
+		> .sf-icon .ico {
+			width: 16px;
+			height: 16px;
+		}
+		> .sf-spinner {
+			flex: none;
+			width: 16px;
+			justify-content: center;
+		}
+	}
+	.sf-text[data-role='omp.mcpAdd.error'] {
+		max-height: 132px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding: 9px 12px;
+		border-radius: 9px;
+		font: 12px/1.5 var(--tv-font, var(--mono));
+		color: var(--t2);
+		background: var(--bad-tint);
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	/* the review: label · value rows on hairlines, values mono where they are machine strings */
+	.sf-kv[data-role='omp.mcpAdd.summary'] {
+		row-gap: 0;
+		column-gap: 24px;
+		box-shadow: inset 0 1px 0 var(--l1);
+		.sf-kv-item {
+			padding: 8px 0;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			align-items: baseline;
+			&:last-child {
+				box-shadow: none;
+			}
+		}
+		.sf-kv-k {
+			font: 13px/1.4 var(--sans);
+			color: var(--t3);
+		}
+		.sf-kv-v {
+			font: 13px/1.4 var(--sans);
+			color: var(--t1);
+			.sf-t-strong {
+				font-weight: 550;
+			}
+			.sf-t-mono {
+				font-size: 13px;
+			}
+		}
+	}
+
+	/* ---------- codeReview, annotateText: a review desk filling the pane. The head names the kind
+	   with what is under review as a quiet subtitle; under it, edge to edge like the jobs split, the
+	   file rail (totals over palette rows: leaf, dim directory, a status icon, note count, +a −r)
+	   beside the file on a faint tint past a hairline: its path head over the lines, then the note
+	   composer docked at its foot while a note is open. Lines are a code viewer's: the old/new gutter
+	   (the item's value, drawn first), the marker, the mono line; added and removed rows on a tinted
+	   band, hunks as a quiet accent band, notes as ink-pen callouts. The focused pane's selection
+	   carries the gradient edge; the other keeps a plain fill. Text lines wrap beside their number. */
+	.sf-overlay:is([data-role='omp.overlay.codeReview'], [data-role='omp.overlay.annotateText']) {
+		/* the title is a bare text node; every span after it is the subtitle */
+		.sf-ov-title > * {
+			font: 400 13px var(--sans);
+			letter-spacing: -0.003em;
+		}
+		.sf-ov-title > :first-child {
+			margin-left: 10px;
+		}
+		.sf-ov-title .sf-t-code {
+			font-size: 12px;
+		}
+		/* the desk is flush with the card under the head: no body insets, so nothing has to bleed
+		   (each chat style keeps its own insets for the parts inside) */
+		.sf-region & .sf-ov-card > .sf-ov-body {
+			overflow: hidden;
+			padding: 0;
+			> .sf-col {
+				flex: 1 1 auto;
+				min-height: 0;
+				gap: 0;
+				padding: 0;
+				> * {
+					flex-shrink: 0;
+				}
+				> :is([data-role='omp.review.split'], [data-role='omp.review.pane']) {
+					flex: 1 1 auto;
+					min-height: 0;
+				}
+				> .sf-row[data-role='omp.actions']:last-child {
+					margin: 0;
+				}
+			}
+		}
+		.sf-row[data-role='omp.review.split'] {
+			align-items: stretch;
+			> [data-role='omp.review.pane'] {
+				box-shadow: -1px 0 0 var(--l1);
+			}
+		}
+		/* lists fill their pane and scroll inside it (`max` keeps the selection revealed) */
+		:is([data-role='omp.review.rail'], [data-role='omp.review.pane']) {
+			min-height: 0;
+			> * {
+				flex-shrink: 0;
+			}
+			> .sf-list {
+				flex: 1 1 auto;
+				min-height: 0;
+				> .sf-list-scroll.max {
+					flex: 1 1 auto;
+					min-height: 0;
+					max-height: none !important;
+				}
+			}
+		}
+		/* ---- the rail */
+		.sf-col[data-role='omp.review.rail'] {
+			flex: none;
+			width: 272px;
+			padding: 5px 8px 8px;
+		}
+		.sf-row[data-role='omp.review.total'] {
+			height: 30px;
+			padding: 0 10px;
+			font: 500 12px/16px var(--sans);
+			letter-spacing: 0;
+			color: var(--t3);
+			.sf-t-mono {
+				font: 12px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+		.sf-list[data-role='omp.review.files'] {
+			.sf-item {
+				gap: 8px;
+				padding: 0 10px 0 9px;
+			}
+			.sf-item-label {
+				flex: none;
+				max-width: 70%;
+				color: var(--t1);
+			}
+			.sf-item-detail {
+				font-size: 12px;
+				color: var(--t3);
+			}
+			.sf-item-value {
+				font: 12px var(--sans);
+				color: var(--t3);
+				.sf-t-mono {
+					font: inherit;
+				}
+			}
+			.sf-item.sel .sf-item-label {
+				font-weight: 550;
+			}
+		}
+		/* the selection's gradient edge says which pane has the keys; the other keeps the fill */
+		.sf-list:is(
+				[data-role='omp.review.files'],
+				[data-role='omp.review.diff'],
+				[data-role='omp.review.text']
+			):not([data-tone])
+			.sf-item.sel::after {
+			display: none;
+		}
+		/* note counts: the ink-pen pill (rail totals, pane head) and the rail's `✎ n` */
+		.sf-text[data-role='omp.review.count'] {
+			flex: none;
+			height: 20px;
+			padding: 0 8px;
+			border-radius: 999px;
+			font: 500 12px/20px var(--sans);
+			letter-spacing: 0;
+			color: var(--ink-pen, var(--warn-ink));
+			background: rgb(from var(--ink-pen, var(--warn)) r g b/12%);
+		}
+		.sf-item-value .sf-t-warning {
+			color: var(--ink-pen, var(--warn-ink));
+		}
+		/* ---- the file */
+		.sf-col[data-role='omp.review.pane'] {
+			min-width: 0;
+			background: var(--fill-1);
+		}
+		.sf-row[data-role='omp.review.head'] {
+			gap: 10px;
+			height: 40px;
+			padding: 0 16px;
+			font: 13px/16px var(--sans);
+			color: var(--t3);
+			box-shadow: inset 0 -1px 0 var(--l1);
+			.sf-t-path {
+				color: var(--t1);
+				font-weight: 500;
+				.dir {
+					font-weight: 400;
+					color: var(--t3);
+				}
+			}
+			.sf-t-mono {
+				font: 12px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+		.sf-text[data-role='omp.review.status'] {
+			padding: 0 7px;
+			border-radius: 6px;
+			font: 500 12px/18px var(--sans);
+			color: var(--t2);
+			background: var(--fill-2);
+			&[data-tone] {
+				color: var(--tc);
+				background: rgb(from var(--tc) r g b/10%);
+			}
+		}
+		/* ---- lines */
+		.sf-list:is([data-role='omp.review.diff'], [data-role='omp.review.text']) {
+			padding: 6px 0 10px;
+			.sf-item {
+				gap: 0;
+				padding: 0 16px 0 0;
+				border-radius: 0;
+				color: var(--t1);
+				user-select: text;
+				-webkit-user-select: text;
+			}
+			/* the gutter: line numbers first, quiet, on their own column */
+			.sf-item-value {
+				order: -1;
+				align-self: stretch;
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				max-width: none;
+				margin-right: 14px;
+				padding: 0 12px 0 16px;
+				font: 12px var(--sans);
+				color: var(--t4);
+				white-space: pre;
+				user-select: none;
+				-webkit-user-select: none;
+				.sf-t-mono {
+					font: inherit;
+					color: inherit;
+				}
+			}
+			.sf-item.sel .sf-item-value {
+				color: var(--t2);
+			}
+			.sf-item.sel::after {
+				top: 3px;
+				bottom: 3px;
+				left: 3px;
+			}
+			.sf-item.off {
+				color: var(--t3);
+			}
+		}
+		.sf-list[data-role='omp.review.diff'] {
+			/* one code line per row, mounted or virtual alike */
+			--sf-row: calc(var(--sf-lh) + 6px);
+			.sf-item[data-tone='success'] {
+				background-color: var(--ok-tint);
+				.sf-item-value {
+					background: var(--ok-tint);
+				}
+			}
+			.sf-item[data-tone='error'] {
+				background-color: var(--bad-tint);
+				.sf-item-value {
+					background: var(--bad-tint);
+				}
+			}
+			.sf-item:is(:hover, .sel) {
+				background-image: linear-gradient(var(--l1), var(--l1));
+			}
+			.sf-item.sel {
+				background-image: linear-gradient(var(--l2), var(--l2));
+			}
+			/* a hunk: its range and enclosing context, quiet, on an accent band */
+			.sf-item[data-tone='info'] {
+				color: var(--t3);
+				background-color: var(--accent-tint);
+				.sf-item-label .sf-t-mono:first-child {
+					color: var(--accent-ink);
+				}
+				.sf-t-muted {
+					color: var(--t3);
+				}
+			}
+		}
+		/* a note: an ink-pen callout inset into the lines (one line in a diff, wrapped in text) */
+		.sf-list:is([data-role='omp.review.diff'], [data-role='omp.review.text'])
+			.sf-item[data-tone='warning'] {
+			gap: 8px;
+			margin: 0 12px;
+			padding: 0 12px;
+			border-radius: 6px;
+			font: 13px var(--sans);
+			letter-spacing: -0.003em;
+			color: var(--t1);
+			background-color: rgb(from var(--ink-pen, var(--warn)) r g b/8%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--ink-pen, var(--warn)) r g b/22%);
+			.sf-item-ic {
+				color: var(--ink-pen, var(--warn-ink));
+			}
+			.sf-item-value {
+				order: 0;
+				align-self: center;
+				margin: 0 0 0 auto;
+				padding: 0;
+				font: 500 12px var(--sans);
+				color: var(--ink-pen, var(--warn-ink));
+				background: none;
+			}
+		}
+		/* mounted (not virtual), a note wraps to show all of itself */
+		.sf-list:is([data-role='omp.review.diff'], [data-role='omp.review.text']):not(.virtual)
+			.sf-item[data-tone='warning'] {
+			align-items: flex-start;
+			margin-top: 3px;
+			margin-bottom: 3px;
+			padding-top: 5px;
+			padding-bottom: 5px;
+			white-space: normal;
+			.sf-item-label {
+				flex: 1 1 auto;
+				font: 13px/18px var(--sans);
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+			.sf-item-ic {
+				margin-top: 1px;
+			}
+			.sf-item-value {
+				align-self: flex-start;
+				line-height: 18px;
+			}
+		}
+		.sf-list[data-role='omp.review.diff'] .sf-item[data-tone='muted'] {
+			font-style: italic;
+		}
+		/* text: prose lines wrap beside their number */
+		.sf-list[data-role='omp.review.text']:not(.virtual) {
+			--sf-row: 24px;
+			/* the number column; a note under a line starts past it */
+			--rv-gutter: 52px;
+			.sf-item {
+				align-items: flex-start;
+				white-space: pre-wrap;
+			}
+			.sf-item-label {
+				flex: 1 1 auto;
+				padding: 3px 0;
+				font: 14px/18px var(--sans);
+				letter-spacing: -0.003em;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				.sf-t-mono {
+					font: 13px/18px var(--sans);
+					font-variant-numeric: tabular-nums;
+				}
+			}
+			.sf-item-value {
+				align-items: flex-start;
+				min-width: var(--rv-gutter);
+				padding-top: 4px;
+			}
+			.sf-item[data-tone='warning'] {
+				margin-left: var(--rv-gutter);
+			}
+		}
+		/* ---- the note composer, docked at the foot of the lines */
+		.sf-col[data-role='omp.review.composer'] {
+			gap: 8px;
+			padding: 12px 16px 14px;
+			background: transparent;
+			box-shadow: inset 0 1px 0 var(--l1);
+			> .sf-text:first-child {
+				font: 13px/16px var(--sans);
+				color: var(--t3);
+				.sf-t-strong {
+					font-weight: 550;
+					color: var(--t1);
+				}
+				.sf-t-path {
+					font-size: 12px;
+					color: var(--t1);
+					.dir {
+						color: var(--t3);
+					}
+				}
+			}
+			/* the note: prose on the sheet's paper (a docked form's field), room for two lines */
+			.sf-editor,
+			.sf-editor.focused {
+				min-height: 44px;
+				padding: 0;
+				border-radius: 0;
+				background: none;
+				box-shadow: none;
+				font: 14px/22px var(--sans);
+				letter-spacing: -0.006em;
+				color: var(--t1);
+			}
+			.sf-ed-ph {
+				color: var(--t4);
+			}
+			.sf-list {
+				--sf-row: 30px;
+			}
+		}
+		/* ---- the footer: key hints, then Cancel, the secondary and the primary */
+		.sf-ov-body > .sf-col > .sf-row[data-role='omp.actions']:last-child {
+			flex-wrap: nowrap;
+			gap: 8px;
+			padding-left: var(--ov-start, var(--ov-x));
+		}
+		/* the buttons stay at the end when the hints give way (narrow) */
+		.sf-row[data-role='omp.overlay.hints'] + :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+			margin-left: auto;
+		}
+		/* the button the keys picked (Tab to the actions) wears the app's focus ring; an unavailable
+		   one fades */
+		:is(.sf-row, .sf-button)[data-role='omp.btn'] {
+			&[data-mark='pick'] {
+				background: none;
+				box-shadow: 0 0 0 1px var(--accent);
+			}
+			&[data-mark='drop'] {
+				opacity: 0.45;
+			}
+		}
+	}
+	/* key hints in a review sheet's footer: one quiet line of keycaps and labels that gives way
+	   before the buttons beside it */
+	.sf-overlay:is(
+			[data-role='omp.overlay.codeReview'],
+			[data-role='omp.overlay.annotateText'],
+			[data-role='omp.overlay.planReview']
+		)
+		.sf-row[data-role='omp.overlay.hints'] {
+		flex: 1 1 0;
+		min-width: 0;
+		flex-wrap: nowrap;
+		gap: 14px;
+		overflow: hidden;
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+		> .sf-row {
+			flex: none;
+			gap: 3px;
+		}
+		.sf-t-muted {
+			margin-left: 3px;
+			color: var(--t3);
+		}
+	}
+	@media (max-width: 760px) {
+		.sf-overlay[data-role='omp.overlay.codeReview'] {
+			.sf-col[data-role='omp.review.rail'] {
+				width: 196px;
+			}
+			.sf-list[data-role='omp.review.files'] .sf-item-detail {
+				display: none;
+			}
+			.sf-list[data-role='omp.review.files'] .sf-item-label {
+				flex: 1 1 auto;
+				max-width: none;
+			}
+			.sf-list[data-role='omp.review.files'] .sf-item-value {
+				max-width: none;
+			}
+		}
+		.sf-overlay:is([data-role='omp.overlay.codeReview'], [data-role='omp.overlay.annotateText'])
+			.sf-row[data-role='omp.overlay.hints'] {
+			display: none;
+		}
+	}
+
+	@media (prefers-contrast: more) {
+		.sf-overlay[data-role^='omp.overlay.'] .sf-ov-card,
+		.sf-col[data-role^='omp.overlay.'],
+		.sf-col[data-role^='omp.editor'],
+		.pk-sheet,
+		.sf-tool.card {
+			box-shadow: inset 0 0 0 1px var(--t2);
+		}
+	}
+	html.inactive {
+		.pk-row.sel {
+			background: var(--fill-3);
+		}
+		.pk-selbar {
+			background: var(--t3);
+		}
+	}
+}

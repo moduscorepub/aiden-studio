@@ -1,0 +1,6 @@
+<sf-col gap="sm">
+<sf-tool name="bash" title="Bash" target="rm -rf dist build" targetKind="command" status="done" approved="once" :took="2400"></sf-tool>
+<sf-tool name="bash" title="Bash" target="cargo test -p deploy" targetKind="command" status="running" approved="session" :age="2100"></sf-tool>
+<sf-tool name="edit" title="Edit" target="src/deploy/plan.rs" targetKind="path" status="done" approved="always" :meta='["+8 −1"]' :took="1300"></sf-tool>
+<sf-tool name="bash" title="Bash" target="git push --force" targetKind="command" status="cancelled" approved="denied"></sf-tool>
+</sf-col>

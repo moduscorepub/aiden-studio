@@ -1,0 +1,20 @@
+{
+	"src": "\n**Status:** implemented in run de3e. Design note for `withRetry()`.\n\n## Summary\n\n`withRetry()` lives in `src/lib/retry.ts`. `payments.controller.ts` now routes writes through it instead of calling `paymentsService.save` directly.\n\n## Design\n\n```ts\n// src/lib/retry.ts\nimport { paymentsService } from '../payments/payments.service';\nimport type { PaymentsOptions } from '../payments/types';\n\nexport async function withRetry(opts: PaymentsOptions) {\n  const current = await paymentsService.load(opts.id);\n  if (!current) throw new Error('payments not found: ' + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return paymentsService.save(next);\n}\n```\n\n| Aspect | Before | After |\n| --- | --- | --- |\n| Write path | `paymentsService.save(body)` | `withRetry(body)` |\n| Missing record | silent insert | throws `payments not found` |\n| Tests | 19 | 25 |\n\n## Call path\n\n\n",
+	"skipTitle": false,
+	"html": "<p><strong>Status:</strong> implemented in run de3e. Design note for <code>withRetry()</code>.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<p><code>withRetry()</code> lives in <code>src/lib/retry.ts</code>. <code>payments.controller.ts</code> now routes writes through it instead of calling <code>paymentsService.save</code> directly.</p>\n<h2 id=\"h-design\">Design</h2>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>// src/lib/retry.ts\nimport { paymentsService } from &#39;../payments/payments.service&#39;;\nimport type { PaymentsOptions } from &#39;../payments/types&#39;;\n\nexport async function withRetry(opts: PaymentsOptions) {\n  const current = await paymentsService.load(opts.id);\n  if (!current) throw new Error(&#39;payments not found: &#39; + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return paymentsService.save(next);\n}</code></pre></div>\n<div class=\"tbl\"><table><thead><tr><th>Aspect</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Write path</td><td><code>paymentsService.save(body)</code></td><td><code>withRetry(body)</code></td></tr><tr><td>Missing record</td><td>silent insert</td><td>throws <code>payments not found</code></td></tr><tr><td>Tests</td><td>19</td><td>25</td></tr></tbody></table></div>\n<h2 id=\"h-call-path\">Call path</h2>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "design",
+			"text": "Design"
+		},
+		{
+			"id": "call-path",
+			"text": "Call path"
+		}
+	]
+}

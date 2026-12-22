@@ -1,0 +1,183 @@
+/* The Branch widget in the bar (view/widgets/skins/git.rs), over
+   widgets.css: `.wg[data-widget='git']`, classes `.wg-git-*`.
+
+   branch    icon · folders/ leaf · !1 ●3 +2 ?1 · ↑2 ↓1
+   pill      ( ● folders/ leaf | ↑2 ↓1 or ✓ )
+   changes   icon · a 32px bar split by kind · total · ↑2 ↓1
+   counts    !1 ●3 +2 ?1 · ↑2 ↓1, or ✓
+
+   A part at 0 is `.z` (hidden); counts are their number, their mark the
+   sheet's, and roll as they change. */
+
+.wg[data-widget='git'] {
+	gap: 5px;
+	font-variant-numeric: tabular-nums;
+
+	/* ---------- shared parts */
+	.wg-git-ico {
+		color: var(--t4);
+	}
+	.wg-git-br {
+		display: inline-flex;
+		min-width: 0;
+		max-width: 220px;
+		overflow: hidden;
+		white-space: nowrap;
+		.wg-git-pre {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t4);
+		}
+		.wg-git-leaf {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t2);
+		}
+		&.det .wg-git-leaf {
+			color: var(--t3);
+		}
+	}
+	.wg-git-n,
+	.wg-git-ab,
+	.wg-git-total {
+		flex: none;
+		-aiden-text-effect: numeric;
+		-aiden-text-offset: 0 7px;
+		-aiden-text-blur: 2px;
+		-aiden-text-duration: 240ms;
+	}
+	.wg-git-n {
+		&.bad {
+			color: var(--bad-ink);
+			&::before {
+				content: '!';
+			}
+		}
+		&.mod {
+			color: var(--warn-ink);
+			&::before {
+				content: '●';
+			}
+		}
+		&.stg {
+			color: var(--ok-ink);
+			&::before {
+				content: '+';
+			}
+		}
+		&.new {
+			color: var(--t3);
+			&::before {
+				content: '?';
+			}
+		}
+	}
+	.wg-git-ab {
+		color: var(--t3);
+		&.up::before {
+			content: '↑';
+		}
+		&.dn::before {
+			content: '↓';
+		}
+	}
+	.wg-git-ok {
+		display: inline-flex;
+		flex: none;
+		color: var(--ok-ink);
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+	/* the counts sit a hair closer than the parts around them */
+	.wg-git-n + .wg-git-n,
+	.wg-git-ab + .wg-git-ab {
+		margin-left: -1px;
+	}
+
+	/* ---------- branch: bare text, no capsule */
+	.wg-git-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		min-width: 0;
+	}
+	.wg-git-dot {
+		flex: none;
+		box-sizing: border-box;
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--wg-git-dot);
+		--wg-git-dot: var(--t4);
+		&.bad {
+			--wg-git-dot: var(--bad);
+		}
+		&.mod {
+			--wg-git-dot: var(--warn-mark, var(--warn));
+		}
+		&.stg {
+			--wg-git-dot: var(--ok);
+		}
+		&.clean {
+			border: 1.5px solid var(--l4);
+			background: transparent;
+		}
+	}
+	.wg-git-sync {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 4px;
+		height: 10px;
+		padding-left: 5px;
+		border-left: 1px solid var(--l3);
+	}
+
+	/* ---------- changes */
+	.wg-git-split {
+		display: inline-block;
+		position: relative;
+		flex: none;
+		--seg-gap: 1px;
+		width: 32px;
+		height: 5px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--fill-3);
+		&.clean {
+			background: var(--ok-ring);
+		}
+	}
+	.wg-git-seg {
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 calc((1 - var(--b, 0)) * 100% + min(var(--seg-gap), (1 - var(--b, 0)) * 1000 * var(--seg-gap))) 0 calc(var(--a, 0) * 100%));
+		transition: clip-path var(--spring, spring(500ms, 0));
+		&.bad {
+			background: var(--bad);
+		}
+		&.mod {
+			background: var(--warn-mark, var(--warn));
+		}
+		&.stg {
+			background: var(--ok);
+		}
+		&.new {
+			background: var(--fill-4);
+		}
+	}
+	.wg-git-total {
+		color: var(--t2);
+	}
+
+	/* last, so it outranks the display each part gives itself */
+	.z {
+		display: none;
+	}
+}

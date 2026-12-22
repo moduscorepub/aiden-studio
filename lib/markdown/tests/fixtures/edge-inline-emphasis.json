@@ -1,0 +1,7 @@
+{
+	"src": "**bold** and *em* and _em_ and ~~gone~~.\n\n(*paren*) *end*. *comma*, *semi*; *colon*: and snake_case_name and a * lone star.\n\n~~del **bold**~~ and *em with `code`*.",
+	"skipTitle": false,
+	"html": "<p><strong>bold</strong> and <em>em</em> and <em>em</em> and <del>gone</del>.</p>\n<p>(<em>paren</em>) <em>end</em>. <em>comma</em>, <em>semi</em>; <em>colon</em>: and snake_case_name and a * lone star.</p>\n<p><del>del <strong>bold</strong></del> and <em>em with <code>code</code></em>.</p>",
+	"mermaid": [],
+	"heads": []
+}

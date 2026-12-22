@@ -1,0 +1,67 @@
+//! A window reading and editing this machine's host preferences
+//! ([`crate::settings::side`]): the Settings screen of a window on another
+//! machine, showing a tab that runs here ([`Request::HostSettings`]).
+
+use serde_json::{Map, Value};
+
+#[cfg(doc)]
+use super::Request;
+use super::{Daemon, Reply};
+use crate::settings::{Settings, side};
+
+impl Daemon {
+	/// Answers client `from`'s [`Request::HostSettings`]: applies and saves
+	/// `patch` when there is one (a window's only: scripts may not), then
+	/// tells it the host preferences as they are. Changed plugin switches
+	/// reload the plugins here and in every window.
+	pub(super) fn host_settings(&mut self, from: u64, patch: Option<&str>) {
+		let Some(client) = self.clients.get(&from).filter(|c| c.conn.ready) else {
+			return;
+		};
+		let edits = client.conn.kind.is_window();
+		let mut settings = Settings::load();
+		let error = match patch {
+			None => String::new(),
+			Some(_) if !edits => String::from("Only windows change this machine's settings"),
+			Some(patch) => {
+				let before = (settings.plugins, settings.plugins_disabled.clone());
+				match save(&mut settings, patch) {
+					Ok(()) => {
+						tracing::info!(client = from, "host settings saved");
+						if before != (settings.plugins, settings.plugins_disabled.clone()) {
+							self.reload_plugins_everywhere();
+						}
+						// A changed approval re-leases every browser VM at once.
+						#[cfg(hosts)]
+						if let Some(plugins) = &self.hubs.plugins {
+							plugins.set_approvals(settings.plugin_grants.clone());
+						}
+						String::new()
+					},
+					Err(error) => {
+						tracing::warn!(client = from, error = %error, "host settings refused");
+						error
+					},
+				}
+			},
+		};
+		let settings = Value::Object(side::host_part(&settings)).to_string();
+		self.send(from, &Reply::HostSettings { settings, error });
+	}
+}
+
+/// Applies `patch` (JSON) to `settings` and writes them to this machine's
+/// file; `settings` is what the file holds after, whatever the outcome.
+fn save(settings: &mut Settings, patch: &str) -> Result<(), String> {
+	let patch: Map<String, Value> = serde_json::from_str(patch).map_err(|error| {
+		aiden_i18n::tr!(
+			"daemon.server_host_settings.malformed_settings",
+			error = aiden_i18n::Arg::display(&error),
+		)
+	})?;
+	side::apply_host(settings, &patch)?;
+	settings.save_now().map_err(|error| {
+		*settings = Settings::load();
+		format!("Could not save this machine's settings: {error}")
+	})
+}

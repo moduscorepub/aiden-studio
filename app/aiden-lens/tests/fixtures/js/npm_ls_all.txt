@@ -1,0 +1,20 @@
+npm warn Unknown user config "tokenHelper" (//registry.example.com/:tokenHelper). This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+demo@1.0.0 /private/tmp/jsx/npm
+├─┬ chalk@4.1.2
+│ ├─┬ ansi-styles@4.3.0
+│ │ └─┬ color-convert@2.0.1
+│ │   └── color-name@1.1.4
+│ └─┬ supports-color@7.2.0
+│   └── has-flag@4.0.0 deduped
+├─┬ debug@3.2.7
+│ └── ms@2.1.3
+├─┬ form-data@2.3.3
+│ ├── asynckit@0.4.0
+│ ├─┬ combined-stream@1.0.8
+│ │ └── delayed-stream@1.0.0
+│ └─┬ mime-types@2.1.35
+│   └── mime-db@1.52.0
+├── has-flag@4.0.0
+├── left-pad@1.3.0
+└── ms@2.0.0
+

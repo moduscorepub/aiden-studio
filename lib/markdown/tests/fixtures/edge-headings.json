@@ -1,0 +1,20 @@
+{
+	"src": "# Title\n\n## Second level\n\n### Third: with `code` & \"punct\"!\n\n#### Fourth\n\n####### Seventh is a paragraph\n\n#NoSpace is a paragraph\n\n##   Padded heading   \n\n## Ünïcödé — dashes -- here",
+	"skipTitle": false,
+	"html": "<h1 id=\"h-title\">Title</h1>\n<h2 id=\"h-second-level\">Second level</h2>\n<h3 id=\"h-third-with-code-punct\">Third: with <code>code</code> &amp; &quot;punct&quot;!</h3>\n<h4 id=\"h-fourth\">Fourth</h4>\n<p>####### Seventh is a paragraph</p>\n<p>#NoSpace is a paragraph</p>\n<h2 id=\"h-padded-heading\">Padded heading</h2>\n<h2 id=\"h-n-c-d-dashes-here\">Ünïcödé — dashes -- here</h2>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "second-level",
+			"text": "Second level"
+		},
+		{
+			"id": "padded-heading",
+			"text": "Padded heading"
+		},
+		{
+			"id": "n-c-d-dashes-here",
+			"text": "Ünïcödé — dashes -- here"
+		}
+	]
+}

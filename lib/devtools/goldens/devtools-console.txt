@@ -1,0 +1,39 @@
+# devtools-console: DevTools Console panel: an expression, an element result (expanded), a print repeated three times (grouped), a table, a runtime error with its trace; then Tab completion of `document:` and the console in the Esc drawer under Elements.
+size 1440 900
+ready
+wait 300
+# Keep the REPL examples and issues, not process startup PIDs and elapsed times.
+devtools open quiet
+target devtools
+wait 300
+click .dt-tabs > .dt-tab:nth-child(2)
+wait 200
+click .dc-input
+type "1 + 2 * 3"
+key Enter
+wait 200
+type "$(\"body\")"
+key Enter
+wait 200
+type "for i = 1, 3 do print(\"ready\", i == 0) end"
+key Enter
+wait 200
+type "{name = document.body.tag, sheets = #document:sheets()}"
+key Enter
+wait 200
+type "document.body:nope()"
+key Enter
+wait 300
+click .dc-row.dc-out .dc-tw
+wait 300
+shot devtools-console
+click .dc-input
+type "document:q"
+key Tab
+wait 300
+shot devtools-console-complete
+key Escape
+click .dt-tabs > .dt-tab:nth-child(1)
+key Escape
+wait 400
+shot devtools-console-drawer

@@ -1,0 +1,7 @@
+flowchart LR
+  client(["Client"]) -->|"POST /login"| login["login.controller.ts"]
+  login --> pw["password.ts"]
+  login --> users[("Postgres · users")]
+  login --> session["session.ts"]
+  session --> redis[("Redis · sess:*")]
+  session -.->|"Set-Cookie: sid"| client

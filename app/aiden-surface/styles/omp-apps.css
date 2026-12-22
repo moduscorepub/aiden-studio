@@ -1,0 +1,1024 @@
+/* omp's full-screen apps: git, ps/top, the
+   cleanse board, autoresearch and the live call panel. Role styles only,
+   over the kinds' own look, in the git block's vocabulary: a docked changes sheet
+   with Tree metrics (24px rows, tinted status pills, tabular counts), the kit
+   mode segmented control, quiet text buttons, and the form docked in a sheet.
+   Buttons and action bars are the panels' `omp.btn`/`omp.actions`
+   (omp-panels.css). The button roles match omp's `button` nodes and the rows and icons older omp
+   builds send. Tokens: --t* / --l* for text and hairlines, --tc for tones. */
+
+/* ---------- screen: a full-screen app fills the cover edge to edge */
+@scope (.sf-region) {
+	.tv-cover > .sf-main {
+		box-sizing: border-box;
+	}
+	.sf-main > [data-role='omp.app.git'],
+	.sf-main > [data-role='omp.app.git-narrow'],
+	.sf-main > [data-role='omp.app.ps'],
+	.sf-main > [data-role='omp.app.predict'] {
+		flex: 1 1 0;
+		min-height: 0;
+	}
+
+	/* ---------- shared app controls */
+	/* the kit mode segmented control (kit's base.css .mode-seg): an outlined group, hairline
+	   dividers, a flat plate under the choice; plan review's model picker (omp-panels.css) wears it
+	   too */
+	.sf-tabs:is([data-role='omp.app.seg'], [data-role='omp.plan.strategy']) {
+		flex: none;
+		align-self: center;
+		height: 28px;
+		gap: 0;
+		padding: 0;
+		border-radius: var(--ctl-r);
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+	}
+	.sf-tabs:is([data-role='omp.app.seg'], [data-role='omp.plan.strategy']) .sf-tab {
+		height: 28px;
+		padding: 0 10px;
+		border-radius: 0;
+		font: 500 13px/1 var(--sans);
+		color: var(--t3);
+		box-shadow: none;
+		transition:
+			color 0.2s var(--ease),
+			background-color 0.2s var(--ease);
+	}
+	.sf-tabs:is([data-role='omp.app.seg'], [data-role='omp.plan.strategy']) .sf-tab + .sf-tab {
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-tabs:is([data-role='omp.app.seg'], [data-role='omp.plan.strategy']) .sf-tab:hover {
+		color: var(--t2);
+		background-color: transparent;
+		transition:
+			color 0s,
+			background-color 0.2s var(--ease);
+	}
+	.sf-tabs:is([data-role='omp.app.seg'], [data-role='omp.plan.strategy']) .sf-tab.on {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	/* icon buttons (kit .icon-btn): 26px, quiet until hovered; `.set` = a toggle that is on (a
+	   tint, no ring) */
+	:is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn'] {
+		width: 26px;
+		height: 26px;
+		border-radius: 7px;
+		color: var(--t3);
+		/* the tint lands with the pointer and eases out behind it; the press dips on the pointer's
+		   frame and lets go slowly */
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	:is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn']:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	:is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn']:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	:is(.sf-icon, .sf-button)[data-role='omp.app.ibtn.set'] {
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+		box-shadow: none;
+	}
+	/* quiet text buttons (kit .btn.quiet) */
+	:is(.sf-row, .sf-button)[data-role='omp.app.qbtn'] {
+		flex: none;
+		height: 22px;
+		padding: 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font: 500 12px/1 var(--sans);
+		letter-spacing: inherit;
+		color: var(--t2);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	:is(.sf-row, .sf-button)[data-role='omp.app.qbtn']:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	:is(.sf-row, .sf-button)[data-role='omp.app.qbtn']:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	/* the panels' button, unavailable */
+	:is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted'] {
+		opacity: 0.5;
+		cursor: default;
+	}
+	:is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted']:hover {
+		background: var(--fill-2);
+	}
+	/* and it does not dip: nothing answers a press on it */
+	:is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted']:active {
+		transform: none;
+	}
+	/* page chrome: title 15/550, freshness in mono --t4, the status line */
+	.sf-row[data-role='omp.app.head'] {
+		flex: none;
+		min-height: 36px;
+		gap: 16px;
+	}
+	.sf-row[data-role='omp.app.where'] {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.sf-row[data-role='omp.app.tools'] {
+		flex: none;
+	}
+	[data-role='omp.app.title'] {
+		font: 550 15px/1.3 var(--sans);
+		color: var(--t1);
+		letter-spacing: -0.005em;
+	}
+	[data-role='omp.app.fresh'] {
+		font-size: 12px;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+	}
+	[data-role='omp.app.status'] {
+		flex: none;
+		font-size: 12px;
+		padding: 0 4px;
+	}
+	/* calm empty state: centered title plus the one hint that fixes it */
+	[data-role='omp.app.empty'] {
+		flex: 1 1 0;
+		justify-content: center;
+		align-items: center;
+		gap: 6px;
+		padding: 48px 24px;
+		text-align: center;
+	}
+	[data-role='omp.app.empty-title'] {
+		font: 550 14px/1.3 var(--sans);
+		color: var(--t1);
+	}
+	/* a destructive confirmation replacing the action bar */
+	.sf-row[data-role='omp.app.confirm'] {
+		flex: none;
+		padding: 8px 8px 8px 14px;
+		border-radius: 10px;
+		background: rgb(from var(--tc) r g b/7%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--tc) r g b/20%);
+		animation: omp-app-arrive 0.28s var(--out);
+	}
+}
+@keyframes omp-app-arrive {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* ---------- git: diff on the left, the changes sheet docked right */
+@scope (.sf-region) {
+	.sf-row[data-role='omp.app.git'] {
+		align-items: stretch;
+		gap: 0;
+		min-height: 0;
+	}
+	.sf-col[data-role='omp.app.git-narrow'] {
+		gap: 0;
+		min-height: 0;
+	}
+	[data-role='omp.app.git.main'] {
+		flex: 1 1 0;
+		min-width: 0;
+		min-height: 0;
+		gap: 10px;
+		padding: 4px 16px 12px 6px;
+	}
+	.sf-row[data-role='omp.app.git.bar'] {
+		flex: none;
+		min-height: 36px;
+		gap: 12px;
+	}
+	.sf-row[data-role='omp.app.git.where'] {
+		flex: 1 1 auto;
+		min-width: 0;
+		gap: 10px;
+	}
+	[data-role='omp.app.git.path'] {
+		min-width: 0;
+		font-size: 13px;
+		color: var(--t1);
+	}
+	[data-role='omp.app.git.stat'] {
+		flex: none;
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-row[data-role='omp.app.git.tools'] {
+		flex: none;
+		gap: 6px;
+	}
+	/* the diff owns the rest of the column and scrolls inside a quiet well */
+	.sf-diff[data-role='omp.app.git.diff'] {
+		flex: 1 1 0;
+		min-height: 0;
+		overflow: auto;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	[data-role='omp.app.git.state'],
+	[data-role='omp.app.git.empty'] {
+		flex: 1 1 0;
+		justify-content: center;
+		align-items: center;
+		gap: 6px;
+		color: var(--t3);
+		text-align: center;
+	}
+	/* the changes sheet: kit docked-tree metrics on the pane (no second panel) */
+	[data-role='omp.app.git.side'] {
+		flex: 0 0 clamp(300px, 32%, 420px);
+		min-width: 0;
+		min-height: 0;
+		gap: 12px;
+		padding: 10px 12px 12px 14px;
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-col[data-role='omp.app.git-narrow'] > [data-role='omp.app.git.side'] {
+		flex: 0 1 auto;
+		max-height: 48%;
+		padding: 12px 6px 6px;
+		box-shadow: inset 0 1px 0 var(--l2);
+	}
+	.sf-col[data-role='omp.app.git-narrow'] > [data-role='omp.app.git.main'] {
+		padding: 4px 6px 10px;
+	}
+	.sf-row[data-role='omp.app.git.head'] {
+		flex: none;
+		min-height: 30px;
+		gap: 10px;
+	}
+	.sf-row[data-role='omp.app.git.title'] {
+		min-width: 0;
+		font: 550 13px/1.3 var(--sans);
+		color: var(--t1);
+	}
+	[data-role='omp.app.git.branch'] {
+		min-width: 0;
+		padding: 1px 7px;
+		border-radius: 6px;
+		font-size: 12px;
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+	}
+	[data-role='omp.app.git.changes'] {
+		flex: 1 1 0;
+		min-height: 0;
+		overflow-y: auto;
+		gap: 4px;
+		scrollbar-width: thin;
+		scrollbar-color: var(--l3) transparent;
+	}
+	/* section heads: 26px, sentence case, count in mono; actions show on hover or keyboard focus */
+	.sf-row[data-role^='omp.app.git.sechead'] {
+		flex: none;
+		height: 26px;
+		gap: 8px;
+		margin-top: 6px;
+		padding: 0 4px 0 2px;
+		border-radius: 6px;
+		font: 550 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	.sf-row[data-role^='omp.app.git.sechead'] > .sf-row:first-child {
+		gap: 5px;
+	}
+	.sf-row[data-role^='omp.app.git.sechead'] > .sf-row:first-child:hover {
+		color: var(--t1);
+	}
+	.sf-row[data-role^='omp.app.git.sechead'] .sf-icon,
+	.sf-row[data-role^='omp.app.git.sechead'] .sf-button[data-role^='omp.app.ibtn'] {
+		width: 12px;
+		height: 12px;
+		color: var(--t4);
+	}
+	.sf-row[data-role^='omp.app.git.sechead'] .sf-icon .ico,
+	.sf-row[data-role^='omp.app.git.sechead'] .sf-button[data-role^='omp.app.ibtn'] .ico {
+		width: 12px;
+		height: 12px;
+	}
+	[data-role='omp.app.git.count'] {
+		font: 500 12px/1 var(--sans);
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-row[data-role='omp.app.git.acts'] {
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+	}
+	.sf-row[data-role^='omp.app.git.sechead']:hover .sf-row[data-role='omp.app.git.acts'],
+	.sf-row[data-role='omp.app.git.sechead.on'] .sf-row[data-role='omp.app.git.acts'] {
+		opacity: 1;
+	}
+	.sf-row[data-role='omp.app.git.sechead.on'] {
+		color: var(--t1);
+		background: var(--row-cur);
+	}
+	.sf-row[data-role^='omp.app.git.sechead'] :is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn'] {
+		width: 22px;
+		height: 22px;
+	}
+	/* file rows: Tree metrics (24px, 14px indents), the status letter as a tinted pill */
+	.sf-list[data-role='omp.app.git.files'] .sf-item {
+		min-height: 24px;
+		gap: 7px;
+		padding: 0 6px 0 10px;
+		border-radius: 6px;
+		font-size: 13px;
+		color: var(--t2);
+	}
+	.sf-list[data-role='omp.app.git.files'] .sf-item.sel {
+		color: var(--t1);
+	}
+	.sf-list[data-role='omp.app.git.files'] .sf-item-ic {
+		width: 14px;
+		height: 14px;
+	}
+	/* list.css's tone rules on the icon are nearer the row; carry the row's own `.sf` */
+	.sf-item.sf[data-role^='omp.app.git.dir'] .sf-item-ic,
+	.sf-item[data-role^='omp.app.git.dir'] {
+		color: var(--t3);
+	}
+	.sf-item[data-role^='omp.app.git.dir'][data-tone='muted'] .sf-item-ic {
+		color: var(--t4);
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d1'] {
+		padding-left: 24px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d2'] {
+		padding-left: 38px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d3'] {
+		padding-left: 52px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d4'] {
+		padding-left: 66px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d5'] {
+		padding-left: 80px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d6'] {
+		padding-left: 94px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d7'] {
+		padding-left: 108px;
+	}
+	.sf-item[data-role^='omp.app.git.'][data-role$='-d8'] {
+		padding-left: 122px;
+	}
+	.sf-item[data-role^='omp.app.git.file'] .sf-item-value {
+		font: 500 12px/1 var(--sans);
+		color: var(--t4);
+	}
+	.sf-item[data-role^='omp.app.git.file'] .sf-item-hint .kbd {
+		min-width: 16px;
+		height: 16px;
+		padding: 0 4px;
+		border-radius: 4px;
+		font: 600 11px/16px var(--sans);
+		color: var(--tc);
+		background: rgb(from var(--tc) r g b/12%);
+		box-shadow: none;
+	}
+	.sf-item[data-role^='omp.app.git.file'][data-tone='muted'] .sf-item-hint .kbd {
+		color: var(--t3);
+		background: var(--fill-2);
+	}
+	.sf-list[data-role='omp.app.git.files'] .sf-list-empty {
+		padding: 2px 10px 6px;
+		font: 12px/1.4 var(--sans);
+		color: var(--t4);
+	}
+	/* the commit composer docked in the sheet (skill §5): paper, borderless fields, one neutral button */
+	[data-role='omp.app.git.commit'] {
+		flex: none;
+		gap: 4px;
+		padding-top: 12px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	[data-role^='omp.app.git.summary'] {
+		min-height: 26px;
+		padding: 3px 6px;
+		border-radius: 6px;
+		font: 550 14px/1.35 var(--sans);
+		color: var(--t1);
+		cursor: text;
+	}
+	[data-role^='omp.app.git.body'],
+	[data-role^='omp.app.git.field'] {
+		min-height: 22px;
+		padding: 3px 6px;
+		border-radius: 6px;
+		font: 13px/1.45 var(--sans);
+		color: var(--t2);
+		cursor: text;
+	}
+	[data-role^='omp.app.git.summary'] .sf-t-dim,
+	[data-role^='omp.app.git.body'] .sf-t-dim,
+	[data-role^='omp.app.git.field'] .sf-t-dim {
+		color: var(--t4);
+	}
+	[data-role^='omp.app.git.summary']:hover,
+	[data-role^='omp.app.git.body']:hover,
+	[data-role^='omp.app.git.field']:hover {
+		background: var(--fill-2);
+	}
+	[data-role$='.on'][data-role^='omp.app.git.summary'],
+	[data-role$='.on'][data-role^='omp.app.git.body'],
+	[data-role$='.on'][data-role^='omp.app.git.field'] {
+		background: var(--row-cur);
+	}
+	/* live fields: the kit input with no chrome, in the composer's type */
+	/* the kit field variant (input.css, root == subject) is nearer than this scope: name `.sf` */
+	[data-role='omp.app.git.summary.on'] .sf-input.sf,
+	[data-role='omp.app.git.summary.on'] .sf-input.sf.focused,
+	.sf-editor.sf[data-role='omp.app.git.body.on'],
+	.sf-editor.sf.focused[data-role='omp.app.git.body.on'],
+	.sf-input.sf[data-role='omp.app.git.field.on'],
+	.sf-input.sf.focused[data-role='omp.app.git.field.on'] {
+		background: none;
+		box-shadow: none;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+	}
+	[data-role='omp.app.git.summary.on'] .sf-input {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	.sf-editor[data-role='omp.app.git.body.on'] {
+		font: 13px/1.45 var(--sans);
+		color: var(--t2);
+		padding: 3px 6px;
+		border-radius: 6px;
+	}
+	.sf-row[data-role='omp.app.git.foot'] {
+		flex: none;
+		gap: 8px;
+		padding-top: 6px;
+	}
+	.sf-row[data-role^='omp.app.git.toggle'] {
+		flex: none;
+		gap: 6px;
+		height: 28px;
+		padding: 0 10px 0 8px;
+		border-radius: 8px;
+		font: 500 13px/1 var(--sans);
+		color: var(--t2);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-row[data-role^='omp.app.git.toggle']:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-row[data-role^='omp.app.git.toggle']:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-row[data-role^='omp.app.git.toggle'] .sf-icon {
+		color: var(--t3);
+	}
+	.sf-row[data-role^='omp.app.git.toggle.set'] {
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+	}
+	.sf-row[data-role^='omp.app.git.toggle.set'] .sf-icon {
+		color: var(--accent-ink);
+	}
+	.sf-row[data-role$='.on'][data-role^='omp.app.git.toggle'] {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	/* clean tree: the HEAD commit */
+	[data-role='omp.app.git.commit-info'] {
+		flex: none;
+		gap: 10px;
+		padding: 2px 2px 12px;
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	[data-role='omp.app.git.subject'] {
+		font: 550 14px/1.4 var(--sans);
+		color: var(--t1);
+	}
+	[data-role='omp.app.git.message'] {
+		font: 13px/1.5 var(--sans);
+		color: var(--t2);
+	}
+	.sf-row[data-role='omp.app.git.author'] {
+		gap: 10px;
+	}
+	[data-role='omp.app.git.avatar'] {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		font: 600 11px/1 var(--sans);
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+	}
+
+	/* ---------- ps / top: a page with a selectable process list and an action bar */
+	.sf-col[data-role='omp.app.ps'] {
+		min-height: 0;
+		gap: 14px;
+		padding: 6px 10px 12px;
+	}
+	[data-role='omp.app.ps.scopes'] {
+		flex: 1 1 0;
+		min-height: 0;
+		overflow-y: auto;
+	}
+	.sf-section[data-role='omp.app.ps.scope'] > .sf-section-head {
+		font: 550 12px/1.3 var(--sans);
+		color: var(--t3);
+	}
+	.sf-list[data-role='omp.ps.processes'] .sf-item {
+		min-height: 34px;
+		gap: 10px;
+		border-radius: 8px;
+	}
+	.sf-list[data-role='omp.ps.processes'] .sf-item-label {
+		flex: 0 0 auto;
+		min-width: 8.5em;
+		font-weight: 550;
+	}
+	.sf-list[data-role='omp.ps.processes'] .sf-item-detail {
+		font-size: 12px;
+	}
+	.sf-list[data-role='omp.ps.processes'] .sf-item-value {
+		font-size: 12px;
+	}
+	[data-role='omp.ps.info'] {
+		flex: 1 1 0;
+		min-height: 0;
+		gap: 14px;
+		padding: 4px 4px 0;
+	}
+	.sf-ansi[data-role='omp.ps.logs'] {
+		flex: 1 1 0;
+		min-height: 0;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-col[data-role='omp.app.ps'] > .sf-row[data-role='omp.actions'] {
+		flex: none;
+		padding-top: 10px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+
+	/* ---------- debug screen (surface role omp.debug): the counters over the raw provider
+	   stream, which fills the page and scrolls itself; the buttons sit in the dock under it */
+	.sf-main[data-surface='omp.debug'] {
+		gap: 12px;
+		padding: 6px 10px 0;
+	}
+}
+
+@scope (.sf-main) {
+	:scope[data-surface='omp.debug'] > .sf-row[data-role='omp.app.head'] {
+		flex: none;
+	}
+}
+
+@scope (.sf-region) {
+	.sf-ansi[data-role='omp.debug.stream'] {
+		flex: 1 1 0;
+		min-height: 0;
+		padding: 6px 10px;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-col[data-role='omp.debug.bar'] {
+		padding: 10px 10px 12px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+
+	/* ---------- predict compare: the comparison table over the action bar */
+	.sf-col[data-role='omp.app.predict'] {
+		min-height: 0;
+		gap: 14px;
+		padding: 6px 10px 12px;
+	}
+	.sf-col[data-role='omp.app.predict'] > .sf-row[data-role='omp.actions'] {
+		flex: none;
+		margin-top: auto;
+		padding-top: 10px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+
+	/* ---------- cleanse board: repair lanes as agent rows under a lane meter */
+	.sf-row[data-role='omp.cleanse.head'] {
+		gap: 12px;
+	}
+	.sf-meter[data-role='omp.cleanse.meter'] {
+		flex: 0 1 240px;
+	}
+	.sf-col[data-role='omp.cleanse.lanes'] {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 6px 16px;
+	}
+	.sf-col[data-role='omp.cleanse.lanes'] > * {
+		flex: 1 1 340px;
+		min-width: 0;
+	}
+	[data-role='omp.cleanse.lane'] {
+		min-width: 0;
+		padding: 6px 10px;
+		border-radius: 10px;
+		background: var(--fill-2);
+	}
+
+	/* ---------- autoresearch widget: the run trend above the table (the sheet styles its own in omp-panels.css) */
+	.sf-chart[data-role='omp.autoresearch.trend'] {
+		padding: 4px 0;
+	}
+
+	/* ---------- setup (surface role omp.app.setup): omp's onboarding wizard and startup
+	   splash as a page in proportional type. The scene page is a 56px header (the mark and
+	   wordmark, the stepper of the steps that apply, a quiet Exit setup) over the body; a
+	   scene presents itself as a picker sheet (role omp.setup.sheet) seated under the
+	   header with no dim, so the header stays live. The splash and outro draw the
+	   builtin mark on like the welcome lockup (omp-transcript.css shares its rules). */
+	.sf-main[data-surface='omp.app.setup'] {
+		gap: 0;
+		padding: 0;
+		overflow: hidden;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		user-select: none;
+		-webkit-user-select: none;
+		> .sf-col {
+			flex: 1 1 0;
+			min-height: 0;
+		}
+	}
+	:is(.sf-col[data-role='omp.setup'], .sf-col[data-role='omp.setup.scene']) {
+		flex: 1 1 0;
+		min-height: 0;
+	}
+	.sf-row[data-role='omp.setup.head'] {
+		position: relative;
+		flex: none;
+		height: 56px;
+		padding: 0 14px 0 20px;
+		gap: 12px;
+	}
+	.sf-row[data-role='omp.setup.brand'] {
+		flex: 1 1 0;
+		min-width: 0;
+		gap: 8px;
+	}
+	.sf-image[data-role='omp.setup.mark'] {
+		flex: none;
+		.sf-img-frame {
+			box-shadow: none;
+		}
+		.sf-img-svg {
+			width: 22px !important;
+			height: 19px !important;
+		}
+	}
+	[data-role='omp.setup.brand.name'] {
+		font: 600 15px/1 var(--sans);
+		letter-spacing: -0.035em;
+		color: var(--t1);
+	}
+	[data-role='omp.setup.brand.label'] {
+		padding-left: 9px;
+		font: 500 13px/16px var(--sans);
+		color: var(--t3);
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	/* centered on the window, whatever the brand and the button weigh */
+	.sf-row[data-role='omp.setup.steps'] {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		gap: 10px;
+	}
+	.sf-row[data-role='omp.setup.step'] {
+		flex: none;
+		gap: 8px;
+		font: 500 13px/16px var(--sans);
+		color: var(--t3);
+		transition: color 0.2s var(--ease);
+	}
+	[data-role='omp.setup.step.disc'] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		box-sizing: border-box;
+		width: 20px;
+		height: 20px;
+		border-radius: 999px;
+		font: 550 11px/20px var(--sans);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+		color: var(--t3);
+		box-shadow: inset 0 0 0 1px var(--l3);
+		transition:
+			background-color 0.2s var(--ease),
+			color 0.2s var(--ease);
+	}
+	.sf-row[data-role='omp.setup.step'][data-tone='accent'] {
+		color: var(--t1);
+		[data-role='omp.setup.step.disc'] {
+			color: #fff;
+			background: var(--accent-fill);
+			box-shadow: 0 2px 6px -2px rgb(0 0 0 / 30%);
+		}
+	}
+	.sf-row[data-role='omp.setup.step'][data-tone='success'] {
+		color: var(--t2);
+		[data-role='omp.setup.step.disc'] {
+			padding: 4px;
+			color: var(--ok-ink);
+			background: var(--ok-tint);
+			box-shadow: inset 0 0 0 1px var(--ok-border);
+		}
+	}
+	.sf-rule[data-role='omp.setup.step.line'] {
+		flex: none;
+		width: 28px;
+		height: 1px;
+		gap: 0;
+		&::before {
+			background: var(--fill-4);
+		}
+		&[data-tone='success']::before {
+			background: var(--ok-ring);
+		}
+	}
+	/* the quiet way out: text until hovered */
+	.sf-row[data-role='omp.setup.head'] > :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+		margin-left: auto;
+		color: var(--t3);
+		background: none;
+		box-shadow: none;
+		&:hover {
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+	}
+	/* a narrow window keeps the mark, the stepper and the way out */
+	@media (max-width: 640px) {
+		[data-role='omp.setup.brand.label'],
+		.sf-row[data-role='omp.setup.head']
+			> :is(.sf-row, .sf-button)[data-role='omp.btn']
+			> :is(.sf-text, .sf-btn-label) {
+			display: none;
+		}
+		.sf-rule[data-role='omp.setup.step.line'] {
+			width: 16px;
+		}
+	}
+	/* a short window gives the list the whole sheet: the preview under it goes */
+	@media (max-height: 760px) {
+		.sf-picker[data-role='omp.setup.sheet']:is(.pv-below, .pv-below-auto) .pk-pv {
+			display: none;
+		}
+	}
+	/* without picker sheets: the scene's title over its inline content */
+	.sf-col[data-role='omp.setup.body'] {
+		flex: 1 1 0;
+		min-height: 0;
+		gap: 4px;
+		padding: 12px 24px 24px;
+		> :not([data-role^='omp.setup.']) {
+			margin-top: 12px;
+		}
+	}
+	[data-role='omp.setup.title'] {
+		font: 550 17px/22px var(--sans);
+		letter-spacing: -0.014em;
+		color: var(--t1);
+	}
+	[data-role='omp.setup.subtitle'] {
+		font: 13px/18px var(--sans);
+		color: var(--t3);
+	}
+	/* a scene's sheet sits under the header, centered, no dim: clicks beside it reach the page */
+	.sf-picker[data-role='omp.setup.sheet'] {
+		> .pk-dim {
+			display: none;
+		}
+		> .pk-sheet {
+			flex: 1 1 0;
+			width: calc(100% - 48px);
+			max-width: 920px;
+			height: auto;
+			min-height: 0;
+			max-height: none;
+			margin: 56px 0 24px;
+		}
+		/* the step's outcome line (the last sign-in) reads whole: no chips share its strip */
+		.pk-strip-l {
+			flex: 1 1 auto;
+			max-width: none;
+			font-size: 13px;
+		}
+		/* Skip / Continue is how a step is left: as legible as the primary in both themes */
+		.pk-bar .pk-btn:not(.primary) {
+			color: light-dark(var(--t2), var(--t1));
+		}
+		/* a preview moved under the list (too narrow a sheet for it beside) stays a footnote */
+		&:is(.pv-below, .pv-below-auto) .pk-pv {
+			height: 30%;
+			max-height: 220px;
+		}
+		/* the head names the step: the title over its one sentence, given the room to read */
+		.pk-title {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2px;
+			max-width: 56%;
+			.t {
+				max-width: 100%;
+				font-size: 15px;
+				line-height: 18px;
+			}
+			.sub {
+				max-width: 100%;
+				line-height: 16px;
+			}
+		}
+	}
+
+	/* splash: omp's lockup as the welcome draws it (omp-transcript.css), a quiet Enter hint at the foot */
+	.sf-col[data-role='omp.setup.splash'] {
+		flex: 1 1 0;
+		min-height: 0;
+		padding: 24px 24px 28px;
+	}
+	.sf-col[data-role='omp.setup.splash'] > [data-role='omp.welcome.lockup'] {
+		flex: none;
+	}
+	.sf-row[data-role='omp.setup.hint'] {
+		flex: none;
+		gap: 6px;
+		font: 13px/16px var(--sans);
+		color: var(--t3);
+		animation: omp-setup-fade 0.5s var(--ease) 1s both;
+	}
+
+	/* outro: the mark, the confirmation, the model now in effect, and omp starting */
+	.sf-col[data-role='omp.setup.outro'] {
+		flex: 1 1 0;
+		min-height: 0;
+		padding: 24px;
+	}
+	.sf-image[data-role='omp.setup.outro.mark'] {
+		animation: omp-welcome-rise 0.5s var(--out) both;
+		.sf-img-frame {
+			box-shadow: none;
+		}
+		.sf-img-svg {
+			width: 56px !important;
+			height: 48px !important;
+		}
+	}
+	[data-role='omp.setup.outro.title'] {
+		margin-top: 18px;
+		font: 550 22px/28px var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+	}
+	[data-role='omp.setup.outro.model'] {
+		max-width: 100%;
+		margin-top: 4px;
+		font: 13px/18px var(--sans);
+		color: var(--t3);
+	}
+	[data-role='omp.setup.outro.status'] {
+		margin-top: 20px;
+		font: 13px/16px var(--sans);
+		color: var(--t3);
+	}
+	.sf-progress[data-role='omp.setup.outro.progress'] {
+		flex: none;
+		width: 200px;
+		margin-top: 8px;
+		.track {
+			height: 3px;
+		}
+	}
+}
+@keyframes omp-setup-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* ---------- live call panel: the call's voice as a wave in the phase's tone (the meter's
+   painted bars), the user's words under it as a caption, then the phase beside Mute and End
+   call. The face takes a breath of the tone at its top; the phase's dot breathes while the
+   call listens or speaks */
+@scope (.sf-region) {
+	.sf-card[data-role='omp.app.live'] {
+		background-image: linear-gradient(
+			to bottom,
+			color-mix(in oklab, var(--tc) 7%, transparent),
+			transparent 75%
+		);
+	}
+	.sf-meter[data-role='omp.app.live.wave'] {
+		margin: 6px 0 2px;
+		.sf-mt-wave {
+			height: 48px;
+		}
+	}
+	.sf-text[data-role='omp.app.live.transcript'] {
+		font: 400 13px/18px var(--sans);
+		text-align: center;
+		.sf-t-accent {
+			color: var(--t2);
+		}
+	}
+	.sf-card[data-role='omp.app.live']
+		.sf-row[data-role='omp.actions']
+		> :is(.sf-spinner, [data-role='omp.app.live.phase']) {
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		text-transform: capitalize;
+	}
+	.sf-row[data-role='omp.app.live.phase'] {
+		gap: 8px;
+	}
+	/* the voice model: a long name ends in an ellipsis instead of pushing the phase off its line */
+	.sf-card[data-role='omp.app.live'] .sf-button[data-role='omp.app.qbtn'] {
+		flex: 0 1 auto;
+		max-width: min(240px, calc(100% - 120px));
+		> .sf-btn-label {
+			overflow: hidden;
+		}
+	}
+	/* the call's own controls: one group at the line's end, wrapped as one under the phase in a narrow pane */
+	.sf-row[data-role='omp.app.live.controls'] {
+		gap: inherit;
+		margin-left: auto;
+	}
+	/* the phase's glyph is the terminal's; here a dot in the tone with a soft halo */
+	.sf-text[data-role='omp.app.live.dot'] {
+		flex: none;
+		width: 7px;
+		height: 7px;
+		margin-left: 2px;
+		overflow: hidden;
+		border-radius: 50%;
+		font-size: 0;
+		color: transparent;
+		background: var(--tc, var(--t3));
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--tc, var(--t3)) 18%, transparent);
+	}
+	.sf-card[data-role='omp.app.live']:is([data-tone='success'], [data-tone='accent'])
+		.sf-text[data-role='omp.app.live.dot'] {
+		animation: omp-live-breathe 0.8s var(--ease) infinite alternate;
+	}
+}
+@keyframes omp-live-breathe {
+	from {
+		opacity: 1;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0.55;
+		transform: scale(0.85);
+	}
+}

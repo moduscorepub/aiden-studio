@@ -1,0 +1,4 @@
+./docs/guide.md
+./README.md
+./src/main.rs
+./src/nested/lib.rs

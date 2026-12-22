@@ -1,0 +1,5 @@
+Package Version
+------- -------
+idna    3.20
+pip     26.1.2
+six     1.16.0

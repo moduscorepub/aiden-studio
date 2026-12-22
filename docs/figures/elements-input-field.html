@@ -1,0 +1,13 @@
+<meta name="width" content="420">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-field label="Service name" hint="Lowercase letters, digits and dashes" required>
+<sf-input id="svc">api-gateway</sf-input>
+</sf-field>
+<sf-field label="Port" error="Must be 1–65535">
+<sf-input id="port" autofocus :cursor="5">80800</sf-input>
+</sf-field>
+<sf-field label="Region" warning="eu-west-1 is near its quota">
+<sf-input id="region">eu-west-1</sf-input>
+</sf-field>
+</sf-col>

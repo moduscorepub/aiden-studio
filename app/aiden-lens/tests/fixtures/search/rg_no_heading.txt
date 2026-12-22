@@ -1,0 +1,4 @@
+[0m[35mcrates/term/src/cell.rs[0m:[0m[32m11[0m:[0m[1m[31mpub enum Color[0m {
+[0m[35mcrates/term/src/cell.rs[0m:[0m[32m82[0m:pub enum [0m[1m[31mUnderline[0m {
+[0m[35mcrates/term/src/cell-x.rs[0m-[0m[32m9[0m-// context
+[0m[35mcrates/term/src/cell-x.rs[0m:[0m[32m10[0m:[0m[1m[31mpub enum Color[0mSpace {

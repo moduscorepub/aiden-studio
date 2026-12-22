@@ -1,0 +1,20 @@
+[package]
+name = "app"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+aiden-harness = { path = "@STENCILKIT@/lib/harness" }
+aiden-ui = { path = "@STENCILKIT@/lib/ui" }
+aiden-window = { path = "@STENCILKIT@/lib/window" }
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[workspace]

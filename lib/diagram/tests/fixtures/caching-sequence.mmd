@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant C as Client
+  participant R as billing.controller.ts
+  participant G as withCache()
+  participant S as billing.service.ts
+  C->>R: POST /billing
+  R->>G: withCache(body)
+  G->>S: load(id)
+  S-->>G: current
+  G->>S: save(next)
+  S-->>R: result
+  R-->>C: 200 OK

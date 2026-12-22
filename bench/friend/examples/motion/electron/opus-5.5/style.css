@@ -1,0 +1,212 @@
+@font-face {
+	font-family: Geist;
+	src: url("fonts/GeistVariable.ttf");
+	font-weight: 100 900;
+}
+
+@property --percent {
+	syntax: "<integer>";
+	inherits: false;
+	initial-value: 0;
+}
+
+:root {
+	--ink: #171717;
+	--ink-2: #666666;
+	--line: #eaeaea;
+	--plate: #ededed;
+	--ring: #d4d4d4;
+	--blue: #0070f3;
+	--green: #29a383;
+	--white: #ffffff;
+}
+
+html,
+body {
+	margin: 0;
+	width: 1280px;
+	height: 800px;
+	background: var(--white);
+}
+
+.app {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	font-family: Geist;
+	color: var(--ink);
+}
+
+.card {
+	box-sizing: border-box;
+	width: 520px;
+	height: 272px;
+	padding: 32px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--white);
+}
+
+/* Header */
+
+.header {
+	display: flex;
+	align-items: center;
+	height: 28px;
+}
+
+.mark {
+	position: relative;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-right: 12px;
+}
+
+.spinner,
+.done {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	border-radius: 50%;
+}
+
+.spinner {
+	border: 2px solid var(--line);
+	border-top-color: var(--ink);
+	animation:
+		spin 800ms linear infinite,
+		hide 2000ms steps(1, end) forwards;
+}
+
+.done {
+	background: var(--green);
+	opacity: 0;
+	animation: show 2000ms steps(1, end) forwards;
+}
+
+.title {
+	position: relative;
+	margin: 0;
+	font-size: 18px;
+	line-height: 28px;
+	font-weight: 600;
+}
+
+.title-running {
+	animation: hide 2000ms steps(1, end) forwards;
+}
+
+.title-done {
+	position: absolute;
+	left: 0;
+	top: 0;
+	white-space: nowrap;
+	opacity: 0;
+	animation: show 2000ms steps(1, end) forwards;
+}
+
+.counter {
+	margin-left: auto;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--ink-2);
+	counter-reset: percent var(--percent);
+	animation: count 2000ms linear forwards;
+}
+
+.counter::after {
+	content: counter(percent) "%";
+}
+
+/* Bar */
+
+.bar {
+	height: 6px;
+	margin-top: 20px;
+	border-radius: 3px;
+	background: var(--plate);
+}
+
+.fill {
+	width: 0;
+	height: 100%;
+	border-radius: 3px;
+	background: var(--blue);
+	animation:
+		grow 2000ms linear forwards,
+		turn-green 300ms linear 2000ms both;
+}
+
+/* Steps */
+
+.steps {
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 400;
+	animation: enter 300ms cubic-bezier(0, 0, 0.58, 1) calc(150ms * var(--i)) both;
+}
+
+.dot {
+	flex: none;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	margin-right: 12px;
+	border: 2px solid var(--ring);
+	border-radius: 50%;
+	animation: complete calc(500ms * (var(--i) + 1)) steps(1, end) forwards;
+}
+
+/* Motion */
+
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+@keyframes hide {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+
+@keyframes show {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes count {
+	from { --percent: 0; }
+	to { --percent: 100; }
+}
+
+@keyframes grow {
+	from { width: 0; }
+	to { width: 456px; }
+}
+
+@keyframes turn-green {
+	from { background-color: var(--blue); }
+	to { background-color: var(--green); }
+}
+
+@keyframes enter {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes complete {
+	from { border-color: var(--ring); background-color: transparent; }
+	to { border-color: var(--green); background-color: var(--green); }
+}

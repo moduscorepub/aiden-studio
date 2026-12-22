@@ -1,0 +1,11 @@
+[columns.doing]
+en = "Doing"
+fr = "En cours"
+
+[columns.done]
+en = "Done"
+fr = "Terminé"
+
+[columns.todo]
+en = "Todo"
+fr = "À faire"

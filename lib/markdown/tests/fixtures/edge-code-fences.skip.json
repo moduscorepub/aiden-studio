@@ -1,0 +1,7 @@
+{
+	"src": "```ts\nimport { a } from \"./b\";\nexport const x = 1_000; // comment\n```\n\n~~~bash\n# comment\necho \"hi\" $HOME\n~~~\n\n```\nplain <text> & stuff\n```\n\n```TS\nconst Upper = 1;\n```\n\n``` c++ \nint main() { return 0; }\n```\n\n```ts\nunterminated fence\nconst y = 2;",
+	"skipTitle": true,
+	"html": "<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>import { a } from &quot;./b&quot;;\nexport const x = 1_000; // comment</code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>bash</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code># comment\necho &quot;hi&quot; $HOME</code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>text</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>plain &lt;text&gt; &amp; stuff</code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>const Upper = 1;</code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>c++</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>int main() { return 0; }</code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>unterminated fence\nconst y = 2;</code></pre></div>",
+	"mermaid": [],
+	"heads": []
+}

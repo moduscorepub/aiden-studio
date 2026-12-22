@@ -1,0 +1,95 @@
+/* The slider family's component sheet (`RetainedComponent::SHEET`,
+   `data-component="slider"`): the discrete and continuous sliders' shared
+   `.sld` track, bar, fill, thumb and value visuals. Moved here from
+   controls.css so the slider's rules are scoped to its host; the host itself
+   is matched at distance 0 (no `:host` needed for its own rules). */
+
+.sld {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	.sld-track {
+		/* A host may size the track (a plugin slider's `width`/`height`). */
+		width: var(--sld-w, 112px);
+		height: var(--sld-h, 20px);
+		padding: 0 7px;
+		display: flex;
+		align-items: center;
+		flex: none;
+		cursor: default;
+		&:focus-visible {
+			box-shadow: none;
+		}
+	}
+	.sld-bar {
+		position: relative;
+		flex: 1;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--fill-3);
+	}
+	.sld-fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		border-radius: 999px;
+		background: var(--t3);
+		transform: scaleX(var(--v, 0));
+		transform-origin: left center;
+		transition: transform 400ms spring(400ms, 0);
+	}
+	.sld-thumb {
+		position: absolute;
+		top: -5px;
+		width: 14px;
+		height: 14px;
+		margin-left: -7px;
+		border-radius: 999px;
+		background: light-dark(var(--bg-3), var(--t1));
+		box-shadow:
+			0 0 0 0.5px rgba(0, 0, 0, 0.2),
+			0 1px 3px rgba(0, 0, 0, 0.18);
+		/* the grab swells and turns to glass fast (.drag) and settles back slowly */
+		transition:
+			left 0.14s var(--ease),
+			transform 0.3s var(--out),
+			box-shadow 0.15s var(--ease),
+			background-color 0.3s var(--out),
+			backdrop-filter 0.3s var(--out);
+	}
+	.sld-track:focus-visible .sld-thumb {
+		box-shadow:
+			0 0 0 1px var(--accent),
+			0 0 0 4px var(--accent-border);
+	}
+	&.drag {
+		.sld-fill {
+			transition: transform 0.1s var(--out);
+		}
+		.sld-thumb {
+			transform: scale(1.14);
+			background-color: transparent;
+			backdrop-filter: glass(clear);
+			transition:
+				transform 0.1s var(--out),
+				background-color 0.1s var(--ease),
+				backdrop-filter 0.1s var(--ease);
+		}
+	}
+	.sld-v {
+		min-width: 38px;
+		font: 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+		color: var(--t2);
+	}
+	&.min .sld-v {
+		color: var(--t3);
+	}
+	&.dis {
+		opacity: 0.45;
+		pointer-events: none;
+	}
+}

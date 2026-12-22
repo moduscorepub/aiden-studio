@@ -1,0 +1,23 @@
+<meta name="width" content="580">
+<meta name="font" content="sans">
+<sf-col>
+<sf-message id="q1" side="end" time="14:02">
+<sf-md>Why does `pnpm install` fail in CI but not locally?</sf-md>
+</sf-message>
+<sf-message id="r1" author="omp" time="14:02" avatar="r1.av">
+<sf-avatar id="r1.av" icon="omp" title="omp" size="sm"></sf-avatar>
+<sf-md>
+The last commit bumped **vitest** in `package.json` without updating the lockfile, so CI's `--frozen-lockfile` refuses to install.
+</sf-md>
+</sf-message>
+<sf-message id="r2" author="omp" continued reveal="always" :actions='[{"act":"copy"},{"act":"retry","title":"Regenerate"},{"act":"more","title":"More actions"}]'>
+<sf-md>Regenerate it and commit both files:</sf-md>
+<sf-code lang="sh">
+pnpm install
+git add package.json pnpm-lock.yaml
+</sf-code>
+</sf-message>
+<sf-message id="q2" side="end" status="Sending…" pending>
+<sf-md>Thanks, doing it now.</sf-md>
+</sf-message>
+</sf-col>

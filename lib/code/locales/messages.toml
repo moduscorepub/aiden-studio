@@ -1,0 +1,323 @@
+[baseline.head]
+en = "vs HEAD"
+fr = "Par rapport à HEAD"
+
+[baseline.index]
+en = "vs index"
+fr = "Par rapport à l’index"
+
+[changes.added]
+en = "Added lines"
+fr = "Lignes ajoutées"
+
+[changes.change]
+en = "Change"
+fr = "Modification"
+
+[changes.deleted]
+en = "Deleted lines"
+fr = "Lignes supprimées"
+
+[changes.empty]
+en = "No lines before this change"
+fr = "Aucune ligne avant cette modification"
+
+[changes.hide_old]
+en = "Hide old"
+fr = "Masquer les anciennes lignes"
+
+[changes.hide_title]
+en = "Hide the lines before this change"
+fr = "Masquer les lignes telles qu’elles étaient avant cette modification"
+
+[changes.modified]
+en = "Changed lines — before"
+fr = "Lignes modifiées — avant"
+
+[changes.position]
+en = "Change {current} of {total}"
+fr = "Modification {current} sur {total}"
+
+[changes.revert]
+en = "Revert"
+fr = "Annuler la modification"
+
+[changes.revert_change]
+en = "Revert change"
+fr = "Rétablir la version précédente"
+
+[changes.revert_title]
+en = "Revert this change (one undo step)"
+fr = "Rétablir la version précédente (une seule étape dans l’historique d’annulation)"
+
+[changes.show_old]
+en = "Show old"
+fr = "Afficher les anciennes lignes"
+
+[changes.show_title]
+en = "Show the lines before this change"
+fr = "Afficher les lignes telles qu’elles étaient avant cette modification"
+
+[changes.stage]
+en = "Stage"
+fr = "Indexer"
+
+[changes.stage_title]
+en = "Stage this change"
+fr = "Indexer cette modification"
+
+[editor.code_block]
+en = "Code block"
+fr = "Bloc de code"
+
+[editor.editor]
+en = "Editor"
+fr = "Éditeur"
+
+[editor.position]
+en = "Ln {line}, Col {column}"
+fr = "Lig. {line}, col. {column}"
+
+[editor.selections]
+en = "{count, plural, one {{count} selection} other {{count} selections}}"
+fr = "{count, plural, one {{count} sélection} other {{count} sélections}}"
+
+[find.all]
+en = "All"
+fr = "Tout"
+
+[find.close]
+en = "Close"
+fr = "Fermer"
+
+[find.close_title]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[find.done]
+en = "Done"
+fr = "Terminer"
+
+[find.find]
+en = "Find"
+fr = "Rechercher"
+
+[find.go_to_line]
+en = "Go to line"
+fr = "Aller à la ligne"
+
+[find.in_selection]
+en = "In selection"
+fr = "Dans la sélection"
+
+[find.match_case]
+en = "Match case"
+fr = "Respecter la casse"
+
+[find.next]
+en = "Next match"
+fr = "Occurrence suivante"
+
+[find.next_title]
+en = "Next match  ⌘G"
+fr = "Occurrence suivante  ⌘G"
+
+[find.none]
+en = "No results"
+fr = "Aucun résultat"
+
+[find.position]
+en = "{current} of {total}{more}"
+fr = "{current} sur {total}{more}"
+
+[find.previous]
+en = "Previous match"
+fr = "Occurrence précédente"
+
+[find.previous_title]
+en = "Previous match  ⇧⌘G"
+fr = "Occurrence précédente  ⇧⌘G"
+
+[find.regular_expression]
+en = "Regular expression"
+fr = "Expression régulière"
+
+[find.replace]
+en = "Replace"
+fr = "Remplacer"
+
+[find.replace_all_title]
+en = "Replace all  ⌥⌘⏎"
+fr = "Tout remplacer  ⌥⌘⏎"
+
+[find.replace_title]
+en = "Replace  ⏎"
+fr = "Remplacer  ⏎"
+
+[find.whole_word]
+en = "Whole word"
+fr = "Mot entier"
+
+[kind.code]
+en = "Text"
+fr = "Texte"
+
+[kind.audio]
+en = "Audio"
+fr = "Audio"
+
+[kind.video]
+en = "Video"
+fr = "Vidéo"
+
+[kind.pdf]
+en = "PDF"
+fr = "PDF"
+
+[kind.document]
+en = "Document"
+fr = "Document"
+
+[kind.external]
+en = "Media"
+fr = "Média"
+
+[kind.hex]
+en = "Binary"
+fr = "Binaire"
+
+[kind.image]
+en = "Image"
+fr = "Image"
+
+[kind.markdown]
+en = "Markdown"
+fr = "Markdown"
+
+[kind.markup]
+en = "Markup"
+fr = "Balisage"
+
+[kind.model]
+en = "3D model"
+fr = "Modèle 3D"
+
+[kind.unsupported]
+en = "File"
+fr = "Fichier"
+
+[kind.vector]
+en = "SVG"
+fr = "SVG"
+
+[limits.hex]
+en = "Over 2 GB: shown as hex, a page at a time"
+fr = "Au-delà de 2 Go : affichage hexadécimal, page par page"
+
+[limits.large]
+en = "Over 64 MB: highlighting, wrap, git markers and bracket matching are off"
+fr = "Au-delà de 64 Mo : coloration syntaxique, retour à la ligne automatique, repères Git et appariement des délimiteurs désactivés"
+
+[limits.paged]
+en = "Over 512 MB: read-only; highlighting, wrap, git markers and bracket matching are off"
+fr = "Au-delà de 512 Mo : lecture seule ; coloration syntaxique, retour à la ligne automatique, repères Git et appariement des délimiteurs désactivés"
+
+[touch.colon]
+en = "Colon"
+fr = "Deux-points"
+
+[touch.equals]
+en = "Equals"
+fr = "Signe égal"
+
+[touch.hide_old]
+en = "Hide Old"
+fr = "Masquer les anciennes lignes"
+
+[touch.hunk]
+en = "Hunk {current}/{total}"
+fr = "Bloc de modifications {current}/{total}"
+
+[touch.indent]
+en = "Indent"
+fr = "Augmenter le retrait"
+
+[touch.keys]
+en = "Code keys"
+fr = "Touches de code"
+
+[touch.left_brace]
+en = "Left brace"
+fr = "Accolade ouvrante"
+
+[touch.left_paren]
+en = "Left parenthesis"
+fr = "Parenthèse ouvrante"
+
+[touch.outdent]
+en = "Outdent"
+fr = "Réduire le retrait"
+
+[touch.quote]
+en = "Quote"
+fr = "Guillemet"
+
+[touch.right_brace]
+en = "Right brace"
+fr = "Accolade fermante"
+
+[touch.right_paren]
+en = "Right parenthesis"
+fr = "Parenthèse fermante"
+
+[touch.semicolon]
+en = "Semicolon"
+fr = "Point-virgule"
+
+[touch.show_old]
+en = "Show Old"
+fr = "Afficher les anciennes lignes"
+
+[touch.stage]
+en = "+ Stage"
+fr = "+ Indexer"
+
+[kind.archive]
+en = "Archive"
+fr = "Archive"
+
+[kind.diagram]
+en = "Diagram"
+fr = "Diagramme"
+
+[kind.slides]
+en = "Slides"
+fr = "Diapositives"
+
+[kind.font]
+en = "Font"
+fr = "Police"
+
+[kind.data]
+en = "Data"
+fr = "Données"
+
+[kind.manifest]
+en = "Package manifest"
+fr = "Manifeste du paquet"
+
+[kind.lockfile]
+en = "Lockfile"
+fr = "Fichier de verrouillage"
+
+[kind.binary_data]
+en = "Binary data"
+fr = "Données binaires"
+
+[kind.tasks]
+en = "Task file"
+fr = "Fichier de tâches"
+
+[kind.rules]
+en = "Rules file"
+fr = "Fichier de règles"

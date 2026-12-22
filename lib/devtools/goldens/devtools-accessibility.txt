@@ -1,0 +1,18 @@
+# devtools-accessibility: DevTools Accessibility panel (the full tree; ↓ moves the selection), then the Elements sidebar's Accessibility pane for the selected element.
+size 1440 900
+ready
+wait 300
+devtools
+target devtools
+wait 300
+click .dt-tabs > .dt-tab:nth-child(8)
+wait 400
+click .dt-ax-tree .dt-ax-row:nth-child(3)
+key Down
+key Down
+wait 300
+shot devtools-accessibility
+click .dt-tabs > .dt-tab:nth-child(1)
+click .dt-subtabs > .dt-subtab:nth-child(6)
+wait 400
+shot devtools-accessibility-pane

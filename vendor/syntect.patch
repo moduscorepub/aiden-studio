@@ -1,0 +1,222 @@
+Stencil's patch on syntect 5.3.0 (crates.io), vendored as vendor/syntect.
+
+Lazy regex compilation propagates failures as parsing errors. Only
+successful compilations enter the cache, so a transient Oniguruma
+allocation failure can be retried without treating the pattern as a
+non-match and selecting the wrong grammar action.
+
+Reapply on a fresh copy of a newer syntect:
+`patch -p1 -d vendor/syntect < vendor/syntect.patch`.
+
+--- a/src/parsing/regex.rs
++++ b/src/parsing/regex.rs
+@@ -42,33 +42,45 @@
+         &self.regex_str
+     }
+ 
+-    /// Check if the regex matches the given text.
++    /// Check if the regex matches the given text. A compilation error is a non-match.
+     pub fn is_match(&self, text: &str) -> bool {
+-        self.regex().is_match(text)
++        self.regex().is_ok_and(|regex| regex.is_match(text))
+     }
+ 
++    /// Search for the pattern in the given text, treating compilation errors as non-matches.
++    /// See [`Self::try_search`] to distinguish an error from a non-match.
++    pub fn search(
++        &self,
++        text: &str,
++        begin: usize,
++        end: usize,
++        region: Option<&mut Region>,
++    ) -> bool {
++        self.try_search(text, begin, end, region).unwrap_or(false)
++    }
++
+     /// Search for the pattern in the given text from begin/end positions.
+     ///
+     /// If a region is passed, it is used for storing match group positions. The argument allows
+     /// the [`Region`] to be reused between searches, which makes a significant performance
+     /// difference.
+     ///
+-    /// [`Region`]: struct.Region.html
+-    pub fn search(
++    /// Returns an error if the pattern cannot be compiled on first use.
++    pub fn try_search(
+         &self,
+         text: &str,
+         begin: usize,
+         end: usize,
+         region: Option<&mut Region>,
+-    ) -> bool {
+-        self.regex()
+-            .search(text, begin, end, region.map(|r| &mut r.region))
++    ) -> Result<bool, Box<dyn Error + Send + Sync + 'static>> {
++        Ok(self
++            .regex()?
++            .search(text, begin, end, region.map(|r| &mut r.region)))
+     }
+ 
+-    fn regex(&self) -> &regex_impl::Regex {
+-        self.regex.get_or_init(|| {
+-            regex_impl::Regex::new(&self.regex_str).expect("regex string should be pre-tested")
+-        })
++    // stencil patch: cache successful compilations, not transient failures such as ONIGERR_MEMORY.
++    fn regex(&self) -> Result<&regex_impl::Regex, Box<dyn Error + Send + Sync + 'static>> {
++        self.regex.get_or_try_init(|| regex_impl::Regex::new(&self.regex_str))
+     }
+ }
+ 
+--- a/src/parsing/parser.rs
++++ b/src/parsing/parser.rs
+@@ -33,6 +33,8 @@
+     BadMatchIndex(usize),
+     #[error("Tried to use a ContextReference that has not bee resolved yet: {0:?}")]
+     UnresolvedContextReference(ContextReference),
++    #[error("Could not compile a syntax regex: {0}")]
++    RegexCompileError(#[source] Box<dyn std::error::Error + Send + Sync + 'static>),
+ }
+ 
+ /// Keeps the current parser state (the internal syntax interpreter stack) between lines of parsing.
+@@ -206,6 +208,8 @@
+     /// wrong result or even panic. The reason for this is that contexts within the [`SyntaxSet`]
+     /// are referenced via indexes.
+     ///
++    /// On error the state may already have advanced, so discard it before parsing another line.
++    ///
+     /// [`ScopeStack::apply`]: struct.ScopeStack.html#method.apply
+     /// [`SyntaxSet`]: struct.SyntaxSet.html
+     /// [`ParseState`]: struct.ParseState.html
+@@ -387,7 +391,7 @@
+                 let match_pat = pat_context.match_at(pat_index)?;
+ 
+                 if let Some(match_region) =
+-                    self.search(line, start, match_pat, captures, search_cache, regions)
++                    self.search(line, start, match_pat, captures, search_cache, regions)?
+                 {
+                     let (match_start, match_end) = match_region.pos(0).unwrap();
+ 
+@@ -442,7 +446,7 @@
+         captures: Option<&(Region, String)>,
+         search_cache: &mut SearchCache,
+         regions: &mut Region,
+-    ) -> Option<Region> {
++    ) -> Result<Option<Region>, ParsingError> {
+         // println!("{} - {:?} - {:?}", match_pat.regex_str, match_pat.has_captures, cur_level.captures.is_some());
+         let match_ptr = match_pat as *const MatchPattern;
+ 
+@@ -452,11 +456,11 @@
+                 if match_start >= start {
+                     // Cached match is valid, return it. Otherwise do another
+                     // search below.
+-                    return Some(region.clone());
++                    return Ok(Some(region.clone()));
+                 }
+             } else {
+                 // Didn't find a match earlier, so no point trying to match it again
+-                return None;
++                return Ok(None);
+             }
+         }
+ 
+@@ -468,7 +472,10 @@
+             _ => (match_pat.regex(), true),
+         };
+         // print!("  executing regex: {:?} at pos {} on line {}", regex.regex_str(), start, line);
+-        let matched = regex.search(line, start, line.len(), Some(regions));
++        // stencil patch: a missing regex may have been the winning match. Abort the line.
++        let matched = regex
++            .try_search(line, start, line.len(), Some(regions))
++            .map_err(ParsingError::RegexCompileError)?;
+ 
+         if matched {
+             let (match_start, match_end) = regions.pos(0).unwrap();
+@@ -483,12 +490,12 @@
+             }
+             if does_something {
+                 // print!("catch {} at {} on {}", match_pat.regex_str, match_start, line);
+-                return Some(regions.clone());
++                return Ok(Some(regions.clone()));
+             }
+         } else if can_cache {
+             search_cache.insert(match_pat, None);
+         }
+-        None
++        Ok(None)
+     }
+ 
+     /// Returns true if the stack was changed
+--- a/src/parsing/yaml_load.rs
++++ b/src/parsing/yaml_load.rs
+@@ -309,9 +309,7 @@
+         let mut has_captures = false;
+         let operation = if get_key(map, "pop", Some).is_ok() {
+             // Thanks @wbond for letting me know this is the correct way to check for captures
+-            has_captures = state
+-                .backref_regex
+-                .search(&regex_str, 0, regex_str.len(), None);
++            has_captures = Self::search_regex(&state.backref_regex, &regex_str, 0, None)?;
+             MatchOperation::Pop
+         } else if let Ok(y) = get_key(map, "push", Some) {
+             MatchOperation::Push(SyntaxDefinition::parse_pushargs(y, state, contexts, namer)?)
+@@ -421,7 +419,7 @@
+     }
+ 
+     fn parse_regex(raw_regex: &str, state: &ParserState<'_>) -> Result<String, ParseSyntaxError> {
+-        let regex = Self::resolve_variables(raw_regex, state);
++        let regex = Self::resolve_variables(raw_regex, state)?;
+         let regex = replace_posix_char_classes(regex);
+         let regex = if state.lines_include_newline {
+             regex_for_newlines(regex)
+@@ -435,14 +433,14 @@
+         Ok(regex)
+     }
+ 
+-    fn resolve_variables(raw_regex: &str, state: &ParserState<'_>) -> String {
++    fn resolve_variables(
++        raw_regex: &str,
++        state: &ParserState<'_>,
++    ) -> Result<String, ParseSyntaxError> {
+         let mut result = String::new();
+         let mut index = 0;
+         let mut region = Region::new();
+-        while state
+-            .variable_regex
+-            .search(raw_regex, index, raw_regex.len(), Some(&mut region))
+-        {
++        while Self::search_regex(&state.variable_regex, raw_regex, index, Some(&mut region))? {
+             let (begin, end) = region.pos(0).unwrap();
+ 
+             result.push_str(&raw_regex[index..begin]);
+@@ -454,7 +452,7 @@
+                 .get(var_name)
+                 .map(String::as_ref)
+                 .unwrap_or("");
+-            let var_resolved = Self::resolve_variables(var_raw, state);
++            let var_resolved = Self::resolve_variables(var_raw, state)?;
+             result.push_str(&var_resolved);
+ 
+             index = end;
+@@ -462,9 +460,21 @@
+         if index < raw_regex.len() {
+             result.push_str(&raw_regex[index..]);
+         }
+-        result
++        Ok(result)
+     }
+ 
++    // stencil patch: keep helper regex compilation errors on the grammar loader's error path.
++    fn search_regex(
++        regex: &Regex,
++        text: &str,
++        start: usize,
++        region: Option<&mut Region>,
++    ) -> Result<bool, ParseSyntaxError> {
++        regex
++            .try_search(text, start, text.len(), region)
++            .map_err(|error| ParseSyntaxError::RegexCompileError(regex.regex_str().to_owned(), error))
++    }
++
+     fn try_compile_regex(regex_str: &str) -> Result<(), ParseSyntaxError> {
+         // Replace backreferences with a placeholder value that will also appear in errors
+         let regex_str =

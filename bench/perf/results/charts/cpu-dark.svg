@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="484" viewBox="0 0 960 484" font-family="Geist, ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" style="font-variant-numeric: tabular-nums">
+<text x="24.0" y="42.0" font-size="20" font-weight="600" fill="#e8eaed">CPU time per frame, ms · lower is better</text>
+<text x="24.0" y="64.0" font-size="13" fill="#8f96a1">Median of 3 or 5 runs · vsync off · Electron 45, GPUI 0.3, Rune fd7aa09 · frames per second after each value</text>
+<rect x="24" y="78" width="14" height="10" rx="2" fill="#3d9bff"/>
+<rect x="40" y="78" width="14" height="10" rx="2" fill="#5b626d"/>
+<text x="62.0" y="87.0" font-size="13" fill="#e8eaed">Linux · RTX 5070</text>
+<rect x="205.2" y="78" width="14" height="10" rx="2" fill="#22568f"/>
+<rect x="221.2" y="78" width="14" height="10" rx="2" fill="#363b43"/>
+<text x="243.2" y="87.0" font-size="13" fill="#e8eaed">macOS · Apple M4 Max</text>
+<line x1="24" y1="98" x2="936" y2="98" stroke="#2a2e35" stroke-width="1"/>
+<text x="24.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">list</text>
+<text x="24.0" y="143.0" font-size="12" fill="#8f96a1">10,000 rows, all in the tree, scrolling</text>
+<text x="24.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="104" y="152" width="2.0" height="10" rx="2" fill="#3d9bff"/>
+<text x="112.0" y="161.0" font-size="12" font-weight="600" fill="#e8eaed">0.28<tspan dx="4" font-weight="400" fill="#8f96a1">· 2973 fps</tspan></text>
+<rect x="104" y="165" width="2.1" height="10" rx="2" fill="#22568f"/>
+<text x="112.1" y="174.0" font-size="12" font-weight="600" fill="#e8eaed">0.47<tspan dx="4" font-weight="400" fill="#8f96a1">· 1528 fps</tspan></text>
+<text x="24.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="104" y="185" width="16.0" height="10" rx="2" fill="#5b626d"/>
+<text x="126.0" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">3.68<tspan dx="4" font-weight="400" fill="#8f96a1">· 369 fps</tspan></text>
+<rect x="104" y="198" width="12.7" height="10" rx="2" fill="#363b43"/>
+<text x="122.7" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">2.91<tspan dx="4" font-weight="400" fill="#8f96a1">· 516 fps</tspan></text>
+<text x="24.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<polygon points="104,218 186,218 182,228 104,228" fill="#5b626d"/>
+<polygon points="190,218 196,218 196,228 186,228" fill="#5b626d"/>
+<text x="202.0" y="227.0" font-size="12" font-weight="400" fill="#8f96a1">169<tspan dx="4" font-weight="400" fill="#8f96a1">· 5.92 fps</tspan></text>
+<polygon points="104,231 186,231 182,241 104,241" fill="#363b43"/>
+<polygon points="190,231 196,231 196,241 186,241" fill="#363b43"/>
+<text x="202.0" y="240.0" font-size="12" font-weight="400" fill="#8f96a1">65.5<tspan dx="4" font-weight="400" fill="#8f96a1">· 15.2 fps</tspan></text>
+<text x="24.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="104" y="251" width="68.1" height="10" rx="2" fill="#5b626d"/>
+<text x="178.1" y="260.0" font-size="12" font-weight="400" fill="#8f96a1">15.7<tspan dx="4" font-weight="400" fill="#8f96a1">· 62.8 fps</tspan></text>
+<rect x="104" y="264" width="42.6" height="10" rx="2" fill="#363b43"/>
+<text x="152.6" y="273.0" font-size="12" font-weight="400" fill="#8f96a1">9.79<tspan dx="4" font-weight="400" fill="#8f96a1">· 105 fps</tspan></text>
+<text x="340.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">list-idiomatic</text>
+<text x="340.0" y="143.0" font-size="12" fill="#8f96a1">the same list, each framework’s own idiom</text>
+<text x="340.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="420" y="152" width="11.6" height="10" rx="2" fill="#3d9bff"/>
+<text x="437.6" y="161.0" font-size="12" font-weight="600" fill="#e8eaed">0.47<tspan dx="4" font-weight="400" fill="#8f96a1">· 2004 fps</tspan></text>
+<rect x="420" y="165" width="11.5" height="10" rx="2" fill="#22568f"/>
+<text x="437.5" y="174.0" font-size="12" font-weight="600" fill="#e8eaed">0.46<tspan dx="4" font-weight="400" fill="#8f96a1">· 1715 fps</tspan></text>
+<text x="340.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="420" y="185" width="52.8" height="10" rx="2" fill="#5b626d"/>
+<text x="478.8" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">2.13<tspan dx="4" font-weight="400" fill="#8f96a1">· 767 fps</tspan></text>
+<rect x="420" y="198" width="22.1" height="10" rx="2" fill="#363b43"/>
+<text x="448.1" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">0.89<tspan dx="4" font-weight="400" fill="#8f96a1">· 2153 fps</tspan></text>
+<text x="340.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="420" y="218" width="26.8" height="10" rx="2" fill="#5b626d"/>
+<text x="452.8" y="227.0" font-size="12" font-weight="400" fill="#8f96a1">1.08<tspan dx="4" font-weight="400" fill="#8f96a1">· 891 fps</tspan></text>
+<rect x="420" y="231" width="13.9" height="10" rx="2" fill="#363b43"/>
+<text x="439.9" y="240.0" font-size="12" font-weight="400" fill="#8f96a1">0.56<tspan dx="4" font-weight="400" fill="#8f96a1">· 2008 fps</tspan></text>
+<text x="340.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="420" y="251" width="92.0" height="10" rx="2" fill="#5b626d"/>
+<text x="518.0" y="260.0" font-size="12" font-weight="400" fill="#8f96a1">3.72<tspan dx="4" font-weight="400" fill="#8f96a1">· 265 fps</tspan></text>
+<rect x="420" y="264" width="47.4" height="10" rx="2" fill="#363b43"/>
+<text x="473.4" y="273.0" font-size="12" font-weight="400" fill="#8f96a1">1.92<tspan dx="4" font-weight="400" fill="#8f96a1">· 559 fps</tspan></text>
+<text x="656.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">text</text>
+<text x="656.0" y="143.0" font-size="12" fill="#8f96a1">18,000 words reflowed every frame</text>
+<text x="656.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="736" y="152" width="25.1" height="10" rx="2" fill="#3d9bff"/>
+<text x="767.1" y="161.0" font-size="12" font-weight="600" fill="#e8eaed">3.69<tspan dx="4" font-weight="400" fill="#8f96a1">· 268 fps</tspan></text>
+<rect x="736" y="165" width="14.9" height="10" rx="2" fill="#22568f"/>
+<text x="756.9" y="174.0" font-size="12" font-weight="600" fill="#e8eaed">2.20<tspan dx="4" font-weight="400" fill="#8f96a1">· 495 fps</tspan></text>
+<text x="656.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="736" y="185" width="92.0" height="10" rx="2" fill="#5b626d"/>
+<text x="834.0" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">13.6<tspan dx="4" font-weight="400" fill="#8f96a1">· 87.2 fps</tspan></text>
+<rect x="736" y="198" width="55.2" height="10" rx="2" fill="#363b43"/>
+<text x="797.2" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">8.13<tspan dx="4" font-weight="400" fill="#8f96a1">· 163 fps</tspan></text>
+<text x="656.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="736" y="218" width="54.3" height="10" rx="2" fill="#5b626d"/>
+<text x="796.3" y="227.0" font-size="12" font-weight="400" fill="#8f96a1">8.00<tspan dx="4" font-weight="400" fill="#8f96a1">· 123 fps</tspan></text>
+<rect x="736" y="231" width="24.4" height="10" rx="2" fill="#363b43"/>
+<text x="766.4" y="240.0" font-size="12" font-weight="400" fill="#8f96a1">3.60<tspan dx="4" font-weight="400" fill="#8f96a1">· 287 fps</tspan></text>
+<text x="656.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="736" y="251" width="26.6" height="10" rx="2" fill="#5b626d"/>
+<text x="768.6" y="260.0" font-size="12" font-weight="400" fill="#8f96a1">3.92<tspan dx="4" font-weight="400" fill="#8f96a1">· 252 fps</tspan></text>
+<rect x="736" y="264" width="15.6" height="10" rx="2" fill="#363b43"/>
+<text x="757.6" y="273.0" font-size="12" font-weight="400" fill="#8f96a1">2.30<tspan dx="4" font-weight="400" fill="#8f96a1">· 448 fps</tspan></text>
+<text x="24.0" y="312.0" font-size="14" font-weight="600" fill="#e8eaed">grid</text>
+<text x="24.0" y="329.0" font-size="12" fill="#8f96a1">640 cells, 160 updates a frame</text>
+<text x="24.0" y="353.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="104" y="338" width="34.2" height="10" rx="2" fill="#3d9bff"/>
+<text x="144.2" y="347.0" font-size="12" font-weight="600" fill="#e8eaed">2.52<tspan dx="4" font-weight="400" fill="#8f96a1">· 396 fps</tspan></text>
+<rect x="104" y="351" width="19.9" height="10" rx="2" fill="#22568f"/>
+<text x="129.9" y="360.0" font-size="12" font-weight="600" fill="#e8eaed">1.46<tspan dx="4" font-weight="400" fill="#8f96a1">· 874 fps</tspan></text>
+<text x="24.0" y="386.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="104" y="371" width="92.0" height="10" rx="2" fill="#5b626d"/>
+<text x="202.0" y="380.0" font-size="12" font-weight="400" fill="#8f96a1">6.77<tspan dx="4" font-weight="400" fill="#8f96a1">· 246 fps</tspan></text>
+<rect x="104" y="384" width="48.8" height="10" rx="2" fill="#363b43"/>
+<text x="158.8" y="393.0" font-size="12" font-weight="400" fill="#8f96a1">3.59<tspan dx="4" font-weight="400" fill="#8f96a1">· 503 fps</tspan></text>
+<text x="24.0" y="419.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="104" y="404" width="47.1" height="10" rx="2" fill="#5b626d"/>
+<text x="157.1" y="413.0" font-size="12" font-weight="400" fill="#8f96a1">3.47<tspan dx="4" font-weight="400" fill="#8f96a1">· 285 fps</tspan></text>
+<rect x="104" y="417" width="27.4" height="10" rx="2" fill="#363b43"/>
+<text x="137.4" y="426.0" font-size="12" font-weight="400" fill="#8f96a1">2.01<tspan dx="4" font-weight="400" fill="#8f96a1">· 519 fps</tspan></text>
+<text x="24.0" y="452.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="104" y="437" width="41.5" height="10" rx="2" fill="#5b626d"/>
+<text x="151.5" y="446.0" font-size="12" font-weight="400" fill="#8f96a1">3.05<tspan dx="4" font-weight="400" fill="#8f96a1">· 323 fps</tspan></text>
+<rect x="104" y="450" width="20.6" height="10" rx="2" fill="#363b43"/>
+<text x="130.6" y="459.0" font-size="12" font-weight="400" fill="#8f96a1">1.51<tspan dx="4" font-weight="400" fill="#8f96a1">· 696 fps</tspan></text>
+<text x="340.0" y="312.0" font-size="14" font-weight="600" fill="#e8eaed">anim</text>
+<text x="340.0" y="329.0" font-size="12" fill="#8f96a1">1,000 cards moving and fading</text>
+<text x="340.0" y="353.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="420" y="338" width="14.3" height="10" rx="2" fill="#3d9bff"/>
+<text x="440.3" y="347.0" font-size="12" font-weight="600" fill="#e8eaed">4.10<tspan dx="4" font-weight="400" fill="#8f96a1">· 242 fps</tspan></text>
+<rect x="420" y="351" width="8.5" height="10" rx="2" fill="#22568f"/>
+<text x="434.5" y="360.0" font-size="12" font-weight="600" fill="#e8eaed">2.45<tspan dx="4" font-weight="400" fill="#8f96a1">· 568 fps</tspan></text>
+<text x="340.0" y="386.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="420" y="371" width="59.7" height="10" rx="2" fill="#5b626d"/>
+<text x="485.7" y="380.0" font-size="12" font-weight="400" fill="#8f96a1">17.1<tspan dx="4" font-weight="400" fill="#8f96a1">· 90.4 fps</tspan></text>
+<rect x="420" y="384" width="33.2" height="10" rx="2" fill="#363b43"/>
+<text x="459.2" y="393.0" font-size="12" font-weight="400" fill="#8f96a1">9.53<tspan dx="4" font-weight="400" fill="#8f96a1">· 201 fps</tspan></text>
+<text x="340.0" y="419.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="420" y="404" width="27.1" height="10" rx="2" fill="#5b626d"/>
+<text x="453.1" y="413.0" font-size="12" font-weight="400" fill="#8f96a1">7.77<tspan dx="4" font-weight="400" fill="#8f96a1">· 128 fps</tspan></text>
+<rect x="420" y="417" width="16.3" height="10" rx="2" fill="#363b43"/>
+<text x="442.3" y="426.0" font-size="12" font-weight="400" fill="#8f96a1">4.68<tspan dx="4" font-weight="400" fill="#8f96a1">· 221 fps</tspan></text>
+<text x="340.0" y="452.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="420" y="437" width="48.4" height="10" rx="2" fill="#5b626d"/>
+<text x="474.4" y="446.0" font-size="12" font-weight="400" fill="#8f96a1">13.9<tspan dx="4" font-weight="400" fill="#8f96a1">· 71.8 fps</tspan></text>
+<rect x="420" y="450" width="92.0" height="10" rx="2" fill="#363b43"/>
+<text x="518.0" y="459.0" font-size="12" font-weight="400" fill="#8f96a1">26.4<tspan dx="4" font-weight="400" fill="#8f96a1">· 39.6 fps</tspan></text>
+</svg>

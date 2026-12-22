@@ -1,0 +1,15 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 108px }</style>
+<sf-col gap="md">
+<sf-select id="model" value="sonnet" open active="opus" :options='[{"value":"sonnet","label":"Sonnet 4.5","detail":"default"},{"value":"opus","label":"Opus 4.1","detail":"deep"},{"value":"haiku","label":"Haiku 4.5","detail":"fast"}]'></sf-select>
+<div class="room"></div>
+<sf-row gap="md" align="center">
+<sf-select id="labeled" label="Model" value="opus" :options='[{"value":"sonnet","label":"Sonnet 4.5","icon":"provider:anthropic"},{"value":"opus","label":"Opus 4.1","icon":"provider:anthropic"}]'></sf-select>
+<sf-select id="empty" placeholder="Choose a region…" :options='["us-east-1","eu-west-1"]'></sf-select>
+</sf-row>
+<sf-row gap="md" align="center">
+<sf-select id="small" size="sm" value="eu-west-1" :options='["us-east-1","eu-west-1","ap-south-1"]'></sf-select>
+<sf-select id="off" value="sonnet" disabled="Sign in to switch models" :options='[{"value":"sonnet","label":"Sonnet 4.5"}]'></sf-select>
+</sf-row>
+</sf-col>

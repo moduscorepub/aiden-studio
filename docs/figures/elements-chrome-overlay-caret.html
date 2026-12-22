@@ -1,0 +1,21 @@
+<meta name="width" content="520">
+<sf-main>
+<sf-text>Type / for commands.</sf-text>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+<sf-spacer size="lg"></sf-spacer>
+</sf-main>
+<sf-dock>
+<sf-editor id="dock.draft" text="Tidy up, then /re" :cursor="17" autofocus></sf-editor>
+</sf-dock>
+<sf-layer>
+<sf-overlay id="layer.complete" :anchor='{"caret":"dock.draft"}'>
+<sf-list id="layer.complete.items" selected="layer.complete.items.review">
+<sf-item id="layer.complete.items.review" label="/review" detail="review the working tree"></sf-item>
+<sf-item id="layer.complete.items.revert" label="/revert" detail="undo the last edit"></sf-item>
+<sf-item id="layer.complete.items.rename" label="/rename" detail="rename the session"></sf-item>
+</sf-list>
+</sf-overlay>
+</sf-layer>

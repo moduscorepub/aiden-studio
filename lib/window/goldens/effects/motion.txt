@@ -1,0 +1,44 @@
+fx-reset
+wait 32
+freeze-anims
+fx-start all
+motion-at 0
+fx-seek 0
+wait 16
+fx-assert active
+shot all-zero
+motion-at 180
+fx-seek 180
+wait 16
+shot all-mid
+fx-reverse
+motion-at 90
+fx-seek 90
+wait 16
+shot reversed-mid
+fx-cancel
+wait 16
+fx-assert idle
+fx-assert released
+shot cancelled
+# Reveal/morph are real shaped text, including emoji, combining and bidi clusters.
+fx-reset
+fx-start glyphs
+motion-at 120
+shot glyph-reveal
+fx-start morph
+motion-at 160
+shot glyph-morph
+fx-start roll
+motion-at 120
+shot numeric-roll
+fx-cancel
+fx-start ripple
+motion-at 0
+shot ripple-zero
+motion-at 240
+shot ripple-mid
+motion-at 1400
+wait 16
+fx-assert idle
+shot ripple-end

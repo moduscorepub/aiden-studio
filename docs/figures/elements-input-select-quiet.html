@@ -1,0 +1,15 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 92px }</style>
+<sf-col gap="sm">
+<sf-card :head='[{"t":"Review"}]' end="model">
+<sf-select id="model" variant="quiet" label="Model" value="sonnet" open :options='[{"value":"sonnet","label":"Sonnet 4.5","detail":"$3 / $15"},{"value":"opus","label":"Opus 4.1","detail":"$15 / $75"},{"value":"haiku","label":"Haiku 4.5","detail":"$1 / $5"}]'></sf-select>
+<sf-text>Reads the diff and comments inline.</sf-text>
+</sf-card>
+<div class="room"></div>
+<sf-row gap="xs" align="center">
+<sf-select id="branch" variant="quiet" size="sm" value="main" :options='[{"value":"main","label":"main","icon":"branch"},{"value":"next","label":"next","icon":"branch"}]'></sf-select>
+<sf-select id="effort" variant="quiet" size="sm" label="Effort" value="high" :options='["low","medium","high"]'></sf-select>
+<sf-select id="where" variant="quiet" size="sm" placeholder="Run where?" :options='["local","cloud"]'></sf-select>
+</sf-row>
+</sf-col>

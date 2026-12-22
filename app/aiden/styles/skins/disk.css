@@ -1,0 +1,126 @@
+/* The Disk widget in the bar (view/widgets/skins/disk.rs), over
+   widgets.css: `.wg[data-widget='disk']`, classes `.wg-disk-*`.
+
+   free     .wg-disk-stack: the figure (.wg-disk-num), its unit (readings in
+            the room of `999` and `MB`) and the word `free` on the bar's
+            line, a 2px gauge (.wg-disk-track > .wg-disk-fill) hung under
+            them so the text keeps the bar's baseline
+   capsule  .wg-disk-capsule: a shell with a nub, its fill inset 1.5px
+   platter  svg.wg-disk-platter: the plate (a thick ring), the used wedge,
+            the spindle
+   The share used (.wg-disk-v, a reading; the generic face's .wg-v) keeps
+   the room of `100%`.
+
+   Every fill takes --wg-fill, which data-level tints warn and bad. */
+
+.wg[data-widget='disk'] {
+	> .wg-v {
+		text-align: right;
+		&::before {
+			content: '100%';
+		}
+	}
+
+	.wg-disk-fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: 999px;
+		background: var(--wg-fill);
+		width: 100%;
+
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+
+	/* ---------- free: 382 GB free, the gauge underneath */
+	.wg-disk-stack {
+		position: relative;
+		display: inline-flex;
+		align-items: baseline;
+		min-width: 0;
+		line-height: 14px;
+		font-variant-numeric: tabular-nums;
+	}
+	.wg-disk-num {
+		color: var(--t2);
+	}
+	.wg-disk-unit {
+		margin-left: 2px;
+		font-size: 10.5px;
+		color: var(--t3);
+		.wg-fig-v {
+			text-align: left;
+		}
+	}
+	.wg-disk-word {
+		margin-left: 4px;
+		font: 11px var(--sans);
+		color: var(--t4);
+	}
+	.wg-disk-track {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -2px;
+		height: 2px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--l2);
+	}
+	&[data-level] .wg-disk-num {
+		color: var(--wg-fill);
+	}
+
+	/* ---------- capsule: a battery-like shell filling as the disk does */
+	.wg-disk-capsule {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 1px;
+	}
+	.wg-disk-shell {
+		position: relative;
+		width: 22px;
+		height: 11px;
+		box-sizing: border-box;
+		border: 1px solid rgb(from var(--t3) r g b / 60%);
+		border-radius: 3.5px;
+		.wg-disk-fill {
+			left: 1.5px;
+			top: 1.5px;
+			bottom: 1.5px;
+			max-width: calc(100% - 3px);
+			border-radius: 1.5px;
+		}
+	}
+	.wg-disk-nub {
+		width: 1.5px;
+		height: 4px;
+		border-radius: 0 1px 1px 0;
+		background: var(--t4);
+	}
+
+	/* ---------- platter: the used wedge round the spindle */
+	.wg-disk-platter {
+		flex: none;
+		width: 13px;
+		height: 13px;
+	}
+	.wg-disk-plate {
+		fill: none;
+		stroke: var(--l3);
+	}
+	.wg-disk-wedge {
+		fill: var(--wg-fill);
+		stroke: none;
+	}
+	.wg-disk-spindle {
+		fill: var(--t3);
+		stroke: none;
+	}
+}

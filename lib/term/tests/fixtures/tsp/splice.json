@@ -1,0 +1,213 @@
+{
+	"about": "splice: UTF-16 offsets around astral and combining characters, range and integer checks, JS string coercion of the inserted value",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "héllo 😀 wörld",
+								"cursor": 0
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"splice",
+						"e1",
+						6,
+						2,
+						"🙂"
+					],
+					[
+						"splice",
+						"e1",
+						0,
+						0,
+						"> "
+					],
+					[
+						"splice",
+						"e1",
+						16,
+						0,
+						"!"
+					],
+					[
+						"splice",
+						"e1",
+						99,
+						0,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						1.5,
+						0,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						-1,
+						0,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						0,
+						-1,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						"0",
+						0,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						2,
+						0
+					],
+					[
+						"splice",
+						"e1",
+						0,
+						0,
+						7
+					],
+					[
+						"splice",
+						"main",
+						0,
+						0,
+						"x"
+					],
+					[
+						"splice",
+						"e1",
+						3,
+						1,
+						"E"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col"
+				},
+				{
+					"id": "dock",
+					"k": "col",
+					"c": [
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "7> Endefinedhéllo 🙂 wörld!",
+								"cursor": 0
+							}
+						}
+					]
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 3,
+				"msg": "splice range 99+0 outside text of length 17"
+			},
+			{
+				"s": 2,
+				"op": 4,
+				"msg": "splice range 1.5+0 outside text of length 17"
+			},
+			{
+				"s": 2,
+				"op": 5,
+				"msg": "splice range -1+0 outside text of length 17"
+			},
+			{
+				"s": 2,
+				"op": 6,
+				"msg": "splice range 0+-1 outside text of length 17"
+			},
+			{
+				"s": 2,
+				"op": 7,
+				"msg": "splice range 0+0 outside text of length 17"
+			},
+			{
+				"s": 2,
+				"op": 10,
+				"msg": "main (col) has no primary text"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

@@ -1,0 +1,29 @@
+[package]
+name = "aiden-webview"
+description = "Web views for Aiden documents: an element showing a page drawn by the system's browser engine, kept in step with the window's native web views by a `aiden-window` extension, and the page automation calls apps drive them with."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+serde_json.workspace = true
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+aiden-math.workspace = true
+aiden-platform = { workspace = true, features = ["webview", "webview-drive"] }
+aiden-ui.workspace = true
+aiden-window.workspace = true
+tracing.workspace = true
+
+# The element paths and selector queries of its command words (`commands`).
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+aiden-harness.workspace = true
+
+[lints]
+workspace = true

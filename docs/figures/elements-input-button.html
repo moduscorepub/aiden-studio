@@ -1,0 +1,16 @@
+<meta name="width" content="560">
+<sf-col gap="sm">
+<sf-row gap="sm">
+<sf-button variant="primary" :keys='["cmd","enter"]' :actions='{"click":"deploy"}'>Deploy</sf-button>
+<sf-button icon="repeat" :keys='["r"]' :actions='{"click":"refresh"}'>Refresh</sf-button>
+<sf-button variant="quiet" on :actions='{"click":"follow"}'>Follow</sf-button>
+<sf-button variant="danger" :actions='{"click":"delete"}'>Delete</sf-button>
+</sf-row>
+<sf-row gap="sm">
+<sf-button size="sm" :actions='{"click":"approve"}'>Approve</sf-button>
+<sf-button size="sm" icon="repeat">Retry</sf-button>
+<sf-button size="sm" busy>Saving</sf-button>
+<sf-button size="sm" disabled="Sign in to publish">Publish</sf-button>
+<sf-button size="sm" icon="more" title="More actions"></sf-button>
+</sf-row>
+</sf-col>

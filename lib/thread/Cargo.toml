@@ -1,0 +1,34 @@
+[package]
+name = "aiden-thread"
+description = "Threads for the workspace in an explicit quality-of-service class: named dedicated threads for long-lived and blocking work, a shared rayon pool per class for short jobs, and the wake that hands their results back."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# `aiden_thread::ureq`: ureq agents whose name lookups start their threads here.
+ureq = ["dep:ureq"]
+
+[dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon.workspace = true
+ureq = { workspace = true, optional = true }
+
+# `wait_exit`; on macOS also the task's role.
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[lints]
+workspace = true

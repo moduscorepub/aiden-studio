@@ -1,0 +1,5 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<sf-suggestions id="chips" :items='[{"id":"explain","text":"Explain this error"},{"id":"test","text":"Write a test"},{"id":"lint","text":"Fix lint","icon":"plan"},{"id":"sum","text":"Summarize"}]'></sf-suggestions>
+<sf-suggestions id="rows" variant="rows" :items='[{"id":"explain","text":"Explain this error"},{"id":"test","text":"Write a test for resolveUser"},{"id":"lint","text":"Fix the 3 lint warnings","detail":"src/user.ts"}]'></sf-suggestions>
+<sf-suggestions id="cards" variant="cards" :items='[{"id":"explain","text":"Explain","detail":"the TypeError"},{"id":"test","text":"Write a test","detail":"for resolveUser"},{"id":"lint","text":"Fix lint","detail":"3 warnings"},{"id":"pr","text":"Open PR","detail":"branch is ahead 2"}]'></sf-suggestions>

@@ -1,0 +1,3 @@
+ crates/lens/src/git_history.rs | 42 +++++++++++++++++++++++++++++++-------
+ docs/src/guides/lenses.md      |  3 ++-
+ 2 files changed, 34 insertions(+), 11 deletions(-)

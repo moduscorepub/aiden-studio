@@ -1,0 +1,2 @@
+ls: /bin/ls /usr/share/man/man1/ls.1
+git: /usr/bin/git /opt/homebrew/share/man/man1/git.1

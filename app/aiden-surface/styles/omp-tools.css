@@ -1,0 +1,2366 @@
+/* omp tools: the `tool` kind (one frame, a data head,
+   a flattened body), `checklist` (todo card, HUD, reminder) and `agent`
+   (subagent rows). Colors are the theme's omp tokens first (--omp-*), Aiden's
+   after; hairlines are always Aiden's --l1..--l4. */
+
+/* ---------- tool: frame */
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-tool {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		flex: none;
+	}
+	.sf-tool.card {
+		border-radius: var(--r-card);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		background: transparent;
+		transition:
+			background 0.3s var(--ease),
+			box-shadow 0.2s var(--ease);
+	}
+	.sf-tool.card.st-running,
+	.sf-tool.card.st-pending {
+		background: var(--live-tint);
+	}
+	.sf-tool.card.st-error {
+		background: var(--bad-tint);
+	}
+
+	/* ---------- tool: head */
+	.sf-tool-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		min-height: 34px;
+		padding: 0 10px 0 12px;
+		border-radius: var(--r-card);
+	}
+	.sf-tool.inline > .sf-tool-head {
+		min-height: 24px;
+		padding: 0 4px;
+		margin: 0 -4px;
+		border-radius: 6px;
+	}
+	/* a row: the tint lands at once and eases away, a press deepens it, nothing scales */
+	.sf-tool.collapsible > .sf-tool-head {
+		transition: background-color 0.15s var(--ease);
+	}
+	.sf-tool.collapsible > .sf-tool-head:hover {
+		background: var(--sf-shade);
+		transition-duration: 0s;
+	}
+	.sf-tool.collapsible > .sf-tool-head:active:not(:has(button:active)) {
+		background: var(--fill-3);
+	}
+	.sf-tool-head:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+	.sf-tool-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		color: var(--omp-toolTitle, var(--t2));
+		transition: color 0.18s var(--ease);
+	}
+	.sf-tool-ic .ico {
+		width: 16px;
+		height: 16px;
+	}
+	.sf-tool.st-running .sf-tool-ic {
+		color: var(--live-ink);
+	}
+	.sf-tool.st-error .sf-tool-ic {
+		color: var(--bad-ink);
+	}
+	.sf-tool.st-cancelled .sf-tool-ic {
+		color: var(--t3);
+	}
+	/* running: the tool's own icon breathes instead of a spinner beside the timer */
+	.sf-tool.st-running > .sf-tool-head > .sf-tool-ic .ico {
+		animation: sf-pulse 1.6s var(--ease) infinite;
+	}
+	.sf-still .sf-tool.st-running > .sf-tool-head > .sf-tool-ic .ico {
+		animation: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sf-tool.st-running > .sf-tool-head > .sf-tool-ic .ico {
+			animation: none;
+		}
+	}
+	/* expired (ran out its time with nothing to show): the icon struck through, `\`, its strokes
+	   knocked out around the slash as SF Symbols' slashed variants are; a work line's too */
+	.sf-tool.expired > .sf-tool-head > .sf-tool-ic,
+	.sf-work-line.expired .sf-work-ic {
+		position: relative;
+		color: var(--t3);
+		.ico {
+			mask-image: linear-gradient(
+				45deg,
+				#000 calc(50% - 1.75px),
+				transparent calc(50% - 1.75px),
+				transparent calc(50% + 1.75px),
+				#000 calc(50% + 1.75px)
+			);
+		}
+		&::after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 1.5px;
+			height: 125%;
+			border-radius: 1px;
+			background: currentColor;
+			transform: translate(-50%, -50%) rotate(-45deg);
+		}
+	}
+	.sf-tool-line {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.sf-tool-title {
+		flex: none;
+		font: 550 13px/1 var(--sans);
+		letter-spacing: -0.006em;
+		color: var(--t1);
+	}
+	/* a head reading its verb alone centers the verb's capitals on the icon: the line takes the
+	   head's height (its overflow clip spares ascenders and descenders) */
+	.sf-tool-line:has(> .sf-tool-title + .sf-tool-sp) {
+		align-self: stretch;
+		align-items: center;
+		> .sf-tool-title {
+			text-box: trim-both cap alphabetic;
+		}
+	}
+	.sf-tool.single-job-wait .sf-tool-title {
+		flex: 0 1 auto;
+		align-self: stretch;
+		align-content: center;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-tool-target {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-family: var(--sans);
+		font-size: 13px;
+		color: var(--t2);
+	}
+	.sf-tool:not(.collapsed) .sf-tool-target.command {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.sf-tool-target.command .cmd {
+		color: var(--omp-syntaxFunction, var(--t1));
+		font-weight: 600;
+	}
+	.sf-tool-target.command .flag {
+		color: var(--omp-syntaxKeyword, var(--t2));
+	}
+	.sf-tool-target.command .str {
+		color: var(--omp-syntaxString, var(--sf-c-success));
+	}
+	.sf-tool-target.command .var {
+		color: var(--omp-syntaxVariable, var(--sf-c-info));
+	}
+	.sf-tool-target.command .op {
+		color: var(--omp-syntaxOperator, var(--t3));
+	}
+	.sf-tool-target.path[role='button'] {
+		cursor: pointer;
+	}
+	.sf-tool-target.path[role='button']:hover .name {
+		text-decoration: underline;
+	}
+	.sf-tool-target.path .dir {
+		color: var(--t3);
+	}
+	.sf-tool-target.path .name {
+		color: var(--t1);
+		font-weight: 550;
+	}
+	.sf-tool-target.path .ln {
+		color: var(--t3);
+	}
+	.sf-tool-target.pattern .q,
+	.sf-tool-target.query .q {
+		color: var(--accent-ink);
+	}
+	.sf-tool[data-href] > .sf-tool-head .sf-tool-target {
+		cursor: pointer;
+	}
+	.sf-tool[data-href] > .sf-tool-head .sf-tool-target:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--accent-ring);
+	}
+	.sf-tool-meta {
+		flex: none;
+		font-family: var(--sans);
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	.sf-tool-meta .add {
+		color: var(--omp-toolDiffAdded, var(--ok-ink));
+	}
+	.sf-tool-meta .del {
+		color: var(--omp-toolDiffRemoved, var(--bad-ink));
+	}
+	.sf-tool-line > .sf-badge,
+	.sf-tool-language {
+		align-self: center;
+	}
+	.sf-tool-language {
+		flex: none;
+		color: var(--t2);
+		.ico {
+			display: block;
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.sf-tool-sp {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	.sf-tool-note {
+		flex: none;
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	.sf-tool-exit {
+		align-self: center;
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-tool-time {
+		flex: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+		transition: color 0.3s var(--ease);
+	}
+	.sf-tool:not(.st-running):not(.st-pending) .sf-tool-time {
+		color: var(--t4);
+	}
+	.sf-tool:not(.st-running):not(.st-pending) .sf-tool-time.fast {
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+	}
+	.sf-tool-head:hover .sf-tool-time.fast {
+		opacity: 1;
+	}
+	.sf-tool-st {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+	}
+	.sf-tool-st:empty {
+		display: none;
+	}
+	.sf-tool-st .ico {
+		width: 14px;
+		height: 14px;
+	}
+	.sf-tool.st-error .sf-tool-st {
+		color: var(--bad-ink);
+	}
+	.sf-tool.st-cancelled .sf-tool-st {
+		color: var(--t3);
+	}
+	.sf-tool-head > .sf-chev {
+		opacity: 0;
+		transition:
+			opacity 0.15s var(--ease),
+			transform 0.2s var(--out);
+	}
+	.sf-tool:not(.collapsible) > .sf-tool-head > .sf-chev {
+		display: none;
+	}
+	.sf-tool.collapsible > .sf-tool-head:hover > .sf-chev,
+	.sf-tool-head:focus-visible > .sf-chev {
+		opacity: 1;
+	}
+	.sf-tool.collapsed > .sf-tool-head > .sf-chev {
+		transform: rotate(-90deg);
+	}
+	.sf-tool-acts {
+		flex: none;
+		display: inline-flex;
+		gap: 4px;
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+	}
+	.sf-tool-head:hover > .sf-tool-acts,
+	.sf-tool-acts:focus-within {
+		opacity: 1;
+	}
+	.sf-tool-copy {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		border-radius: 6px;
+		color: var(--t3);
+		opacity: 0;
+		transition:
+			opacity 0.15s var(--ease),
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-tool-head:hover > .sf-tool-copy,
+	.sf-tool-copy:focus-visible {
+		opacity: 1;
+	}
+	/* one copy control: where the head carries its own actions (Copy among them), the icon steps aside */
+	.sf-tool-head:has(> .sf-tool-acts:not(.sf-hidden)) > .sf-tool-copy {
+		display: none;
+	}
+	.sf-tool-copy:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			opacity 0.15s var(--ease),
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-tool-copy:active {
+		background: var(--fill-3);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-tool-copy:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+	.sf-tool-copy .ico {
+		width: 13px;
+		height: 13px;
+	}
+	.sf-tool-act {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		height: 22px;
+		padding: 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font: 500 12px/1 var(--sans);
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-tool-act:hover {
+		background: var(--fill-3);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-tool-act:active {
+		background: var(--fill-4);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-tool-act:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+
+	/* ---------- tool: body */
+	.sf-tool-body {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-width: 0;
+		padding: 2px 12px 12px;
+	}
+	.sf-tool.inline > .sf-tool-body {
+		margin: 2px 0 2px 7px;
+		padding: 2px 0 2px 14px;
+		box-shadow: inset 1px 0 0 var(--l2);
+		gap: 6px;
+	}
+	.sf-tool-body:empty,
+	.sf-tool.collapsed.nopreview > .sf-tool-body,
+	.sf-tool.collapsed.nopreview > .sf-tool-more {
+		display: none;
+	}
+	/* kinds change → a hairline between them (code | output | stats) */
+	.sf-tool-body > .sf-tool-hr {
+		position: relative;
+		margin-top: 0;
+	}
+	.sf-tool-body > .sf-tool-hr::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -5px;
+		height: 1px;
+		background: var(--l1);
+	}
+	/* clamps: head of the body under a bottom fade, or its tail under a top fade */
+	.sf-tool.clamped > .sf-tool-body {
+		overflow: hidden;
+		max-height: calc(var(--sf-clamp) + 14px);
+		mask-image: linear-gradient(180deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(
+			180deg,
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+	}
+	/* children keep their full height: one that clips its own overflow (code, diff) would otherwise shrink to the clamp, and the next fit would measure it as fitting */
+	.sf-tool.clamped > .sf-tool-body > * {
+		flex-shrink: 0;
+	}
+	.sf-tool.clamped.tail > .sf-tool-body {
+		justify-content: flex-end;
+		mask-image: linear-gradient(0deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(0deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+	}
+	.sf-tool-more {
+		display: none;
+		align-items: center;
+		gap: 6px;
+		height: 22px;
+		margin: -6px 0 8px 8px;
+		padding: 0 6px;
+		border-radius: var(--ctl-r-sm);
+		align-self: flex-start;
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-tool.clamped > .sf-tool-more {
+		display: inline-flex;
+	}
+	.sf-tool.clamped.tail > .sf-tool-more {
+		order: -1;
+		align-self: flex-end;
+		margin: 2px 8px 2px 0;
+	}
+	.sf-tool.clamped.tail > .sf-tool-head {
+		order: -2;
+	}
+	.sf-tool-more .dot {
+		color: var(--t4);
+	}
+	.sf-tool-more:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-tool-more:active {
+		background: var(--fill-3);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-tool-more:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+	.sf-tool.inline > .sf-tool-more {
+		margin-left: 18px;
+	}
+
+	/* body flattening: nothing inside a tool draws a second frame */
+	.sf-tool-body .sf-code,
+	.sf-tool-body .sf-diff {
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	/* the tool's head (or a read card's) already names the file a code block's `path` gives */
+	.sf-tool-body .sf-code-head,
+	[data-role='omp.tool.read'] .sf-code-head {
+		display: none;
+	}
+	.sf-tool-body .sf-code-body {
+		padding: 0;
+	}
+	.sf-tool-body .sf-lt {
+		padding-left: 0;
+	}
+	.sf-tool-body .sf-code.numbers .sf-gut {
+		padding-left: 0;
+	}
+	.sf-tool-body .sf-card {
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	.sf-tool-body .sf-card > .sf-card-head {
+		min-height: 28px;
+		padding: 0;
+	}
+	.sf-tool-body .sf-card > .sf-card-body {
+		padding: 2px 0 0;
+	}
+	.sf-tool-body .sf-card > .sf-card-head > .sf-chip {
+		display: none;
+	}
+	.sf-tool-body .sf-tool {
+		animation: none;
+	}
+	.sf-tool-body .sf-tool.card {
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	.sf-tool-body .sf-tool > .sf-tool-head {
+		min-height: 28px;
+		padding: 0;
+	}
+	.sf-tool-body .sf-tool > .sf-tool-body {
+		padding: 2px 0 0;
+	}
+	.sf-tool-body .sf-tool-title {
+		font-size: 13px;
+	}
+	.sf-tool-body .sf-section > .sf-section-head {
+		font: 12px/1.4 var(--sans);
+		color: var(--t3);
+	}
+	.sf-tool-body .sf-section > .sf-section-body {
+		box-shadow: none;
+		margin-left: 0;
+		padding-left: 0;
+	}
+	/* terminal output: no well, no ring, the frame's fill */
+	.sf-tool-body .sf-ansi {
+		background: none;
+		box-shadow: none;
+	}
+	.sf-tool-body .sf-ansi .tv-mini {
+		background: transparent;
+	}
+	/* stats / notes: one quiet line at the end */
+	.sf-tool-body [data-role='omp.tool.stats'],
+	.sf-tool-body [data-role='omp.tool.notice'] {
+		font-size: 12px;
+		color: var(--t3);
+	}
+	.sf-tool-body [data-role='omp.tool.error'] {
+		font-family: var(--tv-font, var(--mono)), monospace;
+		color: var(--bad-ink);
+	}
+	.sf-tool-body [data-role='omp.tool.context'] {
+		font: 12px/1.4 var(--sans);
+		color: var(--t3);
+	}
+	/* diagnostics rows: severity icon · line:col · message */
+	.sf-tool-body [data-role='omp.tool.diagnostic'] {
+		gap: 8px;
+		align-items: baseline;
+	}
+	.sf-tool-body [data-role='omp.tool.diagnostic'] .sf-icon {
+		align-self: center;
+		width: 14px;
+		height: 14px;
+	}
+	/* file rows (read groups, grep files, glob lists): 22px, path first */
+	.sf-tool-body [data-role='omp.tool.file'] {
+		min-height: 22px;
+		gap: 8px;
+		align-items: center;
+	}
+	.sf-row[data-role='omp.tool.file'] .sf-t-path .dir {
+		font-weight: 400;
+	}
+	.sf-tool-body [data-role='omp.tool.files'] {
+		gap: 6px;
+	}
+	.sf-tool-body [data-role='omp.tool.chip'] {
+		height: 22px;
+		padding: 0 8px;
+		border-radius: 6px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	/* web sources and ask answers */
+	.sf-tool-body [data-role='omp.tool.source'] {
+		gap: 8px;
+		min-height: 22px;
+	}
+	/* a source's page excerpt is the search's detail: it shows once the tool is unfolded */
+	.sf-tool.collapsed [data-role='omp.tool.source'] > [data-role='omp.tool.excerpt'] {
+		display: none;
+	}
+	.sf-tool-body [data-role='omp.tool.answer'] {
+		gap: 8px;
+	}
+	.sf-tool-body [data-role='omp.tool.answer.off'] {
+		color: var(--t4);
+	}
+
+	/* the diff inside a tool: toolDiffAdded/Removed fills, fold rows */
+	.sf-tool-body .sf-dl.add {
+		background: var(--ok-tint);
+	}
+	.sf-tool-body .sf-dl.del {
+		background: var(--bad-tint);
+	}
+	.sf-tool-body .sf-dl.add > .sf-dg {
+		box-shadow: inset 2px 0 0 var(--omp-toolDiffAdded, var(--ok));
+	}
+	.sf-tool-body .sf-dl.del > .sf-dg {
+		box-shadow: inset 2px 0 0 var(--omp-toolDiffRemoved, var(--bad));
+	}
+	.sf-tool-body .sf-dl.add .sf-dm {
+		color: var(--omp-toolDiffAdded, var(--ok-ink));
+	}
+	.sf-tool-body .sf-dl.del .sf-dm {
+		color: var(--omp-toolDiffRemoved, var(--bad-ink));
+	}
+	.sf-tool-body .sf-dl.add .sf-em {
+		background: var(--ok-tint-strong);
+	}
+	.sf-tool-body .sf-dl.del .sf-em {
+		background: var(--bad-tint-strong);
+	}
+	.sf-tool-body .sf-dl .sf-dt {
+		color: var(--t1);
+	}
+	.sf-tool-body .sf-dsep {
+		height: 22px;
+		margin: 2px 0;
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+		font-family: var(--sans);
+	}
+	.sf-tool-body .sf-dsep::after {
+		display: none;
+	}
+	.sf-tool-body .sf-dsep .fn {
+		margin-left: auto;
+		padding-right: 12px;
+		color: var(--t3);
+	}
+
+	/* ---------- eval: a gutter mark (the cell's thinking starburst while it runs), shaded input, bare output */
+	.sf-tool .sf-col[data-role='omp.tool.eval.cell'] {
+		padding: 0;
+		box-shadow: none;
+		gap: 8px;
+		min-width: 0;
+	}
+	.sf-tool [data-role='omp.tool.eval.caption'] {
+		padding-left: 22px;
+		font-size: 12px;
+		color: var(--t3);
+	}
+	.sf-tool .sf-row[data-role='omp.tool.eval.input'],
+	.sf-tool .sf-row[data-role='omp.tool.eval.result'] {
+		align-items: flex-start;
+		gap: 8px;
+		min-width: 0;
+	}
+	.sf-tool :is(.sf-icon, .sf-spinner)[data-role='omp.tool.eval.prompt'] {
+		flex: none;
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+	}
+	.sf-tool .sf-spinner[data-role='omp.tool.eval.prompt'] .sf-spin {
+		width: 14px;
+	}
+	.sf-tool [data-role='omp.tool.eval.input'] > [data-role='omp.tool.eval.prompt'] {
+		margin-top: 5px;
+	}
+	.sf-tool [data-role='omp.tool.eval.result'] > [data-role='omp.tool.eval.prompt'] {
+		margin-top: 2px;
+	}
+	.sf-tool [data-role='omp.tool.eval.input'] > .sf-code {
+		flex: 1 1 0;
+		min-width: 0;
+		border-radius: 6px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.sf-tool [data-role='omp.tool.eval.input'] > .sf-code > .sf-code-body {
+		padding: 9px 10px;
+	}
+	.sf-tool .sf-col[data-role='omp.tool.eval.outputs'] {
+		flex: 1 1 0;
+		min-width: 0;
+		gap: 8px;
+		padding: 2px 10px;
+	}
+	.sf-tool[data-role='omp.tool.eval'] > .sf-tool-body > .sf-image {
+		margin-left: 22px;
+	}
+	.sf-tool .sf-icon[data-role='omp.tool.eval.prompt'][data-tone='muted'] {
+		color: var(--t4);
+	}
+	.sf-tool
+		[data-role='omp.tool.eval.cell'][data-tone='pending']
+		[data-role='omp.tool.eval.prompt'] {
+		color: var(--live-ink);
+	}
+	.sf-tool [data-role='omp.tool.eval.cell'][data-tone='error'] [data-role='omp.tool.eval.prompt'] {
+		color: var(--bad-ink);
+	}
+	.sf-tool
+		[data-role='omp.tool.eval.cell'][data-tone='error']
+		[data-role='omp.tool.eval.input']
+		> .sf-code {
+		box-shadow: inset 0 0 0 1px var(--bad-ring);
+	}
+
+	/* ---------- runs (bash, eval, the user's ! and $): one box per run, as a markdown fence after Run:
+	   the input, the output under a hairline, status lines, then a foot (state · time · facts). Its tool
+	   hands the clamps to the box's sections (preview "children"), so the head drops the facts the foot
+	   carries; images follow the box. The chat styles set the --run-* look. */
+	.sf-tool.clamp-children
+		> .sf-tool-head
+		:is(.sf-tool-time, .sf-tool-st, .sf-tool-exit, .sf-tool-note) {
+		display: none;
+	}
+	.sf-tool.clamp-children > .sf-tool-body > .sf-tool-hr::before {
+		display: none;
+	}
+	:is(.sf-tool .sf-col[data-role='omp.run'], .sf-col[data-role='omp.jobs.run']) {
+		gap: 0;
+		min-width: 0;
+		overflow: hidden;
+		border-radius: var(--run-r, 10px);
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--run-ring, var(--l2));
+	}
+	.sf-tool .sf-col[data-role='omp.run'][data-tone='error'] {
+		box-shadow: inset 0 0 0 1px rgb(from var(--omp-error, var(--bad)) r g b/45%);
+	}
+	.sf-tool .sf-col[data-role='omp.run'][data-tone='warning'] {
+		box-shadow: inset 0 0 0 1px var(--warn-ring);
+	}
+	:is(.sf-tool [data-role='omp.run'], [data-role='omp.jobs.run']) > * {
+		padding: var(--run-py, 8px) var(--run-px, 12px);
+	}
+	:is(.sf-tool [data-role='omp.run'], [data-role='omp.jobs.run']) > * + * {
+		box-shadow: inset 0 1px 0 var(--run-line, var(--l1));
+	}
+	.sf-tool [data-role='omp.run'] > .sf-ansi {
+		color: var(--omp-toolOutput, var(--t2));
+	}
+	.sf-tool [data-role='omp.run'] > .sf-ansi > .sf-ansi-more:first-child {
+		margin: -2px 0 4px -8px;
+	}
+	/* a tool's fold rows (`5 earlier lines`, `12 more lines`), in a run box or a bare body: the
+	   tint lands at once and eases away, a press deepens it and dips the button */
+	.sf-tool :is(.sf-ansi-more, .sf-code-more) {
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-tool :is(.sf-ansi-more, .sf-code-more):hover {
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-tool :is(.sf-ansi-more, .sf-code-more):active {
+		background: var(--fill-3);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-tool :is(.sf-ansi-more, .sf-code-more):focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+	/* a folded run's sections each offer "Expand", and each opens the tool: where the command's
+	   would sit over the output's, the output's alone stays */
+	.sf-tool.collapsed
+		[data-role='omp.run']
+		> :has(+ .sf-ansi > .sf-ansi-more.tail:not(.sf-hidden))
+		> .sf-code-more {
+		display: none;
+	}
+	/* in Reader and Spine it rides the hairline it folds at, centered: the command's on the one under
+	   it, the output's on the one over it. A command over only the foot (no hairline: a run with no
+	   output yet) keeps its button in flow, inside the box that clips. The console draws no hairlines;
+	   a phone keeps its bars */
+	html:not(.tn-phone)
+		:is(.sf-chat-reader, .sf-chat-spine)
+		.sf-tool.collapsed
+		[data-role='omp.run'] {
+		> :is(.sf-code, .sf-shell):has(+ :not([data-role='omp.run.foot'])):has(
+				> .sf-code-more:not(.sf-hidden)
+			),
+		> .sf-ansi:has(> .sf-ansi-more.tail:not(.sf-hidden)) {
+			position: relative;
+			overflow: visible;
+		}
+		> :is(.sf-code, .sf-shell):has(+ :not([data-role='omp.run.foot'])):has(
+				> .sf-code-more:not(.sf-hidden)
+			),
+		> :has(+ .sf-ansi > .sf-ansi-more.tail:not(.sf-hidden)) {
+			padding-bottom: calc(var(--run-py, 8px) + 6px);
+		}
+		> .sf-ansi:has(> .sf-ansi-more.tail:not(.sf-hidden)) {
+			padding-top: calc(var(--run-py, 8px) + 6px);
+		}
+		> :is(.sf-code, .sf-shell):has(+ :not([data-role='omp.run.foot'])) > .sf-code-more,
+		> .sf-ansi > .sf-ansi-more.tail {
+			position: absolute;
+			left: 50%;
+			translate: -50% 0;
+			z-index: 1;
+			height: 20px;
+			margin: 0;
+			border-radius: 6px;
+			background: var(--bg-4);
+			box-shadow: inset 0 0 0 1px var(--run-ring, var(--l2));
+			&:hover {
+				background: linear-gradient(var(--fill-2), var(--fill-2)), var(--bg-4);
+			}
+			&:active {
+				background: linear-gradient(var(--fill-3), var(--fill-3)), var(--bg-4);
+			}
+			&:focus-visible {
+				box-shadow: 0 0 0 1px var(--accent);
+			}
+		}
+		> :is(.sf-code, .sf-shell):has(+ :not([data-role='omp.run.foot'])) > .sf-code-more {
+			bottom: -10px;
+		}
+		> .sf-ansi > .sf-ansi-more.tail {
+			top: -10px;
+			.ico {
+				transform: none;
+			}
+		}
+	}
+	/* a settled run's output glides between its preview and the whole of it. Folded or open, the
+	   clip is as tall as term.rs measured its lines (--sf-clip, px either way), so its height eases
+	   instead of swapping to auto, and a tail preview's lines ride their offset up with it. Never
+	   while the output still streams: a running tool's clip stays auto and grows with its lines */
+	.sf-tool:not(.st-running, .st-pending) [data-role='omp.run'] > .sf-ansi > .sf-term-clip {
+		height: var(--sf-clip, auto);
+		overflow: hidden;
+		&.glide {
+			transition: height 0.3s var(--out);
+			> .tv-mini {
+				transition: margin-top 0.3s var(--out);
+			}
+		}
+	}
+	.sf-tool [data-role='omp.run'] > [data-role='omp.run.caption'] {
+		padding-top: 6px;
+		padding-bottom: 6px;
+		font: 12px/1.3 var(--sans);
+		color: var(--t3);
+	}
+	/* a bash run showing one step's output instead of its own (a step the user picked in the command,
+	   or, while it runs, the pipe or file flowing now): one caption line heads the box's output
+	   segment, the step's label in the output's mono over a quiet note, "Show output" at its right
+	   edge while the user pinned it; the output follows it in the same segment, no hairline between */
+	.sf-tool .sf-row[data-role='omp.tool.bash.step'] {
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		min-height: 20px;
+		font: 500 12px/1.3 var(--sans);
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+		> .sf-text {
+			min-width: 0;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		> .sf-text:first-child {
+			flex: 0 2 auto;
+			font:
+				12px/1.3 var(--tv-font, var(--mono)),
+				monospace;
+			color: var(--omp-toolOutput, var(--t2));
+		}
+		> .sf-text + .sf-text {
+			flex: 0 1 auto;
+		}
+		> .sf-spacer {
+			flex: 1 0 0;
+			min-width: 0;
+			height: 0;
+		}
+		> .sf-button {
+			height: 20px;
+			padding: 0 6px;
+			margin-right: -6px;
+			border-radius: 5px;
+			font: 500 12px/1 var(--sans);
+		}
+	}
+	.sf-tool [data-role='omp.run'] > .sf-row[data-role='omp.tool.bash.step'] {
+		padding-top: 6px;
+		padding-bottom: 0;
+	}
+	.sf-tool [data-role='omp.run'] > .sf-row[data-role='omp.tool.bash.step'] + * {
+		padding-top: 4px;
+		box-shadow: none;
+	}
+	.sf-tool [data-role='omp.run'] > [data-role='omp.run.status'] {
+		gap: 0;
+		font: 12px/1.5 var(--sans);
+		color: var(--t3);
+	}
+	/* a status line (one helper call: read, sh, commit.take, %pip…): the op's icon, its verb, what it
+	   acted on (paths, commands and calls in code ink, ids as chips), a failure in red, then its facts
+	   flush right in a quiet column; a failed op reds its icon and verb */
+	.sf-tool
+		[data-role='omp.run.status']
+		.sf-row:is([data-role='omp.tool.eval.status'], [data-role='omp.tool.eval.status.phase']) {
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		min-height: 22px;
+	}
+	.sf-tool .sf-icon[data-role='omp.tool.eval.status.icon'] {
+		flex: none;
+		width: 13px;
+		height: 13px;
+		color: var(--t4);
+	}
+	.sf-tool .sf-text[data-role='omp.tool.eval.status.verb'] {
+		flex: none;
+		max-width: 40%;
+		font-weight: 500;
+		color: var(--t2);
+	}
+	.sf-tool
+		.sf-text:is(
+			[data-role='omp.tool.eval.status.target'],
+			[data-role='omp.tool.eval.status.error']
+		) {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	.sf-tool
+		[data-role='omp.run.status']
+		.sf-text:is(
+			[data-role='omp.tool.eval.status.target'],
+			[data-role='omp.tool.eval.status.items']
+		) {
+		.sf-t-mono {
+			font-family: var(--tv-font, var(--mono)), 'Ioskeley Mono Term', monospace;
+			font-size: 11.5px;
+		}
+		.sf-t-code {
+			padding: 1px 4px;
+			border-radius: 4px;
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l2);
+			font-size: 11px;
+			color: var(--t2);
+		}
+		.sf-t-path {
+			color: var(--t2);
+			.dir {
+				color: var(--t4);
+			}
+		}
+	}
+	.sf-tool .sf-text[data-role='omp.tool.eval.status.facts'] {
+		flex: none;
+		margin-left: auto;
+		padding-left: 12px;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-tool .sf-progress[data-role='omp.tool.eval.status.progress'] {
+		flex: none;
+		width: 64px;
+		margin-left: auto;
+		padding-left: 12px;
+	}
+	.sf-tool
+		.sf-progress[data-role='omp.tool.eval.status.progress']
+		+ [data-role='omp.tool.eval.status.facts'] {
+		margin-left: 0;
+		padding-left: 8px;
+	}
+	.sf-tool
+		.sf-row[data-role='omp.tool.eval.status'][data-tone='error']
+		> :is([data-role='omp.tool.eval.status.icon'], [data-role='omp.tool.eval.status.verb']) {
+		color: var(--bad-ink);
+	}
+	/* a phase() title: a heading over the lines after it, set off from those before */
+	.sf-tool .sf-row[data-role='omp.tool.eval.status.phase'] {
+		> [data-role='omp.tool.eval.status.icon'] {
+			color: var(--accent);
+		}
+		> [data-role='omp.tool.eval.status.verb'] {
+			flex: 0 1 auto;
+			max-width: none;
+			font-weight: 600;
+			color: var(--t1);
+		}
+	}
+	.sf-tool [data-role='omp.run.status'] > * + .sf-row[data-role='omp.tool.eval.status.phase'] {
+		margin-top: 6px;
+	}
+	/* an expanded line's extras (the names it listed, the text it returned), under its verb */
+	.sf-tool [data-role='omp.run.status'] > .sf-col[data-role='omp.tool.eval.status.event'] {
+		gap: 0;
+		min-width: 0;
+	}
+	.sf-tool
+		[data-role='omp.tool.eval.status.event']
+		> .sf-text[data-role='omp.tool.eval.status.items'] {
+		padding: 1px 0 5px 19px;
+		line-height: 20px;
+		color: var(--t3);
+	}
+	.sf-tool
+		[data-role='omp.tool.eval.status.event']
+		> .sf-code[data-role='omp.tool.eval.status.preview'] {
+		margin: 2px 0 6px 19px;
+		border-radius: 6px;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.sf-tool
+		[data-role='omp.tool.eval.status.event']
+		> .sf-code[data-role='omp.tool.eval.status.preview']
+		> .sf-code-body {
+		padding: 4px 8px;
+	}
+	.sf-tool .sf-row[data-role='omp.run.foot'] {
+		align-items: center;
+		gap: 8px;
+		min-height: 28px;
+		padding-top: 0;
+		padding-bottom: 0;
+		font: 500 12px/1 var(--sans);
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* Running → Done changes in place: the word stands where it stood and eases into its new
+	   color, and the mark's slot (the same width either way, so the word never moves) lets the
+	   pulse dot go as the check comes */
+	.sf-tool [data-role='omp.run.state'] {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 5px;
+		color: var(--t3);
+		transition: color 0.18s var(--ease);
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='success'] {
+		color: var(--omp-success, var(--ok-ink));
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='error'] {
+		color: var(--omp-error, var(--bad-ink));
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='warning'] {
+		color: var(--omp-warning, var(--warn-ink));
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='pending'] {
+		color: var(--live-ink);
+	}
+	.sf-tool [data-role='omp.run.state']:is([data-tone='success'], [data-tone='pending'])::before {
+		content: '✓';
+	}
+	.sf-tool [data-role='omp.run.state']:is([data-tone='error'], [data-tone='warning'])::before {
+		content: '✕';
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone]::before {
+		transition:
+			opacity 0.18s var(--ease),
+			transform 0.18s var(--out);
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='pending']::before {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone]::after {
+		content: '';
+		position: absolute;
+		left: calc(0.4em - 3px);
+		top: 50%;
+		width: 6px;
+		height: 6px;
+		margin-top: -3px;
+		border-radius: 50%;
+		background: var(--live);
+		opacity: 0;
+		transform: scale(0.6);
+		transition:
+			opacity 0.15s var(--ease),
+			transform 0.15s var(--ease);
+	}
+	.sf-tool [data-role='omp.run.state'][data-tone='pending']::after {
+		opacity: 1;
+		transform: none;
+		animation: sf-pulse 1.2s var(--ease) infinite;
+	}
+	.sf-tool [data-role='omp.run.time'] {
+		flex: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.sf-tool [data-role='omp.run.facts'] {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 400;
+		color: var(--t4);
+	}
+
+	/* ---------- tools on the line (Reader and Spine): a tool's body hangs off its node, on the line
+	   the transcript runs along (the icon axis, --line-axis from the tool body's edge; its words on
+	   the text column, --line-text), and the stretch of line beside it is the tool's state.
+
+	   Runs (bash, eval cells): each box opens on the left where the line runs, and the foot's state
+	   word (omp.run.state) paints its stretch by its tone and gives up its words:
+	   the stretch draws down from the node as the run starts, live and glowing while it runs with
+	   a breathing dot at its newest output; done, the outcome's color washes down from the top as
+	   the dot blooms away; failed, timed out or cancelled, the wash ends in the dot, which keeps
+	   the outcome's color beside its word. The time is the head's, and a helper call of an eval
+	   cell is a bead on the line.
+	   A run that arrives settled (a resumed session) draws as it stands. */
+	:is(.sf-chat-reader, .sf-chat-spine) .sf-tool {
+		/* the line's resting gray, the thought rail's: what runs on past a state's dot to the next
+		   step, so a run of steps reads as one line */
+		--line-rest: rgb(from var(--t3) r g b/45%);
+		&.clamp-children > .sf-tool-head .sf-tool-time {
+			display: inline;
+		}
+		/* A run puts its boxes on the fold's axis, so their edge and the guide read as one line,
+		   even when a single-job Wait hides its entire body while collapsed. */
+		&:is(.clamp-children, .single-job-wait) > .sf-tool-body {
+			position: relative;
+			margin-left: 0;
+			padding-left: 0;
+			box-shadow: none;
+			&::before {
+				content: '';
+				position: absolute;
+				left: calc(var(--line-axis, 7px) - 0.5px);
+				top: 0;
+				bottom: 0;
+				width: 1px;
+				background: var(--line-rest);
+			}
+			/* what else it holds (a job's row, a note, a nested call, images) on the text column,
+			   clear of the line */
+			> :not(.sf-col[data-role='omp.run']) {
+				margin-left: var(--line-text, 22px);
+			}
+			/* a wait's job tiles are its result well: open on the line like the console box under
+			   them, the first tile's dot on the text column */
+			> .sf-row[data-role='omp.job.tiles'] {
+				margin-left: var(--line-axis, 7px);
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				box-shadow: none;
+			}
+		}
+		/* every other tool's body: its words on the text column, its wells (code, diffs, output)
+		   open on the line, and the stretch drawn down live while the tool works with a breathing
+		   dot at its end, settling into the line's own gray once done (the dot sinking back into
+		   it), red with the dot kept when it failed. Tools this frequent take the light version of
+		   a run's motion: no wash, no bloom. */
+		&:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			--tool-tone: var(--line-rest);
+			/* where the stretch ends: the middle of the body's last line */
+			--tool-end: 10px;
+			position: relative;
+			z-index: 0;
+			/* an inline tool's own guide (its body inset 7px behind a hairline) gives way to the line */
+			margin-left: 0;
+			padding-left: var(--line-text, 22px);
+			box-shadow: none;
+			/* a subagent's work hangs off its own line, on its glyph's axis (one line per level),
+			   drawn in the parent line's resting tone */
+			.sf-agent-kids {
+				box-shadow: inset 1px 0 0 var(--line-rest);
+			}
+			> :is(.sf-code, .sf-diff, .sf-ansi) {
+				margin-left: calc(var(--line-axis, 7px) - var(--line-text, 22px));
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				box-shadow: none;
+			}
+			> .sf-code > .sf-code-body {
+				padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+			}
+			&::before {
+				content: '';
+				position: absolute;
+				z-index: 1;
+				left: calc(var(--line-axis, 7px) - 0.5px);
+				top: 0;
+				bottom: 0;
+				width: 1px;
+				border-radius: 1px;
+				background: var(--tool-tone);
+				transition:
+					background-color 0.4s var(--ease),
+					box-shadow 0.4s var(--ease),
+					left 0.3s var(--ease),
+					width 0.3s var(--ease);
+			}
+			&::after {
+				content: '';
+				position: absolute;
+				z-index: 1;
+				left: calc(var(--line-axis, 7px) - 3.5px);
+				bottom: calc(var(--tool-end) - 3.5px);
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: var(--tool-tone);
+				opacity: 0;
+				transform: scale(0.4);
+				transition:
+					background-color 0.3s var(--ease),
+					opacity 0.3s var(--ease),
+					transform 0.3s var(--ease);
+			}
+		}
+		&:is(.st-running, .st-pending, .st-error, .st-ask):not(
+				.clamp-children,
+				.single-job-wait,
+				.sf-irc
+			)
+			> .sf-tool-body {
+			/* the state down to its dot, the resting line on under it */
+			&::before {
+				left: calc(var(--line-axis, 7px) - 1px);
+				width: 2px;
+				background:
+					linear-gradient(var(--tool-tone), var(--tool-tone)) top / 100%
+						calc(100% - var(--tool-end)) no-repeat,
+					linear-gradient(var(--line-rest), var(--line-rest)) bottom / 1px var(--tool-end)
+						no-repeat;
+			}
+			&::after {
+				opacity: 1;
+				transform: none;
+			}
+		}
+		&:is(.st-running, .st-pending):not(.clamp-children, .single-job-wait, .sf-irc)
+			> .sf-tool-body {
+			--tool-tone: var(--live);
+			&::before {
+				box-shadow: 0 0 10px var(--live-ring);
+				animation: sf-run-draw 0.45s var(--out) backwards;
+			}
+			&::after {
+				animation:
+					sf-run-dot-in 0.3s var(--out) 0.2s backwards,
+					sf-run-breathe 2s var(--ease) 0.8s infinite;
+			}
+		}
+		&.st-error:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			--tool-tone: var(--omp-error, var(--bad));
+		}
+		&.st-ask:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			--tool-tone: var(--ink-pen, var(--omp-warning, var(--warn)));
+		}
+		/* edits: a diff opens on the line, also each file's of a multi-file edit under its path and
+		   counts (on the text column); a changed row is its tint and its colored sign, its numbers
+		   and the fold rows' words starting on the text column, so the line stays the only thing on
+		   the axis */
+		&:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			> .sf-section > .sf-section-body > .sf-diff {
+				margin-left: calc(var(--line-axis, 7px) - var(--line-text, 22px));
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				box-shadow: none;
+			}
+			> .sf-diff,
+			> .sf-section > .sf-section-body > .sf-diff {
+				.sf-dl > .sf-dg {
+					width: calc(var(--sf-gw) + 6px + var(--line-text, 22px) - var(--line-axis, 7px));
+					padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+					box-shadow: none;
+				}
+				.sf-dsep {
+					padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+				}
+			}
+		}
+		/* an inline tool's "N more" on the text column too (its base margin is for the inline guide) */
+		&.inline:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-more {
+			margin-left: calc(var(--line-text, 22px) - 6px);
+		}
+		&:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			/* a file's runs split by `…` gaps (tool.rs `divide`) share one well open on the line:
+			   the gaps sit inside it under the line numbers (on the well's fill where the style
+			   gives it one), the flex gaps around them taken back, the corners where runs meet
+			   square */
+			> .sf-tool-gap {
+				margin: -8px 0 -8px calc(var(--line-axis, 7px) - var(--line-text, 22px));
+				padding: 0 22px 0 calc(var(--line-text, 22px) - var(--line-axis, 7px) + 10px);
+			}
+			> .sf-code.sf-tool-cont {
+				border-bottom-right-radius: 0;
+				> .sf-code-body {
+					padding-bottom: 2px;
+				}
+			}
+			> .sf-tool-gap + .sf-code {
+				border-top-right-radius: 0;
+				> .sf-code-body {
+					padding-top: 2px;
+				}
+			}
+			/* a written figure's card (a 3D model's stage, a drawing's source, a diagram mermaid
+			   rejects) is the file's preview: a well open on the line like the code under it, its
+			   words on the text column. Drawings stay pictures, centered in the text column */
+			> .sf-md > .md > .mfig {
+				&:not([data-m], .sfig),
+				&.source,
+				&:has(> .failed) {
+					margin-left: calc(var(--line-axis, 7px) - var(--line-text, 22px));
+					border-top-left-radius: 0;
+					border-bottom-left-radius: 0;
+					box-shadow: none;
+					> :is(.mfig-head, .mfig-body, .mfig-src) {
+						padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+					}
+				}
+			}
+		}
+		&.inline:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body > .sf-tool-gap {
+			margin-block: -6px;
+		}
+		/* a live tool's runs (an eval's cells as they come) resolve in place */
+		&:is(.st-running, .st-pending) .sf-col[data-role='omp.run'] {
+			animation: sf-run-in 0.35s var(--out) backwards;
+		}
+		&:is(.st-running, .st-pending)
+			[data-role='omp.run.status']
+			.sf-row[data-role='omp.tool.eval.status']::before {
+			animation: sf-run-bead 0.4s var(--out) backwards;
+		}
+		.sf-col[data-role='omp.run'] {
+			/* the room left of the line, inside the box: the stretch's glow and its dot */
+			--run-lead: 20px;
+			/* where the stretch ends: the middle of the box's last line (the newest output, or the
+			   outcome's word under it) */
+			--run-end: calc(var(--run-py, 8px) + 8px);
+			position: relative;
+			z-index: 0;
+			margin-left: calc(var(--line-axis, 7px) - var(--run-lead));
+			/* the resting line through the whole box, under the state's stretch */
+			&::before {
+				content: '';
+				position: absolute;
+				left: calc(var(--run-lead) - 0.5px);
+				top: 0;
+				bottom: 0;
+				width: 1px;
+				background: var(--line-rest);
+			}
+			border-radius: 0 var(--run-r, 10px) var(--run-r, 10px) 0;
+			background: linear-gradient(
+				90deg,
+				transparent var(--run-lead),
+				var(--bg-4) var(--run-lead)
+			);
+			box-shadow: none;
+			> * {
+				margin-left: var(--run-lead);
+				padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+			}
+			> .sf-row[data-role='omp.run.foot'] {
+				min-height: 0;
+				padding-top: 0;
+				padding-bottom: 0;
+				box-shadow: none;
+			}
+			[data-role='omp.run.facts'] {
+				padding: 2px 0 var(--run-py, 8px);
+				&:empty {
+					display: none;
+				}
+			}
+			[data-role='omp.run.time'] {
+				font-size: 0;
+			}
+			[data-role='omp.run.state'] {
+				--run-tone: var(--t3);
+				position: static;
+				font-size: 0;
+				color: transparent;
+				transition: color 0.25s var(--ease) 0.35s;
+				&[data-tone='pending'] {
+					--run-tone: var(--live);
+				}
+				&[data-tone='success'] {
+					--run-tone: var(--omp-success, var(--ok));
+				}
+				&[data-tone='error'] {
+					--run-tone: var(--omp-error, var(--bad));
+				}
+				&[data-tone='warning'] {
+					--run-tone: var(--omp-warning, var(--warn));
+				}
+				/* failed, timed out or cancelled: the word on the text column, beside the line's
+				   end dot */
+				&:is([data-tone='error'], [data-tone='warning'], [data-tone='muted']) {
+					margin: 2px 0 var(--run-py, 8px);
+					font: 500 12px/16px var(--sans);
+					font-variant-numeric: tabular-nums;
+					color: var(--run-tone);
+				}
+				/* the stretch: drawn down from the node as the run starts */
+				&::before {
+					content: '';
+					position: absolute;
+					left: calc(var(--run-lead) - 1px);
+					top: 0;
+					bottom: var(--run-end);
+					width: 2px;
+					border-radius: 1px;
+					opacity: 1;
+					transform: none;
+					transform-origin: 50% 0;
+					background: var(--run-tone);
+					box-shadow: none;
+					transition:
+						background-color 0.3s var(--ease) 0.4s,
+						box-shadow 0.5s var(--ease);
+				}
+				&[data-tone='pending']::before {
+					box-shadow: 0 0 10px var(--live-ring);
+					animation: sf-run-draw 0.6s var(--out) backwards;
+				}
+				/* the newest output's dot: lands as the stretch reaches it, breathes while the run
+				   runs, then blooms away in green as the wash arrives, or takes a failure's color
+				   and stays beside its word */
+				&::after {
+					content: '';
+					position: absolute;
+					left: calc(var(--run-lead) - 3.5px);
+					top: auto;
+					bottom: calc(var(--run-end) - 3.5px);
+					width: 7px;
+					height: 7px;
+					margin: 0;
+					border-radius: 50%;
+					background: var(--run-tone);
+					opacity: 0;
+					transform: scale(0.4);
+					animation: none;
+					transition:
+						opacity 0.15s var(--ease),
+						transform 0.15s var(--ease);
+				}
+				&[data-tone='pending']::after {
+					opacity: 1;
+					transform: none;
+					animation:
+						sf-run-dot-in 0.35s var(--out) 0.3s backwards,
+						sf-run-breathe 2s var(--ease) 0.8s infinite;
+				}
+				&:is([data-tone='error'], [data-tone='warning'], [data-tone='muted'])::after {
+					opacity: 1;
+					transform: none;
+					transition: background-color 0.2s var(--ease) 0.3s;
+				}
+				&[data-tone='success']::after {
+					transform: scale(2.6);
+					transition:
+						background-color 0.2s var(--ease) 0.3s,
+						opacity 0.6s var(--out) 0.35s,
+						transform 0.6s var(--out) 0.35s;
+				}
+			}
+			/* the outcome's wash, from the node down (the time gives up its words for it) */
+			[data-role='omp.run.state'] + [data-role='omp.run.time']::before {
+				content: '';
+				position: absolute;
+				left: calc(var(--run-lead) - 1px);
+				top: 0;
+				bottom: var(--run-end);
+				width: 2px;
+				border-radius: 1px;
+				transform-origin: 50% 0;
+				transform: scaleY(0);
+				transition: transform 0.5s var(--out);
+			}
+			[data-role='omp.run.state'][data-tone='success'] + [data-role='omp.run.time']::before {
+				transform: none;
+				background: var(--omp-success, var(--ok));
+			}
+			[data-role='omp.run.state']:is(
+					[data-tone='error'],
+					[data-tone='warning'],
+					[data-tone='muted']
+				)
+				+ [data-role='omp.run.time']::before {
+				transform: none;
+			}
+			[data-role='omp.run.state'][data-tone='error'] + [data-role='omp.run.time']::before {
+				background: var(--omp-error, var(--bad));
+			}
+			[data-role='omp.run.state'][data-tone='warning'] + [data-role='omp.run.time']::before {
+				background: var(--omp-warning, var(--warn));
+			}
+			[data-role='omp.run.state'][data-tone='muted'] + [data-role='omp.run.time']::before {
+				background: var(--t3);
+			}
+			/* an eval cell's helper calls: beads on its stretch, a failed one red */
+			[data-role='omp.run.status'] .sf-row[data-role='omp.tool.eval.status'] {
+				position: relative;
+				&::before {
+					content: '';
+					position: absolute;
+					z-index: 1;
+					left: calc(var(--line-axis, 7px) - var(--line-text, 22px) - 3px);
+					top: calc(50% - 3px);
+					width: 6px;
+					height: 6px;
+					border-radius: 50%;
+					background: var(--t3);
+					box-shadow: 0 0 0 2px var(--bg-4);
+				}
+				&[data-tone='error']::before {
+					background: var(--omp-error, var(--bad));
+				}
+			}
+		}
+		/* search hits (grep, find): per file, its chip on the text column over its well on the
+		   line, whether the two come flat in the body or as a group. Groups part by air, not
+		   hairlines; a match row keeps its tint and gutter color but gives up its edge mark,
+		   which would stand beside the line; a file's count reads as the chip's own quiet
+		   number, not a chip in a chip. */
+		&:not(.clamp-children, .single-job-wait, .sf-irc) > .sf-tool-body {
+			> .sf-row[data-role='omp.tool.file'] + .sf-tool-hr::before,
+			> .sf-code + .sf-row[data-role='omp.tool.file'].sf-tool-hr::before {
+				display: none;
+			}
+			> .sf-code + .sf-row[data-role='omp.tool.file'] {
+				margin-top: 6px;
+			}
+			> .sf-col:is([data-role='omp.tool.search.file'], [data-role='omp.tool.find.hit'])
+				> .sf-code {
+				margin-left: calc(var(--line-axis, 7px) - var(--line-text, 22px));
+				border-top-left-radius: 0;
+				border-bottom-left-radius: 0;
+				box-shadow: none;
+				> .sf-code-body {
+					padding-left: calc(var(--line-text, 22px) - var(--line-axis, 7px));
+				}
+			}
+			.sf-code.matches .sf-ln.mk {
+				box-shadow: none;
+			}
+			.sf-row[data-role='omp.tool.file'] {
+				> [data-role='omp.tool.chip'] {
+					height: auto;
+					padding: 0;
+					background: none;
+					box-shadow: none;
+					color: var(--t3);
+					font-variant-numeric: tabular-nums;
+				}
+				/* a hit's score: a fixed bar, so the chip measures its path whole */
+				> .sf-meter {
+					flex: none;
+					width: 48px;
+				}
+			}
+		}
+	}
+
+	/* ---------- checklist */
+	.sf-checklist {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.sf-ring {
+		flex: none;
+		width: 14px;
+		height: 14px;
+	}
+	.sf-ring .tr {
+		stroke: var(--l3);
+		stroke-width: 2;
+	}
+	.sf-ring .fl {
+		stroke: var(--omp-success, var(--ok));
+		stroke-width: 2;
+		stroke-linecap: round;
+		transition: stroke-dasharray 0.6s var(--out);
+	}
+	.sf-ck-phase {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.sf-ck-phase + .sf-ck-phase {
+		margin-top: 6px;
+	}
+	.sf-ck-ph {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 26px;
+		margin: 0 -4px;
+		padding: 0 4px;
+		border-radius: 6px;
+	}
+	.sf-ck-ph,
+	.sf-ck-rh,
+	.sf-agent.collapsible > .sf-agent-row {
+		transition: background-color 0.15s var(--ease);
+	}
+	.sf-ck-ph:hover {
+		background: var(--sf-shade);
+		transition-duration: 0s;
+	}
+	.sf-ck-ph .t {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		/* 1.3, not 1: the clip holds the descenders (the p of "Report") */
+		font: 550 13px/1.3 var(--sans);
+		color: var(--t1);
+	}
+	.sf-ck-phase.done .sf-ck-ph .t {
+		color: var(--t3);
+	}
+	.sf-ck-ph .n,
+	.sf-ck-pill .n,
+	.sf-ck-rh .n {
+		flex: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	.sf-ck-items {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.sf-ck-ph + .sf-ck-items {
+		padding-left: 22px;
+	}
+	.sf-ck-phase.folded > .sf-ck-items {
+		display: none;
+	}
+	.sf-ck-item {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 8px;
+		align-items: center;
+		min-height: 24px;
+		min-width: 0;
+	}
+	.sf-ck-item > .sf-ck-g {
+		flex: none;
+	}
+	.sf-ck-item > .sf-ck-t {
+		flex: 1 1 0;
+	}
+	.sf-ck-g {
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+	}
+	.sf-ck-g .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-ck-t {
+		min-width: 0;
+		/* a path or a run of words joined by slashes breaks where it must
+		   rather than running past the list's edge */
+		overflow-wrap: anywhere;
+		color: var(--t2);
+	}
+	.sf-ck-note {
+		overflow-wrap: anywhere;
+		flex: 1 0 100%;
+		padding-left: 22px;
+		font-size: 12px;
+		line-height: 1.4;
+		color: var(--t3);
+		padding-bottom: 2px;
+	}
+	.sf-ck-item.st-pending .sf-ck-g {
+		box-shadow: inset 0 0 0 1.5px var(--t4);
+	}
+	.sf-ck-item.st-active .sf-ck-g {
+		box-shadow: inset 0 0 0 1.5px var(--accent);
+	}
+	.sf-ck-item.st-active .sf-ck-g .dot {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--accent);
+		animation: sf-pulse 1.6s var(--ease) infinite;
+	}
+	.sf-ck-item.st-active .sf-ck-t {
+		color: var(--t1);
+		font-weight: 550;
+	}
+	.sf-ck-item.st-done .sf-ck-g {
+		background: var(--omp-success, var(--ok));
+		color: var(--bg-3, #fff);
+	}
+	.sf-ck-item.st-done .sf-ck-g .ico {
+		width: 10px;
+		height: 10px;
+		stroke-width: 2;
+	}
+	.sf-ck-item.st-done .sf-ck-t,
+	.sf-ck-item.st-dropped .sf-ck-t {
+		color: var(--t3);
+		text-decoration: line-through;
+		text-decoration-color: var(--l4);
+	}
+	.sf-ck-item.st-dropped .sf-ck-g,
+	.sf-ck-item.st-dropped .sf-ck-t {
+		color: var(--t4);
+	}
+	.sf-ck-item.st-blocked .sf-ck-g {
+		color: var(--warn-ink);
+	}
+	.sf-ck-item.st-blocked .sf-ck-note {
+		color: var(--warn-ink);
+	}
+	.sf-ck-item.fresh .sf-ck-g {
+		animation: sf-ck-pop 0.2s var(--out) both;
+	}
+	.sf-ck-item.fresh .sf-ck-t {
+		animation: sf-ck-strike 0.3s var(--out) both;
+	}
+}
+/* runs on the line (see the section in the scope above): the stretch draws down from the node, the
+   dot and a helper call's bead land on it, the dot breathes, a live run's box resolves in place */
+@keyframes sf-run-draw {
+	from {
+		transform: scaleY(0);
+	}
+}
+@keyframes sf-run-dot-in {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+}
+@keyframes sf-run-breathe {
+	from {
+		box-shadow: 0 0 0 0 var(--live-ring);
+	}
+	70%,
+	to {
+		box-shadow: 0 0 0 6px transparent;
+	}
+}
+@keyframes sf-run-bead {
+	from {
+		transform: scale(0);
+	}
+}
+@keyframes sf-run-in {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+	}
+}
+@keyframes sf-ck-pop {
+	from {
+		transform: scale(0.4);
+		opacity: 0;
+	}
+}
+
+@keyframes sf-ck-strike {
+	from {
+		text-decoration-color: transparent;
+		color: var(--t2);
+	}
+}
+
+/* hud: a solid pill (content, not glass) with a glass popover */
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-checklist.hud {
+		position: relative;
+		align-items: flex-end;
+	}
+	.sf-ck-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		height: 26px;
+		max-width: 360px;
+		padding: 0 10px 0 8px;
+		/* controls-lint: allow floating todo pill */
+		border-radius: 999px;
+		/* controls-lint: allow floating todo pill */
+		background: var(--bg-4);
+		/* controls-lint: allow floating todo pill */
+		box-shadow:
+			inset 0 0 0 1px var(--l2),
+			0 2px 6px -2px rgba(0, 0, 0, 0.22);
+		font: 13px/1 var(--sans);
+		color: var(--t1);
+	}
+	.sf-ck-pill {
+		transition:
+			background-color 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.sf-ck-pill:hover {
+		/* controls-lint: allow floating todo pill */
+		box-shadow:
+			inset 0 0 0 1px var(--l3),
+			0 2px 6px -2px rgba(0, 0, 0, 0.22);
+		transition:
+			background-color 0s,
+			box-shadow 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-ck-pill:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-ck-pill .t {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		line-height: 1.3;
+	}
+	.sf-ck-pop {
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + 8px);
+		width: 360px;
+		/* never past the pane's top (work.rs `fit`): a long list scrolls in here */
+		max-height: min(420px, var(--sf-ck-room, 420px));
+		overflow-y: auto;
+		padding: 12px 14px;
+		border-radius: var(--r-card);
+		background: var(--pop-fill);
+		box-shadow: var(--pop-shadow);
+		backdrop-filter: var(--pop-filter);
+		animation: sf-ck-sheet 0.32s var(--out) both;
+		z-index: 5;
+	}
+}
+@keyframes sf-ck-sheet {
+	from {
+		opacity: 0;
+		transform: scale(0.98) translateY(8px);
+	}
+}
+
+/* reminder: an inline notice disclosing the open items */
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-ck-rh {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 24px;
+		margin: 0 -4px;
+		padding: 0 4px;
+		border-radius: 6px;
+		color: var(--t2);
+	}
+	.sf-ck-rh:hover {
+		background: var(--sf-shade);
+		transition-duration: 0s;
+	}
+	.sf-ck-rh .ic {
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		color: var(--warn-ink);
+	}
+	.sf-ck-rh .ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	.sf-ck-rh .n {
+		color: var(--t4);
+	}
+	.sf-ck-rh .sf-chev {
+		transform: rotate(-90deg);
+	}
+	.sf-checklist.reminder.open .sf-ck-rh .sf-chev {
+		transform: none;
+	}
+	.sf-checklist.reminder > .sf-ck-items {
+		display: none;
+		margin: 2px 0 0 7px;
+		padding-left: 14px;
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-checklist.reminder.open > .sf-ck-items {
+		display: flex;
+	}
+
+	/* ---------- agent rows: sections inside the task frame, never cards */
+	.sf-agent {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding-left: calc(var(--sf-depth, 0) * 22px);
+	}
+	.sf-agent + .sf-agent {
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-agent-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		min-height: 40px;
+		margin: 0 -4px;
+		padding: 0 4px;
+		border-radius: 6px;
+	}
+	.sf-agent-open,
+	.sf-agent-disclosure {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 28px;
+		padding: 0 7px;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		color: var(--t3);
+		font: 12px/1 var(--sans);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.sf-agent-open:hover,
+	.sf-agent-disclosure:hover {
+		background: var(--sf-shade);
+		color: var(--t1);
+	}
+	.sf-agent-disclosure {
+		width: 28px;
+		padding: 0;
+	}
+	.sf-agent-disclosure .ico {
+		width: 14px;
+		height: 14px;
+		transform: rotate(90deg);
+	}
+	.sf-agent.collapsed .sf-agent-disclosure .ico {
+		transform: none;
+	}
+	.sf-agent-g {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+	}
+	.sf-agent-g .hollow {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1.5px var(--t4);
+	}
+	.sf-agent-name {
+		flex: none;
+		font: 550 13px/1 var(--sans);
+		color: var(--t1);
+	}
+	.sf-agent-task {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font: 13px/1.3 var(--sans);
+		color: var(--t2);
+	}
+	.sf-agent-row > .sf-sp {
+		flex: 1 1 0;
+		min-width: 8px;
+	}
+	.sf-agent-stats {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		white-space: nowrap;
+	}
+	.sf-agent-stats .tools {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+	}
+	.sf-agent-stats .tools .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-agent-stats .model {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		color: var(--t2);
+	}
+	.sf-agent-stats .model .dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+	}
+	/* the agent's self-estimated completion: a 12px ring (meter.rs inline_ring) and its percent */
+	.sf-agent-stats .done {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		color: var(--t2);
+	}
+	.sf-agent-stats .done .arc {
+		stroke: var(--accent);
+	}
+	/* wait job rows: the completion estimate is a short fixed-width bar before the clock */
+	[data-role='omp.wait.job'] .sf-progress {
+		flex: 0 0 112px;
+		gap: 6px;
+	}
+	.sf-agent-stats .cost {
+		color: var(--omp-statusLineCost, var(--t2));
+	}
+	.sf-agent-stats .time {
+		color: var(--t2);
+	}
+	.sf-agent:not(.st-running):not(.st-pending) .sf-agent-stats .time {
+		color: var(--t4);
+	}
+	.sf-agent-meter {
+		position: relative;
+		width: 36px;
+		height: 4px;
+		border-radius: 999px;
+		overflow: hidden;
+		background: var(--fill-3);
+	}
+	.sf-agent-meter .fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: inherit;
+		background: var(--t3);
+		animation: sf-agent-fill 0.6s var(--out) both;
+	}
+	.sf-agent-meter.warn .fill {
+		background: var(--warn-mark, var(--warn));
+	}
+	.sf-agent-meter.bad .fill {
+		background: var(--bad);
+	}
+}
+@keyframes sf-agent-fill {
+	from {
+		width: 0;
+	}
+}
+
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-agent-now {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		margin: -8px 0 8px 22px;
+		font-size: 12px;
+		color: var(--t3);
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.sf-agent-now .ic {
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+	}
+	.sf-agent-now .ic .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-agent-now .tn {
+		flex: none;
+		font-family: var(--sans);
+	}
+	.sf-agent-now .intent {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t2);
+	}
+	.sf-agent-now .time {
+		flex: none;
+		margin-left: auto;
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-agent-now .retry {
+		color: var(--warn-ink);
+	}
+	.sf-agent-kids {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		min-width: 0;
+		margin: 0 0 10px 7px;
+		padding-left: 15px;
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-agent.collapsed > .sf-agent-kids {
+		display: none;
+	}
+	/* the task frame: a quiet context line first, rows as sections */
+	.sf-tool[data-role='omp.tool.task'] > .sf-tool-body {
+		gap: 0;
+	}
+
+	/* ---------- tool: approval (status "ask", looks by `confirm`), resolved chips */
+	.sf-tool.card.st-ask {
+		background: var(--warn-tint);
+		box-shadow:
+			inset 0 0 0 1px var(--warn-ring),
+			0 4px 12px -4px rgb(0 0 0 / 12%);
+	}
+	.sf-tool.card.st-ask:not(.ask-card) {
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.sf-tool.st-ask .sf-tool-ic {
+		color: var(--warn-ink);
+	}
+	/* both are kit chips; `.kit-chip` (root == subject) would otherwise beat the tool's own skin */
+	.sf-tool-askchip.kit-chip,
+	.sf-tool-approved.kit-chip {
+		flex: none;
+		align-self: baseline;
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		height: 20px;
+		padding: 0 8px;
+		border-radius: var(--r-chip);
+		font: 500 12px/1 var(--sans);
+		white-space: nowrap;
+	}
+	.sf-tool-askchip.kit-chip {
+		color: var(--warn-ink);
+		background: var(--warn-tint);
+		& .dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: currentColor;
+			animation: sf-tool-ask-pulse 1.6s var(--ease) infinite;
+		}
+	}
+}
+@keyframes sf-tool-ask-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-tool-approved {
+		--tc: var(--ok);
+		color: var(--tc);
+		background: rgb(from var(--tc) r g b/12%);
+		&[data-tone='bad'] {
+			--tc: var(--bad);
+		}
+		& .ico {
+			width: 12px;
+			height: 12px;
+		}
+	}
+	.sf-tool-ask {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-width: 0;
+		animation: sf-tool-ask-in 0.24s var(--out);
+		& .sf-tool-ask-text {
+			font: 13px/1.4 var(--sans);
+			color: var(--t1);
+		}
+		& .sf-tool-ask-foot {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		& .sf-tool-ask-btn[data-variant='quiet'] {
+			color: var(--t2);
+		}
+		/* A: a footer under a hairline, Deny left, Always + Allow right */
+		&.card {
+			padding: 10px 10px 10px 12px;
+			border-top: 1px solid var(--warn-border);
+		}
+		&.card .sf-tool-ask-foot {
+			margin-left: -6px;
+		}
+		/* B: a compact warning strip under the head */
+		&.strip {
+			flex-direction: row;
+			align-items: center;
+			gap: 8px;
+			margin: 0 8px 8px;
+			padding: 5px 5px 5px 10px;
+			border-radius: var(--ctl-r);
+			background: var(--warn-tint);
+			box-shadow: inset 0 0 0 1px var(--warn-border);
+			& .sf-tool-ask-ic {
+				flex: none;
+				display: grid;
+				place-items: center;
+				color: var(--warn-ink);
+				& .ico {
+					width: 14px;
+					height: 14px;
+				}
+			}
+			& .sf-tool-ask-text {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
+		/* C: the scopes as radios, then Deny / Allow */
+		&.scopes {
+			padding: 4px 12px 10px;
+			& .sf-tool-ask-text {
+				font-weight: 500;
+			}
+		}
+		& .sf-tool-scopes {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			margin: -4px -6px 0;
+		}
+		& .sf-tool-scope {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			height: 30px;
+			padding: 0 6px;
+			border: none;
+			border-radius: var(--ctl-r);
+			background: transparent;
+			font: 13px/1 var(--sans);
+			color: var(--t2);
+			text-align: left;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease);
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition-duration: 0s;
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+			&.on {
+				color: var(--t1);
+			}
+			& .radio {
+				flex: none;
+				width: 16px;
+				height: 16px;
+				border-radius: 50%;
+				box-shadow: inset 0 0 0 1.5px var(--l4);
+				background: var(--bg-5, transparent);
+				transition:
+					box-shadow 0.16s var(--ease),
+					background-color 0.16s var(--ease);
+			}
+			&.on .radio {
+				background: var(--accent);
+				box-shadow:
+					inset 0 0 0 1.5px var(--accent),
+					inset 0 0 0 4px var(--bg-5, var(--bg-4));
+			}
+		}
+	}
+	.sf-tool.inline > .sf-tool-ask.strip {
+		margin: 2px 0 4px;
+	}
+	.sf-tool.inline > .sf-tool-ask.card,
+	.sf-tool.inline > .sf-tool-ask.scopes {
+		padding-left: 0;
+		padding-right: 0;
+		border-top: none;
+	}
+}
+@keyframes sf-tool-ask-in {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+}
+
+@scope (.sf-region, .sf-tool, .sf-checklist, .sf-agent) {
+	.sf-paused .sf-tool-ask,
+	.sf-paused .sf-tool-askchip .dot {
+		animation: none;
+	}
+}

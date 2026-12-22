@@ -1,0 +1,818 @@
+/* Profile blocks (view/profiler): the bar (process, facts, thread, top down or
+   bottom up, idle, search, the sheet's switch), the zoom's breadcrumbs, the
+   painted flame graph with its hover card, the functions sheet (kit .tree-row
+   slots), the selected box's details at the foot, and the state card
+   (recording dial, reading, failed). The graph's colors are custom properties
+   its painter reads (view/profiler/flame.rs): one per binary, the process's
+   own binary warm, waits gray, threads neutral. The block follows the font
+   size (view/zoom.rs); the painter scales its rows itself. */
+@layer defaults {
+	@scope (.tn-prof) {
+		:scope {
+			--fl-0: light-dark(
+				color-mix(in oklab, var(--data-0) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-0) 40%, var(--tv-bg))
+			);
+			--fl-1: light-dark(
+				color-mix(in oklab, var(--data-1) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-1) 40%, var(--tv-bg))
+			);
+			--fl-2: light-dark(
+				color-mix(in oklab, var(--data-2) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-2) 40%, var(--tv-bg))
+			);
+			--fl-3: light-dark(
+				color-mix(in oklab, var(--data-3) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-3) 40%, var(--tv-bg))
+			);
+			--fl-4: light-dark(
+				color-mix(in oklab, var(--data-4) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-4) 40%, var(--tv-bg))
+			);
+			--fl-5: light-dark(
+				color-mix(in oklab, var(--data-5) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-5) 40%, var(--tv-bg))
+			);
+			--fl-6: light-dark(
+				color-mix(in oklab, var(--data-6) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-6) 40%, var(--tv-bg))
+			);
+			--fl-7: light-dark(
+				color-mix(in oklab, var(--data-7) 32%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-7) 40%, var(--tv-bg))
+			);
+			/* the data palette washed into the page: calm tints in both themes, the app's own frames in the
+			   one stronger hue */
+			--fl-app: light-dark(
+				color-mix(in oklab, var(--data-1) 55%, var(--tv-bg)),
+				color-mix(in oklab, var(--data-1) 60%, var(--tv-bg))
+			);
+			--fl-idle: light-dark(oklch(0.92 0.004 260), oklch(0.3 0.004 260));
+			--fl-thread: light-dark(oklch(0.94 0.006 260), oklch(0.26 0.006 260));
+			--fl-ink: light-dark(#1d1d1f, rgb(255 255 255 / 92%));
+			--fl-ring: light-dark(rgb(0 0 0 / 45%), rgb(255 255 255 / 60%));
+			--fl-sel: var(--accent);
+		}
+	}
+}
+
+:host {
+	container-type: inline-size;
+	container-name: profiler;
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	font-size: 12.5px;
+	color: var(--t2);
+	zoom: var(--tn-zoom, 1);
+}
+
+/* bar: process · facts · spacer · thread · top down/bottom up · idle · search · again · report · sheet */
+.fl-bar {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 8px 0 12px;
+	box-shadow: inset 0 -1px 0 var(--l1);
+	overflow: hidden;
+}
+.fl-id {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	min-width: 0;
+	flex: 0 1 auto;
+}
+.fl-glyph {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	color: var(--ink-pen);
+	background: rgb(from var(--ink-pen) r g b/12%);
+	.ico {
+		width: 13px;
+		height: 13px;
+	}
+}
+.fl-name {
+	font: 550 13px var(--sans);
+	letter-spacing: -0.006em;
+	color: var(--t1);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+.fl-pid {
+	flex: none;
+	font: 11.5px var(--sans);
+	color: var(--t3);
+	font-variant-numeric: tabular-nums;
+}
+.fl-facts {
+	flex: 0 1 auto;
+	min-width: 0;
+	font: 11.5px var(--sans);
+	color: var(--t3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-variant-numeric: tabular-nums;
+}
+.fl-sp {
+	flex: 1 1 0;
+	min-width: 0;
+}
+.fl-threads {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 180px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 12px;
+}
+.fl-modes {
+	flex: none;
+	display: flex;
+	height: 26px;
+	margin-right: 0;
+	&::part(segment) {
+		height: 22px;
+		padding: 0 9px;
+		font-size: 12px;
+	}
+}
+/* Idle is the kit's labeled switch at the bar's size: the mini track (30×18, ::before) under the
+   knob, the label beside it, not inside a capsule; the track carries the accent, the label stays ink */
+.fl-idle {
+	flex: none;
+	display: flex;
+	align-items: center;
+}
+.fl-idle.pf-sw.labeled {
+	width: auto;
+	height: 26px;
+	padding: 0 4px 0 36px;
+	border: 0;
+	border-radius: var(--r-chip);
+	background: none;
+	box-shadow: none;
+	font: 12px var(--sans);
+	color: var(--t3);
+	transition: color 0.15s var(--ease);
+	&::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 4px;
+		width: 30px;
+		height: 18px;
+		border-radius: 999px;
+		background: var(--fill-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		transition: background 0.25s var(--out);
+	}
+	.knob {
+		top: 6px;
+		width: 14px;
+		height: 14px;
+	}
+	&:active .knob {
+		width: 17px;
+	}
+	&:hover {
+		color: var(--t1);
+		transition: color 0s;
+	}
+	&.on {
+		color: var(--t1);
+		&::before {
+			background: var(--accent-fill);
+			box-shadow: inset 0 0 0 1px rgb(0 0 0 / 4%);
+		}
+		.knob {
+			left: 14px;
+		}
+		&:active .knob {
+			left: 11px;
+		}
+	}
+	&:focus-visible {
+		box-shadow:
+			0 0 0 1px var(--accent),
+			0 0 0 4px var(--accent-border);
+	}
+}
+.fl-find {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 190px;
+	height: 26px;
+	padding: 0 10px;
+	border-radius: var(--ctl-r);
+	background: var(--bg-1);
+	box-shadow: inset 0 0 0 1px var(--l1);
+	transition: box-shadow 0.15s var(--ease);
+	&::part(icon) {
+		width: 13px;
+		height: 13px;
+		flex: none;
+		color: var(--t3);
+	}
+	&::part(input) {
+		flex: 1;
+		min-width: 0;
+		height: 24px;
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: transparent;
+		font: 12px var(--sans);
+		color: var(--t1);
+	}
+	&.on {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	/* typing: the well's line turns accent, no halo */
+	&.fld:focus-within {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+		transition: box-shadow 0s;
+	}
+}
+.fl-find::part(status) {
+	flex: none;
+	font: 11px var(--sans);
+	color: var(--t3);
+	font-variant-numeric: tabular-nums;
+}
+.fl-again,
+.fl-report,
+.fl-side-btn {
+	flex: none;
+}
+.fl-again[hidden] {
+	display: none;
+}
+.fl-side-btn.on {
+	color: var(--accent-ink);
+	background: var(--accent-tint);
+}
+
+/* the graph: breadcrumbs over the painted canvas, the hover card over both */
+.fl-main {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+}
+.fl-graph {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.fl-crumbs {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 1px;
+	height: 28px;
+	padding: 0 8px;
+	box-shadow: inset 0 -1px 0 var(--l1);
+	overflow: hidden;
+	white-space: nowrap;
+}
+.fl-crumbs .kit-breadcrumbs::part(crumb) {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 240px;
+	height: 22px;
+	padding: 0 7px;
+	border: 0;
+	border-radius: var(--r-chip);
+	background: none;
+	font: 11.5px var(--sans);
+	color: var(--t3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	transition:
+		background 0.15s var(--ease),
+		color 0.15s var(--ease);
+	&:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+		transition:
+			background 0s,
+			color 0s;
+	}
+	&:active {
+		background: var(--fill-3);
+	}
+	&:is(.kit-crumb-current) {
+		flex: 0 0 auto;
+		max-width: 45%;
+		color: var(--t1);
+		font-weight: 550;
+	}
+}
+.fl-crumbs .kit-breadcrumbs::part(separator) {
+	flex: none;
+	display: flex;
+	color: var(--t4);
+}
+.fl-hint {
+	flex: none;
+	margin-left: auto;
+	padding-left: 12px;
+	font-size: 11.5px;
+	color: var(--t4);
+}
+.fl-canvas {
+	flex: 1;
+	min-height: 0;
+	outline: none;
+	font: 11.5px var(--sans);
+	cursor: default;
+	/* The selected box is the graph's focus mark. */
+	&:focus,
+	&:focus-visible {
+		outline: none;
+		box-shadow: none;
+	}
+}
+.fl-tip {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 10;
+	max-width: 380px;
+	padding: 8px 11px 9px;
+	border-radius: 10px;
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	box-shadow: var(--pop-shadow);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(2px);
+	transition:
+		opacity 0.12s var(--ease),
+		transform 0.12s var(--ease);
+	&.on {
+		opacity: 1;
+		transform: none;
+	}
+}
+.fl-tip-n {
+	font: 500 12px/1.4 var(--sans);
+	color: var(--t1);
+	overflow-wrap: anywhere;
+}
+.fl-tip-m {
+	margin-top: 1px;
+	font-size: 11.5px;
+	color: var(--t3);
+	&.none {
+		display: none;
+	}
+}
+.fl-tip-g {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 2px 12px;
+	margin-top: 6px;
+	.k {
+		font-size: 11.5px;
+		color: var(--t3);
+	}
+	.v {
+		font: 11.5px var(--sans);
+		color: var(--t1);
+		white-space: pre;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+/* the functions sheet: Self · Total · Function, a kit row pool */
+.fl-side {
+	flex: none;
+	width: 340px;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	background: var(--fill-1);
+	box-shadow: inset 1px 0 0 var(--l1);
+}
+.fl-side-head {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 28px;
+	padding: 0 12px;
+	box-shadow: inset 0 -1px 0 var(--l1);
+}
+.fl-side-t {
+	font: 550 12.5px var(--sans);
+	color: var(--t1);
+}
+.fl-side-n {
+	font: 11px var(--sans);
+	color: var(--t3);
+	font-variant-numeric: tabular-nums;
+}
+.fl-table::part(head) {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 24px;
+	padding: 0 10px;
+	box-shadow: inset 0 -1px 0 var(--l1);
+}
+.fl-table::part(column) {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: 11.5px var(--sans);
+	color: var(--t3);
+	transition: color 0.15s var(--ease);
+	&:hover {
+		color: var(--t1);
+		transition: color 0s;
+	}
+	&:is(.own, .total) {
+		flex: none;
+		width: 58px;
+		justify-content: flex-end;
+	}
+	&:is(.name) {
+		flex: 1;
+		padding-left: 6px;
+	}
+	&:is(.on) {
+		color: var(--t1);
+		--fl-sort-opacity: 1;
+	}
+}
+.fl-table::part(sort-icon) {
+	width: 10px;
+	height: 10px;
+	opacity: var(--fl-sort-opacity, 0);
+}
+.fl-table::part(scroller) {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	outline: none;
+}
+/* a kit .tree-row: its hover plate and its selection (the tint and bar on .on::before) are the kit's */
+.fl-table::part(row) {
+	gap: 6px;
+	padding: 0 10px;
+	font-size: 12px;
+	&:is(.idle) {
+		--fl-function-ink: var(--t4);
+	}
+}
+.fl-table::part(label) {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	padding-left: 6px;
+	overflow: hidden;
+}
+.fl-table:focus-within::part(row):is(.cur) {
+	background-color: var(--row-cur);
+}
+.fl-table::part(cell) {
+	position: relative;
+	flex: none;
+	width: 58px;
+	text-align: right;
+	font: 11.5px var(--sans);
+	color: var(--t2);
+	font-variant-numeric: tabular-nums;
+	&:is(.total) {
+		color: var(--t3);
+	}
+}
+/* self time carries a bar of its share behind the number, as the task
+   manager's CPU does */
+.fl-table::part(bar) {
+	position: absolute;
+	right: 0;
+	top: 5px;
+	bottom: 5px;
+	width: var(--p, 0%);
+	max-width: 100%;
+	border-radius: 3px;
+	background: var(--accent-tint);
+}
+.fl-table::part(function) {
+	flex: 0 1 auto;
+	min-width: 0;
+	font: 11.5px var(--sans);
+	color: var(--fl-function-ink, var(--t1));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.fl-table::part(module) {
+	flex: 0 10 auto;
+	min-width: 0;
+	font-size: 11px;
+	color: var(--t4);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* the selected box's details */
+.fl-foot {
+	display: none;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 6px 10px 6px 12px;
+	box-shadow: inset 0 1px 0 var(--l1);
+	&.on {
+		display: flex;
+	}
+}
+.fl-from {
+	flex: none;
+	max-width: 180px;
+	height: 20px;
+	padding: 0 7px;
+	border-radius: var(--r-chip);
+	background: var(--fill-2);
+	box-shadow: inset 0 0 0 1px var(--l1);
+	font: 11px/20px var(--sans);
+	color: var(--t2);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	&.none {
+		display: none;
+	}
+}
+.fl-fmain {
+	flex: 1;
+	min-width: 0;
+}
+.fl-fname {
+	font: 500 12px/1.4 var(--sans);
+	color: var(--t1);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	user-select: text;
+}
+.fl-ffacts {
+	margin-top: 1px;
+	font: 11px var(--sans);
+	color: var(--t3);
+	white-space: pre;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-variant-numeric: tabular-nums;
+	user-select: text;
+}
+
+/* the state card: recording (the dial), reading, interrupted, failed; under the bar */
+.fl-state {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 40px;
+	right: 0;
+	bottom: 0;
+	z-index: 5;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: var(--bg-3);
+	.tn-prof.noted & {
+		display: flex;
+	}
+}
+.tn-prof.noted {
+	.fl-threads,
+	.fl-modes,
+	.fl-idle,
+	.fl-find,
+	.fl-report,
+	.fl-side-btn,
+	.fl-facts,
+	.fl-foot {
+		display: none;
+	}
+}
+.fl-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	max-width: 460px;
+	min-width: 0;
+	text-align: center;
+	animation: flIn 0.35s var(--out);
+}
+.fl-ring {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	color: var(--ink-pen);
+	background: rgb(from var(--ink-pen) r g b/9%);
+	box-shadow: 0 0 0 6px rgb(from var(--ink-pen) r g b/4%);
+	.ico {
+		width: 20px;
+		height: 20px;
+	}
+	&.bad {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+		box-shadow: 0 0 0 6px var(--bad-border);
+	}
+}
+.fl-card-t {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: 550 15px/1.3 var(--sans);
+	letter-spacing: -0.014em;
+	color: var(--t1);
+	overflow-wrap: anywhere;
+}
+.fl-card-s {
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: var(--t3);
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+}
+.fl-card-err {
+	max-width: 100%;
+	margin: 4px 0 0;
+	padding: 8px 10px;
+	border-radius: 8px;
+	font: 11.5px/1.5 var(--sans);
+	color: var(--bad-ink);
+	text-align: left;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--bad-tint);
+	box-shadow: inset 0 0 0 1px var(--bad-border);
+	user-select: text;
+}
+.fl-card-acts {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+	&:empty {
+		display: none;
+	}
+}
+.fl-dial {
+	position: relative;
+	width: 136px;
+	height: 136px;
+	margin-bottom: 8px;
+}
+.fl-dial-svg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 136px;
+	height: 136px;
+}
+.fl-dial-track {
+	stroke: var(--l2);
+}
+.fl-dial-ring {
+	stroke: var(--live);
+}
+.fl-dial-c {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+}
+.fl-dial-t {
+	font: 500 28px/1 var(--sans);
+	letter-spacing: -0.02em;
+	color: var(--t1);
+	font-variant-numeric: tabular-nums;
+}
+.fl-dial-of {
+	font: 11px var(--sans);
+	font-variant-numeric: tabular-nums;
+	color: var(--t3);
+}
+.fl-live {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--live);
+	box-shadow: 0 0 0 3px var(--live-border);
+	animation: flPulse 1.6s var(--ease) infinite;
+}
+.fl-skel {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	width: 220px;
+	margin-top: 8px;
+	> i {
+		display: block;
+		height: 8px;
+		border-radius: 4px;
+		background: var(--fill-3);
+		animation: flPulse 1.4s var(--ease) infinite;
+		&:nth-child(2) {
+			width: 80%;
+			animation-delay: 0.15s;
+		}
+		&:nth-child(3) {
+			width: 60%;
+			animation-delay: 0.3s;
+		}
+	}
+}
+@keyframes flPulse {
+	50% {
+		opacity: 0.4;
+	}
+}
+@keyframes flIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* narrow panes drop the sheet and the facts; a picture in picture keeps the essentials */
+@container profiler (width < 760px) {
+	.fl-side,
+	.fl-side-btn,
+	.fl-facts,
+	.fl-hint {
+		display: none;
+	}
+}
+@container profiler (width < 520px) {
+	.fl-modes,
+	.fl-idle,
+	.fl-again,
+	.fl-report,
+	.fl-pid,
+	.fl-threads,
+	.fl-foot .btn {
+		display: none;
+	}
+	.fl-find {
+		width: 120px;
+	}
+}
+:host.no-side .fl-side {
+	display: none;
+}
+
+/* the phone's page header and frame readout (profiler-phone.css) */
+.fl-ph,
+.fl-ph-foot {
+	display: none;
+}

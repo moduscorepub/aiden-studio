@@ -1,0 +1,135 @@
+{
+	"about": "unknown ops and malformed op shapes are rejected op by op; the rest of the frame applies",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"frob",
+						"main"
+					],
+					[
+						5
+					],
+					"add",
+					{},
+					[],
+					[
+						null
+					],
+					[
+						"noop"
+					],
+					[
+						"add",
+						"t1",
+						"main",
+						null,
+						{
+							"id": "t1",
+							"k": "text"
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "t1",
+							"k": "text"
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 1,
+				"op": 3,
+				"msg": "unknown op frob"
+			},
+			{
+				"s": 1,
+				"op": 4,
+				"msg": "unknown op 5"
+			},
+			{
+				"s": 1,
+				"op": 5,
+				"msg": "unknown op a"
+			},
+			{
+				"s": 1,
+				"op": 6,
+				"msg": "unknown op undefined"
+			},
+			{
+				"s": 1,
+				"op": 7,
+				"msg": "unknown op undefined"
+			},
+			{
+				"s": 1,
+				"op": 8,
+				"msg": "unknown op null"
+			},
+			{
+				"s": 1,
+				"op": 9,
+				"msg": "unknown op noop"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

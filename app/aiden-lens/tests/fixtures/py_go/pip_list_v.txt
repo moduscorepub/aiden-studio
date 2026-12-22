@@ -1,0 +1,5 @@
+Package Version Location                                        Installer
+------- ------- ----------------------------------------------- ---------
+idna    3.20    /private/tmp/pyg/v/lib/python3.14/site-packages pip
+pip     26.1.2  /private/tmp/pyg/v/lib/python3.14/site-packages pip
+six     1.16.0  /private/tmp/pyg/v/lib/python3.14/site-packages pip

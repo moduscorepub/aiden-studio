@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Aiden's web client: the terminal filling the page, attached to the daemon
+     over /wire with the token the page's own address carries (?token=…).
+     `aiden web serve` serves it two ways. In development (`just aiden-web`)
+     every file comes from target/aiden-web, the wasm from pkg/ beside the
+     page. A release build embeds this page, the JS glue, the manifest and the
+     icons; it points the #wasm link at that release's wasm on
+     artifactory.rbc.com/artifactory/aiden-release and pins it with the link's integrity (sha384), so the
+     page runs no code the release did not build. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+	<title>Aiden</title>
+	<meta name="theme-color" content="#1b1b1f">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png">
+	<link id="manifest" rel="manifest" href="manifest.webmanifest">
+	<link id="wasm" rel="preload" as="fetch" crossorigin href="pkg/aiden_aiden_web_bg.wasm">
+	<style>
+		html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #1b1b1f; }
+		/* What shows of the page (the visual viewport, which the script below
+		   follows): above a phone's software keyboard, wherever the browser
+		   pans. The host places its text input and accessibility elements
+		   beside the canvas, so they move with it. */
+		#stage { position: fixed; left: 0; top: var(--vv-top, 0px); width: 100%; height: var(--vv-height, 100dvh); }
+		canvas { display: block; width: 100%; height: 100%; outline: none; }
+		#status { position: fixed; inset: 0; display: grid; place-items: center; font: 14px system-ui; color: #9a9aa2; white-space: pre-line; text-align: center; }
+		#status.error { color: #e5484d; background: rgb(27 27 31 / 0.92); }
+	</style>
+</head>
+<body>
+	<div id="stage"><canvas id="aiden" tabindex="0"></canvas></div>
+	<div id="status" role="status"></div>
+	<script type="module">
+		import { bootstrap } from "./bootstrap.js";
+
+		const wasm = document.getElementById("wasm");
+		const status = document.getElementById("status");
+		// The token the address carries, else the one the last visit with one
+		// kept: an installed app opens the manifest's start_url, which has no
+		// ?token=. The daemon keeps its token across restarts (`web-token`).
+		const TOKEN_KEY = "aiden-web-token";
+		const storage = (() => { try { return localStorage; } catch { return null; } })();
+		const preferred = (() => {
+			try { return JSON.parse(storage?.getItem("settings.json"))?.language; }
+			catch { return undefined; }
+		})();
+		const copy = await bootstrap(preferred);
+		status.textContent = copy.text("connecting");
+		if (copy.locale !== "en") {
+			const manifest = document.getElementById("manifest");
+			const url = new URL(manifest.href);
+			url.searchParams.set("language", copy.locale);
+			manifest.href = url.href;
+		}
+		const given = new URLSearchParams(location.search).get("token");
+		const token = given ?? storage?.getItem(TOKEN_KEY) ?? null;
+		const scheme = location.protocol === "https:" ? "wss" : "ws";
+		const wire = new URL(`${scheme}://${location.host}/wire`);
+		if (token) wire.searchParams.set("token", token);
+
+		// A phone's keyboard covers the page without shrinking it (iOS), and
+		// the browser pans the page to show the field being typed into: the
+		// stage keeps to the part left in sight, so Aiden lays out above the
+		// keyboard.
+		const visible = window.visualViewport;
+		if (visible) {
+			const root = document.documentElement.style;
+			const follow = () => {
+				root.setProperty("--vv-height", `${visible.height}px`);
+				root.setProperty("--vv-top", `${visible.offsetTop}px`);
+			};
+			visible.addEventListener("resize", follow);
+			visible.addEventListener("scroll", follow);
+			follow();
+		}
+
+		// Browsers give WebGPU only to secure pages (HTTPS, localhost); without
+		// it, mount would only report that it found no GPU adapter.
+		function noWebGpu() {
+			return isSecureContext
+				? copy.text("gpuDisabled")
+				: copy.text("gpuInsecure", { origin: location.origin });
+		}
+
+		try {
+			if (!navigator.gpu) throw new Error(noWebGpu());
+			const { default: init, mount } = await import("./pkg/aiden_aiden_web.js");
+			// The preload's request (same credentials and mode), reused.
+			await init({ module_or_path: fetch(wasm.href, { integrity: wasm.integrity }) });
+			const canvas = document.getElementById("aiden");
+			// Aiden panicked: the host stopped it, the canvas keeps its last
+			// frame, and only a reload starts it again.
+			canvas.addEventListener("aiden-crash", event => {
+				status.textContent = copy.text("ternStopped", { error: event.detail });
+				status.className = "error";
+				document.body.append(status);
+			});
+			window.aiden = await mount(canvas, [wire.href]);
+			// Kept only once it got in, so a mistyped token never sticks.
+			if (given) try { storage?.setItem(TOKEN_KEY, given); } catch {}
+			status.remove();
+			canvas.focus();
+		} catch (err) {
+			status.textContent = copy.text("ternFailed", { error: err.message ?? err }) +
+				(given ? "" : `\n${copy.text("openAddress")}`);
+			status.className = "error";
+			throw err;
+		}
+	</script>
+</body>
+</html>

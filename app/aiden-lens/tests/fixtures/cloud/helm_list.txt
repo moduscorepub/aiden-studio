@@ -1,0 +1,4 @@
+NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART                   APP VERSION
+ingress         ingress-nginx   3               2026-09-12 10:14:03.219811 +0000 UTC    deployed        ingress-nginx-4.11.2    1.11.2
+metrics         monitoring      7               2026-09-28 08:01:44.107362 +0000 UTC    failed          kube-prometheus-61.3.2  v0.76.1
+web             default         12              2026-09-29 17:22:10.998104 +0000 UTC    pending-upgrade web-0.4.1               2.3.0

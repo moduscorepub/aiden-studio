@@ -1,0 +1,738 @@
+//! The daemon's machine as a git host ([`Client::git_link`]): finds,
+//! repository engines, creates and avatars, kept across reconnects.
+
+use std::{collections::BTreeMap, path::PathBuf};
+
+use aiden_git::worker::{Event, Job};
+use aiden_hash::{HashMap, HashSet};
+
+use super::*;
+use crate::daemon::git::{GitReply, GitRequest};
+
+/// Why a git session's operation or find ended without an answer.
+pub(super) const GIT_LOST: &str = "lost the connection to the host";
+
+/// What a git find ([`GitLink`]'s `find`) calls with the root or why not.
+pub(super) type GitFound = Box<dyn FnOnce(Result<std::path::PathBuf, String>) + Send>;
+
+/// The git id avatar asks go under (the daemon answers each there).
+pub(super) const GIT_AVATARS_ID: u64 = 0;
+
+/// A line's avatar asks ([`GitLink`]'s `avatar`).
+#[derive(Debug, Default)]
+struct AvatarAsks {
+	/// Every `(email, github)` asked for (asked again after a reconnect
+	/// until its email's picture arrived).
+	asked:    HashSet<(String, Option<(String, String)>)>,
+	/// Emails whose picture arrived.
+	answered: HashSet<String>,
+	/// Pictures not taken yet, by email as asked.
+	arrived:  Vec<(String, aiden_git::avatars::Avatar)>,
+	/// A daemon too old to fetch them was noted in the log.
+	noted:    bool,
+}
+
+/// The "too old" text for host `host`, updating which lets the user `to`.
+fn git_too_old(host: &str, to: &str) -> String {
+	let old = crate::view::hosts::too_old(host, to);
+	format!("{}. {}", old.title, old.detail)
+}
+
+/// What a [`GitSession`] shares with the reader.
+#[derive(Debug)]
+pub(super) struct GitTrack {
+	/// The worktree root on the host.
+	root:             String,
+	/// The host's name, for "too old" answers.
+	host:             Arc<str>,
+	/// Its events, settings and jobs in flight.
+	pub(super) state: Mutex<GitTrackState>,
+}
+
+/// A [`GitTrack`]'s events, settings and jobs in flight.
+#[derive(Debug)]
+pub(super) struct GitTrackState {
+	/// Events not taken yet, with their tickets.
+	events:           VecDeque<(u64, Event)>,
+	/// Its call settings (the last `Job::Configure` since the open).
+	config:           aiden_git::GitConfig,
+	/// Commits its snapshots read (the last `Job::Snapshot`'s limit): a
+	/// reopened engine starts there, so history paged in stays.
+	limit:            usize,
+	/// The ticket of its `Job::Open` once submitted (re-sent after a
+	/// reconnect).
+	opened:           Option<u64>,
+	/// Mutations in flight by ticket.
+	ops:              HashMap<u64, aiden_git::ops::Op>,
+	/// Reads in flight by ticket (answered once their last event came),
+	/// asked again after a reconnect but snapshots and refreshes (the
+	/// reopen reads a snapshot).
+	pub(super) reads: BTreeMap<u64, Job>,
+}
+
+impl GitTrack {
+	/// The request that (re)starts its engine from `state`, once opened.
+	pub(super) fn open(&self, state: &GitTrackState) -> Option<GitRequest> {
+		let ticket = state.opened?;
+		Some(GitRequest::Open {
+			root: self.root.clone(),
+			config: state.config.clone(),
+			ticket,
+			limit: state.limit,
+		})
+	}
+
+	/// The answer to `job` when the daemon runs it not (`runs` tells whether
+	/// the daemon passes a [`Shared`] level check): staging units, stored
+	/// files and review sources are "too old" (it would drop them
+	/// unanswered), diff previews unsupported (the asker shows what it
+	/// knows, with no error).
+	fn refusal(&self, job: &Job, runs: impl Fn(fn(&Shared) -> bool) -> bool) -> Option<Event> {
+		match job {
+			Job::StageUnits { .. } if !runs(Shared::runs_git_host) => {
+				let why = git_too_old(&self.host, "use AI staging there");
+				Some(Event::StageUnits(Err(why)))
+			},
+			Job::Blob { spec } if !runs(Shared::runs_git_blob) => {
+				let why = git_too_old(&self.host, "show stored files there");
+				let blob = aiden_git::asset::Blob::Failed(why);
+				Some(Event::Blob { spec: spec.clone(), blob })
+			},
+			Job::Peek(_) if !runs(Shared::runs_git_peek) => {
+				Some(Event::Peek(aiden_git::worker::Peeked::Unsupported))
+			},
+			Job::Review(_) if !runs(Shared::runs_git_review) => {
+				let error = git_too_old(&self.host, "review branches and commits there");
+				let what = std::borrow::Cow::Borrowed("review");
+				Some(Event::Failed { what, error })
+			},
+			_ => None,
+		}
+	}
+
+	/// Fails every mutation in flight (their answers are lost).
+	fn end_ops(&self) {
+		let mut state = self.state.lock();
+		let GitTrackState { events, ops, .. } = &mut *state;
+		for (ticket, op) in ops.drain() {
+			let result = Err(GIT_LOST.to_owned());
+			events.push_back((ticket, Event::Done { op, result }));
+		}
+	}
+}
+
+impl GitTrackState {
+	/// Notes read `job` in flight under `ticket`; a newer diff, detail,
+	/// file or whole-sides read replaces the older one (the engine drops it
+	/// unanswered), and a newer refresh the older ones (the engine answers
+	/// only the newest of those queued together, and the newest reads what
+	/// an older one would).
+	fn read(&mut self, ticket: u64, job: &Job) {
+		match job {
+			Job::Diff(_) | Job::Detail { .. } | Job::File(_) | Job::WholeSides(_) | Job::Refresh => {
+				let kind = std::mem::discriminant(job);
+				self
+					.reads
+					.retain(|_, queued| std::mem::discriminant(queued) != kind);
+			},
+			Job::Snapshot { limit } => self.limit = (*limit).max(1),
+			_ => {},
+		}
+		self.reads.insert(ticket, job.clone());
+	}
+
+	/// The reads to ask again of its reopened engine, oldest first: the
+	/// reopen reads a whole snapshot at the history limit, which answers
+	/// every snapshot and refresh in flight, so those are retired.
+	fn replay(&mut self) -> Vec<(u64, Job)> {
+		self
+			.reads
+			.retain(|_, job| !matches!(job, Job::Snapshot { .. } | Job::Refresh));
+		self
+			.reads
+			.iter()
+			.map(|(&ticket, job)| (ticket, job.clone()))
+			.collect()
+	}
+}
+
+/// A window's git sessions with one daemon, across its connections: a
+/// [`GitLink::reattach`] moves it to the next one ([`Shared::subsystems`]).
+pub(super) struct GitLine {
+	/// Its connection, sessions and asks in flight (held while sending, so
+	/// none overtakes a reopen).
+	pub(super) state: Mutex<LineState>,
+	/// How many times the link dropped: git requests carry it, so a link
+	/// that queues across an outage drops the ones from before
+	/// ([`Shared::send_git`]).
+	epoch:            AtomicU64,
+	/// The next git id (sessions, finds and creates).
+	next:             AtomicU64,
+}
+
+/// A [`GitLine`]'s connection, sessions and asks in flight.
+pub(super) struct LineState {
+	/// The current connection (none: the link is down for good).
+	conn:              Weak<Shared>,
+	/// Git sessions by id.
+	pub(super) tracks: HashMap<u64, Arc<GitTrack>>,
+	/// Git finds in flight by git id: the request (asked again after a
+	/// reconnect) and who waits for it.
+	finds:             HashMap<u64, (GitRequest, GitFound)>,
+	/// Clones and inits in flight by git id (never asked again: one may
+	/// have run).
+	creates:           HashMap<u64, GitFound>,
+	/// Only the latest set of visible directories survives a reconnect or
+	/// accepts a reply. The slot holds the newest unread snapshot.
+	watch:             Option<(u64, GitRequest)>,
+	summaries:         Option<Vec<Option<aiden_vcs::WorktreeSummary>>>,
+	/// Avatars asked for and arrived.
+	avatars:           AvatarAsks,
+	/// The link is down: git requests wait for [`GitLine::reopen`].
+	down:              bool,
+}
+
+impl std::fmt::Debug for GitLine {
+	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		let state = self.state.lock();
+		f.debug_struct("GitLine")
+			.field("tracks", &state.tracks.len())
+			.field("down", &state.down)
+			.finish_non_exhaustive()
+	}
+}
+
+impl GitLine {
+	/// A line with no session, on no connection yet.
+	pub(super) fn new() -> Self {
+		Self {
+			state: Mutex::new(LineState {
+				conn:      Weak::new(),
+				tracks:    HashMap::default(),
+				finds:     HashMap::default(),
+				creates:   HashMap::default(),
+				watch:     None,
+				summaries: None,
+				avatars:   AvatarAsks::default(),
+				down:      false,
+			}),
+			epoch: AtomicU64::new(0),
+			next:  AtomicU64::new(1),
+		}
+	}
+
+	/// The next git id.
+	fn id(&self) -> u64 {
+		self.next.fetch_add(1, Ordering::Relaxed)
+	}
+
+	/// Sends git session `id` `request` on `state`'s connection in the
+	/// current epoch (the caller holds `state`, so none is sent across
+	/// [`Self::end`]).
+	fn send(&self, state: &LineState, id: u64, request: &GitRequest) {
+		let Some(shared) = state.conn.upgrade() else {
+			return;
+		};
+		match serde_json::to_string(request) {
+			Ok(json) => {
+				let epoch = self.epoch.load(Ordering::Relaxed);
+				shared.send_git(&Request::Git { id, json }, epoch);
+			},
+			Err(error) => tracing::warn!(id, %error, "cannot encode a git request"),
+		}
+	}
+
+	/// Files git session `id`'s reply ([`crate::daemon::git::GitReply`] JSON).
+	pub(super) fn reply(&self, id: u64, json: &str) {
+		match serde_json::from_str::<GitReply>(json) {
+			Ok(GitReply::Summaries(summaries)) => {
+				let mut state = self.state.lock();
+				if state
+					.watch
+					.as_ref()
+					.is_some_and(|(current, _)| *current == id)
+				{
+					state.summaries = Some(summaries);
+				}
+			},
+			Ok(GitReply::Found(found)) => {
+				let done = self.state.lock().finds.remove(&id);
+				if let Some((_, done)) = done {
+					done(found.map(std::path::PathBuf::from));
+				}
+			},
+			Ok(GitReply::Event { ticket, event }) => {
+				let track = self.state.lock().tracks.get(&id).cloned();
+				if let Some(track) = track {
+					let mut state = track.state.lock();
+					match event {
+						Event::Done { .. } => drop(state.ops.remove(&ticket)),
+						// More of the diff follows.
+						Event::DiffStream(_) => {},
+						_ => drop(state.reads.remove(&ticket)),
+					}
+					state.events.push_back((ticket, event));
+				}
+			},
+			Ok(GitReply::Created(created)) => {
+				let done = self.state.lock().creates.remove(&id);
+				if let Some(done) = done {
+					done(created.map(std::path::PathBuf::from));
+				}
+			},
+			Ok(GitReply::Avatar { email, avatar }) => {
+				let whole = u64::from(avatar.width) * u64::from(avatar.height);
+				if whole != avatar.pixels.len() as u64 {
+					tracing::warn!(id, "an avatar of the wrong size");
+					return;
+				}
+				let mut state = self.state.lock();
+				state.avatars.answered.insert(email.clone());
+				state.avatars.arrived.push((email, avatar));
+			},
+			Err(error) => tracing::warn!(id, %error, "malformed git reply"),
+		}
+	}
+
+	/// The connection dropped: git requests wait for the reopen, those
+	/// still queued on the link are dropped (a new epoch), and every
+	/// operation in flight gets a failed `Event::Done` (whether it ran is
+	/// unknown; it never runs on the next connection), as does every create.
+	/// Finds and reads are asked again after the reconnect.
+	pub(super) fn end(&self) {
+		let creates = {
+			let mut state = self.state.lock();
+			state.down = true;
+			self.epoch.fetch_add(1, Ordering::Relaxed);
+			for track in state.tracks.values() {
+				track.end_ops();
+			}
+			std::mem::take(&mut state.creates)
+		};
+		for (_, done) in creates {
+			done(Err(GIT_LOST.to_owned()));
+		}
+	}
+
+	/// The connection is gone for good: finds fail, operations too.
+	pub(super) fn lose(&self) {
+		self.end();
+		let finds = std::mem::take(&mut self.state.lock().finds);
+		for (_, (_, done)) in finds {
+			done(Err(GIT_LOST.to_owned()));
+		}
+	}
+
+	/// Whether a git request sent in `epoch` may still go out: the link has
+	/// not dropped since.
+	#[cfg(native)]
+	pub(super) fn current(&self, epoch: u64) -> bool {
+		self.epoch.load(Ordering::Relaxed) == epoch
+	}
+
+	/// Opens every git session again on `shared`, the current connection
+	/// (it reaches a daemon connection without their engines): each
+	/// re-sends its open at its history limit, then the reads still
+	/// unanswered but snapshots and refreshes (the open's snapshot answers
+	/// them); finds in flight and avatars not received yet are asked again
+	/// (staging units and stored file reads are answered "too old", diff
+	/// previews unsupported, by a daemon of an older build now). Git requests
+	/// queued on the link before it dropped are dropped there (an older
+	/// epoch) and none is queued while it
+	/// is down, so none reaches an engine before its open. A daemon that runs
+	/// no git (an older build now) gets nothing: the session drops its link.
+	pub(super) fn reopen(&self, shared: &Shared) {
+		let mut state = self.state.lock();
+		if !shared.runs_git() {
+			return;
+		}
+		for (&id, track) in &state.tracks {
+			let mut kept = track.state.lock();
+			let Some(open) = track.open(&kept) else {
+				continue;
+			};
+			self.send(&state, id, &open);
+			for (ticket, job) in kept.replay() {
+				// A daemon of an older build now may read no staging units,
+				// stored files, diff previews or review sources.
+				if let Some(refusal) = track.refusal(&job, |check| check(shared)) {
+					kept.reads.remove(&ticket);
+					kept.events.push_back((ticket, refusal));
+					continue;
+				}
+				self.send(&state, id, &GitRequest::Job { ticket, job });
+			}
+		}
+		if shared.runs_git_host() {
+			for (email, github) in &state.avatars.asked {
+				if !state.avatars.answered.contains(email) {
+					let ask = GitRequest::Avatar { email: email.clone(), github: github.clone() };
+					self.send(&state, GIT_AVATARS_ID, &ask);
+				}
+			}
+		}
+		if let Some((id, request)) = &state.watch {
+			if shared.level() >= wire::GIT_SUMMARY_LEVEL {
+				self.send(&state, *id, request);
+			} else {
+				// Reconnected to an older daemon: retire the previous host's
+				// answers.
+				state.summaries = Some(Vec::new());
+			}
+		}
+		for (&id, (request, _)) in &state.finds {
+			self.send(&state, id, request);
+		}
+		state.down = false;
+	}
+}
+
+/// A daemon's machine as a git host ([`Client::git_link`]).
+#[derive(Clone, Debug)]
+pub struct GitLink {
+	/// Sorted visible pane directories and the matching snapshot on the UI
+	/// thread.
+	dirs:      Vec<PathBuf>,
+	summaries: Vec<Option<aiden_vcs::WorktreeSummary>>,
+	/// The window's git sessions with the daemon.
+	line:      Arc<GitLine>,
+	/// The host's name, for "too old" answers.
+	host:      Arc<str>,
+	/// The daemon's omp, AI help's gateway (none below
+	/// [`wire::OMP_LEVEL`]).
+	omp:       Option<Arc<Mutex<OmpSession>>>,
+}
+
+impl GitLink {
+	/// Watches visible pane directories on their own machine, even across a
+	/// reconnect. A reply for an earlier set cannot name a new pane's branch.
+	pub fn watch(&mut self, mut dirs: Vec<PathBuf>) {
+		dirs.sort();
+		dirs.dedup();
+		if dirs == self.dirs {
+			return;
+		}
+		let request = GitRequest::Watch(
+			dirs
+				.iter()
+				.map(|dir| aiden_files::proto::path_string(dir))
+				.collect(),
+		);
+		let id = self.line.id();
+		let mut state = self.line.state.lock();
+		if !state.down
+			&& state
+				.conn
+				.upgrade()
+				.is_some_and(|s| s.level() >= wire::GIT_SUMMARY_LEVEL)
+		{
+			self.line.send(&state, id, &request);
+		}
+		state.watch = (!dirs.is_empty()).then_some((id, request));
+		state.summaries = None;
+		self.dirs = dirs;
+		self.summaries.clear();
+	}
+
+	/// Takes new summaries once per window poll.
+	pub fn poll_summaries(&mut self) -> bool {
+		let Some(summaries) = self.line.state.lock().summaries.take() else {
+			return false;
+		};
+		if summaries == self.summaries {
+			return false;
+		}
+		self.summaries = summaries;
+		true
+	}
+
+	/// Last observed checkout of a visible directory on this host.
+	pub fn summary(&self, dir: &Path) -> Option<&aiden_vcs::WorktreeSummary> {
+		let i = self
+			.dirs
+			.binary_search_by(|path| path.as_path().cmp(dir))
+			.ok()?;
+		self.summaries.get(i)?.as_ref()
+	}
+
+	/// Moves every git session (and the AI gateway's omp session) to
+	/// `client`, a new connection to the same daemon: opens, unanswered
+	/// reads, finds and avatar asks go out again; creates and operations in
+	/// flight fail (one may have run). Whether it moved: not when the
+	/// daemon reached runs no git now, or its omp sessions changed (another
+	/// build), when a new link replaces it.
+	pub fn reattach(&self, client: &Client) -> bool {
+		if !client.runs_git() || self.omp.is_some() != client.runs_omp() {
+			return false;
+		}
+		let shared = &client.shared;
+		if Arc::ptr_eq(&self.line, &shared.git_line()) {
+			return true;
+		}
+		tracing::debug!(host = %self.host, "git sessions move to the new connection");
+		self.line.end();
+		let before = std::mem::replace(&mut self.line.state.lock().conn, Arc::downgrade(shared));
+		// The connection it leaves keeps a line of its own: its late news
+		// reach nothing.
+		if let Some(before) = before.upgrade()
+			&& !Arc::ptr_eq(&before, shared)
+		{
+			before.subsystems().git = Arc::new(GitLine::new());
+		}
+		shared.subsystems().git = Arc::clone(&self.line);
+		self.line.reopen(shared);
+		if let Some(omp) = &self.omp {
+			omp.lock().reattach(client);
+		}
+		true
+	}
+
+	/// Host's omp as an AI gateway; `Err` when its daemon is too old to run
+	/// omp sessions.
+	pub fn gateway(&self) -> Result<Box<dyn aiden_git::ai::Gateway>, String> {
+		let Some(session) = &self.omp else {
+			return Err(git_too_old(&self.host, "use AI help there"));
+		};
+		Ok(Box::new(OmpGateway { session: Arc::clone(session), host: Arc::clone(&self.host) }))
+	}
+}
+
+impl aiden_git::repos::Link for GitLink {
+	fn find(&self, dir: &Path, config: &aiden_git::GitConfig, done: GitFound) {
+		let id = self.line.id();
+		let dir = aiden_files::proto::path_string(dir);
+		let request = GitRequest::Find { dir, config: config.clone() };
+		let mut state = self.line.state.lock();
+		// While the link is down the reopen asks.
+		if !state.down {
+			self.line.send(&state, id, &request);
+		}
+		state.finds.insert(id, (request, done));
+	}
+
+	fn open(
+		&self,
+		root: &Path,
+		config: aiden_git::GitConfig,
+	) -> Box<dyn aiden_git::worker::Engine> {
+		let id = self.line.id();
+		let track = Arc::new(GitTrack {
+			root:  aiden_files::proto::path_string(root),
+			host:  Arc::clone(&self.host),
+			state: Mutex::new(GitTrackState {
+				events: VecDeque::new(),
+				config,
+				limit: aiden_git::worker::DEFAULT_LIMIT,
+				opened: None,
+				ops: HashMap::default(),
+				reads: BTreeMap::new(),
+			}),
+		});
+		self.line.state.lock().tracks.insert(id, Arc::clone(&track));
+		Box::new(GitSession { id, track, next: AtomicU64::new(0), line: Arc::clone(&self.line) })
+	}
+
+	/// Below [`crate::daemon::wire::GIT_HOST_LEVEL`] answers "too old" without
+	/// sending; a create in flight when the link drops fails (it may have
+	/// run), it is never asked again.
+	fn create(
+		&self,
+		how: aiden_git::repos::Create,
+		config: &aiden_git::GitConfig,
+		done: GitFound,
+	) {
+		let mut state = self.line.state.lock();
+		if state.down {
+			drop(state);
+			done(Err(GIT_LOST.to_owned()));
+			return;
+		}
+		if !state
+			.conn
+			.upgrade()
+			.is_some_and(|shared| shared.runs_git_host())
+		{
+			drop(state);
+			done(Err(git_too_old(&self.host, "create repositories there")));
+			return;
+		}
+		let id = self.line.id();
+		let request = GitRequest::Create { how: how.into(), config: config.clone() };
+		self.line.send(&state, id, &request);
+		state.creates.insert(id, done);
+	}
+
+	/// Below [`crate::daemon::wire::GIT_HOST_LEVEL`] asks nothing (the discs
+	/// keep their initials); each `(email, github)` is asked once, again after a
+	/// reconnect until its picture arrived.
+	fn avatar(&self, email: &str, github: Option<(String, String)>) {
+		if email.trim().is_empty() {
+			return;
+		}
+		let mut state = self.line.state.lock();
+		// While the link is down the reopen asks, if the daemon fetches.
+		if !state.down
+			&& !state
+				.conn
+				.upgrade()
+				.is_some_and(|shared| shared.runs_git_host())
+		{
+			if !std::mem::replace(&mut state.avatars.noted, true) {
+				tracing::info!(host = %self.host, "the host's Aiden is too old to fetch avatars");
+			}
+			return;
+		}
+		if !state
+			.avatars
+			.asked
+			.insert((email.to_owned(), github.clone()))
+		{
+			return;
+		}
+		if !state.down {
+			let request = GitRequest::Avatar { email: email.to_owned(), github };
+			self.line.send(&state, GIT_AVATARS_ID, &request);
+		}
+	}
+
+	fn avatars(&self) -> Vec<(String, aiden_git::avatars::Avatar)> {
+		std::mem::take(&mut self.line.state.lock().avatars.arrived)
+	}
+}
+
+/// A daemon's omp as AI help's gateway ([`GitLink::gateway`]).
+pub(super) struct OmpGateway {
+	/// The omp session (moved by [`GitLink::reattach`]).
+	pub(super) session: Arc<Mutex<OmpSession>>,
+	/// The host's name, for "not found" answers.
+	pub(super) host:    Arc<str>,
+}
+
+impl aiden_git::ai::Gateway for OmpGateway {
+	fn post(&self, ticket: u64, path: &str, body: &serde_json::Value, timeout: Duration) {
+		self.session.lock().post(ticket, path, body, timeout);
+	}
+
+	fn cancel(&self, ticket: u64) {
+		self.session.lock().cancel(ticket);
+	}
+
+	fn drain(&self) -> Vec<(u64, Result<serde_json::Value, String>)> {
+		let answers = self.session.lock().drain();
+		answers
+			.into_iter()
+			.map(|(ticket, answer)| {
+				let answer = answer.map_err(|failure| match failure {
+					OmpFailure::Missing => aiden_i18n::tr!(
+						"daemon.client_git_link.omp_found_ai_help_runs_through",
+						host = aiden_i18n::Arg::display(&self.host),
+					),
+					failure => failure.to_string(),
+				});
+				(ticket, answer)
+			})
+			.collect()
+	}
+}
+
+/// A repository's engine on a daemon's machine ([`GitLink`]'s `open`).
+///
+/// Its `Job::Open` starts the engine there; later jobs go to it under
+/// tickets numbered here. A reconnect re-sends the open; a dropped
+/// connection fails every mutation in flight (`Event::Done` with an error).
+/// Dropping it ends the engine.
+#[derive(Debug)]
+pub struct GitSession {
+	/// Its id on the line.
+	id:    u64,
+	/// Its events, open and mutations in flight.
+	track: Arc<GitTrack>,
+	/// The last ticket handed out.
+	next:  AtomicU64,
+	/// The window's git sessions with the daemon.
+	line:  Arc<GitLine>,
+}
+
+impl aiden_git::worker::Engine for GitSession {
+	fn submit(&self, job: Job) -> u64 {
+		let ticket = self.next.fetch_add(1, Ordering::Relaxed) + 1;
+		// Held while sending: no request overtakes a reopen.
+		let line = self.line.state.lock();
+		let request = {
+			let mut track = self.track.state.lock();
+			match job {
+				Job::Open => {
+					track.opened = Some(ticket);
+					match self.track.open(&track) {
+						Some(open) => open,
+						None => return ticket,
+					}
+				},
+				job => {
+					// A daemon of an older build reads no staging units,
+					// stored files, diff previews or review sources (the
+					// reopen asks one reached meanwhile).
+					let runs = |check: fn(&Shared) -> bool| {
+						line.conn.upgrade().is_some_and(|shared| check(&shared))
+					};
+					if !line.down
+						&& let Some(refusal) = self.track.refusal(&job, runs)
+					{
+						track.events.push_back((ticket, refusal));
+						return ticket;
+					}
+					match &job {
+						// Its answer could never come while the link is down.
+						Job::Op(op) if line.down => {
+							let (op, result) = (op.clone(), Err(GIT_LOST.to_owned()));
+							track.events.push_back((ticket, Event::Done { op, result }));
+							return ticket;
+						},
+						Job::Op(op) => {
+							track.ops.insert(ticket, op.clone());
+						},
+						Job::Configure(config) => track.config = config.clone(),
+						read => track.read(ticket, read),
+					}
+					GitRequest::Job { ticket, job }
+				},
+			}
+		};
+		// The reopen sends the open, the configuration and the reads.
+		if !line.down {
+			self.line.send(&line, self.id, &request);
+		}
+		ticket
+	}
+
+	fn drain(&self) -> Vec<(u64, Event)> {
+		self.track.state.lock().events.drain(..).collect()
+	}
+}
+
+impl Drop for GitSession {
+	fn drop(&mut self) {
+		let mut state = self.line.state.lock();
+		state.tracks.remove(&self.id);
+		// While the link is down its engine is gone already, and the
+		// reopen no longer knows it.
+		if !state.down {
+			self.line.send(&state, self.id, &GitRequest::Close);
+		}
+	}
+}
+
+impl Client {
+	/// The daemon's machine, host `host` (its name, for "too old" answers),
+	/// as a git host: its finds and repository engines run there (a daemon
+	/// of level [`crate::daemon::wire::GIT_LEVEL`] or later), and its omp
+	/// answers AI help ([`GitLink::gateway`]).
+	pub fn git_link(&self, host: &str) -> GitLink {
+		let line = self.shared.git_line();
+		line.state.lock().conn = Arc::downgrade(&self.shared);
+		let omp = self
+			.runs_omp()
+			.then(|| Arc::new(Mutex::new(self.omp_session())));
+		GitLink { line, host: Arc::from(host), omp, dirs: Vec::new(), summaries: Vec::new() }
+	}
+}

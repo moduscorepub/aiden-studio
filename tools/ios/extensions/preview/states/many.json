@@ -1,0 +1,11 @@
+{
+	"state": "waiting",
+	"working": 12,
+	"waiting": 4,
+	"age_s": 725,
+	"text": {
+		"host": "studio",
+		"label": "codex · web",
+		"message": "Approve the plan before I start?"
+	}
+}

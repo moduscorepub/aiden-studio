@@ -1,0 +1,47 @@
+[package]
+name = "aiden-kit"
+description = "Aiden widgets: motion and reusable components built on `aiden-ui`, styled through a theme pack's tokens (icons: `aiden-icons`), and the runtime's default document chrome (`chrome`: tooltips, drawn context menus, window controls)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# Serde on the caret's settings (`caret::{CaretShape, Trail, Pulse}`) and the
+# cell's (`cell::CellAdjust`).
+serde = ["dep:serde"]
+
+[dependencies]
+aiden-hash.workspace = true
+serde = { workspace = true, optional = true }
+# Browser views: a search engine's predicted searches (`browser::predictions`).
+serde_json.workspace = true
+aiden-icons.workspace = true
+aiden-i18n.workspace = true
+aiden-math.workspace = true
+aiden-platform.workspace = true
+aiden-textbuf.workspace = true
+aiden-ui.workspace = true
+aiden-webview.workspace = true
+aiden-window.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+aiden-checkout.workspace = true
+# The chrome's headless sessions (`tests/chrome.rs`).
+aiden-harness.workspace = true
+png.workspace = true
+serde_json.workspace = true
+# The gallery's content page (`examples/gallery.rs`).
+aiden-diagram-view.workspace = true
+aiden-highlight.workspace = true
+aiden-image.workspace = true
+aiden-markdown-view.workspace = true
+aiden-theme-rbc.workspace = true
+
+[lints]
+workspace = true

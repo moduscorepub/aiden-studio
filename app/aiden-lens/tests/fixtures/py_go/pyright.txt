@@ -1,0 +1,9 @@
+WARNING: there is a new pyright version available (v1.1.409 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+
+/private/tmp/pyg/py/app.py
+  /private/tmp/pyg/py/app.py:3:12 - error: Type "int" is not assignable to return type "str"
+    "int" is not assignable to "str" (reportReturnType)
+  /private/tmp/pyg/py/app.py:5:10 - error: Type "Literal['s']" is not assignable to declared type "int"
+    "Literal['s']" is not assignable to "int" (reportAssignmentType)
+2 errors, 0 warnings, 0 informations

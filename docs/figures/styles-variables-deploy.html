@@ -1,0 +1,19 @@
+<meta name="width" content="420">
+<meta name="role" content="plugin.deploy.main">
+<style global>
+[data-surface^='plugin.deploy.'] .sf-badge {
+	border-radius: var(--r-chip);
+	background: light-dark(rgb(from var(--tc) r g b/8%), rgb(from var(--tc) r g b/14%));
+	box-shadow: inset 0 0 0 1px rgb(from var(--tc) r g b/24%);
+	padding: 0 var(--sf-cw);
+}
+[data-surface^='plugin.deploy.'] .sf-card {
+	border-radius: var(--r-card);
+	margin-bottom: calc(var(--sf-lh) / 2);
+}
+[data-surface^='plugin.deploy.'] .sf-t-accent {
+	color: var(--accent-ink);
+	font-weight: 600;
+}
+</style>
+<sf-card :head='[{"t":"Deploy "},{"t":"v1.4.2","s":"accent"}]'><sf-badge tone="success">live</sf-badge></sf-card>

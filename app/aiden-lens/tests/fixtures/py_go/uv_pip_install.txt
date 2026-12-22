@@ -1,0 +1,6 @@
+Using Python 3.14.6 environment at: /tmp/pyg/v
+Resolved 1 package in 160ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 3ms
+ - six==1.16.0
+ + six==1.17.0

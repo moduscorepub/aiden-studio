@@ -1,0 +1,61 @@
+# A hovering pen marks exactly where it would land (a solid dot in the
+# ink, neutral for the eraser) and casts a soft shadow of the instrument,
+# as if lit from above, lying the way the pen leans: upright only a small
+# contact shadow, leaning a long one (about 140 px at 60°). The pen's
+# slim pointed barrel, the highlighter's wide chisel marker, the eraser
+# end's blunt barrel. Sizes stay the same at any zoom. Run with --theme
+# both.
+size 1280 800
+seed empty
+run tool_draw
+# Upright: the dot and a soft contact shadow.
+pen hover 200 200
+wait 50
+shot hover-upright
+# Leaning right and down: the shadow lies down-right of the nib.
+pen hover 200 200 tilt 40 30
+wait 50
+shot hover-right-down
+# Leaning left, a little down: a long shadow to the left.
+pen hover 640 300 tilt -55 10
+wait 50
+shot hover-left
+# The highlighter's wide chisel marker.
+run tool_highlight
+pen hover 400 300 tilt 45 -20
+wait 50
+shot hover-highlighter
+# The eraser end's blunt barrel around its ring.
+run tool_eraser
+pen hover 400 300 tilt 35 35
+wait 50
+shot hover-eraser
+# Over ink: the dot turns the paper's color in a rim of the ink, so it
+# reads on a stroke of its own color; the shadow stays under the dot.
+run tool_draw
+pen down 200 420 pressure 0.4
+pen move 1000 440 pressure 0.6 steps 40
+pen up
+pen hover 600 432 tilt 30 40
+wait 50
+shot hover-over-ink
+# The highlighter's chisel turns with the pen over the ink, and the
+# eraser's ring keeps a halo that reads on it.
+run tool_highlight
+pen hover 500 430 tilt -40 30
+wait 50
+shot hover-highlighter-over-ink
+run tool_eraser
+pen hover 800 438 tilt 30 -30
+wait 50
+shot hover-eraser-over-ink
+run tool_draw
+# At 200% (two steps: 150%, 200%) the nib preview doubles, the shadow
+# and dot do not.
+run zoom_in
+wait 400
+run zoom_in
+wait 400
+pen hover 640 420 tilt 40 30
+wait 50
+shot hover-zoomed

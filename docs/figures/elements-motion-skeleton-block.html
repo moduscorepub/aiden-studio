@@ -1,0 +1,13 @@
+<meta name="width" content="760">
+<style>.sf-skeleton[data-variant][data-shape] .sk-b.sk-b::after { animation-delay: -1.5s; }</style>
+<sf-col gap="lg">
+<sf-row gap="lg" align="start">
+<sf-skeleton shape="block" :min='{"h":"5lines"}' :grow="1" :basis="0"></sf-skeleton>
+<sf-skeleton shape="block" variant="pulse" :min='{"h":"5lines"}' :grow="1" :basis="0"></sf-skeleton>
+<sf-skeleton shape="block" variant="wire" :min='{"h":"5lines"}' :grow="1" :basis="0"></sf-skeleton>
+</sf-row>
+<sf-row gap="md" align="center">
+<sf-skeleton shape="block" tone="accent" :max='{"w":0.3}' :grow="1" :basis="0"></sf-skeleton>
+<sf-skeleton tone="accent" :lines="3" :grow="2" :basis="0"></sf-skeleton>
+</sf-row>
+</sf-col>

@@ -1,0 +1,103 @@
+#!/bin/sh
+# Builds the app and looks at its 1280×800 window, from its first frame (0) or MS milliseconds after it:
+#   ./shot [PATH] [MS]                saves it to shot.png (or PATH), its element boxes to shot.layout.json
+#   ./shot --compare [DIR|PNG] [MS…]  diffs it against design/ (or DIR): reference.png at 0, each
+#                                     reference-<MS>ms.png at MS (only the MS given); prints per frame
+#                                     a verdict and the differing regions by element, and writes
+#                                     compare/<MS>ms.compare.png: reference | shot | Δ, zoomed
+#   ./shot --layout [MS] [SELECTOR]   prints every element's box (or SELECTOR's matches and their rules)
+# Build errors, including stylesheet diagnostics, print on stdout.
+set -e
+dir=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Compile errors go to stdout too, so hiding stderr cannot hide them.
+if ! cargo build --quiet --manifest-path "$dir/Cargo.toml" 2>"$tmp/build"; then
+	cat "$tmp/build"
+	exit 1
+fi
+cat "$tmp/build" >&2
+
+# Runs $tmp/scenario.txt headless from the first frame, writing to $1; prints the app's errors,
+# then its report without the harness's progress lines.
+run() {
+	status=0
+	STENCIL_BOOT_SETTLE_MS=0 "$dir/target/debug/app" shot "$tmp/scenario.txt" --flat --out "$1" \
+		--size 1280x800@1 >"$tmp/out" 2>"$tmp/err" || status=$?
+	cat "$tmp/err"
+	grep -v -e '^scenario  (' -e '^  shot ' -e '^  → [0-9]* shot' "$tmp/out" || true
+	return $status
+}
+
+# A whole number of milliseconds?
+is_ms() {
+	case $1 in '' | *[!0-9]*) return 1 ;; esac
+}
+
+case ${1:-} in
+--compare)
+	shift
+	target=$dir/design
+	if [ $# -gt 0 ] && ! is_ms "$1"; then
+		target=$1
+		shift
+	fi
+	case $target in /*) ;; *) target=$PWD/$target ;; esac
+	if [ -d "$target" ]; then
+		set -- "$@" -- "$target"/reference*.png
+	else
+		set -- "$@" -- "$target"
+	fi
+	only=
+	while [ "$1" != -- ]; do
+		only="$only $1"
+		shift
+	done
+	shift
+	: >"$tmp/list"
+	for png in "$@"; do
+		[ -f "$png" ] || { echo "no reference*.png at $target"; exit 1; }
+		name=$(basename "$png" .png)
+		case $name in
+		reference-*ms) ms=${name#reference-}; ms=${ms%ms} ;;
+		*) ms=${only# }; ms=${ms%% *}; ms=${ms:-0} ;;
+		esac
+		is_ms "$ms" || continue
+		if [ -n "$only" ]; then
+			case " $only " in *" $ms "*) ;; *) continue ;; esac
+		fi
+		printf '%s\t%s\n' "$ms" "$png" >>"$tmp/list"
+	done
+	sort -n "$tmp/list" >"$tmp/frames"
+	[ -s "$tmp/frames" ] || { echo "no reference frame at $target matches:$only"; exit 1; }
+	# One run walks the frames in order: the timeline runs between them and holds still for each.
+	prev=0
+	while IFS="$(printf '\t')" read -r ms png; do
+		png=$(printf '%s' "$png" | sed 's/[\\"]/\\&/g')
+		printf 'wait %s\nfreeze-anims\ncompare %sms "%s"\nthaw\n' "$((ms - prev))" "$ms" "$png"
+		prev=$ms
+	done <"$tmp/frames" >"$tmp/scenario.txt"
+	out=$dir/compare
+	[ "$PWD" = "$dir" ] && out=compare
+	rm -rf "$dir/compare"
+	run "$out"
+	;;
+--layout)
+	shift
+	ms=0
+	if [ $# -gt 0 ] && is_ms "$1"; then
+		ms=$1
+		shift
+	fi
+	printf 'wait %s\nfreeze-anims\nboxes %s\n' "$ms" "$*" >"$tmp/scenario.txt"
+	run "$tmp"
+	;;
+*)
+	out=${1:-$dir/shot.png}
+	printf 'wait %s\nfreeze-anims\nshot shot\n' "${2:-0}" >"$tmp/scenario.txt"
+	run "$tmp"
+	mv "$tmp/shot.png" "$out"
+	mv "$tmp/shot.layout.json" "${out%.png}.layout.json"
+	;;
+esac

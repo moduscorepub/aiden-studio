@@ -1,0 +1,7 @@
+[error.cannot_parse_font_for_family]
+en = "cannot parse font for family {family}: {message}"
+fr = "Impossible d’analyser la police de la famille {family} : {message}"
+
+[error.cannot_read_font]
+en = "cannot read font {path}: {source}"
+fr = "Impossible de lire la police {path} : {source}"

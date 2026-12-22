@@ -1,0 +1,16 @@
+# The zoom menu from the view pill's readout (tldraw's zoom menu), then
+# "Back to content" over the tool bar once the view shows none of the
+# shapes (zoomed far into an empty corner).
+size 1440 900
+seed demo
+wait 300
+click ".cv-zoom"
+wait 300
+shot zoom-menu
+key Escape
+pinch 1380 840 12
+wait 600
+shot back-to-content
+hover ".cv-back"
+wait 700
+shot back-to-content-hover

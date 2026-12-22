@@ -1,0 +1,1599 @@
+[build.error]
+en = "error"
+fr = "erreur"
+
+[build.failed]
+en = "{failed} failed"
+fr = "{failed} en échec"
+
+[build.failed_label]
+en = "failed"
+fr = "échec"
+
+[build.help]
+en = "help"
+fr = "aide"
+
+[build.more_raw_shows_everything]
+en = "… {hidden} more (Raw shows everything)"
+fr = "… {hidden} de plus (la vue brute affiche tout)"
+
+[build.note]
+en = "note"
+fr = "note"
+
+[build.passed]
+en = "{passed} passed"
+fr = "{passed} avec succès"
+
+[build.passed_label]
+en = "passed"
+fr = "réussi"
+
+[build.skipped]
+en = "{skipped} skipped"
+fr = "{skipped} ignorés"
+
+[build.skipped_label]
+en = "skipped"
+fr = "ignoré"
+
+[build.warning]
+en = "warning"
+fr = "avertissement"
+
+[builtins.build_diag_commands]
+en = "rustc, clang, gcc, swiftc"
+fr = "rustc, clang, gcc, swiftc"
+
+[builtins.build_diag_name]
+en = "Compiler diagnostics"
+fr = "Diagnostics du compilateur"
+
+[builtins.build_make_commands]
+en = "make, ninja, cmake --build, just"
+fr = "make, ninja, cmake --build, just"
+
+[builtins.build_make_name]
+en = "Build runners"
+fr = "Outils de compilation"
+
+[builtins.build_swift_commands]
+en = "swift build, swift test, xcodebuild"
+fr = "swift build, swift test, xcodebuild"
+
+[builtins.build_swift_name]
+en = "Swift and Xcode"
+fr = "Swift et Xcode"
+
+[builtins.cloud_json_commands]
+en = "aws, gcloud --format json, az"
+fr = "aws, gcloud --format json, az"
+
+[builtins.cloud_json_name]
+en = "Cloud CLIs"
+fr = "Outils cloud en ligne de commande"
+
+[builtins.docker_build_commands]
+en = "docker build, docker pull, docker push, docker compose up"
+fr = "docker build, docker pull, docker push, docker compose up"
+
+[builtins.docker_build_name]
+en = "Container builds"
+fr = "Construction d’images de conteneurs"
+
+[builtins.docker_logs_commands]
+en = "docker logs, kubectl logs"
+fr = "docker logs, kubectl logs"
+
+[builtins.docker_logs_name]
+en = "Container logs"
+fr = "Journaux des conteneurs"
+
+[builtins.docker_table_commands]
+en = "docker ps, docker images, docker compose ps"
+fr = "docker ps, docker images, docker compose ps"
+
+[builtins.docker_table_name]
+en = "Containers and images"
+fr = "Conteneurs et images"
+
+[builtins.docs_help_commands]
+en = "--help, -h, help"
+fr = "--help, -h, help"
+
+[builtins.docs_help_name]
+en = "Help"
+fr = "Aide"
+
+[builtins.docs_man_commands]
+en = "man"
+fr = "man"
+
+[builtins.docs_man_name]
+en = "Manual pages"
+fr = "Pages de manuel"
+
+[builtins.docs_systemd_commands]
+en = "systemctl, journalctl"
+fr = "systemctl, journalctl"
+
+[builtins.docs_systemd_name]
+en = "systemd"
+fr = "systemd"
+
+[builtins.docs_tldr_commands]
+en = "tldr"
+fr = "tldr"
+
+[builtins.docs_tldr_name]
+en = "tldr pages"
+fr = "Pages tldr"
+
+[builtins.files_du_commands]
+en = "du, dust"
+fr = "du, dust"
+
+[builtins.files_du_name]
+en = "Disk usage"
+fr = "Utilisation du disque"
+
+[builtins.files_find_commands]
+en = "find, fd"
+fr = "find, fd"
+
+[builtins.files_find_name]
+en = "Found files"
+fr = "Fichiers trouvés"
+
+[builtins.files_ls_commands]
+en = "ls, eza, lsd"
+fr = "ls, eza, lsd"
+
+[builtins.files_ls_name]
+en = "Listings"
+fr = "Listes de fichiers"
+
+[builtins.files_stat_commands]
+en = "stat, file"
+fr = "stat, file"
+
+[builtins.files_stat_name]
+en = "File details"
+fr = "Détails des fichiers"
+
+[builtins.files_tree_commands]
+en = "tree, eza --tree"
+fr = "tree, eza --tree"
+
+[builtins.files_tree_name]
+en = "Trees"
+fr = "Arborescences"
+
+[builtins.files_wc_commands]
+en = "wc"
+fr = "wc"
+
+[builtins.files_wc_name]
+en = "Counts"
+fr = "Comptages"
+
+[builtins.files_which_commands]
+en = "which, whereis, type, command -v"
+fr = "which, whereis, type, command -v"
+
+[builtins.files_which_name]
+en = "Command lookup"
+fr = "Recherche de commandes"
+
+[builtins.gh_list_commands]
+en = "gh pr list, gh issue list, gh run list, gh repo list, gh release list"
+fr = "gh pr list, gh issue list, gh run list, gh repo list, gh release list"
+
+[builtins.gh_list_name]
+en = "GitHub lists"
+fr = "Listes GitHub"
+
+[builtins.gh_view_commands]
+en = "gh pr view, gh issue view, gh pr checks, gh run view"
+fr = "gh pr view, gh issue view, gh pr checks, gh run view"
+
+[builtins.gh_view_name]
+en = "GitHub details"
+fr = "Détails GitHub"
+
+[builtins.git_blame_commands]
+en = "git blame"
+fr = "git blame"
+
+[builtins.git_blame_name]
+en = "Blame"
+fr = "Attribution des lignes"
+
+[builtins.git_branch_commands]
+en = "git branch"
+fr = "git branch"
+
+[builtins.git_branch_name]
+en = "Branches"
+fr = "Branches"
+
+[builtins.git_diff_commands]
+en = "git diff"
+fr = "git diff"
+
+[builtins.git_diff_name]
+en = "Diffs"
+fr = "Différences"
+
+[builtins.git_files_commands]
+en = "git ls-files, git ls-tree -r"
+fr = "git ls-files, git ls-tree -r"
+
+[builtins.git_files_name]
+en = "Tracked files"
+fr = "Fichiers suivis"
+
+[builtins.git_log_commands]
+en = "git log"
+fr = "git log"
+
+[builtins.git_log_name]
+en = "Log"
+fr = "Historique"
+
+[builtins.git_reflog_commands]
+en = "git reflog"
+fr = "git reflog"
+
+[builtins.git_reflog_name]
+en = "Reflog"
+fr = "Reflog"
+
+[builtins.git_remote_commands]
+en = "git remote -v"
+fr = "git remote -v"
+
+[builtins.git_remote_name]
+en = "Remotes"
+fr = "Dépôts distants"
+
+[builtins.git_shortlog_commands]
+en = "git shortlog"
+fr = "git shortlog"
+
+[builtins.git_shortlog_name]
+en = "Authors"
+fr = "Auteurs"
+
+[builtins.git_show_commands]
+en = "git show"
+fr = "git show"
+
+[builtins.git_show_name]
+en = "Commits and files"
+fr = "Commits et fichiers"
+
+[builtins.git_stash_commands]
+en = "git stash list, git stash show"
+fr = "git stash list, git stash show"
+
+[builtins.git_stash_name]
+en = "Stashes"
+fr = "Remises"
+
+[builtins.git_status_commands]
+en = "git status"
+fr = "git status"
+
+[builtins.git_status_name]
+en = "Status"
+fr = "État"
+
+[builtins.git_tag_commands]
+en = "git tag"
+fr = "git tag"
+
+[builtins.git_tag_name]
+en = "Tags"
+fr = "Étiquettes"
+
+[builtins.git_transfer_commands]
+en = "git fetch, git pull, git push, git clone"
+fr = "git fetch, git pull, git push, git clone"
+
+[builtins.git_transfer_name]
+en = "Fetch and push"
+fr = "Récupération et envoi"
+
+[builtins.go_build_commands]
+en = "go build, go vet, go install, go mod tidy"
+fr = "go build, go vet, go install, go mod tidy"
+
+[builtins.go_build_name]
+en = "Go builds"
+fr = "Compilations Go"
+
+[builtins.go_test_commands]
+en = "go test"
+fr = "go test"
+
+[builtins.go_test_name]
+en = "Go tests"
+fr = "Tests Go"
+
+[builtins.jj_diff_commands]
+en = "jj diff --git"
+fr = "jj diff --git"
+
+[builtins.jj_diff_name]
+en = "Jujutsu diffs"
+fr = "Différences Jujutsu"
+
+[builtins.jj_log_commands]
+en = "jj log"
+fr = "jj log"
+
+[builtins.jj_log_name]
+en = "Jujutsu log"
+fr = "Historique Jujutsu"
+
+[builtins.jj_status_commands]
+en = "jj status"
+fr = "jj status"
+
+[builtins.jj_status_name]
+en = "Jujutsu status"
+fr = "État Jujutsu"
+
+[builtins.js_install_commands]
+en = "npm install, bun add, pnpm update, yarn add"
+fr = "npm install, bun add, pnpm update, yarn add"
+
+[builtins.js_install_name]
+en = "Installs"
+fr = "Installations"
+
+[builtins.js_lint_commands]
+en = "eslint, oxlint, biome, prettier --check"
+fr = "eslint, oxlint, biome, prettier --check"
+
+[builtins.js_lint_name]
+en = "Lint and format checks"
+fr = "Analyse du code et vérification du formatage"
+
+[builtins.js_pkg_commands]
+en = "npm outdated, npm ls, npm why, pnpm why, bun why, npm run"
+fr = "npm outdated, npm ls, npm why, pnpm why, bun why, npm run"
+
+[builtins.js_pkg_name]
+en = "Packages and scripts"
+fr = "Paquets et scripts"
+
+[builtins.js_test_commands]
+en = "jest, vitest run, node --test, mocha, bun test"
+fr = "jest, vitest run, node --test, mocha, bun test"
+
+[builtins.js_test_name]
+en = "Tests"
+fr = "Tests"
+
+[builtins.js_tsc_commands]
+en = "tsc, vue-tsc"
+fr = "tsc, vue-tsc"
+
+[builtins.js_tsc_name]
+en = "Type errors"
+fr = "Erreurs de typage"
+
+[builtins.k8s_describe_commands]
+en = "kubectl describe, kubectl get -o yaml"
+fr = "kubectl describe, kubectl get -o yaml"
+
+[builtins.k8s_describe_name]
+en = "Kubernetes details"
+fr = "Détails Kubernetes"
+
+[builtins.k8s_get_commands]
+en = "kubectl get, kubectl top"
+fr = "kubectl get, kubectl top"
+
+[builtins.k8s_get_name]
+en = "Kubernetes resources"
+fr = "Ressources Kubernetes"
+
+[builtins.k8s_helm_commands]
+en = "helm list, helm status"
+fr = "helm list, helm status"
+
+[builtins.k8s_helm_name]
+en = "Helm releases"
+fr = "Versions déployées avec Helm"
+
+[builtins.net_dns_commands]
+en = "dig, host, nslookup"
+fr = "dig, host, nslookup"
+
+[builtins.net_dns_name]
+en = "DNS"
+fr = "DNS"
+
+[builtins.net_http_commands]
+en = "curl, wget, http, xh"
+fr = "curl, wget, http, xh"
+
+[builtins.net_http_name]
+en = "HTTP"
+fr = "HTTP"
+
+[builtins.net_ping_commands]
+en = "ping"
+fr = "ping"
+
+[builtins.net_ping_name]
+en = "Ping"
+fr = "Ping"
+
+[builtins.net_trace_commands]
+en = "traceroute, mtr --report"
+fr = "traceroute, mtr --report"
+
+[builtins.net_trace_name]
+en = "Routes"
+fr = "Routes"
+
+[builtins.py_lint_commands]
+en = "ruff check, mypy, pyright, flake8"
+fr = "ruff check, mypy, pyright, flake8"
+
+[builtins.py_lint_name]
+en = "Python checks"
+fr = "Vérifications Python"
+
+[builtins.py_pkg_commands]
+en = "pip list, pip show, pip install, uv tree, uv sync"
+fr = "pip list, pip show, pip install, uv tree, uv sync"
+
+[builtins.py_pkg_name]
+en = "Python packages"
+fr = "Paquets Python"
+
+[builtins.py_test_commands]
+en = "pytest"
+fr = "pytest"
+
+[builtins.py_test_name]
+en = "Python tests"
+fr = "Tests Python"
+
+[builtins.rust_cargo_commands]
+en = "cargo build, cargo check, cargo clippy, cargo doc, cargo run"
+fr = "cargo build, cargo check, cargo clippy, cargo doc, cargo run"
+
+[builtins.rust_cargo_name]
+en = "Cargo builds"
+fr = "Compilations Cargo"
+
+[builtins.rust_test_commands]
+en = "cargo test, cargo bench, cargo nextest run"
+fr = "cargo test, cargo bench, cargo nextest run"
+
+[builtins.rust_test_name]
+en = "Cargo tests"
+fr = "Tests Cargo"
+
+[builtins.rust_tree_commands]
+en = "cargo tree"
+fr = "cargo tree"
+
+[builtins.rust_tree_name]
+en = "Cargo dependency trees"
+fr = "Arbres de dépendances Cargo"
+
+[builtins.search_grep_commands]
+en = "rg, grep, ag, ack, git grep"
+fr = "rg, grep, ag, ack, git grep"
+
+[builtins.search_grep_name]
+en = "Matches"
+fr = "Correspondances"
+
+[builtins.sys_brew_commands]
+en = "brew list, brew outdated, brew info, brew search, brew install"
+fr = "brew list, brew outdated, brew info, brew search, brew install"
+
+[builtins.sys_brew_name]
+en = "Homebrew"
+fr = "Homebrew"
+
+[builtins.sys_cal_commands]
+en = "cal"
+fr = "cal"
+
+[builtins.sys_cal_name]
+en = "Calendar"
+fr = "Calendrier"
+
+[builtins.sys_df_commands]
+en = "df"
+fr = "df"
+
+[builtins.sys_df_name]
+en = "Disks"
+fr = "Disques"
+
+[builtins.sys_env_commands]
+en = "env, printenv, export -p"
+fr = "env, printenv, export -p"
+
+[builtins.sys_env_name]
+en = "Environment"
+fr = "Environnement"
+
+[builtins.sys_history_commands]
+en = "history, fc -l"
+fr = "history, fc -l"
+
+[builtins.sys_history_name]
+en = "Shell history"
+fr = "Historique du shell"
+
+[builtins.sys_info_commands]
+en = "uname -a, sw_vers, hostnamectl, lsb_release"
+fr = "uname -a, sw_vers, hostnamectl, lsb_release"
+
+[builtins.sys_info_name]
+en = "System info"
+fr = "Informations système"
+
+[builtins.sys_load_commands]
+en = "uptime, free, vm_stat"
+fr = "uptime, free, vm_stat"
+
+[builtins.sys_load_name]
+en = "Load and memory"
+fr = "Charge et mémoire"
+
+[builtins.sys_ps_commands]
+en = "ps, pgrep -l"
+fr = "ps, pgrep -l"
+
+[builtins.sys_ps_name]
+en = "Processes"
+fr = "Processus"
+
+[builtins.sys_sockets_commands]
+en = "lsof -i, netstat, ss"
+fr = "lsof -i, netstat, ss"
+
+[builtins.sys_sockets_name]
+en = "Sockets"
+fr = "Sockets"
+
+[builtins.tf_plan_commands]
+en = "terraform plan, terraform apply, terraform destroy"
+fr = "terraform plan, terraform apply, terraform destroy"
+
+[builtins.tf_plan_name]
+en = "Terraform plans"
+fr = "Plans Terraform"
+
+[builtins.view_diff_commands]
+en = "diff -u"
+fr = "diff -u"
+
+[builtins.view_diff_name]
+en = "Diffs"
+fr = "Différences"
+
+[builtins.view_file_commands]
+en = "cat, bat, head, tail"
+fr = "cat, bat, head, tail"
+
+[builtins.view_file_name]
+en = "File contents"
+fr = "Contenu des fichiers"
+
+[builtins.view_follow_commands]
+en = "tail -f"
+fr = "tail -f"
+
+[builtins.view_follow_name]
+en = "Followed logs"
+fr = "Journaux en direct"
+
+[builtins.view_json_commands]
+en = "jq, yq, gron"
+fr = "jq, yq, gron"
+
+[builtins.view_json_name]
+en = "JSON and YAML"
+fr = "JSON et YAML"
+
+[builtins.view_sql_commands]
+en = "sqlite3, psql, mysql, duckdb"
+fr = "sqlite3, psql, mysql, duckdb"
+
+[builtins.view_sql_name]
+en = "Query results"
+fr = "Résultats des requêtes"
+
+[builtins.view_table_commands]
+en = "column -t, csvlook"
+fr = "column -t, csvlook"
+
+[builtins.view_table_name]
+en = "Tables"
+fr = "Tableaux"
+
+[cloud.built]
+en = "Built"
+fr = "Généré"
+
+[cloud.cached_step]
+en = "cached"
+fr = "en cache"
+
+[cloud.canceled_step]
+en = "canceled"
+fr = "annulée"
+
+[cloud.changes_to_outputs]
+en = "Changes to Outputs"
+fr = "Modifications des valeurs de sortie"
+
+[cloud.digest]
+en = "Digest"
+fr = "Empreinte"
+
+[cloud.error_step]
+en = "error"
+fr = "erreur"
+
+[cloud.exit_code]
+en = "exited with code {code}"
+fr = "terminé avec le code {code}"
+
+[cloud.forces_replacement]
+en = " # forces replacement"
+fr = " # impose le remplacement"
+
+[cloud.from]
+en = "From"
+fr = "Source"
+
+[cloud.image]
+en = "Image"
+fr = "Image"
+
+[cloud.json]
+en = "JSON"
+fr = "JSON"
+
+[cloud.kind]
+en = "Kind"
+fr = "Type"
+
+[cloud.known_after_apply]
+en = "(known after apply)"
+fr = "(connu après application)"
+
+[cloud.level]
+en = "Level"
+fr = "Niveau"
+
+[cloud.logs]
+en = "Logs"
+fr = "Journaux"
+
+[cloud.message]
+en = "Message"
+fr = "Message"
+
+[cloud.name]
+en = "Name"
+fr = "Nom"
+
+[cloud.namespace]
+en = "Namespace"
+fr = "Espace de noms"
+
+[cloud.no_changes]
+en = "No changes"
+fr = "Aucune modification"
+
+[cloud.notes]
+en = "Notes"
+fr = "Notes"
+
+[cloud.null]
+en = "null"
+fr = "null"
+
+[cloud.plan]
+en = "Plan"
+fr = "Plan"
+
+[cloud.repository]
+en = "Repository"
+fr = "Dépôt"
+
+[cloud.resources]
+en = "Resources"
+fr = "Ressources"
+
+[cloud.service]
+en = "Service"
+fr = "Service"
+
+[cloud.status]
+en = "Status"
+fr = "État"
+
+[cloud.steps]
+en = " steps"
+fr = " étapes"
+
+[cloud.tagged]
+en = "Tagged"
+fr = "Étiqueté"
+
+[cloud.time]
+en = "Time"
+fr = "Heure"
+
+[cloud.unfinished_step]
+en = "unfinished"
+fr = "non terminée"
+
+[counts.crates]
+en = "{count} {count, plural, one {crate} other {crates}}"
+fr = "{count} {count, plural, one {crate} other {crates}}"
+
+[counts.errors]
+en = "{count} {count, plural, one {error} other {errors}}"
+fr = "{count} {count, plural, one {erreur} other {erreurs}}"
+
+[counts.files]
+en = "{count} {count, plural, one {file} other {files}}"
+fr = "{count} {count, plural, one {fichier} other {fichiers}}"
+
+[counts.items]
+en = "{count} {count, plural, one {item} other {items}}"
+fr = "{count} {count, plural, one {élément} other {éléments}}"
+
+[counts.keys]
+en = "{count} {count, plural, one {key} other {keys}}"
+fr = "{count} {count, plural, one {clé} other {clés}}"
+
+[counts.notes]
+en = "{count} {count, plural, one {note} other {notes}}"
+fr = "{count} {count, plural, one {note} other {notes}}"
+
+[counts.packages]
+en = "{count} {count, plural, one {package} other {packages}}"
+fr = "{count} {count, plural, one {paquet} many {paquets} other {paquets}}"
+
+[counts.paths]
+en = "{count} {count, plural, one {path} other {paths}}"
+fr = "{count} {count, plural, one {chemin} many {chemins} other {chemins}}"
+
+[counts.problems]
+en = "{count} {count, plural, one {problem} other {problems}}"
+fr = "{count} {count, plural, one {problème} many {problèmes} other {problèmes}}"
+
+[counts.warnings]
+en = "{count} {count, plural, one {warning} other {warnings}}"
+fr = "{count} {count, plural, one {avertissement} many {avertissements} other {avertissements}}"
+
+[docs.active]
+en = "Active"
+fr = "Actif"
+
+[docs.boot]
+en = "Boot"
+fr = "Démarrage"
+
+[docs.boot_id]
+en = "Boot {id}"
+fr = "Démarrage {id}"
+
+[docs.cgroup]
+en = "CGroup "
+fr = "CGroup "
+
+[docs.command]
+en = "Command"
+fr = "Commande"
+
+[docs.description]
+en = "Description"
+fr = "Description"
+
+[docs.host]
+en = "Host"
+fr = "Hôte"
+
+[docs.load]
+en = "Load"
+fr = "Chargement"
+
+[docs.message]
+en = "Message"
+fr = "Message"
+
+[docs.name]
+en = "Name"
+fr = "Nom"
+
+[docs.option]
+en = "Option"
+fr = "Option"
+
+[docs.preset]
+en = "Preset"
+fr = "Préréglage"
+
+[docs.since]
+en = "since {since}"
+fr = "depuis {since}"
+
+[docs.state]
+en = "State"
+fr = "État"
+
+[docs.sub]
+en = "Sub"
+fr = "Sous-état"
+
+[docs.time]
+en = "Time"
+fr = "Heure"
+
+[docs.unit]
+en = "Unit"
+fr = "Unité"
+
+[docs.unit_file]
+en = "Unit file"
+fr = "Fichier d’unité"
+
+[families.builds]
+en = "Builds"
+fr = "Compilations"
+
+[families.containers_and_cloud]
+en = "Containers and cloud"
+fr = "Conteneurs et cloud"
+
+[families.documentation]
+en = "Documentation"
+fr = "Documentation"
+
+[families.files]
+en = "Files"
+fr = "Fichiers"
+
+[families.git]
+en = "Git"
+fr = "Git"
+
+[families.git_history]
+en = "Git history"
+fr = "Historique Git"
+
+[families.github_and_jujutsu]
+en = "GitHub and Jujutsu"
+fr = "GitHub et Jujutsu"
+
+[families.javascript]
+en = "JavaScript"
+fr = "JavaScript"
+
+[families.network]
+en = "Network"
+fr = "Réseau"
+
+[families.python_and_go]
+en = "Python and Go"
+fr = "Python et Go"
+
+[families.search]
+en = "Search"
+fr = "Recherche"
+
+[families.system]
+en = "System"
+fr = "Système"
+
+[families.viewers]
+en = "Viewers"
+fr = "Visionneuses"
+
+[files.directories]
+en = "{count} directories"
+fr = "{count} répertoires"
+
+[files.entries]
+en = "{count} entries"
+fr = "{count} entrées"
+
+[files.file]
+en = "File"
+fr = "Fichier"
+
+[files.files]
+en = "{count} files"
+fr = "{count} fichiers"
+
+[files.git]
+en = "Git"
+fr = "Git"
+
+[files.mode]
+en = "Mode"
+fr = "Mode"
+
+[files.modified]
+en = "Modified"
+fr = "Modifié"
+
+[files.name]
+en = "Name"
+fr = "Nom"
+
+[files.owner]
+en = "Owner"
+fr = "Propriétaire"
+
+[files.shadowed]
+en = "shadowed"
+fr = "masqué"
+
+[files.size]
+en = "Size"
+fr = "Taille"
+
+[files.total]
+en = "Total "
+fr = "Total "
+
+[files.total_2]
+en = "total"
+fr = "total"
+
+[forge.author]
+en = "Author"
+fr = "Auteur"
+
+[forge.bookmarks]
+en = "Bookmarks"
+fr = "Signets"
+
+[forge.change]
+en = "Change"
+fr = "Modification"
+
+[forge.checks]
+en = "Checks"
+fr = "Vérifications"
+
+[forge.commit]
+en = "Commit"
+fr = "Commit"
+
+[forge.conflicts]
+en = "Conflicts"
+fr = "Conflits"
+
+[forge.description]
+en = "Description"
+fr = "Description"
+
+[forge.time]
+en = "Time"
+fr = "Heure"
+
+[forge.working_copy_changes]
+en = "Working copy changes"
+fr = "Modifications de la copie de travail"
+
+[git_history.action]
+en = "Action"
+fr = "Action"
+
+[git_history.age]
+en = "Age"
+fr = "Âge"
+
+[git_history.author]
+en = "Author"
+fr = "Auteur"
+
+[git_history.commit]
+en = "Commit"
+fr = "Commit"
+
+[git_history.commits]
+en = "Commits"
+fr = "Commits"
+
+[git_history.date]
+en = "Date"
+fr = "Date"
+
+[git_history.head]
+en = "HEAD"
+fr = "HEAD"
+
+[git_history.head_2]
+en = "HEAD → {branch}"
+fr = "HEAD → {branch}"
+
+[git_history.line]
+en = "Line"
+fr = "Ligne"
+
+[git_history.merge]
+en = "Merge"
+fr = "Fusion"
+
+[git_history.message]
+en = "Message"
+fr = "Message"
+
+[git_history.on]
+en = "on {branch}"
+fr = "sur {branch}"
+
+[git_history.ref]
+en = "Ref"
+fr = "Réf."
+
+[git_history.share]
+en = "Share"
+fr = "Partager"
+
+[git_history.subject]
+en = "Subject"
+fr = "Objet"
+
+[git_history.wip_on]
+en = "WIP on {branch}"
+fr = "Travail en cours sur {branch}"
+
+[git_tree.ahead]
+en = "ahead {count}"
+fr = "{count} d’avance"
+
+[git_tree.behind]
+en = "behind {count}"
+fr = "{count} de retard"
+
+[git_tree.binary_file]
+en = "Binary file"
+fr = "Fichier binaire"
+
+[git_tree.change]
+en = "Change"
+fr = "Modification"
+
+[git_tree.conflicts_section]
+en = "Conflicts"
+fr = "Conflits"
+
+[git_tree.detached]
+en = "detached"
+fr = "détaché"
+
+[git_tree.direction]
+en = "Direction"
+fr = "Direction"
+
+[git_tree.from]
+en = "From"
+fr = "Source"
+
+[git_tree.gone]
+en = " gone"
+fr = " disparue"
+
+[git_tree.ignored_section]
+en = "Ignored"
+fr = "Ignorés"
+
+[git_tree.name]
+en = "Name"
+fr = "Nom"
+
+[git_tree.nothing_to_commit_working_tree_clean]
+en = "Nothing to commit, working tree clean"
+fr = "Rien à valider, arbre de travail propre"
+
+[git_tree.reason]
+en = "Reason"
+fr = "Motif"
+
+[git_tree.staged_section]
+en = "Staged"
+fr = "Indexés"
+
+[git_tree.state]
+en = "State"
+fr = "État"
+
+[git_tree.to]
+en = "To"
+fr = "Destination"
+
+[git_tree.unstaged_section]
+en = "Unstaged"
+fr = "Non indexés"
+
+[git_tree.untracked_section]
+en = "Untracked"
+fr = "Non suivis"
+
+[git_tree.up_to_date]
+en = "up to date"
+fr = "à jour"
+
+[git_tree.upstream_gone]
+en = "upstream gone"
+fr = "branche amont disparue"
+
+[git_tree.url]
+en = "URL"
+fr = "URL"
+
+[git_tree.worktree]
+en = "worktree "
+fr = "arbre de travail "
+
+[js.added]
+en = "Added"
+fr = "Ajoutés"
+
+[js.audited]
+en = "Audited"
+fr = "Audités"
+
+[js.changed]
+en = "Changed"
+fr = "Modifiés"
+
+[js.fail]
+en = "FAIL "
+fr = "ÉCHEC "
+
+[js.failed]
+en = "{f} failed"
+fr = "{f} en échec"
+
+[js.files_to_format]
+en = "{count} {count, plural, one {file to format} other {files to format}}"
+fr = "{count} {count, plural, one {fichier à formater} other {fichiers à formater}}"
+
+[js.formatted]
+en = "Formatted"
+fr = "Formatés"
+
+[js.general]
+en = "General"
+fr = "Général"
+
+[js.no_problems]
+en = "No problems"
+fr = "Aucun problème"
+
+[js.no_vulnerabilities]
+en = "No vulnerabilities"
+fr = "Aucune vulnérabilité"
+
+[js.packages]
+en = "Packages"
+fr = "Paquets"
+
+[js.pass]
+en = "PASS "
+fr = "RÉUSSI "
+
+[js.passed]
+en = "{count} passed"
+fr = "{count} réussis"
+
+[js.removed]
+en = "Removed"
+fr = "Supprimés"
+
+[js.requires]
+en = " requires {spec}"
+fr = " nécessite {spec}"
+
+[js.root_project]
+en = "root project"
+fr = "projet racine"
+
+[js.skipped]
+en = "{k} skipped"
+fr = "{k} ignorés"
+
+[js.status]
+en = "Status"
+fr = "Statut"
+
+[js.took]
+en = "Took"
+fr = "Durée"
+
+[js.up_to_date]
+en = "up to date"
+fr = "à jour"
+
+[levels.debug]
+en = "DEBUG"
+fr = "DÉBOGAGE"
+
+[levels.error]
+en = "ERROR"
+fr = "ERREUR"
+
+[levels.info]
+en = "INFO"
+fr = "INFO"
+
+[levels.trace]
+en = "TRACE"
+fr = "TRACE"
+
+[levels.warn]
+en = "WARN"
+fr = "AVERTISSEMENT"
+
+[net.address]
+en = "Address"
+fr = "Adresse"
+
+[net.answer]
+en = "Answer"
+fr = "Réponse"
+
+[net.average_speed]
+en = "Average speed"
+fr = "Débit moyen"
+
+[net.avg]
+en = "Avg"
+fr = "Moy."
+
+[net.best]
+en = "Best"
+fr = "Meilleur"
+
+[net.connection]
+en = "Connection"
+fr = "Connexion"
+
+[net.current]
+en = "Current"
+fr = "Actuel"
+
+[net.error]
+en = "error"
+fr = "erreur"
+
+[net.from]
+en = "from "
+fr = "depuis "
+
+[net.headers]
+en = "Headers"
+fr = "En-têtes"
+
+[net.hops]
+en = " · {count} hops"
+fr = " · {count} sauts"
+
+[net.host]
+en = "Host"
+fr = "Hôte"
+
+[net.http]
+en = "HTTP/{version}"
+fr = "HTTP/{version}"
+
+[net.last]
+en = "Last"
+fr = "Dernier"
+
+[net.latency]
+en = "Latency"
+fr = "Latence"
+
+[net.loss]
+en = "Loss"
+fr = "Pertes"
+
+[net.max]
+en = "Max"
+fr = "Max."
+
+[net.min]
+en = "Min"
+fr = "Min."
+
+[net.name]
+en = "Name"
+fr = "Nom"
+
+[net.no_answer]
+en = "No answer"
+fr = "Aucune réponse"
+
+[net.of]
+en = " of "
+fr = " sur "
+
+[net.of_2]
+en = "{received} of {sent}"
+fr = "{received} sur {sent}"
+
+[net.received]
+en = "Received"
+fr = "Reçus"
+
+[net.request]
+en = "Request "
+fr = "Requête "
+
+[net.response]
+en = "Response "
+fr = "Réponse "
+
+[net.sent]
+en = "Sent"
+fr = "Envoyés"
+
+[net.server]
+en = "Server"
+fr = "Serveur"
+
+[net.stddev]
+en = "StdDev"
+fr = "Écart-type"
+
+[net.time]
+en = "Time"
+fr = "Durée"
+
+[net.timeout]
+en = "timeout"
+fr = "délai dépassé"
+
+[net.to]
+en = "to "
+fr = "vers "
+
+[net.ttl]
+en = "TTL"
+fr = "TTL"
+
+[net.type]
+en = "Type"
+fr = "Type"
+
+[net.value]
+en = "Value"
+fr = "Valeur"
+
+[net.worst]
+en = "Worst"
+fr = "Pire"
+
+[py_go.already_satisfied]
+en = "already satisfied"
+fr = "déjà satisfaite"
+
+[py_go.collecting]
+en = "collecting"
+fr = "récupération"
+
+[py_go.editable]
+en = "editable "
+fr = "modifiable "
+
+[py_go.entries]
+en = "{more} entries"
+fr = "{more} entrées"
+
+[py_go.failed]
+en = "Failed"
+fr = "Échec"
+
+[py_go.file]
+en = "File"
+fr = "Fichier"
+
+[py_go.package]
+en = "Package"
+fr = "Paquet"
+
+[py_go.passed]
+en = "Passed"
+fr = "Réussi"
+
+[py_go.reinstalled]
+en = "reinstalled"
+fr = "réinstallé"
+
+[py_go.skipped]
+en = "Skipped"
+fr = "Ignoré"
+
+[py_go.status]
+en = "Status"
+fr = "Statut"
+
+[py_go.tests]
+en = "{done}/{total} tests"
+fr = "{done}/{total} tests"
+
+[py_go.time]
+en = "Time"
+fr = "Durée"
+
+[py_go.version]
+en = "Version"
+fr = "Version"
+
+[rust.build_complete]
+en = "Build complete"
+fr = "Compilation terminée"
+
+[rust.building]
+en = "Building"
+fr = "Compilation en cours"
+
+[rust.compiled]
+en = "{count} compiled"
+fr = "{count} compilés"
+
+[rust.compiled_detail]
+en = "{separator}{count} compiled"
+fr = "{separator}{count} compilés"
+
+[rust.details]
+en = "details: `{report}`"
+fr = "détails : `{report}`"
+
+[rust.doc_tests]
+en = "Doc-tests {name}"
+fr = "Tests de documentation {name}"
+
+[rust.done]
+en = "Done"
+fr = "Terminé"
+
+[rust.failed]
+en = "Failed"
+fr = "Échec"
+
+[rust.future_rust_rejects_code]
+en = "{packages} {verb} code a future Rust will reject"
+fr = "{packages} {verb} du code qu’une future version de Rust rejettera"
+
+[rust.generated]
+en = "Generated "
+fr = "Généré "
+
+[rust.output]
+en = "Output"
+fr = "Sortie"
+
+[rust.profile]
+en = " profile"
+fr = " (profil)"
+
+[rust.running]
+en = "Running "
+fr = "Exécution de "
+
+[rust.with_more_than_one_version]
+en = "{several} with more than one version"
+fr = "{several} avec plusieurs versions"
+
+[search.match_tally]
+en = "{matches} {matches, plural, one {match} other {matches}} in {files} {files, plural, one {file} other {files}}"
+fr = "{matches} {matches, plural, one {résultat} other {résultats}} dans {files} {files, plural, one {fichier} other {fichiers}}"
+
+[search.matches]
+en = "Matches"
+fr = "Correspondances"
+
+[search.matches_2]
+en = "{count} {count, plural, one {match} other {matches}}"
+fr = "{count} {count, plural, one {résultat} other {résultats}}"
+
+[search.no_matches]
+en = "No matches"
+fr = "Aucune correspondance"
+
+[search.path]
+en = "Path"
+fr = "Chemin"
+
+[system.command]
+en = "COMMAND"
+fr = "COMMANDE"
+
+[system.formulae]
+en = "Formulae"
+fr = "Formules"
+
+[system.installed]
+en = "Installed"
+fr = "Installé"
+
+[system.latest]
+en = "Latest"
+fr = "Le plus récent"
+
+[system.local]
+en = "Local"
+fr = "Local"
+
+[system.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[system.name]
+en = "Name"
+fr = "Nom"
+
+[system.pid]
+en = "PID"
+fr = "PID"
+
+[system.process]
+en = "Process"
+fr = "Processus"
+
+[system.proto]
+en = "Proto"
+fr = "Protocole"
+
+[system.remote]
+en = "Remote"
+fr = "Distant"
+
+[system.state]
+en = "State"
+fr = "État"
+
+[system.swap]
+en = "Swap"
+fr = "Swap"
+
+[system.time]
+en = "Time"
+fr = "Heure"
+
+[system.up]
+en = "Up"
+fr = "Durée de fonctionnement"
+
+[system.users]
+en = "Users"
+fr = "Utilisateurs"
+
+[system.versions]
+en = "Versions"
+fr = "Versions"
+
+[view.empty]
+en = "empty"
+fr = "vide"
+
+[view.rows]
+en = "{count} {count, plural, one {row} other {rows}}"
+fr = "{count} {count, plural, one {ligne} other {lignes}}"

@@ -1,0 +1,113 @@
+{
+	"about": "OSC 133;A (a shell prompt) discards the live surface, transcript and all; frames after it fail silently, since the shell would read an answer as typed text",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor"
+						}
+					]
+				]
+			}
+		},
+		{
+			"bytes": "\u001b]133;A\u001b\\$ ",
+			"closes": true
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"c1",
+						{
+							"a": 1
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": null,
+		"events": [],
+		"doc": null,
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

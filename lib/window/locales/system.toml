@@ -1,0 +1,271 @@
+[command.app_phase]
+en = "a phone app becomes active, is interrupted or leaves the screen"
+fr = "une application mobile s’active, est interrompue ou quitte l’écran"
+
+[command.dialog]
+en = "answer a dialog: newest showing native dialog in a window, oldest pending dialog headless, or ID; macOS sheets and Windows COM pickers/task dialogs support live answers; other native backends report unsupported"
+fr = "répondre à une boîte de dialogue : la dernière boîte native affichée dans une fenêtre, la plus ancienne en attente en mode sans interface, ou celle désignée par son ID ; les feuilles macOS, les sélecteurs COM et les boîtes de dialogue de tâches Windows acceptent les réponses en direct ; les autres backends natifs signalent que cette fonction n’est pas prise en charge"
+
+[command.empty_line]
+en = "an empty line"
+fr = "une ligne vide"
+
+[command.global_input]
+en = "type or scroll anywhere on the system"
+fr = "saisir du texte ou faire défiler le contenu n’importe où dans le système"
+
+[command.global_shortcut]
+en = "press a registered global shortcut"
+fr = "utiliser un raccourci global enregistré"
+
+[command.haptic_reply]
+en = "answer the oldest pending haptic request (headless)"
+fr = "répondre à la plus ancienne demande de retour haptique en attente (sans interface)"
+
+[command.live_activity_answer]
+en = "press a button on a live surface"
+fr = "appuyer sur un bouton d’une activité en direct"
+
+[command.live_activity_token]
+en = "the system gives a live surface's push token (no ID: the one that starts one), or takes it away"
+fr = "le système fournit le jeton push d’une activité en direct (sans ID : le jeton de démarrage) ou le révoque"
+
+[command.notification_click]
+en = "click a posted notification"
+fr = "cliquer sur une notification publiée"
+
+[command.open_files]
+en = "the system asks the app to open files"
+fr = "le système demande à l’application d’ouvrir des fichiers"
+
+[command.open_url]
+en = "the system asks the app to open a URL"
+fr = "le système demande à l’application d’ouvrir une URL"
+
+[command.receive]
+en = "another app shares files with this one"
+fr = "une autre application partage des fichiers avec celle-ci"
+
+[command.permission]
+en = "grant or revoke a privacy permission (headless)"
+fr = "accorder ou révoquer une autorisation de confidentialité (sans interface)"
+
+[command.power]
+en = "a power or session change"
+fr = "un changement d’état de l’alimentation ou de la session"
+
+[command.push_token]
+en = "the push service answers a registration with a device token, or refuses"
+fr = "le service push répond à une demande d’inscription par un jeton d’appareil ou la refuse"
+
+[command.second_instance]
+en = "a second launch hands over its arguments"
+fr = "un second lancement transmet ses arguments"
+
+[command.share_finish]
+en = "the share UI closes (headless)"
+fr = "l’interface de partage se ferme (sans interface graphique)"
+
+[command.system]
+en = "dialogs, haptic capability and requests, notifications, shell calls, shares, Dock and window state, associations, input monitor, permissions, sounds (answered by dialog, haptic-reply, notification-click, push-token, live-activity-token, live-activity-answer, global-shortcut, global-input, permission, share-finish, …)"
+fr = "boîtes de dialogue, prise en charge et demandes de retour haptique, notifications, appels au shell, partages, état du Dock et des fenêtres, associations, surveillance des entrées, autorisations, sons (réponses via dialog, haptic-reply, notification-click, push-token, live-activity-token, live-activity-answer, global-shortcut, global-input, permission, share-finish, …)"
+
+[error.dialog_open_answers]
+en = "`dialog open PATH...` or `dialog cancel`"
+fr = "`dialog open PATH...` ou `dialog cancel`"
+
+[error.dialog_save_answers]
+en = "`dialog save PATH` or `dialog cancel`"
+fr = "`dialog save PATH` ou `dialog cancel`"
+
+[error.dialog_message_answers]
+en = "`dialog button N` or `dialog cancel`"
+fr = "`dialog button N` ou `dialog cancel`"
+
+[error.activity_answer_arity]
+en = "live-activity-answer: expected ID ASK ANSWER, got {count} argument(s)"
+fr = "live-activity-answer : ID ASK ANSWER attendu, {count} argument(s) reçu(s)"
+
+[error.activity_token_arity]
+en = "live-activity-token: expected [ID] TOKEN|none, got {count} argument(s)"
+fr = "live-activity-token : [ID] TOKEN|none attendu, {count} argument(s) reçu(s)"
+
+[error.app_phase]
+en = "app-phase: expected active|inactive|background, got {word}"
+fr = "app-phase : active|inactive|background attendu, {word} reçu"
+
+[error.dialog_answer_kind]
+en = "dialog: dialog {id} is a {kind} dialog (answer it with {answers})"
+fr = "dialog : la boîte de dialogue {id} est de type {kind} (répondez avec {answers})"
+
+[error.dialog_button_index]
+en = "dialog button: bad button index {index}"
+fr = "dialog button : indice de bouton non valide : {index}"
+
+[error.dialog_button_usage]
+en = "dialog button: expected N [checked|unchecked]"
+fr = "dialog button : N [checked|unchecked] attendu"
+
+[error.dialog_buttons]
+en = "dialog: dialog {id} has {count} button(s), got {index}"
+fr = "dialog : la boîte de dialogue {id} comporte {count} bouton(s), indice reçu : {index}"
+
+[error.dialog_cancel_usage]
+en = "dialog cancel: takes no arguments"
+fr = "dialog cancel : aucun argument accepté"
+
+[error.dialog_failed]
+en = "dialog: {error}"
+fr = "dialog : {error}"
+
+[error.dialog_id]
+en = "dialog: bad dialog id {id}"
+fr = "dialog : ID de boîte de dialogue non valide : {id}"
+
+[error.dialog_multiple]
+en = "dialog: dialog {id} picks one item, got {count}"
+fr = "dialog : la boîte de dialogue {id} n’accepte qu’un seul élément, {count} reçu(s)"
+
+[error.dialog_no_cancel]
+en = "dialog: dialog {id} has no cancel button"
+fr = "dialog : la boîte de dialogue {id} n’a pas de bouton Annuler"
+
+[error.dialog_no_checkbox]
+en = "dialog: dialog {id} has no checkbox"
+fr = "dialog : la boîte de dialogue {id} n’a pas de case à cocher"
+
+[error.dialog_not_showing]
+en = "dialog: no dialog is showing"
+fr = "dialog : aucune boîte de dialogue affichée"
+
+[error.dialog_open_usage]
+en = "dialog open: expected PATH... (`dialog cancel` picks none)"
+fr = "dialog open : PATH... attendu (`dialog cancel` ne sélectionne rien)"
+
+[error.dialog_pending_missing]
+en = "dialog: no pending dialog"
+fr = "dialog : aucune boîte de dialogue en attente"
+
+[error.dialog_pending_unknown_id]
+en = "dialog: no pending dialog {id}"
+fr = "dialog : aucune boîte de dialogue en attente avec l’ID {id}"
+
+[error.dialog_save_usage]
+en = "dialog save: expected one PATH"
+fr = "dialog save : un seul argument PATH attendu"
+
+[error.dialog_unsupported]
+en = "dialog: answering native dialogs isn't supported on this platform yet"
+fr = "dialog : les réponses aux boîtes de dialogue natives ne sont pas encore prises en charge sur cette plateforme"
+
+[error.dialog_usage]
+en = "dialog: expected [ID] open PATH... | save PATH | cancel | button N [checked|unchecked]"
+fr = "dialog : [ID] open PATH... | save PATH | cancel | button N [checked|unchecked] attendu"
+
+[error.haptic_disabled]
+en = "haptic feedback is disabled by the app"
+fr = "le retour haptique est désactivé par l’application"
+
+[error.haptic_reply_live]
+en = "haptic-reply: simulated responses are headless only; live requests use the native backend"
+fr = "haptic-reply : les réponses simulées ne sont disponibles qu’en mode sans interface ; les demandes en direct passent par le backend natif"
+
+[error.haptic_reply_missing]
+en = "haptic-reply: no pending haptic"
+fr = "haptic-reply : aucune demande de retour haptique en attente"
+
+[error.haptic_reply_unknown_id]
+en = "haptic-reply: no pending haptic {id}"
+fr = "haptic-reply : aucune demande de retour haptique en attente avec l’ID {id}"
+
+[error.haptic_reply_usage]
+en = "haptic-reply: expected [ID] submitted|unsupported or [ID] failed \"MESSAGE\""
+fr = "haptic-reply : [ID] submitted|unsupported ou [ID] failed \"MESSAGE\" attendu"
+
+[error.input_monitor_none]
+en = "global-input: no document has the input monitor on"
+fr = "global-input : aucun document n’a activé la surveillance des entrées"
+
+[error.input_monitor_off]
+en = "global-input: the input monitor is off"
+fr = "global-input : la surveillance des entrées est désactivée"
+
+[error.input_usage]
+en = "global-input: expected key | scroll DX DY"
+fr = "global-input : key | scroll DX DY attendu"
+
+[error.notification_action_missing]
+en = "notification-click: notification `{id}` has no action `{action}`"
+fr = "notification-click : la notification `{id}` ne comporte pas d’action `{action}`"
+
+[error.notification_arity]
+en = "notification-click: expected ID [ACTION], got {count} argument(s)"
+fr = "notification-click : ID [ACTION] attendu, {count} argument(s) reçu(s)"
+
+[error.notification_missing]
+en = "notification-click: no notification `{id}`"
+fr = "notification-click : aucune notification `{id}`"
+
+[error.open_files_usage]
+en = "open-files: expected PATH..."
+fr = "open-files : PATH... attendu"
+
+[error.receive_usage]
+en = "receive: expected PATH..."
+fr = "receive : PATH... attendu"
+
+[error.permission_kind]
+en = "permission: expected accessibility|input-monitoring, got {name}"
+fr = "permission : accessibility|input-monitoring attendu, {name} reçu"
+
+[error.permission_live]
+en = "permission: a window reads the system's permissions: grant them in System Settings (headless `serve` and `shot` set them)"
+fr = "permission : la fenêtre utilise les autorisations du système ; accordez-les dans Réglages Système (en mode sans interface, `serve` et `shot` les définissent)"
+
+[error.permission_usage]
+en = "permission: expected NAME on|off"
+fr = "permission : NAME on|off attendu"
+
+[error.permission_value]
+en = "permission: expected on|off, got {other}"
+fr = "permission : on|off attendu, {other} reçu"
+
+[error.power_event]
+en = "power: expected suspend|resume|display-wake|lock|unlock|low-memory, got {word}"
+fr = "power : suspend|resume|display-wake|lock|unlock|low-memory attendu, {word} reçu"
+
+[error.push_not_registered]
+en = "push-token: the document did not register for push"
+fr = "push-token : le document ne s’est pas inscrit aux notifications push"
+
+[error.push_token_arity]
+en = "push-token: expected TOKEN | fail \"REASON\", got {count} argument(s)"
+fr = "push-token : TOKEN | fail \"REASON\" attendu, {count} argument(s) reçu(s)"
+
+[error.share_finish_arity]
+en = "share-finish: expected [SERVICE|cancel], got {count} argument(s)"
+fr = "share-finish : [SERVICE|cancel] attendu, {count} argument(s) reçu(s)"
+
+[error.share_finish_live]
+en = "share-finish: a window's share UI is native: finish it on screen (headless `serve` and `shot` answer it)"
+fr = "share-finish : l’interface de partage de la fenêtre est native ; terminez le partage à l’écran (en mode sans interface, `serve` et `shot` y répondent)"
+
+[error.share_not_showing]
+en = "share-finish: no share UI is shown"
+fr = "share-finish : aucune interface de partage affichée"
+
+[error.shortcut_not_registered]
+en = "global-shortcut: `{accelerator}` is not registered"
+fr = "global-shortcut : `{accelerator}` n’est pas enregistré"
+
+[error.shortcut_syntax]
+en = "global-shortcut: {error} in {text}"
+fr = "global-shortcut : {error} dans {text}"
+
+[error.system_arity]
+en = "system: expected 0 argument(s), got {count}"
+fr = "system : aucun argument attendu, {count} reçu(s)"
+
+[error.unknown]
+en = "{head}: not a system command"
+fr = "{head} : ce n’est pas une commande système"

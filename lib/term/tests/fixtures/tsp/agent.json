@@ -1,0 +1,179 @@
+{
+	"about": "agent: live row data merged by set; the finished row drops its tool and retry",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"g",
+						"main",
+						null,
+						{
+							"id": "g",
+							"k": "agent",
+							"p": {
+								"name": "SeqAudit",
+								"agent": "task",
+								"task": "Audit the sequencer",
+								"status": "running",
+								"model": "anthropic/claude-sonnet",
+								"thinking": "thinkingLow",
+								"tool": {
+									"name": "grep",
+									"intent": "Finding callers",
+									"age": 400
+								},
+								"stats": {
+									"tools": 3,
+									"requests": 2,
+									"context": 0.19,
+									"contextLabel": "19K / 200K",
+									"cost": 0.19,
+									"age": 9300
+								},
+								"badges": [
+									{
+										"text": "background",
+										"tone": "info"
+									}
+								],
+								"depth": 0,
+								"collapsible": true,
+								"collapsed": true
+							},
+							"c": [
+								{
+									"id": "g.out",
+									"k": "md",
+									"p": {
+										"text": "Done."
+									}
+								}
+							]
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"g",
+						{
+							"status": "done",
+							"tool": null,
+							"retry": null,
+							"stats": {
+								"tools": 5,
+								"requests": 4,
+								"context": 0.31,
+								"cost": 0.42,
+								"took": 21400
+							}
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "g",
+							"k": "agent",
+							"p": {
+								"name": "SeqAudit",
+								"agent": "task",
+								"task": "Audit the sequencer",
+								"status": "done",
+								"model": "anthropic/claude-sonnet",
+								"thinking": "thinkingLow",
+								"stats": {
+									"tools": 5,
+									"requests": 4,
+									"context": 0.31,
+									"cost": 0.42,
+									"took": 21400
+								},
+								"badges": [
+									{
+										"text": "background",
+										"tone": "info"
+									}
+								],
+								"depth": 0,
+								"collapsible": true,
+								"collapsed": true
+							},
+							"c": [
+								{
+									"id": "g.out",
+									"k": "md",
+									"p": {
+										"text": "Done."
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

@@ -1,0 +1,5 @@
+# Runner labels outside GitHub's own: Namespace runner profiles (the Linux
+# `aiden-*` ones boot tools/ci/namespace/Dockerfile).
+self-hosted-runner:
+   labels:
+      - namespace-profile-*

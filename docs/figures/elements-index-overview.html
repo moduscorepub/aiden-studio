@@ -1,0 +1,19 @@
+<meta name="width" content="460">
+<sf-col gap="sm">
+<sf-card :head='[{"t":"Deploy"}]'>
+<sf-kv :items='[{"k":[{"t":"service"}],"v":[{"t":"api-gateway"}]},{"k":[{"t":"region"}],"v":[{"t":"eu-west-1"}]}]'></sf-kv>
+<sf-progress :value="0.4" :label='[{"t":"uploading"}]'></sf-progress>
+</sf-card>
+<sf-row gap="sm">
+<sf-badge text="v2.3.1" tone="accent"></sf-badge>
+<sf-icon name="success" tone="success"></sf-icon>
+<sf-kbd :keys='["cmd","K"]'></sf-kbd>
+<sf-spinner style="dots" :label='[{"t":"Waiting for CI","s":"muted"}]'></sf-spinner>
+</sf-row>
+<sf-rule :label='[{"t":"log"}]'></sf-rule>
+<sf-code lang="rust">
+fn main() {
+    println!("deployed");
+}
+</sf-code>
+</sf-col>

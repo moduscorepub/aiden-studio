@@ -1,0 +1,975 @@
+[audits.accessibility]
+en = "Accessibility"
+fr = "Accessibilité"
+
+[audits.accessible_name]
+en = "Controls do not have an accessible name"
+fr = "Des commandes n’ont pas de nom accessible"
+
+[audits.accessible_name_hint]
+en = "Give the control visible text, an aria-label, or a <label>; screen readers announce it by name."
+fr = "Ajoutez un texte visible, un attribut aria-label ou un élément <label> à la commande ; les lecteurs d’écran annonceront son nom."
+
+[audits.analyze_the_document]
+en = "Analyze the document  ⌘⏎"
+fr = "Analyser le document  ⌘⏎"
+
+[audits.best_practices]
+en = "Best practices"
+fr = "Bonnes pratiques"
+
+[audits.category_score]
+en = "{category}: {score} of 100"
+fr = "{category} : {score} sur 100"
+
+[audits.children]
+en = "{count} children"
+fr = "{count} enfants"
+
+[audits.contrast]
+en = "Text does not have enough contrast with its background"
+fr = "Le contraste entre le texte et son arrière-plan est insuffisant"
+
+[audits.contrast_hint]
+en = "Darken the text or lighten its background to reach 4.5:1 (3:1 for 24px or 18.66px bold text)."
+fr = "Assombrissez le texte ou éclaircissez son arrière-plan pour atteindre un rapport de 4.5:1 (3:1 pour un texte de 24px ou un texte gras de 18.66px)."
+
+[audits.contrast_ratio]
+en = "{ratio}:1, needs {minimum}:1"
+fr = "{ratio}:1, minimum requis : {minimum}:1"
+
+[audits.depth]
+en = "depth {depth}"
+fr = "profondeur {depth}"
+
+[audits.detached]
+en = "Detached nodes are kept alive"
+fr = "Des nœuds détachés sont conservés en mémoire"
+
+[audits.detached_counts]
+en = "{subtrees} detached subtrees, {nodes} nodes"
+fr = "{subtrees} sous-arbres détachés, {nodes} nœuds"
+
+[audits.detached_hint]
+en = "Subtrees removed from the document but never dropped hold memory: remove() them instead of detach()."
+fr = "Les sous-arbres retirés du document mais jamais libérés occupent de la mémoire : utilisez remove() plutôt que detach()."
+
+[audits.dom_deep]
+en = "The DOM is deep"
+fr = "Le DOM est trop profond"
+
+[audits.dom_deep_hint]
+en = "Nesting reaches {depth} levels (keep under {limit}): flatten wrappers that only group."
+fr = "L’imbrication atteint {depth} niveaux (restez sous {limit}) : supprimez les conteneurs qui ne servent qu’au regroupement."
+
+[audits.dom_large]
+en = "The DOM is large"
+fr = "Le DOM est trop volumineux"
+
+[audits.dom_large_hint]
+en = "{count} elements (keep under {limit}): virtualize long lists and drop hidden subtrees."
+fr = "{count} éléments (restez sous {limit}) : virtualisez les longues listes et supprimez les sous-arbres masqués."
+
+[audits.elements_count]
+en = "{count} elements"
+fr = "{count} éléments"
+
+[audits.handlers]
+en = "{count} handlers"
+fr = "{count} gestionnaires"
+
+[audits.important]
+en = "Author styles use !important"
+fr = "Les styles de l’auteur utilisent !important"
+
+[audits.important_hint]
+en = "Raise the rule's specificity or reorder sheets instead; !important blocks devtools and themes from overriding."
+fr = "Augmentez plutôt la spécificité de la règle ou réordonnez les feuilles de style ; !important empêche les outils de développement et les thèmes de la remplacer."
+
+[audits.inline_styles]
+en = "Elements use inline styles"
+fr = "Des éléments utilisent des styles en ligne"
+
+[audits.inline_styles_hint]
+en = "Move inline style into a class in the app's stylesheet so themes and states can override it."
+fr = "Déplacez le style en ligne dans une classe de la feuille de style de l’application pour que les thèmes et les états puissent le remplacer."
+
+[audits.many_children]
+en = "Elements have too many children"
+fr = "Des éléments ont trop d’enfants"
+
+[audits.many_children_hint]
+en = "Parents with over {limit} children relayout and restyle as a block: virtualize (a virtual container or content-visibility: auto) or page them."
+fr = "Au-delà de {limit} enfants, la mise en page et les styles sont recalculés en bloc : virtualisez les enfants (conteneur virtuel ou content-visibility: auto) ou répartissez-les sur plusieurs pages."
+
+[audits.many_handlers]
+en = "Elements have many event handlers"
+fr = "Des éléments ont de nombreux gestionnaires d’événements"
+
+[audits.many_handlers_hint]
+en = "Over {limit} handlers on one element: delegate to a common ancestor and dispatch on the target."
+fr = "Au-delà de {limit} gestionnaires sur un même élément, déléguez la gestion des événements à un ancêtre commun et traitez-les selon leur cible."
+
+[audits.more]
+en = "and {more} more"
+fr = "et {more} autres"
+
+[audits.no_issues_found]
+en = "No issues found."
+fr = "Aucun problème détecté."
+
+[audits.not_run_yet]
+en = "Not run yet"
+fr = "Pas encore exécuté"
+
+[audits.open_in_sources]
+en = "Open in Sources"
+fr = "Ouvrir dans Sources"
+
+[audits.passed]
+en = "{passed} of {total} audits pass"
+fr = "{passed} audits réussis sur {total}"
+
+[audits.performance]
+en = "Performance"
+fr = "Performances"
+
+[audits.reveal_in_elements]
+en = "Reveal in Elements"
+fr = "Afficher dans Éléments"
+
+[audits.run_audits]
+en = "Run audits"
+fr = "Lancer les audits"
+
+[audits.run_audits_to_check_accessibility_contrast_dom_performance_and_css_best_practices]
+en = "Run audits to check accessibility, contrast, DOM performance and CSS best practices."
+fr = "Lancez les audits pour vérifier l’accessibilité, le contraste, les performances du DOM et le respect des bonnes pratiques CSS."
+
+[audits.status]
+en = "{elements} elements · {issues, plural, one {{issues} issue} other {{issues} issues}} · run {runs}"
+fr = "{elements} éléments · {issues, plural, one {{issues} problème} other {{issues} problèmes}} · exécution {runs}"
+
+[audits.tooltip]
+en = "Icon-only controls have no tooltip"
+fr = "Les commandes à icône seule n’ont pas d’infobulle"
+
+[audits.tooltip_hint]
+en = "Add title=\"Action  ⌘K\" so pointer users can tell what the icon does."
+fr = "Ajoutez title=\"Action  ⌘K\" pour indiquer la fonction de l’icône au survol."
+
+[audits.unused_css]
+en = "Rules match no element (unused CSS)"
+fr = "Des règles ne correspondent à aucun élément (CSS inutilisé)"
+
+[audits.unused_css_hint]
+en = "Delete rules for markup the app no longer renders, or check the selector against the Elements tree."
+fr = "Supprimez les règles visant des éléments que l’application n’affiche plus ou vérifiez le sélecteur dans l’arborescence du panneau Éléments."
+
+[layers.accessible_layer]
+en = "{layer}, {width} × {height}"
+fr = "{layer}, {width} × {height}"
+
+[layers.backdrop]
+en = "Backdrop"
+fr = "Arrière-plan"
+
+[layers.blend]
+en = "Blend"
+fr = "Fusion"
+
+[layers.children]
+en = "Children"
+fr = "Enfants"
+
+[layers.clip]
+en = "Clip"
+fr = "Découpage"
+
+[layers.clip_radius]
+en = "{rect}, radius {radius}"
+fr = "{rect}, rayon {radius}"
+
+[layers.count]
+en = "{layers, plural, one {{layers} layer} other {{layers} layers}}"
+fr = "{layers, plural, one {{layers} couche} other {{layers} couches}}"
+
+[layers.depth]
+en = "Depth"
+fr = "Profondeur"
+
+[layers.empty]
+en = "No compositing layers: everything paints straight into the window."
+fr = "Aucune couche de composition : tout est rendu directement dans la fenêtre."
+
+[layers.filters]
+en = "Filters"
+fr = "Filtres"
+
+[layers.inherited]
+en = "inherited"
+fr = "hérité"
+
+[layers.layer_rects_over_the_viewport]
+en = "Layer rects over the viewport"
+fr = "Rectangles des couches superposés à la zone d’affichage"
+
+[layers.layers]
+en = "Layers"
+fr = "Couches"
+
+[layers.local_bounds]
+en = "Local bounds"
+fr = "Limites locales"
+
+[layers.mask]
+en = "Mask"
+fr = "Masque"
+
+[layers.named_reasons]
+en = "Layer {number} · {reasons}"
+fr = "Couche {number} · {reasons}"
+
+[layers.no_layer_selected]
+en = "No layer selected"
+fr = "Aucune couche sélectionnée"
+
+[layers.none]
+en = "none"
+fr = "aucun"
+
+[layers.number]
+en = "Layer {number}"
+fr = "Couche {number}"
+
+[layers.opacity]
+en = "Opacity"
+fr = "Opacité"
+
+[layers.parent]
+en = "Parent"
+fr = "Parent"
+
+[layers.raster_scale]
+en = "Raster scale"
+fr = "Échelle de rastérisation"
+
+[layers.reason_backdrop]
+en = "backdrop"
+fr = "arrière-plan"
+
+[layers.reason_blend]
+en = "blend"
+fr = "fusion"
+
+[layers.reason_clip]
+en = "clip"
+fr = "découpage"
+
+[layers.reason_filter]
+en = "filter"
+fr = "filtre"
+
+[layers.reason_group]
+en = "group"
+fr = "groupe"
+
+[layers.reason_mask]
+en = "mask"
+fr = "masque"
+
+[layers.reason_opacity]
+en = "opacity"
+fr = "opacité"
+
+[layers.reason_transform]
+en = "transform"
+fr = "transformation"
+
+[layers.rect]
+en = "{width} × {height} at {x}, {y}"
+fr = "{width} × {height} en {x}, {y}"
+
+[layers.refresh_layers]
+en = "Refresh layers"
+fr = "Actualiser les couches"
+
+[layers.select_layer]
+en = "Select a layer to see its details"
+fr = "Sélectionnez une couche pour afficher ses détails"
+
+[layers.shape]
+en = "shape"
+fr = "forme"
+
+[layers.size]
+en = "Size"
+fr = "Taille"
+
+[layers.the_window]
+en = "the window"
+fr = "la fenêtre"
+
+[layers.transform]
+en = "Transform"
+fr = "Transformation"
+
+[memory.a_snapshot_counts_the_document_s_nodes_listeners_images_and_stylesheets_finds_detached_subtrees_still_held_in_memory_and_breaks_down_what_the_renderer_holds_on_the_gpu]
+en = "A snapshot counts the document's nodes, listeners, images and stylesheets, finds detached subtrees still held in memory, and breaks down what the renderer holds on the GPU."
+fr = "Un instantané dénombre les nœuds, les écouteurs, les images et les feuilles de style du document, repère les sous-arbres détachés encore en mémoire et détaille les ressources que le moteur de rendu conserve sur le GPU."
+
+[memory.attached]
+en = "Attached"
+fr = "Rattachés"
+
+[memory.backdrops]
+en = "Backdrops"
+fr = "Arrière-plans"
+
+[memory.by_kind]
+en = "By kind"
+fr = "Par type"
+
+[memory.canvas_backdrops]
+en = "backdrops"
+fr = "arrière-plans"
+
+[memory.canvas_cache]
+en = "cache"
+fr = "cache"
+
+[memory.canvas_data]
+en = "data"
+fr = "données"
+
+[memory.canvas_details]
+en = "{canvas}, {size}, {details}"
+fr = "{canvas}, {size}, {details}"
+
+[memory.canvas_frame]
+en = "frame"
+fr = "image"
+
+[memory.canvas_memory]
+en = "{size} in {count}"
+fr = "{size} dans {count}"
+
+[memory.canvas_msaa]
+en = "msaa"
+fr = "msaa"
+
+[memory.canvas_pool]
+en = "pool"
+fr = "réserve"
+
+[memory.change_since_the_previous_snapshot]
+en = "Change since the previous snapshot"
+fr = "Variation depuis l’instantané précédent"
+
+[memory.clear_snapshots]
+en = "Clear snapshots"
+fr = "Effacer les instantanés"
+
+[memory.count]
+en = "Count"
+fr = "Nombre"
+
+[memory.counted]
+en = "Counted"
+fr = "Comptabilisé"
+
+[memory.css_source]
+en = "CSS source"
+fr = "Source CSS"
+
+[memory.detached]
+en = "Detached"
+fr = "Détachés"
+
+[memory.detached_subtrees]
+en = "Detached subtrees"
+fr = "Sous-arbres détachés"
+
+[memory.device]
+en = "Device"
+fr = "Périphérique"
+
+[memory.elements]
+en = "Elements"
+fr = "Éléments"
+
+[memory.elements_by_tag]
+en = "Elements by tag"
+fr = "Éléments par balise"
+
+[memory.frame_data]
+en = "Frame data"
+fr = "Données d’image"
+
+[memory.frame_targets]
+en = "Frame targets"
+fr = "Cibles de rendu de l’image"
+
+[memory.free_targets]
+en = "Free targets"
+fr = "Cibles disponibles"
+
+[memory.glyph_atlas]
+en = "Glyph atlas"
+fr = "Atlas de glyphes"
+
+[memory.glyphs_and_images]
+en = "Glyphs and images"
+fr = "Glyphes et images"
+
+[memory.gpu_counted]
+en = "GPU memory · {counted} counted by the renderer"
+fr = "Mémoire GPU · {counted} comptabilisés par le moteur de rendu"
+
+[memory.gpu_device]
+en = "GPU memory · {device} on the device, {counted} counted by the renderer"
+fr = "Mémoire GPU · {device} sur le périphérique, {counted} comptabilisés par le moteur de rendu"
+
+[memory.gpu_memory]
+en = "GPU memory"
+fr = "Mémoire GPU"
+
+[memory.gpu_memory_by_kind]
+en = "GPU memory by kind"
+fr = "Mémoire GPU par type"
+
+[memory.hidden]
+en = "hidden"
+fr = "masqué"
+
+[memory.hidden_canvases]
+en = "Hidden canvases"
+fr = "Canvas masqués"
+
+[memory.image_memory]
+en = "Image memory"
+fr = "Mémoire des images"
+
+[memory.images]
+en = "Images"
+fr = "Images"
+
+[memory.keyframes]
+en = "Keyframes"
+fr = "Images clés"
+
+[memory.kind_detail]
+en = "{kind} {size}"
+fr = "{kind} {size}"
+
+[memory.kind_size]
+en = "{kind}, {size}"
+fr = "{kind}, {size}"
+
+[memory.largest_canvases]
+en = "Largest canvases"
+fr = "Canvas les plus volumineux"
+
+[memory.largest_canvases_count]
+en = "Largest canvases · {shown} of {total}"
+fr = "Canvas les plus volumineux · {shown} sur {total}"
+
+[memory.layer_caches]
+en = "Layer caches"
+fr = "Caches de couches"
+
+[memory.listener_count]
+en = "{listeners} on {elements}"
+fr = "{listeners} sur {elements}"
+
+[memory.listeners]
+en = "Listeners"
+fr = "Écouteurs"
+
+[memory.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[memory.msaa]
+en = "MSAA"
+fr = "MSAA"
+
+[memory.no_detached]
+en = "None: every node is attached to the document"
+fr = "Aucun : tous les nœuds sont rattachés au document"
+
+[memory.no_element]
+en = "(no element)"
+fr = "(aucun élément)"
+
+[memory.no_snapshot_yet]
+en = "No snapshot yet"
+fr = "Aucun instantané pour l’instant"
+
+[memory.node_count]
+en = "{nodes, plural, one {{shown} node} other {{shown} nodes}}"
+fr = "{nodes, plural, one {{shown} nœud} other {{shown} nœuds}}"
+
+[memory.nodes]
+en = "Nodes"
+fr = "Nœuds"
+
+[memory.not_counted]
+en = "Not counted"
+fr = "Non comptabilisé"
+
+[memory.on_screen_canvases]
+en = "On-screen canvases"
+fr = "Canvas à l’écran"
+
+[memory.pool_targets]
+en = "Pool targets"
+fr = "Cibles de la réserve"
+
+[memory.pseudo_elements]
+en = "Pseudo-elements"
+fr = "Pseudo-éléments"
+
+[memory.root_label]
+en = "{description}, {size}"
+fr = "{description}, {size}"
+
+[memory.rules]
+en = "Rules"
+fr = "Règles"
+
+[memory.snapshot]
+en = "Snapshot {number}"
+fr = "Instantané {number}"
+
+[memory.snapshot_comparison]
+en = "Snapshot {current} · compared with snapshot {previous}"
+fr = "Instantané {current} · comparé à l’instantané {previous}"
+
+[memory.sort_by_count]
+en = "Sort by count"
+fr = "Trier par nombre"
+
+[memory.sort_by_delta]
+en = "Sort by change since the previous snapshot"
+fr = "Trier par variation depuis l’instantané précédent"
+
+[memory.sort_by_detached]
+en = "Sort by detached"
+fr = "Trier par nombre de nœuds détachés"
+
+[memory.sort_by_tag]
+en = "Sort by tag"
+fr = "Trier par balise"
+
+[memory.stylesheets]
+en = "Stylesheets"
+fr = "Feuilles de style"
+
+[memory.subtrees_capped]
+en = "Detached subtrees · {total} (largest {shown} shown)"
+fr = "Sous-arbres détachés · {total} (les {shown} plus volumineux sont affichés)"
+
+[memory.subtrees_count]
+en = "Detached subtrees · {total}"
+fr = "Sous-arbres détachés · {total}"
+
+[memory.tag]
+en = "Tag"
+fr = "Balise"
+
+[memory.take_snapshot]
+en = "Take snapshot"
+fr = "Prendre un instantané"
+
+[memory.take_snapshot_s]
+en = "Take snapshot  ⌘S"
+fr = "Prendre un instantané  ⌘S"
+
+[memory.text_nodes]
+en = "Text nodes"
+fr = "Nœuds de texte"
+
+[memory.totals]
+en = "Totals"
+fr = "Totaux"
+
+[memory.window_canvas]
+en = "Window canvas"
+fr = "Canvas de la fenêtre"
+
+[memory.windowed]
+en = "windowed"
+fr = "en mode fenêtré"
+
+[perf.33_ms]
+en = "33 ms"
+fr = "33 ms"
+
+[perf.animating]
+en = "Animating"
+fr = "Animation en cours"
+
+[perf.animation]
+en = "Animation"
+fr = "Animation"
+
+[perf.at]
+en = "At"
+fr = "À"
+
+[perf.bytes_b]
+en = "{size} B"
+fr = "{size} o"
+
+[perf.bytes_gb]
+en = "{size} GB"
+fr = "{size} Go"
+
+[perf.bytes_kb]
+en = "{size} KB"
+fr = "{size} Ko"
+
+[perf.bytes_mb]
+en = "{size} MB"
+fr = "{size} Mo"
+
+[perf.clear]
+en = "Clear"
+fr = "Effacer"
+
+[perf.clear_e]
+en = "Clear  ⇧⌘E"
+fr = "Effacer  ⇧⌘E"
+
+[perf.cpu_per_frame]
+en = "CPU per frame"
+fr = "Temps CPU par image"
+
+[perf.dom_nodes]
+en = "DOM nodes"
+fr = "Nœuds DOM"
+
+[perf.fps]
+en = " fps"
+fr = " i/s"
+
+[perf.frame_number]
+en = "#{number}"
+fr = "#{number}"
+
+[perf.frame_rate]
+en = "Frame rate"
+fr = "Fréquence d’images"
+
+[perf.frame_times_of_the_last_240_frames_stacked_by_phase]
+en = "Frame times of the last 240 frames, stacked by phase"
+fr = "Temps de rendu des 240 dernières images, avec empilement par phase"
+
+[perf.frames]
+en = "Frames"
+fr = "Images"
+
+[perf.gpu]
+en = "GPU"
+fr = "GPU"
+
+[perf.input]
+en = "Input"
+fr = "Entrées"
+
+[perf.layout]
+en = "Layout"
+fr = "Mise en page"
+
+[perf.layouts_s]
+en = "Layouts / s"
+fr = "Mises en page / s"
+
+[perf.max]
+en = "max"
+fr = "max"
+
+[perf.monitor_chart]
+en = "{metric} over the last 30 s"
+fr = "{metric} sur les 30 dernières secondes"
+
+[perf.ms_frame]
+en = " ms / frame"
+fr = " ms / image"
+
+[perf.no_trace_is_recording]
+en = "no trace is recording"
+fr = "aucun enregistrement de trace en cours"
+
+[perf.open_ui_perfetto_dev]
+en = "Open ui.perfetto.dev"
+fr = "Ouvrir ui.perfetto.dev"
+
+[perf.other]
+en = "Other"
+fr = "Autre"
+
+[perf.over_budget]
+en = " over budget"
+fr = " au-delà du temps imparti"
+
+[perf.paint]
+en = "Paint"
+fr = "Peinture"
+
+[perf.performance]
+en = "Performance"
+fr = "Performances"
+
+[perf.performance_monitor]
+en = "Performance monitor"
+fr = "Moniteur de performances"
+
+[perf.phase]
+en = "Phase"
+fr = "Phase"
+
+[perf.phases]
+en = "Phases"
+fr = "Phases"
+
+[perf.reason_animation]
+en = "animation"
+fr = "animation"
+
+[perf.reason_input]
+en = "input"
+fr = "saisie"
+
+[perf.reason_other]
+en = "other"
+fr = "autre"
+
+[perf.reason_tick]
+en = "tick"
+fr = "cycle"
+
+[perf.reason_wake]
+en = "wake"
+fr = "réveil"
+
+[perf.record]
+en = "Record"
+fr = "Enregistrer"
+
+[perf.record_a_perfetto_trace_of_every_thread_of_the_process]
+en = "Record a Perfetto trace of every thread of the process"
+fr = "Enregistrer une trace Perfetto de tous les threads du processus"
+
+[perf.record_e]
+en = "Record  ⌘E"
+fr = "Enregistrer  ⌘E"
+
+[perf.recorded_frames]
+en = "Recorded frames"
+fr = "Images enregistrées"
+
+[perf.recording]
+en = "Recording · {frames} frames"
+fr = "Enregistrement en cours · {frames} images"
+
+[perf.recording_summary]
+en = "Recording summary"
+fr = "Résumé de l’enregistrement"
+
+[perf.render]
+en = "Render"
+fr = "Rendu"
+
+[perf.restyled_laid_out]
+en = "Restyled / laid out"
+fr = "Styles recalculés / mises en page"
+
+[perf.restyled_laid_out_values]
+en = "{restyled} / {laid_out}"
+fr = "{restyled} / {laid_out}"
+
+[perf.restyles_s]
+en = "Restyles / s"
+fr = "Recalculs de style / s"
+
+[perf.reveal_trace]
+en = "Reveal trace"
+fr = "Afficher la trace"
+
+[perf.saved_size]
+en = "{size} · {events} events"
+fr = "{size} · {events} événements"
+
+[perf.slowest_frames]
+en = "Slowest frames"
+fr = "Images les plus lentes"
+
+[perf.start_trace]
+en = "Start trace"
+fr = "Démarrer la trace"
+
+[perf.stop_trace]
+en = "Stop trace"
+fr = "Arrêter la trace"
+
+[perf.style]
+en = "Style"
+fr = "Style"
+
+[perf.summary]
+en = "{frames} frames · {seconds} s · {fps} fps · {dropped} over budget · {restyled} restyled · {laid_out} laid out"
+fr = "{frames} images · {seconds} s · {fps} i/s · {dropped} hors délai · {restyled} recalculs de style · {laid_out} mises en page"
+
+[perf.summary_truncated]
+en = "{frames} frames · {seconds} s · {fps} fps · {dropped} over budget · {restyled} restyled · {laid_out} laid out · stopped keeping frames at the cap"
+fr = "{frames} images · {seconds} s · {fps} i/s · {dropped} hors délai · {restyled} recalculs de style · {laid_out} mises en page · limite d’images conservées atteinte"
+
+[perf.the_trace_was_not_finished]
+en = "the trace was not finished"
+fr = "la trace n’a pas été terminée"
+
+[perf.tick]
+en = "Tick"
+fr = "Cycle"
+
+[perf.total]
+en = "Total"
+fr = "Total"
+
+[perf.value_fps]
+en = "{value} fps"
+fr = "{value} i/s"
+
+[perf.value_ms]
+en = "{value} ms"
+fr = "{value} ms"
+
+[perf.value_seconds]
+en = "{value} s"
+fr = "{value} s"
+
+[perf.wake]
+en = "Wake"
+fr = "Réveil"
+
+[perf.why]
+en = "Why"
+fr = "Motif"
+
+[perf.why_frames_ran]
+en = "Why frames ran"
+fr = "Motifs de génération des images"
+
+[perf.worst_frame]
+en = "Frame {number} at {seconds} s: {duration} ms ({reason})"
+fr = "Image {number} à {seconds} s : {duration} ms ({reason})"
+
+[rendering.choice_dark]
+en = "dark"
+fr = "sombre"
+
+[rendering.choice_focused]
+en = "focused"
+fr = "avec le focus"
+
+[rendering.choice_light]
+en = "light"
+fr = "clair"
+
+[rendering.choice_more]
+en = "more"
+fr = "plus"
+
+[rendering.choice_no_preference]
+en = "no-preference"
+fr = "sans préférence"
+
+[rendering.choice_off]
+en = "off"
+fr = "désactivé"
+
+[rendering.choice_on]
+en = "on"
+fr = "activé"
+
+[rendering.choice_reduce]
+en = "reduce"
+fr = "réduire"
+
+[rendering.choice_unfocused]
+en = "unfocused"
+fr = "sans focus"
+
+[rendering.differentiate_without_color]
+en = "Differentiate without color"
+fr = "Différencier sans couleur"
+
+[rendering.emulate]
+en = "Emulate {feature}"
+fr = "Émuler {feature}"
+
+[rendering.emulate_media_features]
+en = "Emulate media features"
+fr = "Émuler les caractéristiques des médias"
+
+[rendering.emulation]
+en = "Emulation"
+fr = "Émulation"
+
+[rendering.flashes_blue_over_boxes_whose_layout_ran_again]
+en = "Flashes blue over boxes whose layout ran again."
+fr = "Fait clignoter en bleu les boîtes dont la mise en page a été recalculée."
+
+[rendering.focused_page]
+en = "Focused page"
+fr = "Page ayant le focus"
+
+[rendering.follow_the_system_again]
+en = "Follow the system again"
+fr = "Suivre à nouveau les paramètres du système"
+
+[rendering.frame_rendering_stats]
+en = "Frame rendering stats"
+fr = "Statistiques de rendu des images"
+
+[rendering.frame_stats]
+en = " {fps} fps · {duration} ms / frame"
+fr = " {fps} i/s · {duration} ms / image"
+
+[rendering.layer_borders]
+en = "Layer borders"
+fr = "Contours des calques"
+
+[rendering.layout_flashing]
+en = "Layout flashing"
+fr = "Clignotement des zones de mise en page"
+
+[rendering.no_emulation]
+en = "No emulation"
+fr = "Aucune émulation"
+
+[rendering.outlines_every_compositing_layer_in_orange]
+en = "Outlines every compositing layer in orange."
+fr = "Trace en orange le contour de chaque calque de composition."
+
+[rendering.overlays]
+en = "Overlays"
+fr = "Superpositions"
+
+[rendering.paint_flashing]
+en = "Paint flashing"
+fr = "Clignotement des zones repeintes"
+
+[rendering.paint_flashing_description]
+en = "Flashes green over elements that were restyled or laid out again. Elements whose ancestors changed alone stay dark."
+fr = "Fait clignoter en vert les éléments dont le style ou la mise en page a été recalculé. Les éléments dont seuls les ancêtres ont changé restent sombres."
+
+[rendering.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[rendering.shows_the_frame_rate_and_frame_time_in_the_top_right_corner_of_the_window]
+en = "Shows the frame rate and frame time in the top-right corner of the window."
+fr = "Affiche la fréquence d’images et la durée par image dans le coin supérieur droit de la fenêtre."

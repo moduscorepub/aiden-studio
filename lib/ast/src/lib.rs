@@ -1,0 +1,453 @@
+//! Tree-sitter structural engine for Aiden editors.
+//!
+//! Provides:
+//! - Linked core grammars (Rust, TypeScript/TSX, JavaScript, Python, Go, C,
+//!   C++, CSS, HTML, JSON, TOML, YAML, Bash, Markdown, Java, Diff, Regex).
+//! - On-demand WebAssembly grammar downloading and loading targeting
+//!   `rbc/aiden-grammars` (on desktop targets; cleanly stubbed on
+//!   `wasm32`).
+//! - Background incremental parsing via [`TreeTracker`] backed by
+//!   [`aiden_textbuf::Rope`] and [`aiden_textbuf::ChangeSet`].
+//! - Structural queries: AST folding ([`folds`]), smart selection expansion
+//!   ([`expand_selection`]), hierarchical symbol outlines ([`outline`]),
+//!   enclosing scope stacks for Sticky Scroll & Symbol Breadcrumbs
+//!   ([`enclosing_scopes`]), and gutter runnable detection ([`runnables`]).
+
+pub mod expand;
+pub mod fold;
+pub mod grammar;
+pub mod language;
+pub mod outline;
+#[cfg(native)]
+pub mod parsers;
+pub mod runnables;
+pub mod scopes;
+pub mod text;
+pub mod tracker;
+pub mod wasm_grammars;
+
+#[cfg(native)]
+pub use self::{
+	expand::{expand_chain, expand_selection},
+	fold::folds,
+	grammar::{
+		GrammarSource, clear_download_backoff, decompress_and_verify, download_grammar,
+		download_grammar_async, parse, parse_rope, verify_wasm_bytes,
+	},
+	outline::outline,
+	runnables::runnables,
+	scopes::enclosing_scopes,
+	tracker::{ParsedTree, changeset_to_input_edits},
+};
+pub use self::{
+	fold::{FoldKind, FoldRange},
+	grammar::{DEFAULT_GRAMMARS_URL, GrammarError, WasmGrammar, grammar_dir, set_grammar_dir},
+	language::Lang,
+	outline::{OutlineSymbol, SymbolKind, flatten},
+	runnables::{Runnable, RunnableKind},
+	scopes::ScopeHeader,
+	text::SourceText,
+	tracker::TreeTracker,
+};
+
+/// Parses `source` synchronously as `lang` (for one-off queries and tests).
+#[cfg(native)]
+pub fn parse_str(lang: Lang, source: &str) -> Result<Option<tree_sitter::Tree>, GrammarError> {
+	let language = lang.grammar().load()?;
+	grammar::parse(&language, source, None)
+}
+
+#[cfg(all(test, native))]
+mod tests {
+	use std::{path::Path, time::Duration};
+
+	use aiden_textbuf::{ChangeSet, Rope};
+	use aiden_thread::Wake;
+
+	use super::*;
+
+	#[test]
+	fn language_inference_covers_core_and_special_filenames() {
+		assert_eq!(Lang::from_path(Path::new("src/main.rs")), Some(Lang::Rust));
+		assert_eq!(Lang::from_path(Path::new("app.tsx")), Some(Lang::Tsx));
+		assert_eq!(Lang::from_path(Path::new("index.ts")), Some(Lang::TypeScript));
+		assert_eq!(Lang::from_path(Path::new("script.py")), Some(Lang::Python));
+		assert_eq!(Lang::from_path(Path::new("server.go")), Some(Lang::Go));
+		assert_eq!(Lang::from_path(Path::new("config.json")), Some(Lang::Json));
+		assert_eq!(Lang::from_path(Path::new("Makefile")), Some(Lang::Make));
+		assert_eq!(Lang::from_path(Path::new("Justfile")), Some(Lang::Just));
+		assert_eq!(Lang::from_path(Path::new("Dockerfile.dev")), Some(Lang::Dockerfile));
+		assert_eq!(Lang::from_path(Path::new(".zshrc")), Some(Lang::Bash));
+		assert_eq!(Lang::from_path(Path::new("kernel.C")), Some(Lang::Cpp));
+		for cpp_mod in ["mod.cppm", "mod.ixx", "mod.mxx", "mod.ccm", "mod.cxxm"] {
+			assert_eq!(Lang::from_path(Path::new(cpp_mod)), Some(Lang::Cpp), "{cpp_mod}");
+		}
+		assert_eq!(Lang::from_alias("ts"), Some(Lang::TypeScript));
+		assert_eq!(Lang::from_alias("golang"), Some(Lang::Go));
+		assert!(Lang::Rust.is_builtin());
+		assert!(!Lang::Zig.is_builtin());
+		assert!(Lang::Zig.wasm_grammar().is_some());
+	}
+
+	#[test]
+	fn incremental_tracker_reparses_after_edits() {
+		let src = "fn alpha() {\n    let x = 1;\n}\n";
+		let mut rope = Rope::from(src);
+		let mut tracker = TreeTracker::start(
+			Some(Lang::Rust),
+			Some("test.rs".to_owned()),
+			0,
+			rope.snapshot(),
+			Wake::Noop,
+		);
+		assert!(tracker.wait_for(0, Duration::from_secs(5)));
+		let outline0 = tracker.outline(0, &rope).expect("outline v0");
+		assert_eq!(outline0.len(), 1);
+		assert_eq!(outline0[0].name, "alpha");
+
+		// Apply an edit adding a second function.
+		let before = rope.snapshot();
+		let insert_at = rope.len();
+		let added = "\npub fn beta() {\n    let y = 2;\n}\n";
+		let changes = ChangeSet::insert(before.len(), insert_at, added);
+		changes.apply(&mut rope);
+		tracker.edit(1, &before, &rope, &changes);
+
+		assert!(tracker.wait_for(1, Duration::from_secs(5)));
+		let outline1 = tracker.outline(1, &rope).expect("outline v1");
+		let names: Vec<&str> = outline1.iter().map(|s| s.name.as_str()).collect();
+		assert_eq!(names, ["alpha", "beta"]);
+		assert!(!tracker.tree_at(1).unwrap().tree.root_node().has_error());
+
+		// Apply an in-place edit renaming `alpha` -> `gamma` inside the existing
+		// text.
+		let before2 = rope.snapshot();
+		let start = src.find("alpha").unwrap();
+		let changes2 = ChangeSet::replace(before2.len(), start..start + 5, "gamma");
+		changes2.apply(&mut rope);
+		tracker.edit(2, &before2, &rope, &changes2);
+
+		assert!(tracker.wait_for(2, Duration::from_secs(5)));
+		let outline2 = tracker.outline(2, &rope).expect("outline v2");
+		let names2: Vec<&str> = outline2.iter().map(|s| s.name.as_str()).collect();
+		assert_eq!(names2, ["gamma", "beta"]);
+	}
+
+	#[test]
+	fn ast_folds_work_across_rust_ts_python_go_and_json() {
+		// Rust: imports, struct, impl, fn, block comment.
+		let rust_src = "\
+use std::fmt;
+use std::io;
+
+/*
+ * doc block
+ */
+pub struct Foo {
+    pub x: i32,
+}
+
+impl Foo {
+    pub fn bar(&self) -> i32 {
+        match self.x {
+            0 => 1,
+            _ => self.x,
+        }
+    }
+}
+";
+		let tree = parse_str(Lang::Rust, rust_src).unwrap().unwrap();
+		let rs_folds = folds(&tree, &rust_src);
+		let rs_pairs: Vec<(usize, usize, FoldKind)> = rs_folds
+			.iter()
+			.map(|f| (f.start_line, f.end_line, f.kind))
+			.collect();
+		assert!(rs_pairs.contains(&(0, 1, FoldKind::Imports)), "imports fold: {rs_pairs:?}");
+		assert!(rs_pairs.contains(&(3, 5, FoldKind::Comment)), "comment fold: {rs_pairs:?}");
+		assert!(rs_pairs.contains(&(6, 8, FoldKind::Code)), "struct fold: {rs_pairs:?}");
+		assert!(rs_pairs.contains(&(10, 17, FoldKind::Code)), "impl fold: {rs_pairs:?}");
+		assert!(rs_pairs.contains(&(11, 16, FoldKind::Code)), "fn fold: {rs_pairs:?}");
+		assert!(rs_pairs.contains(&(12, 15, FoldKind::Code)), "match fold: {rs_pairs:?}");
+
+		// TypeScript: class + method + arrow.
+		let ts_src = "\
+export class Service {
+    fetch() {
+        return {
+            ok: true,
+        };
+    }
+}
+";
+		let tree = parse_str(Lang::TypeScript, ts_src).unwrap().unwrap();
+		let ts_folds = folds(&tree, &ts_src);
+		assert!(
+			ts_folds
+				.iter()
+				.any(|f| f.start_line == 0 && f.end_line == 6)
+		);
+		assert!(
+			ts_folds
+				.iter()
+				.any(|f| f.start_line == 1 && f.end_line == 5)
+		);
+
+		// Python: class + def.
+		let py_src = "\
+class Runner:
+    def run(self):
+        x = 1
+        return x
+";
+		let tree = parse_str(Lang::Python, py_src).unwrap().unwrap();
+		let py_folds = folds(&tree, &py_src);
+		assert!(
+			py_folds
+				.iter()
+				.any(|f| f.start_line == 0 && f.end_line == 3)
+		);
+		assert!(
+			py_folds
+				.iter()
+				.any(|f| f.start_line == 1 && f.end_line == 3)
+		);
+
+		// Go: func + struct.
+		let go_src = "\
+package main
+
+type Point struct {
+\tX int
+\tY int
+}
+
+func main() {
+\tp := Point{1, 2}
+\t_ = p
+}
+";
+		let tree = parse_str(Lang::Go, go_src).unwrap().unwrap();
+		let go_folds = folds(&tree, &go_src);
+		assert!(
+			go_folds
+				.iter()
+				.any(|f| f.start_line == 2 && f.end_line == 5)
+		);
+		assert!(
+			go_folds
+				.iter()
+				.any(|f| f.start_line == 7 && f.end_line == 10)
+		);
+
+		// JSON: nested objects & arrays.
+		let json_src = "{\n  \"a\": {\n    \"b\": [\n      1,\n      2\n    ]\n  }\n}\n";
+		let tree = parse_str(Lang::Json, json_src).unwrap().unwrap();
+		let json_folds = folds(&tree, &json_src);
+		assert!(
+			json_folds
+				.iter()
+				.any(|f| f.start_line == 0 && f.end_line == 7)
+		);
+		assert!(
+			json_folds
+				.iter()
+				.any(|f| f.start_line == 1 && f.end_line == 6)
+		);
+		assert!(
+			json_folds
+				.iter()
+				.any(|f| f.start_line == 2 && f.end_line == 5)
+		);
+	}
+
+	#[test]
+	fn ast_expand_selection_climbs_syntax_ancestors() {
+		let src = "fn greet() {\n    let msg = \"hello world\";\n}\n";
+		let tree = parse_str(Lang::Rust, src).unwrap().unwrap();
+		let pos = src.find("hello").unwrap() + 1;
+		let chain = expand_chain(&tree, &src, pos..pos);
+		let slices: Vec<&str> = chain.iter().map(|r| &src[r.clone()]).collect();
+		assert!(slices.contains(&"hello world"), "string contents: {slices:?}");
+		assert!(slices.contains(&"\"hello world\""), "string literal: {slices:?}");
+		assert!(slices.contains(&"let msg = \"hello world\";"), "let statement: {slices:?}");
+		assert!(slices.last() == Some(&src), "reaches full source: {slices:?}");
+		// Strictly increasing sizes.
+		for w in chain.windows(2) {
+			assert!(w[1].start <= w[0].start && w[0].end <= w[1].end && w[0] != w[1]);
+		}
+	}
+
+	#[test]
+	fn sticky_scroll_scopes_and_hierarchical_outline() {
+		let src = "\
+mod engine {
+    pub struct Worker {
+        id: usize,
+    }
+
+    impl Worker {
+        pub fn execute(&self) {
+            let v = self.id + 1;
+            println!(\"{v}\");
+        }
+    }
+}
+";
+		let tree = parse_str(Lang::Rust, src).unwrap().unwrap();
+		let scopes = enclosing_scopes(&tree, &src, 8);
+		let displays: Vec<&str> = scopes.iter().map(|s| s.display.as_str()).collect();
+		assert_eq!(displays, ["mod engine", "impl Worker", "fn execute"]);
+		assert_eq!(scopes[0].line, 0);
+		assert_eq!(scopes[1].line, 5);
+		assert_eq!(scopes[2].line, 6);
+
+		let syms = outline(&tree, &src, Lang::Rust);
+		assert_eq!(syms.len(), 1);
+		assert_eq!(syms[0].name, "engine");
+		assert_eq!(syms[0].kind, SymbolKind::Module);
+		assert_eq!(syms[0].children.len(), 2);
+		assert_eq!(syms[0].children[0].name, "Worker");
+		assert_eq!(syms[0].children[0].kind, SymbolKind::Struct);
+		assert_eq!(syms[0].children[1].name, "Worker");
+		assert_eq!(syms[0].children[1].kind, SymbolKind::Impl);
+		assert_eq!(syms[0].children[1].children.len(), 1);
+		assert_eq!(syms[0].children[1].children[0].name, "execute");
+		assert_eq!(syms[0].children[1].children[0].kind, SymbolKind::Method);
+	}
+
+	#[test]
+	fn runnable_detection_across_rust_ts_python_and_go() {
+		let rust_src = "\
+fn main() {}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn adds_numbers() {}
+
+    #[tokio::test]
+    async fn fetches_data() {}
+}
+";
+		let tree = parse_str(Lang::Rust, rust_src).unwrap().unwrap();
+		let rs = runnables(&tree, &rust_src, Lang::Rust, Some(Path::new("src/main.rs")));
+		assert_eq!(rs.len(), 4, "rust runnables: {rs:?}");
+		assert_eq!(rs[0].kind, RunnableKind::Main);
+		assert_eq!(rs[0].command, "cargo run");
+		assert_eq!(rs[1].kind, RunnableKind::Suite);
+		assert_eq!(rs[1].command, "cargo test tests");
+		assert_eq!(rs[2].kind, RunnableKind::Test);
+		assert_eq!(rs[2].command, "cargo test tests::adds_numbers -- --exact --nocapture");
+		assert_eq!(rs[3].kind, RunnableKind::Test);
+		assert_eq!(rs[3].command, "cargo test tests::fetches_data -- --exact --nocapture");
+
+		let ts_src = "\
+describe('math', () => {
+    it('adds', () => {});
+    test('subtracts', () => {});
+});
+";
+		let tree = parse_str(Lang::TypeScript, ts_src).unwrap().unwrap();
+		let ts = runnables(&tree, &ts_src, Lang::TypeScript, Some(Path::new("math.test.ts")));
+		assert_eq!(ts.len(), 3, "ts runnables: {ts:?}");
+		assert_eq!(ts[0].kind, RunnableKind::Suite);
+		assert!(ts[0].command.contains("bun test math.test.ts -t math"));
+		assert_eq!(ts[1].kind, RunnableKind::Test);
+		assert!(ts[1].command.contains("-t adds"));
+
+		let py_src = "\
+class TestCalc:
+    def test_add(self):
+        assert 1 + 1 == 2
+
+if __name__ == \"__main__\":
+    print(\"hi\")
+";
+		let tree = parse_str(Lang::Python, py_src).unwrap().unwrap();
+		let py = runnables(&tree, &py_src, Lang::Python, Some(Path::new("test_calc.py")));
+		assert_eq!(py.len(), 3, "python runnables: {py:?}");
+		assert_eq!(py[0].kind, RunnableKind::Suite);
+		assert_eq!(py[1].kind, RunnableKind::Test);
+		assert!(py[1].command.contains("pytest test_calc.py -k test_add"));
+		assert_eq!(py[2].kind, RunnableKind::Main);
+		assert!(py[2].command.contains("python3 test_calc.py"));
+
+		let go_src = "\
+package calc
+
+import \"testing\"
+
+func TestAdd(t *testing.T) {}
+
+func BenchmarkAdd(b *testing.B) {}
+
+func main() {}
+";
+		let tree = parse_str(Lang::Go, go_src).unwrap().unwrap();
+		let go = runnables(&tree, &go_src, Lang::Go, Some(Path::new("calc_test.go")));
+		assert_eq!(go.len(), 3, "go runnables: {go:?}");
+		assert_eq!(go[0].command, "go test -v -run '^TestAdd$' .");
+		assert_eq!(go[1].command, "go test -v -run '^$' -bench '^BenchmarkAdd$' .");
+		assert_eq!(go[2].command, "go run .");
+	}
+
+	#[test]
+	fn wasm_grammar_manifest_and_sha_verification() {
+		assert_eq!(wasm_grammars::RELEASE, "v1");
+		assert!(!wasm_grammars::ALL.is_empty());
+		for g in wasm_grammars::ALL {
+			assert_eq!(g.sha256.len(), 64, "valid sha256 hex for {}", g.language);
+			assert!(g.size > 0);
+			let url = g.asset_url(None);
+			assert!(url.starts_with(DEFAULT_GRAMMARS_URL));
+			assert!(url.ends_with(".wasm.zst"));
+		}
+
+		// Build a synthetic WasmGrammar and verify both valid and tampered
+		// payloads.
+		let payload = b"\0asm\x01\0\0\0test-wasm-bytes";
+		let digest = {
+			use sha2::{Digest, Sha256};
+			aiden_encoding::hex::encode(&Sha256::digest(payload))
+		};
+		let digest_static: &'static str = Box::leak(digest.into_boxed_str());
+		let good = WasmGrammar::new("test", "test", "test.wasm", digest_static, payload.len() as u64);
+		assert!(verify_wasm_bytes(&good, payload).is_ok());
+
+		// Wrong size fails.
+		assert!(matches!(verify_wasm_bytes(&good, b"short"), Err(GrammarError::Integrity { .. })));
+
+		// Tampered byte of same length fails SHA-256 check.
+		let mut bad = payload.to_vec();
+		bad[8] ^= 0xff;
+		assert!(matches!(verify_wasm_bytes(&good, &bad), Err(GrammarError::Integrity { .. })));
+	}
+
+	#[test]
+	fn cpp_module_file_parses_ordinary_declarations_with_cpp_grammar() {
+		let lang = Lang::from_path(Path::new("src/math.cppm")).expect("cpp module lang");
+		assert_eq!(lang, Lang::Cpp);
+		let src = "\
+export module math:part;
+import :helpers;
+
+struct Counter {
+    int value;
+    int next() {
+        return ++value;
+    }
+};
+
+int add(int a, int b) {
+    return a + b;
+}
+";
+		let tree = parse_str(lang, src).unwrap().unwrap();
+		let names: Vec<String> = flatten(&outline(&tree, &src, lang))
+			.into_iter()
+			.map(|(_, sym)| sym.name.clone())
+			.collect();
+		assert!(names.iter().any(|n| n == "Counter"), "outline names: {names:?}");
+		assert!(names.iter().any(|n| n == "add"), "outline names: {names:?}");
+	}
+}

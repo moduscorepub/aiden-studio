@@ -1,0 +1,21 @@
+{
+	"comment": "Known-answer vector for a Live Activity content state's sealed text (local://live-activity-contract.md, 'Authenticated state'). The clear members beside it deliberately disagree with the text: a view that opens the text shows the text's.",
+	"key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+	"nonce_hex": "c0c1c2c3c4c5c6c7c8c9cacb",
+	"grant": "EBESExQVFhcYGRobHB0eHw",
+	"id": "EBESExQVFhcYGRobHB0eHw.activity",
+	"kind": "activity",
+	"aad_hex": "7465726e2d707573682076310045424553457851564668635947526f624842306548770045424553457851564668635947526f624842306548772e6163746976697479006163746976697479",
+	"plaintext": "{\"v\":1,\"host\":\"devbox\",\"label\":\"omp · api\",\"message\":\"Allow edit to src/main.rs?\",\"ask\":{\"id\":\"q7Jm2xVt0c9RkLwP\",\"scopes\":false,\"expires\":1794330600},\"state\":\"waiting\",\"working\":1,\"waiting\":1,\"since\":1794330000,\"at\":1794330042,\"seq\":1794330042000}",
+	"sealed": "wMHCw8TFxsfIycrLe2pRRU1Junzwto7WEJbKMikFgVBEwDOYRqIpb1tfRZTT--eHsGxlYrgkdjXbqQD6_gS4H_D3gljoSUGnwoJfdHkM_1LJtQ7PTfh5dZp5bfV6ZIaNp35Or5lVlnrSbingsbY6ynR0ndwxaKtdM55hmfh7pwQUjsPaYAlqGstXlHMXVm47KepopgNQD1ZbJs9ZnEkch-M6p0o-0z9OACjAkxs_gkQI1odCjGVZcBnE1Md55zdVsugnudv-Ic4hfVzTgNkEzzHPyIt_RJNovUh_9OqF5bRJKyBTuPx0yYwCP7UQAAbGdfNRs17FbGbvDK89mcW0bwP9yNDIQoKZwvgjtYX13fNOIeXP",
+	"content_state": {
+		"state": "working",
+		"working": 9,
+		"waiting": 0,
+		"since": 1,
+		"at": 2,
+		"seq": 3,
+		"sealed": "wMHCw8TFxsfIycrLe2pRRU1Junzwto7WEJbKMikFgVBEwDOYRqIpb1tfRZTT--eHsGxlYrgkdjXbqQD6_gS4H_D3gljoSUGnwoJfdHkM_1LJtQ7PTfh5dZp5bfV6ZIaNp35Or5lVlnrSbingsbY6ynR0ndwxaKtdM55hmfh7pwQUjsPaYAlqGstXlHMXVm47KepopgNQD1ZbJs9ZnEkch-M6p0o-0z9OACjAkxs_gkQI1odCjGVZcBnE1Md55zdVsugnudv-Ic4hfVzTgNkEzzHPyIt_RJNovUh_9OqF5bRJKyBTuPx0yYwCP7UQAAbGdfNRs17FbGbvDK89mcW0bwP9yNDIQoKZwvgjtYX13fNOIeXP"
+	},
+	"tampered_kind": "needs-you"
+}

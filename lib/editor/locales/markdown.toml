@@ -1,0 +1,431 @@
+[markdown_editor.document]
+en = "Document"
+fr = "Document"
+
+[markdown_editor.markdown_keys]
+en = "Markdown keys"
+fr = "Raccourcis Markdown"
+
+[markdown_editor.indent]
+en = "Indent"
+fr = "Augmenter le retrait"
+
+[markdown_editor.outdent]
+en = "Outdent"
+fr = "Réduire le retrait"
+
+[markdown_status.blocks_selected]
+en = "{count, plural, one {{count} block selected} other {{count} blocks selected}}"
+fr = "{count, plural, one {{count} bloc sélectionné} other {{count} blocs sélectionnés}}"
+
+[markdown_status.caret]
+en = "{kind} · Ln {line}, Col {column}"
+fr = "{kind} · Lig. {line}, col. {column}"
+
+[markdown_status.selected]
+en = "{kind} · {count} selected"
+fr = "{kind} · Sélection : {count}"
+
+[markdown_block.diagram]
+en = "Diagram"
+fr = "Diagramme"
+
+[markdown_block.code]
+en = "Code"
+fr = "Code"
+
+[markdown_block.math]
+en = "Math"
+fr = "Mathématiques"
+
+[markdown_block.html]
+en = "HTML"
+fr = "HTML"
+
+[markdown_block.divider]
+en = "Divider"
+fr = "Séparateur"
+
+[markdown_block.table]
+en = "Table"
+fr = "Tableau"
+
+[markdown_block.text]
+en = "Text"
+fr = "Texte"
+
+[markdown_block.to_do]
+en = "To-do"
+fr = "Tâche"
+
+[markdown_block.list_item]
+en = "List item"
+fr = "Élément de liste"
+
+[markdown_block.quote]
+en = "Quote"
+fr = "Citation"
+
+[markdown_block.callout]
+en = "Callout"
+fr = "Encadré"
+
+[markdown_block.heading_1]
+en = "Heading 1"
+fr = "Titre de niveau 1"
+
+[markdown_block.heading_2]
+en = "Heading 2"
+fr = "Titre de niveau 2"
+
+[markdown_block.heading_3]
+en = "Heading 3"
+fr = "Titre de niveau 3"
+
+[markdown_block.heading]
+en = "Heading"
+fr = "Titre"
+
+[markdown_block.bulleted_list]
+en = "Bulleted list"
+fr = "Liste à puces"
+
+[markdown_block.numbered_list]
+en = "Numbered list"
+fr = "Liste numérotée"
+
+[markdown_block.to_do_list]
+en = "To-do list"
+fr = "Liste de tâches"
+
+[markdown_block.math_block]
+en = "Math block"
+fr = "Bloc mathématique"
+
+[markdown_block.note]
+en = "Note"
+fr = "Note"
+
+[markdown_block.tip]
+en = "Tip"
+fr = "Conseil"
+
+[markdown_block.important]
+en = "Important"
+fr = "Important"
+
+[markdown_block.warning]
+en = "Warning"
+fr = "Avertissement"
+
+[markdown_block.caution]
+en = "Caution"
+fr = "Attention"
+
+[markdown_block.image]
+en = "Image"
+fr = "Image"
+
+[markdown_block.svg]
+en = "SVG"
+fr = "SVG"
+
+[markdown_block.tikz]
+en = "TikZ"
+fr = "TikZ"
+
+[markdown_block.model]
+en = "Model"
+fr = "Modèle"
+
+[markdown_block.mermaid_diagram]
+en = "Mermaid diagram"
+fr = "Diagramme Mermaid"
+
+[markdown_format.bold]
+en = "Bold"
+fr = "Gras"
+
+[markdown_format.italic]
+en = "Italic"
+fr = "Italique"
+
+[markdown_format.strikethrough]
+en = "Strikethrough"
+fr = "Barré"
+
+[markdown_format.with_shortcut]
+en = "{label}  {shortcut}"
+fr = "{label}  {shortcut}"
+
+[markdown_format.formatting]
+en = "Formatting"
+fr = "Mise en forme"
+
+[markdown_format.turn_into]
+en = "Turn into"
+fr = "Transformer en"
+
+[markdown_format.multiple]
+en = "Multiple"
+fr = "Plusieurs types"
+
+[markdown_format.turn_into_kind]
+en = "Turn into: {kind}"
+fr = "Transformer en : {kind}"
+
+[markdown_link.link]
+en = "Link"
+fr = "Lien"
+
+[markdown_link.shortcut]
+en = "Link  {shortcut}"
+fr = "Lien  {shortcut}"
+
+[markdown_link.paste_or_type_a_link]
+en = "Paste or type a link"
+fr = "Collez ou saisissez un lien"
+
+[markdown_link.link_address]
+en = "Link address"
+fr = "Adresse du lien"
+
+[markdown_link.edit]
+en = "Edit"
+fr = "Modifier"
+
+[markdown_link.edit_title]
+en = "Edit link  ⇧⌘K"
+fr = "Modifier le lien  ⇧⌘K"
+
+[markdown_link.open]
+en = "Open"
+fr = "Ouvrir"
+
+[markdown_link.open_title]
+en = "Open  ⌘-click"
+fr = "Ouvrir  ⌘-clic"
+
+[markdown_link.copy]
+en = "Copy"
+fr = "Copier"
+
+[markdown_link.copy_title]
+en = "Copy link"
+fr = "Copier le lien"
+
+[markdown_handle.add_block_below]
+en = "Add block below"
+fr = "Ajouter un bloc en dessous"
+
+[markdown_handle.add_a_block_below]
+en = "Add a block below"
+fr = "Ajouter un bloc en dessous"
+
+[markdown_handle.block_menu]
+en = "Block menu"
+fr = "Menu du bloc"
+
+[markdown_handle.drag_to_move_click_for_the_block_menu]
+en = "Drag to move · click for the block menu"
+fr = "Faites glisser pour déplacer · cliquez pour ouvrir le menu du bloc"
+
+[markdown_handle.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[markdown_handle.move_up]
+en = "Move up"
+fr = "Déplacer vers le haut"
+
+[markdown_handle.move_down]
+en = "Move down"
+fr = "Déplacer vers le bas"
+
+[markdown_handle.copy_link_to_heading]
+en = "Copy link to heading"
+fr = "Copier le lien vers le titre"
+
+[markdown_handle.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[markdown_handle.block]
+en = "Block"
+fr = "Bloc"
+
+[markdown_handle.copied_link_to_heading]
+en = "Copied link to heading"
+fr = "Lien vers le titre copié"
+
+[markdown_language.plain_text]
+en = "Plain text"
+fr = "Texte brut"
+
+[markdown_language.current]
+en = "Language: {lang}"
+fr = "Langage : {lang}"
+
+[markdown_language.language]
+en = "Language"
+fr = "Langage"
+
+[markdown_language.plain_chip]
+en = "text"
+fr = "texte"
+
+[markdown_language.add_language]
+en = "Add a language…"
+fr = "Ajouter une langue…"
+
+[markdown_source.math_source]
+en = "Math source"
+fr = "Source du bloc mathématique"
+
+[markdown_source.image_source]
+en = "Image source"
+fr = "Source de l’image"
+
+[markdown_source.html_source]
+en = "HTML source"
+fr = "Source HTML"
+
+[markdown_source.diagram_source]
+en = "Diagram source"
+fr = "Source du diagramme"
+
+[markdown_source.svg_source]
+en = "SVG source"
+fr = "Source SVG"
+
+[markdown_source.tikz_source]
+en = "TikZ source"
+fr = "Source TikZ"
+
+[markdown_source.model_source]
+en = "Model source"
+fr = "Source du modèle"
+
+[markdown_source.shortcuts]
+en = "⌘⏎ done · Esc revert"
+fr = "⌘⏎ valider · Échap annuler"
+
+[markdown_source.invalid_image]
+en = "An image is written ![alt](path or URL) or <img src=\"…\">"
+fr = "Pour insérer une image, utilisez ![alt](chemin ou URL) ou <img src=\"…\">"
+
+[markdown_slash.text_group]
+en = "Text"
+fr = "Texte"
+
+[markdown_slash.text_keywords]
+en = "paragraph plain"
+fr = "paragraphe brut"
+
+[markdown_slash.heading_1_keywords]
+en = "h1 title"
+fr = "h1 titre"
+
+[markdown_slash.heading_2_keywords]
+en = "h2"
+fr = "h2"
+
+[markdown_slash.heading_3_keywords]
+en = "h3"
+fr = "h3"
+
+[markdown_slash.lists_group]
+en = "Lists"
+fr = "Listes"
+
+[markdown_slash.bulleted_list_keywords]
+en = "ul bullet"
+fr = "ul puce"
+
+[markdown_slash.numbered_list_keywords]
+en = "ol ordered"
+fr = "ol numérotée"
+
+[markdown_slash.to_do_list_keywords]
+en = "task checkbox todo"
+fr = "tâche case à cocher"
+
+[markdown_slash.blocks_group]
+en = "Blocks"
+fr = "Blocs"
+
+[markdown_slash.quote_keywords]
+en = "blockquote"
+fr = "citation"
+
+[markdown_slash.code_keywords]
+en = "snippet fence"
+fr = "extrait délimiteur"
+
+[markdown_slash.math_block_keywords]
+en = "equation tex latex"
+fr = "équation tex latex"
+
+[markdown_slash.mermaid_diagram_keywords]
+en = "chart flowchart graph"
+fr = "graphique organigramme graphe"
+
+[markdown_slash.table_keywords]
+en = "grid"
+fr = "grille"
+
+[markdown_slash.divider_keywords]
+en = "rule hr line"
+fr = "séparateur hr ligne"
+
+[markdown_slash.image_keywords]
+en = "picture photo"
+fr = "illustration photo"
+
+[markdown_slash.callouts_group]
+en = "Callouts"
+fr = "Encadrés"
+
+[markdown_slash.note_keywords]
+en = "callout admonition"
+fr = "encadré avertissement"
+
+[markdown_slash.tip_keywords]
+en = "callout"
+fr = "encadré"
+
+[markdown_slash.important_keywords]
+en = "callout"
+fr = "encadré"
+
+[markdown_slash.warning_keywords]
+en = "callout"
+fr = "encadré"
+
+[markdown_slash.caution_keywords]
+en = "callout danger"
+fr = "encadré danger"
+
+[markdown_slash.insert_block]
+en = "Insert block"
+fr = "Insérer un bloc"
+
+[markdown_slash.no_blocks_match]
+en = "No blocks match"
+fr = "Aucun bloc correspondant"
+
+[markdown_wiki.link_note]
+en = "Link a note"
+fr = "Lier une note"
+
+[markdown_wiki.new_note]
+en = "New note"
+fr = "Nouvelle note"
+
+[markdown_wiki.no_notes]
+en = "No notes match"
+fr = "Aucune note correspondante"
+
+[markdown_wiki.finding]
+en = "Finding notes…"
+fr = "Recherche des notes…"

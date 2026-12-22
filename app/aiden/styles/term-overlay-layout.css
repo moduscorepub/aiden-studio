@@ -1,0 +1,84 @@
+/* Shared find bars (file, notebook, terminal and Git) and the room the
+   stage makes for the phone's terminal overlays. */
+@layer defaults;
+
+@scope (:root) {
+	div.find-bar {
+		font-family: var(--sans);
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		-aiden-backdrop-sense: auto;
+		animation: none;
+		&:-aiden-backdrop-dark {
+			color-scheme: dark;
+		}
+		&:-aiden-backdrop-light:where([data-theme='dark'] *) {
+			color-scheme: light;
+		}
+		.find-in,
+		.find-search input {
+			font-family: var(--sans);
+		}
+		.find-search {
+			transition: box-shadow 0.15s var(--ease);
+			&:focus-within {
+				box-shadow: inset 0 0 0 1px var(--accent-ring);
+			}
+		}
+		.find-replace .find-in {
+			transition: box-shadow 0.15s var(--ease);
+			&:focus:not(.bad) {
+				box-shadow: inset 0 0 0 1px var(--accent-ring);
+			}
+		}
+		.find-toggle,
+		.find-button,
+		.find-replace-button {
+			transition:
+				background 0.15s var(--ease),
+				color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				transition:
+					background 0s,
+					color 0s,
+					box-shadow 0.15s var(--ease),
+					transform 0.3s var(--out);
+			}
+			&:active {
+				background: var(--fill-3);
+				color: var(--t1);
+				transform: scale(0.97);
+				transition:
+					background 0s,
+					color 0s,
+					transform 0.1s var(--out);
+			}
+			&:focus-visible {
+				outline: none;
+				box-shadow:
+					0 0 0 1px var(--accent),
+					0 0 0 4px var(--accent-border);
+			}
+		}
+		.find-toggle.on:active {
+			background: var(--accent-tint-strong);
+			color: var(--accent-ink);
+		}
+	}
+	:scope.tn-phone {
+		--ph-find: 56px;
+		#panel.ph-finding .tv-step {
+			display: none;
+		}
+		#panel.ph-finding > .tn-stage .tn-body {
+			padding-bottom: calc(var(--tn-home) + var(--ph-find));
+		}
+		.tn-pane.cmp-lift > .tn-body {
+			transform: translateY(calc(var(--cmp-lift) * -1));
+			transition: transform 0.5s spring(500ms, 0);
+		}
+	}
+}

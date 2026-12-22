@@ -1,0 +1,73 @@
+<meta name="width" content="480">
+<style>
+/* a select-like trigger: an el button with a chevron */
+.sf-field button.sel {
+	justify-content: space-between;
+	gap: 10px;
+	min-width: 120px;
+	padding: 0 9px 0 11px;
+	font-weight: 400;
+	color: var(--t1);
+	background: light-dark(var(--bg-4), var(--l1));
+	box-shadow:
+		inset 0 0 0 1px var(--l2),
+		0 1px 1px rgba(0, 0, 0, 0.03);
+}
+.sf-field button.sel::after {
+	content: '';
+	width: 5px;
+	height: 5px;
+	margin-top: -3px;
+	border: solid var(--t3);
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+}
+/* a switch-like control: an el checkbox drawn as a track and knob (kit .pf-sw) */
+.sf-field .switch[role='checkbox'][aria-checked] {
+	width: 32px;
+	height: 20px;
+	border-radius: 999px;
+	background: light-dark(var(--l3), rgba(255, 255, 255, 0.13));
+	box-shadow: inset 0 0 0 1px var(--l1);
+	transition: background 0.25s var(--out);
+}
+.sf-field .switch[role='checkbox'][aria-checked]::after {
+	left: 2px;
+	top: 2px;
+	width: 16px;
+	height: 16px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	opacity: 1;
+	transform: none;
+	box-shadow:
+		0 1px 3px rgba(0, 0, 0, 0.25),
+		0 0 0 0.5px rgba(0, 0, 0, 0.06);
+	transition: left 0.32s var(--out);
+}
+.sf-field .switch[role='checkbox'][aria-checked][checked] {
+	background: var(--accent-fill);
+}
+.sf-field .switch[role='checkbox'][aria-checked][checked]::after {
+	left: 14px;
+	transform: none;
+}
+</style>
+<sf-col gap="md">
+<sf-field variant="grid" label="Name">
+<sf-input id="name">users</sf-input>
+</sf-field>
+<sf-field variant="grid" label="Region" warning="Near its quota">
+<button class="sel">eu-west-1</button>
+</sf-field>
+<sf-field variant="grid" label="Replicas" error="Quota allows 2 replicas in this region">
+<sf-input id="replicas">3</sf-input>
+</sf-field>
+<sf-field variant="grid" label="Public" hint="Anyone with the link can read">
+<input type="checkbox" class="switch" name="public" checked>
+</sf-field>
+<sf-field variant="grid">
+<label><input type="checkbox" name="backup" checked><span>Back up nightly</span></label>
+</sf-field>
+</sf-col>

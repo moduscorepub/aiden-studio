@@ -1,0 +1,193 @@
+@scope (.sf-region, .sf-dino, .sf-crash) {
+	.sf-region.sf-crashed {
+		flex: 1 1 0;
+		min-height: 100%;
+		padding: 0;
+		color: var(--t1);
+		background: var(--bg-3);
+		font: 400 14px/20px var(--sans);
+		user-select: text;
+	}
+	.sf-dino {
+		width: 100%;
+		max-width: 600px;
+		margin: 20px auto 0;
+		color: var(--t2);
+		border-radius: 8px;
+		outline: none;
+		user-select: none;
+		&:focus-visible {
+			box-shadow: inset 0 0 0 1px var(--accent);
+		}
+		.sf-dino-hud {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 8px 12px 0;
+			font: 12px/18px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		.sf-dino-stage {
+			display: block;
+			width: 100%;
+			height: 160px;
+			overflow: hidden;
+		}
+		.sf-dino-status {
+			min-height: 20px;
+			text-align: center;
+			font: 12px/20px var(--sans);
+			color: var(--t2);
+		}
+		.sf-dino-legend {
+			padding: 4px 12px 10px;
+			text-align: center;
+			font: 12px/18px var(--sans);
+			color: var(--t3);
+		}
+	}
+	.sf-crash {
+		display: flex;
+		flex: 1 0 auto;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		min-height: 100%;
+		padding: 44px 28px;
+		box-sizing: border-box;
+		.sf-crash-in {
+			width: 480px;
+			max-width: 100%;
+		}
+		.sf-crash-icon {
+			position: relative;
+			width: 30px;
+			height: 38px;
+			margin-bottom: 26px;
+			border: 2px solid var(--t3);
+			color: var(--t3);
+		}
+		.sf-crash-pixel {
+			position: absolute;
+			background: currentColor;
+			&.fold {
+				top: -2px;
+				right: -2px;
+				width: 10px;
+				height: 10px;
+				border-left: 2px solid var(--t3);
+				border-bottom: 2px solid var(--t3);
+				background: var(--bg-3);
+			}
+			&.eye {
+				top: 17px;
+				width: 3px;
+				height: 3px;
+				&.left {
+					left: 6px;
+				}
+				&.right {
+					right: 6px;
+				}
+			}
+			&.mouth {
+				left: 8px;
+				bottom: 5px;
+				width: 10px;
+				height: 5px;
+				border: 2px solid var(--t3);
+				border-bottom: 0;
+				background: none;
+			}
+		}
+		.sf-crash-title {
+			margin: 0 0 12px;
+			font: 550 26px/32px var(--sans);
+			letter-spacing: -0.03em;
+		}
+		.sf-crash-copy {
+			color: var(--t2);
+		}
+		.sf-crash-details {
+			margin-top: 12px;
+			max-height: 60px;
+			overflow-y: auto;
+			scrollbar-width: thin;
+			font: 400 12px/17px var(--mono);
+			color: var(--t3);
+			overflow-wrap: anywhere;
+		}
+		.sf-crash-reload {
+			height: 32px;
+			margin-top: 22px;
+			padding: 0 18px;
+			border: 0;
+			border-radius: var(--ctl-r);
+			background: var(--accent-fill);
+			color: #fff;
+			font: 500 13px/18px var(--sans);
+			cursor: default;
+			&:hover {
+				background: var(--accent-fill-hover);
+			}
+			&:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+		}
+	}
+
+	/* The phone shell (Aiden's html.tn-phone): touch hints instead of key ones,
+	   the copy says what Reload keeps, and the host's bottom bar (Report, Close,
+	   Reload) stands in for the inline Reload. */
+	.sf-dino .sf-touch,
+	.sf-crash-kept {
+		display: none;
+	}
+	html.tn-phone {
+		.sf-dino {
+			.sf-key {
+				display: none;
+			}
+			.sf-touch {
+				display: inline;
+			}
+			.sf-dino-status {
+				font-size: 15px;
+				line-height: 22px;
+			}
+			.sf-dino-legend {
+				font-size: 15px;
+				line-height: 22px;
+				color: var(--t2);
+			}
+		}
+		.sf-crash {
+			align-items: flex-start;
+			padding: 28px 24px calc(var(--tn-home, 0px) + 96px);
+			.sf-crash-title {
+				font-size: 32px;
+				line-height: 38px;
+			}
+			.sf-crash-copy {
+				font-size: 16px;
+				line-height: 24px;
+			}
+			.sf-crash-kept {
+				display: inline;
+			}
+			.sf-crash-details {
+				display: inline-block;
+				padding: 4px 10px;
+				border-radius: 10px;
+				box-shadow: inset 0 0 0 1px var(--l2);
+				background: var(--fill-2);
+				font-size: 12px;
+			}
+			.sf-crash-reload {
+				display: none;
+			}
+		}
+	}
+}

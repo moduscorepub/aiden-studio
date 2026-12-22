@@ -1,0 +1,3717 @@
+# Core interface: commands and overlays.
+
+[language.command]
+en = "Change language…"
+fr = "Changer de langue…"
+
+[language.search]
+en = "Search languages…"
+fr = "Rechercher une langue…"
+
+[language.apply]
+en = "apply"
+fr = "Appliquer"
+
+[core.commands.new_tab]
+en = "New tab"
+fr = "Créer un onglet"
+
+[core.commands.new_window]
+en = "New window"
+fr = "Ouvrir une nouvelle fenêtre"
+
+[core.commands.keep_quick]
+en = "Keep as a tab in the main window"
+fr = "Conserver comme onglet dans la fenêtre principale"
+
+[core.commands.companion]
+en = "Ask Companion…"
+fr = "Demander à Companion…"
+
+[core.commands.companion_new_conversation]
+en = "Companion: New conversation"
+fr = "Companion : démarrer une conversation"
+
+[core.commands.companion_tasks]
+en = "Companion: Scheduled tasks"
+fr = "Companion : afficher les tâches planifiées"
+
+[core.commands.new_companion_block]
+en = "New Companion block"
+fr = "Créer un bloc Companion"
+
+[core.commands.switch_session]
+en = "Switch session…"
+fr = "Changer de session…"
+
+[core.commands.find_pane]
+en = "Find pane in all sessions…"
+fr = "Rechercher un volet dans toutes les sessions…"
+
+[core.commands.show_running]
+en = "Show running tabs…"
+fr = "Afficher les onglets actifs…"
+
+[core.commands.new_session]
+en = "New session"
+fr = "Créer une session"
+
+[core.commands.rename_session]
+en = "Rename session…"
+fr = "Renommer la session…"
+
+[core.commands.lock_session]
+en = "Lock session"
+fr = "Verrouiller la session"
+
+[core.commands.close_session]
+en = "Close session"
+fr = "Fermer la session"
+
+[core.commands.move_session_up]
+en = "Move session up"
+fr = "Monter la session"
+
+[core.commands.move_session_down]
+en = "Move session down"
+fr = "Descendre la session"
+
+[core.commands.collapse_all_sessions]
+en = "Collapse all sessions"
+fr = "Réduire toutes les sessions"
+
+[core.commands.expand_all_sessions]
+en = "Expand all sessions"
+fr = "Développer toutes les sessions"
+
+[core.commands.switch_host]
+en = "Switch host…"
+fr = "Changer d’hôte…"
+
+[core.commands.switch_host_window]
+en = "Switch host window…"
+fr = "Changer de fenêtre de l’hôte…"
+
+[core.commands.add_remote_host]
+en = "Add remote host…"
+fr = "Ajouter un hôte distant…"
+
+[core.commands.connect_mobile]
+en = "Connect from mobile…"
+fr = "Se connecter depuis un mobile…"
+
+[core.commands.new_session_on_host]
+en = "New session on host…"
+fr = "Créer une session sur l’hôte…"
+
+[core.commands.disconnect_host]
+en = "Disconnect from host…"
+fr = "Se déconnecter de l’hôte…"
+
+[core.commands.forget_host]
+en = "Forget saved host…"
+fr = "Oublier l’hôte enregistré…"
+
+[core.commands.update_remote_host]
+en = "Update remote host…"
+fr = "Mettre à jour l’hôte distant…"
+
+[core.commands.send_to_cloud]
+en = "Send to cloud"
+fr = "Envoyer dans le cloud"
+
+[core.commands.bring_back_from_cloud]
+en = "Bring back from cloud"
+fr = "Rapatrier depuis le cloud"
+
+[core.commands.cloud_environment]
+en = "Cloud environment…"
+fr = "Environnement cloud…"
+
+[core.commands.set_up_cloud_environment]
+en = "Set up cloud environment…"
+fr = "Configurer l’environnement cloud…"
+
+[core.commands.new_shell_block]
+en = "New shell block"
+fr = "Créer un bloc shell"
+
+[core.commands.new_agent_block]
+en = "New agent block"
+fr = "Créer un bloc agent"
+
+[core.commands.new_browser_block]
+en = "New browser block…"
+fr = "Créer un bloc navigateur…"
+
+[core.commands.open_url_in_split]
+en = "Open URL in split"
+fr = "Ouvrir l’URL dans un volet séparé"
+
+[core.commands.new_browser_pip]
+en = "New browser picture in picture"
+fr = "Ouvrir un navigateur en incrustation"
+
+[core.commands.open_url_in_pip]
+en = "Open URL in picture in picture"
+fr = "Ouvrir l’URL en incrustation"
+
+[core.commands.new_task_manager_block]
+en = "New task-manager block"
+fr = "Créer un bloc de gestion des tâches"
+
+[core.commands.profile_process]
+en = "Profile process"
+fr = "Profiler le processus"
+
+[core.commands.new_screen_block]
+en = "New screen block"
+fr = "Créer un bloc écran"
+
+[core.commands.release_screen]
+en = "Stop controlling the screen"
+fr = "Cesser de contrôler l’écran"
+
+[core.commands.screen_full_screen]
+en = "Screen full screen"
+fr = "Écran en plein écran"
+
+[core.commands.screen_grab]
+en = "Grab the screen's pointer"
+fr = "Capturer le pointeur de l’écran"
+
+[core.commands.new_git_block]
+en = "New git block"
+fr = "Créer un bloc Git"
+
+[core.commands.review_changes]
+en = "Review changes"
+fr = "Examiner les modifications"
+
+[core.commands.new_database]
+en = "New database…"
+fr = "Créer une base de données…"
+
+[core.commands.new_memory_database]
+en = "New in-memory database"
+fr = "Créer une base de données en mémoire"
+
+[core.commands.open_database]
+en = "Open database…"
+fr = "Ouvrir une base de données…"
+
+[core.commands.open_database_read_only]
+en = "Open database read-only…"
+fr = "Ouvrir une base de données en lecture seule…"
+
+[core.commands.open_recent_database]
+en = "Open recent database"
+fr = "Ouvrir une base de données récente"
+
+[core.commands.new_notebook]
+en = "New notebook"
+fr = "Créer un notebook"
+
+[core.commands.open_notebook]
+en = "Open notebook…"
+fr = "Ouvrir un notebook…"
+
+[core.commands.new_board_block]
+en = "New board block"
+fr = "Créer un bloc tableau"
+
+[core.commands.open_board]
+en = "Open board…"
+fr = "Ouvrir un tableau…"
+
+[core.commands.open_as_board]
+en = "Open as board"
+fr = "Ouvrir comme tableau"
+
+[core.commands.new_canvas_block]
+en = "New canvas block"
+fr = "Créer un bloc canevas"
+
+[core.commands.open_canvas]
+en = "Open canvas file…"
+fr = "Ouvrir un fichier de canevas…"
+
+[core.commands.new_workplane]
+en = "New Workplane"
+fr = "Nouveau Workplane"
+
+[core.commands.focus_address]
+en = "Focus address field"
+fr = "Placer le curseur dans le champ d’adresse"
+
+[core.commands.inspect_page]
+en = "Inspect page"
+fr = "Inspecter la page"
+
+[core.commands.split_right]
+en = "Split right"
+fr = "Scinder vers la droite"
+
+[core.commands.split_down]
+en = "Split down"
+fr = "Scinder vers le bas"
+
+[core.commands.zoom]
+en = "Zoom block"
+fr = "Agrandir le bloc"
+
+[core.commands.broadcast_input]
+en = "Broadcast input"
+fr = "Diffuser la saisie"
+
+[core.commands.equalize]
+en = "Even out splits"
+fr = "Égaliser la taille des volets"
+
+[core.commands.grow_pane]
+en = "Grow block"
+fr = "Agrandir le bloc"
+
+[core.commands.shrink_pane]
+en = "Shrink block"
+fr = "Réduire le bloc"
+
+[core.commands.size_pane_third]
+en = "Size block to 1/3"
+fr = "Donner 1/3 de la taille au bloc"
+
+[core.commands.size_pane_half]
+en = "Size block to 1/2"
+fr = "Donner 1/2 de la taille au bloc"
+
+[core.commands.size_pane_two_thirds]
+en = "Size block to 2/3"
+fr = "Donner 2/3 de la taille au bloc"
+
+[core.commands.next_pane]
+en = "Next block"
+fr = "Passer au bloc suivant"
+
+[core.commands.previous_pane]
+en = "Previous block"
+fr = "Passer au bloc précédent"
+
+[core.commands.next_tab]
+en = "Next tab"
+fr = "Passer à l’onglet suivant"
+
+[core.commands.previous_tab]
+en = "Previous tab"
+fr = "Passer à l’onglet précédent"
+
+[core.commands.next_tab_across_sessions]
+en = "Next tab across sessions"
+fr = "Passer à l’onglet suivant, toutes sessions confondues"
+
+[core.commands.previous_tab_across_sessions]
+en = "Previous tab across sessions"
+fr = "Passer à l’onglet précédent, toutes sessions confondues"
+
+[core.commands.move_tab_right]
+en = "Move tab right"
+fr = "Déplacer l’onglet vers la droite"
+
+[core.commands.move_tab_left]
+en = "Move tab left"
+fr = "Déplacer l’onglet vers la gauche"
+
+[core.commands.peek]
+en = "Peek at tabs"
+fr = "Afficher un aperçu des onglets"
+
+[core.commands.mission_control]
+en = "Mission Control"
+fr = "Mission Control"
+
+[core.commands.park_pane]
+en = "Park pane"
+fr = "Mettre le volet de côté"
+
+[core.commands.parked_panes]
+en = "Parked panes"
+fr = "Volets mis de côté"
+
+[core.commands.find]
+en = "Find in scrollback"
+fr = "Rechercher dans l’historique de défilement"
+
+[core.commands.copy]
+en = "Copy"
+fr = "Copier"
+
+[core.commands.select_all]
+en = "Select all"
+fr = "Tout sélectionner"
+
+[core.commands.paste]
+en = "Paste"
+fr = "Coller"
+
+[core.commands.paste_selection]
+en = "Paste selection"
+fr = "Coller la sélection"
+
+[core.commands.previous_prompt]
+en = "Jump to previous prompt"
+fr = "Aller à l’invite précédente"
+
+[core.commands.next_prompt]
+en = "Jump to next prompt"
+fr = "Aller à l’invite suivante"
+
+[core.commands.reply_start]
+en = "Jump to start of reply"
+fr = "Aller au début de la réponse"
+
+[core.commands.edit_draft]
+en = "Edit Draft in Editor"
+fr = "Modifier le brouillon dans l’éditeur"
+
+[core.commands.focus_glance]
+en = "Focus Glance"
+fr = "Activer Glance"
+
+[core.commands.scroll_line_up]
+en = "Scroll up a line"
+fr = "Remonter d’une ligne"
+
+[core.commands.scroll_line_down]
+en = "Scroll down a line"
+fr = "Descendre d’une ligne"
+
+[core.commands.scroll_page_up]
+en = "Scroll up a page"
+fr = "Remonter d’une page"
+
+[core.commands.scroll_page_down]
+en = "Scroll down a page"
+fr = "Descendre d’une page"
+
+[core.commands.scroll_top]
+en = "Scroll to top"
+fr = "Défiler jusqu’en haut"
+
+[core.commands.scroll_bottom]
+en = "Scroll to bottom"
+fr = "Défiler jusqu’en bas"
+
+[core.commands.open_scrollback]
+en = "Open scrollback in editor"
+fr = "Ouvrir l’historique de défilement dans l’éditeur"
+
+[core.commands.toggle_output_fold]
+en = "Fold or unfold long output"
+fr = "Replier ou déplier les sorties longues"
+
+[core.commands.clear]
+en = "Clear screen and scrollback"
+fr = "Effacer l’écran et l’historique de défilement"
+
+[core.commands.restart]
+en = "Restart shell"
+fr = "Redémarrer le shell"
+
+[core.commands.rename_tab]
+en = "Rename tab…"
+fr = "Renommer l’onglet…"
+
+[core.commands.increase_font_size]
+en = "Increase font size"
+fr = "Augmenter la taille de la police"
+
+[core.commands.decrease_font_size]
+en = "Decrease font size"
+fr = "Réduire la taille de la police"
+
+[core.commands.reset_font_size]
+en = "Reset font size"
+fr = "Réinitialiser la taille de la police"
+
+[core.commands.theme]
+en = "Change theme…"
+fr = "Changer de thème…"
+
+[core.commands.adjust_colors]
+en = "Adjust colors…"
+fr = "Ajuster les couleurs…"
+
+[core.commands.reset_colors]
+en = "Reset color adjustments"
+fr = "Réinitialiser les ajustements de couleurs"
+
+[core.commands.opacity]
+en = "Change opacity…"
+fr = "Modifier l’opacité…"
+
+[core.commands.blur]
+en = "Change blur…"
+fr = "Modifier le flou…"
+
+[core.commands.toggle_appearance]
+en = "Toggle appearance"
+fr = "Basculer l’apparence"
+
+[core.commands.gaps]
+en = "Change gaps…"
+fr = "Modifier les espacements…"
+
+[core.commands.copy_on_select]
+en = "Copy on select"
+fr = "Copier à la sélection"
+
+[core.commands.native_surfaces]
+en = "Native program surfaces"
+fr = "Interfaces natives des programmes"
+
+[core.commands.surface_headings_auto]
+en = "Markdown headings: Automatic"
+fr = "Titres Markdown : automatiques"
+
+[core.commands.surface_headings_annotated]
+en = "Markdown headings: Annotated"
+fr = "Titres Markdown : annotés"
+
+[core.commands.surface_headings_sized]
+en = "Markdown headings: Sized"
+fr = "Titres Markdown : taille selon le niveau"
+
+[core.commands.surface_md_colors_auto]
+en = "Markdown colors: Automatic"
+fr = "Couleurs Markdown : automatiques"
+
+[core.commands.surface_md_colors_plain]
+en = "Markdown colors: Plain"
+fr = "Couleurs Markdown : unies"
+
+[core.commands.surface_md_colors_theme]
+en = "Markdown colors: Theme"
+fr = "Couleurs Markdown : thème"
+
+[core.commands.surface_diffs]
+en = "Edits: inline or split"
+fr = "Modifications : intégrées ou côte à côte"
+
+[core.commands.composer_text]
+en = "Composer: plain text or Markdown"
+fr = "Zone de rédaction : texte brut ou Markdown"
+
+[core.commands.fold_work]
+en = "Fold work"
+fr = "Replier le travail"
+
+[core.commands.fold_thinking]
+en = "Fold thinking"
+fr = "Replier la réflexion"
+
+[core.commands.chat_reader]
+en = "Chat style: Reader"
+fr = "Style de conversation : lecture"
+
+[core.commands.chat_spine]
+en = "Chat style: Spine"
+fr = "Style de conversation : fil vertical"
+
+[core.commands.chat_console]
+en = "Chat style: Console"
+fr = "Style de conversation : console"
+
+[core.commands.native_prompt]
+en = "Native prompt"
+fr = "Invite native"
+
+[core.commands.prompt_style]
+en = "Prompt style…"
+fr = "Style de l’invite…"
+
+[core.commands.prompt_part_palette]
+en = "Prompt: next colors"
+fr = "Invite : passer aux couleurs suivantes"
+
+[core.commands.prompt_part_fill]
+en = "Prompt: next fill"
+fr = "Invite : passer au remplissage suivant"
+
+[core.commands.prompt_part_shape]
+en = "Prompt: next shape"
+fr = "Invite : passer à la forme suivante"
+
+[core.commands.prompt_part_frame]
+en = "Prompt: next frame"
+fr = "Invite : passer au cadre suivant"
+
+[core.commands.prompt_part_line_end]
+en = "Prompt: frame line end on or off"
+fr = "Invite : afficher ou masquer le bout de ligne du cadre"
+
+[core.commands.prompt_part_gap]
+en = "Prompt: next gap"
+fr = "Invite : passer à l’espacement suivant"
+
+[core.commands.prompt_part_char]
+en = "Prompt: next prompt character"
+fr = "Invite : passer au caractère d’invite suivant"
+
+[core.commands.prompt_part_separator]
+en = "Prompt: next separators"
+fr = "Invite : passer aux séparateurs suivants"
+
+[core.commands.prompt_part_git]
+en = "Prompt: next git format"
+fr = "Invite : passer au format Git suivant"
+
+[core.commands.prompt_part_dir]
+en = "Prompt: next directory format"
+fr = "Invite : passer au format de dossier suivant"
+
+[core.commands.prompt_part_icons]
+en = "Prompt: icons on or off"
+fr = "Invite : afficher ou masquer les icônes"
+
+[core.commands.prompt_part_clock]
+en = "Prompt: next clock"
+fr = "Invite : passer au style d’horloge suivant"
+
+[core.commands.prompt_segments]
+en = "Prompt segments…"
+fr = "Segments de l’invite…"
+
+[core.commands.prompt_collapse]
+en = "Collapse past prompts"
+fr = "Replier les invites précédentes"
+
+[core.commands.next_layout]
+en = "Next layout"
+fr = "Passer à la disposition suivante"
+
+[core.commands.layout_rail]
+en = "Layout: Rail"
+fr = "Disposition : rail"
+
+[core.commands.layout_float]
+en = "Layout: Float"
+fr = "Disposition : flottante"
+
+[core.commands.layout_tiles]
+en = "Layout: Tiles"
+fr = "Disposition : mosaïque"
+
+[core.commands.layout_studio]
+en = "Layout: Studio"
+fr = "Disposition : studio"
+
+[core.commands.layout_dock]
+en = "Layout: Dock"
+fr = "Disposition : dock"
+
+[core.commands.preferences]
+en = "Settings…"
+fr = "Paramètres…"
+
+[core.commands.open_config]
+en = "Open settings.json"
+fr = "Ouvrir settings.json"
+
+[core.commands.reload_config]
+en = "Reload settings"
+fr = "Recharger les paramètres"
+
+[core.commands.reload_plugins]
+en = "Reload plugins"
+fr = "Recharger les extensions"
+
+[core.commands.open_logs]
+en = "Open logs and app state"
+fr = "Ouvrir les journaux et l’état de l’application"
+
+[core.commands.open_app_data]
+en = "Open app data folder"
+fr = "Ouvrir le dossier de données de l’application"
+
+[core.commands.open_syntaxes_folder]
+en = "Open syntaxes folder"
+fr = "Ouvrir le dossier des syntaxes"
+
+[core.command_keywords.open_syntaxes_folder]
+en = "syntax|highlighting|grammar|language|sublime"
+fr = "syntaxe|coloration|grammaire|langage|sublime"
+
+[core.command_feedback.aiden_keeps_no_syntaxes_here]
+en = "Aiden keeps no syntaxes here"
+fr = "Aiden ne conserve aucune syntaxe ici"
+
+[core.command_feedback.cannot_make_the_syntaxes_folder]
+en = "Cannot make the syntaxes folder"
+fr = "Impossible de créer le dossier des syntaxes"
+
+[core.commands.close_pane]
+en = "Close block"
+fr = "Fermer le bloc"
+
+[core.commands.close_tab]
+en = "Close tab"
+fr = "Fermer l’onglet"
+
+[core.commands.reopen_closed_tab]
+en = "Reopen closed tab"
+fr = "Rouvrir l’onglet fermé"
+
+[core.commands.quit]
+en = "Quit Aiden"
+fr = "Quitter Aiden"
+
+[core.commands.restart_aiden]
+en = "Restart Aiden"
+fr = "Redémarrer Aiden"
+
+[core.commands.inbox]
+en = "Show needs-attention inbox"
+fr = "Afficher la boîte des éléments à vérifier"
+
+[core.commands.clear_inbox]
+en = "Clear needs-attention inbox"
+fr = "Vider la boîte des éléments à vérifier"
+
+[core.commands.show_previous_tab]
+en = "Show previous tab"
+fr = "Afficher l’onglet précédent"
+
+[core.commands.tidy_tab_title]
+en = "Tidy tab title"
+fr = "Simplifier le titre de l’onglet"
+
+[core.commands.copy_chat_link]
+en = "Copy link to chat"
+fr = "Copier le lien vers la discussion"
+
+[core.commands.copy_pane_id]
+en = "Copy pane ID"
+
+[core.commands.record_pane]
+en = "Record pane"
+fr = "Enregistrer le volet"
+
+[core.commands.hibernate_pane]
+en = "Hibernate pane"
+fr = "Mettre le volet en hibernation"
+
+[core.commands.wake_pane]
+en = "Wake pane"
+fr = "Réveiller le volet"
+
+[core.commands.toggle_keep_awake]
+en = "Keep pane awake"
+fr = "Garder le volet éveillé"
+
+[core.commands.focus_tabs]
+en = "Focus tab list"
+fr = "Donner le focus à la liste des onglets"
+
+[core.commands.goto_directory]
+en = "Go to directory…"
+fr = "Accéder au répertoire…"
+
+[core.commands.insert_path]
+en = "Insert path…"
+fr = "Insérer un chemin…"
+
+[core.commands.files]
+en = "Show/hide files"
+fr = "Afficher/masquer les fichiers"
+
+[core.commands.focus_files]
+en = "Focus Files"
+fr = "Donner le focus au volet Fichiers"
+
+[core.commands.reveal_active_file]
+en = "Files: Reveal active file"
+fr = "Fichiers : repérer le fichier actif"
+
+[core.commands.reveal_cwd]
+en = "Files: Reveal directory"
+fr = "Fichiers : repérer le répertoire courant"
+
+[core.commands.files_pin]
+en = "Files: Pin folder / Follow block"
+fr = "Fichiers : épingler le dossier / suivre le bloc"
+
+[core.commands.open_folder]
+en = "Files: Open folder…"
+fr = "Fichiers : ouvrir un dossier…"
+
+[core.commands.files_upload]
+en = "Files: Upload files to remote folder…"
+fr = "Fichiers : envoyer des fichiers vers un dossier distant…"
+
+[core.commands.files_download]
+en = "Files: Download to this machine"
+fr = "Fichiers : télécharger sur cette machine"
+
+[core.commands.files_filter]
+en = "Files: Filter…"
+fr = "Fichiers : filtrer…"
+
+[core.commands.files_collapse_all]
+en = "Files: Collapse all"
+fr = "Fichiers : tout replier"
+
+[core.commands.files_toggle_hidden]
+en = "Files: Show/hide hidden files"
+fr = "Fichiers : afficher/masquer les fichiers cachés"
+
+[core.commands.move_pane_left]
+en = "Move pane left"
+fr = "Déplacer le volet vers la gauche"
+
+[core.commands.move_pane_right]
+en = "Move pane right"
+fr = "Déplacer le volet vers la droite"
+
+[core.commands.move_pane_up]
+en = "Move pane up"
+fr = "Déplacer le volet vers le haut"
+
+[core.commands.move_pane_down]
+en = "Move pane down"
+fr = "Déplacer le volet vers le bas"
+
+[core.commands.move_pane_to_tab]
+en = "Move pane to tab…"
+fr = "Déplacer le volet vers un onglet…"
+
+[core.commands.move_pane_to_session]
+en = "Move pane to session…"
+fr = "Déplacer le volet vers une session…"
+
+[core.commands.move_pane_to_window]
+en = "Move pane to window…"
+fr = "Déplacer le volet vers une fenêtre…"
+
+[core.commands.move_tab_to_window]
+en = "Move tab to window…"
+fr = "Déplacer l’onglet vers une fenêtre…"
+
+[core.commands.pip]
+en = "Picture in picture"
+fr = "Incrustation d’image"
+
+[core.commands.pip_over]
+en = "Picture in picture over…"
+fr = "Incruster l’image par-dessus…"
+
+[core.commands.pip_stash_all]
+en = "Hide pictures in picture"
+fr = "Masquer les fenêtres en incrustation"
+
+[core.commands.pip_dock_left]
+en = "Dock picture in picture left"
+fr = "Ancrer la fenêtre en incrustation à gauche"
+
+[core.commands.pip_dock_right]
+en = "Dock picture in picture right"
+fr = "Ancrer la fenêtre en incrustation à droite"
+
+[core.commands.pip_dock_up]
+en = "Dock picture in picture up"
+fr = "Ancrer la fenêtre en incrustation en haut"
+
+[core.commands.pip_dock_down]
+en = "Dock picture in picture down"
+fr = "Ancrer la fenêtre en incrustation en bas"
+
+[core.commands.pip_corner_top_left]
+en = "Move picture in picture to top left"
+fr = "Déplacer la fenêtre en incrustation en haut à gauche"
+
+[core.commands.pip_corner_top_right]
+en = "Move picture in picture to top right"
+fr = "Déplacer la fenêtre en incrustation en haut à droite"
+
+[core.commands.pip_corner_bottom_left]
+en = "Move picture in picture to bottom left"
+fr = "Déplacer la fenêtre en incrustation en bas à gauche"
+
+[core.commands.pip_corner_bottom_right]
+en = "Move picture in picture to bottom right"
+fr = "Déplacer la fenêtre en incrustation en bas à droite"
+
+[core.commands.toggle_tab_orientation]
+en = "Toggle tab orientation"
+fr = "Changer l’orientation des onglets"
+
+[core.commands.tabs_horizontal]
+en = "Horizontal tabs"
+fr = "Onglets horizontaux"
+
+[core.commands.tabs_vertical]
+en = "Vertical tabs"
+fr = "Onglets verticaux"
+
+[core.commands.toggle_sidebar]
+en = "Show/hide sidebar"
+fr = "Afficher/masquer la barre latérale"
+
+[core.commands.pane_headers_never]
+en = "Pane headers: Never"
+fr = "En-têtes des volets : jamais"
+
+[core.commands.pane_headers_split]
+en = "Pane headers: When split"
+fr = "En-têtes des volets : en vue scindée"
+
+[core.commands.pane_headers_always]
+en = "Pane headers: Always"
+fr = "En-têtes des volets : toujours"
+
+[core.commands.toggle_widget_bar]
+en = "Show/hide widget bar"
+fr = "Afficher/masquer la barre de widgets"
+
+[core.commands.edit_widgets]
+en = "Edit widgets…"
+fr = "Modifier les widgets…"
+
+[core.commands.widget_look_plain]
+en = "Widget bar style: Plain"
+fr = "Style de la barre de widgets : simple"
+
+[core.commands.widget_look_pills]
+en = "Widget bar style: Pills"
+fr = "Style de la barre de widgets : pastilles"
+
+[core.commands.widget_look_outline]
+en = "Widget bar style: Outline"
+fr = "Style de la barre de widgets : contours"
+
+[core.commands.widget_look_divided]
+en = "Widget bar style: Divided"
+fr = "Style de la barre de widgets : séparateurs"
+
+[core.commands.interface_style]
+en = "Change interface style…"
+fr = "Changer le style de l’interface…"
+
+[core.commands.screenshot]
+en = "Screenshot"
+fr = "Prendre une capture d’écran"
+
+[core.commands.fps]
+en = "Debug: Show FPS"
+fr = "Débogage : afficher les FPS"
+
+[core.commands.devtools]
+en = "Toggle developer tools"
+fr = "Afficher ou masquer les outils de développement"
+
+[core.commands.show_commands]
+en = "Show all commands"
+fr = "Afficher toutes les commandes"
+
+[core.commands.open_file]
+en = "Open file…"
+fr = "Ouvrir un fichier…"
+
+[core.commands.search_project]
+en = "Search in project…"
+fr = "Rechercher dans le projet…"
+
+[core.commands.search_folder]
+en = "Search in current folder…"
+fr = "Rechercher dans le dossier actuel…"
+
+[core.search.unpin_folder]
+en = "Search the whole project"
+fr = "Rechercher dans tout le projet"
+
+[core.commands.new_note]
+en = "New note"
+fr = "Nouvelle note"
+
+[core.commands.session_note]
+en = "Session note"
+fr = "Note de session"
+
+[core.commands.pane_note]
+en = "Block note"
+fr = "Note de bloc"
+
+[core.commands.reopen_note]
+en = "Reopen closed note"
+fr = "Rouvrir la note fermée"
+
+[core.commands.save]
+en = "Save"
+fr = "Enregistrer"
+
+[core.commands.save_as]
+en = "Save as…"
+fr = "Enregistrer sous…"
+
+[core.commands.revert]
+en = "Revert to saved"
+fr = "Rétablir la version enregistrée"
+
+[core.commands.toggle_source]
+en = "Toggle Markdown source"
+fr = "Afficher ou masquer la source Markdown"
+
+[core.commands.go_to_line]
+en = "Go to line…"
+fr = "Aller à la ligne…"
+
+[core.commands.toggle_wrap]
+en = "Wrap lines"
+fr = "Activer le retour automatique à la ligne"
+
+[core.commands.next_change]
+en = "Next change"
+fr = "Modification suivante"
+
+[core.commands.previous_change]
+en = "Previous change"
+fr = "Modification précédente"
+
+[core.commands.fold_all]
+en = "Fold all"
+fr = "Tout replier"
+
+[core.commands.unfold_all]
+en = "Unfold all"
+fr = "Tout déplier"
+
+[core.commands.reopen_with_encoding]
+en = "Reopen with encoding…"
+fr = "Rouvrir avec l’encodage…"
+
+[core.commands.line_endings]
+en = "Convert line endings…"
+fr = "Convertir les fins de ligne…"
+
+[core.commands.browse_folder]
+en = "Browse folder…"
+fr = "Parcourir le dossier…"
+
+[core.commands.reveal_file]
+en = "Reveal file"
+fr = "Afficher le fichier dans son dossier"
+
+[core.commands.open_file_outside]
+en = "Open file in default app"
+fr = "Ouvrir le fichier dans l’application par défaut"
+
+[core.commands.copy_file_path]
+en = "Copy file path"
+fr = "Copier le chemin du fichier"
+
+[core.commands.send_selection_to_agent]
+en = "Send selection to agent"
+fr = "Envoyer la sélection à l’agent"
+
+[core.commands.sign_in]
+en = "Sign in to Aiden"
+fr = "Se connecter à Aiden"
+
+[core.commands.sign_out]
+en = "Sign out of Aiden"
+fr = "Se déconnecter de Aiden"
+
+[core.commands.check_for_updates]
+en = "Check for updates"
+fr = "Rechercher des mises à jour"
+
+[core.commands.release_notes]
+en = "What's new: release notes"
+fr = "Nouveautés : notes de version"
+
+[core.commands.macos_permissions]
+en = "Set up macOS permissions"
+fr = "Configurer les autorisations macOS"
+
+[core.commands.help]
+en = "Help & documentation"
+fr = "Aide et documentation"
+
+[core.commands.open_manual]
+en = "Open Aiden manual"
+fr = "Ouvrir le manuel de Aiden"
+
+[core.commands.search_manual]
+en = "Search Aiden manual…"
+fr = "Rechercher dans le manuel de Aiden…"
+
+[core.commands.report_performance]
+en = "Report performance issue"
+fr = "Signaler un problème de performances"
+
+[core.commands.report_issue]
+en = "Report issue or feature request…"
+fr = "Signaler un problème ou suggérer une fonctionnalité…"
+
+[core.commands.restart_to_update]
+en = "Restart to update"
+fr = "Redémarrer pour appliquer la mise à jour"
+
+[core.commands.go_back_to_previous_version]
+en = "Go back to the previous version"
+fr = "Revenir à la version précédente"
+
+[core.commands.restart_session_daemon]
+en = "Restart session daemon"
+fr = "Redémarrer le démon de session"
+
+[core.commands.install_omp]
+en = "Install omp"
+fr = "Installer omp"
+
+[core.commands.check_omp_updates]
+en = "Check for omp updates"
+fr = "Rechercher des mises à jour pour omp"
+
+[core.commands.stop_managing_omp]
+en = "Stop managing omp"
+fr = "Arrêter de gérer omp"
+
+[core.commands.install_ovnfs]
+en = "Install ovnfs"
+fr = "Installer ovnfs"
+
+[core.commands.check_ovnfs_updates]
+en = "Check for ovnfs updates"
+fr = "Rechercher des mises à jour pour ovnfs"
+
+[core.commands.stop_managing_ovnfs]
+en = "Stop managing ovnfs"
+fr = "Arrêter de gérer ovnfs"
+
+[core.commands.install_abkit]
+en = "Install ABKit"
+fr = "Installer ABKit"
+
+[core.commands.check_abkit_updates]
+en = "Check for ABKit updates"
+fr = "Rechercher des mises à jour pour ABKit"
+
+[core.commands.stop_managing_abkit]
+en = "Stop managing ABKit"
+fr = "Arrêter de gérer ABKit"
+
+[core.commands.move_tab_up]
+en = "Move tab up"
+fr = "Déplacer l’onglet vers le haut"
+
+[core.commands.move_tab_down]
+en = "Move tab down"
+fr = "Déplacer l’onglet vers le bas"
+
+[core.commands.stop_recording]
+en = "Stop recording"
+fr = "Arrêter l’enregistrement"
+
+[core.commands.finish_profiling]
+en = "Finish profiling"
+fr = "Terminer le profilage"
+
+[core.command_keywords.new_companion_block]
+en = "chat|messages|assistant"
+fr = "conversation|messages|assistant"
+
+[core.command_keywords.grow_pane]
+en = "resize|split|bigger|larger|divider"
+fr = "redimensionner|scinder|plus grand|agrandir|séparateur"
+
+[core.command_keywords.shrink_pane]
+en = "resize|split|smaller|divider"
+fr = "redimensionner|scinder|plus petit|réduire|séparateur"
+
+[core.command_keywords.new_workplane]
+en = "agents|canvas|dispatch|plane"
+fr = "agents|canevas|dispatch|plan"
+
+[core.command_keywords.forget_host]
+en = "remove|delete|remote"
+fr = "retirer|supprimer|distant"
+
+[core.command_keywords.release_screen]
+en = "release|escape|view only|remote control"
+fr = "libérer|échap|affichage seul|contrôle à distance"
+
+[core.command_keywords.screen_full_screen]
+en = "zoom|presentation|remote screen"
+fr = "zoom|présentation|écran distant"
+
+[core.command_keywords.screen_grab]
+en = "mouse|capture|lock|remote control"
+fr = "souris|capture|verrou|contrôle à distance"
+
+[core.command_keywords.next_tab_across_sessions]
+en = "session"
+fr = "session"
+
+[core.command_keywords.previous_tab_across_sessions]
+en = "session"
+fr = "session"
+
+[core.command_keywords.move_tab_right]
+en = "down"
+fr = "bas"
+
+[core.command_keywords.move_tab_left]
+en = "up"
+fr = "haut"
+
+[core.command_keywords.park_pane]
+en = "deck|put away|minimize"
+fr = "réserve|mettre de côté|réduire"
+
+[core.command_keywords.toggle_appearance]
+en = "dark|light|mode|theme|appearance"
+fr = "sombre|clair|mode|thème|apparence"
+
+[core.command_keywords.adjust_colors]
+en = "brightness|luminance|contrast|gamma|saturation|vibrance|warmth|temperature|color adjustments"
+fr = "luminosité|luminance|contraste|gamma|saturation|vibrance|chaleur|température|ajustements de couleurs"
+
+[core.command_keywords.gaps]
+en = "spacing|gutter|margin|padding"
+fr = "espacement|gouttière|marge|remplissage"
+
+[core.command_keywords.parked_panes]
+en = "deck|unpark|bring back"
+fr = "réserve|restaurer|récupérer"
+
+[core.command_keywords.edit_draft]
+en = "composer|prompt|external editor|expand"
+fr = "rédaction|invite|éditeur externe|développer"
+
+[core.command_keywords.focus_glance]
+en = "tray|fleet|agents|jobs|subagents"
+fr = "plateau|flotte|agents|tâches|sous-agents"
+
+[core.command_keywords.change_language]
+en = "language|locale"
+fr = "langue|paramètres régionaux"
+
+[core.command_keywords.search_project]
+en = "find in files|grep|text"
+fr = "rechercher dans les fichiers|grep|texte"
+
+[core.command_keywords.search_folder]
+en = "find in folder|find in files|grep|directory"
+fr = "rechercher dans le dossier|rechercher dans les fichiers|grep|répertoire"
+
+[core.command_keywords.fold_work]
+en = "fold tool calls|fold work|work|worked|group tool calls"
+fr = "replier les appels d’outils|replier le travail|travail|travaillé|grouper les appels d’outils"
+
+[core.command_keywords.fold_thinking]
+en = "fold thinking|fold reasoning|thinking|thoughts|reasoning|expand thoughts|show thinking"
+fr = "replier la réflexion|replier le raisonnement|réflexion|pensées|raisonnement|déplier les pensées|afficher la réflexion"
+
+[core.command_keywords.find_pane]
+en = "search panes|go to pane|tabs|every session"
+fr = "rechercher des volets|aller au volet|onglets|toutes les sessions"
+
+[core.command_keywords.show_running]
+en = "active|busy|working|agents|filter tabs|every session"
+fr = "actifs|occupés|en cours|agents|filtrer les onglets|toutes les sessions"
+
+[core.command_keywords.release_notes]
+en = "changelog|updates|version|news"
+fr = "journal des modifications|mises à jour|version|nouveautés"
+
+[core.command_keywords.go_back_to_previous_version]
+en = "downgrade|rollback|revert|older version|undo update"
+fr = "rétrograder|restaurer|annuler|version antérieure|annuler la mise à jour"
+
+[core.command_keywords.help]
+en = "docs|manual|guide"
+fr = "documentation|manuel|guide"
+
+[core.command_keywords.open_manual]
+en = "docs|documentation|manual|guide|offline|help"
+fr = "docs|documentation|manuel|guide|hors ligne|aide"
+
+[core.command_keywords.search_manual]
+en = "docs|documentation|manual|guide|offline|help"
+fr = "docs|documentation|manuel|guide|hors ligne|aide"
+
+[core.command_keywords.report_performance]
+en = "slow|lag|profile|trace|perf|feedback"
+fr = "lenteur|latence|profilage|trace|performances|retour"
+
+[core.command_keywords.report_issue]
+en = "bug|feedback|feature|idea|suggestion|support"
+fr = "bug|retour|fonctionnalité|idée|suggestion|assistance"
+
+[core.command_keywords.install_omp]
+en = "oh-my-pi|agent|coding agent|path"
+fr = "oh-my-pi|agent|agent de programmation|chemin"
+
+[core.command_keywords.check_omp_updates]
+en = "oh-my-pi|agent|coding agent|path"
+fr = "oh-my-pi|agent|agent de programmation|chemin"
+
+[core.command_keywords.stop_managing_omp]
+en = "oh-my-pi|agent|coding agent|path"
+fr = "oh-my-pi|agent|agent de programmation|chemin"
+
+[core.command_keywords.install_ovnfs]
+en = "checkout|copy-on-write|worktree|path"
+fr = "checkout|copie sur écriture|arbre de travail|chemin"
+
+[core.command_keywords.check_ovnfs_updates]
+en = "checkout|copy-on-write|worktree|path"
+fr = "checkout|copie sur écriture|arbre de travail|chemin"
+
+[core.command_keywords.stop_managing_ovnfs]
+en = "checkout|copy-on-write|worktree|path"
+fr = "checkout|copie sur écriture|arbre de travail|chemin"
+
+[core.command_keywords.install_abkit]
+en = "webkit|web engine|browser|web view"
+fr = "webkit|moteur web|navigateur|vue web"
+
+[core.command_keywords.check_abkit_updates]
+en = "webkit|web engine|browser|web view"
+fr = "webkit|moteur web|navigateur|vue web"
+
+[core.command_keywords.stop_managing_abkit]
+en = "webkit|web engine|browser|web view"
+fr = "webkit|moteur web|navigateur|vue web"
+
+[core.command_keywords.record_pane]
+en = "record|recording|clip|cast|screencast|asciinema|share|live"
+fr = "enregistrer|enregistrement|extrait|capture de terminal|capture d’écran vidéo|asciinema|partager|direct"
+
+[core.command_keywords.hibernate_pane]
+en = "sleep|suspend|freeze|memory|ram"
+fr = "veille|suspendre|geler|mémoire|ram"
+
+[core.command_keywords.wake_pane]
+en = "resume|unhibernate|restore"
+fr = "reprendre|réveiller|restaurer"
+
+[core.command_keywords.toggle_keep_awake]
+en = "pin|hibernate|sleep|prevent"
+fr = "épingler|hiberner|veille|empêcher"
+
+[core.command_keywords.macos_permissions]
+en = "privacy|security|full disk access|local network|developer tools|daemon"
+fr = "confidentialité|sécurité|accès complet au disque|réseau local|outils de développement|démon"
+
+[core.command_keywords.toggle_lsp]
+en = "lsp|language server|intellisense|code intelligence"
+
+[core.command_keywords.restart_lsp]
+en = "lsp|language server|reload"
+
+[core.command_keywords.lsp_go_to_definition]
+en = "lsp|definition|jump|symbol"
+
+[core.command_keywords.lsp_go_to_type_definition]
+en = "lsp|type|definition"
+
+[core.command_keywords.lsp_go_to_implementation]
+en = "lsp|implementation|trait|interface"
+
+[core.command_keywords.lsp_find_references]
+en = "lsp|references|usages"
+
+[core.command_keywords.lsp_rename_symbol]
+en = "lsp|rename|refactor"
+
+[core.command_keywords.lsp_code_actions]
+en = "lsp|quick fix|refactor|actions"
+
+[core.command_keywords.lsp_hover]
+en = "lsp|hover|documentation|type"
+
+[core.command_keywords.lsp_next_diagnostic]
+en = "lsp|error|warning|diagnostic|problem"
+
+[core.command_keywords.lsp_prev_diagnostic]
+en = "lsp|error|warning|diagnostic|problem"
+
+[core.command_keywords.lsp_trigger_completion]
+en = "lsp|complete|autocomplete|suggest"
+
+[core.help.about]
+en = "RBC Aiden Studio — sovereign GPU-native multi-persona workstation"
+fr = "RBC Aiden Studio — poste de travail souverain multi-personae accéléré par GPU"
+
+[core.help.directory]
+en = "open a window with a tab in DIR, beside the sessions the daemon keeps (also --dir DIR, which only a fresh session starts in; default: the current directory when typed in a shell, on Windows also Explorer's address bar or Run, or the folder a Linux file manager starts it in; else no tab, a fresh session at home)"
+fr = "ouvrir une fenêtre avec un onglet dans DIR, en plus des sessions conservées par le démon (avec --dir DIR, seule une nouvelle session démarre dans DIR ; par défaut : le répertoire courant si la commande est saisie dans un shell ou, sous Windows, dans la barre d’adresse d’Explorer ou dans la boîte de dialogue Exécuter, ou le dossier depuis lequel un gestionnaire de fichiers Linux lance Aiden ; sinon, aucun onglet et une nouvelle session dans le dossier personnel)"
+
+[core.help.file]
+en = "open a window in FILE's directory, FILE in a tab"
+fr = "ouvrir une fenêtre dans le dossier de FILE et afficher FILE dans un onglet"
+
+[core.help.execute]
+en = "open a window with a tab running COMMAND in the current directory (first argument only: how desktops start a terminal for a command)"
+fr = "ouvrir une fenêtre avec un onglet qui exécute COMMAND dans le répertoire courant (uniquement en premier argument : c’est ainsi que les environnements de bureau lancent un terminal pour exécuter une commande)"
+
+[core.help.open]
+en = "show files in file blocks beside the block it runs in, starting Aiden when none runs; --wait returns once they close, so EDITOR='aiden open --wait' works"
+fr = "afficher les fichiers dans des blocs de fichier à côté du bloc qui exécute la commande et lancer Aiden si nécessaire ; avec --wait, la commande attend la fermeture des blocs, ce qui permet d’utiliser EDITOR='aiden open --wait'"
+
+[core.help.scripting]
+en = "script sessions from the command line, every window following live, with Aiden running or inside a Aiden pane (`aiden COMMAND --help` shows a command's arguments)"
+fr = "piloter les sessions par script depuis la ligne de commande, avec toutes les fenêtres actualisées en direct, lorsque Aiden est ouvert ou depuis un volet Aiden (`aiden COMMAND --help` affiche les arguments d’une commande)"
+
+[core.help.restart]
+en = "restart Aiden as installed now: every window opens again, and the session daemon becomes a build installed over its own, every program running on"
+fr = "redémarrer Aiden dans sa version actuellement installée : toutes les fenêtres se rouvrent et, si une nouvelle version a été installée, le démon de session l’adopte sans interrompre les programmes en cours"
+
+[core.help.whoami]
+en = "the identity chain of the pane it runs in"
+fr = "la chaîne d’identité du volet qui exécute la commande"
+
+[core.help.docs]
+en = "Aiden's manual, built in: the pages, one page (guide/remote or its title), or the sections holding every word (`aiden docs --help`)"
+fr = "le manuel de Aiden, intégré : les pages, une page (guide/remote ou son titre), ou les sections contenant tous les mots (`aiden docs --help`)"
+
+[core.help.themes_import]
+en = "import a terminal color scheme as a theme: a artifactory.rbc.com/artifactory/aiden-themes page, or a Ghostty or Alacritty scheme's URL or file (`aiden themes import --help`)"
+fr = "importer un jeu de couleurs de terminal comme thème : une page artifactory.rbc.com/artifactory/aiden-themes, ou l’URL ou le fichier d’un jeu Ghostty ou Alacritty (`aiden themes import --help`)"
+
+[core.help.ctl]
+en = "in a Aiden pane, a control command (`aiden help dev`) for the window showing it, such as css reload, state (--control EP: a window or serve started with that endpoint)"
+fr = "depuis un volet Aiden, envoyer une commande de contrôle (`aiden help dev`) à la fenêtre qui l’affiche, par exemple css reload, state (--control EP : cibler une fenêtre ou un serveur lancé avec ce point de terminaison)"
+
+[core.help.ssh]
+en = "ssh as Aiden's shells run it, copying Aiden's terminfo entry to a host that lacks it (else TERM=xterm-256color there), for scripts, tmux bindings and `command ssh`"
+fr = "exécuter ssh comme le font les shells de Aiden : copier l’entrée terminfo de Aiden sur l’hôte si elle y manque (à défaut, y utiliser TERM=xterm-256color) ; pour les scripts, les raccourcis tmux et `command ssh`"
+
+[core.help.version]
+en = "this build's version and commit (also -V)"
+fr = "afficher la version et le commit de cette compilation (également -V)"
+
+[core.help.plugin]
+en = "manage the plugins in the plugins directory (`aiden plugin --help`)"
+fr = "gérer les extensions du dossier plugins (`aiden plugin --help`)"
+
+[core.help.daemon]
+en = "the session daemon keeping panes' programs alive between windows (windows start it; --login starts it in the background unless it runs, as Start at login does)"
+fr = "le démon de session, qui maintient les programmes des volets en cours d’exécution d’une fenêtre à l’autre (les fenêtres le lancent ; --login le lance en arrière-plan s’il n’est pas déjà actif, comme l’option Lancer à l’ouverture de session)"
+
+[core.help.remote]
+en = "remoting: the network service in front of session daemons, and its tools"
+fr = "accès à distance : le service réseau qui donne accès aux démons de session et les outils associés"
+
+[core.help.web]
+en = "serve the web client and the daemon to browsers"
+fr = "mettre le client web et le démon à disposition des navigateurs"
+
+[core.help.config_dir]
+en = "where settings.json and the rest of Aiden's state live"
+fr = "emplacement de settings.json et des autres données d’état de Aiden"
+
+[core.help.daemon_socket]
+en = "the session daemon's socket"
+fr = "socket du démon de session"
+
+[core.help.auth_url]
+en = "sign in to the Aiden account at ORIGIN (default https://sso.rbc.com)"
+fr = "se connecter au compte Aiden à l’adresse ORIGIN (par défaut : https://sso.rbc.com)"
+
+[core.help.build_url]
+en = "take updates from the build service at ORIGIN (default https://artifactory.rbc.com/artifactory/aiden-release)"
+fr = "récupérer les mises à jour auprès du service de compilation à l’adresse ORIGIN (par défaut : https://artifactory.rbc.com/artifactory/aiden-release)"
+
+[core.help.trace]
+en = "record a profile from launch, for ui.perfetto.dev, into the logs folder (Settings › Advanced › Open logs; %LOCALAPPDATA%\\Aiden\\Logs on Windows), where aiden.log has every launch's startup line: ms since start at each step to the first frame. Quit Aiden first: a running Aiden takes the launch"
+fr = "enregistrer dès le lancement un profil pour ui.perfetto.dev dans le dossier des journaux (Paramètres › Avancé › Ouvrir les journaux ; %LOCALAPPDATA%\\Aiden\\Logs sous Windows). À chaque lancement, aiden.log consigne le temps écoulé en ms depuis le démarrage à chaque étape jusqu’au premier affichage. Quitter d’abord Aiden : une instance déjà ouverte prend en charge le lancement"
+
+[core.window.secure_keyboard_entry]
+en = "Secure Keyboard Entry"
+fr = "Saisie clavier sécurisée"
+
+[core.window.new_window]
+en = "New Window"
+fr = "Nouvelle fenêtre"
+
+[core.window.new_note]
+en = "New Note"
+fr = "Nouvelle note"
+
+[core.window.reopen_closed_tab]
+en = "Reopen Closed Tab"
+fr = "Rouvrir l’onglet fermé"
+
+[core.window.show_sidebar]
+en = "Show Sidebar"
+fr = "Afficher la barre latérale"
+
+[core.window.hide_sidebar]
+en = "Hide Sidebar"
+fr = "Masquer la barre latérale"
+
+[core.window.show_widget_bar]
+en = "Show Widget Bar"
+fr = "Afficher la barre de widgets"
+
+[core.window.hide_widget_bar]
+en = "Hide Widget Bar"
+fr = "Masquer la barre de widgets"
+
+[core.window.reveal_active_file]
+en = "Reveal Active File"
+fr = "Afficher le fichier actif dans son dossier"
+
+[core.window.aiden_help]
+en = "Aiden Help"
+fr = "Aide de Aiden"
+
+[core.window.file]
+en = "&File"
+fr = "&Fichier"
+
+[core.window.shell]
+en = "&Shell"
+fr = "&Shell"
+
+[core.window.view]
+en = "&View"
+fr = "Afficha&ge"
+
+[core.window.help]
+en = "&Help"
+fr = "&Aide"
+
+[core.window.restart_to_update]
+en = "Restart to Update"
+fr = "Redémarrer pour mettre à jour"
+
+[core.window.check_for_updates]
+en = "Check for Updates…"
+fr = "Rechercher des mises à jour…"
+
+[core.window.could_not_open_the_file]
+en = "Could not open the file"
+fr = "Impossible d’ouvrir le fichier"
+
+[core.window.could_not_open_the_link]
+en = "Could not open the link"
+fr = "Impossible d’ouvrir le lien"
+
+[core.window.could_not_set_the_global_hotkey]
+en = "Could not set the global hotkey"
+fr = "Impossible de définir le raccourci clavier global"
+
+[core.window.the_system_refused]
+en = "The system refused"
+fr = "Le système a refusé l’opération"
+
+[core.window.the_gpu_ran_out_of_memory]
+en = "The GPU ran out of memory."
+fr = "Le GPU n’a plus de mémoire disponible."
+
+[core.window.the_gpu_couldn_t_set_it_up]
+en = "The GPU couldn't set it up."
+fr = "Le GPU n’a pas pu effectuer la configuration."
+
+[core.window.a_window_couldn_t_open]
+en = "A window couldn't open"
+fr = "Impossible d’ouvrir une fenêtre"
+
+[core.window.why_its_sessions_keep_running_and_reopen_at_the]
+en = "{why} Its sessions keep running and reopen at the next launch."
+fr = "{why} Les sessions de Aiden restent actives et se rouvriront au prochain lancement."
+
+[core.sessions.switch_session]
+en = "Switch session"
+fr = "Changer de session"
+
+[core.shell.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[core.tabbar.close_tab]
+en = "Close tab"
+fr = "Fermer l’onglet"
+
+[core.tabbar.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[core.tabbar.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[core.tabbar.new_tab_with]
+en = "New tab with"
+fr = "Nouvel onglet avec"
+
+[core.tabbar.files]
+en = "Files"
+fr = "Fichiers"
+
+[core.tabbar.settings]
+en = "Settings"
+fr = "Paramètres"
+
+[core.tabbar.run_a_command]
+en = "Run a command"
+fr = "Exécuter une commande"
+
+[core.tabbar.blocks]
+en = "Blocks"
+fr = "Blocs"
+
+[core.tabbar.split_right]
+en = "Split right"
+fr = "Scinder vers la droite"
+
+[core.tabbar.split_down]
+en = "Split down"
+fr = "Scinder vers le bas"
+
+[core.tabbar.find]
+en = "Find"
+fr = "Rechercher"
+
+[core.tabbar.panes]
+en = "{cwd} · {count, plural, one {# pane} other {# panes}}"
+fr = "{cwd} · {count, plural, one {# volet} other {# volets}}"
+
+[core.tabbar.value1_gb]
+en = "{value1} GB"
+fr = "{value1} Go"
+
+[core.tabbar.mib_mb]
+en = "{mib} MB"
+fr = "{mib} Mo"
+
+[core.tabbar.n_vcpu]
+en = "{n} vCPU"
+fr = "{n} vCPU"
+
+[core.tabbar.limited_to_l]
+en = ", limited to {l}"
+fr = ", limité à {l}"
+
+[core.tabbar.limited_to_limited]
+en = "Limited to {limited}"
+fr = "Limité à {limited}"
+
+[core.tabbar.run_a_command_value1]
+en = "Run a command…  {value1}"
+fr = "Exécuter une commande…  {value1}"
+
+[core.vtabs.tabs_by_session]
+en = "Tabs by session"
+fr = "Onglets par session"
+
+[core.vtabs.preferences]
+en = "Preferences"
+fr = "Préférences"
+
+[core.vtabs.no_tabs]
+en = "No tabs"
+fr = "Aucun onglet"
+
+[core.vtabs.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[core.vtabs.filter_tabs]
+en = "Filter tabs"
+fr = "Filtrer les onglets"
+
+[core.vtabs.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[core.vtabs.new_tab_in_this_session]
+en = "New tab in this session"
+fr = "Nouvel onglet dans cette session"
+
+[core.vtabs.no_answer]
+en = "No answer…"
+fr = "Aucune réponse…"
+
+[core.vtabs.verify_its_key]
+en = "Verify its key"
+fr = "Vérifier sa clé"
+
+[core.vtabs.disconnected]
+en = "Disconnected"
+fr = "Déconnecté"
+
+[core.vtabs.no_tabs_match_value1]
+en = "No tabs match “{value1}”"
+fr = "Aucun onglet ne correspond à « {value1} »"
+
+[core.vtabs.value1_value2_host_details]
+en = "{value1} · {value2} · Host details"
+fr = "{value1} · {value2} · Détails de l’hôte"
+
+[core.vtabs.host_value1]
+en = "Host {value1}"
+fr = "Hôte {value1}"
+
+[core.vtabs.reconnect_to_value1]
+en = "Reconnect to {value1}"
+fr = "Se reconnecter à {value1}"
+
+[core.menus.copied_image]
+en = "Copied image"
+fr = "Image copiée"
+
+[core.menus.cut]
+en = "Cut"
+fr = "Couper"
+
+[core.menus.copy]
+en = "Copy"
+fr = "Copier"
+
+[core.menus.paste]
+en = "Paste"
+fr = "Coller"
+
+[core.menus.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[core.menus.copy_as_markdown]
+en = "Copy as Markdown"
+fr = "Copier au format Markdown"
+
+[core.menus.reply_with_selection]
+en = "Reply with Selection"
+fr = "Répondre avec la sélection"
+
+[core.menus.copy_table]
+en = "Copy table"
+fr = "Copier le tableau"
+
+[core.menus.copy_tex]
+en = "Copy TeX"
+fr = "Copier le code TeX"
+
+[core.menus.copy_image]
+en = "Copy Image"
+fr = "Copier l’image"
+
+[core.menus.copy_mermaid_source]
+en = "Copy Mermaid Source"
+fr = "Copier le code source Mermaid"
+
+[core.menus.copy_svg_source]
+en = "Copy SVG Source"
+fr = "Copier le code source SVG"
+
+[core.menus.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[core.menus.restore]
+en = "Restore"
+fr = "Restaurer"
+
+[core.menus.split]
+en = "Split"
+fr = "Diviser"
+
+[core.menus.move]
+en = "Move"
+fr = "Déplacer"
+
+[core.menus.to_tab]
+en = "Tab…"
+fr = "Onglet…"
+
+[core.menus.to_session]
+en = "Session…"
+fr = "Session…"
+
+[core.menus.to_window]
+en = "Window…"
+fr = "Fenêtre…"
+
+[core.menus.sessions]
+en = "Sessions"
+fr = "Sessions"
+
+[core.menus.left]
+en = "Left"
+fr = "Gauche"
+
+[core.menus.right]
+en = "Right"
+fr = "Droite"
+
+[core.menus.up]
+en = "Up"
+fr = "Haut"
+
+[core.menus.down]
+en = "Down"
+fr = "Bas"
+
+[core.menus.park]
+en = "Park"
+fr = "Mettre en réserve"
+
+[core.menus.record]
+en = "Record"
+fr = "Enregistrer"
+
+[core.menus.close]
+en = "Close"
+fr = "Fermer"
+
+[core.menus.stop_recording]
+en = "Stop recording"
+fr = "Arrêter l’enregistrement"
+
+[core.menus.filter_processes]
+en = "Filter processes"
+fr = "Filtrer les processus"
+
+[core.menus.open_file]
+en = "Open file"
+fr = "Ouvrir le fichier"
+
+[core.menus.open_in_default_app]
+en = "Open in default app"
+fr = "Ouvrir dans l’application par défaut"
+
+[core.menus.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[core.menus.open_link_in_browser]
+en = "Open link in browser"
+fr = "Ouvrir le lien dans le navigateur"
+
+[core.menus.open_link_in_aiden]
+en = "Open link in Aiden"
+fr = "Ouvrir le lien dans Aiden"
+
+[core.menus.copy_link]
+en = "Copy link"
+fr = "Copier le lien"
+
+[core.menus.open_link]
+en = "Open link"
+fr = "Ouvrir le lien"
+
+[core.menus.color]
+en = "Color"
+fr = "Couleur"
+
+[core.menus.unlock_session]
+en = "Unlock session"
+fr = "Déverrouiller la session"
+
+[core.menus.lock_session]
+en = "Lock session"
+fr = "Verrouiller la session"
+
+[core.menus.allow_the_limits_helper_in_login_items]
+en = "Allow the limits helper in Login Items"
+fr = "Autoriser l’utilitaire de gestion des limites dans les éléments d’ouverture"
+
+[core.menus.the_kernel_then_holds_limits_without_it_aiden_pauses]
+en = "The kernel then holds limits; without it Aiden pauses programs"
+fr = "Le noyau applique alors les limites ; sans cet utilitaire, Aiden met les programmes en pause"
+
+[core.menus.send_to_cloud]
+en = "Send to cloud"
+fr = "Envoyer vers le cloud"
+
+[core.menus.small]
+en = "Small"
+fr = "Petit"
+
+[core.menus.default]
+en = "Default"
+fr = "Par défaut"
+
+[core.menus.large]
+en = "Large"
+fr = "Grand"
+
+[core.menus.recommended]
+en = ", recommended"
+fr = ", recommandé"
+
+[core.menus.off]
+en = "Off"
+fr = "Désactivé"
+
+[core.menus.rename_tab]
+en = "Rename tab…"
+fr = "Renommer l’onglet…"
+
+[core.menus.close_tab]
+en = "Close tab"
+fr = "Fermer l’onglet"
+
+[core.menus.remove_color]
+en = "Remove color"
+fr = "Supprimer la couleur"
+
+[core.menus.swatch_red]
+en = "Red"
+fr = "Rouge"
+
+[core.menus.swatch_orange]
+en = "Orange"
+fr = "Orange"
+
+[core.menus.swatch_yellow]
+en = "Yellow"
+fr = "Jaune"
+
+[core.menus.swatch_green]
+en = "Green"
+fr = "Vert"
+
+[core.menus.swatch_teal]
+en = "Teal"
+fr = "Bleu canard"
+
+[core.menus.swatch_blue]
+en = "Blue"
+fr = "Bleu"
+
+[core.menus.swatch_purple]
+en = "Purple"
+fr = "Violet"
+
+[core.menus.swatch_pink]
+en = "Pink"
+fr = "Rose"
+
+[core.menus.rename_tab_2]
+en = "Rename tab"
+fr = "Renommer l’onglet"
+
+[core.menus.rename_session]
+en = "Rename session"
+fr = "Renommer la session"
+
+[core.menus.rename_host]
+en = "Rename host"
+fr = "Renommer l’hôte"
+
+[core.menus.new_profile]
+en = "New profile"
+fr = "Nouveau profil"
+
+[core.menus.profile_name]
+en = "Profile name"
+fr = "Nom du profil"
+
+[core.menus.suggested]
+en = "Suggested"
+fr = "Suggéré"
+
+[core.menus.could_not_save_the_host_s_name]
+en = "Could not save the host's name"
+fr = "Impossible d’enregistrer le nom de l’hôte"
+
+[core.menus.close_tabs]
+en = "{count, plural, other {Close # tabs}}"
+fr = "{count, plural, other {Fermer # onglets}}"
+
+[core.menus.send_to_cloud_on_a_value1_machine]
+en = "Send to cloud on a {value1} machine"
+fr = "Envoyer dans le cloud sur une machine {value1}"
+
+[core.menus.value1_vcpu]
+en = "{value1} vCPU"
+fr = "{value1} vCPU"
+
+[core.menus.send_to_cloud_on_a_value1_machine_value2_cue]
+en = "Send to cloud on a {value1} machine, {value2}{cue}"
+fr = "Envoyer dans le cloud sur une machine {value1}, {value2}{cue}"
+
+[core.palette.nav_hint]
+en = "navigate"
+fr = "naviguer"
+
+[core.palette.run_hint]
+en = "run"
+fr = "exécuter"
+
+[core.palette.close_hint]
+en = "close"
+fr = "fermer"
+
+[core.palette.scope_label]
+en = "Palette scope"
+fr = "Périmètre de la palette"
+
+[core.palette.all]
+en = "All"
+fr = "Tout"
+
+[core.palette.commands]
+en = "Commands"
+fr = "Commandes"
+
+[core.palette.sessions]
+en = "Sessions"
+fr = "Sessions"
+
+[core.palette.files]
+en = "Files"
+fr = "Fichiers"
+
+[core.palette.search]
+en = "Search"
+fr = "Recherche"
+
+[core.palette.run_a_command_or_go_to_a_pane]
+en = "Run a command or go to a pane…"
+fr = "Exécuter une commande ou accéder à un volet…"
+
+[core.palette.run_a_command]
+en = "Run a command…"
+fr = "Exécuter une commande…"
+
+[core.palette.find_or_create_a_session]
+en = "Find or create a session…"
+fr = "Rechercher ou créer une session…"
+
+[core.palette.find_a_pane_in_any_session]
+en = "Find a pane in any session…"
+fr = "Rechercher un volet dans n’importe quelle session…"
+
+[core.palette.find_panes_anywhere]
+en = "find panes anywhere"
+fr = "rechercher des volets partout"
+
+[core.palette.find_a_running_pane]
+en = "Find a running pane in any session…"
+fr = "Rechercher un volet actif dans n’importe quelle session…"
+
+[core.palette.running_panes_anywhere]
+en = "show running tabs anywhere"
+fr = "afficher les onglets actifs partout"
+
+[core.palette.running_only]
+en = "Running only"
+fr = "Actifs seulement"
+
+[core.palette.nothing_is_running]
+en = "Nothing is running"
+fr = "Rien n’est en cours"
+
+[core.palette.running_panes_show_here]
+en = "Panes show here while a command or an agent works, or a program waits on you."
+fr = "Les volets apparaissent ici pendant qu’une commande ou un agent travaille, ou qu’un programme vous attend."
+
+[core.palette.find_a_host]
+en = "Find a host…"
+fr = "Rechercher un hôte…"
+
+[core.palette.open_a_file_path_line_for_commands]
+en = "Open a file…  (path:line, > for commands)"
+fr = "Ouvrir un fichier…  (path:line, > pour les commandes)"
+
+[core.palette.search_in_project_for_commands]
+en = "Search in project…  (> for commands)"
+fr = "Rechercher dans le projet…  (> pour les commandes)"
+
+[core.palette.search_the_manual]
+en = "Search Aiden's manual…  (> for commands)"
+fr = "Rechercher dans le manuel de Aiden…  (> pour les commandes)"
+
+[core.manual.cannot_open]
+en = "Couldn't open Aiden's manual"
+fr = "Impossible d'ouvrir le manuel de Aiden"
+
+[core.palette.find_a_branch_or_commit]
+en = "Find a branch or commit…"
+fr = "Rechercher une branche ou un commit…"
+
+[core.palette.try_a_command_name_a_pane_title_or_a]
+en = "Try a command name, a pane title or a directory."
+fr = "Essayez un nom de commande, un titre de volet ou un dossier."
+
+[core.palette.an_address_or_a_tailnet_peer]
+en = "an address or a tailnet peer"
+fr = "une adresse ou un appareil du tailnet"
+
+[core.palette.scan_a_code_with_your_phone]
+en = "scan a code with your phone"
+fr = "scanner un code avec votre téléphone"
+
+[core.palette.in_a_browser_block]
+en = "in a browser block"
+fr = "dans un bloc de navigation"
+
+[core.palette.in_a_split]
+en = "in a split"
+fr = "dans un volet séparé"
+
+[core.palette.in_the_default_browser]
+en = "in the default browser"
+fr = "dans le navigateur par défaut"
+
+[core.palette.current]
+en = "Current"
+fr = "Actuel"
+
+[core.palette.on]
+en = "On"
+fr = "Activé"
+
+[core.palette.off]
+en = "Off"
+fr = "Désactivé"
+
+[core.palette.the_style_s]
+en = "The style's"
+fr = "Du style"
+
+[core.palette.show_sidebar]
+en = "Show sidebar"
+fr = "Afficher la barre latérale"
+
+[core.palette.hide_sidebar]
+en = "Hide sidebar"
+fr = "Masquer la barre latérale"
+
+[core.palette.show_widget_bar]
+en = "Show widget bar"
+fr = "Afficher la barre de widgets"
+
+[core.palette.hide_widget_bar]
+en = "Hide widget bar"
+fr = "Masquer la barre de widgets"
+
+[core.palette.needs_attention]
+en = "Needs attention"
+fr = "Nécessite une intervention"
+
+[core.palette.new_file]
+en = "new file"
+fr = "nouveau fichier"
+
+[core.palette.cannot_search]
+en = "Cannot search"
+fr = "Impossible d’effectuer la recherche"
+
+[core.palette.search_in_project]
+en = "Search in project"
+fr = "Rechercher dans le projet"
+
+[core.palette.searching]
+en = "Searching…"
+fr = "Recherche en cours…"
+
+[core.palette.git_ignored_hidden_binary_and_large_files_are_not]
+en = "Git-ignored, hidden, binary and large files are not searched."
+fr = "La recherche exclut les fichiers ignorés par Git, les fichiers masqués, les fichiers binaires et les fichiers volumineux."
+
+[core.palette.count_more]
+en = "+{count} more"
+fr = "+{count} de plus"
+
+[core.palette.show_all_value1]
+en = "Show all {value1}"
+fr = "Afficher les {value1}"
+
+[core.palette.nothing_matches_query]
+en = "Nothing matches “{query}”"
+fr = "Aucun résultat pour « {query} »"
+
+[core.palette.tabs_current]
+en = "{tabs} · current"
+fr = "{tabs} · en cours"
+
+[core.palette.state_waiting]
+en = "{count} needs you"
+fr = "{count} en attente de vous"
+
+[core.palette.state_failed]
+en = "{count} failed"
+fr = "{count} en échec"
+
+[core.palette.state_working]
+en = "{count} working"
+fr = "{count} en cours"
+
+[core.palette.create_session_query]
+en = "Create session “{query}”"
+fr = "Créer la session « {query} »"
+
+[core.palette.runs_value1_this_aiden_is_value2]
+en = "Runs {value1}; this Aiden is {value2}"
+fr = "Exécute {value1} ; cette instance de Aiden est {value2}"
+
+[core.palette.value1_saved_not_connected]
+en = "{value1} · saved, not connected"
+fr = "{value1} · enregistré, non connecté"
+
+[core.palette.open_url_label]
+en = "Open {url} {label}"
+fr = "Ouvrir {url} {label}"
+
+[core.palette.current_value1]
+en = "Current · {value1}"
+fr = "Actuel · {value1}"
+
+[core.palette.new_value1_block]
+en = "New {value1} block"
+fr = "Nouveau bloc {value1}"
+
+[core.palette.new_name_block]
+en = "New {name} block"
+fr = "Nouveau bloc {name}"
+
+[core.palette.rename_session_value1]
+en = "Rename session  {value1}"
+fr = "Renommer la session  {value1}"
+
+[core.palette.rename_name]
+en = "Rename “{name}”"
+fr = "Renommer « {name} »"
+
+[core.palette.close_name]
+en = "Close “{name}”"
+fr = "Fermer « {name} »"
+
+[core.palette.disconnect_value1]
+en = "Disconnect  {value1}"
+fr = "Déconnecter  {value1}"
+
+[core.palette.disconnect_name]
+en = "Disconnect “{name}”"
+fr = "Déconnecter « {name} »"
+
+[core.palette.open_name_at]
+en = "Open {name}{at}"
+fr = "Ouvrir {name}{at}"
+
+[core.palette.open_name_at_in_a_split]
+en = "Open {name}{at} in a split"
+fr = "Ouvrir {name}{at} dans un volet séparé"
+
+[core.palette.no_results_for_query]
+en = "No results for “{query}”"
+fr = "Aucun résultat pour « {query} »"
+
+[core.palette.searching_counts]
+en = "Searching… {counts}"
+fr = "Recherche… {counts}"
+
+[core.palette.first_counts]
+en = "First {counts}"
+fr = "Premiers résultats : {counts}"
+
+[core.palette.line_value1]
+en = "line {value1}"
+fr = "ligne {value1}"
+
+[core.palette.tabs_count]
+en = "{count, plural, one {# tab} other {# tabs}}"
+fr = "{count, plural, one {# onglet} other {# onglets}}"
+
+[core.palette.on_new_blocks]
+en = "On · new blocks"
+fr = "Activé · nouveaux blocs"
+
+[core.palette.off_new_blocks]
+en = "Off · new blocks"
+fr = "Désactivé · nouveaux blocs"
+
+[core.palette.search_counts]
+en = "{lines, plural, one {# line} other {# lines}} in {files, plural, one {# file} other {# files}}"
+fr = "{lines, plural, one {# ligne} other {# lignes}} dans {files, plural, one {# fichier} other {# fichiers}}"
+
+[core.palette.search_listed]
+en = " · {count} listed"
+fr = " · {count} dans la liste"
+
+[core.palette.picture_in_picture_over_value1]
+en = "Picture in picture · over {value1}"
+fr = "Image dans l’image · au-dessus de {value1}"
+
+[core.palette.segment_count]
+en = "{count, plural, one {# segment} other {# segments}}"
+fr = "{count, plural, one {# segment} other {# segments}}"
+
+[core.palette.search_project_help]
+en = "Finds text in the files of the focused pane's project: its git repository, else its folder."
+fr = "Recherche du texte dans les fichiers du projet du volet actif : dans son dépôt Git ou, à défaut, dans son dossier."
+
+[core.account_view.aiden_works_and_keeps_itself_up_to_date_without]
+en = "Aiden works and keeps itself up to date without an account. Signed in, it sends work to Aiden Cloud. You can sign in later from the palette."
+fr = "Aiden fonctionne et se met à jour automatiquement sans compte. Si vous vous connectez, Aiden envoie votre travail à Aiden Cloud. Vous pouvez vous connecter plus tard depuis la palette."
+
+[core.account_view.signing_in_needs_aiden_for_the_desktop]
+en = "Signing in needs Aiden for the desktop."
+fr = "La connexion nécessite l’application de bureau Aiden."
+
+[core.account_view.aiden_isn_t_ready_to_sign_in_yet_try]
+en = "Aiden isn't ready to sign in yet. Try again in a moment."
+fr = "Aiden n’est pas encore prêt pour la connexion. Réessayez dans un instant."
+
+[core.account_view.the_account_worker_is_not_running]
+en = "The account worker is not running."
+fr = "Le service de gestion du compte n’est pas actif."
+
+[core.account_view.the_browser_didn_t_come_back_within_10_minutes]
+en = "The browser didn't come back within 10 minutes."
+fr = "Aucune réponse du navigateur au bout de 10 minutes."
+
+[core.account_view.aiden_account]
+en = "Aiden account"
+fr = "Compte Aiden"
+
+[core.account_view.welcome]
+en = "Welcome"
+fr = "Bienvenue"
+
+[core.account_view.sign_in_to_aiden]
+en = "Sign in to Aiden"
+fr = "Se connecter à Aiden"
+
+[core.account_view.sign_in_with_aiden]
+en = "Sign in with Aiden"
+fr = "Se connecter avec Aiden"
+
+[core.account_view.signing_in]
+en = "Signing in"
+fr = "Connexion en cours"
+
+[core.account_view.finish_signing_in_in_your_browser]
+en = "Finish signing in in your browser"
+fr = "Terminer la connexion dans le navigateur"
+
+[core.account_view.waiting_for_your_browser]
+en = "Waiting for your browser…"
+fr = "En attente du navigateur…"
+
+[core.account_view.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[core.account_view.browser_didn_t_open]
+en = "Browser didn't open?"
+fr = "Le navigateur ne s’est pas ouvert ?"
+
+[core.account_view.open_the_sign_in_page_again]
+en = "Open the sign-in page again"
+fr = "Rouvrir la page de connexion"
+
+[core.account_view.open_the_page_again]
+en = "Open the page again"
+fr = "Rouvrir la page"
+
+[core.account_view.not_signed_in]
+en = "Not signed in"
+fr = "Non connecté"
+
+[core.account_view.couldn_t_sign_in]
+en = "Couldn't sign in"
+fr = "Impossible de se connecter"
+
+[core.account_view.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[core.account_view.signed_out_of_aiden]
+en = "Signed out of Aiden"
+fr = "Déconnecté de Aiden"
+
+[core.account_view.couldn_t_sign_out_of_aiden]
+en = "Couldn't sign out of Aiden"
+fr = "Impossible de se déconnecter de Aiden"
+
+[core.account_view.sign_in_again_from_the_palette]
+en = "Sign in again from the palette"
+fr = "Se reconnecter depuis la palette"
+
+[core.account_view.signed_in_to_aiden]
+en = "Signed in to Aiden"
+fr = "Connecté à Aiden"
+
+[core.account_view.aiden_couldn_t_keep_you_signed_in]
+en = "Aiden couldn't keep you signed in"
+fr = "Aiden n’a pas pu maintenir votre connexion"
+
+[core.account_view.aiden_opened_issuer_in_your_browser_approve_aiden_there]
+en = "Aiden opened {issuer} in your browser. Approve Aiden there, then come back to this window."
+fr = "Aiden a ouvert {issuer} dans votre navigateur. Autorisez Aiden dans le navigateur, puis revenez à cette fenêtre."
+
+[core.account_view.aiden_couldn_t_listen_for_the_browser_on_127]
+en = "Aiden couldn't listen for the browser on 127.0.0.1: {e}"
+fr = "Aiden n’a pas pu se mettre à l’écoute sur 127.0.0.1 pour recevoir la réponse du navigateur : {e}"
+
+[core.account_view.aiden_couldn_t_finish_signing_you_in_to_aiden]
+en = "Aiden couldn't finish signing you in to Aiden."
+fr = "Aiden n’a pas pu finaliser votre connexion à Aiden."
+
+[core.update_view.updates_are_off_in_this_window]
+en = "Updates are off in this window"
+fr = "Les mises à jour sont désactivées dans cette fenêtre"
+
+[core.update_view.aiden_downloads_it_in_a_few_minutes]
+en = "Aiden downloads it in a few minutes"
+fr = "Aiden la téléchargera dans quelques minutes"
+
+[core.update_view.off_in_headless_runs]
+en = "Off in headless runs"
+fr = "Désactivées en mode sans interface"
+
+[core.update_view.not_checked_yet]
+en = "Not checked yet"
+fr = "Pas encore vérifié"
+
+[core.update_view.checking_for_updates]
+en = "Checking for updates…"
+fr = "Recherche de mises à jour…"
+
+[core.update_view.an_update_is_on_its_way_downloading_in_a]
+en = "An update is on its way · downloading in a few minutes"
+fr = "Une mise à jour est en route · téléchargement dans quelques minutes"
+
+[core.update_view.restart_to_update]
+en = "Restart to update"
+fr = "Redémarrer pour mettre à jour"
+
+[core.update_view.update_ready]
+en = "Update ready"
+fr = "Mise à jour prête"
+
+[core.update_view.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[core.update_view.aiden_can_t_check_for_updates]
+en = "Aiden can't check for updates"
+fr = "Aiden ne peut pas rechercher de mises à jour"
+
+[core.update_view.aiden_is_up_to_date]
+en = "Aiden is up to date"
+fr = "Aiden est à jour"
+
+[core.update_view.an_update_is_on_its_way]
+en = "An update is on its way"
+fr = "Une mise à jour est en route"
+
+[core.update_view.couldn_t_check_for_updates]
+en = "Couldn't check for updates"
+fr = "Impossible de rechercher des mises à jour"
+
+[core.update_view.updates_aren_t_available]
+en = "Updates aren't available"
+fr = "Les mises à jour ne sont pas disponibles"
+
+[core.update_view.aiden_can_t_restart_to_update]
+en = "Aiden can't restart to update"
+fr = "Aiden ne peut pas redémarrer pour se mettre à jour"
+
+[core.update_view.couldn_t_install_the_update]
+en = "Couldn't install the update"
+fr = "Impossible d’installer la mise à jour"
+
+[core.update_view.stay_in_recovery_mode]
+en = "Stay in recovery mode"
+
+[core.update_view.restore_sessions]
+en = "Restore sessions"
+
+[core.update_view.aiden_started_in_recovery_mode]
+en = "Aiden started in recovery mode"
+
+[core.update_view.your_sessions_were_kept_but_not_reopened]
+en = "Your sessions were kept but not reopened. You can restore them now or in Settings › General › Updates."
+
+[core.update_view.saved_sessions_weren_t_reopened]
+en = "Saved sessions weren’t reopened"
+
+[core.update_view.go_back_to_value1]
+en = "Go back to {value1}"
+fr = "Revenir à {value1}"
+
+[core.update_view.couldn_t_go_back]
+en = "Couldn't go back"
+fr = "Impossible de revenir à la version précédente"
+
+[core.update_view.skipping_value1_which_you_went_back_from]
+en = "Skipping {value1}, which you went back from · newer builds install as usual"
+fr = "{value1} est ignorée, car vous en êtes revenu · les versions plus récentes s’installent normalement"
+
+[core.update_view.no_newer_build_yet]
+en = "No newer build yet"
+fr = "Pas encore de version plus récente"
+
+[core.update_view.updates]
+en = "Updates"
+fr = "Mises à jour"
+
+[core.update_view.new_builds_come_from_build_aiden_so_restart_to]
+en = "New builds come from artifactory.rbc.com/artifactory/aiden-release. Restart to update installs one at once."
+fr = "Les nouvelles versions proviennent de artifactory.rbc.com/artifactory/aiden-release. Redémarrer pour mettre à jour permet d’installer immédiatement la nouvelle version."
+
+[core.update_view.update_automatically]
+en = "Update automatically"
+fr = "Mettre à jour automatiquement"
+
+[core.update_view.update_tools_automatically]
+en = "Update omp, ovnfs and ABKit automatically"
+fr = "Mettre à jour omp, ovnfs et ABKit automatiquement"
+
+[core.update_view.show_whats_new_after_updating]
+en = "Show What's new after updating"
+fr = "Afficher les nouveautés après la mise à jour"
+
+[core.update_view.downloading]
+en = "Downloading…"
+fr = "Téléchargement…"
+
+[core.update_view.preparing]
+en = "Preparing…"
+fr = "Préparation…"
+
+[core.update_view.checking]
+en = "Checking…"
+fr = "Vérification…"
+
+[core.update_view.download]
+en = "Download"
+fr = "Téléchargement"
+
+[core.update_view.check_for_updates]
+en = "Check for updates"
+fr = "Rechercher des mises à jour"
+
+[core.update_view.aiden_value1_installs_when_you_quit]
+en = "Aiden {value1} installs when you quit"
+fr = "Aiden {value1} s’installera à la fermeture de l’application"
+
+[core.update_view.restart_to_install_aiden_value1]
+en = "Restart to install Aiden {value1}"
+fr = "Redémarrer pour installer Aiden {value1}"
+
+[core.update_view.aiden_l_is_ready_restart_to_update]
+en = "Aiden {l} is ready · Restart to update"
+fr = "Aiden {l} est prêt · Redémarrer pour mettre à jour"
+
+[core.update_view.up_to_date_checked_value1]
+en = "Up to date · checked {value1}"
+fr = "À jour · dernière vérification : {value1}"
+
+[core.update_view.downloading_value1_value2]
+en = "Downloading {value1} · {value2}%"
+fr = "Téléchargement de {value1} · {value2} %"
+
+[core.update_view.downloading_value1]
+en = "Downloading {value1}…"
+fr = "Téléchargement de {value1}…"
+
+[core.update_view.preparing_value1_value2]
+en = "Preparing {value1} · {value2}%"
+fr = "Préparation de {value1} · {value2} %"
+
+[core.update_view.preparing_value1]
+en = "Preparing {value1}…"
+fr = "Préparation de {value1}…"
+
+[core.update_view.value1_is_ready_restart_to_update]
+en = "{value1} is ready — restart to update"
+fr = "{value1} est prêt — redémarrer pour mettre à jour"
+
+[core.update_view.aiden_value1]
+en = "Aiden {value1}"
+fr = "Aiden {value1}"
+
+[core.account.the_id_token_is_not_a_jwt]
+en = "The id_token is not a JWT"
+fr = "Le jeton id_token n’est pas un JWT"
+
+[core.account.the_id_token_names_no_account_sub]
+en = "The id_token names no account (sub)"
+fr = "Le jeton id_token n’identifie aucun compte (sub)"
+
+[core.account.the_sign_in_server_sent_no_refresh_token_or]
+en = "The sign-in server sent no refresh token or id_token."
+fr = "Le serveur d’authentification n’a envoyé ni jeton d’actualisation ni id_token."
+
+[core.account.the_browser_came_back_without_a_code]
+en = "The browser came back without a code."
+fr = "Le navigateur n’a renvoyé aucun code."
+
+[core.account.the_sign_in_server_sent_no_access_token]
+en = "The sign-in server sent no access token."
+fr = "Le serveur d’authentification n’a envoyé aucun jeton d’accès."
+
+[core.account.aiden_is_signed_out_of_aiden]
+en = "Aiden is signed out of Aiden."
+fr = "Aiden est déconnecté de Aiden."
+
+[core.account.the_account_worker_stopped]
+en = "The account worker stopped."
+fr = "Le processus de gestion du compte s’est arrêté."
+
+[core.account.the_account_worker_is_busy]
+en = "The account worker is busy."
+fr = "Le processus de gestion du compte est occupé."
+
+[core.account.cannot_lock_the_account_session_no_settings_directory]
+en = "Cannot lock the account session: no settings directory."
+fr = "Impossible de verrouiller la session du compte : aucun dossier de paramètres."
+
+[core.account.cannot_read_the_account_session_error]
+en = "Cannot read the account session: {error}"
+fr = "Impossible de lire la session du compte : {error}"
+
+[core.account.the_sign_in_server_answered_status]
+en = "The sign-in server answered {status}"
+fr = "Le serveur d’authentification a répondu : {status}"
+
+[core.account.the_sign_in_server_answered_status_error]
+en = "The sign-in server answered {status} ({error})"
+fr = "Le serveur d’authentification a répondu : {status} ({error})"
+
+[core.account.the_id_token_s_payload_is_not_base64url_e]
+en = "The id_token's payload is not base64url: {e}"
+fr = "Le contenu du jeton id_token n’est pas encodé en base64url : {e}"
+
+[core.account.the_id_token_s_payload_is_not_json_e]
+en = "The id_token's payload is not JSON: {e}"
+fr = "Le contenu du jeton id_token n’est pas au format JSON : {e}"
+
+[core.account.could_not_reach_origin_e]
+en = "Could not reach {origin}: {e}"
+fr = "Impossible de joindre {origin} : {e}"
+
+[core.account.could_not_read_the_answer_from_origin_e]
+en = "Could not read the answer from {origin}: {e}"
+fr = "Impossible de lire la réponse de {origin} : {e}"
+
+[core.account.the_token_answer_is_not_json_e]
+en = "The token answer is not JSON: {e}"
+fr = "La réponse à la demande de jeton n’est pas au format JSON : {e}"
+
+[core.account.the_sign_in_listener_failed_e]
+en = "The sign-in listener failed: {e}"
+fr = "Échec de l’écoute de la réponse d’authentification : {e}"
+
+[core.account.the_sign_in_server_answered_code]
+en = "The sign-in server answered {code}."
+fr = "Le serveur d’authentification a renvoyé le code {code}."
+
+[core.account.cannot_lock_the_account_session_error]
+en = "Cannot lock the account session: {error}"
+fr = "Impossible de verrouiller la session du compte : {error}"
+
+[core.account.cannot_store_the_account_session_error]
+en = "Cannot store the account session: {error}"
+fr = "Impossible d’enregistrer la session du compte : {error}"
+
+[core.account.cannot_delete_the_account_session_error]
+en = "Cannot delete the account session: {error}"
+fr = "Impossible de supprimer la session du compte : {error}"
+
+[core.update.the_build_service_named_a_build_or_file_aiden]
+en = "The build service named a build or file Aiden won't write."
+fr = "Le service de compilation a indiqué un nom de version ou de fichier que Aiden refuse d’écrire."
+
+[core.update.the_build_service_sent_no_sha_256_for_the]
+en = "The build service sent no SHA-256 for the file."
+fr = "Le service de compilation n’a fourni aucune somme de contrôle SHA-256 pour le fichier."
+
+[core.update.move_aiden_to_the_applications_folder_to_keep_it]
+en = "Move Aiden to the Applications folder to keep it up to date."
+fr = "Déplacer Aiden dans le dossier Applications pour le maintenir à jour."
+
+[core.update.the_update_holds_no_app_bundle]
+en = "The update holds no app bundle."
+fr = "La mise à jour ne contient aucun paquet d’application."
+
+[core.update.this_is_a_development_build_it_doesn_t_update]
+en = "This is a development build: it doesn't update itself."
+fr = "Cette version de développement ne se met pas à jour automatiquement."
+
+[core.update.the_build_service_s_answer_is_not_a_build]
+en = "The build service's answer is not a build: {e}"
+fr = "Le service de compilation n’a pas renvoyé de version compilée : {e}"
+
+[core.update.could_not_reach_base_e]
+en = "Could not reach {base}: {e}"
+fr = "Impossible de joindre {base} : {e}"
+
+[core.update.could_not_read_the_answer_from_base_e]
+en = "Could not read the answer from {base}: {e}"
+fr = "Impossible de lire la réponse de {base} : {e}"
+
+[core.update.the_build_service_answered_status]
+en = "The build service answered {status}."
+fr = "Le service de compilation a renvoyé le statut {status}."
+
+[core.update.the_build_service_has_no_target_build_of_aiden]
+en = "The build service has no {target} build of Aiden."
+fr = "Le service de compilation ne propose pas de version de Aiden pour {target}."
+
+[core.update.the_update_holds_no_aiden_packaged_exe]
+en = "The update holds no aiden/{PACKAGED_EXE}."
+fr = "La mise à jour ne contient pas aiden/{PACKAGED_EXE}."
+
+[core.update.couldn_t_check_the_update_s_signature_e]
+en = "Couldn't check the update's signature: {e}"
+fr = "Impossible de vérifier la signature de la mise à jour : {e}"
+
+[core.update.the_update_isn_t_signed_like_this_aiden_value1]
+en = "The update isn't signed like this Aiden: {value1}"
+fr = "La signature de la mise à jour ne correspond pas à celle de cette version de Aiden : {value1}"
+
+[core.update.this_build_isn_t_signed_by_aiden_why]
+en = "This build of Aiden isn't signed by Aiden ({why}), so Aiden won't install it."
+fr = "Cette version de Aiden n’est pas signée par Aiden ({why}) ; Aiden ne l’installera donc pas."
+
+[core.update.aiden_can_t_update_itself_in_value1_error]
+en = "Aiden can't update itself in {value1}: {error}."
+fr = "Aiden ne peut pas se mettre à jour dans {value1} : {error}."
+
+[core.update.aiden_can_t_find_itself_e]
+en = "Aiden can't find itself: {e}"
+fr = "Aiden ne trouve pas son propre exécutable : {e}"
+
+[core.update.couldn_t_move_value1_aside_e]
+en = "Couldn't move {value1} aside: {e}"
+fr = "Impossible de mettre {value1} de côté : {e}"
+
+[core.update.couldn_t_install_value1_e]
+en = "Couldn't install {value1}: {e}"
+fr = "Impossible d’installer {value1} : {e}"
+
+[core.update.couldn_t_unpack_the_update_e]
+en = "Couldn't unpack the update: {e}"
+fr = "Impossible d’extraire la mise à jour : {e}"
+
+[core.update.couldn_t_unpack_the_update_value1]
+en = "Couldn't unpack the update: {value1}"
+fr = "Impossible d’extraire la mise à jour : {value1}"
+
+[core.update.couldn_t_download_the_update_e]
+en = "Couldn't download the update: {e}"
+fr = "Impossible de télécharger la mise à jour : {e}"
+
+[core.update.the_update_s_download_answered_status]
+en = "The update's download answered {status}."
+fr = "Le serveur de téléchargement a renvoyé le statut {status}."
+
+[core.update.the_update_s_download_broke_off_e]
+en = "The update's download broke off: {e}"
+fr = "Le téléchargement de la mise à jour a été interrompu : {e}"
+
+[core.update.base_has_no_aiden_build_for_value2]
+en = "{base} has no Aiden build for {value2}."
+fr = "{base} ne propose pas de version de Aiden pour {value2}."
+
+[core.update.couldn_t_start_aiden_again_e]
+en = "Couldn't start Aiden again: {e}"
+fr = "Impossible de relancer Aiden : {e}"
+
+[core.update.this_aiden_isn_t_running_from_an_app_bundle]
+en = "This Aiden isn't running from an app bundle, so it can't update itself."
+fr = "Aiden ne s’exécute pas depuis un paquet d’application et ne peut donc pas se mettre à jour."
+
+[core.update.the_app_bundle_s_name_isn_t_utf_8]
+en = "The app bundle's name isn't UTF-8."
+fr = "Le nom du paquet d’application n’est pas encodé en UTF-8."
+
+[core.update.the_app_bundle_has_no_folder]
+en = "The app bundle has no folder."
+fr = "Le paquet d’application n’a pas de dossier parent."
+
+[core.update.the_executable_has_no_folder]
+en = "The executable has no folder."
+fr = "L’exécutable n’a pas de dossier parent."
+
+[core.update.the_executable_has_no_name]
+en = "The executable has no name."
+fr = "L’exécutable n’a pas de nom."
+
+[core.update.aiden_has_no_cache_folder_to_download_updates_to]
+en = "Aiden has no cache folder to download updates to."
+fr = "Aiden ne dispose d’aucun dossier de cache pour télécharger les mises à jour."
+
+[core.update.the_installed_executable_can_t_be_read]
+en = "The installed executable can't be read."
+fr = "Impossible de lire l’exécutable installé."
+
+[core.update.aiden_keeps_no_earlier_version_to_go_back_to]
+en = "Aiden keeps no earlier version to go back to."
+fr = "Aiden ne conserve aucune version antérieure à laquelle revenir."
+
+[core.firstrun.can_t_create_value1_e]
+en = "Can't create {value1}: {e}"
+fr = "Impossible de créer {value1} : {e}"
+
+[core.firstrun.value1_is_another_app_or_file_move_or_rename]
+en = "{value1} is another app or file. Move or rename it, then try again."
+fr = "{value1} est une autre application ou un autre fichier. Déplacez-le ou renommez-le, puis réessayez."
+
+[core.firstrun.can_t_replace_the_aiden_in_value1_error]
+en = "Can't replace the Aiden in {value1}: {error}"
+fr = "Impossible de remplacer l’installation de Aiden dans {value1} : {error}"
+
+[core.firstrun.can_t_move_aiden_into_value1_error]
+en = "Can't move Aiden into {value1}: {error}"
+fr = "Impossible de déplacer Aiden dans {value1} : {error}"
+
+[core.firstrun.couldn_t_start_value1_e]
+en = "Couldn't start {value1}: {e}"
+fr = "Impossible de lancer {value1} : {e}"
+
+[core.firstrun.couldn_t_start_value1_status]
+en = "Couldn't start {value1} ({status})."
+fr = "Impossible de lancer {value1} ({status})."
+
+[core.firstrun.couldn_t_copy_aiden_e]
+en = "Couldn't copy Aiden: {e}"
+fr = "Impossible de copier Aiden : {e}"
+
+[core.firstrun.couldn_t_copy_aiden_value1]
+en = "Couldn't copy Aiden: {value1}"
+fr = "Impossible de copier Aiden : {value1}"
+
+[core.firstrun.aiden_can_t_find_your_home_folder]
+en = "Aiden can't find your home folder."
+fr = "Aiden ne trouve pas votre dossier personnel."
+
+[core.firstrun.this_aiden_s_bundle_names_no_identifier]
+en = "This Aiden's bundle names no identifier."
+fr = "Le paquet de cette version de Aiden ne déclare aucun identifiant."
+
+[core.firstrun.command_line]
+en = "Command line"
+fr = "Ligne de commande"
+
+[core.firstrun.command_line_hint]
+en = "Links aiden where your login shell finds it, so typing aiden in any terminal opens Aiden. Off removes the link."
+fr = "Crée un lien vers aiden dans un emplacement accessible au shell de connexion. Vous pouvez ainsi lancer Aiden en tapant aiden dans n’importe quel terminal. La désactivation supprime le lien."
+
+[core.firstrun.desktop_integration]
+en = "Desktop integration"
+fr = "Intégration au bureau"
+
+[core.firstrun.desktop_integration_hint]
+en = "Aiden in the app menu, Open With and the default terminal choices, and the aiden command in ~/.local/bin. Off removes them."
+fr = "Ajoute Aiden au menu des applications, au menu « Ouvrir avec » et à la liste des terminaux par défaut, ainsi que la commande aiden dans ~/.local/bin. La désactivation retire ces ajouts."
+
+[core.firstrun.explorer_integration]
+en = "Explorer integration"
+fr = "Intégration à Explorer"
+
+[core.firstrun.explorer_integration_hint]
+en = "Open in Aiden on folders, and Aiden under Open with for text, code, images, databases and notebooks. Off removes them."
+fr = "Ajoute « Ouvrir dans Aiden » pour les dossiers et Aiden au menu « Ouvrir avec » pour les fichiers texte, le code, les images, les bases de données et les notebooks. La désactivation retire ces ajouts."
+
+[core.tray_act.aiden_can_t_find_itself_e]
+en = "Aiden can't find itself: {e}"
+fr = "Aiden ne trouve pas son propre exécutable : {e}"
+
+[core.tray_act.couldn_t_start_value1_e]
+en = "Couldn't start {value1}: {e}"
+fr = "Impossible de lancer {value1} : {e}"
+
+[core.tray.nothing_running]
+en = "Nothing running"
+fr = "Aucun programme en cours"
+
+[core.tray.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[core.tray.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[core.tray.restart_the_session_daemon_and_end_its_programs]
+en = "Restart the session daemon and end its programs?"
+fr = "Redémarrer le démon de session et arrêter ses programmes ?"
+
+[core.tray.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[core.tray.ok]
+en = "OK"
+fr = "OK"
+
+[core.tray.open_aiden]
+en = "Open Aiden"
+fr = "Ouvrir Aiden"
+
+[core.tray.new_window]
+en = "New Window"
+fr = "Nouvelle fenêtre"
+
+[core.tray.reopen_window]
+en = "Reopen Window"
+fr = "Rouvrir la fenêtre"
+
+[core.tray.connect_from_mobile]
+en = "Connect from Mobile…"
+fr = "Se connecter depuis un appareil mobile…"
+
+[core.tray.share_sessions]
+en = "Share Sessions"
+fr = "Partager les sessions"
+
+[core.tray.start_at_login]
+en = "Start at Login"
+fr = "Lancer à l’ouverture de session"
+
+[core.tray.restart_to_update]
+en = "Restart to Update"
+fr = "Redémarrer pour mettre à jour"
+
+[core.tray.settings]
+en = "Settings…"
+fr = "Paramètres…"
+
+[core.tray.restart_session_daemon]
+en = "Restart Session Daemon"
+fr = "Redémarrer le démon de session"
+
+[core.tray.stop_sessions]
+en = "Stop Sessions…"
+fr = "Arrêter les sessions…"
+
+[core.tray.waiting]
+en = "{count, plural, one {# needs you} other {# need you}}"
+fr = "{count, plural, one {# programme attend votre intervention} other {# programmes attendent votre intervention}}"
+
+[core.tray.window_with_programs]
+en = "{count, plural, one {Window {name} (# program)} other {Window {name} (# programs)}}"
+fr = "{count, plural, one {Fenêtre {name} (# programme)} other {Fenêtre {name} (# programmes)}}"
+
+[core.tray.stop_programs]
+en = "{count, plural, one {Stop # program?} other {Stop # programs?}}"
+fr = "{count, plural, one {Arrêter # programme ?} other {Arrêter # programmes ?}}"
+
+[core.tray.stop_detail]
+en = "{count, plural, =0 {Sessions come back the next time Aiden starts.} one {# agent is mid-turn. Sessions come back the next time Aiden starts.} other {# agents are mid-turn. Sessions come back the next time Aiden starts.}}"
+fr = "{count, plural, =0 {Les sessions seront restaurées au prochain démarrage de Aiden.} one {# agent est en train de répondre. Les sessions seront restaurées au prochain démarrage de Aiden.} other {# agents sont en train de répondre. Les sessions seront restaurées au prochain démarrage de Aiden.}}"
+
+[core.tray.value1_working]
+en = "{value1} working"
+fr = "{value1} en cours de traitement"
+
+[core.tray.value1_running]
+en = "{value1} running"
+fr = "{value1} en cours d’exécution"
+
+[core.tray.name_nothing_running]
+en = "{NAME}: nothing running"
+fr = "{NAME} : rien en cours d’exécution"
+
+[core.tray.name_value2]
+en = "{NAME}: {value2}"
+fr = "{NAME} : {value2}"
+
+[core.tray.pane_value1]
+en = "Pane {value1}"
+fr = "Volet {value1}"
+
+[core.tray.window_name]
+en = "Window {name}"
+fr = "Fenêtre {name}"
+
+[core.tray.it_couldn_t_become_this_build_in_place_why]
+en = "It couldn't become this build in place ({why}) and kept running as it was. Restarting it ends the programs it runs: omp sessions resume, agents and editors start again, other panes come back as shells with their scrollback."
+fr = "Le passage à cette version sans redémarrage a échoué ({why}). La version actuelle continue de fonctionner. Un redémarrage arrête les programmes en cours d’exécution : les sessions omp reprennent, les agents et les éditeurs redémarrent, et les autres volets se rouvrent dans un shell avec leur historique de défilement."
+
+[core.tray.the_sessions_were_not_stopped]
+en = "The sessions were not stopped"
+fr = "Les sessions n’ont pas été arrêtées"
+
+[core.tray.the_sessions_could_not_be_reached]
+en = "The sessions could not be reached"
+fr = "Impossible de joindre les sessions"
+
+[core.tray.nothing_was_stopped]
+en = "Nothing was stopped."
+fr = "Rien n’a été arrêté."
+
+[core.palette_group.create]
+en = "Create"
+fr = "Créer"
+
+[core.palette_group.add]
+en = "Add"
+fr = "Ajouter"
+
+[core.palette_group.open]
+en = "Open"
+fr = "Ouvrir"
+
+[core.palette_group.panes]
+en = "Panes"
+fr = "Volets"
+
+[core.palette_group.recently_closed]
+en = "Recently closed"
+fr = "Fermés récemment"
+
+[core.palette_group.database]
+en = "Database"
+fr = "Base de données"
+
+[core.palette_group.notebook]
+en = "Notebook"
+fr = "Notebook"
+
+[core.palette_group.board]
+en = "Board"
+fr = "Tableau"
+
+[core.palette_group.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[core.palette_group.plugins]
+en = "Plugins"
+fr = "Extensions"
+
+[core.palette_group.agents]
+en = "Agents"
+fr = "Agents"
+
+[core.palette_group.recent]
+en = "Recent"
+fr = "Récents"
+
+[core.secure.secure_keyboard_entry_is_on_other_apps_can_t]
+en = "Secure Keyboard Entry is on: other apps can't read what you type"
+fr = "La saisie sécurisée est activée : les autres applications ne peuvent pas lire ce que vous tapez"
+
+[core.keys.some_keybinds_were_left_out]
+en = "Some keybinds were left out"
+fr = "Certains raccourcis clavier ont été ignorés"
+
+[core.keys.no_plugin_has_this_action]
+en = "No plugin has this action"
+fr = "Aucune extension ne propose cette action"
+
+[core.keys.and_value1_more]
+en = " (and {value1} more)"
+fr = " (et {value1} de plus)"
+
+[core.view.file_not_found]
+en = "File not found"
+fr = "Fichier introuvable"
+
+[core.settings_headings.annotated]
+en = "Annotated"
+fr = "Annotés"
+
+[core.settings_headings.sized]
+en = "Sized"
+fr = "Tailles variables"
+
+[core.settings_markdown_colors.plain]
+en = "Plain"
+fr = "Unies"
+
+[core.settings_markdown_colors.theme]
+en = "Theme"
+fr = "Thème"
+
+[core.settings_diff_layout.inline]
+en = "Inline"
+fr = "Sur une colonne"
+
+[core.settings_diff_layout.split]
+en = "Split"
+fr = "Côte à côte"
+
+[core.settings_composer_text.plain_text]
+en = "Plain text"
+fr = "Texte brut"
+
+[core.settings_composer_text.markdown]
+en = "Markdown"
+fr = "Markdown"
+
+[core.settings_material.liquid_glass]
+en = "Liquid Glass"
+fr = "Liquid Glass"
+
+[core.settings_material.clear]
+en = "Clear"
+fr = "Transparent"
+
+[core.settings_material.solid]
+en = "Solid"
+fr = "Opaque"
+
+[core.settings_density.compact]
+en = "Compact"
+fr = "Compact"
+
+[core.settings_density.islands]
+en = "Islands"
+fr = "Îlots"
+
+[core.settings_layout.rail]
+en = "Rail"
+fr = "Rail"
+
+[core.settings_layout.float]
+en = "Float"
+fr = "Flottant"
+
+[core.settings_layout.tiles]
+en = "Tiles"
+fr = "Mosaïque"
+
+[core.settings_layout.studio]
+en = "Studio"
+fr = "Studio"
+
+[core.settings_layout.dock]
+en = "Dock"
+fr = "Dock"
+
+[core.settings_machine_size.2_vcpu_4_gb]
+en = "2 vCPU · 4 GB"
+fr = "2 vCPU · 4 Go"
+
+[core.settings_machine_size.4_vcpu_8_gb]
+en = "4 vCPU · 8 GB"
+fr = "4 vCPU · 8 Go"
+
+[core.settings_machine_size.8_vcpu_16_gb]
+en = "8 vCPU · 16 GB"
+fr = "8 vCPU · 16 Go"
+
+[core.settings_prompt_style.your_p10k_config]
+en = "Your p10k config"
+fr = "Votre configuration p10k"
+
+[core.settings_prompt_style.aiden]
+en = "Aiden"
+fr = "Aiden"
+
+[core.settings_prompt_style.lean]
+en = "Lean"
+fr = "Lean"
+
+[core.settings_prompt_style.classic]
+en = "Classic"
+fr = "Classic"
+
+[core.settings_prompt_style.rainbow]
+en = "Rainbow"
+fr = "Rainbow"
+
+[core.settings_prompt_style.pure]
+en = "Pure"
+fr = "Pure"
+
+[core.settings_prompt_style.starship]
+en = "Starship"
+fr = "Starship"
+
+[core.settings_prompt_style.spaceship]
+en = "Spaceship"
+fr = "Spaceship"
+
+[core.settings_prompt_style.robby_russell]
+en = "Robby Russell"
+fr = "Robby Russell"
+
+[core.settings_prompt_style.agnoster]
+en = "Agnoster"
+fr = "Agnoster"
+
+[core.settings_prompt_style.catppuccin_powerline]
+en = "Catppuccin Powerline"
+fr = "Catppuccin Powerline"
+
+[core.settings_prompt_style.gruvbox_rainbow]
+en = "Gruvbox Rainbow"
+fr = "Gruvbox Rainbow"
+
+[core.settings_prompt_style.pastel_powerline]
+en = "Pastel Powerline"
+fr = "Pastel Powerline"
+
+[core.settings_prompt_style.tokyo_night]
+en = "Tokyo Night"
+fr = "Tokyo Night"
+
+[core.world.couldn_t_open_what_aiden_was_started_with]
+en = "Couldn't open what Aiden was started with"
+fr = "Impossible d’ouvrir l’élément transmis à Aiden au démarrage"
+
+[core.settings_io.no_config_directory]
+en = "no configuration directory"
+fr = "aucun dossier de configuration"
+
+[core.settings_io.no_local_storage]
+en = "no local storage"
+fr = "aucun stockage local"
+
+[core.settings_io.browser_refused]
+en = "the browser refused to store the settings"
+fr = "le navigateur a refusé d’enregistrer les paramètres"
+
+[core.settings_msaa_label.off]
+en = "Off"
+fr = "Désactivé"
+
+[core.settings_msaa_label.2]
+en = "2×"
+fr = "2×"
+
+[core.settings_msaa_label.4]
+en = "4×"
+fr = "4×"
+
+[core.settings_msaa_label.8]
+en = "8×"
+fr = "8×"
+
+[core.settings_frame_rate_label.display]
+en = "Display"
+fr = "Selon l’écran"
+
+[core.settings_frame_rate_label.120]
+en = "120"
+fr = "120"
+
+[core.settings_frame_rate_label.60]
+en = "60"
+fr = "60"
+
+[core.settings_frame_rate_label.30]
+en = "30"
+fr = "30"
+
+[core.settings_pane_headers_label.never]
+en = "Never"
+fr = "Jamais"
+
+[core.settings_pane_headers_label.when_split]
+en = "When split"
+fr = "Avec plusieurs volets"
+
+[core.settings_pane_headers_label.always]
+en = "Always"
+fr = "Toujours"
+
+[core.settings_program_settings_label.window]
+en = "Window"
+fr = "Fenêtre"
+
+[core.settings_program_settings_label.beside_the_chat]
+en = "Beside the chat"
+fr = "À côté de la conversation"
+
+[core.settings_welcome_intro_label.random]
+en = "Random"
+fr = "Aléatoire"
+
+[core.settings_welcome_intro_label.shockwave]
+en = "Shockwave"
+fr = "Onde de choc"
+
+[core.settings_welcome_intro_label.dot_matrix]
+en = "Dot-matrix"
+fr = "Matrice de points"
+
+[core.settings_theme_pref_label.system]
+en = "System"
+fr = "Système"
+
+[core.settings_theme_pref_label.light]
+en = "Light"
+fr = "Clair"
+
+[core.settings_theme_pref_label.dark]
+en = "Dark"
+fr = "Sombre"
+
+[core.settings_provider_label.aiden_cloud]
+en = "Aiden Cloud"
+fr = "Aiden Cloud"
+
+[core.settings_provider_label.self_hosted]
+en = "Self-hosted"
+fr = "Auto-hébergé"
+
+[core.settings_keymap_preset_label.aiden]
+en = "Aiden"
+fr = "Aiden"
+
+[core.settings_keymap_preset_label.ghostty]
+en = "Ghostty"
+fr = "Ghostty"
+
+[core.settings_keymap_preset_label.kitty]
+en = "kitty"
+fr = "kitty"
+
+[core.settings_keymap_preset_label.cmux]
+en = "cmux"
+fr = "cmux"
+
+[core.settings_keymap_preset_label.tmux]
+en = "tmux"
+fr = "tmux"
+
+[core.settings_quick_style_label.drop]
+en = "Drop"
+fr = "Dérouler"
+
+[core.settings_quick_style_label.summon]
+en = "Summon"
+fr = "Faire apparaître"
+
+[core.settings_option_key_label.auto]
+en = "Auto"
+fr = "Auto"
+
+[core.settings_option_key_label.off]
+en = "Off"
+fr = "Désactivé"
+
+[core.settings_option_key_label.both]
+en = "Both"
+fr = "Les deux"
+
+[core.settings_option_key_label.left]
+en = "Left"
+fr = "Gauche"
+
+[core.settings_option_key_label.right]
+en = "Right"
+fr = "Droite"
+
+[core.settings_figure_format_label.png]
+en = "PNG"
+fr = "PNG"
+
+[core.settings_figure_format_label.retina]
+en = "Retina"
+fr = "Retina"
+
+[core.settings_figure_format_label.svg]
+en = "SVG"
+fr = "SVG"
+
+[core.settings_location_label.remember_last_location]
+en = "Remember last location"
+fr = "Mémoriser le dernier emplacement"
+
+[core.settings_location_label.always_use_this_location]
+en = "Always use this location"
+fr = "Toujours utiliser cet emplacement"
+
+[core.settings_location_label.remember_last_location_for_this_session]
+en = "Remember last location for this session"
+fr = "Mémoriser le dernier emplacement pour cette session"
+
+[core.settings_wrap_label.never]
+en = "Never"
+fr = "Jamais"
+
+[core.settings_wrap_label.at_word_boundaries]
+en = "At word boundaries"
+fr = "Entre les mots"
+
+[core.settings_wrap_label.at_character_boundaries]
+en = "At character boundaries"
+fr = "Entre les caractères"
+
+[core.settings_wrap_label.at_whitespace_boundaries]
+en = "At whitespace boundaries"
+fr = "Aux espaces blancs"
+
+[core.settings_part_title.colors]
+en = "Colors"
+fr = "Couleurs"
+
+[core.settings_part_title.fill]
+en = "Fill"
+fr = "Remplissage"
+
+[core.settings_part_title.shape]
+en = "Shape"
+fr = "Forme"
+
+[core.settings_part_title.frame]
+en = "Frame"
+fr = "Cadre"
+
+[core.settings_part_title.line_end]
+en = "Line end"
+fr = "Fin de ligne"
+
+[core.settings_part_title.gap]
+en = "Gap"
+fr = "Espacement"
+
+[core.settings_part_title.prompt_character]
+en = "Prompt character"
+fr = "Caractère d’invite"
+
+[core.settings_part_title.separators]
+en = "Separators"
+fr = "Séparateurs"
+
+[core.settings_part_title.git]
+en = "Git"
+fr = "Git"
+
+[core.settings_part_title.directory]
+en = "Directory"
+fr = "Répertoire"
+
+[core.settings_part_title.icons]
+en = "Icons"
+fr = "Icônes"
+
+[core.settings_part_title.clock]
+en = "Clock"
+fr = "Horloge"
+
+[core.settings_part_hint.every_segment_s_colors_with_a_light_and_a]
+en = "Every segment's colors, with a light and a dark variant that follow the theme."
+fr = "Couleurs de chaque segment, avec une variante claire et une variante sombre selon le thème."
+
+[core.settings_part_hint.segments_as_colored_blocks_or_as_colored_text]
+en = "Segments as colored blocks, or as colored text."
+fr = "Afficher les segments sous forme de blocs colorés ou de texte coloré."
+
+[core.settings_part_hint.how_blocks_end_and_divide_applies_to_block_fill]
+en = "How blocks end and divide. Applies to block fill."
+fr = "Forme des extrémités et des séparations des blocs. S’applique au remplissage par blocs."
+
+[core.settings_part_hint.lines_tying_the_bar_to_the_input_line_below]
+en = "Lines tying the bar to the input line below it."
+fr = "Traits qui relient la barre à la ligne de saisie en dessous."
+
+[core.settings_part_hint.the_frame_s_right_ends_down_the_right_edge]
+en = "The frame's right ends, down the right edge. Applies with a frame."
+fr = "Extrémités du cadre le long du bord droit. S’applique lorsqu’un cadre est affiché."
+
+[core.settings_part_hint.what_fills_the_room_between_the_bar_s_left]
+en = "What fills the room between the bar's left and right sides."
+fr = "Ce qui remplit l’espace entre les parties gauche et droite de la barre."
+
+[core.settings_part_hint.the_character_before_what_you_type_it_turns_red]
+en = "The character before what you type; it turns red after an error."
+fr = "Caractère qui précède la saisie ; il devient rouge après une erreur."
+
+[core.settings_part_hint.what_goes_between_segments_applies_to_text_fill]
+en = "What goes between segments. Applies to text fill."
+fr = "Éléments placés entre les segments. S’applique au remplissage en mode texte."
+
+[core.settings_part_hint.how_the_branch_and_its_changes_read]
+en = "How the branch and its changes read."
+fr = "Affichage de la branche et de ses modifications."
+
+[core.settings_part_hint.how_much_of_the_working_directory_shows]
+en = "How much of the working directory shows."
+fr = "Partie du chemin du répertoire de travail à afficher."
+
+[core.settings_part_hint.segment_icons_or_words_and_plain_text]
+en = "Segment icons, or words and plain text."
+fr = "Segments avec des icônes ou des mots, ou en texte brut."
+
+[core.settings_part_hint.how_the_time_reads]
+en = "How the time reads."
+fr = "Format d’affichage de l’heure."
+
+[core.command_feedback.copied_pane_id]
+en = "Copied pane ID"
+
+[core.command_feedback.reloaded_settings]
+en = "Reloaded settings"
+fr = "Paramètres rechargés"
+
+[core.command_feedback.screenshots_need_the_aiden_app]
+en = "Screenshots need the Aiden app"
+fr = "Les captures d’écran nécessitent l’application Aiden"
+
+[core.command_feedback.a_browser_tab_cannot_read_its_window_back]
+en = "A browser tab cannot read its window back"
+fr = "Un onglet du navigateur ne peut pas capturer le contenu de sa fenêtre"
+
+[core.command_feedback.could_not_write_the_command_s_output]
+en = "Could not write the command's output"
+fr = "Impossible d’écrire la sortie de la commande"
+
+[core.command_feedback.the_whole_output_needs_the_aiden_app]
+en = "The whole output needs the Aiden app"
+fr = "L’application Aiden est nécessaire pour obtenir la sortie complète"
+
+[core.command_feedback.a_browser_tab_has_no_editor_to_open_it]
+en = "A browser tab has no editor to open it in"
+fr = "Aucun éditeur n’est disponible pour l’ouvrir dans un onglet du navigateur"
+
+[core.command_feedback.could_not_write_the_scrollback]
+en = "Could not write the scrollback"
+fr = "Impossible d’écrire l’historique de défilement"
+
+[core.command_feedback.open_scrollback_needs_the_aiden_app]
+en = "Open scrollback needs the Aiden app"
+fr = "L’ouverture de l’historique de défilement nécessite l’application Aiden"
+
+[core.command_feedback.aiden_keeps_no_logs_here]
+en = "Aiden keeps no logs here"
+fr = "Aiden ne conserve aucun journal ici"
+
+[core.command_feedback.there_is_no_home_folder_to_keep_them_in]
+en = "There is no home folder to keep them in"
+fr = "Aucun dossier personnel où les conserver"
+
+[core.command_feedback.could_not_write_the_app_state]
+en = "Could not write the app state"
+fr = "Impossible d’écrire l’état de l’application"
+
+[core.command_feedback.the_log_is_in_the_browser_s_console]
+en = "The log is in the browser's console"
+fr = "Le journal se trouve dans la console du navigateur"
+
+[core.command_feedback.localstorage_aiden_log_sets_what_it_shows]
+en = "localStorage.AIDEN_LOG sets what it shows"
+fr = "localStorage.AIDEN_LOG détermine le contenu du journal"
+
+[core.command_feedback.aiden_keeps_no_app_data_here]
+en = "Aiden keeps no app data here"
+fr = "Aiden ne conserve aucune donnée d’application ici"
+
+[core.command_feedback.there_is_no_home_folder_to_keep_it_in]
+en = "There is no home folder to keep it in"
+fr = "Aucun dossier personnel où la conserver"
+
+[core.command_feedback.app_data_needs_the_aiden_app]
+en = "App data needs the Aiden app"
+fr = "L’accès aux données d’application nécessite l’application Aiden"
+
+[core.command_feedback.a_browser_tab_keeps_no_files]
+en = "A browser tab keeps no files"
+fr = "Un onglet du navigateur ne conserve aucun fichier"
+
+[core.command_feedback.was_before_rename_to_undo]
+en = "was “{before}” · rename to undo"
+fr = "Ancien nom : « {before} » · renommer pour annuler"
+
+[core.command_feedback.tab_is_now_name]
+en = "Tab is now “{name}”"
+fr = "L’onglet s’appelle désormais « {name} »"
+
+[core.world_scenario.link_hold_no_pane_has_focus]
+en = "link-hold: no pane has focus"
+fr = "link-hold : aucun volet n’a le focus"
+
+[core.world_scenario.no_running_shell_has_focus]
+en = "no running shell has focus"
+fr = "Aucun shell en cours d’exécution n’a le focus"
+
+[core.world_scenario.expect_no_terminal_has_focus]
+en = "expect: no terminal has focus"
+fr = "expect : aucun terminal n’a le focus"
+
+[core.world_scenario.quick_no_quick_terminal_here]
+en = "quick: no quick terminal here"
+fr = "quick : aucun terminal rapide ici"
+
+[core.world_scenario.crash_pane_no_pane_has_focus]
+en = "crash-pane: no pane has focus"
+fr = "crash-pane : aucun volet n’a le focus"
+
+[core.world_scenario.gpu_hang_no_device_reported_yet]
+en = "gpu-hang: no device reported yet"
+fr = "gpu-hang : aucun périphérique signalé pour l’instant"
+
+[core.world_scenario.no_state_directory_to_record_into]
+en = "no state directory to record into"
+fr = "Aucun répertoire d’état où enregistrer"
+
+[core.world_scenario.plugins_fixtures_a_daemon_runs_this_machine_s_panes]
+en = "plugins fixtures: a daemon runs this machine's panes, with its own plugins"
+fr = "Données de test des extensions : un démon gère les volets de cette machine avec ses propres extensions"
+
+[core.world_scenario.plugins_load_a_daemon_runs_this_machine_s_panes]
+en = "plugins load: a daemon runs this machine's panes, with its own plugins"
+
+[core.world_scenario.plugins_load_not_a_directory]
+en = "plugins load: {path} is not a directory"
+
+[core.world_scenario.plugins_load_no_package]
+en = "plugins load: {path} holds no plugin package"
+
+[core.world_scenario.plugins_load_failed]
+en = "plugins load: {path}: {error}"
+
+[core.world_scenario.link_hold_no_match]
+en = "link-hold: no marked link holds {text}"
+fr = "link-hold : aucun lien marqué ne contient {text}"
+
+[core.world_scenario.staging_fixtures_e]
+en = "staging fixtures: {e}"
+fr = "Données de test de l’indexation : {e}"
+
+[core.world_scenario.session_record_why]
+en = "session-record: {why}"
+fr = "session-record : {why}"
+
+[core.world_scenario.session_record_e]
+en = "session-record: {e}"
+fr = "session-record : {e}"
+
+[core.world_scenario.session_replay_e]
+en = "session-replay: {e}"
+fr = "session-replay : {e}"
+
+[core.account_browser.not_found]
+en = "Not found"
+fr = "Introuvable"
+
+[core.account_browser.this_sign_in_link_is_out_of_date]
+en = "This sign-in link is out of date"
+fr = "Ce lien de connexion a expiré"
+
+[core.account_browser.it_doesn_t_belong_to_the_sign_in_aiden]
+en = "It doesn't belong to the sign-in Aiden is waiting for. Start again from Aiden."
+fr = "Ce lien ne correspond pas à la demande de connexion en attente dans Aiden. Recommencez depuis Aiden."
+
+[core.account_browser.couldn_t_sign_in_to_aiden]
+en = "Couldn't sign in to Aiden"
+fr = "Impossible de se connecter à Aiden"
+
+[core.account_browser.signed_in_to_aiden]
+en = "Signed in to Aiden"
+fr = "Connexion à Aiden réussie"
+
+[core.account_browser.you_can_close_this_tab_and_go_back_to]
+en = "You can close this tab and go back to Aiden."
+fr = "Vous pouvez fermer cet onglet et revenir à Aiden."
+
+[core.update_recovery.macos_runs_this_aiden_from_a_read_only_copy]
+en = "macOS runs this Aiden from a read-only copy because it still carries the quarantine of its download. Choose Move to Applications when Aiden offers it, or run `xattr -dr com.apple.quarantine` on Aiden Studio.app and open it again."
+fr = "macOS exécute cette version de Aiden depuis une copie en lecture seule, car elle est encore en quarantaine depuis son téléchargement. Choisissez « Déplacer vers Applications » lorsque Aiden vous le propose, ou exécutez `xattr -dr com.apple.quarantine` sur Aiden Studio.app, puis ouvrez de nouveau l’application."
+
+[core.update_recovery.the_downloaded_update_doesn_t_match_its_checksum]
+en = "The downloaded update doesn't match its checksum."
+fr = "La somme de contrôle de la mise à jour téléchargée ne correspond pas à celle attendue."
+
+[core.update_recovery.your_account_can_t_change_that_folder_update_aiden]
+en = " Your account can't change that folder: update Aiden as its owner or an administrator, or keep it in a folder you own."
+fr = " Votre compte ne peut pas modifier ce dossier : mettez Aiden à jour depuis le compte propriétaire du dossier ou un compte administrateur, ou placez Aiden dans un dossier qui vous appartient."
+
+[core.machine.this_mac]
+en = "this Mac"
+fr = "ce Mac"
+
+[core.machine.this_pc]
+en = "this PC"
+fr = "ce PC"
+
+[core.machine.this_computer]
+en = "this computer"
+fr = "cet ordinateur"
+
+[core.machine.this_mac_label]
+en = "This Mac"
+fr = "Ce Mac"
+
+[core.machine.this_pc_label]
+en = "This PC"
+fr = "Ce PC"
+
+[core.machine.this_computer_label]
+en = "This computer"
+fr = "Cet ordinateur"
+
+[core.commands.toggle_sticky_scroll]
+en = "Toggle sticky scroll"
+fr = "Activer/désactiver le défilement épinglé"
+
+[core.commands.download_grammar]
+en = "Download Tree-sitter grammar"
+fr = "Télécharger la grammaire Tree-sitter"
+
+[core.commands.toggle_git_blame]
+en = "Toggle Git Blame"
+fr = "Activer/désactiver Git Blame"
+
+[core.commands.toggle_git_blame_gutter]
+en = "Toggle Git Blame Gutter"
+fr = "Activer/désactiver la gouttière Git Blame"
+
+[core.commands.toggle_minimap]
+en = "Toggle Minimap"
+fr = "Activer/désactiver la minimap"
+
+[core.commands.toggle_font_ligatures]
+en = "Toggle Font Ligatures"
+fr = "Activer/désactiver les ligatures de police"
+
+[core.commands.cycle_line_number_mode]
+en = "Cycle Line Number Mode"
+fr = "Changer le mode des numéros de ligne"
+
+[core.commands.cycle_whitespace_mode]
+en = "Cycle Whitespace Rendering"
+fr = "Changer l’affichage des espaces"
+
+[core.commands.focus_changes]
+en = "Focus Changes"
+fr = "Placer le focus sur les modifications"
+
+[core.commands.focus_branches]
+en = "Focus Branches & Tags"
+fr = "Placer le focus sur les branches et les étiquettes"
+
+[core.commands.copy_relative_path]
+en = "Copy relative path"
+fr = "Copier le chemin relatif"
+
+[core.commands.focus_file_tree]
+en = "Focus File Tree"
+fr = "Placer le focus sur l’arborescence des fichiers"
+
+[core.help.report]
+en = "send feedback from a message or standard input (`aiden report --help`)"
+
+[core.help.perf]
+en = "where Aiden's time went, from background profiling (`aiden perf --help`)"
+fr = "où est passé le temps de Aiden, d’après le profilage en arrière-plan (`aiden perf --help`)"
+
+[core.commands.list_pull_requests]
+en = "List pull requests"
+fr = "Lister les pull requests"
+
+[core.commands.list_issues]
+en = "List issues"
+fr = "Lister les tickets"
+
+[core.commands.list_actions_runs]
+en = "List Actions runs"
+fr = "Lister les exécutions Actions"
+
+[core.command_keywords.list_pull_requests]
+en = "github|pr|prs|pulls|review|merge"
+fr = "github|pr|prs|pull requests|revue|fusion|merge"
+
+[core.command_keywords.list_issues]
+en = "github|issues|bugs|tickets"
+fr = "github|tickets|issues|bugs"
+
+[core.command_keywords.list_actions_runs]
+en = "github|actions|ci|workflows|runs|checks|builds"
+fr = "github|actions|ci|workflows|exécutions|vérifications|builds"

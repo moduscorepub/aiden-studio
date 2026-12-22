@@ -1,0 +1,329 @@
+[film.extension]
+en = "Choose a file name ending in .mp4."
+
+[film.preview]
+en = "Preview"
+
+[film.export]
+en = "Export MP4"
+
+[film.copy]
+en = "Copy Lua"
+
+[film.copied]
+en = "Lua copied. Redaction hides pixels in the film, not the text in the script."
+
+[film.reset]
+en = "Reset from steps"
+
+[film.lua]
+en = "Film script"
+
+[film.trust]
+en = "Preview and export run Lua and app commands. Only run trusted recordings."
+
+[film.rendering]
+en = "Rendering preview…"
+
+[film.exporting]
+en = "Exporting MP4…"
+
+[film.exported]
+en = "Exported {path}"
+
+[film.preset]
+en = "Film preset"
+
+[film.studio]
+en = "Studio"
+
+[film.close]
+en = "Close"
+
+[film.flat]
+en = "Flat"
+
+[film.beat]
+en = "Beat"
+
+[film.direction]
+en = "Direction"
+
+[film.target]
+en = "CSS selector"
+
+[film.auto]
+en = "Auto"
+
+[film.frame]
+en = "Frame"
+
+[film.follow]
+en = "Follow"
+
+[film.lift]
+en = "Lift"
+
+[film.cut]
+en = "Cut"
+
+[film.redact]
+en = "Redact"
+
+[film.invalid_bpm]
+en = "Enter a tempo greater than zero."
+
+[film.redact_target]
+en = "Enter a CSS selector to redact on step {index}."
+
+[recorder.add]
+en = "Add a step"
+fr = "Ajouter une étape"
+
+[recorder.add_hint]
+en = "Add a step: click .sel · key Meta+k · shot name · wait 500"
+fr = "Ajouter une étape : click .sel · key Meta+k · shot name · wait 500"
+
+[recorder.add_shot]
+en = "Add a shot after"
+fr = "Insérer une capture après"
+
+[recorder.add_wait]
+en = "Add a wait after"
+fr = "Insérer une pause après"
+
+[recorder.clear]
+en = "Clear steps"
+fr = "Effacer les étapes"
+
+[recorder.copied]
+en = "Copied as scenario"
+fr = "Copié au format scénario"
+
+[recorder.copy]
+en = "Copy as scenario"
+fr = "Copier au format scénario"
+
+[recorder.delete_step]
+en = "Delete step"
+fr = "Supprimer l’étape"
+
+[recorder.empty]
+en = "Record clicks, typing, keys, scrolls and drags in the inspected window as scenario steps."
+fr = "Enregistrez les clics, les saisies, les pressions de touches, les défilements et les glissements dans la fenêtre inspectée pour en faire des étapes de scénario."
+
+[recorder.file_error]
+en = "{path}: {error}"
+fr = "{path} : {error}"
+
+[recorder.missing_file]
+en = "Choose a file to save to"
+fr = "Choisissez le fichier dans lequel enregistrer le scénario"
+
+[recorder.name]
+en = "Name"
+fr = "Nom"
+
+[recorder.recording_name]
+en = "Recording name"
+fr = "Nom de l’enregistrement"
+
+[recorder.replay]
+en = "Replay"
+fr = "Rejouer"
+
+[recorder.replay_tooltip]
+en = "Replay the steps  ⌘⏎"
+fr = "Rejouer les étapes  ⌘⏎"
+
+[recorder.save]
+en = "Save"
+fr = "Enregistrer"
+
+[recorder.save_file]
+en = "Save to file"
+fr = "Enregistrer dans un fichier"
+
+[recorder.save_to]
+en = "Save to"
+fr = "Enregistrer dans"
+
+[recorder.save_tooltip]
+en = "Save the scenario"
+fr = "Enregistrer le scénario"
+
+[recorder.saved]
+en = "Saved {path}"
+fr = "Enregistré dans {path}"
+
+[recorder.speed]
+en = "Replay speed"
+fr = "Vitesse de lecture"
+
+[recorder.speed_extremely_slow]
+en = "Extremely slow"
+fr = "Extrêmement lente"
+
+[recorder.speed_normal]
+en = "Normal"
+fr = "Normale"
+
+[recorder.speed_slow]
+en = "Slow"
+fr = "Lente"
+
+[recorder.speed_very_slow]
+en = "Very slow"
+fr = "Très lente"
+
+[recorder.start]
+en = "Start recording"
+fr = "Démarrer l’enregistrement"
+
+[recorder.start_tooltip]
+en = "Start recording  ⌘E"
+fr = "Démarrer l’enregistrement  ⌘E"
+
+[recorder.step]
+en = "Step {index}"
+fr = "Étape {index}"
+
+[recorder.step_count]
+en = "{count, plural, one {{count} step} other {{count} steps}}"
+fr = "{count, plural, one {{count} étape} other {{count} étapes}}"
+
+[recorder.steps]
+en = "Steps"
+fr = "Étapes"
+
+[recorder.stop]
+en = "Stop recording"
+fr = "Arrêter l’enregistrement"
+
+[recorder.stop_replay]
+en = "Stop replay"
+fr = "Arrêter la lecture"
+
+[recorder.stop_replay_tooltip]
+en = "Stop the replay  ⌘⏎"
+fr = "Arrêter la lecture  ⌘⏎"
+
+[recorder.stop_tooltip]
+en = "Stop recording  ⌘E"
+fr = "Arrêter l’enregistrement  ⌘E"
+
+[recorder.toolbar]
+en = "Recorder"
+fr = "Enregistreur"
+
+[device.dimensions]
+en = "Dimensions"
+fr = "Dimensions"
+
+[device.dpr]
+en = "DPR"
+fr = "DPR"
+
+[device.dpr_label]
+en = "Device pixel ratio"
+fr = "Rapport de pixels de l’appareil"
+
+[device.dpr_tip]
+en = "Device pixel ratio: {scale} · applies to headless sessions; windows keep the display's"
+fr = "Rapport de pixels de l’appareil : {scale} · s’applique aux sessions sans interface graphique ; les fenêtres conservent le rapport de l’écran"
+
+[device.height]
+en = "Height"
+fr = "Hauteur"
+
+[device.height_tip]
+en = "Height  ↑↓"
+fr = "Hauteur  ↑↓"
+
+[device.original_size]
+en = "window {width} × {height} @{scale}"
+fr = "fenêtre {width} × {height} @{scale}"
+
+[device.preset_desktop]
+en = "Desktop"
+fr = "Ordinateur"
+
+[device.preset_desktop_small]
+en = "Desktop (small)"
+fr = "Ordinateur (petit écran)"
+
+[device.preset_ipad_landscape]
+en = "iPad (landscape)"
+fr = "iPad (paysage)"
+
+[device.preset_ipad_pro]
+en = "iPad Pro 11″"
+fr = "iPad Pro 11″"
+
+[device.preset_iphone]
+en = "iPhone 15"
+fr = "iPhone 15"
+
+[device.preset_macbook_pro]
+en = "MacBook Pro 14″"
+fr = "MacBook Pro 14″"
+
+[device.preset_pixel]
+en = "Pixel 7"
+fr = "Pixel 7"
+
+[device.preset_size]
+en = "{width}×{height}"
+fr = "{width}×{height}"
+
+[device.preset_size_scaled]
+en = "{width}×{height} @{scale}"
+fr = "{width}×{height} @{scale}"
+
+[device.reset]
+en = "Reset to the window's size"
+fr = "Rétablir les dimensions de la fenêtre"
+
+[device.responsive]
+en = "Responsive"
+fr = "Adaptatif"
+
+[device.rotate]
+en = "Rotate"
+fr = "Pivoter"
+
+[device.toolbar]
+en = "Device toolbar"
+fr = "Barre d’outils des appareils"
+
+[device.touch]
+en = "Emulate touch"
+fr = "Simuler le tactile"
+
+[device.touch_tip]
+en = "Emulate touch: the mouse is a finger · ⌥ drag pinches, ⌥⇧ drag moves two fingers"
+fr = "Simuler le tactile : la souris sert de doigt · faites glisser avec ⌥ pour pincer, ou avec ⌥⇧ pour déplacer deux doigts"
+
+[device.width]
+en = "Width"
+fr = "Largeur"
+
+[device.width_tip]
+en = "Width  ↑↓"
+fr = "Largeur  ↑↓"
+
+[device.window]
+en = "window"
+fr = "fenêtre"
+
+[fps.idle]
+en = "– fps"
+fr = "– fps"
+
+[fps.value]
+en = "{rate} fps"
+fr = "{rate} fps"
+
+[overlay.dimensions]
+en = "  {width} × {height}"
+fr = "  {width} × {height}"

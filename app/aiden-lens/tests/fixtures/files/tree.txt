@@ -1,0 +1,17 @@
+[01;34m.[0m
+├── [00mbig.bin[0m
+├── [00mCargo.toml[0m
+├── [01;34mdocs[0m
+│   └── [00mguide.md[0m
+├── [00mmy notes.txt[0m
+├── [00mpackage.json[0m
+├── [00mphoto.png[0m
+├── [01;36mreadme-link[0m -> [00mREADME.md[0m
+├── [00mREADME.md[0m
+├── [01;32mrun.sh[0m
+└── [01;34msrc[0m
+    ├── [00mmain.rs[0m
+    └── [01;34mnested[0m
+        └── [00mlib.rs[0m
+
+4 directories, 11 files

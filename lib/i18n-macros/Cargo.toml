@@ -1,0 +1,17 @@
+[package]
+name = "aiden-i18n-macros"
+description = "Compiles transposed translation catalogs (a `[key]` table per message, a line per language) into the columns `aiden_i18n::Catalog` reads, for `aiden_i18n::catalog!`."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+aiden-hash.workspace = true
+
+[lints]
+workspace = true

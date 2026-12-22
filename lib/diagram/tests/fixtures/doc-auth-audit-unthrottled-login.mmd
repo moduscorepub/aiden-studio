@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant A as Attacker
+  participant R as routes/index.ts
+  participant L as login.controller.ts
+  participant P as password.ts
+  loop 41,212 attempts from 1,934 IPs
+    A->>R: POST /login {email, password}
+    R->>L: forwarded, no throttle
+    L->>P: checkPassword (bcrypt, 12 rounds)
+    P-->>L: false
+    L-->>A: 401 invalid credentials
+  end

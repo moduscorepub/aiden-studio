@@ -1,0 +1,17 @@
+[package]
+name = "aiden-encoding"
+description = "Binary-to-text encodings for the workspace: base64 on the base64 crate's SIMD engines (NEON, AVX2), with the lenient dialects file formats and terminal protocols speak, and hex on faster-hex's (NEON, AVX2, SSE4.1)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+base64.workspace = true
+base64-simd.workspace = true
+faster-hex.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,482 @@
+// Screen snapshots: what a session daemon keeps of a pane and what a window
+// attaching to it restores (`Screen`, without the scrollback) and the
+// scrollback that follows (`History`). `lib/term/src/screen/snapshot.rs`
+// is the Rust side: `Screen::save`/`restore` and
+// `Screen::save_history`/`restore_history` convert the screen to and from
+// these; the lines inside stay in the dense packing of
+// `lib/term/src/screen/pack.rs`.
+//
+// Compatibility. A build never refuses another build's snapshot for what it
+// does not know: fields it does not know are skipped, fields the writer did
+// not know read as their defaults. So:
+//
+// - Add a field: a new number, never a reused or renumbered one, and a
+//   default (0, empty, false, unset) that means what an older writer meant.
+// - Add a message kind: a new `oneof` number. An older reader ignores it.
+// - Add an enum value: an older reader refuses the snapshot (`Corrupt`), as
+//   it cannot show what it does not know.
+// - Never change a field's type or meaning; retire a field by reserving
+//   its number instead.
+//
+// Every enum here has a genuine default as its 0 value (what a fresh screen
+// has), so a writer that never set it is read right.
+syntax = "proto3";
+
+package aiden.term;
+
+// A designated character set (G0/G1).
+enum Charset {
+  // Plain ASCII.
+  CHARSET_ASCII = 0;
+  // DEC special graphics (line drawing).
+  CHARSET_LINE_DRAWING = 1;
+  // IBM code page 437.
+  CHARSET_CP437 = 2;
+  // The VAX 42 map.
+  CHARSET_VAX42 = 3;
+  // United Kingdom.
+  CHARSET_UK = 4;
+}
+
+// The state of a program's `OSC 9;4` progress report
+// (`notify::ProgressState`).
+enum ProgressState {
+  // None reported, or cleared.
+  PROGRESS_STATE_UNSET = 0;
+  PROGRESS_STATE_SET = 1;
+  PROGRESS_STATE_ERROR = 2;
+  PROGRESS_STATE_INDETERMINATE = 3;
+  PROGRESS_STATE_PAUSED = 4;
+}
+
+// The text cursor's shape (DECSCUSR).
+enum CursorShape {
+  CURSOR_SHAPE_BLOCK = 0;
+  CURSOR_SHAPE_UNDERLINE = 1;
+  CURSOR_SHAPE_BEAM = 2;
+}
+
+// Which mouse events are reported (?1000/?1002/?1003).
+enum MouseTracking {
+  MOUSE_TRACKING_OFF = 0;
+  MOUSE_TRACKING_NORMAL = 1;
+  MOUSE_TRACKING_BUTTON = 2;
+  MOUSE_TRACKING_ANY = 3;
+}
+
+// How mouse events are encoded (?1005/?1006/?1015/?1016).
+enum MouseEncoding {
+  MOUSE_ENCODING_LEGACY = 0;
+  MOUSE_ENCODING_UTF8 = 1;
+  MOUSE_ENCODING_SGR = 2;
+  MOUSE_ENCODING_URXVT = 3;
+  MOUSE_ENCODING_SGR_PIXEL = 4;
+}
+
+// An underline style (SGR `4:n`).
+enum Underline {
+  UNDERLINE_NONE = 0;
+  UNDERLINE_STRAIGHT = 1;
+  UNDERLINE_DOUBLE = 2;
+  UNDERLINE_CURLY = 3;
+  UNDERLINE_DOTTED = 4;
+  UNDERLINE_DASHED = 5;
+}
+
+// A color as the program asked for it; neither kind set is the theme's
+// default.
+message Color {
+  oneof kind {
+    // An entry of the 256-color palette.
+    uint32 indexed = 1;
+    // A 24-bit color, `0x00RRGGBB`.
+    fixed32 rgb = 2;
+  }
+}
+
+// The pen: colors and attributes printed and erased cells take.
+message Pen {
+  Color fg = 1;
+  Color bg = 2;
+  // `Default` follows the foreground.
+  Color underline_color = 3;
+  // SGR attribute bits (`cell::Attrs`).
+  uint32 attrs = 4;
+  Underline underline = 5;
+}
+
+// The cursor and its pen.
+message Cursor {
+  uint32 row = 1;
+  uint32 col = 2;
+  Pen pen = 3;
+  // The last column was printed; the next character wraps first.
+  bool wrap_pending = 4;
+}
+
+// What DECSC saved: the cursor, the modes that travel with it and the
+// designated character sets.
+message SavedCursor {
+  Cursor cursor = 1;
+  bool origin = 2;
+  bool autowrap = 3;
+  bool reverse_video = 4;
+  CursorShape shape = 5;
+  // Whether `shape` was set explicitly.
+  bool shape_set = 6;
+  bool blink = 7;
+  Charset g0 = 8;
+  Charset g1 = 9;
+  // Which of G0 (0) and G1 (1) is shifted in.
+  uint32 shift = 10;
+}
+
+// The independent DEC/ANSI modes (`screen::Modes`), one field each.
+message Modes {
+  bool app_cursor = 1;
+  bool show_cursor = 2;
+  bool bracketed_paste = 3;
+  bool autowrap = 4;
+  bool origin = 5;
+  bool insert = 6;
+  bool newline = 7;
+  bool reverse_video = 8;
+  bool auto_repeat = 9;
+  bool columns_132 = 10;
+  bool cursor_blink = 11;
+  MouseTracking mouse_tracking = 12;
+  MouseEncoding mouse_encoding = 13;
+  bool focus_events = 14;
+  bool synchronized = 15;
+  bool color_scheme = 16;
+  bool visibility = 17;
+  bool inband_resize = 18;
+  bool paste_events = 19;
+  bool termios_signals = 20;
+  bool decsace = 21;
+  // xterm modifyOtherKeys level (`CSI > 4 ; Pv m`): 0, 1 or 2.
+  uint32 modify_other_keys = 22;
+  // ?9001, win32-input-mode: a Windows `ConPTY` runs between the program
+  // and the screen.
+  bool win32_input = 23;
+}
+
+// A screen without its scrollback (`Screen::save`).
+message Screen {
+  uint32 cols = 1;
+  uint32 rows = 2;
+  // The `rows` lines on screen, packed (`pack::encode_lines`).
+  bytes grid = 3;
+  // While a full-screen program runs (`grid` is then the alternate
+  // screen): the main screen's lines, packed the same way.
+  optional bytes main_stash = 4;
+  Cursor cursor = 5;
+  // The cursor DECSC saved on the main screen, if any.
+  SavedCursor saved_main = 6;
+  // The cursor DECSC saved on the alternate screen, if any.
+  SavedCursor saved_alt = 7;
+  // The scroll region's first and last rows.
+  uint32 top = 8;
+  uint32 bottom = 9;
+  Modes modes = 10;
+  // The columns with a tab stop.
+  repeated uint32 tabs = 11;
+  Charset g0 = 12;
+  Charset g1 = 13;
+  // Which of G0 (0) and G1 (1) is shifted in.
+  uint32 shift = 14;
+  string title = 15;
+  string icon_title = 16;
+  // The working directory the shell reported, if it did.
+  optional string cwd = 17;
+  // The kitty keyboard flag stacks of the main and alternate screens
+  // (`KeyFlagStack::entries`, `KeyFlagStack::DEPTH` bytes each).
+  bytes key_flags_main = 18;
+  bytes key_flags_alt = 19;
+  CursorShape cursor_shape = 20;
+  // Whether `cursor_shape` was set explicitly (DECSCUSR).
+  bool cursor_shape_set = 21;
+  // The last finished shell command's exit status.
+  sint32 last_exit_status = 22;
+  // A shell command is running.
+  bool command_running = 23;
+  // The hyperlink the pen is writing with (0: none).
+  uint32 active_link = 24;
+  // The hyperlink pool: the key of each id from 1 (`HyperlinkPool::keys`).
+  repeated bytes link_keys = 25;
+  // The next surface handle.
+  uint32 surfaces_next = 26;
+  // The TSP messages that rebuild every surface
+  // (`Screen::surfaces_snapshot`).
+  bytes surfaces = 27;
+  // The main screen was cleared since it last scrolled.
+  bool cleared = 28;
+  // Where the shell's input starts (`OSC 133;B`); absent without one.
+  PromptInput prompt_input = 29;
+  // The current prompt bar's JSON (`screen/bar.rs`), kept apart from its
+  // row; absent without one.
+  optional string prompt_bar = 30;
+  // The next prompt's bar (`npp;p`), not attached yet.
+  optional string prompt_bar_next = 31;
+  // The current bar's prompt is up (from `OSC 133;A` to `C`).
+  bool prompt_bar_up = 32;
+  // How Aiden draws the native prompt's bars (`PromptConfig` as JSON).
+  optional string prompt_config = 33;
+  // The next prompt's shell state (`npp;s`, `ShellState` as JSON), not
+  // attached yet.
+  optional string prompt_state_next = 34;
+  // The values Aiden's segments computed for the pane (`Values` as JSON).
+  optional string prompt_values = 35;
+  // The progress the running program reported (`OSC 9;4`) and has not
+  // cleared since (`Screen::progress`): a window attaching mid-work learns
+  // it from here, as the program reports it only as its work starts.
+  ProgressState progress = 36;
+  // Its percent, 0-100.
+  uint32 progress_percent = 37;
+  // The program status records (OSC 7501, `Screen::status`) as the reports
+  // that set them again, least recently updated first: a `done` record
+  // waits for a window attaching after the program reported it.
+  repeated string status = 38;
+  // The program reported with OSC 7501 since the last shell prompt or full
+  // reset (`OSC 9;4` no longer stands in for it).
+  bool status_reported = 39;
+  // The root record is `OSC 9;4` progress standing in.
+  bool status_mapped = 40;
+  // The exit statuses of the finished commands at `grid`'s and
+  // `main_stash`'s prompt bars, which the packed lines leave out.
+  repeated BarStatus grid_statuses = 41;
+  repeated BarStatus main_stash_statuses = 42;
+  // The shell's own bar (`npp;p`, its JSON) of the screen's latest prompt
+  // in a fresh shell's state, and the directory it showed in
+  // (`Screen::fresh_prompt_bar`); absent without one.
+  optional string fresh_prompt_bar = 43;
+  optional string fresh_prompt_cwd = 44;
+  // Mid-sequence parser state (live mirror checkpoints): when set, the
+  // restored screen resumes parsing an unfinished UTF-8 or escape sequence
+  // from the very next byte. Unset in disk state files and at clean
+  // boundaries.
+  ParserState parser = 45;
+  // Kitty graphics state for the main and alternate screen buffers (live
+  // mirror checkpoints; unset in disk state files).
+  Graphics graphics_main = 46;
+  Graphics graphics_alt = 47;
+  // Cell pixel dimensions the graphics placements were laid out at (0: unset).
+  uint32 cell_width = 48;
+  uint32 cell_height = 49;
+  // What renderers draw while a synchronized update holds (?2026, `modes`
+  // says whether one does): the screen as the update began. A reader that
+  // finds an update held without it holds the saved screen instead.
+  HeldFrame held = 50;
+  // The running command began a synchronized update since it started
+  // (`Screen::command_drew`): it draws its frames in the cells.
+  bool command_drew = 51;
+  // The active OSC 133;C command line, independent of the program's OSC title.
+  string command_line = 52;
+  // Whether a line of the writer's (screen, stash or scrollback) may hold an
+  // OSC 66 block. Unset from writers that predate it, which the reader takes
+  // as set.
+  optional bool blocks = 53;
+  // The OSC 1337 user variables (`Screen::user_vars`), oldest first: a
+  // window attaching after a program reported one (omp its session file)
+  // still reads it. Left out of public copies.
+  repeated UserVar user_vars = 54;
+}
+
+// An OSC 1337 user variable (`SetUserVar`).
+message UserVar {
+  string name = 1;
+  string value = 2;
+}
+
+// The frame a held synchronized update draws (`screen/sync.rs`, `Frame`).
+message HeldFrame {
+  // The `rows` lines, packed like `Screen.grid`, and their bars' statuses.
+  bytes grid = 1;
+  repeated BarStatus grid_statuses = 2;
+  // The cursor's cell, shown or hidden; absent when it was off the screen.
+  optional uint32 cursor_row = 3;
+  uint32 cursor_col = 4;
+  bool show_cursor = 5;
+  CursorShape cursor_shape = 6;
+  // Whether `cursor_shape` was set explicitly (DECSCUSR).
+  bool cursor_shape_set = 7;
+  bool cursor_blink = 8;
+}
+
+// Which part of a CSI sequence a `ParserState` is accumulating.
+enum CsiPhase {
+  CSI_PHASE_START = 0;
+  CSI_PHASE_BODY = 1;
+  CSI_PHASE_POST = 2;
+}
+
+// Which string sequence a `ParserState` is accumulating.
+enum StringKind {
+  STRING_KIND_UNSPECIFIED = 0;
+  STRING_KIND_OSC = 1;
+  STRING_KIND_DCS = 2;
+  STRING_KIND_APC = 3;
+  STRING_KIND_PM = 4;
+  STRING_KIND_SOS = 5;
+}
+
+// Where a `ParserState` is in the VT grammar.
+enum ParserMode {
+  PARSER_MODE_NORMAL = 0;
+  PARSER_MODE_ESC = 1;
+  PARSER_MODE_CSI = 2;
+  PARSER_MODE_STRING = 3;
+}
+
+// Unfinished VT/UTF-8 parser state so a mirror checkpoint taken mid-sequence
+// parses the bytes that follow identically to a continuous stream.
+message ParserState {
+  ParserMode mode = 1;
+  StringKind string_kind = 2;
+  // Incomplete leading/continuation UTF-8 bytes (0..=3 bytes).
+  bytes utf8 = 3;
+  // `ESC` intermediate bytes.
+  bytes esc_intermediates = 4;
+  // CSI state (valid when `mode == PARSER_MODE_CSI`).
+  CsiPhase csi_phase = 5;
+  optional uint32 csi_leader = 6;
+  repeated uint32 csi_values = 7;
+  repeated uint32 csi_starts = 8;
+  bytes csi_intermediates = 9;
+  uint32 csi_digits = 10;
+  uint64 csi_acc = 11;
+  uint32 csi_len = 12;
+  // String body accumulated so far (valid when `mode == PARSER_MODE_STRING`).
+  bytes string_body = 13;
+  bool string_ends_with_esc = 14;
+}
+
+// Kitty graphics animation state (`graphics::AnimationState`).
+enum AnimationState {
+  ANIMATION_STATE_STOPPED = 0;
+  ANIMATION_STATE_LOADING = 1;
+  ANIMATION_STATE_RUNNING = 2;
+}
+
+// One frame of a kitty graphics image.
+message GraphicsFrame {
+  uint32 id = 1;
+  // RGBA8 pixels (`width * height * 4` bytes), LZ4-compressed with size prefix.
+  bytes pixels_lz4 = 2;
+  bool is_opaque = 3;
+  uint32 gap = 4;
+  bool transient = 5;
+}
+
+// One placement of a kitty graphics image.
+message GraphicsPlacement {
+  uint64 internal_id = 1;
+  uint32 client_id = 2;
+  float src_x = 3;
+  float src_y = 4;
+  float src_width = 5;
+  float src_height = 6;
+  uint32 num_cols = 7;
+  uint32 num_rows = 8;
+  uint32 effective_num_cols = 9;
+  uint32 effective_num_rows = 10;
+  uint32 cell_x_offset = 11;
+  uint32 cell_y_offset = 12;
+  sint32 z_index = 13;
+  sint32 start_row = 14;
+  sint32 start_column = 15;
+  optional uint64 parent_image = 16;
+  optional uint64 parent_placement = 17;
+  sint32 parent_offset_x = 18;
+  sint32 parent_offset_y = 19;
+  uint64 cell_of = 20;
+  bool is_virtual = 21;
+}
+
+// One stored kitty graphics image.
+message GraphicsImage {
+  uint64 internal_id = 1;
+  uint32 client_id = 2;
+  uint32 client_number = 3;
+  uint32 width = 4;
+  uint32 height = 5;
+  GraphicsFrame root_frame = 6;
+  repeated GraphicsFrame frames = 7;
+  bool root_frame_data_loaded = 8;
+  repeated GraphicsPlacement placements = 9;
+  uint64 ref_id_counter = 10;
+  uint32 frame_id_counter = 11;
+  uint64 atime = 12;
+  uint32 current_frame_index = 13;
+  AnimationState animation_state = 14;
+  uint32 current_loop = 15;
+  uint32 max_loops = 16;
+  uint32 animation_duration = 17;
+}
+
+// Kitty graphics state for one screen buffer (`graphics::Graphics`).
+message Graphics {
+  uint64 image_id_counter = 1;
+  uint64 clock = 2;
+  repeated GraphicsImage images = 3;
+}
+
+// The exit status a finished command's prompt bar keeps (`RowBar::status`),
+// by the index of the bar's line among the packed lines it goes with. The
+// packed lines leave it out, so builds that predate it read them all the
+// same, only without it.
+message BarStatus {
+  uint32 line = 1;
+  sint32 status = 2;
+}
+
+// Where the shell's input line starts: rows below the prompt's first row
+// and a column.
+message PromptInput {
+  uint32 below = 1;
+  uint32 col = 2;
+}
+
+// A scrollback (`Screen::save_history`): the cold pages as they are stored
+// and the hot tail as one more page.
+message History {
+  // The width the lines were wrapped at.
+  uint32 cols = 1;
+  // Lines of the first page lost to the scrollback limit.
+  uint32 skip = 2;
+  // The cold pages, oldest first, each packed (`pack::pack_lines`) and
+  // deflated.
+  repeated bytes pages = 3;
+  // How many lines `hot` holds.
+  uint32 hot_lines = 4;
+  // The hot tail, packed and deflated like a page.
+  bytes hot = 5;
+  // Each cold page's landmarks, in `pages` order, so a restore finds them
+  // without unpacking the pages. Empty from writers that predate it, which
+  // the reader then unpacks every page for.
+  repeated Landmarks landmarks = 6;
+  // The exit statuses of the finished commands at `hot`'s prompt bars.
+  repeated BarStatus hot_statuses = 7;
+  // Whether a line of the writer's (screen, stash or scrollback) may hold an
+  // OSC 66 block. Unset from writers that predate it, which the reader takes
+  // as set.
+  optional bool blocks = 8;
+}
+
+// The lines of a cold page that a restore indexes on the side, by index
+// within the page (lines before `History.skip` included), ascending.
+message Landmarks {
+  // A line anchoring a TSP surface.
+  message Anchor {
+    uint32 line = 1;
+    // The surface's handle (never 0).
+    uint32 surface = 2;
+  }
+  repeated Anchor anchors = 1;
+  // The lines with a prompt bar above them. A page with none is never
+  // unpacked to restore it.
+  repeated uint32 bars = 2;
+  // The exit statuses of the finished commands at those bars, which the
+  // page's packed lines leave out.
+  repeated BarStatus statuses = 3;
+}

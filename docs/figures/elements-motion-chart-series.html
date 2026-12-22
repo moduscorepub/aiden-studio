@@ -1,0 +1,5 @@
+<meta name="width" content="520">
+<sf-col gap="lg">
+<sf-chart kind="line" unit="ms" :labels='["Mon","","","Wed","","","Fri","","","Sun"]' :series='[{"label":"p50","values":[42,44,40,47,46,49,48,51,49,52]},{"label":"p95","token":"pending","values":[96,104,92,118,124,116,132,126,138,134]},{"label":"p99","token":"warning","values":[160,176,166,196,208,184,226,206,222,236]}]'></sf-chart>
+<sf-chart kind="line" size="lg" :labels='["v1.0","v1.1","v1.2","v1.3","v1.4","v1.5"]' :series='[{"label":"passing","token":"success","values":[812,840,861,873,902,931]},{"label":"skipped","token":"muted","values":[64,60,58,61,49,40]},{"label":"failing","token":"error","values":[22,18,31,9,4,null]}]' summary="Test results per release"></sf-chart>
+</sf-col>

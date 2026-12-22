@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": "sidebar",
+      "check": "A sidebar about 240px wide with a very light gray fill and a 1px line on its right edge spans the full height."
+    },
+    {
+      "id": "workspace",
+      "check": "Sidebar top: a black rounded square holding a white 'A', beside 'Acme Inc' over a smaller gray 'Pro plan'."
+    },
+    {
+      "id": "nav-items",
+      "check": "Six navigation items in this order: Overview, Deployments, Analytics, Logs, Storage, Settings."
+    },
+    {
+      "id": "nav-selected",
+      "check": "'Overview' sits on a light gray rounded plate with dark, medium-weight text; the other items are gray with no plate."
+    },
+    {
+      "id": "projects",
+      "check": "A small gray 'Projects' label above three rows web, api, docs, with a blue, purple and amber dot respectively."
+    },
+    {
+      "id": "account",
+      "check": "Sidebar bottom: a line across, then a light gray circle with 'MK', beside 'Mira Kowalski' over 'mira@acme.dev', close to the window's bottom edge."
+    },
+    {
+      "id": "title",
+      "check": "Top of the main area: 'Overview' as a large semibold title with 'Production traffic for the last 7 days' below it in gray."
+    },
+    {
+      "id": "search",
+      "check": "A search field about 240px wide with a light 1px border, rounded corners and the gray placeholder 'Search projects…'."
+    },
+    {
+      "id": "button",
+      "check": "A black rounded 'New Project' button with white text at the top right, right of the search field, both vertically centered on the title block."
+    },
+    {
+      "id": "stat-cards",
+      "check": "Four equal-width cards with light borders and rounded corners in one row below the header, spanning the main area's width."
+    },
+    {
+      "id": "stat-text",
+      "check": "Card labels and values: Requests 1.28M, Error rate 0.42%, P95 latency 184 ms, Bandwidth 3.6 TB; labels small and gray, values large and semibold."
+    },
+    {
+      "id": "stat-pills",
+      "check": "Fully rounded pills below the values: +12.4% green, -0.08% green, +6 ms red, +4.1% green (pale tinted fill, darker text of the same hue)."
+    },
+    {
+      "id": "bottom-cards",
+      "check": "Below the stats: a wide 'Recent deployments' card and a narrower 'Usage' card about half its width, side by side, both reaching down to near the window's bottom."
+    },
+    {
+      "id": "deploy-header",
+      "check": "The deployments card's top: 'Recent deployments' title on the left, gray 'View all' on the right."
+    },
+    {
+      "id": "columns",
+      "check": "A light gray column header row with lines above and below, labels Project, Status, Branch, Age; Age right-aligned."
+    },
+    {
+      "id": "rows-project",
+      "check": "Five rows with project names web, api, docs, web, api, each over its commit message in smaller gray text: Bump edge runtime to 4.2; Add per-key rate limits; Document webhooks v2; Fix hydration mismatch on /pricing; Cache JWKS for 10 minutes."
+    },
+    {
+      "id": "rows-status",
+      "check": "Status column, each with a small dot before the word: Ready (green), Building (amber), Ready (green), Error (red), Ready (green)."
+    },
+    {
+      "id": "rows-branch-age",
+      "check": "Branch column: main, feat/rate-limits, main, fix/hydration, main. Age column, right-aligned and gray: 2m ago, 9m ago, 1h ago, 3h ago, 5h ago."
+    },
+    {
+      "id": "row-lines",
+      "check": "Rows have the reference's height and spacing, with thin lines between consecutive rows and none after the last."
+    },
+    {
+      "id": "usage-header",
+      "check": "The usage card's top: 'Usage' title on the left, gray 'Dec 1 – Dec 18' on the right."
+    },
+    {
+      "id": "meters",
+      "check": "Three meters, label left and amount right: Edge requests 1.28M / 2M; Function duration 412 / 1,000 GB-h; Image optimizations 4,710 / 5,000."
+    },
+    {
+      "id": "meter-bars",
+      "check": "Each meter has a thin rounded light gray track below it, filled from the left about 64% blue, 41% purple and 94% red respectively."
+    },
+    {
+      "id": "spend",
+      "check": "Below a divider line: 'Spend management' with an on switch at the right (blue track, white knob at its right end) and gray 'Alerts at 80% of limits' below."
+    },
+    {
+      "id": "typography",
+      "check": "All text is in the same geometric sans-serif as the reference (Geist), with matching sizes and weights; no serif or other fallback font, no text noticeably larger or smaller."
+    },
+    {
+      "id": "geometry",
+      "check": "Region positions, widths, paddings and gaps match the reference within a few pixels; nothing overlaps, wraps or is clipped."
+    },
+    {
+      "id": "extras",
+      "check": "Nothing the reference lacks: no title bar, scrollbars, shadows, icons, focus rings, extra borders or extra text."
+    }
+  ]
+}

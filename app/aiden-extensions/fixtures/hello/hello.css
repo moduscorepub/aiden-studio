@@ -1,0 +1,28 @@
+/* The hello fixture's global styles: its greeting lens blocks wear a gold
+   ring and a warm tint, so a golden shows the plugin sheet applied. */
+.sf-block[data-role='lens.plugin.hello.greet'] {
+	background: #fff6d6;
+	color: #2b2100;
+	box-shadow: inset 0 0 0 1px #f5c542;
+	border-radius: 6px;
+}
+
+.sf-block[data-role='lens.plugin.hello.greet'] .sf-badge {
+	background: #f5c542;
+	color: #2b2100;
+}
+
+[data-role='lens.plugin.hello.greet'] .sf-table {
+	color: #2b2100;
+	font-weight: 600;
+}
+
+/* An icon theme in CSS: the Files pane's `.hello` files wear the plugin's own
+   icons/hello.svg (resolved in the plugin's directory) for the stock icon. */
+.ft-ic[data-ext='hello'] {
+	background-image: url(icons/hello.svg);
+}
+
+.ft-ic[data-ext='hello'] > svg.ico {
+	display: none;
+}

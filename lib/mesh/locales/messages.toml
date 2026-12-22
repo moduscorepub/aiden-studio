@@ -1,0 +1,267 @@
+[error.a_count_exceeds_the_file]
+en = "a count exceeds the file"
+fr = "un compteur indique une valeur trop grande pour le fichier"
+
+[error.a_section_starts_past_the_end]
+en = "a section starts past the end"
+fr = "une section commence après la fin du fichier"
+
+[error.bad_offset]
+en = "bad offset"
+fr = "décalage incorrect"
+
+[error.chunk_does_not_start_a_3ds_file]
+en = "chunk {id} does not start a 3DS file"
+fr = "le bloc {id} ne marque pas le début d’un fichier 3DS"
+
+[error.compressed_integers_exceed_their_data]
+en = "compressed integers exceed their data"
+fr = "les entiers compressés dépassent la taille des données disponibles"
+
+[error.corrupt_lz4_data]
+en = "corrupt LZ4 data"
+fr = "données LZ4 corrompues"
+
+[error.empty_compressed_data]
+en = "empty compressed data"
+fr = "données compressées vides"
+
+[error.fbx_nodes_nest_too_deeply]
+en = "fbx nodes nest too deeply"
+fr = "les nœuds FBX sont trop profondément imbriqués"
+
+[error.fbx_record_at_ends_before_its_name]
+en = "fbx record at {pos} ends before its name"
+fr = "l’enregistrement FBX à la position {pos} se termine avant son nom"
+
+[error.field_values_end_early]
+en = "field values end early"
+fr = "les valeurs des champs sont tronquées"
+
+[error.glb_without_a_json_chunk]
+en = "GLB without a JSON chunk"
+fr = "GLB sans bloc JSON"
+
+[error.gltf_binary_version]
+en = "glTF binary version {version}"
+fr = "version binaire glTF {version}"
+
+[error.invalid_gltf_json]
+en = "invalid glTF JSON: {error}"
+fr = "JSON glTF non valide : {error}"
+
+[error.invalid_ply_header]
+en = "invalid ply header: {detail}"
+fr = "en-tête PLY non valide : {detail}"
+
+[error.is_not_supported]
+en = "{detail} is not supported"
+fr = "{detail} n’est pas pris en charge"
+
+[error.lz4_overflow]
+en = "LZ4 overflow"
+fr = "dépassement de capacité LZ4"
+
+[error.malformed_element]
+en = "malformed element {detail}"
+fr = "élément mal formé : {detail}"
+
+[error.missing_format]
+en = "missing format"
+fr = "format manquant"
+
+[error.more_fields_than_data]
+en = "more fields than data"
+fr = "plus de champs que de données"
+
+[error.more_paths_than_encoded]
+en = "more paths than encoded"
+fr = "plus de chemins que le nombre encodé"
+
+[error.more_tokens_than_text]
+en = "more tokens than text"
+fr = "plus de jetons que le texte n’en contient"
+
+[error.mtlx]
+en = "mtlx: {error}"
+fr = "mtlx : {error}"
+
+[error.mtlx_no_materialx_root]
+en = "mtlx: no <materialx> root"
+fr = "mtlx : élément racine <materialx> manquant"
+
+[error.mtlx_not_utf_8]
+en = "mtlx: not UTF-8"
+fr = "mtlx : encodage autre que UTF-8"
+
+[error.mtlx_too_many_elements]
+en = "mtlx: too many elements"
+fr = "mtlx : trop d’éléments"
+
+[error.no_specs_section]
+en = "no SPECS section"
+fr = "section SPECS manquante"
+
+[error.not_a_crate_file]
+en = "not a crate file"
+fr = "ce n’est pas un fichier crate"
+
+[error.not_a_ply_file]
+en = "not a ply file"
+fr = "ce n’est pas un fichier PLY"
+
+[error.not_an_fbx_file]
+en = "not an FBX file"
+fr = "ce n’est pas un fichier FBX"
+
+[error.path_index_out_of_range]
+en = "path index out of range"
+fr = "indice de chemin hors limites"
+
+[error.path_table_ends_early]
+en = "path table ends early"
+fr = "table des chemins tronquée"
+
+[error.path_table_loops]
+en = "path table loops"
+fr = "la table des chemins contient une boucle"
+
+[error.property_before_any_element]
+en = "property before any element"
+fr = "propriété déclarée avant le premier élément"
+
+[error.read_past_the_end]
+en = "read past the end"
+fr = "lecture au-delà de la fin des données"
+
+[error.size_overflow]
+en = "size overflow"
+fr = "dépassement de la taille maximale"
+
+[error.string_index_out_of_range]
+en = "string index out of range"
+fr = "indice de chaîne hors limites"
+
+[error.the_binary_fbx_header_is_damaged]
+en = "the binary FBX header is damaged"
+fr = "l’en-tête FBX binaire est endommagé"
+
+[error.the_file_ends_before_its_first_chunk]
+en = "the file ends before its first chunk"
+fr = "le fichier se termine avant son premier bloc"
+
+[error.the_file_ends_early]
+en = "the file ends early"
+fr = "le fichier est tronqué"
+
+[error.the_file_is_malformed]
+en = "the file is malformed: {detail}"
+fr = "le fichier est mal formé : {detail}"
+
+[error.the_model_has_no_geometry]
+en = "the model has no geometry"
+fr = "le modèle ne contient aucune géométrie"
+
+[error.the_usdz_package_holds_no_files]
+en = "the USDZ package holds no files"
+fr = "le paquet USDZ ne contient aucun fichier"
+
+[error.the_usdz_package_starts_with_not_a_usd]
+en = "the USDZ package starts with {detail}, not a USD layer"
+fr = "le paquet USDZ commence par {detail}, et non par une couche USD"
+
+[error.token_index_out_of_range]
+en = "token index out of range"
+fr = "indice de jeton hors limites"
+
+[error.unknown_float_array_coding]
+en = "unknown float array coding"
+fr = "encodage du tableau de nombres flottants inconnu"
+
+[error.unknown_format]
+en = "unknown format {detail}"
+fr = "format inconnu : {detail}"
+
+[error.unknown_list_type_in]
+en = "unknown list type in {detail}"
+fr = "type de liste inconnu dans {detail}"
+
+[error.unknown_property_type]
+en = "unknown property type {detail}"
+fr = "type de propriété inconnu : {detail}"
+
+[error.unreadable_path]
+en = "unreadable path"
+fr = "chemin illisible"
+
+[error.usd_crate_version]
+en = "USD crate version {detail}.{detail_2}.{detail_3}"
+fr = "version du format crate USD {detail}.{detail_2}.{detail_3}"
+
+[error.usda_on_line]
+en = "usda: {detail} on line {line}"
+fr = "usda : {detail} à la ligne {line}"
+
+[error.usdc]
+en = "usdc: {what}"
+fr = "usdc : {what}"
+
+[error.values_nest_too_deep]
+en = "values nest too deep"
+fr = "les valeurs sont trop profondément imbriquées"
+
+[error.usda_expected_a_closing_bracket]
+en = "a closing bracket"
+fr = "un crochet fermant"
+
+[error.usda_expected_a_name]
+en = "a name"
+fr = "un nom"
+
+[error.usda_expected_a_number]
+en = "a number"
+fr = "un nombre"
+
+[error.usda_expected_a_path]
+en = "a path"
+fr = "un chemin"
+
+[error.usda_expected_a_reference]
+en = "a reference"
+fr = "une référence"
+
+[error.usda_expected_a_string]
+en = "a string"
+fr = "une chaîne de caractères"
+
+[error.usda_expected_a_value]
+en = "a value"
+fr = "une valeur"
+
+[error.usda_expected_a_variant_name]
+en = "a variant name"
+fr = "un nom de variante"
+
+[error.usda_expected_an_integer]
+en = "an integer"
+fr = "un entier"
+
+[error.usda_expected_less_nesting]
+en = "less nesting"
+fr = "moins de niveaux d’imbrication"
+
+[error.usda_expected_more_input]
+en = "more input"
+fr = "davantage de données en entrée"
+
+[error.usda_expected_the_asset_path_s_end]
+en = "the asset path's end"
+fr = "la fin du chemin de la ressource"
+
+[error.usda_expected_the_path_s_end]
+en = "the path's end"
+fr = "la fin du chemin"
+
+[error.usda_expected_the_string_s_end]
+en = "the string's end"
+fr = "la fin de la chaîne"

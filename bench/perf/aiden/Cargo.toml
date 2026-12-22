@@ -1,0 +1,19 @@
+[package]
+name = "ui-bench"
+description = "ui-bench on AidenKit: the six benchmark pages (../SPEC.md) as a windowed AidenKit app."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ui-bench-aiden"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+aiden-harness.workspace = true
+aiden-trace.workspace = true
+aiden-ui.workspace = true
+aiden-window.workspace = true

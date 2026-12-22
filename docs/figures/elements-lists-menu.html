@@ -1,0 +1,8 @@
+<meta name="width" content="760">
+<meta name="font" content="sans">
+<style>.room { height: 336px } .pair { display: flex; gap: 470px; align-items: flex-start }</style>
+<div class="pair">
+<sf-menu id="deploy.more" title="Deployment actions" open active="export" :items='[{"header": "Deployment"}, {"id": "logs", "label": "Open logs", "icon": "list", "keys": ["cmd", "L"]}, {"id": "copy-url", "label": "Copy URL", "icon": "copy", "keys": ["cmd", "shift", "C"]}, {"id": "follow", "label": "Follow output", "checked": true}, {"id": "pin", "label": "Pin to sidebar", "icon": "pin", "disabled": "Sign in first"}, "-", {"id": "export", "label": "Export", "icon": "download", "items": [{"id": "json", "label": "JSON", "keys": ["J"]}, {"id": "csv", "label": "CSV"}, {"id": "logs-txt", "label": "Logs as text"}]}, "-", {"id": "delete", "label": "Delete…", "icon": "trash", "danger": true}]'></sf-menu>
+<sf-menu id="services.sort" icon="list" variant="dense" open active="size" :items='[{"header": "Sort by"}, {"id": "name", "label": "Name", "radio": "sort"}, {"id": "deploy", "label": "Last deploy", "radio": "sort", "checked": true, "keys": ["D"]}, {"id": "size", "label": "Size", "radio": "sort"}, "-", {"header": "Show"}, {"id": "hidden", "label": "Hidden services", "checked": true, "keys": ["shift", "H"]}, {"id": "archived", "label": "Archived", "checked": false}]'>Sort</sf-menu>
+</div>
+<div class="room"></div>

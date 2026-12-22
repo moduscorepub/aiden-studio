@@ -1,0 +1,3373 @@
+# Aiden catalog — file/files views, Companion UI, keymap labels, crumbs, lightbox, pair.
+
+[files_companion.companion_block.conversation_with_companion]
+en = "Conversation with Companion"
+fr = "Conversation avec Companion"
+
+[files_companion.companion_block.talk_to_companion]
+en = "Talk to Companion"
+fr = "Parler à Companion"
+
+[files_companion.companion_block.send]
+en = "Send  ↵"
+fr = "Envoyer  ↵"
+
+[files_companion.companion_block.send_2]
+en = "Send"
+fr = "Envoyer"
+
+[files_companion.companion_block.stop_companion]
+en = "Stop Companion"
+fr = "Arrêter Companion"
+
+[files_companion.companion_block.what_aiden_sent_with_it]
+en = "What Aiden sent with it"
+fr = "Ce que Aiden a envoyé avec le message"
+
+[files_companion.companion_block.show_what_aiden_sent_with_it]
+en = "Show what Aiden sent with it"
+fr = "Afficher ce que Aiden a envoyé avec le message"
+
+[files_companion.companion_block.companion_is_typing]
+en = "Companion is typing"
+fr = "Companion est en train d’écrire"
+
+[files_companion.companion_block.use_here]
+en = "Use here"
+fr = "Utiliser ici"
+
+[files_companion.companion_block.companion]
+en = "Companion"
+fr = "Companion"
+
+[files_companion.companion_block.your_assistant_in_aiden]
+en = "Your assistant in Aiden"
+fr = "Votre assistante dans Aiden"
+
+[files_companion.companion_block.ask_about_what_s_on_screen_or_have_her_open_read_and_ty]
+en = "Ask about what's on screen, or have her open, read and type into your blocks."
+fr = "Posez-lui des questions sur ce qui s’affiche à l’écran ou demandez-lui d’ouvrir, de lire ou de saisir du texte dans vos blocs."
+
+[files_companion.companion_block.loading_earlier_messages]
+en = "Loading earlier messages…"
+fr = "Chargement des messages précédents…"
+
+[files_companion.companion_block.saved_what_matters_to_memory]
+en = "Saved what matters to memory"
+fr = "L’essentiel a été mémorisé"
+
+[files_companion.companion_block.earlier_messages_didn_t_load_why]
+en = "Earlier messages didn't load: {why}"
+fr = "Impossible de charger les messages précédents : {why}"
+
+[files_companion.companion_block.n_background_runs]
+en = "{n, plural, one {# background run} other {# background runs}}"
+fr = "{n, plural, one {# exécution en arrière-plan} many {# d’exécutions en arrière-plan} other {# exécutions en arrière-plan}}"
+
+[files_companion.companion_block.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[files_companion.companion_block.waiting]
+en = "Waiting"
+fr = "En attente"
+
+[files_companion.companion_block.stop_talking]
+en = "Stop talking"
+fr = "Arrêter de parler"
+
+[files_companion.companion_block.today_time]
+en = "Today {time}"
+fr = "Aujourd’hui à {time}"
+
+[files_companion.companion_block.yesterday_time]
+en = "Yesterday {time}"
+fr = "Hier à {time}"
+
+[files_companion.companion_mod.companion]
+en = "Companion"
+fr = "Companion"
+
+[files_companion.companion_mod.talk_to_companion]
+en = "Talk to Companion"
+fr = "Parler à Companion"
+
+[files_companion.companion_mod.stop_companion]
+en = "Stop Companion"
+fr = "Arrêter Companion"
+
+[files_companion.companion_mod.stop_talking]
+en = "Stop talking"
+fr = "Arrêter de parler"
+
+[files_companion.companion_mod.close_esc]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[files_companion.companion_mod.close_companion]
+en = "Close Companion"
+fr = "Fermer Companion"
+
+[files_companion.companion_mod.use_here]
+en = "Use here"
+fr = "Utiliser ici"
+
+[files_companion.companion_mod.companion_rearranged_your_workspace]
+en = "Companion rearranged your workspace"
+fr = "Companion a réorganisé votre espace de travail"
+
+[files_companion.companion_mod.could_not_undo_rearrangement]
+en = "Could not undo rearrangement"
+fr = "Impossible d’annuler la réorganisation"
+
+[files_companion.companion_mod.ask_companion]
+en = "Ask Companion"
+fr = "Demander à Companion"
+
+[files_companion.companion_mod.companion_needs_aiden_s_configuration_and_cache_folders]
+en = "Companion needs Aiden's configuration and cache folders"
+fr = "Companion a besoin des dossiers de configuration et de cache de Aiden"
+
+[files_companion.companion_mod.canvas_action]
+en = "Canvas action"
+fr = "Action sur le canevas"
+
+[files_companion.companion_mod.memory_saved]
+en = "Memory saved"
+fr = "Enregistré en mémoire"
+
+[files_companion.companion_mod.companion_s_voice_needs_a_desktop_window]
+en = "Companion's voice needs a desktop window"
+fr = "La voix de Companion nécessite une fenêtre de l’application de bureau"
+
+[files_companion.companion_mod.thinking]
+en = "Thinking…"
+fr = "Réflexion en cours…"
+
+[files_companion.companion_mod.run_in_name]
+en = "Run in “{name}”"
+fr = "Exécuter dans « {name} »"
+
+[files_companion.companion_mod.failed_failed]
+en = "{failed} failed"
+fr = "Échec de {failed}"
+
+[files_companion.companion_mod.message_companion]
+en = "Message Companion"
+fr = "Écrire à Companion"
+
+[files_companion.companion_mod.hide_the_steps]
+en = "Hide the steps"
+fr = "Masquer les étapes"
+
+[files_companion.companion_mod.worked]
+en = "Worked"
+fr = "Travail terminé"
+
+[files_companion.companion_mod.worked_for]
+en = "Worked for {duration}"
+fr = "Travaillé pendant {duration}"
+
+[files_companion.companion_mod.working]
+en = "Working"
+fr = "En cours de travail"
+
+[files_companion.companion_mod.show_the_steps]
+en = "Show the steps"
+fr = "Afficher les étapes"
+
+[files_companion.companion_tasks.companion]
+en = "Companion"
+fr = "Companion"
+
+[files_companion.companion_tasks.you]
+en = "You"
+fr = "Vous"
+
+[files_companion.companion_tasks.built_in]
+en = "Built-in"
+fr = "Intégré"
+
+[files_companion.companion_tasks.off]
+en = "Off"
+fr = "Désactivé"
+
+[files_companion.companion_tasks.daily]
+en = "Daily"
+fr = "Tous les jours"
+
+[files_companion.companion_tasks.weekdays]
+en = "Weekdays"
+fr = "Du lundi au vendredi"
+
+[files_companion.companion_tasks.paused]
+en = "Paused"
+fr = "En pause"
+
+[files_companion.companion_tasks.companion_check]
+en = "Companion check"
+fr = "Vérification Companion"
+
+[files_companion.companion_tasks.id_heartbeat_is_edited_in_settings]
+en = "id: heartbeat is edited in Settings"
+fr = "id: heartbeat se modifie dans les paramètres"
+
+[files_companion.companion_tasks.watch_expired]
+en = "Watch expired"
+fr = "Surveillance expirée"
+
+[files_companion.companion_tasks.run_the_heartbeat_checklist]
+en = "Run the heartbeat checklist."
+fr = "Effectuer les vérifications de la liste heartbeat."
+
+[files_companion.file_actions.copied]
+en = "Copied"
+fr = "Copié"
+
+[files_companion.file_actions.the_file_is_on_another_host]
+en = "The file is on another host"
+fr = "Le fichier se trouve sur un autre hôte"
+
+[files_companion.file_actions.a_note_has_no_file]
+en = "A note has no file"
+fr = "Aucun fichier n’est associé à une note"
+
+[files_companion.file_actions.save_as_to_make_it_one_s]
+en = "Save As… to make it one  ⌥⇧⌘S"
+fr = "Enregistrer sous… pour créer un fichier  ⌥⇧⌘S"
+
+[files_companion.file_close.close]
+en = "Close"
+fr = "Fermer"
+
+[files_companion.file_close.your_changes_are_lost_if_you_don_t_save_them]
+en = "Your changes are lost if you don't save them."
+fr = "Vos modifications seront perdues si vous ne les enregistrez pas."
+
+[files_companion.file_close.save]
+en = "Save"
+fr = "Enregistrer"
+
+[files_companion.file_close.don_t_save]
+en = "Don't Save"
+fr = "Ne pas enregistrer"
+
+[files_companion.file_close.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[files_companion.file_close.show_as_table]
+en = "Show as Table"
+fr = "Afficher sous forme de tableau"
+
+[files_companion.file_close.the_table_shows_the_file_as_saved]
+en = "The table shows the file as saved."
+fr = "Le tableau affiche la version enregistrée du fichier."
+
+[files_companion.file_close.save_changes_to_name]
+en = "Save changes to {name}?"
+fr = "Enregistrer les modifications apportées à {name} ?"
+
+[files_companion.file_close.count_plural_one_save_changes_to_file_other_save_change]
+en = "{count, plural, one {Save changes to # file?} other {Save changes to # files?}}"
+fr = "{count, plural, one {Enregistrer les modifications dans # fichier ?} other {Enregistrer les modifications dans # fichiers ?}}"
+
+[files_companion.file_code_host.name_is_read_only]
+en = "{name} is read-only"
+fr = "{name} est en lecture seule"
+
+[files_companion.file_code_host.save_as_to_keep_changes_s]
+en = "Save As… to keep changes  ⌥⇧⌘S"
+fr = "Enregistrer sous… pour conserver les modifications  ⌥⇧⌘S"
+
+[files_companion.file_context_menu.reveal_in_files]
+en = "Reveal in Files"
+fr = "Afficher dans Fichiers"
+
+[files_companion.file_context_menu.keep_open]
+en = "Keep Open"
+fr = "Garder ouvert"
+
+[files_companion.file_context_menu.new_tab_here]
+en = "New Tab Here"
+fr = "Ouvrir un nouvel onglet ici"
+
+[files_companion.file_context_menu.split_here]
+en = "Split Here"
+fr = "Scinder ici"
+
+[files_companion.file_context_menu.cut]
+en = "Cut"
+fr = "Couper"
+
+[files_companion.file_context_menu.copy]
+en = "Copy"
+fr = "Copier"
+
+[files_companion.file_context_menu.copy_image]
+en = "Copy Image"
+fr = "Copier l’image"
+
+[files_companion.file_context_menu.copy_mermaid_source]
+en = "Copy Mermaid Source"
+fr = "Copier le code source Mermaid"
+
+[files_companion.file_context_menu.paste]
+en = "Paste"
+fr = "Coller"
+
+[files_companion.file_context_menu.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[files_companion.file_context_menu.use_selection_for_find]
+en = "Use Selection for Find"
+fr = "Rechercher la sélection"
+
+[files_companion.file_context_menu.copy_color]
+en = "Copy Color"
+fr = "Copier la couleur"
+
+[files_companion.file_context_menu.copy_path]
+en = "Copy Path"
+fr = "Copier le chemin"
+
+[files_companion.file_context_menu.send_to_agent]
+en = "Send to Agent…"
+fr = "Envoyer à l’agent…"
+
+[files_companion.file_context_menu.open_link]
+en = "Open Link"
+fr = "Ouvrir le lien"
+
+[files_companion.file_disk.using_the_disk_version]
+en = "Using the disk version"
+fr = "Utilisation de la version sur disque"
+
+[files_companion.file_disk.stage_it_from_changes_on_its_host]
+en = "Stage it from Changes on its host"
+fr = "Indexer depuis la vue Modifications sur son hôte"
+
+[files_companion.file_disk.it_isn_t_in_a_git_repository]
+en = "It isn't in a git repository"
+fr = "Ce fichier ne se trouve pas dans un dépôt Git"
+
+[files_companion.file_disk.it_isn_t_in_its_repository_s_worktree]
+en = "It isn't in its repository's worktree"
+fr = "Ce fichier ne se trouve pas dans l’arbre de travail de son dépôt"
+
+[files_companion.file_disk.its_repository_is_still_being_opened_try_again]
+en = "Its repository is still being opened; try again"
+fr = "Son dépôt est en cours d’ouverture ; réessayez"
+
+[files_companion.file_disk.changed_on_disk]
+en = "⚠ Changed on disk"
+fr = "⚠ Modifié sur disque"
+
+[files_companion.file_disk.couldn_t_stage_name]
+en = "Couldn't stage {name}"
+fr = "Impossible d’indexer {name}"
+
+[files_companion.file_disk.name_resolved_staged]
+en = "{name} resolved · staged"
+fr = "{name} : résolu · indexé"
+
+[files_companion.file_disk.n_conflicts]
+en = "{n, plural, one {! # conflict} other {! # conflicts}}"
+fr = "{n, plural, one {! # conflit} other {! # conflits}}"
+
+[files_companion.file_disk.left_resolved_resolved]
+en = "{left} · {resolved} resolved"
+fr = "{left} · {resolved} résolus"
+
+[files_companion.file_editor_host.the_pasted_image_can_t_be_saved_here]
+en = "The pasted image can't be saved here"
+fr = "Impossible d’enregistrer l’image collée ici"
+
+[files_companion.file_editor_host.save_as]
+en = "Save As"
+fr = "Enregistrer sous"
+
+[files_companion.file_editor_host.save]
+en = "Save"
+fr = "Enregistrer"
+
+[files_companion.file_events.staged_change]
+en = "Staged change"
+fr = "Modification indexée"
+
+[files_companion.file_events.couldn_t_stage_the_change]
+en = "Couldn't stage the change"
+fr = "Impossible d’indexer la modification"
+
+[files_companion.file_events.you_don_t_have_permission_to_change_this_file]
+en = "You don't have permission to change this file"
+fr = "Vous n’avez pas l’autorisation de modifier ce fichier"
+
+[files_companion.file_events.save]
+en = "Save"
+fr = "Enregistrer"
+
+[files_companion.file_events.compare_shows_the_disk_version_beside_yours]
+en = "Compare shows the disk version beside yours."
+fr = "L’option Comparer affiche la version sur disque à côté de la vôtre."
+
+[files_companion.file_events.overwrite]
+en = "Overwrite"
+fr = "Écraser"
+
+[files_companion.file_events.compare]
+en = "Compare"
+fr = "Comparer"
+
+[files_companion.file_events.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[files_companion.file_events.name_changed_on_disk_since_you_opened_it_overwrite]
+en = "{name} changed on disk since you opened it. Overwrite?"
+fr = "{name} a été modifié sur disque depuis son ouverture. Écraser le fichier ?"
+
+[files_companion.file_handles.the_file_could_not_be_read]
+en = "The file could not be read"
+fr = "Impossible de lire le fichier"
+
+[files_companion.file_handles.the_file_is_not_text]
+en = "The file is not text"
+fr = "Ce n’est pas un fichier texte"
+
+[files_companion.file_info.geometry]
+en = "Geometry"
+fr = "Géométrie"
+
+[files_companion.file_info.facts]
+en = "Facts"
+fr = "Informations"
+
+[files_companion.file_info.materials]
+en = "Materials"
+fr = "Matériaux"
+
+[files_companion.file_info.size]
+en = "Size"
+fr = "Taille"
+
+[files_companion.file_info.kind]
+en = "Kind"
+fr = "Type"
+
+[files_companion.file_info.file_size]
+en = "File size"
+fr = "Taille du fichier"
+
+[files_companion.file_info.color]
+en = "Color"
+fr = "Couleur"
+
+[files_companion.file_info.frames]
+en = "Frames"
+fr = "Images"
+
+[files_companion.file_info.vertices]
+en = "vertices"
+fr = "sommets"
+
+[files_companion.file_info.faces]
+en = "faces"
+fr = "faces"
+
+[files_companion.file_info.triangles]
+en = "triangles"
+fr = "triangles"
+
+[files_companion.file_info.lines]
+en = "lines"
+fr = "lignes"
+
+[files_companion.file_info.points]
+en = "points"
+fr = "points"
+
+[files_companion.file_info.size_2]
+en = "size"
+fr = "taille"
+
+[files_companion.file_info.color_depth_bit]
+en = "{color} · {depth}-bit"
+fr = "{color} · {depth} bits"
+
+[files_companion.file_opening.aiden_link]
+en = "Aiden link"
+fr = "Lien Aiden"
+
+[files_companion.file_opening.plain_text]
+en = "Plain text"
+fr = "Texte brut"
+
+[files_companion.file_opening.markdown]
+en = "Markdown"
+fr = "Markdown"
+
+[files_companion.file_opening.source_code]
+en = "Source code"
+fr = "Code source"
+
+[files_companion.file_opening.image]
+en = "Image"
+fr = "Image"
+
+[files_companion.file_opening.svg_drawing]
+en = "SVG drawing"
+fr = "Dessin SVG"
+
+[files_companion.file_opening.sqlite_project]
+en = "SQLite project"
+fr = "Projet SQLite"
+
+[files_companion.file_opening.jupyter_notebook]
+en = "Jupyter notebook"
+fr = "Notebook Jupyter"
+
+[files_companion.file_opening.cpu_profile]
+en = "CPU profile"
+fr = "Profil CPU"
+
+[files_companion.file_phone.undo]
+en = "Undo"
+fr = "Annuler"
+
+[files_companion.file_phone.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[files_companion.file_phone.done]
+en = "Done"
+fr = "Terminer"
+
+[files_companion.file_phone.kept_as_a_tab]
+en = "Kept as a tab"
+fr = "Conservé dans un onglet"
+
+[files_companion.file_phone.changed_on_disk]
+en = "⚠ Changed on disk"
+fr = "⚠ Modifié sur le disque"
+
+[files_companion.file_phone.deleted_on_disk]
+en = "Deleted on disk"
+fr = "Supprimé du disque"
+
+[files_companion.file_phone.couldn_t_save]
+en = "Couldn't save"
+fr = "Impossible d’enregistrer"
+
+[files_companion.file_phone.back]
+en = "Back"
+fr = "Retour"
+
+[files_companion.file_phone.saving]
+en = "Saving…"
+fr = "Enregistrement…"
+
+[files_companion.file_phone.unsaved_edits]
+en = "● Unsaved edits"
+fr = "● Modifications non enregistrées"
+
+[files_companion.file_phone.edited]
+en = "● Edited"
+fr = "● Modifié"
+
+[files_companion.file_phone.saved]
+en = "✓ Saved"
+fr = "✓ Enregistré"
+
+[files_companion.file_phone.read_only_folder]
+en = "Read-only · {folder}"
+fr = "Lecture seule · {folder}"
+
+[files_companion.file_quick.open]
+en = "Open"
+fr = "Ouvrir"
+
+[files_companion.file_quick.show_in_files]
+en = "Show in Files"
+fr = "Afficher dans Fichiers"
+
+[files_companion.file_quick.add_to_message]
+en = "Add to message"
+fr = "Ajouter au message"
+
+[files_companion.file_quick.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[files_companion.file_quick.share]
+en = "Share…"
+fr = "Partager…"
+
+[files_companion.file_record.previous_row]
+en = "Previous row"
+fr = "Ligne précédente"
+
+[files_companion.file_record.next_row]
+en = "Next row"
+fr = "Ligne suivante"
+
+[files_companion.file_record.new_row]
+en = "New row"
+fr = "Nouvelle ligne"
+
+[files_companion.file_record.of_rows]
+en = "{of} rows"
+fr = "{of} lignes"
+
+[files_companion.file_record.row_row_of_total]
+en = "row {row} of {total}"
+fr = "ligne {row} sur {total}"
+
+[files_companion.file_send.no_agent_block_to_send_to]
+en = "No agent block to send to"
+fr = "Aucun bloc d’agent destinataire"
+
+[files_companion.file_send.start_one_with_new_agent_block_then_send_the_selection]
+en = "Start one with New agent block, then send the selection again"
+fr = "Créer un bloc avec « Nouveau bloc d’agent », puis renvoyer la sélection"
+
+[files_companion.file_send.start_one_with_new_agent_block_then_send_the_file]
+en = "Start one with New agent block, then send the file again"
+fr = "Lancez-en un avec Nouveau bloc agent, puis renvoyez le fichier"
+
+[files_companion.file_sheets.line_number_or_symbol]
+en = "Line number or symbol"
+fr = "Numéro de ligne ou symbole"
+
+[files_companion.file_sheets.keep_as_tab]
+en = "Keep as tab"
+fr = "Conserver dans un onglet"
+
+[files_companion.file_sheets.share]
+en = "Share…"
+fr = "Partager…"
+
+[files_companion.file_sheets.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[files_companion.file_sheets.show_in_files]
+en = "Show in Files"
+fr = "Afficher dans Fichiers"
+
+[files_companion.file_sheets.wrap_lines]
+en = "Wrap lines"
+fr = "Activer le retour automatique à la ligne"
+
+[files_companion.file_sheets.line_endings]
+en = "Line endings"
+fr = "Fins de ligne"
+
+[files_companion.file_sheets.encoding]
+en = "Encoding"
+fr = "Encodage"
+
+[files_companion.file_sheets.auto_save]
+en = "Auto-save"
+fr = "Enregistrement automatique"
+
+[files_companion.file_sheets.revert_to_saved]
+en = "Revert to saved"
+fr = "Rétablir la version enregistrée"
+
+[files_companion.file_sheets.save_and_go_back]
+en = "Save and go back"
+fr = "Enregistrer et revenir"
+
+[files_companion.file_sheets.keep_editing]
+en = "Keep editing"
+fr = "Continuer la modification"
+
+[files_companion.file_sheets.jump]
+en = "Jump"
+fr = "Aller à"
+
+[files_companion.file_sheets.this_file]
+en = "This file"
+fr = "Ce fichier"
+
+[files_companion.file_sheets.view]
+en = "View"
+fr = "Affichage"
+
+[files_companion.file_sheets.file]
+en = "File"
+fr = "Fichier"
+
+[files_companion.file_sheets.leave]
+en = "Leave"
+fr = "Quitter"
+
+[files_companion.file_sheets.outline]
+en = "Outline"
+fr = "Plan"
+
+[files_companion.file_sheets.off]
+en = "Off"
+fr = "Désactivé"
+
+[files_companion.file_sheets.leave_with_1_unsaved_edit]
+en = "Leave with 1 unsaved edit?"
+fr = "Quitter avec 1 modification non enregistrée ?"
+
+[files_companion.file_sheets.after_ms_ms]
+en = "after {ms} ms"
+fr = "après {ms} ms"
+
+[files_companion.file_sheets.n_edits]
+en = "{n, plural, one {# edit} other {# edits}}"
+fr = "{n, plural, one {# modification} other {# modifications}}"
+
+[files_companion.file_sheets.leave_with_n_unsaved_edits]
+en = "{n, plural, one {Leave with # unsaved edit?} other {Leave with # unsaved edits?}}"
+fr = "{n, plural, one {Quitter avec # modification non enregistrée ?} other {Quitter avec # modifications non enregistrées ?}}"
+
+[files_companion.file_sheets.name_auto_save_is_off]
+en = "{name} · Auto-save is off"
+fr = "{name} · Enregistrement automatique désactivé"
+
+[files_companion.file_sheets.resolve_conflicts]
+en = "Resolve conflicts"
+fr = "Résoudre les conflits"
+
+[files_companion.file_sheets.edit_raw]
+en = "Edit raw"
+fr = "Modifier les données brutes"
+
+[files_companion.file_sheets.view_as_text]
+en = "View as text"
+fr = "Afficher en texte"
+
+[files_companion.file_sheets.view_as_hex]
+en = "View as hex"
+fr = "Afficher en hexadécimal"
+
+[files_companion.file_sheets.relative]
+en = "Relative"
+fr = "Relatif"
+
+[files_companion.file_sheets.absolute]
+en = "Absolute"
+fr = "Absolu"
+
+[files_companion.file_sheets.a_second_after_typing_stops]
+en = "A second after typing stops"
+fr = "Une seconde après la dernière frappe"
+
+[files_companion.file_sheets.on_leaving_the_file]
+en = "On leaving the file"
+fr = "En quittant le fichier"
+
+[files_companion.file_sheets.offset_0x1f00]
+en = "Offset (0x1f00)"
+fr = "Décalage (0x1f00)"
+
+[files_companion.file_sheets.name_line_line_of_lines]
+en = "{name} · line {line} of {lines}"
+fr = "{name} · ligne {line} sur {lines}"
+
+[files_companion.file_sheets.reverted_edits_in_name]
+en = "Reverted {edits} in {name}"
+fr = "Annulation de {edits} dans {name}"
+
+[files_companion.file_sheets.discard_edits]
+en = "Discard {edits}"
+fr = "Ignorer {edits}"
+
+[files_companion.file_undo.replaced_n_in_name]
+en = "Replaced {n} in {name}"
+fr = "{n} remplacement(s) dans {name}"
+
+[files_companion.file_undo.reverted_1_line_in_name]
+en = "Reverted 1 line in {name}"
+fr = "1 ligne rétablie dans {name}"
+
+[files_companion.file_undo.reverted_n_lines_in_name]
+en = "Reverted {n} lines in {name}"
+fr = "{n} lignes rétablies dans {name}"
+
+[files_companion.files_drag.open_here]
+en = "Open here"
+fr = "Ouvrir ici"
+
+[files_companion.files_drag.attach]
+en = "Attach"
+fr = "Joindre"
+
+[files_companion.files_drag.insert_path]
+en = "Insert path"
+fr = "Insérer le chemin"
+
+[files_companion.files_drag.verb_what_to_to]
+en = "{verb} {what} to {to}"
+fr = "{verb} {what} vers {to}"
+
+[files_companion.files_drag.open_side]
+en = "Open {side}"
+fr = "Ouvrir {side}"
+
+[files_companion.files_drag.attach_n_files]
+en = "{n, plural, one {Attach # file} other {Attach # files}}"
+fr = "{n, plural, one {Joindre # fichier} other {Joindre # fichiers}}"
+
+[files_companion.files_drag.insert_n_paths]
+en = "{n, plural, one {Insert # path} other {Insert # paths}}"
+fr = "{n, plural, one {Insérer # chemin} other {Insérer # chemins}}"
+
+[files_companion.files_menu.upload_files]
+en = "Upload Files…"
+fr = "Téléverser des fichiers…"
+
+[files_companion.files_menu.download]
+en = "Download"
+fr = "Téléchargement"
+
+[files_companion.files_menu.open]
+en = "Open"
+fr = "Ouvrir"
+
+[files_companion.files_menu.open_to_the_side]
+en = "Open to the Side"
+fr = "Ouvrir dans un volet latéral"
+
+[files_companion.files_menu.open_in_new_tab]
+en = "Open in New Tab"
+fr = "Ouvrir dans un nouvel onglet"
+
+[files_companion.files_menu.insert_path]
+en = "Insert Path"
+fr = "Insérer le chemin"
+
+[files_companion.files_menu.new_file]
+en = "New File"
+fr = "Nouveau fichier"
+
+[files_companion.files_menu.new_folder]
+en = "New Folder"
+fr = "Nouveau dossier"
+
+[files_companion.files_menu.new_tab_here]
+en = "New Tab Here"
+fr = "Nouvel onglet ici"
+
+[files_companion.files_menu.split_here]
+en = "Split Here"
+fr = "Scinder ici"
+
+[files_companion.files_menu.cd_here]
+en = "cd Here"
+fr = "Exécuter cd ici"
+
+[files_companion.files_menu.find_in_folder]
+en = "Find in Folder…"
+fr = "Rechercher dans le dossier…"
+
+[files_companion.files_menu.expand_all]
+en = "Expand All"
+fr = "Tout développer"
+
+[files_companion.files_menu.collapse]
+en = "Collapse"
+fr = "Réduire"
+
+[files_companion.files_menu.pin_as_root]
+en = "Pin as Root"
+fr = "Épingler comme racine"
+
+[files_companion.files_menu.insert_paths]
+en = "Insert Paths"
+fr = "Insérer les chemins"
+
+[files_companion.files_menu.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[files_companion.files_menu.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[files_companion.files_menu.cut]
+en = "Cut"
+fr = "Couper"
+
+[files_companion.files_menu.copy]
+en = "Copy"
+fr = "Copier"
+
+[files_companion.files_menu.paste]
+en = "Paste"
+fr = "Coller"
+
+[files_companion.files_menu.move_to_trash]
+en = "Move to Trash"
+fr = "Mettre à la corbeille"
+
+[files_companion.files_menu.collapse_all]
+en = "Collapse All"
+fr = "Tout réduire"
+
+[files_companion.files_menu.open_folder]
+en = "Open Folder…"
+fr = "Ouvrir un dossier…"
+
+[files_companion.files_menu.show_hidden_files]
+en = "Show Hidden Files"
+fr = "Afficher les fichiers cachés"
+
+[files_companion.files_menu.show_ignored_files]
+en = "Show Ignored Files"
+fr = "Afficher les fichiers ignorés"
+
+[files_companion.files_menu.search_ignored_files]
+en = "Search Ignored Files"
+fr = "Rechercher dans les fichiers ignorés"
+
+[files_companion.files_menu.compact_folders]
+en = "Compact Folders"
+fr = "Compacter les dossiers"
+
+[files_companion.files_menu.sort_by]
+en = "Sort By"
+fr = "Trier par"
+
+[files_companion.files_menu.sort_name]
+en = "Name"
+fr = "Nom"
+
+[files_companion.files_menu.sort_modified]
+en = "Date Modified"
+fr = "Date de modification"
+
+[files_companion.files_menu.sort_created]
+en = "Date Created"
+fr = "Date de création"
+
+[files_companion.files_menu.sort_manual]
+en = "Manual"
+fr = "Manuel"
+
+[files_companion.files_menu.sort_ascending]
+en = "Ascending"
+fr = "Croissant"
+
+[files_companion.files_menu.sort_descending]
+en = "Descending"
+fr = "Décroissant"
+
+[files_companion.files_menu.move_up]
+en = "Move Up"
+fr = "Déplacer vers le haut"
+
+[files_companion.files_menu.move_down]
+en = "Move Down"
+fr = "Déplacer vers le bas"
+
+[files_companion.files_menu.reveal_active_file]
+en = "Reveal Active File"
+fr = "Afficher le fichier actif dans l’arborescence"
+
+[files_companion.files_menu.reveal_root]
+en = "Reveal Root"
+fr = "Afficher la racine"
+
+[files_companion.files_menu.follow_focused_block]
+en = "Follow Focused Block"
+fr = "Suivre le bloc actif"
+
+[files_companion.files_menu.pin_this_folder]
+en = "Pin This Folder"
+fr = "Épingler ce dossier"
+
+[files_companion.files_menu.many_select_true_copy_paths_other_copy_path]
+en = "{many, select, true {Copy Paths} other {Copy Path}}"
+fr = "{many, select, true {Copier les chemins} other {Copier le chemin}}"
+
+[files_companion.files_mod.files]
+en = "Files"
+fr = "Fichiers"
+
+[files_companion.files_mod.pin_this_folder]
+en = "Pin this folder"
+fr = "Épingler ce dossier"
+
+[files_companion.files_mod.pin_folder]
+en = "Pin folder"
+fr = "Épingler le dossier"
+
+[files_companion.files_mod.new_file]
+en = "New file"
+fr = "Nouveau fichier"
+
+[files_companion.files_mod.more]
+en = "More"
+fr = "Plus"
+
+[files_companion.files_mod.hide_files]
+en = "Hide Files"
+fr = "Masquer les fichiers"
+
+[files_companion.files_mod.files_pane]
+en = "Files pane"
+fr = "Volet des fichiers"
+
+[files_companion.files_mod.changes]
+en = "Changes"
+fr = "Modifications"
+
+[files_companion.files_mod.branches_and_tags]
+en = "Branches and tags"
+fr = "Branches et étiquettes"
+
+[files_companion.files_mod.refs]
+en = "Refs"
+fr = "Références"
+
+[files_companion.files_mod.filter_files]
+en = "Filter files"
+fr = "Filtrer les fichiers"
+
+[files_companion.files_mod.drag_to_resize_double_click_for_the_default_width]
+en = "Drag to resize · double-click for the default width"
+fr = "Faire glisser pour redimensionner · double-cliquer pour rétablir la largeur par défaut"
+
+[files_companion.files_mod.this_folder_is_empty]
+en = "This folder is empty"
+fr = "Ce dossier est vide"
+
+[files_companion.files_mod.no_folder]
+en = "No folder"
+fr = "Aucun dossier"
+
+[files_companion.files_mod.open_folder]
+en = "Open folder…"
+fr = "Ouvrir un dossier…"
+
+[files_companion.files_mod.no_files_match]
+en = "No files match "
+fr = "Aucun fichier ne correspond à "
+
+[files_companion.files_mod.clears_the_filter]
+en = "clears the filter"
+fr = "efface le filtre"
+
+[files_companion.files_mod.outside_the_pinned_folder]
+en = "Outside the pinned folder"
+fr = "En dehors du dossier épinglé"
+
+[files_companion.files_mod.not_live]
+en = "Not live"
+fr = "Non actualisé en direct"
+
+[files_companion.files_mod.open_folder_2]
+en = "Open folder"
+fr = "Ouvrir un dossier"
+
+[files_companion.files_mod.open]
+en = "Open"
+fr = "Ouvrir"
+
+[files_companion.files_mod.show_files]
+en = "Show Files"
+fr = "Afficher les fichiers"
+
+[files_companion.files_mod.files_name]
+en = "Files · {name}"
+fr = "Fichiers · {name}"
+
+[files_companion.files_mod.count_selected]
+en = "{count} selected"
+fr = "Sélection : {count}"
+
+[files_companion.files_mod.indexing_count]
+en = "Indexing {count}"
+fr = "Indexation : {count}"
+
+[files_companion.files_mod.files_pin_folder_follow_block_unpins_it]
+en = "Files: Pin folder / Follow block unpins it"
+fr = "Fichiers : épingler le dossier / suivre le bloc pour le désépingler"
+
+[files_companion.files_ops.this_host_has_no_trash_so_this_can_t_be_undone]
+en = "This host has no Trash, so this can't be undone."
+fr = "Cet hôte n’a pas de corbeille. Cette action est irréversible."
+
+[files_companion.files_ops.busy_inserts_the_path_instead]
+en = "Busy — ⌥⏎ inserts the path instead"
+fr = "Occupé — ⌥⏎ insère le chemin à la place"
+
+[files_companion.files_ops.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[files_companion.files_ops.move_to_trash]
+en = "Move to Trash"
+fr = "Mettre à la corbeille"
+
+[files_companion.files_ops.trash_files_with_unsaved_changes]
+en = "Trash files with unsaved changes?"
+fr = "Mettre à la corbeille les fichiers dont les modifications ne sont pas enregistrées ?"
+
+[files_companion.files_ops.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[files_companion.files_ops.delete_permanently_this_can_t_be_undone]
+en = "Delete permanently? This can't be undone."
+fr = "Supprimer définitivement ? Cette action est irréversible."
+
+[files_companion.files_ops.rename_name]
+en = "Rename {name}"
+fr = "Renommer {name}"
+
+[files_companion.files_ops.name_already_exists]
+en = "{name} already exists"
+fr = "{name} existe déjà"
+
+[files_companion.files_ops.rename_old]
+en = "Rename {old}"
+fr = "Renommer {old}"
+
+[files_companion.files_ops.new_what_name]
+en = "New {what} {name}"
+fr = "Créer : {what} {name}"
+
+[files_companion.files_ops.delete_what_permanently]
+en = "Delete {what} permanently?"
+fr = "Supprimer définitivement {what} ?"
+
+[files_companion.files_ops.delete_what]
+en = "Delete {what}"
+fr = "Supprimer {what}"
+
+[files_companion.files_ops.copied_relative_what]
+en = "Copied relative {what}"
+fr = "Chemin relatif copié : {what}"
+
+[files_companion.files_ops.copied_what]
+en = "Copied {what}"
+fr = "Copie effectuée : {what}"
+
+[files_companion.files_ops.undo]
+en = "Undo"
+fr = "Annuler"
+
+[files_companion.files_ops.new_folder_name]
+en = "New folder name"
+fr = "Nom du nouveau dossier"
+
+[files_companion.files_ops.new_file_name]
+en = "New file name"
+fr = "Nom du nouveau fichier"
+
+[files_companion.files_ops.count_plural_one_item_other_items]
+en = "{count, plural, one {# item} other {# items}}"
+fr = "{count, plural, one {# élément} other {# éléments}}"
+
+[files_companion.files_ops.moved_items_to_trash]
+en = "Moved {items} to Trash"
+fr = "Mise à la corbeille : {items}"
+
+[files_companion.files_ops.deleted_items]
+en = "Deleted {items}"
+fr = "Suppression : {items}"
+
+[files_companion.files_ops.moved_items]
+en = "Moved {items}"
+fr = "Déplacement : {items}"
+
+[files_companion.files_ops.copied_items]
+en = "Copied {items}"
+fr = "Copie : {items}"
+
+[files_companion.files_ops.this_host_has_no_trash_items]
+en = "This host has no Trash. {items}"
+fr = "Cet hôte n’a pas de corbeille. {items}"
+
+[files_companion.files_phone_acts.selection]
+en = "Selection"
+fr = "Sélection"
+
+[files_companion.files_phone_acts.new]
+en = "New"
+fr = "Nouveau"
+
+[files_companion.files_phone_acts.new_file_folder_or_paste]
+en = "New file, folder or paste"
+fr = "Créer un fichier ou un dossier, ou coller"
+
+[files_companion.files_phone_acts.actions]
+en = "Actions"
+fr = "Actions"
+
+[files_companion.files_phone_acts.where_they_are_now]
+en = "where they are now"
+fr = "à leur emplacement actuel"
+
+[files_companion.files_phone_acts.new_folder]
+en = "New Folder"
+fr = "Créer un dossier"
+
+[files_companion.files_phone_acts.follow_the_tab]
+en = "Follow the Tab"
+fr = "Suivre l’onglet"
+
+[files_companion.files_phone_acts.open_folder]
+en = "Open Folder…"
+fr = "Ouvrir un dossier…"
+
+[files_companion.files_phone_acts.hosts]
+en = "Hosts…"
+fr = "Hôtes…"
+
+[files_companion.files_phone_acts.show_hidden_files]
+en = "Show Hidden Files"
+fr = "Afficher les fichiers masqués"
+
+[files_companion.files_phone_acts.show_ignored_files]
+en = "Show Ignored Files"
+fr = "Afficher les fichiers ignorés"
+
+[files_companion.files_phone_acts.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[files_companion.files_phone_acts.new_tab_here]
+en = "New Tab Here"
+fr = "Ouvrir un nouvel onglet ici"
+
+[files_companion.files_phone_acts.cd_here]
+en = "cd Here"
+fr = "Exécuter cd vers ce dossier"
+
+[files_companion.files_phone_acts.split_here]
+en = "Split Here"
+fr = "Scinder le volet ici"
+
+[files_companion.files_phone_acts.pin_as_root]
+en = "Pin as Root"
+fr = "Épingler comme racine"
+
+[files_companion.files_phone_acts.copy_path]
+en = "Copy Path"
+fr = "Copier le chemin"
+
+[files_companion.files_phone_acts.share]
+en = "Share…"
+fr = "Partager…"
+
+[files_companion.files_phone_acts.select]
+en = "Select"
+fr = "Sélectionner"
+
+[files_companion.files_phone_acts.new_file]
+en = "New File"
+fr = "Créer un fichier"
+
+[files_companion.files_phone_acts.paste]
+en = "Paste"
+fr = "Coller"
+
+[files_companion.files_phone_acts.up_a_folder]
+en = "Up a folder"
+fr = "Remonter au dossier parent"
+
+[files_companion.files_phone_acts.open_in_new_tab]
+en = "Open in New Tab"
+fr = "Ouvrir dans un nouvel onglet"
+
+[files_companion.files_phone_acts.insert_path_at_prompt]
+en = "Insert Path at Prompt"
+fr = "Insérer le chemin à l’invite"
+
+[files_companion.files_phone_acts.rename]
+en = "Rename"
+fr = "Renommer"
+
+[files_companion.files_phone_acts.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[files_companion.files_phone_acts.move]
+en = "Move…"
+fr = "Déplacer…"
+
+[files_companion.files_phone_acts.move_to_trash]
+en = "Move to Trash"
+fr = "Mettre à la corbeille"
+
+[files_companion.files_phone_acts.copy_relative_path]
+en = "Copy Relative Path"
+fr = "Copier le chemin relatif"
+
+[files_companion.files_phone_acts.copy_name]
+en = "Copy Name"
+fr = "Copier le nom"
+
+[files_companion.files_phone_acts.file]
+en = "File"
+fr = "Fichier"
+
+[files_companion.files_phone_acts.folder]
+en = "Folder"
+fr = "Dossier"
+
+[files_companion.files_phone_acts.there_s_already_a]
+en = "There's already a "
+fr = "Il existe déjà un "
+
+[files_companion.files_phone_acts.here]
+en = " here."
+fr = " ici."
+
+[files_companion.files_phone_acts.move_here]
+en = "Move here"
+fr = "Déplacer ici"
+
+[files_companion.files_phone_acts.create]
+en = "Create"
+fr = "Créer"
+
+[files_companion.files_phone_acts.folders]
+en = "Folders"
+fr = "Dossiers"
+
+[files_companion.files_phone_acts.in_this_folder]
+en = "In this folder"
+fr = "Dans ce dossier"
+
+[files_companion.files_phone_acts.where]
+en = "Where"
+fr = "Où"
+
+[files_companion.files_phone_acts.name]
+en = "Name"
+fr = "Nom"
+
+[files_companion.files_phone_acts.stage_to_commit]
+en = "Stage to commit"
+fr = "Indexer pour le commit"
+
+[files_companion.files_phone_acts.search_here]
+en = "Search {here}"
+fr = "Rechercher {here}"
+
+[files_companion.files_phone_acts.rename_value]
+en = "Rename {value}"
+fr = "Renommer {value}"
+
+[files_companion.files_phone_acts.rename_old]
+en = "Rename {old}"
+fr = "Renommer {old}"
+
+[files_companion.files_phone_acts.into_into]
+en = "into {into}/"
+fr = "dans {into}/"
+
+[files_companion.files_phone_acts.new_folder_name]
+en = "New folder {name}"
+fr = "Nouveau dossier {name}"
+
+[files_companion.files_phone_acts.new_what_name]
+en = "New {what} {name}"
+fr = "Créer {what} {name}"
+
+[files_companion.files_phone_acts.use_label]
+en = "Use {label}/"
+fr = "Utiliser {label}/"
+
+[files_companion.files_phone_acts.sort_by_name]
+en = "Sort by Name"
+fr = "Trier par nom"
+
+[files_companion.files_phone_acts.sort_by_kind]
+en = "Sort by Kind"
+fr = "Trier par type"
+
+[files_companion.files_phone_acts.changes_first]
+en = "Changes First"
+fr = "Modifications en premier"
+
+[files_companion.files_phone_acts.copied_path]
+en = "Copied path"
+fr = "Chemin copié"
+
+[files_companion.files_phone_acts.copied_paths]
+en = "Copied paths"
+fr = "Chemins copiés"
+
+[files_companion.files_phone_acts.copied_relative_path]
+en = "Copied relative path"
+fr = "Chemin relatif copié"
+
+[files_companion.files_phone_acts.copied_name]
+en = "Copied name"
+fr = "Nom copié"
+
+[files_companion.files_phone_acts.busy_swipe_a_row_right_to_insert_its_path_instead]
+en = "Busy: swipe a row right to insert its path instead"
+fr = "Occupé : faites glisser une ligne vers la droite pour insérer son chemin à la place"
+
+[files_companion.files_phone_acts.count_plural_one_move_item_other_move_items]
+en = "{count, plural, one {Move # item} other {Move # items}}"
+fr = "{count, plural, one {Déplacer # élément} other {Déplacer # éléments}}"
+
+[files_companion.files_phone_acts.insert]
+en = "Insert"
+fr = "Insérer"
+
+[files_companion.files_phone_acts.copy_paths]
+en = "Copy paths"
+fr = "Copier les chemins"
+
+[files_companion.files_phone_acts.share_2]
+en = "Share"
+fr = "Partager"
+
+[files_companion.files_phone_acts.move_2]
+en = "Move"
+fr = "Déplacer"
+
+[files_companion.files_phone_acts.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[files_companion.files_phone_branches.tags]
+en = "Tags"
+fr = "Tags"
+
+[files_companion.files_phone_branches.new_branch]
+en = "New Branch"
+fr = "Nouvelle branche"
+
+[files_companion.files_phone_branches.no_worktrees_or_submodules]
+en = "No worktrees or submodules"
+fr = "Aucun arbre de travail ni sous-module"
+
+[files_companion.files_phone_branches.branches]
+en = "Branches"
+fr = "Branches"
+
+[files_companion.files_phone_branches.remotes]
+en = "Remotes"
+fr = "Dépôts distants"
+
+[files_companion.files_phone_branches.stashes]
+en = "Stashes"
+fr = "Remises"
+
+[files_companion.files_phone_branches.confirm]
+en = "Confirm"
+fr = "Confirmer"
+
+[files_companion.files_phone_branches.filter_refs]
+en = "Filter refs"
+fr = "Filtrer les références"
+
+[files_companion.files_phone_branches.it_has_no_upstream_commits_only_on_it_can_be_lost]
+en = "It has no upstream: commits only on it can be lost."
+fr = "Cette branche n’a pas de branche amont : les commits qui lui sont propres peuvent être perdus."
+
+[files_companion.files_phone_branches.its_changes_go_with_it]
+en = "Its changes go with it."
+fr = "Ses modifications seront également supprimées."
+
+[files_companion.files_phone_branches.drop_stash]
+en = "Drop Stash"
+fr = "Supprimer la remise"
+
+[files_companion.files_phone_branches.check_out]
+en = "Check out"
+fr = "Basculer sur cette référence"
+
+[files_companion.files_phone_branches.show_commits]
+en = "Show Commits"
+fr = "Afficher les commits"
+
+[files_companion.files_phone_branches.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[files_companion.files_phone_branches.delete_tag]
+en = "Delete Tag"
+fr = "Supprimer le tag"
+
+[files_companion.files_phone_branches.only_this_repository_s_tag_goes_a_pushed_tag_stays_on_i]
+en = "Only this repository's tag goes; a pushed tag stays on its remote."
+fr = "Seul le tag de ce dépôt sera supprimé. S’il a été poussé, il restera sur le dépôt distant."
+
+[files_companion.files_phone_branches.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[files_companion.files_phone_branches.pop]
+en = "Pop"
+fr = "Appliquer et supprimer"
+
+[files_companion.files_phone_branches.show_changes]
+en = "Show Changes"
+fr = "Afficher les modifications"
+
+[files_companion.files_phone_branches.drop]
+en = "Drop"
+fr = "Supprimer"
+
+[files_companion.files_phone_branches.tag_tag]
+en = "Tag {tag}"
+fr = "Tag {tag}"
+
+[files_companion.files_phone_branches.stash_i_title]
+en = "Stash {i}: {title}"
+fr = "Remise {i} : {title}"
+
+[files_companion.files_phone_branches.up_gone]
+en = "{up} · gone"
+fr = "{up} · introuvable"
+
+[files_companion.files_phone_branches.delete_branch_name]
+en = "Delete branch {name}?"
+fr = "Supprimer la branche {name} ?"
+
+[files_companion.files_phone_branches.delete_name]
+en = "Delete {name}"
+fr = "Supprimer {name}"
+
+[files_companion.files_phone_branches.merge_into_current]
+en = "Merge into {current}…"
+fr = "Fusionner dans {current}…"
+
+[files_companion.files_phone_branches.rebase_current_onto]
+en = "Rebase {current} onto…"
+fr = "Rebaser {current} sur…"
+
+[files_companion.files_phone_branches.delete_tag_n]
+en = "Delete tag {n}?"
+fr = "Supprimer le tag {n} ?"
+
+[files_companion.files_phone_branches.delete_n]
+en = "Delete {n}"
+fr = "Supprimer {n}"
+
+[files_companion.files_phone_branches.show_remote_s_branches]
+en = "Show {remote}'s Branches"
+fr = "Afficher les branches de {remote}"
+
+[files_companion.files_phone_changed.no_changes_here]
+en = "No changes here"
+fr = "Aucune modification ici"
+
+[files_companion.files_phone_changed.tap_a_file_for_its_diff_hold_it_for_stage_discard_open]
+en = "Tap a file for its diff · hold it for Stage, Discard, Open and Copy Path"
+fr = "Toucher un fichier pour voir ses modifications · maintenir le doigt dessus pour indexer, annuler les modifications, ouvrir ou copier le chemin"
+
+[files_companion.files_phone_changed.copied_path]
+en = "Copied path"
+fr = "Chemin copié"
+
+[files_companion.files_phone_changed.new_untracked]
+en = "new, untracked"
+fr = "nouveau, non suivi"
+
+[files_companion.files_phone_changed.discard]
+en = "Discard"
+fr = "Annuler les modifications"
+
+[files_companion.files_phone_changed.its_changes_go_back_to_the_last_commit_the_trash_can_t]
+en = "Its changes go back to the last commit. The Trash can't bring them back."
+fr = "Le fichier retrouvera son état au dernier commit. Les modifications ne pourront pas être récupérées dans la corbeille."
+
+[files_companion.files_phone_changed.delete_name]
+en = "Delete {name}"
+fr = "Supprimer {name}"
+
+[files_companion.files_phone_changed.discard_changes_to_name]
+en = "Discard changes to {name}"
+fr = "Annuler les modifications de {name}"
+
+[files_companion.files_phone_changed.discard_changes_to_path]
+en = "Discard changes to {path}?"
+fr = "Annuler les modifications de {path} ?"
+
+[files_companion.files_phone_changed.not_a_git_checkout]
+en = "Not a git checkout"
+fr = "Ce dossier n’est pas dans un arbre de travail Git"
+
+[files_companion.files_phone_changed.reading_the_repository]
+en = "Reading the repository…"
+fr = "Lecture du dépôt…"
+
+[files_companion.files_phone_changed.unstage_all]
+en = "Unstage All"
+fr = "Tout retirer de l’index"
+
+[files_companion.files_phone_changed.stage_all]
+en = "Stage All"
+fr = "Tout indexer"
+
+[files_companion.files_phone_changed.conflicted]
+en = "Conflicted"
+fr = "En conflit"
+
+[files_companion.files_phone_changed.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[files_companion.files_phone_changed.staged]
+en = "Staged"
+fr = "Indexé"
+
+[files_companion.files_phone_changed.unstage]
+en = "Unstage"
+fr = "Retirer de l’index"
+
+[files_companion.files_phone_changed.stage]
+en = "Stage"
+fr = "Indexer"
+
+[files_companion.files_phone_changed.show_diff]
+en = "Show Diff"
+fr = "Afficher les différences"
+
+[files_companion.files_phone_changed.open]
+en = "Open"
+fr = "Ouvrir"
+
+[files_companion.files_phone_changed.copy_path]
+en = "Copy Path"
+fr = "Copier le chemin"
+
+[files_companion.files_phone_changed.discard_2]
+en = "Discard…"
+fr = "Annuler les modifications…"
+
+[files_companion.files_phone_mod.files]
+en = "Files"
+fr = "Fichiers"
+
+[files_companion.files_phone_mod.folder_actions]
+en = "Folder actions"
+fr = "Actions sur le dossier"
+
+[files_companion.files_phone_mod.search_in]
+en = "Search in"
+fr = "Rechercher dans"
+
+[files_companion.files_phone_mod.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[files_companion.files_phone_mod.done]
+en = "Done"
+fr = "Terminé"
+
+[files_companion.files_phone_mod.all]
+en = "All"
+fr = "Tout"
+
+[files_companion.files_phone_mod.changed]
+en = "Changed"
+fr = "Modifiés"
+
+[files_companion.files_phone_mod.tab]
+en = "Tab"
+fr = "Onglet"
+
+[files_companion.files_phone_mod.branches]
+en = "Branches"
+fr = "Branches"
+
+[files_companion.files_phone_mod.select_items]
+en = "Select Items"
+fr = "Sélectionner des éléments"
+
+[files_companion.files_phone_mod.n_selected]
+en = "{n} selected"
+fr = "{n} sélectionné(s)"
+
+[files_companion.files_phone_mod.back_to_back]
+en = "Back to {back}"
+fr = "Revenir à {back}"
+
+[files_companion.files_phone_mod.back_to_back_hold_for_every_level]
+en = "Back to {back} · hold for every level"
+fr = "Revenir à {back} · maintenir pour afficher tous les niveaux"
+
+[files_companion.files_phone_mod.title_view_options]
+en = "{title}, view options"
+fr = "{title}, options d’affichage"
+
+[files_companion.files_phone_mod.branch_name_branches]
+en = "Branch {name}, Branches"
+fr = "Branche {name}, branches"
+
+[files_companion.files_phone_mod.changed_changed]
+en = "Changed {changed}"
+fr = "Modifiés : {changed}"
+
+[files_companion.files_phone_mod.up_to_name]
+en = "Up to {name}"
+fr = "Remonter à {name}"
+
+[files_companion.files_phone_rows.new_untracked]
+en = "new, untracked"
+fr = "nouveau, non suivi"
+
+[files_companion.files_phone_rows.ignored]
+en = "ignored"
+fr = "ignoré"
+
+[files_companion.files_phone_rows.changed_changed]
+en = "{changed} changed"
+fr = "{changed} modifié(s)"
+
+[files_companion.files_phone_search.results]
+en = "Results"
+fr = "Résultats"
+
+[files_companion.files_phone_search.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[files_companion.files_phone_search.type_a_name_or_part_of_a_path]
+en = "Type a name or part of a path"
+fr = "Saisir un nom ou une partie du chemin"
+
+[files_companion.files_phone_search.open]
+en = "open"
+fr = "ouvrir"
+
+[files_companion.files_phone_search.search]
+en = "Search"
+fr = "Rechercher"
+
+[files_companion.files_phone_search.search_files]
+en = "Search files"
+fr = "Rechercher des fichiers"
+
+[files_companion.files_phone_search.ignored]
+en = "+ Ignored"
+fr = "+ Fichiers ignorés"
+
+[files_companion.files_phone_search.searching]
+en = "Searching…"
+fr = "Recherche en cours…"
+
+[files_companion.files_phone_search.all_of_root]
+en = "All of {root}"
+fr = "Tout le contenu de {root}"
+
+[files_companion.files_phone_search.in_folder]
+en = "In {folder}/"
+fr = "Dans {folder}/"
+
+[files_companion.files_phone_search.nothing_matches_q]
+en = "Nothing matches “{q}”"
+fr = "Aucun résultat pour « {q} »"
+
+[files_companion.files_phone_search.names_matching_q]
+en = "Names matching “{q}”"
+fr = "Noms correspondant à « {q} »"
+
+[files_companion.files_phone_search.name_in_parent]
+en = "{name} in {parent}"
+fr = "{name} dans {parent}"
+
+[files_companion.files_rows.the_focused_block_s_directory]
+en = "The focused block's directory"
+fr = "Dossier du bloc actif"
+
+[files_companion.files_rows.empty]
+en = "Empty"
+fr = "Vide"
+
+[files_companion.keymap_board.select_card_above]
+en = "Select card above"
+fr = "Sélectionner la carte du dessus"
+
+[files_companion.keymap_board.select_card_below]
+en = "Select card below"
+fr = "Sélectionner la carte du dessous"
+
+[files_companion.keymap_board.select_card_in_the_previous_lane]
+en = "Select card in the previous lane"
+fr = "Sélectionner la carte de la colonne précédente"
+
+[files_companion.keymap_board.select_card_in_the_next_lane]
+en = "Select card in the next lane"
+fr = "Sélectionner la carte de la colonne suivante"
+
+[files_companion.keymap_board.select_first_card]
+en = "Select first card"
+fr = "Sélectionner la première carte"
+
+[files_companion.keymap_board.select_last_card]
+en = "Select last card"
+fr = "Sélectionner la dernière carte"
+
+[files_companion.keymap_board.move_card_up]
+en = "Move card up"
+fr = "Remonter la carte"
+
+[files_companion.keymap_board.move_card_down]
+en = "Move card down"
+fr = "Descendre la carte"
+
+[files_companion.keymap_board.move_card_to_the_previous_lane]
+en = "Move card to the previous lane"
+fr = "Déplacer la carte vers la colonne précédente"
+
+[files_companion.keymap_board.move_card_to_the_next_lane]
+en = "Move card to the next lane"
+fr = "Déplacer la carte vers la colonne suivante"
+
+[files_companion.keymap_board.mark_done_or_open]
+en = "Mark done or open"
+fr = "Marquer la carte comme terminée ou à faire"
+
+[files_companion.keymap_board.edit_card_title]
+en = "Edit card title"
+fr = "Modifier le titre de la carte"
+
+[files_companion.keymap_board.new_card_below]
+en = "New card below"
+fr = "Créer une carte en dessous"
+
+[files_companion.keymap_board.new_card_above]
+en = "New card above"
+fr = "Créer une carte au-dessus"
+
+[files_companion.keymap_board.delete_card]
+en = "Delete card"
+fr = "Supprimer la carte"
+
+[files_companion.keymap_board.undo_board_change]
+en = "Undo board change"
+fr = "Annuler la modification du tableau"
+
+[files_companion.keymap_board.redo_board_change]
+en = "Redo board change"
+fr = "Rétablir la modification du tableau"
+
+[files_companion.keymap_board.card_details]
+en = "Card details"
+fr = "Détails de la carte"
+
+[files_companion.keymap_board.filter_cards]
+en = "Filter cards"
+fr = "Filtrer les cartes"
+
+[files_companion.keymap_board.switch_board_list_view]
+en = "Switch board/list view"
+fr = "Basculer entre les vues tableau et liste"
+
+[files_companion.keymap_board.hide_done_cards]
+en = "Hide done cards"
+fr = "Masquer les cartes terminées"
+
+[files_companion.keymap_board.clear_selection]
+en = "Clear selection"
+fr = "Effacer la sélection"
+
+[files_companion.keymap_board.new_lane]
+en = "New lane"
+fr = "Nouvelle colonne"
+
+[files_companion.keymap_board.rename_lane]
+en = "Rename lane…"
+fr = "Renommer la colonne…"
+
+[files_companion.keymap_board.move_lane_left]
+en = "Move lane left"
+fr = "Déplacer la colonne vers la gauche"
+
+[files_companion.keymap_board.move_lane_right]
+en = "Move lane right"
+fr = "Déplacer la colonne vers la droite"
+
+[files_companion.keymap_board.delete_lane]
+en = "Delete lane"
+fr = "Supprimer la colonne"
+
+[files_companion.keymap_board.done_lane]
+en = "Done lane"
+fr = "Colonne des cartes terminées"
+
+[files_companion.keymap_board.open_as_markdown]
+en = "Open as Markdown"
+fr = "Ouvrir au format Markdown"
+
+[files_companion.keymap_canvas.copy]
+en = "Copy"
+fr = "Copier"
+
+[files_companion.keymap_canvas.cut]
+en = "Cut"
+fr = "Couper"
+
+[files_companion.keymap_canvas.paste]
+en = "Paste"
+fr = "Coller"
+
+[files_companion.keymap_canvas.paste_in_place]
+en = "Paste in place"
+fr = "Coller au même emplacement"
+
+[files_companion.keymap_canvas.copy_as_png]
+en = "Copy as PNG"
+fr = "Copier au format PNG"
+
+[files_companion.keymap_canvas.select_tool]
+en = "Select tool"
+fr = "Outil de sélection"
+
+[files_companion.keymap_canvas.lasso_tool]
+en = "Lasso tool"
+fr = "Outil lasso"
+
+[files_companion.keymap_canvas.hand_tool]
+en = "Hand tool"
+fr = "Outil main"
+
+[files_companion.keymap_canvas.draw_tool]
+en = "Draw tool"
+fr = "Outil de dessin"
+
+[files_companion.keymap_canvas.highlighter]
+en = "Highlighter"
+fr = "Surligneur"
+
+[files_companion.keymap_canvas.eraser]
+en = "Eraser"
+fr = "Gomme"
+
+[files_companion.keymap_canvas.text_tool]
+en = "Text tool"
+fr = "Outil texte"
+
+[files_companion.keymap_canvas.clean_look]
+en = "Clean look"
+fr = "Style épuré"
+
+[files_companion.keymap_canvas.mono_look]
+en = "Mono look"
+fr = "Style monochrome"
+
+[files_companion.keymap_canvas.hand_drawn_look]
+en = "Hand-drawn look"
+fr = "Style dessiné à la main"
+
+[files_companion.keymap_canvas.dotted_paper]
+en = "Dotted paper"
+fr = "Papier à points"
+
+[files_companion.keymap_canvas.grid_paper]
+en = "Grid paper"
+fr = "Papier quadrillé"
+
+[files_companion.keymap_canvas.lined_paper]
+en = "Lined paper"
+fr = "Papier ligné"
+
+[files_companion.keymap_canvas.plain_paper]
+en = "Plain paper"
+fr = "Papier uni"
+
+[files_companion.keymap_notebook.edit_cell]
+en = "Edit cell"
+fr = "Modifier la cellule"
+
+[files_companion.keymap_notebook.leave_cell_editor]
+en = "Leave cell editor"
+fr = "Quitter l’éditeur de cellule"
+
+[files_companion.keymap_notebook.run_cell_select_below]
+en = "Run cell, select below"
+fr = "Exécuter la cellule et sélectionner celle du dessous"
+
+[files_companion.keymap_notebook.run_selected_cells]
+en = "Run selected cells"
+fr = "Exécuter les cellules sélectionnées"
+
+[files_companion.keymap_notebook.run_cell_insert_below]
+en = "Run cell, insert below"
+fr = "Exécuter la cellule et en insérer une en dessous"
+
+[files_companion.keymap_notebook.run_all_cells]
+en = "Run all cells"
+fr = "Exécuter toutes les cellules"
+
+[files_companion.keymap_notebook.run_cells_above]
+en = "Run cells above"
+fr = "Exécuter les cellules au-dessus"
+
+[files_companion.keymap_notebook.run_selected_cell_and_below]
+en = "Run selected cell and below"
+fr = "Exécuter la cellule sélectionnée et celles du dessous"
+
+[files_companion.keymap_notebook.insert_cell_above]
+en = "Insert cell above"
+fr = "Insérer une cellule au-dessus"
+
+[files_companion.keymap_notebook.insert_cell_below]
+en = "Insert cell below"
+fr = "Insérer une cellule en dessous"
+
+[files_companion.keymap_notebook.cut_cells]
+en = "Cut cells"
+fr = "Couper les cellules"
+
+[files_companion.keymap_notebook.copy_cells]
+en = "Copy cells"
+fr = "Copier les cellules"
+
+[files_companion.keymap_notebook.paste_cells_below]
+en = "Paste cells below"
+fr = "Coller les cellules en dessous"
+
+[files_companion.keymap_notebook.paste_cells_above]
+en = "Paste cells above"
+fr = "Coller les cellules au-dessus"
+
+[files_companion.keymap_notebook.duplicate_cells]
+en = "Duplicate cells"
+fr = "Dupliquer les cellules"
+
+[files_companion.keymap_notebook.delete_cells]
+en = "Delete cells"
+fr = "Supprimer les cellules"
+
+[files_companion.keymap_notebook.delete_cells_press_twice]
+en = "Delete cells (press twice)"
+fr = "Supprimer les cellules (appuyer deux fois)"
+
+[files_companion.keymap_notebook.interrupt_kernel_press_twice]
+en = "Interrupt kernel (press twice)"
+fr = "Interrompre le noyau (appuyer deux fois)"
+
+[files_companion.keymap_notebook.restart_kernel_press_twice]
+en = "Restart kernel (press twice)"
+fr = "Redémarrer le noyau (appuyer deux fois)"
+
+[files_companion.keymap_notebook.undo_cell_operation]
+en = "Undo cell operation"
+fr = "Annuler l’opération sur les cellules"
+
+[files_companion.keymap_notebook.redo_cell_operation]
+en = "Redo cell operation"
+fr = "Rétablir l’opération sur les cellules"
+
+[files_companion.keymap_notebook.change_to_code]
+en = "Change to code"
+fr = "Convertir en cellule de code"
+
+[files_companion.keymap_notebook.change_to_markdown]
+en = "Change to markdown"
+fr = "Convertir en cellule Markdown"
+
+[files_companion.keymap_notebook.change_to_raw]
+en = "Change to raw"
+fr = "Convertir en cellule de texte brut"
+
+[files_companion.keymap_notebook.heading_1]
+en = "Heading 1"
+fr = "Titre de niveau 1"
+
+[files_companion.keymap_notebook.heading_2]
+en = "Heading 2"
+fr = "Titre de niveau 2"
+
+[files_companion.keymap_notebook.heading_3]
+en = "Heading 3"
+fr = "Titre de niveau 3"
+
+[files_companion.keymap_notebook.heading_4]
+en = "Heading 4"
+fr = "Titre de niveau 4"
+
+[files_companion.keymap_notebook.heading_5]
+en = "Heading 5"
+fr = "Titre de niveau 5"
+
+[files_companion.keymap_notebook.heading_6]
+en = "Heading 6"
+fr = "Titre de niveau 6"
+
+[files_companion.keymap_notebook.select_cell_above]
+en = "Select cell above"
+fr = "Sélectionner la cellule au-dessus"
+
+[files_companion.keymap_notebook.select_cell_below]
+en = "Select cell below"
+fr = "Sélectionner la cellule du dessous"
+
+[files_companion.keymap_notebook.extend_selection_above]
+en = "Extend selection above"
+fr = "Étendre la sélection vers le haut"
+
+[files_companion.keymap_notebook.extend_selection_below]
+en = "Extend selection below"
+fr = "Étendre la sélection vers le bas"
+
+[files_companion.keymap_notebook.select_all_cells]
+en = "Select all cells"
+fr = "Sélectionner toutes les cellules"
+
+[files_companion.keymap_notebook.move_cells_up]
+en = "Move cells up"
+fr = "Déplacer les cellules vers le haut"
+
+[files_companion.keymap_notebook.move_cells_down]
+en = "Move cells down"
+fr = "Déplacer les cellules vers le bas"
+
+[files_companion.keymap_notebook.merge_selected_cells]
+en = "Merge selected cells"
+fr = "Fusionner les cellules sélectionnées"
+
+[files_companion.keymap_notebook.merge_cell_above]
+en = "Merge cell above"
+fr = "Fusionner avec la cellule du dessus"
+
+[files_companion.keymap_notebook.merge_cell_below]
+en = "Merge cell below"
+fr = "Fusionner avec la cellule du dessous"
+
+[files_companion.keymap_notebook.split_cell]
+en = "Split cell"
+fr = "Scinder la cellule"
+
+[files_companion.keymap_notebook.collapse_input]
+en = "Collapse input"
+fr = "Replier l’entrée"
+
+[files_companion.keymap_notebook.collapse_output]
+en = "Collapse output"
+fr = "Replier la sortie"
+
+[files_companion.keymap_notebook.scroll_output]
+en = "Scroll output"
+fr = "Faire défiler la sortie"
+
+[files_companion.keymap_notebook.line_numbers]
+en = "Line numbers"
+fr = "Numéros de ligne"
+
+[files_companion.keymap_notebook.line_numbers_in_all_cells]
+en = "Line numbers in all cells"
+fr = "Numéros de ligne dans toutes les cellules"
+
+[files_companion.keymap_notebook.clear_cell_output]
+en = "Clear cell output"
+fr = "Effacer la sortie de la cellule"
+
+[files_companion.keymap_notebook.clear_all_outputs]
+en = "Clear all outputs"
+fr = "Effacer toutes les sorties"
+
+[files_companion.keymap_notebook.interrupt_kernel]
+en = "Interrupt kernel"
+fr = "Interrompre le noyau"
+
+[files_companion.keymap_notebook.restart_kernel]
+en = "Restart kernel…"
+fr = "Redémarrer le noyau…"
+
+[files_companion.keymap_notebook.restart_kernel_and_clear_outputs]
+en = "Restart kernel and clear outputs…"
+fr = "Redémarrer le noyau et effacer les sorties…"
+
+[files_companion.keymap_notebook.restart_kernel_and_run_all]
+en = "Restart kernel and run all…"
+fr = "Redémarrer le noyau et exécuter toutes les cellules…"
+
+[files_companion.keymap_notebook.shut_down_kernel]
+en = "Shut down kernel"
+fr = "Arrêter le noyau"
+
+[files_companion.keymap_notebook.change_interpreter]
+en = "Change interpreter…"
+fr = "Changer d’interpréteur…"
+
+[files_companion.keymap_notebook.save_notebook]
+en = "Save notebook"
+fr = "Enregistrer le notebook"
+
+[files_companion.keymap_notebook.save_notebook_command_mode]
+en = "Save notebook (command mode)"
+fr = "Enregistrer le notebook (mode commande)"
+
+[files_companion.keymap_notebook.save_notebook_as]
+en = "Save notebook as…"
+fr = "Enregistrer le notebook sous…"
+
+[files_companion.keymap_notebook.rename_notebook]
+en = "Rename notebook…"
+fr = "Renommer le notebook…"
+
+[files_companion.keymap_notebook.revert_notebook_to_checkpoint]
+en = "Revert notebook to checkpoint…"
+fr = "Restaurer le notebook à un point de contrôle…"
+
+[files_companion.keymap_notebook.reload_notebook_from_disk]
+en = "Reload notebook from disk"
+fr = "Recharger le notebook depuis le disque"
+
+[files_companion.keymap_notebook.export_notebook_as_python]
+en = "Export notebook as Python…"
+fr = "Exporter le notebook au format Python…"
+
+[files_companion.keymap_notebook.export_notebook_as_markdown]
+en = "Export notebook as Markdown…"
+fr = "Exporter le notebook au format Markdown…"
+
+[files_companion.keymap_notebook.export_notebook_as_html]
+en = "Export notebook as HTML…"
+fr = "Exporter le notebook au format HTML…"
+
+[files_companion.keymap_notebook.scroll_notebook_down]
+en = "Scroll notebook down"
+fr = "Faire défiler le notebook vers le bas"
+
+[files_companion.keymap_notebook.scroll_notebook_up]
+en = "Scroll notebook up"
+fr = "Faire défiler le notebook vers le haut"
+
+[files_companion.keymap_notebook.zoom_notebook_in]
+en = "Zoom notebook in"
+fr = "Agrandir le notebook"
+
+[files_companion.keymap_notebook.zoom_notebook_out]
+en = "Zoom notebook out"
+fr = "Réduire le notebook"
+
+[files_companion.keymap_notebook.reset_notebook_zoom]
+en = "Reset notebook zoom"
+fr = "Réinitialiser le zoom du notebook"
+
+[files_companion.keymap_notebook.table_of_contents]
+en = "Table of contents"
+fr = "Table des matières"
+
+[files_companion.keymap_notebook.cell_properties]
+en = "Cell properties"
+fr = "Propriétés de la cellule"
+
+[files_companion.keymap_notebook.variables]
+en = "Variables"
+fr = "Variables"
+
+[files_companion.keymap_notebook.contextual_help]
+en = "Contextual help"
+fr = "Aide contextuelle"
+
+[files_companion.keymap_notebook.notebook_keyboard_shortcuts]
+en = "Notebook keyboard shortcuts"
+fr = "Raccourcis clavier du notebook"
+
+[files_companion.keymap_notebook.find_and_replace_in_notebook]
+en = "Find and replace in notebook"
+fr = "Rechercher et remplacer dans le notebook"
+
+[files_companion.keymap_notebook.apply_metadata]
+en = "Apply metadata"
+fr = "Appliquer les métadonnées"
+
+[files_companion.keymap_notebook.complete]
+en = "Complete"
+fr = "Compléter la saisie"
+
+[files_companion.keymap_notebook.show_inspection_tooltip]
+en = "Show inspection tooltip"
+fr = "Afficher l’infobulle d’inspection"
+
+[files_companion.keymap_sqlite.write_changes]
+en = "Write changes"
+fr = "Enregistrer les modifications"
+
+[files_companion.keymap_sqlite.revert_changes]
+en = "Revert changes…"
+fr = "Annuler les modifications…"
+
+[files_companion.keymap_sqlite.undo_last_change]
+en = "Undo last change"
+fr = "Annuler la dernière modification"
+
+[files_companion.keymap_sqlite.show_database_structure]
+en = "Show database structure"
+fr = "Afficher la structure de la base de données"
+
+[files_companion.keymap_sqlite.browse_data]
+en = "Browse data"
+fr = "Parcourir les données"
+
+[files_companion.keymap_sqlite.execute_sql]
+en = "Execute SQL"
+fr = "Exécuter le SQL"
+
+[files_companion.keymap_sqlite.edit_pragmas]
+en = "Edit pragmas"
+fr = "Modifier les pragmas"
+
+[files_companion.keymap_sqlite.edit_cell_sheet]
+en = "Edit cell sheet"
+fr = "Feuille de modification des cellules"
+
+[files_companion.keymap_sqlite.plot_sheet]
+en = "Plot sheet"
+fr = "Feuille de graphiques"
+
+[files_companion.keymap_sqlite.schema_sheet]
+en = "Schema sheet"
+fr = "Feuille de schéma"
+
+[files_companion.keymap_sqlite.sql_log]
+en = "SQL log"
+fr = "Journal SQL"
+
+[files_companion.keymap_sqlite.reopen_read_only_writable]
+en = "Reopen read-only / writable"
+fr = "Rouvrir en lecture seule / en lecture-écriture"
+
+[files_companion.keymap_sqlite.close_database]
+en = "Close database"
+fr = "Fermer la base de données"
+
+[files_companion.keymap_sqlite_browse.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[files_companion.keymap_sqlite_browse.previous_table]
+en = "Previous table"
+fr = "Table précédente"
+
+[files_companion.keymap_sqlite_browse.next_table]
+en = "Next table"
+fr = "Table suivante"
+
+[files_companion.keymap_sqlite_browse.new_data_browser]
+en = "New data browser"
+fr = "Nouvel explorateur de données"
+
+[files_companion.keymap_sqlite_browse.rename_data_browser]
+en = "Rename data browser…"
+fr = "Renommer l’explorateur de données…"
+
+[files_companion.keymap_sqlite_browse.close_data_browser]
+en = "Close data browser"
+fr = "Fermer l’explorateur de données"
+
+[files_companion.keymap_sqlite_browse.new_record]
+en = "New record"
+fr = "Ajouter un enregistrement"
+
+[files_companion.keymap_sqlite_browse.insert_values]
+en = "Insert values…"
+fr = "Insérer des valeurs…"
+
+[files_companion.keymap_sqlite_browse.delete_records]
+en = "Delete records"
+fr = "Supprimer les enregistrements"
+
+[files_companion.keymap_sqlite_browse.duplicate_records]
+en = "Duplicate records"
+fr = "Dupliquer les enregistrements"
+
+[files_companion.keymap_sqlite_browse.copy_cell_above]
+en = "Copy cell above"
+fr = "Copier la cellule du dessus"
+
+[files_companion.keymap_sqlite_browse.set_to_null]
+en = "Set to NULL"
+fr = "Définir sur NULL"
+
+[files_companion.keymap_sqlite_browse.empty_cells]
+en = "Empty cells"
+fr = "Vider les cellules"
+
+[files_companion.keymap_sqlite_browse.delete_records_or_empty_cells]
+en = "Delete records or empty cells"
+fr = "Supprimer les enregistrements ou vider les cellules"
+
+[files_companion.keymap_sqlite_browse.cut]
+en = "Cut"
+fr = "Couper"
+
+[files_companion.keymap_sqlite_browse.copy_with_headers]
+en = "Copy with headers"
+fr = "Copier avec les en-têtes"
+
+[files_companion.keymap_sqlite_browse.copy_as_sql]
+en = "Copy as SQL"
+fr = "Copier au format SQL"
+
+[files_companion.keymap_sqlite_browse.select_all]
+en = "Select all"
+fr = "Tout sélectionner"
+
+[files_companion.keymap_sqlite_browse.edit_cell]
+en = "Edit cell…"
+fr = "Modifier la cellule…"
+
+[files_companion.keymap_sqlite_browse.find]
+en = "Find…"
+fr = "Rechercher…"
+
+[files_companion.keymap_sqlite_browse.find_and_replace]
+en = "Find and replace…"
+fr = "Rechercher et remplacer…"
+
+[files_companion.keymap_sqlite_browse.find_next]
+en = "Find next"
+fr = "Rechercher l’occurrence suivante"
+
+[files_companion.keymap_sqlite_browse.find_previous]
+en = "Find previous"
+fr = "Rechercher l’occurrence précédente"
+
+[files_companion.keymap_sqlite_browse.replace]
+en = "Replace"
+fr = "Remplacer"
+
+[files_companion.keymap_sqlite_browse.replace_all]
+en = "Replace all"
+fr = "Tout remplacer"
+
+[files_companion.keymap_sqlite_browse.adjust_rows_to_contents]
+en = "Adjust rows to contents"
+fr = "Adapter la hauteur des lignes au contenu"
+
+[files_companion.keymap_sqlite_browse.first_page]
+en = "First page"
+fr = "Première page"
+
+[files_companion.keymap_sqlite_browse.previous_page]
+en = "Previous page"
+fr = "Page précédente"
+
+[files_companion.keymap_sqlite_browse.next_page]
+en = "Next page"
+fr = "Page suivante"
+
+[files_companion.keymap_sqlite_browse.last_page]
+en = "Last page"
+fr = "Dernière page"
+
+[files_companion.keymap_sqlite_browse.go_to_row]
+en = "Go to row…"
+fr = "Aller à la ligne…"
+
+[files_companion.keymap_sqlite_browse.clear_filters]
+en = "Clear filters"
+fr = "Effacer les filtres"
+
+[files_companion.keymap_sqlite_browse.clear_sorting]
+en = "Clear sorting"
+fr = "Réinitialiser le tri"
+
+[files_companion.keymap_sqlite_browse.filter_this_column]
+en = "Filter this column"
+fr = "Filtrer cette colonne"
+
+[files_companion.keymap_sqlite_browse.filter_in_any_column]
+en = "Filter in any column"
+fr = "Filtrer sur toutes les colonnes"
+
+[files_companion.keymap_sqlite_browse.find_column]
+en = "Find column…"
+fr = "Rechercher une colonne…"
+
+[files_companion.keymap_sqlite_browse.show_rowid_column]
+en = "Show rowid column"
+fr = "Afficher la colonne rowid"
+
+[files_companion.keymap_sqlite_browse.freeze_columns_up_to_this_one]
+en = "Freeze columns up to this one"
+fr = "Figer les colonnes jusqu’à celle-ci"
+
+[files_companion.keymap_sqlite_browse.hide_columns]
+en = "Hide columns"
+fr = "Masquer les colonnes"
+
+[files_companion.keymap_sqlite_browse.show_all_columns]
+en = "Show all columns"
+fr = "Afficher toutes les colonnes"
+
+[files_companion.keymap_sqlite_browse.select_column]
+en = "Select column"
+fr = "Sélectionner la colonne"
+
+[files_companion.keymap_sqlite_browse.unlock_view_editing]
+en = "Unlock view editing…"
+fr = "Autoriser la modification de la vue…"
+
+[files_companion.keymap_sqlite_browse.edit_display_format]
+en = "Edit display format…"
+fr = "Modifier le format d’affichage…"
+
+[files_companion.keymap_sqlite_browse.set_encoding]
+en = "Set encoding…"
+fr = "Définir l’encodage…"
+
+[files_companion.keymap_sqlite_browse.set_encoding_for_all_tables]
+en = "Set encoding for all tables…"
+fr = "Définir l’encodage de toutes les tables…"
+
+[files_companion.keymap_sqlite_browse.copy_column_name]
+en = "Copy column name"
+fr = "Copier le nom de la colonne"
+
+[files_companion.keymap_sqlite_browse.edit_conditional_formats]
+en = "Edit conditional formats…"
+fr = "Modifier les mises en forme conditionnelles…"
+
+[files_companion.keymap_sqlite_browse.format_toolbar]
+en = "Format toolbar"
+fr = "Barre d’outils de mise en forme"
+
+[files_companion.keymap_sqlite_browse.bold]
+en = "Bold"
+fr = "Gras"
+
+[files_companion.keymap_sqlite_browse.italic]
+en = "Italic"
+fr = "Italique"
+
+[files_companion.keymap_sqlite_browse.underline]
+en = "Underline"
+fr = "Souligner"
+
+[files_companion.keymap_sqlite_browse.align_left]
+en = "Align left"
+fr = "Aligner à gauche"
+
+[files_companion.keymap_sqlite_browse.align_center]
+en = "Align center"
+fr = "Centrer"
+
+[files_companion.keymap_sqlite_browse.align_right]
+en = "Align right"
+fr = "Aligner à droite"
+
+[files_companion.keymap_sqlite_browse.justify]
+en = "Justify"
+fr = "Justifier"
+
+[files_companion.keymap_sqlite_browse.clear_format]
+en = "Clear format"
+fr = "Effacer la mise en forme"
+
+[files_companion.keymap_sqlite_browse.save_current_filter_as_view]
+en = "Save current filter as view…"
+fr = "Enregistrer le filtre actuel en tant que vue…"
+
+[files_companion.keymap_sqlite_browse.export_filtered_data_as_csv]
+en = "Export filtered data as CSV…"
+fr = "Exporter les données filtrées au format CSV…"
+
+[files_companion.keymap_sqlite_browse.export_filtered_data_as_json]
+en = "Export filtered data as JSON…"
+fr = "Exporter les données filtrées au format JSON…"
+
+[files_companion.keymap_sqlite_cell.edit_cell_apply]
+en = "Edit cell: Apply"
+fr = "Édition de cellule : appliquer les modifications"
+
+[files_companion.keymap_sqlite_cell.edit_cell_discard_edits]
+en = "Edit cell: Discard edits"
+fr = "Édition de cellule : ignorer les modifications"
+
+[files_companion.keymap_sqlite_cell.edit_cell_set_as_null]
+en = "Edit cell: Set as NULL"
+fr = "Édition de cellule : définir sur NULL"
+
+[files_companion.keymap_sqlite_cell.edit_cell_import_from_file]
+en = "Edit cell: Import from file…"
+fr = "Édition de cellule : importer depuis un fichier…"
+
+[files_companion.keymap_sqlite_cell.edit_cell_save_file_reference]
+en = "Edit cell: Save file reference…"
+fr = "Édition de cellule : enregistrer la référence au fichier…"
+
+[files_companion.keymap_sqlite_cell.edit_cell_export_to_file]
+en = "Edit cell: Export to file…"
+fr = "Édition de cellule : exporter vers un fichier…"
+
+[files_companion.keymap_sqlite_cell.edit_cell_export_hex_dump]
+en = "Edit cell: Export hex dump…"
+fr = "Édition de cellule : exporter le vidage hexadécimal…"
+
+[files_companion.keymap_sqlite_cell.edit_cell_open_in_external_application]
+en = "Edit cell: Open in external application"
+fr = "Édition de cellule : ouvrir dans une application externe"
+
+[files_companion.keymap_sqlite_cell.edit_cell_open_in_default_application_or_browser]
+en = "Edit cell: Open in default application or browser"
+fr = "Édition de cellule : ouvrir dans l’application ou le navigateur par défaut"
+
+[files_companion.keymap_sqlite_cell.edit_cell_copy_hex_and_ascii]
+en = "Edit cell: Copy Hex and ASCII"
+fr = "Édition de cellule : copier en hexadécimal et en ASCII"
+
+[files_companion.keymap_sqlite_cell.edit_cell_overwrite_mode]
+en = "Edit cell: Overwrite mode"
+fr = "Édition de cellule : mode écrasement"
+
+[files_companion.keymap_sqlite_cell.edit_cell_word_wrap]
+en = "Edit cell: Word wrap"
+fr = "Édition de cellule : retour automatique à la ligne"
+
+[files_companion.keymap_sqlite_cell.edit_cell_auto_format]
+en = "Edit cell: Auto-format"
+fr = "Édition de cellule : formater automatiquement"
+
+[files_companion.keymap_sqlite_cell.edit_cell_sort_keys]
+en = "Edit cell: Sort keys"
+fr = "Édition de cellule : trier les clés"
+
+[files_companion.keymap_sqlite_cell.edit_cell_auto_switch_mode]
+en = "Edit cell: Auto-switch mode"
+fr = "Édition de cellule : changer de mode automatiquement"
+
+[files_companion.keymap_sqlite_cell.edit_cell_focus_the_editor]
+en = "Edit cell: Focus the editor"
+fr = "Édition de cellule : activer l’éditeur"
+
+[files_companion.keymap_sqlite_cell.edit_cell_text_mode]
+en = "Edit cell: Text mode"
+fr = "Édition de cellule : mode texte"
+
+[files_companion.keymap_sqlite_cell.edit_cell_rtl_text_mode]
+en = "Edit cell: RTL Text mode"
+fr = "Édition de cellule : mode texte de droite à gauche"
+
+[files_companion.keymap_sqlite_cell.edit_cell_binary_mode]
+en = "Edit cell: Binary mode"
+fr = "Édition de cellule : mode binaire"
+
+[files_companion.keymap_sqlite_cell.edit_cell_image_mode]
+en = "Edit cell: Image mode"
+fr = "Édition de cellule : mode image"
+
+[files_companion.keymap_sqlite_cell.edit_cell_json_mode]
+en = "Edit cell: JSON mode"
+fr = "Édition de cellule : mode JSON"
+
+[files_companion.keymap_sqlite_cell.edit_cell_xml_mode]
+en = "Edit cell: XML mode"
+fr = "Édition de cellule : mode XML"
+
+[files_companion.keymap_sqlite_cell.edit_cell_svg_mode]
+en = "Edit cell: SVG mode"
+fr = "Édition de cellule : mode SVG"
+
+[files_companion.keymap_sqlite_cell.edit_cell_evaluation_mode]
+en = "Edit cell: Evaluation mode"
+fr = "Édition de cellule : mode d’évaluation"
+
+[files_companion.keymap_sqlite_dialogs.create_table]
+en = "Create table…"
+fr = "Créer une table…"
+
+[files_companion.keymap_sqlite_dialogs.modify_table]
+en = "Modify table…"
+fr = "Modifier la table…"
+
+[files_companion.keymap_sqlite_dialogs.create_index]
+en = "Create index…"
+fr = "Créer un index…"
+
+[files_companion.keymap_sqlite_dialogs.import_table_from_csv_file]
+en = "Import table from CSV file…"
+fr = "Importer une table depuis un fichier CSV…"
+
+[files_companion.keymap_sqlite_dialogs.import_table_from_csv_data_in_clipboard]
+en = "Import table from CSV data in clipboard…"
+fr = "Importer une table à partir des données CSV du presse-papiers…"
+
+[files_companion.keymap_sqlite_dialogs.import_database_from_sql_file]
+en = "Import database from SQL file…"
+fr = "Importer une base de données depuis un fichier SQL…"
+
+[files_companion.keymap_sqlite_dialogs.export_table_s_as_csv_file]
+en = "Export table(s) as CSV file…"
+fr = "Exporter les tables au format CSV…"
+
+[files_companion.keymap_sqlite_dialogs.export_table_s_to_json]
+en = "Export table(s) to JSON…"
+fr = "Exporter les tables au format JSON…"
+
+[files_companion.keymap_sqlite_dialogs.export_database_to_sql_file]
+en = "Export database to SQL file…"
+fr = "Exporter la base de données vers un fichier SQL…"
+
+[files_companion.keymap_sqlite_dialogs.set_value_to_null]
+en = "Set value to NULL"
+fr = "Définir la valeur sur NULL"
+
+[files_companion.keymap_sqlite_execute.execute_all_selected_sql]
+en = "Execute all/selected SQL"
+fr = "Exécuter tout le code SQL ou la sélection"
+
+[files_companion.keymap_sqlite_execute.execute_current_line]
+en = "Execute current line"
+fr = "Exécuter la ligne active"
+
+[files_companion.keymap_sqlite_execute.stop_sql_execution]
+en = "Stop SQL execution"
+fr = "Arrêter l’exécution SQL"
+
+[files_companion.keymap_sqlite_execute.new_sql_tab]
+en = "New SQL tab"
+fr = "Créer un onglet SQL"
+
+[files_companion.keymap_sqlite_execute.open_sql_file]
+en = "Open SQL file…"
+fr = "Ouvrir un fichier SQL…"
+
+[files_companion.keymap_sqlite_execute.save_sql_file]
+en = "Save SQL file"
+fr = "Enregistrer le fichier SQL"
+
+[files_companion.keymap_sqlite_execute.save_sql_file_as]
+en = "Save SQL file as…"
+fr = "Enregistrer le fichier SQL sous…"
+
+[files_companion.keymap_sqlite_execute.close_sql_tab]
+en = "Close SQL tab"
+fr = "Fermer l’onglet SQL"
+
+[files_companion.keymap_sqlite_execute.rename_sql_tab]
+en = "Rename SQL tab…"
+fr = "Renommer l’onglet SQL…"
+
+[files_companion.keymap_sqlite_execute.duplicate_sql_tab]
+en = "Duplicate SQL tab"
+fr = "Dupliquer l’onglet SQL"
+
+[files_companion.keymap_sqlite_execute.next_sql_tab]
+en = "Next SQL tab"
+fr = "Passer à l’onglet SQL suivant"
+
+[files_companion.keymap_sqlite_execute.previous_sql_tab]
+en = "Previous SQL tab"
+fr = "Passer à l’onglet SQL précédent"
+
+[files_companion.keymap_sqlite_execute.focus_sql_editor]
+en = "Focus SQL editor"
+fr = "Activer l’éditeur SQL"
+
+[files_companion.keymap_sqlite_execute.focus_sql_results]
+en = "Focus SQL results"
+fr = "Activer le volet des résultats SQL"
+
+[files_companion.keymap_sqlite_execute.complete_sql]
+en = "Complete SQL"
+fr = "Compléter le code SQL"
+
+[files_companion.keymap_sqlite_execute.zoom_sql_editor_in]
+en = "Zoom SQL editor in"
+fr = "Agrandir le zoom de l’éditeur SQL"
+
+[files_companion.keymap_sqlite_execute.zoom_sql_editor_out]
+en = "Zoom SQL editor out"
+fr = "Réduire le zoom de l’éditeur SQL"
+
+[files_companion.keymap_sqlite_execute.reset_sql_editor_zoom]
+en = "Reset SQL editor zoom"
+fr = "Réinitialiser le zoom de l’éditeur SQL"
+
+[files_companion.keymap_sqlite_execute.copy_results_with_headers]
+en = "Copy results with headers"
+fr = "Copier les résultats avec les en-têtes"
+
+[files_companion.keymap_sqlite_execute.copy_results_as_sql]
+en = "Copy results as SQL"
+fr = "Copier les résultats au format SQL"
+
+[files_companion.keymap_sqlite_execute.export_results_to_csv]
+en = "Export results to CSV…"
+fr = "Exporter les résultats au format CSV…"
+
+[files_companion.keymap_sqlite_execute.export_results_to_json]
+en = "Export results to JSON…"
+fr = "Exporter les résultats au format JSON…"
+
+[files_companion.keymap_sqlite_execute.save_results_as_view]
+en = "Save results as view…"
+fr = "Enregistrer les résultats comme vue…"
+
+[files_companion.keymap_sqlite_execute.results_beside_the_editor]
+en = "Results beside the editor"
+fr = "Afficher les résultats à côté de l’éditeur"
+
+[files_companion.keymap_sqlite_plot.plot_copy_image]
+en = "Plot: copy image"
+fr = "Graphique : copier l’image"
+
+[files_companion.keymap_sqlite_plot.plot_save_as_png_jpg_or_svg]
+en = "Plot: save as PNG, JPG or SVG…"
+fr = "Graphique : enregistrer en PNG, JPG ou SVG…"
+
+[files_companion.keymap_sqlite_plot.plot_load_all_data]
+en = "Plot: load all data"
+fr = "Graphique : charger toutes les données"
+
+[files_companion.keymap_sqlite_plot.plot_reset_view]
+en = "Plot: reset view"
+fr = "Graphique : réinitialiser la vue"
+
+[files_companion.keymap_sqlite_plot.plot_show_legend]
+en = "Plot: show legend"
+fr = "Graphique : afficher la légende"
+
+[files_companion.keymap_sqlite_plot.plot_stacked_bars]
+en = "Plot: stacked bars"
+fr = "Graphique : barres empilées"
+
+[files_companion.keymap_sqlite_plot.plot_fixed_number_format]
+en = "Plot: fixed number format"
+fr = "Graphique : format numérique fixe"
+
+[files_companion.keymap_sqlite_plot.plot_logarithmic_scale_x]
+en = "Plot: logarithmic scale (X)"
+fr = "Graphique : échelle logarithmique (X)"
+
+[files_companion.keymap_sqlite_plot.plot_logarithmic_scale_y]
+en = "Plot: logarithmic scale (Y)"
+fr = "Graphique : échelle logarithmique (Y)"
+
+[files_companion.keymap_sqlite_pragmas.save_pragmas]
+en = "Save pragmas"
+fr = "Enregistrer les pragmas"
+
+[files_companion.keymap_sqlite_pragmas.reset_pragma_edits]
+en = "Reset pragma edits"
+fr = "Annuler les modifications des pragmas"
+
+[files_companion.keymap_sqlite_pragmas.reload_pragmas]
+en = "Reload pragmas"
+fr = "Recharger les pragmas"
+
+[files_companion.keymap_sqlite_structure.refresh_structure]
+en = "Refresh structure"
+fr = "Actualiser la structure"
+
+[files_companion.keymap_sqlite_structure.browse_selected_table]
+en = "Browse selected table"
+fr = "Parcourir la table sélectionnée"
+
+[files_companion.keymap_sqlite_structure.modify_selected_object]
+en = "Modify selected object…"
+fr = "Modifier l’objet sélectionné…"
+
+[files_companion.keymap_sqlite_structure.delete_selected_object]
+en = "Delete selected object…"
+fr = "Supprimer l’objet sélectionné…"
+
+[files_companion.keymap_sqlite_structure.copy_create_statement]
+en = "Copy create statement"
+fr = "Copier l’instruction CREATE"
+
+[files_companion.keymap_sqlite_structure.copy_name]
+en = "Copy name"
+fr = "Copier le nom"
+
+[files_companion.keymap_sqlite_structure.copy_for_the_sql_editor]
+en = "Copy for the SQL editor"
+fr = "Copier pour l’éditeur SQL"
+
+[files_companion.keymap_sqlite_structure.selected_object_s_menu]
+en = "Selected object's menu"
+fr = "Menu de l’objet sélectionné"
+
+[files_companion.keymap_sqlite_structure.show_row_counts_in_the_structure]
+en = "Show row counts in the structure"
+fr = "Afficher le nombre de lignes dans la structure"
+
+[files_companion.keymap_sqlite_structure.unfold_all_objects]
+en = "Unfold all objects"
+fr = "Déplier tous les objets"
+
+[files_companion.keymap_sqlite_structure.fold_all_objects]
+en = "Fold all objects"
+fr = "Replier tous les objets"
+
+[files_companion.keymap_sqlite_tools.compact_database]
+en = "Compact database…"
+fr = "Compacter la base de données…"
+
+[files_companion.keymap_sqlite_tools.integrity_check]
+en = "Integrity check"
+fr = "Vérifier l’intégrité"
+
+[files_companion.keymap_sqlite_tools.quick_integrity_check]
+en = "Quick integrity check"
+fr = "Vérifier rapidement l’intégrité"
+
+[files_companion.keymap_sqlite_tools.foreign_key_check]
+en = "Foreign-key check"
+fr = "Vérifier les clés étrangères"
+
+[files_companion.keymap_sqlite_tools.optimize_database]
+en = "Optimize database"
+fr = "Optimiser la base de données"
+
+[files_companion.keymap_sqlite_tools.show_row_counts_in_a_sql_tab]
+en = "Show row counts in a SQL tab"
+fr = "Afficher le nombre de lignes dans un onglet SQL"
+
+[files_companion.keymap_sqlite_tools.load_extension]
+en = "Load extension…"
+fr = "Charger une extension…"
+
+[files_companion.keymap_sqlite_tools.attach_database]
+en = "Attach database…"
+fr = "Attacher une base de données…"
+
+[files_companion.keymap_sqlite_tools.detach_database]
+en = "Detach database…"
+fr = "Détacher une base de données…"
+
+[files_companion.keymap_sqlite_tools.open_project]
+en = "Open project…"
+fr = "Ouvrir un projet…"
+
+[files_companion.keymap_sqlite_tools.save_project]
+en = "Save project"
+fr = "Enregistrer le projet"
+
+[files_companion.keymap_sqlite_tools.save_project_as]
+en = "Save project as…"
+fr = "Enregistrer le projet sous…"
+
+[files_companion.keymap_sqlite_tools.save_all]
+en = "Save all"
+fr = "Tout enregistrer"
+
+[files_companion.keymap_sqlite_tools.close_project]
+en = "Close project"
+fr = "Fermer le projet"
+
+[files_companion.keymap_sqlite_tools.save_database_as]
+en = "Save database as…"
+fr = "Enregistrer la base de données sous…"
+
+[files_companion.keymap_sqlite_tools.schema_drops_select_statement]
+en = "Schema drops: SELECT statement"
+fr = "Glisser-déposer depuis le schéma : instruction SELECT"
+
+[files_companion.keymap_sqlite_tools.schema_drops_insert_statement]
+en = "Schema drops: INSERT statement"
+fr = "Glisser-déposer depuis le schéma : instruction INSERT"
+
+[files_companion.keymap_sqlite_tools.schema_drops_just_names]
+en = "Schema drops: just names"
+fr = "Glisser-déposer depuis le schéma : noms seuls"
+
+[files_companion.keymap_sqlite_tools.schema_drops_qualified_names]
+en = "Schema drops: qualified names"
+fr = "Glisser-déposer depuis le schéma : noms qualifiés"
+
+[files_companion.keymap_sqlite_tools.schema_drops_quoted_names]
+en = "Schema drops: quoted names"
+fr = "Glisser-déposer depuis le schéma : noms entre guillemets"
+
+[files_companion.lightbox_phone.image]
+en = "Image"
+fr = "Image"
+
+[files_companion.lightbox_phone.back_to_the_chat]
+en = "Back to the chat"
+fr = "Revenir à la conversation"
+
+[files_companion.lightbox_phone.previous_image]
+en = "Previous image"
+fr = "Image précédente"
+
+[files_companion.lightbox_phone.next_image]
+en = "Next image"
+fr = "Image suivante"
+
+[files_companion.lightbox_phone.reset_view]
+en = "Reset view"
+fr = "Réinitialiser la vue"
+
+[files_companion.lightbox_phone.chat]
+en = "Chat"
+fr = "Conversation"
+
+[files_companion.lightbox_phone.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[files_companion.lightbox_phone.spin]
+en = "Spin"
+fr = "Faire tourner"
+
+[files_companion.lightbox_phone.source]
+en = "Source"
+fr = "Source"
+
+[files_companion.lightbox_phone.copy]
+en = "Copy"
+fr = "Copier"
+
+[files_companion.lightbox_phone.drag_to_turn_pinch_to_zoom]
+en = "Drag to turn · pinch to zoom"
+fr = "Faire glisser pour tourner · pincer pour zoomer"
+
+[files_companion.lightbox_phone.fit]
+en = "Fit"
+fr = "Ajuster à l’écran"
+
+[files_companion.lightbox_phone.share]
+en = "Share…"
+fr = "Partager…"
+
+[files_companion.lightbox_phone.can_t_share_this_image]
+en = "Can’t share this image"
+fr = "Impossible de partager cette image"
+
+[files_companion.lightbox_phone.label]
+en = "\n"
+fr = "\n"
+
+[files_companion.lightbox_phone.copied]
+en = "Copied"
+fr = "Copié"
+
+[files_companion.lightbox_phone.3d_model]
+en = "3D model"
+fr = "Modèle 3D"
+
+[files_companion.lightbox_phone.show_the_drawing_or_its_source]
+en = "Show the drawing or its source"
+fr = "Afficher le dessin ou son code source"
+
+[files_companion.lightbox_phone.diagram]
+en = "Diagram"
+fr = "Diagramme"
+
+[files_companion.lightbox_phone.flowchart]
+en = "Flowchart"
+fr = "Diagramme de flux"
+
+[files_companion.lightbox_phone.sequence_diagram]
+en = "Sequence diagram"
+fr = "Diagramme de séquence"
+
+[files_companion.lightbox_phone.class_diagram]
+en = "Class diagram"
+fr = "Diagramme de classes"
+
+[files_companion.lightbox_phone.state_diagram]
+en = "State diagram"
+fr = "Diagramme d’états"
+
+[files_companion.lightbox_phone.entity_relationships]
+en = "Entity relationships"
+fr = "Diagramme entité-association"
+
+[files_companion.lightbox_phone.gantt_chart]
+en = "Gantt chart"
+fr = "Diagramme de Gantt"
+
+[files_companion.lightbox_phone.pie_chart]
+en = "Pie chart"
+fr = "Diagramme circulaire"
+
+[files_companion.lightbox_phone.mind_map]
+en = "Mind map"
+fr = "Carte mentale"
+
+[files_companion.lightbox_phone.git_graph]
+en = "Git graph"
+fr = "Graphe Git"
+
+[files_companion.lightbox_phone.user_journey]
+en = "User journey"
+fr = "Parcours utilisateur"
+
+[files_companion.lightbox_phone.timeline]
+en = "Timeline"
+fr = "Frise chronologique"
+
+[files_companion.lightbox_phone.quadrant_chart]
+en = "Quadrant chart"
+fr = "Diagramme à quadrants"
+
+[files_companion.lightbox_phone.xy_chart]
+en = "XY chart"
+fr = "Graphique XY"
+
+[files_companion.lightbox_phone.mermaid_diagram]
+en = "Mermaid diagram"
+fr = "Diagramme Mermaid"
+
+[files_companion.lightbox_phone.position_of_total]
+en = "{position} of {total}"
+fr = "{position} sur {total}"
+
+[files_companion.pair_sheet.pairing_code]
+en = "Pairing code"
+fr = "Code d’association"
+
+[files_companion.pair_sheet.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[files_companion.pair_sheet.allow_connections_from_your_devices]
+en = "Allow connections from your devices"
+fr = "Autoriser les connexions depuis vos appareils"
+
+[files_companion.pair_sheet.scan_with_your_phone_s_camera]
+en = "Scan with your phone's camera"
+fr = "Scanner avec l’appareil photo de votre téléphone"
+
+[files_companion.pair_sheet.preparing_a_code]
+en = "Preparing a code…"
+fr = "Préparation du code…"
+
+[files_companion.pair_sheet.expired]
+en = "Expired"
+fr = "Expiré"
+
+[files_companion.pair_sheet.connected]
+en = "Connected"
+fr = "Connecté"
+
+[files_companion.pair_sheet.no_aiden_on_your_phone_yet_get_it_at_build_aiden_so_te]
+en = "No Aiden on your phone yet? Get it at artifactory.rbc.com/artifactory/aiden-release/aiden: TestFlight on iPhone and iPad, an APK on Android."
+fr = "Vous n’avez pas encore Aiden sur votre téléphone ? Téléchargez-le sur artifactory.rbc.com/artifactory/aiden-release/aiden : via TestFlight sur iPhone et iPad, ou sous forme d’APK sur Android."
+
+[files_companion.pair_sheet.works_once_for_10_minutes]
+en = "Works once, for 10 minutes"
+fr = "À usage unique, valable 10 minutes"
+
+[files_companion.pair_sheet.close]
+en = "Close"
+fr = "Fermer"
+
+[files_companion.pair_sheet.new_code]
+en = "New code"
+fr = "Nouveau code"
+
+[files_companion.pair_sheet.connect_from_mobile]
+en = "Connect from mobile"
+fr = "Se connecter depuis un mobile"
+
+[files_companion.pair_sheet.there_is_no_config_directory_for_aiden_s_state]
+en = "There is no config directory for Aiden's state."
+fr = "Aucun dossier de configuration pour stocker l’état de Aiden."
+
+[files_companion.pair_sheet.paired]
+en = "Paired"
+fr = "Associé"
+
+[files_companion.pair_sheet.no_code]
+en = "No code"
+fr = "Aucun code"
+
+[files_companion.pair_sheet.the_host_key_e]
+en = "The host key: {e}"
+fr = "Clé de l’hôte : {e}"
+
+[files_companion.pair_sheet.the_pairing_code_e]
+en = "The pairing code: {e}"
+fr = "Code d’association : {e}"
+
+[files_companion.pair_sheet.this_user_s_name_is_unknown_username_is_not_set]
+en = "This user's name is unknown (USERNAME is not set)."
+fr = "Le nom de cet utilisateur est inconnu (USERNAME n’est pas défini)."
+
+[files_companion.pair_sheet.this_user_has_no_password_database_entry]
+en = "This user has no password database entry."
+fr = "Cet utilisateur n’a pas d’entrée dans la base de données des mots de passe."
+
+[files_companion.pair_sheet.expires_in_time]
+en = "Expires in {time}"
+fr = "Expire dans {time}"
+
+[files_companion.pair_sheet.this_mac]
+en = "this Mac"
+fr = "ce Mac"
+
+[files_companion.pair_sheet.this_computer]
+en = "this computer"
+fr = "cet ordinateur"
+
+[files_companion.pair_sheet.it_starts_whenever_you_sign_in]
+en = " It starts whenever you sign in."
+fr = " Il démarre à chaque ouverture de session."
+
+[files_companion.pair_sheet.your_iphone_reaches_device_through_aiden_s_remote_servic]
+en = "Your iPhone reaches {device} through Aiden's remote service, which isn't on. Turn it on to let in the devices you pair with a code: they act as you, and nobody else can.{starts}"
+fr = "Votre téléphone se connecte à {device} via le service d’accès à distance de Aiden, qui est désactivé. Activez-le pour autoriser l’accès aux appareils que vous associez avec un code : seuls ces appareils pourront agir en votre nom.{starts}"
+
+[files_companion.pair_sheet.the_code_does_not_fit_a_qr_code_error]
+en = "the code does not fit a QR code: {error}"
+fr = "le code est trop long pour tenir dans un code QR : {error}"
+
+[files_companion.file_bind.files_on_the_host_don_t_open_in_the_browser]
+en = "Files on the host don't open in the browser"
+fr = "Les fichiers de l’hôte ne s’ouvrent pas dans le navigateur"
+
+[files_companion.file_notes.note_closed]
+en = "Note closed"
+fr = "Note fermée"
+
+[files_companion.file_notes.undo]
+en = "Undo"
+fr = "Annuler"
+
+[files_companion.files_phone_gesture.insert_path]
+en = "Insert path"
+fr = "Insérer le chemin"
+
+[files_companion.files_phone_gesture.move]
+en = "Move"
+fr = "Déplacer"
+
+[files_companion.files_phone_gesture.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[files_companion.files_phone_gesture.stage]
+en = "Stage"
+fr = "Indexer"
+
+[files_companion.files_phone_gesture.unstage]
+en = "Unstage"
+fr = "Retirer de l’index"
+
+[files_companion.files_phone_gesture.discard]
+en = "Discard"
+fr = "Ignorer les modifications"
+
+[files_companion.files_phone_gesture.more]
+en = "More"
+fr = "Plus"
+
+[files_companion.files_phone_gesture.check_out]
+en = "Check out"
+fr = "Basculer sur cette branche"
+
+[files_companion.files_phone_gesture.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[files_companion.companion_attach.not_found]
+en = "not found"
+fr = "introuvable"
+
+[files_companion.companion_attach.not_a_regular_file]
+en = "not a regular file"
+fr = "n’est pas un fichier ordinaire"
+
+[files_companion.companion_attach.not_a_png_jpeg_gif_webp_image]
+en = "not a PNG/JPEG/GIF/WebP image"
+fr = "n’est pas une image PNG/JPEG/GIF/WebP"
+
+[files_companion.companion_attach.over_limit_mib]
+en = "over {limit} MiB"
+fr = "dépasse {limit} Mio"
+
+[files_companion.companion_brain.add_a_host_to_use_companion_here]
+en = "Add a host to use Companion here"
+fr = "Ajouter un hôte pour utiliser Companion ici"
+
+[files_companion.companion_brain.companion_is_open_in_another_window_of_this_session]
+en = "Companion is open in another window of this session"
+fr = "Companion est ouvert dans une autre fenêtre de cette session"
+
+[files_companion.companion_brain.connecting_to_host]
+en = "Connecting to {host}…"
+fr = "Connexion à {host}…"
+
+[files_companion.companion_brain.host_is_offline]
+en = "{host} is offline"
+fr = "{host} est hors ligne"
+
+[files_companion.companion_brain.on_host_why]
+en = "On {host}: {why}"
+fr = "Sur {host} : {why}"
+
+[files_companion.files_input.opened_the_first_20_files]
+en = "Opened the first 20 files"
+fr = "Les 20 premiers fichiers ont été ouverts"
+
+[files_companion.file_rules.untrack]
+en = "Untrack"
+fr = "Ne plus suivre"
+
+[files_companion.file_rules.stop_tracking_count]
+en = "{count, plural, one {Stop tracking # file?} other {Stop tracking # files?}}"
+fr = "{count, plural, one {Arrêter le suivi de # fichier ?} many {Arrêter le suivi de # fichiers ?} other {Arrêter le suivi de # fichiers ?}}"
+
+[files_companion.file_rules.untrack_detail]
+en = "The files stay on disk. Git stops tracking them, and your next commit removes them from the repository."
+fr = "Les fichiers restent sur le disque. Git cesse de les suivre, et votre prochain commit les supprime du dépôt."
+
+[files_companion.file_rules.stop_tracking]
+en = "Stop Tracking"
+fr = "Arrêter le suivi"
+
+[files_companion.file_rules.and_count_more]
+en = "{count, plural, one {and # more} other {and # more}}"
+fr = "{count, plural, one {et # autre} many {et # autres} other {et # autres}}"
+
+[files_companion.files_menu.view_tabs]
+en = "View Tabs"
+fr = "Afficher les onglets"
+
+[files_companion.file_wiki.create_title]
+en = "Create “{name}”?"
+fr = "Créer « {name} » ?"
+
+[files_companion.file_wiki.create_detail]
+en = "No note has this name yet. It will be created in {folder}."
+fr = "Aucune note ne porte encore ce nom. Elle sera créée dans {folder}."
+
+[files_companion.file_wiki.create]
+en = "Create"
+fr = "Créer"
+
+[files_companion.file_context_menu.absolute]
+en = "Absolute"
+fr = "Absolus"
+
+[files_companion.file_context_menu.relative]
+en = "Relative"
+fr = "Relatifs"
+
+[files_companion.file_context_menu.default_app]
+en = "Default App"
+fr = "App par défaut"
+
+[files_companion.file_context_menu.open_with]
+en = "Open With"
+fr = "Ouvrir avec"
+
+[files_companion.file_context_menu.terminal_here]
+en = "Terminal Here"
+fr = "Terminal ici"
+
+[files_companion.file_context_menu.new]
+en = "New"
+fr = "Nouveau"
+
+[files_companion.files_menu.open_in]
+en = "Open In"
+fr = "Ouvrir dans"
+
+[files_companion.files_menu.n_items]
+en = "{count} items"
+fr = "{count} éléments"
+
+[files_companion.file_context_menu.open_name]
+en = "Open {name}"
+fr = "Ouvrir {name}"

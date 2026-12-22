@@ -1,0 +1,5 @@
+  101  git status
+  102  cargo build -p aiden-lens
+  103  ls -la
+  104  echo "hello   world"
+  105  brew outdated

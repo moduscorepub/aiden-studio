@@ -1,0 +1,2 @@
+[0m[35mcrates/term/src/cell.rs[0m
+[0m[35mcrates/term/src/lib.rs[0m

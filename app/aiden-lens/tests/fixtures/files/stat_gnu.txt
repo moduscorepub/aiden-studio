@@ -1,0 +1,16 @@
+  File: README.md
+  Size: 10        	Blocks: 8          IO Block: 4096   regular file
+Device: 1,13	Inode: 479517321   Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  501/     can)   Gid: (    0/   wheel)
+Access: 2026-09-30 00:55:10.537505603 +0200
+Modify: 2026-09-30 00:53:56.374278507 +0200
+Change: 2026-09-30 00:53:56.374278507 +0200
+ Birth: 2026-09-30 00:53:56.374196132 +0200
+  File: big.bin
+  Size: 307200    	Blocks: 600        IO Block: 4096   regular file
+Device: 1,13	Inode: 479517323   Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  501/     can)   Gid: (    0/   wheel)
+Access: 2026-09-30 00:53:56.395671203 +0200
+Modify: 2026-09-30 00:53:56.396433164 +0200
+Change: 2026-09-30 00:53:56.396433164 +0200
+ Birth: 2026-09-30 00:53:56.395671203 +0200

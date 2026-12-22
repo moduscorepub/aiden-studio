@@ -1,0 +1,25 @@
+USER   PID %CPU %MEM        VSZ      RSS TTY     STAT START TIME  COMMAND
+alice  23027  0.5  0.7 2003104928   902544 ?       Rl   00:30 00:07 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.803
+alice  40173  0.4  1.4 2002846592  1826288 ?       Rl   00:55 00:00 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.803
+alice  41796  0.3  0.0  463538672      208 stdin   R+   00:56 00:00 /Applications/AidenStudio.app/Contents/MacOS/AidenStudio --aiden-hook omp:tool_call
+alice  13357  0.3  0.2  540191568   297760 ?       Rl   00:12 00:08 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.803
+alice  37018  0.3  0.5 2003083360   659632 ?       Rl   19:58 00:58 /Users/alice/.omp/puppeteer/chrome/mac_arm-150.0.7871.24/chrome-mac-arm64/Google Chrome for Testing.app/
+alice  53708  0.3  0.3  539843072   339920 ?       Rl   07:23 02:59 /Users/alice/.omp/puppeteer/chrome/mac_arm-150.0.7871.24/chrome-mac-arm64/Google Chrome for Testing.app/
+alice   1672  0.3  0.4  490534368   520672 ?       Rl   Sep27 08:22 /Applications/Aiden Studio.app/Contents/MacOS/aiden
+alice  41764  0.2  0.0  488852384    14512 ?       Rl   00:56 00:00 /usr/sbin/system_profiler -nospawn -xml SPAirPortDataType -detailLevel full
+alice  68554  0.2  1.0  488925840  1351184 ?       Rl   17:52 00:45 /work/aiden/target/debug/aiden daemon --socket /Users/alice/Library/Application Support/Aiden/daemon.soc
+alice  13974  0.2  0.5 2003258304   607792 ?       Rl   00:13 00:04 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.803
+alice    698  0.2  0.0  488861904    40992 ?       Rl   Sep27 05:37 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+alice  25962  0.2  0.9  496150848  1151696 stdin   Rl+  00:36 00:01 bun --preload /work/pi/packages/coding-agent/scripts/omp.ts /work/pi/packages/coding-agent/scripts/../sr
+alice   4373  0.2  2.7 1964998960  3572432 ?       Rl   Sep29 02:18 /Applications/GitKraken.app/Contents/Frameworks/GitKraken Helper (Renderer).app/Contents/MacOS/GitKraken
+alice  26260  0.1  7.6  499202400 10193408 ?       Rsl  18:13 00:32 /Users/alice/.bun/install/global/node_modules/@biomejs/cli-darwin-arm64/biome __run_server --watcher-kin
+alice    921  0.1  0.1  489314928   199584 ?       Rl   Sep27 03:53 /Applications/Stats.app/Contents/MacOS/Stats
+alice  41769  0.1  0.0  488810656    44656 ?       Rsl  00:56 00:00 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/C
+alice  31592  0.1  0.5  495036928   640800 ttys027 Rl+  00:47 00:00 bun --preload /work/pi/packages/coding-agent/scripts/omp.ts /work/pi/packages/coding-agent/scripts/../sr
+alice  13326  0.1  0.5  590839264   605648 ?       Rl   00:12 00:02 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --no-startup-window
+alice   5915  0.1  0.3  493931408   418656 ?       Rl   Sep28 02:17 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+alice  14613  0.1  0.7  495052640   895856 ttys000 Rl+  00:15 00:02 bun --preload /work/pi/packages/coding-agent/scripts/omp.ts /work/pi/packages/coding-agent/scripts/../sr
+alice  56896  0.1  0.1  488950080    67536 ?       Rl   20:57 00:11 /usr/libexec/spotlightknowledged.updater -u
+alice    936  0.1  0.3  489308592   397424 ?       Rl   Sep27 02:32 /Applications/AidenStudio.app/Contents/MacOS/AidenStudio
+alice  28600  0.1  2.0 2509501488  2735744 ?       Rsl  06:41 00:42 /Applications/OrbStack.app/Contents/Frameworks/OrbStack Helper.app/Contents/MacOS/OrbStack Helper vmgr -
+alice  26167  0.1  0.2 2002808320   250704 ?       Rl   18:13 00:15 /Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper --ty

@@ -1,0 +1,35 @@
+[error.malformed]
+en = "malformed SSH data"
+fr = "données SSH mal formées"
+
+[error.unsupported]
+en = "{algorithm} keys are not supported"
+fr = "les clés {algorithm} ne sont pas prises en charge"
+
+[error.encrypted]
+en = "encrypted"
+fr = "chiffré"
+
+[error.security-key]
+en = "a security key signs through ssh-agent"
+fr = "une clé de sécurité signe via ssh-agent"
+
+[error.mismatch]
+en = "the private key does not match its public key"
+fr = "la clé privée ne correspond pas à sa clé publique"
+
+[error.bad-signature]
+en = "signature does not verify"
+fr = "signature non valide"
+
+[error.not-attested]
+en = "the security key was not touched, or did not verify the user"
+fr = "la clé de sécurité n’a pas été touchée ou n’a pas vérifié l’identité de l’utilisateur"
+
+[error.sign]
+en = "cannot sign: {why}"
+fr = "impossible de signer : {why}"
+
+[error.rsa-bits]
+en = "{bits}-bit RSA"
+fr = "RSA {bits} bits"

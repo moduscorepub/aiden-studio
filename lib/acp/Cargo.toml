@@ -1,0 +1,40 @@
+[package]
+name = "aiden-acp"
+description = "A UI-free Agent Client Protocol client: spawns an agent, speaks NDJSON JSON-RPC to it, serves its file and terminal requests, and finds, installs and launches agents."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+agent-client-protocol-schema.workspace = true
+flume.workspace = true
+# `traffic::Message::at`: when a recorded message went by.
+jiff.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+# `console::windowless` (agents start without a console window on Windows) and
+# `user::Env` (the agents and cache directories); `path::which` (agents and
+# runners on `PATH`).
+aiden-i18n.workspace = true
+aiden-os.workspace = true
+aiden-thread = { workspace = true, features = ["ureq"] }
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+ureq.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,41 @@
+/* Anchored overlays: the transparent layer leaves outside input untouched.
+   The layer is the component host (`data-component="kit-popover"`); the card
+   it holds is `::part(card)`. The layer registers this sheet on mount. */
+:host {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+}
+:host(.modal) {
+	pointer-events: auto;
+	background: var(--modal-dim);
+}
+:host::part(card) {
+	--leave: var(--leave-pop);
+	position: fixed;
+	pointer-events: auto;
+	overflow-y: auto;
+	/* the card's material and shadow sense its backdrop for the busy shadow */
+	-aiden-backdrop-sense: auto;
+}
+/* a popover opened from the keyboard puts focus on its card or its first row. Neither takes the theme's ring, which is
+   for standalone controls: the card is not a control, and inside a list the current row is a tint, as in a menu
+   (controls.css). The inner rules stay in :where so a host's own row skin still wins */
+:host::part(card):focus-visible {
+	box-shadow: none;
+}
+/* Retained listboxes expose their rows across the component boundary.
+   Plain lists and menus keep their rows in the popover's own scope. */
+:host > :where([part='card']) :where([role='listbox'])::part(row):where(:focus-visible),
+:host
+	> :where([part='card'])
+	:where([role='listbox'], [role='menu'])
+	:where(
+		[role='option'],
+		[role='menuitem'],
+		[role='menuitemradio'],
+		[role='menuitemcheckbox']
+	):where(:focus-visible) {
+	box-shadow: none;
+	background-color: var(--fill-2);
+}

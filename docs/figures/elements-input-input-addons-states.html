@@ -1,0 +1,23 @@
+<meta name="width" content="640">
+<meta name="font" content="sans">
+<style>
+.g { display: flex; gap: 22px; }
+.g > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cap { font-size: 11.5px; font-weight: 500; color: var(--t3); }
+</style>
+<div class="g">
+<div>
+<div class="cap">Focused, revealed, read-only</div>
+<sf-input id="main.who" autofocus placeholder="Find in table" icon="search" clear :keys='["cmd","f"]' :cursor="5">alice</sf-input>
+<sf-input id="main.key" secret reveal mono :buttons='[{"act":"copy","icon":"copy","title":"Copy key"}]'>sk-live-4f9a2c</sf-input>
+<sf-input id="main.size" readonly stepper unit="MB">512</sf-input>
+</div>
+<div>
+<div class="cap">Disabled, busy and quiet buttons, long text</div>
+<sf-input id="main.ask" placeholder="Ask anything…" :buttons='[{"act":"attach","icon":"plus","title":"Attach","disabled":"Nothing to attach"},{"act":"send","text":"Send","variant":"primary","busy":true}]'>Why does deploy fail?</sf-input>
+<sf-input id="main.issues" icon="search" placeholder="Search issues" :keys='["cmd","k"]' :buttons='[{"act":"filter","icon":"funnel","title":"Filter","variant":"quiet"}]'></sf-input>
+<sf-input id="main.url" mono prefix="https://" :buttons='[{"act":"open","icon":"arrow-diag","title":"Open"}]'>deploy.acme.example.com/releases/2026-10-31/notes</sf-input>
+</div>
+</div>
+<div class="cap">An editor with buttons (a prompt input)</div>
+<sf-editor id="main.prompt" placeholder="Ask omp to…" :maxLines="4" :buttons='[{"act":"attach","icon":"plus","title":"Attach"},{"act":"send","text":"Send","variant":"primary","keys":["enter"]}]'>Summarize the failing tests and propose a fix</sf-editor>

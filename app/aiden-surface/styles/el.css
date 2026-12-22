@@ -1,0 +1,211 @@
+/* TSP `el` (docs/src/elements/el.md): generic elements keep the user agent's look; programs style them with
+   their own stylesheets, confined to the surface (view.rs). What Aiden draws by default:
+   - a label lays its control and text out on one line;
+   - controls (`span.sf-el[aria-checked]`, which only the view sets): a checkbox like kit's
+     `.cbx` (a 15px square, accent filled with a white check), a radio the matching circle with
+     a white dot; dimmed while disabled. Pointer-only: no focus ring, they never take focus.
+     Labels and enabled controls show the pointing hand, as everything clickable does;
+   - a button is the `button` kind's default look (controls.css), `quiet`, `primary`, `danger`
+     and `sm` classes picking its variants. It has type specificity (`button:where(…)`, 0,0,1)
+     so that, coming after the theme's `button` reset (theme-rbc theme.css), it beats it; any
+     program rule with a class still wins, and a program `button` rule by coming later;
+   - a table is the `table` kind's look: hairline rows, a small sans head, tabular numbers, rows
+     with actions tinting on hover. Zero specificity: any program rule wins. */
+
+@scope (.sf-region, .sf-el) {
+	label.sf-el {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		cursor: pointer;
+	}
+	.sf-el[aria-checked] {
+		position: relative;
+		display: inline-block;
+		flex: none;
+		width: 15px;
+		height: 15px;
+		border-radius: 4px;
+		cursor: pointer;
+		background: var(--bg-4);
+		box-shadow:
+			inset 0 0 0 1px var(--l4),
+			0 1px 1px rgba(0, 0, 0, 0.04);
+		transition:
+			background 0.15s var(--ease),
+			box-shadow 0.15s;
+	}
+	[data-theme='dark'] .sf-el[aria-checked] {
+		box-shadow: inset 0 0 0 1px var(--l4);
+	}
+	.sf-el[aria-checked]:hover {
+		box-shadow: inset 0 0 0 1px var(--t4);
+	}
+	.sf-el[aria-checked][role='radio'] {
+		border-radius: 50%;
+	}
+	.sf-el[aria-checked]::after {
+		content: '';
+		position: absolute;
+		color: #fff;
+		opacity: 0;
+		transition:
+			opacity 0.12s,
+			transform 0.22s var(--out);
+	}
+	/* the check: an L of two white strokes, turned */
+	.sf-el[aria-checked][role='checkbox']::after {
+		left: 5px;
+		top: 2px;
+		width: 4px;
+		height: 8px;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg) scale(0.6);
+	}
+	.sf-el[aria-checked][role='radio']::after {
+		left: 4.5px;
+		top: 4.5px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+		transform: scale(0.4);
+	}
+	.sf-el[aria-checked]:checked {
+		background: var(--accent-fill);
+		box-shadow:
+			inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+			0 1px 2px rgb(0 0 0 / 14%);
+	}
+	.sf-el[aria-checked][role='checkbox']:checked::after {
+		opacity: 1;
+		transform: rotate(45deg);
+	}
+	.sf-el[aria-checked][role='radio']:checked::after {
+		opacity: 1;
+		transform: none;
+	}
+	.sf-el[aria-checked]:disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+
+	/* ---------- button: the `button` kind's look (controls.css .sf-button), by class */
+	button:where(.sf-el) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		height: 28px;
+		padding: 0 10px;
+		border: none;
+		border-radius: var(--ctl-r);
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		white-space: nowrap;
+		user-select: none;
+		-webkit-user-select: none;
+		color: var(--t1);
+		background: var(--fill-2);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	/* in a column it keeps its width, as the `button` kind does */
+	:where(.sf-col, .sf-card-body, .sf-section-body, .sf-ov-body) > button:where(.sf-el) {
+		align-self: flex-start;
+	}
+	/* the `button` kind's times (controls.css): the tint lands with the pointer and eases out behind
+	   it, the press dips on the pointer's frame and lets go slowly */
+	button:where(.sf-el:hover) {
+		color: var(--t1);
+		background: var(--fill-3);
+		transition:
+			background-color 0s,
+			color 0s,
+			box-shadow 0s,
+			transform 0.3s var(--out);
+	}
+	button:where(.sf-el:active) {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	/* a region's own block spans the pane: it only tints (controls.css .sf-button) */
+	:where(.sf-region) > button:where(.sf-el:active) {
+		transform: none;
+	}
+	button:where(.sf-el.sm) {
+		gap: 5px;
+		height: 22px;
+		padding: 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font: 500 12px/1 var(--sans);
+	}
+	button:where(.sf-el.primary) {
+		color: #fff;
+		background: var(--accent-fill);
+	}
+	button:where(.sf-el.primary:hover) {
+		background: var(--accent-fill-hover);
+	}
+	button:where(.sf-el.quiet) {
+		background: transparent;
+		box-shadow: none;
+	}
+	button:where(.sf-el.quiet:hover) {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	button:where(.sf-el.danger) {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+	}
+	button:where(.sf-el.danger:hover) {
+		background: var(--bad-tint-strong);
+	}
+	button:where(.sf-el[aria-disabled='true']) {
+		opacity: 0.45;
+		transform: none;
+		cursor: default;
+	}
+
+	/* ---------- table: the `table` kind's look (data.css .sf-tbl): hairline rows, a small sans head,
+	   tabular numbers; a row with actions tints on hover. Zero specificity: any program rule wins. */
+	:where(table.sf-el) {
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+	}
+	:where(table.sf-el th) {
+		padding: 0 7px;
+		font: 500 12px/24px var(--sans);
+		letter-spacing: -0.003em;
+		text-align: left;
+		color: var(--t3);
+		box-shadow: inset 0 -1px 0 var(--l2);
+	}
+	:where(table.sf-el td) {
+		padding: 3px 7px;
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	:where(table.sf-el tr:last-child > td) {
+		box-shadow: none;
+	}
+	:where(table.sf-el tr.sf-act) {
+		cursor: pointer;
+		transition: background-color 0.15s var(--ease);
+	}
+	:where(table.sf-el tr.sf-act:hover) {
+		background-color: var(--fill-2);
+		transition: none;
+	}
+	/* a node a long press opens a menu for (acts.rs `.sf-holds`) presses in under the finger */
+	html.tn-phone .sf-holds {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+		&:is(.sf-button, button) {
+			-aiden-hold: var(--tp-hold, 0.96);
+		}
+	}
+}

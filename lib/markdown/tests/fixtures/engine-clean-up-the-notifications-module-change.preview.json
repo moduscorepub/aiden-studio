@@ -1,0 +1,16 @@
+{
+	"src": "\n**Status:** implemented in run f684. Design note for `notifications()`.\n\n## Summary\n\n`notifications()` lives in `src/notifications/notifications.ts`. `notifications.controller.ts` now routes writes through it instead of calling `notificationsService.save` directly.\n\n## Design\n\n```ts\n// src/notifications/notifications.ts\nimport { notificationsService } from './notifications.service';\nimport type { NotificationsOptions } from './types';\n\nexport async function notifications(opts: NotificationsOptions) {\n  const current = await notificationsService.load(opts.id);\n  if (!current) throw new Error('notifications not found: ' + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return notificationsService.save(next);\n}\n```\n\n| Aspect | Before | After |\n| --- | --- | --- |\n| Write path | `notificationsService.save(body)` | `notifications(body)` |",
+	"skipTitle": false,
+	"html": "<p><strong>Status:</strong> implemented in run f684. Design note for <code>notifications()</code>.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<p><code>notifications()</code> lives in <code>src/notifications/notifications.ts</code>. <code>notifications.controller.ts</code> now routes writes through it instead of calling <code>notificationsService.save</code> directly.</p>\n<h2 id=\"h-design\">Design</h2>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>// src/notifications/notifications.ts\nimport { notificationsService } from &#39;./notifications.service&#39;;\nimport type { NotificationsOptions } from &#39;./types&#39;;\n\nexport async function notifications(opts: NotificationsOptions) {\n  const current = await notificationsService.load(opts.id);\n  if (!current) throw new Error(&#39;notifications not found: &#39; + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return notificationsService.save(next);\n}</code></pre></div>\n<div class=\"tbl\"><table><thead><tr><th>Aspect</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Write path</td><td><code>notificationsService.save(body)</code></td><td><code>notifications(body)</code></td></tr></tbody></table></div>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "design",
+			"text": "Design"
+		}
+	]
+}

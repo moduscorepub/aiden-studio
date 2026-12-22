@@ -1,0 +1,43 @@
+[fence.reset_view]
+en = "Reset view"
+fr = "Réinitialiser la vue"
+
+[fence.reset_view_hint]
+en = "Reset view  Double-click"
+fr = "Réinitialiser la vue (double-clic)"
+
+[fence.model]
+en = "3D model"
+fr = "Modèle 3D"
+
+[fence.points]
+en = "{count, plural, one {# point} other {# points}}"
+fr = "{count, plural, one {# point} other {# points}}"
+
+[fence.lines]
+en = "{count, plural, one {# line} other {# lines}}"
+fr = "{count, plural, one {# ligne} other {# lignes}}"
+
+[fence.triangles]
+en = "{count, plural, one {# triangle} other {# triangles}}"
+fr = "{count, plural, one {# triangle} other {# triangles}}"
+
+[navigation.examine]
+en = "Examine"
+fr = "Examiner"
+
+[navigation.walk]
+en = "Walk"
+fr = "Marcher"
+
+[navigation.fly]
+en = "Fly"
+fr = "Voler"
+
+[navigation.none]
+en = "None"
+fr = "Aucune"
+
+[texture.unrecognized_image]
+en = "not an image this reads"
+fr = "format d’image non reconnu"

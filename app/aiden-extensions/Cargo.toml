@@ -1,0 +1,82 @@
+[package]
+name = "aiden-extensions"
+description = "Aiden plugins: plugin.toml packages, the catalog every replica shares, Luau VMs with the aiden API, and the host runtime that runs plugin blocks and command lenses on worker threads."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+aiden-i18n.workspace = true
+aiden-time.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-lens.workspace = true
+aiden-term.workspace = true
+aiden-ui.workspace = true
+# Verify UI bundle identities on every receiving platform.
+sha2.workspace = true
+aiden-encoding.workspace = true
+aiden-kit.workspace = true
+aiden-icons.workspace = true
+aiden-math.workspace = true
+aiden-path.workspace = true
+aiden-diagram-view.workspace = true
+aiden-markdown-view.workspace = true
+aiden-tex.workspace = true
+aiden-xml.workspace = true
+postcard.workspace = true
+aiden-sdk.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+# The VM and the shared `aiden` API: desktop and iOS (mlua has no
+# wasm32-unknown-unknown backend).
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# `os.time` reads a date table in the system time zone.
+jiff.workspace = true
+mlua.workspace = true
+parking_lot.workspace = true
+aiden-surface.workspace = true
+aiden-os.workspace = true
+aiden-thread = { workspace = true, features = ["ureq"] }
+tokio.workspace = true
+toml.workspace = true
+# Unused: the features build-time code enables on toml's parsing crates and
+# on mlua's either, so they build once ("One build", workspace manifest).
+either.workspace = true
+toml_datetime.workspace = true
+toml_parser.workspace = true
+winnow.workspace = true
+# `aiden.fetch`: blocking HTTP/1.1, one thread per request.
+ureq.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+flume.workspace = true
+
+# Watching the children of `aiden.process.run` a daemon handover passed on:
+# reaping and killing them by pid.
+[target.'cfg(all(unix, not(any(target_os = "ios", target_os = "android"))))'.dependencies]
+libc.workspace = true
+
+[features]
+# Luau's native code generator, the workspace's one member-selected dependency
+# feature: release builds of Aiden turn it on (`aiden/luau-jit`); dev
+# builds interpret and skip compiling its C++. Desktop targets only: iOS
+# forbids executable memory and runs the interpreter.
+luau-jit = ["mlua/luau-jit"]
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# The bounded-read tests make FIFOs.
+[target.'cfg(unix)'.dev-dependencies]
+libc.workspace = true
+
+[lints]
+workspace = true

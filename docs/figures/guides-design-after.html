@@ -1,0 +1,23 @@
+<meta name="width" content="1100">
+<meta name="font" content="sans">
+<sf-row id="main.head" justify="between" align="center">
+<sf-text id="main.head.t" :spans='[{"t": "Kernel arena", "s": "title"}, {"t": "   127.0.0.1:7377 · up 39m", "s": "muted"}]'></sf-text>
+<sf-row id="main.head.end" gap="sm">
+<sf-badge tone="warning" text="Live judge"></sf-badge>
+<sf-badge tone="success" text="Connected"></sf-badge>
+</sf-row>
+</sf-row>
+<sf-stats id="main.stats" :items='[{"label": "Awaiting approval", "value": "1", "tone": "pending", "sub": "softmax"}, {"label": "Checks left", "value": "0/100", "tone": "error", "sub": "resets 00:00 UTC"}, {"label": "GPU queue", "value": "0 waiting", "sub": "running conv2d-82"}, {"label": "Cost", "value": "$792", "sub": "711.1M in · 7.6M out"}]'></sf-stats>
+<sf-tabs id="main.nav" active="lanes" :items='[{"id": "lanes", "label": "Lanes"}, {"id": "steps", "label": [{"t": "Steps "}, {"t": "1,240", "s": "muted"}]}, {"id": "checks", "label": "Checks"}, {"id": "models", "label": "Models"}]'></sf-tabs>
+<sf-row id="main.view" gap="lg" align="stretch">
+<sf-col id="main.view.list" :grow="1" :basis="0">
+<sf-table id="main.view.list.table" selectable selected="softmax" :cols='[{"id": "lane", "head": "Lane", "grow": 1, "priority": 9}, {"id": "best", "head": "Our best", "align": "end", "mono": true, "priority": 8}, {"id": "trend", "head": "Trend", "priority": 2}, {"id": "gap", "head": "Gap", "align": "end", "mono": true, "priority": 7}, {"id": "await", "head": "Awaiting", "priority": 6}]' :rows='[{"id": "matmul", "cells": {"lane": "matmul", "best": "1.214×", "trend": {"spark": {"values": [1.02, 1.08, 1.11, 1.15, 1.21], "tone": "success"}}, "gap": [{"t": "+3.1%", "s": "warning"}], "await": ""}}, {"id": "softmax", "cells": {"lane": "softmax", "best": "0.981×", "trend": {"spark": {"values": [0.91, 0.93, 0.95, 0.98], "tone": "success"}}, "gap": [{"t": "+12.4%", "s": "error"}], "await": {"text": "step-41", "dot": "pending"}}}, {"id": "conv2d", "cells": {"lane": "conv2d", "best": "1.407×", "trend": {"spark": {"values": [1.2, 1.28, 1.33, 1.38, 1.407], "tone": "success"}}, "gap": [{"t": "leading", "s": "success"}], "await": ""}}, {"id": "layernorm", "cells": {"lane": "layernorm", "best": "1.052×", "trend": {"spark": {"values": [0.96, 1.0, 1.02, 1.05], "tone": "success"}}, "gap": [{"t": "+8.0%", "s": "warning"}], "await": ""}}]'></sf-table>
+</sf-col>
+<sf-card id="main.view.detail" head="softmax" meta="lane 2" end="main.view.detail.end" :min='{"w": "44ch"}' :max='{"w": "56ch"}'>
+<sf-button id="main.view.detail.end" variant="primary" size="sm" :keys='["a"]' :actions='{"click":"approve"}'>Approve step-41</sf-button>
+<sf-kv :items='[{"k": "Our best", "v": [{"t": "0.981×", "s": "mono"}, {"t": "  CI 0.962–1.000", "s": "muted"}]}, {"k": "Leader", "v": [{"t": "1.102×", "s": "mono"}]}, {"k": "Gap", "v": [{"t": "+12.4% to match", "s": "error"}]}, {"k": "Checks today", "v": [{"t": "2 of 20 left"}, {"t": " · 9 scored runs left", "s": "muted"}]}, {"k": "Awaiting", "v": [{"t": "step-41", "s": "pending"}]}]'></sf-kv>
+</sf-card>
+</sf-row>
+<sf-dock>
+<sf-text id="dock.keys" :spans='[{"t": "tab", "s": "key"}, {"t": " views  ", "s": "muted"}, {"t": "1", "s": "key"}, {"t": "–", "s": "muted"}, {"t": "4", "s": "key"}, {"t": " select  ", "s": "muted"}, {"t": "a", "s": "key"}, {"t": " approve  ", "s": "muted"}, {"t": "q", "s": "key"}, {"t": " quit", "s": "muted"}]'></sf-text>
+</sf-dock>

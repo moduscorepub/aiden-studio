@@ -1,0 +1,5 @@
+/private/tmp/jsinst node_modules (56 installed)
+├── chalk@4.1.0
+├── debug@3.2.7
+├── ms@2.0.0
+└── request@2.88.2

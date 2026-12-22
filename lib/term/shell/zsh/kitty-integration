@@ -1,0 +1,576 @@
+# The zsh half of the terminal's shell integration. Sourced by .zshenv, only in
+# an interactive shell the terminal started.
+#
+# What the terminal wants to know, and what this writes to the terminal:
+#
+#   OSC 133;A          the prompt is starting, `k=s` for the continuation prompt
+#   OSC 133;B          the prompt has been printed
+#   OSC 133;C          a command is starting; its output follows
+#   OSC 133;D;<status> a command finished with <status>
+#   OSC 7              the working directory, as a file:// URL
+#   OSC 2              the window title: the directory, or the running command
+#   CSI 5 SP q         the cursor is a bar while the prompt is up
+#   CSI 2 SP q         the cursor is a block while a command runs
+#
+# `ssh` becomes a function that carries the terminal's terminfo entry to the
+# host (see ../ssh/ssh.sh), unless the user's own .zshenv defined one.
+#
+# `aiden`'s command line completes through the Aiden that started the shell,
+# which names itself in AIDEN_EXE (see _ksi_aiden), and a line that starts with
+# `?` asks omp through it (see aiden-ask).
+#
+# The marks that belong to the prompt are put into PS1 and PS2, and are put
+# there again before every prompt: zsh reads its startup files after this, and
+# themes are free to replace the prompt afterwards.
+#
+# KITTY_SHELL_INTEGRATION turns each group off with no-prompt-mark, no-cwd,
+# no-title, no-cursor and no-ssh. native-prompt=<style> has the terminal draw
+# the prompt in that style, bar and prompt character, over blank columns the
+# shell leaves (a preset, which the terminal computes from the state this
+# shell reports, as wide as AIDEN_PROMPT_COLUMNS says, with the variables
+# AIDEN_PROMPT_ENV names; or `imported`, the user's powerlevel10k
+# configuration), switching style whenever the file AIDEN_PROMPT_FILE names
+# says so: see native-prompt. AIDEN_PROMPT_COLUMNS, AIDEN_PROMPT_ENV and
+# AIDEN_PROMPT_FILE are for this shell only and never reach its children.
+# `wsl` says Aiden on Windows started the shell in WSL: the directory goes as
+# Windows names it (_ksi_wsl_url).
+#
+# AIDEN_PATH_PREPEND names directories (a PATH-style list) the terminal wants
+# first on PATH. The startup files read after this one may rebuild PATH
+# (macOS's path_helper in /etc/zprofile, a profile's own exports), so they are
+# put first at the first prompt, once every startup file has run
+# (_ksi_path_first). It never reaches the shell's children either.
+#
+# zsh expands aliases as it reads, and the user's .zshenv may have defined
+# some: this file, and the files it reads, are read with aliases off, which
+# come back as they were when it ends; each hook turns them off again
+# (`-o no_aliases`) for what zsh parses as it runs.
+
+'builtin' 'typeset' -g _ksi_aliases=${options[aliases]}
+'builtin' 'setopt' 'no_aliases'
+if [[ ! -o interactive || -z "${KITTY_SHELL_INTEGRATION-}" || -n "${_ksi_loaded-}" ]]; then
+	'builtin' 'unset' 'KITTY_SHELL_INTEGRATION' 'AIDEN_PROMPT_COLUMNS' 'AIDEN_PROMPT_ENV' 'AIDEN_PROMPT_FILE' \
+		'AIDEN_PATH_PREPEND' 'AIDEN_RESUME_FILE'
+	options[aliases]=$_ksi_aliases
+	'builtin' 'unset' '_ksi_aliases'
+	'builtin' 'return' 0
+fi
+'builtin' 'typeset' -g _ksi_loaded=1
+
+'builtin' 'typeset' -g _ksi_marks=1 _ksi_cwd=1 _ksi_title=1 _ksi_cursor=1 _ksi_ssh=1 _ksi_native_prompt=
+# The WSL distribution the shell runs in, under the `wsl` flag.
+'builtin' 'typeset' -g _ksi_wsl=
+for _ksi_flag in ${(s: :)KITTY_SHELL_INTEGRATION}; do
+	case $_ksi_flag in
+		no-prompt-mark) _ksi_marks=0 ;;
+		no-cwd) _ksi_cwd=0 ;;
+		no-title) _ksi_title=0 ;;
+		no-cursor) _ksi_cursor=0 ;;
+		no-ssh) _ksi_ssh=0 ;;
+		native-prompt=*) _ksi_native_prompt=${_ksi_flag#*=} ;;
+		wsl) _ksi_wsl=${WSL_DISTRO_NAME-} ;;
+	esac
+done
+'builtin' 'unset' 'KITTY_SHELL_INTEGRATION' '_ksi_flag'
+'builtin' 'typeset' -g _ksi_path_prepend=${AIDEN_PATH_PREPEND-}
+'builtin' 'typeset' -g _ksi_resume_file=${AIDEN_RESUME_FILE-}
+'builtin' 'unset' 'AIDEN_PATH_PREPEND' 'AIDEN_RESUME_FILE'
+
+# 0 while a prompt is up, 1 from the moment a command starts until its status
+# has been reported.
+'builtin' 'typeset' -gi _ksi_running=0
+
+# `sched +0` runs a command after every precmd hook (see _ksi_precmd).
+'builtin' 'zmodload' zsh/sched 2>/dev/null
+
+# Writes to the terminal rather than to stdout, so that a redirected command
+# does not swallow the marks. Falls back to stdout when there is no tty.
+_ksi_emit() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	{ 'builtin' 'print' -nr -- "$1" >/dev/tty } 2>/dev/null ||
+		'builtin' 'print' -nru 1 -- "$1"
+}
+
+# Writes one OSC sequence, whose body is given without the introducer.
+_ksi_osc() { _ksi_emit $'\e]'"$1"$'\a' }
+
+# REPLY = a path percent-encoded, keeping the characters that are safe in a URL
+# path, byte by byte. (`path` is not used for it: in zsh it is tied to PATH.)
+# These helpers run at every prompt and command: they set REPLY rather than
+# print, since `$(…)` would fork.
+_ksi_url() {
+	'builtin' 'local' LC_ALL=C text="$1" out='' i ch hex
+	if [[ $text != *[^a-zA-Z0-9/._~-]* ]]; then
+		REPLY=$text
+		'builtin' 'return' 0
+	fi
+	for (( i = 1; i <= ${#text}; i++ )); do
+		ch=${text[$i]}
+		case $ch in
+			[a-zA-Z0-9/._~-]) out+=$ch ;;
+			*)
+				'builtin' 'printf' -v hex '%%%02X' "'$ch"
+				out+=$hex
+				;;
+		esac
+	done
+	REPLY=$out
+}
+
+# REPLY = text without what is not safe inside an OSC body, then with the
+# escapes `print` processes and no trailing newlines (as the title has always
+# been written, through `$(…)`).
+_ksi_sanitize() {
+	'builtin' 'print' -v REPLY -n -- "${1//[[:cntrl:]]/}"
+	while [[ $REPLY == *$'\n' ]]; do REPLY=${REPLY%$'\n'}; done
+}
+
+_ksi_set_title() {
+	(( _ksi_title )) || 'builtin' 'return' 0
+	'builtin' 'local' REPLY
+	_ksi_sanitize "$1"
+	_ksi_osc "2;$REPLY"
+}
+
+# REPLY = a directory in WSL as Windows names it, in a file URL with no host,
+# percent-encoded: a drive's mount as the drive (/mnt/c/x is /C:/x), anything
+# else in the distribution's share (//wsl.localhost/<distribution>/home/me).
+_ksi_wsl_url() {
+	if [[ $1 == /mnt/[a-zA-Z] || $1 == /mnt/[a-zA-Z]/* ]]; then
+		'builtin' 'local' drive=${(U)1[6]} rest=${1[7,-1]}
+		_ksi_url "${rest:-/}"
+		REPLY="/${drive}:$REPLY"
+	else
+		_ksi_url "$_ksi_wsl$1"
+		REPLY="//wsl.localhost/$REPLY"
+	fi
+}
+
+_ksi_report_cwd() {
+	(( _ksi_cwd )) || 'builtin' 'return' 0
+	'builtin' 'local' REPLY
+	if [[ -n $_ksi_wsl ]]; then
+		_ksi_wsl_url "$PWD"
+		_ksi_osc "7;file://$REPLY"
+		'builtin' 'return' 0
+	fi
+	_ksi_url "$PWD"
+	_ksi_osc "7;file://${HOST:-localhost}$REPLY"
+}
+
+# The cursor of a prompt is a bar, so that it stands out from the block that
+# marks a running command.
+_ksi_set_cursor() {
+	(( _ksi_cursor )) || 'builtin' 'return' 0
+	_ksi_emit "$1"
+}
+
+# Puts the marks that belong to the prompt into it, if they are not there
+# already. With the prompt_percent option zsh wants them wrapped, so that it
+# knows they take no space; without it zsh prints the prompt as it stands.
+# `$1` is the user's prompt_percent (`on` or `off`), which the caller reads
+# before `emulate` resets it.
+_ksi_mark_prompt() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	(( _ksi_marks )) || 'builtin' 'return' 0
+	'builtin' 'local' -a marks
+	if [[ $1 == on ]]; then
+		marks=($'%{\e]133;A\a%}' $'%{\e]133;B\a%}' $'%{\e]133;A;k=s\a%}')
+	else
+		marks=($'\e]133;A\a' $'\e]133;B\a' $'\e]133;A;k=s\a')
+	fi
+	[[ $PS1 == *$marks[1]* ]] || PS1="$marks[1]$PS1"
+	[[ $PS1 == *$marks[2]* ]] || PS1="$PS1$marks[2]"
+	[[ $PS2 == *$marks[3]* ]] || PS2="$marks[3]$PS2"
+}
+
+# Pager and progress variables exported for the command that is running, each
+# followed by what it was before: `x` exported, `s` set but not exported, `u`
+# unset, then the old value.
+'builtin' 'typeset' -ga _ksi_hinted
+
+# With `AIDEN_LENSES=1`, the variables that keep command line `$1` from paging
+# or redrawing its progress, as name/value pairs in `reply`, so Aiden can show
+# its output natively. Lines with pipes, lists or redirections get none.
+_ksi_hints() {
+	'builtin' 'setopt' local_options extended_glob
+	reply=()
+	[[ $AIDEN_LENSES == 1 && $1 != *[\|\;\&\<\>]* ]] || return 0
+	'builtin' 'local' -a w
+	w=(${(z)1})
+	while (( $#w )) && [[ $w[1] == [[:alpha:]_][[:alnum:]_]#=* ||
+		$w[1] == (sudo|env|time|command|nice|nohup) ]]; do
+		if [[ $w[1] == (sudo|env|time|command|nice|nohup) ]]; then
+			shift w
+			while [[ $w[1] == -* ]]; do shift w; done
+		else
+			shift w
+		fi
+	done
+	'builtin' 'local' prog=${w[1]:t}
+	# `sudo -v` or a bare `env` leaves no words: `shift` would complain.
+	(( $#w )) && shift w
+	case $prog in
+		git)
+			while [[ $w[1] == -* ]]; do
+				# `git -p log` asks for the pager: leave it be.
+				[[ $w[1] == (-p|--paginate) ]] && return 0
+				[[ $w[1] == -[Cc] ]] && shift w
+				(( $#w )) && shift w
+			done
+			if [[ $w[1] == diff ]]; then
+				_ksi_ext_diff $w[2,-1] || reply=(GIT_PAGER cat)
+			elif [[ $w[1] == (log|show|branch|tag|stash|reflog|blame|shortlog|grep|ls-files|ls-tree) ]]; then
+				reply=(GIT_PAGER cat)
+			fi
+			;;
+		jj)
+			while (( $#w )) && [[ $w[1] == -* ]]; do
+				[[ $w[1] == -- ]] && { shift w; break; }
+				[[ $w[1] == (-R|--repository|--at-op|--at-operation|--config|--config-file|--color) ]] &&
+					(( $#w > 1 )) && shift w
+				shift w
+			done
+			[[ ${w[1]-} == (st|status|log|diff) ]] && reply=(JJ_PAGER cat)
+			;;
+		gh) reply=(GH_PAGER cat) ;;
+		man) reply=(MANPAGER cat) ;;
+		systemctl|journalctl) reply=(SYSTEMD_PAGER cat) ;;
+		aws) reply=(AWS_PAGER '') ;;
+		bat) reply=(BAT_PAGING never) ;;
+		psql) reply=(PSQL_PAGER cat) ;;
+		ls) reply=(CLICOLOR 1) ;;
+		docker)
+			[[ $w[1] == build || ( $w[1] == (compose|buildx) && $w[2] == build ) ]] &&
+				reply=(BUILDKIT_PROGRESS plain)
+			;;
+	esac
+}
+
+# Whether `git diff` with arguments `$@` runs an external diff tool
+# (`GIT_EXTERNAL_DIFF` or `diff.external`, as difftastic is set up): no lens
+# reads what it prints, so git's pager stays.
+_ksi_ext_diff() {
+	(( ${@[(Ie)--no-ext-diff]} )) && return 1
+	[[ -n ${GIT_EXTERNAL_DIFF-} ]] && return 0
+	[[ -n $('command' 'git' config --get diff.external 2>/dev/null) ]]
+}
+
+# Exports the hints for command line `$1`, remembering what they replace.
+_ksi_hint() {
+	'builtin' 'local' -a reply
+	_ksi_hints "$1"
+	'builtin' 'local' name value
+	for name value in "${reply[@]}"; do
+		case ${parameters[$name]-} in
+			'') _ksi_hinted+=("$name" u '') ;;
+			*export*) _ksi_hinted+=("$name" x "${(P)name}") ;;
+			*) _ksi_hinted+=("$name" s "${(P)name}") ;;
+		esac
+		'builtin' 'export' "$name=$value"
+	done
+}
+
+# Puts back what the hints replaced.
+_ksi_unhint() {
+	(( $#_ksi_hinted )) || return 0
+	'builtin' 'local' name state value
+	for name state value in "${_ksi_hinted[@]}"; do
+		'builtin' 'unset' "$name"
+		case $state in
+			x) 'builtin' 'export' "$name=$value" ;;
+			s) 'builtin' 'typeset' -g "$name=$value" ;;
+		esac
+	done
+	_ksi_hinted=()
+}
+
+# Runs first before each prompt, so no other hook sees a hint.
+_ksi_unhint_hook() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	_ksi_unhint
+}
+
+# Puts the directories AIDEN_PATH_PREPEND named first on PATH, in their order
+# and each once; run at the first prompt, after every startup file.
+_ksi_path_first() {
+	'builtin' 'local' dir
+	'builtin' 'local' -a dirs
+	dirs=(${(s.:.)_ksi_path_prepend})
+	'builtin' 'unset' '_ksi_path_prepend'
+	for dir in ${(Oa)dirs}; do
+		path=("$dir" ${path:#${(b)dir}})
+	done
+}
+
+_ksi_set_status() { 'builtin' 'return' $1 }
+
+# Runs the OSC 7577 resume command stored one-argument-per-line in
+# `_ksi_resume_file`, removing the file before executing. Resolves bare names
+# strictly on `$PATH` (bypassing aliases, functions, and builtins) and passes
+# every argument verbatim without shell parsing, bracketing it in OSC 133;C/D.
+# When `$1` is given (scheduled via `sched +0`), re-runs `precmd` hooks after
+# it exits so the prompt sees its exit status and current state.
+_ksi_resume() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	'builtin' 'local' f=${_ksi_resume_file-} line resolved cmdline fn
+	'builtin' 'local' -i orig=${1:-0} rcode=0
+	'builtin' 'unset' '_ksi_resume_file'
+	'builtin' 'local' -a args
+	if [[ -n $f && -r $f ]]; then
+		while IFS= 'builtin' 'read' -r line; do
+			args+=("$line")
+		done < "$f"
+		'builtin' 'command' rm -f -- "$f" 2>/dev/null
+		if (( ${#args} )); then
+			if [[ ${args[1]} == /* ]]; then
+				resolved=${args[1]}
+			else
+				resolved=$('builtin' 'whence' -p -- "${args[1]}" 2>/dev/null)
+			fi
+		fi
+	fi
+	if [[ -n $resolved ]]; then
+		# p10k's instant prompt holds stdin, stdout and stderr (/dev/null and a
+		# file) until p10k expands the first prompt, after what sched holds: give
+		# them back first, its own way, and show the cursor it hides doing so.
+		if (( ${+__p9k_instant_prompt_active} && $+functions[p10k] )); then
+			p10k clear-instant-prompt
+			_ksi_emit $'\e[?25h'
+		fi
+		cmdline=${(j: :)${(@q)args}}
+		(( _ksi_marks )) && _ksi_command_start "$cmdline"
+		_ksi_hint "$cmdline"
+		_ksi_set_title "$cmdline"
+		_ksi_set_cursor $'\e[2 q'
+		( 'builtin' 'exec' -a "${args[1]}" -- "$resolved" "${args[@]:1}" )
+		rcode=$?
+		_ksi_unhint
+		(( _ksi_marks )) && _ksi_osc "133;D;$rcode"
+	else
+		rcode=$orig
+	fi
+	if (( ${+1} )); then
+		for fn in "${precmd_functions[@]}"; do
+			_ksi_set_status $rcode
+			"$fn"
+		done
+		if (( $+functions[precmd] )); then
+			_ksi_set_status $rcode
+			precmd
+		fi
+		_ksi_set_status $rcode
+	else
+		_ksi_report_cwd
+		_ksi_set_title "$PWD"
+		_ksi_set_cursor $'\e[5 q'
+	fi
+	'builtin' 'return' $rcode
+}
+
+# Completes `aiden`'s command line through the Aiden that started this shell:
+# `$AIDEN_EXE __complete WORD…` (protocol: app/aiden/src/completion.rs)
+# answers with candidates in groups, file or directory names too with
+# `:files` or `:dirs`, or `:line N`: the words from its Nth on complete as a
+# command line of their own (`aiden ssh …` as `ssh …`).
+_ksi_aiden() {
+	'builtin' 'local' -a out tags items
+	'builtin' 'local' rec tag word desc paths='' at=''
+	'builtin' 'local' -i ret=1
+	out=("${(@f)$(command "$AIDEN_EXE" __complete "${(@Q)words[2,CURRENT-1]}" "${(Q)PREFIX}" 2>/dev/null)}")
+	for rec in $out; do
+		case $rec in
+			(:files|:dirs) paths=$rec ;;
+			(:line\ *) at=${rec#:line } ;;
+			(*$'\t'*$'\t'*)
+				tag=${rec%%$'\t'*}
+				(( ${tags[(Ie)$tag]} )) || tags+=("$tag")
+				;;
+		esac
+	done
+	if [[ -n $at ]]; then
+		# Word N of those given is words[N+2]: it becomes the first.
+		'builtin' 'shift' $(( at + 1 )) words
+		(( CURRENT -= at + 1 ))
+		_normal
+		'builtin' 'return'
+	fi
+	for tag in $tags; do
+		items=()
+		for rec in ${(M)out:#$tag$'\t'*}; do
+			rec=${rec#*$'\t'}
+			word=${rec%%$'\t'*}
+			desc=${rec#*$'\t'}
+			items+=("${word//:/\\:}${desc:+:$desc}")
+		done
+		_describe -t "$tag" "$tag" items && ret=0
+	done
+	case $paths in
+		(:files) _files && ret=0 ;;
+		(:dirs) _files -/ && ret=0 ;;
+	esac
+	'builtin' 'return' ret
+}
+
+# Runs just before each prompt is printed: close the command that just ended,
+# then report where we are and put the marks back.
+_ksi_precmd() {
+	# `$_` before any command here sets it (zsh restores it after a function).
+	'builtin' 'local' last="$_" code=$?
+	'builtin' 'local' percent=${options[prompt_percent]}
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	# A `?` line asks omp now, as the command it stands for (see aiden-ask).
+	(( ! ${+_aiden_ask_line} )) || { _aiden_ask $code; code=$? }
+	# A rewritten ACP CLI ran at the start of precmd (see aiden-acp).
+	if (( ${+_aiden_acp_status} )); then
+		code=$_aiden_acp_status
+		'builtin' 'unset' _aiden_acp_status
+	fi
+	[[ -z ${_ksi_path_prepend-} ]] || _ksi_path_first
+	# `aiden` completes through _ksi_aiden once compinit has run (at any prompt:
+	# a plugin manager may run it late, or again), unless something else
+	# completes it by then.
+	[[ -z ${AIDEN_EXE-} || -n ${_comps[aiden]-} ]] || (( ! $+functions[compdef] )) ||
+		compdef _ksi_aiden aiden
+	_ksi_unhint
+	if (( _ksi_running )); then
+		(( _ksi_marks )) && _ksi_osc "133;D;$code"
+	fi
+	(( _ksi_running = 0 ))
+	_ksi_report_cwd
+	_ksi_set_title "$PWD"
+	_ksi_set_cursor $'\e[5 q'
+	_ksi_mark_prompt $percent
+	if [[ -n ${_ksi_resume_file-} ]] && ! 'builtin' 'zle'; then
+		if (( $+builtins[sched] )); then
+			# Run once every startup/theme hook has run, then re-run precmd
+			# hooks with the resumed command's exit status before printing PS1.
+			'builtin' 'sched' +0 "'_ksi_resume' '$code'"
+			'builtin' 'return' $code
+		fi
+		_ksi_resume
+	fi
+	# A hook after this one (a theme's, added by .zshrc) may set PS1 again:
+	# zsh runs what `sched` holds for now once every hook has run, right
+	# before it prints the prompt.
+	if (( _ksi_marks && ${precmd_functions[(I)_ksi_precmd]} < $#precmd_functions )) &&
+	   (( $+builtins[sched] )) && ! 'builtin' 'zle'; then
+		# What it runs sets $?: put the command's status back, which an
+		# empty line keeps. zsh parses it then, with the user's aliases and
+		# options: one command, every word quoted. The last word is the
+		# command's last argument, which the sched command leaves in `$_`.
+		'builtin' 'sched' +0 "'_ksi_sched_mark' '$code' ${(qq)last}"
+	fi
+}
+
+# Run by `sched` once every precmd hook has run (see _ksi_precmd): puts the
+# marks back and returns `$1`, the command's status. `$2` is only there to
+# put the previous command's last argument back in `$_`.
+_ksi_sched_mark() {
+	'builtin' 'local' percent=${options[prompt_percent]}
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	_ksi_mark_prompt $percent
+	'builtin' 'return' $1
+}
+
+# Reports the start of a command's output, with the command line the shell read,
+# shell-quoted so that the terminal can show it and run it again, and the line
+# with aliases expanded (`$2`) when the line starts with an alias (`$3` also
+# differs for plain lines: zsh rewrites `a; b` as two lines).
+_ksi_command_start() {
+	'builtin' 'local' fmt=$'\e]133;C;cmdline=%q\a'
+	'builtin' 'local' -a args
+	args=("$1")
+	# `(A)` keeps a one-word line an array: without it `[1]` takes the first
+	# character, and a lone `gst` would never be found among the aliases.
+	'builtin' 'local' first=${${(Az)1}[1]}
+	if [[ -n $2 && $2 != "$1" ]] && (( ${+aliases[$first]} )); then
+		fmt=$'\e]133;C;cmdline=%q;cmdline_expanded=%q\a'
+		args+=("$2")
+	fi
+	{ 'builtin' 'print' -nr -f "$fmt" -- "${args[@]}" >/dev/tty } 2>/dev/null ||
+		'builtin' 'print' -nru 1 -f "$fmt" -- "${args[@]}"
+}
+
+# Runs just before a command starts, which is when its output is about to
+# follow. The command line is the first argument, with aliases expanded the
+# third.
+_ksi_preexec() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	(( _ksi_running = 1 ))
+	(( _ksi_marks )) && _ksi_command_start "$1" "$3"
+	_ksi_hint "${3:-$1}"
+	_ksi_set_title "$1"
+	_ksi_set_cursor $'\e[2 q'
+}
+
+# Runs whenever the directory changes, which in `cd dir && program` is before
+# the program starts: the prompt would report it only once the program is done.
+# A subshell's directory is not the shell's, and the next prompt would put the
+# report right again, so a subshell keeps quiet.
+_ksi_chpwd() {
+	'builtin' 'emulate' -L zsh -o no_warn_create_global -o no_aliases
+	(( ZSH_SUBSHELL )) || _ksi_report_cwd
+}
+
+'builtin' 'typeset' -ga precmd_functions preexec_functions chpwd_functions
+precmd_functions=(_ksi_unhint_hook ${${precmd_functions:#_ksi_precmd}:#_ksi_unhint_hook} _ksi_precmd)
+preexec_functions=(${preexec_functions:#_ksi_preexec} _ksi_preexec)
+chpwd_functions=(${chpwd_functions:#_ksi_chpwd} _ksi_chpwd)
+
+if [[ -n $_ksi_native_prompt ]]; then
+	# `${(%):-%x}` is this file; the script sits next to it.
+	'builtin' 'typeset' _ksi_dir="${${(%):-%x}:A:h}"
+	[[ ! -r "$_ksi_dir/native-prompt" ]] ||
+		'builtin' 'source' '--' "$_ksi_dir/native-prompt" "$_ksi_native_prompt"
+	'builtin' 'unset' '_ksi_dir'
+fi
+'builtin' 'unset' '_ksi_native_prompt' 'AIDEN_PROMPT_COLUMNS' 'AIDEN_PROMPT_ENV' 'AIDEN_PROMPT_FILE'
+
+# `${(%):-%x}` is this file; ssh.sh is in ../ssh. A function the user defines
+# later, in .zshrc, replaces this one.
+if (( _ksi_ssh && ! $+functions[ssh] )); then
+	'builtin' 'typeset' -g _ksi_ssh_script="${${(%):-%x}:A:h:h}/ssh/ssh.sh"
+	ssh() {
+		if [[ -r $_ksi_ssh_script ]]; then
+			command sh "$_ksi_ssh_script" "$@"
+		else
+			command ssh "$@"
+		fi
+	}
+fi
+'builtin' 'unset' '_ksi_ssh'
+
+# With `AIDEN_ACP` set (Aiden's executable), ACP agent CLIs open as ACP chats
+# through `aiden acp`, unless the user's .zshenv defined one; a definition made
+# later, in .zshrc, replaces these.
+if [[ -n ${AIDEN_ACP-} ]]; then
+	_ksi_acp() {
+		'builtin' 'local' cli=$1
+		'builtin' 'shift'
+		if [[ -x $AIDEN_ACP ]] || (( $+commands[$AIDEN_ACP] )); then
+			command "$AIDEN_ACP" acp "--typed=$cli" "$@"
+		else
+			command "$cli" "$@"
+		fi
+	}
+	for _ksi_cli in claude codex copilot agy vibe; do
+		(( $+functions[$_ksi_cli] || $+aliases[$_ksi_cli] )) ||
+			functions[$_ksi_cli]="_ksi_acp $_ksi_cli \"\$@\""
+	done
+	'builtin' 'unset' '_ksi_cli'
+fi
+
+# A line that starts with `?` asks omp: see aiden-ask, next to this file.
+[[ -z ${AIDEN_EXE-} || ! -r "${${(%):-%x}:A:h}/aiden-ask" ]] ||
+	'builtin' 'source' '--' "${${(%):-%x}:A:h}/aiden-ask"
+# Typed ACP CLIs (including aliases, `command`, wrapper functions and paths):
+# see aiden-acp, next to this file.
+[[ -z ${AIDEN_ACP-} || ! -r "${${(%):-%x}:A:h}/aiden-acp" ]] ||
+	'builtin' 'source' '--' "${${(%):-%x}:A:h}/aiden-acp"
+# Tab opens Aiden's native completion list: see aiden-complete, next to this file.
+[[ ${AIDEN_COMPLETE-} != 1 || ! -r "${${(%):-%x}:A:h}/aiden-complete" ]] ||
+	'builtin' 'source' '--' "${${(%):-%x}:A:h}/aiden-complete"
+
+options[aliases]=$_ksi_aliases
+'builtin' 'unset' _ksi_aliases

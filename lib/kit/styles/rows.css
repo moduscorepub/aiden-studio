@@ -1,0 +1,11 @@
+/* Virtual rows: the retained `Rows` component sheet. This host exports each row
+   as `::part(row)`. */
+
+:host {
+	position: relative;
+	width: 100%;
+}
+
+:host::part(row) {
+	flex: none;
+}

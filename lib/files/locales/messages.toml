@@ -1,0 +1,91 @@
+[name.required]
+en = "A name is required"
+fr = "Un nom est requis"
+
+[name.separator]
+en = "Names can't contain \"/\""
+fr = "Les noms ne peuvent pas contenir « / »"
+
+[name.nul]
+en = "Names can't contain a NUL character"
+fr = "Les noms ne peuvent pas contenir de caractère NUL"
+
+[name.dots]
+en = "\".\" and \"..\" aren't valid names"
+fr = "« . » et « .. » ne sont pas des noms valides"
+
+[name.copy]
+en = "copy"
+fr = "copie"
+
+[operation.move]
+en = "Can't move \"{path}\""
+fr = "Impossible de déplacer « {path} »"
+
+[operation.move_into_itself]
+en = "Can't move \"{name}\" into itself"
+fr = "Impossible de déplacer « {name} » dans lui-même"
+
+[operation.copy]
+en = "Can't copy \"{path}\""
+fr = "Impossible de copier « {path} »"
+
+[operation.copy_into_itself]
+en = "Can't copy \"{name}\" into itself"
+fr = "Impossible de copier « {name} » dans lui-même"
+
+[operation.not_in_trash]
+en = "\"{name}\" is no longer in the Trash"
+fr = "« {name} » n’est plus dans la corbeille"
+
+[operation.special_file]
+en = "Can't copy a special file"
+fr = "Impossible de copier un fichier spécial"
+
+[operation.already_exists]
+en = "\"{name}\" already exists"
+fr = "« {name} » existe déjà"
+
+[operation.no_longer_exists]
+en = "\"{name}\" no longer exists"
+fr = "« {name} » n’existe plus"
+
+[listing.permission_denied]
+en = "No permission"
+fr = "Accès non autorisé"
+
+[listing.not_found]
+en = "No such file or directory"
+fr = "Fichier ou dossier introuvable"
+
+[listing.not_a_folder]
+en = "Not a folder"
+fr = "Ce n’est pas un dossier"
+
+[listing.loop]
+en = "Loop"
+fr = "Boucle"
+
+[protocol.malformed]
+en = "malformed files message"
+fr = "message de fichiers mal formé"
+
+[protocol.newer]
+en = "files message of a newer protocol"
+fr = "message de fichiers d’une version plus récente du protocole"
+
+[status.untracked]
+en = "untracked"
+fr = "non suivi"
+
+[status.staged]
+en = "staged"
+fr = "indexé"
+
+[status.modified]
+en = "modified"
+fr = "modifié"
+
+[status.conflicted]
+en = "conflicted"
+fr = "en conflit"

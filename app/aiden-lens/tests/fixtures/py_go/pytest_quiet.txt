@@ -1,0 +1,37 @@
+.FsF..F                                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_add_wrong ________________________________
+
+    def test_add_wrong():
+        result = add(2, 2)
+>       assert result == 5
+E       assert 4 == 5
+
+tests/test_calc.py:11: AssertionError
+___________________________________ test_div ___________________________________
+
+    def test_div():
+        x = 0
+>       assert 1 / x
+               ^^^^^
+E       ZeroDivisionError: division by zero
+
+tests/test_calc.py:19: ZeroDivisionError
+____________________________________ test_c ____________________________________
+
+>   def test_c(): assert "abc".upper() == "ABD"
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'ABC' == 'ABD'
+E     
+E     - ABD
+E     + ABC
+
+tests/test_more.py:3: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_calc.py::test_add_wrong - assert 4 == 5
+FAILED tests/test_calc.py::test_div - ZeroDivisionError: division by zero
+FAILED tests/test_more.py::test_c - AssertionError: assert 'ABC' == 'ABD'
+  
+  - ABD
+  + ABC
+3 failed, 3 passed, 1 skipped in 0.02s

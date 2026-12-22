@@ -1,0 +1,1720 @@
+//! Remoting end to end: a real `aiden remote serve --user` on localhost with
+//! throwaway SSH keys. Two people on two connections share one session
+//! live; a window's shells there are the account's login shell, and every
+//! split of the window rides its one connection. An image pasted alone
+//! reaches a program that reads no pastes as a file saved on the host.
+//! A window's blocks work there: its Files pane lists the host's folder
+//! once the shell reports it; a git block reads the host's repository
+//! through its daemon; a task-manager block lists and signals the host's
+//! processes.
+//!
+//! Through a Aiden relay on loopback (one for the whole run, its
+//! certificate pinned), a host named by its endpoint id logs in without a
+//! trust prompt, pins its key for the host's direct address too, and a
+//! restart of the service (`SIGTERM`) tells the client so as it
+//! reconnects; a host behind an HTTP proxy links to the relay through it.
+//! The direct address a relayed connection moved to is dialed first by a
+//! later process, and one that went stale falls back to the relay at once.
+//!
+//! A client or host from before the bound login still logs in with a
+//! current one.
+//!
+//! The system service (root: a real login with PAM, `utmpx` and the user's
+//! uid) has its own test, ignored by default because it needs root:
+//! `sudo -E cargo test -p aiden --test it remote:: -- --ignored`.
+#![cfg(unix)]
+
+use std::{
+	io::{BufRead as _, BufReader},
+	os::unix::fs::PermissionsExt as _,
+	path::{Path, PathBuf},
+	process::{Child, Command, Stdio},
+	sync::{
+		Arc, LazyLock,
+		atomic::{AtomicUsize, Ordering},
+	},
+	thread,
+	time::{Duration, Instant},
+};
+
+use aiden_color::Rgba8;
+use aiden_net::{pins::KnownHosts, testing::relay::LoopbackRelay};
+use aiden_sshkey::PrivateKey;
+use aiden_term::{Config, SurfaceEnv, SurfaceMode, Terminal, Theme};
+use aiden_window::{ClipboardData, Doc, Image};
+use aiden::{
+	browse::{Listing, Source},
+	daemon::{
+		client::{Client, LinkState, Update},
+		identity::Method,
+		remote::{Auth, ConnectError, HostSpec, Options, Unreachable, Way, connect_with, use_relay},
+		wire::Spawn,
+	},
+	layout::Axis,
+	profile,
+	session::{
+		Session, Tab,
+		hosts::{self, HostId, host_of},
+	},
+	settings::Settings,
+	view::{self, Aiden},
+};
+
+use crate::{
+	checkout,
+	daemon::clear_socket,
+	structures::{one_session, session_names},
+};
+
+/// How long a wait for something a test expects gives it before failing.
+///
+/// These tests run real hosts (a service, its daemon, shells, relay
+/// links), and a full workspace run loads the machine
+/// enough to slow them several times over: a short wait failed them on load
+/// alone. A missing event still fails, after this.
+const WAIT: Duration = Duration::from_secs(60);
+
+/// The login shell the served account has (`SHELL` of the service, which
+/// its daemon inherits in user mode): not the baked-in zsh, so a pane that
+/// runs it ran the account's shell.
+const ACCOUNT_SHELL: &str = "/bin/bash";
+
+/// A `aiden remote serve` process, killed when dropped.
+struct Server {
+	/// The process.
+	child:       Child,
+	/// Where it listens.
+	port:        u16,
+	/// Its host key.
+	fingerprint: String,
+	/// Its endpoint id (the host key).
+	endpoint_id: String,
+	/// Connections it logged in so far (its log says so for each).
+	logins:      Arc<AtomicUsize>,
+	/// Every line of its log so far.
+	log:         Arc<parking_lot::Mutex<Vec<String>>>,
+}
+
+impl Server {
+	/// Connections logged in so far, once its log shows at least
+	/// `at_least` (or a few seconds passed: the log is read on a thread).
+	fn logged_in(&self, at_least: usize) -> usize {
+		let deadline = Instant::now() + Duration::from_secs(5);
+		loop {
+			let n = self.logins.load(Ordering::SeqCst);
+			if n >= at_least || Instant::now() >= deadline {
+				return n;
+			}
+			thread::sleep(Duration::from_millis(20));
+		}
+	}
+
+	/// The first line of its log that `wanted` accepts, once there is one.
+	fn logged(&self, what: &str, wanted: impl Fn(&str) -> bool) -> String {
+		let deadline = Instant::now() + WAIT;
+		loop {
+			if let Some(line) = self.log.lock().iter().find(|l| wanted(l)) {
+				return line.clone();
+			}
+			assert!(Instant::now() < deadline, "the service never logged {what}");
+			thread::sleep(Duration::from_millis(20));
+		}
+	}
+}
+
+impl Drop for Server {
+	fn drop(&mut self) {
+		let _ = self.child.kill();
+		let _ = self.child.wait();
+	}
+}
+
+/// Starts the service `command` describes: waits for where it listens, and
+/// counts the logins it logs (passing its log on).
+fn launch(command: &mut Command) -> Server {
+	let mut child = command
+		.stdin(Stdio::null())
+		.stdout(Stdio::piped())
+		.stderr(Stdio::piped())
+		.spawn()
+		.expect("the service starts");
+	let logins = Arc::new(AtomicUsize::new(0));
+	let log = Arc::new(parking_lot::Mutex::new(Vec::new()));
+	let stderr = child.stderr.take().expect("stderr");
+	let (counted, kept) = (Arc::clone(&logins), Arc::clone(&log));
+	aiden_thread::Builder::new("remote-log", aiden_thread::Qos::User)
+		.spawn(move || {
+			for line in BufReader::new(stderr).lines().map_while(Result::ok) {
+				if line.ends_with(" logged in") {
+					counted.fetch_add(1, Ordering::SeqCst);
+				}
+				eprintln!("{line}");
+				kept.lock().push(line);
+			}
+		})
+		.expect("spawn");
+	let mut line = String::new();
+	BufReader::new(child.stdout.take().expect("stdout"))
+		.read_line(&mut line)
+		.expect("it says where it listens");
+	let said: serde_json::Value =
+		serde_json::from_str(&line).unwrap_or_else(|e| panic!("{line:?}: {e}"));
+	let addr: std::net::SocketAddr = said["listening"]
+		.as_str()
+		.expect("address")
+		.parse()
+		.expect("socket address");
+	Server {
+		child,
+		port: addr.port(),
+		fingerprint: said["fingerprint"]
+			.as_str()
+			.expect("fingerprint")
+			.to_owned(),
+		endpoint_id: said["endpoint_id"]
+			.as_str()
+			.expect("endpoint id")
+			.to_owned(),
+		logins,
+		log,
+	}
+}
+
+/// Starts the user service for `dir`'s keys and daemon on `port` (0: any),
+/// without the relay.
+fn serve(dir: &Path, port: u16) -> Server {
+	serve_with(dir, port, &["--relay", "none"])
+}
+
+/// Starts the user service for `dir`'s keys and daemon on `port` (0: any)
+/// with the `extra` arguments.
+fn serve_with(dir: &Path, port: u16, extra: &[&str]) -> Server {
+	serve_env(dir, port, extra, &[])
+}
+
+/// [`serve_with`], the service's environment having `env` too.
+fn serve_env(dir: &Path, port: u16, extra: &[&str], env: &[(&str, &str)]) -> Server {
+	serve_at(dir, &format!("127.0.0.1:{port}"), extra, env)
+}
+
+/// [`serve_env`] listening on `listen` (`ADDR:PORT`).
+fn serve_at(dir: &Path, listen: &str, extra: &[&str], env: &[(&str, &str)]) -> Server {
+	launch(
+		Command::new(checkout::aiden())
+			.args(["remote", "serve", "--user", "--listen", listen])
+			.args(extra)
+			.envs(env.iter().copied())
+			.arg("--authorized-keys")
+			.arg(dir.join("authorized_keys"))
+			.env("AIDEN_CONFIG_DIR", dir.join("server"))
+			.env("AIDEN_DAEMON_SOCKET", dir.join(DAEMON_SOCKET))
+			.env("SHELL", ACCOUNT_SHELL),
+	)
+}
+
+/// A new Ed25519 key in `path` (mode 0600).
+fn key(path: &Path) -> PrivateKey {
+	let key = PrivateKey::ed25519("").expect("key");
+	std::fs::write(path, key.to_openssh()).expect("key file");
+	std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600)).expect("chmod");
+	key
+}
+
+/// Writes `dir`'s `authorized_keys` listing `keys`.
+fn authorize(dir: &Path, keys: &[&PrivateKey]) {
+	let lines: String = keys
+		.iter()
+		.map(|k| k.public().to_openssh() + "\n")
+		.collect();
+	std::fs::write(dir.join("authorized_keys"), lines).expect("authorized_keys");
+}
+
+/// The session daemon's socket in a [`scratch`] directory, where every
+/// service here starts its daemon.
+const DAEMON_SOCKET: &str = "daemon.sock";
+
+/// A temporary directory, and its real path (short: Unix socket paths are
+/// limited to ~100 bytes).
+fn scratch() -> (Scratch, PathBuf) {
+	let tmp = tempfile::tempdir().expect("tmp");
+	let dir = tmp.path().canonicalize().expect("real path");
+	(Scratch { _tmp: tmp, socket: dir.join(DAEMON_SOCKET) }, dir)
+}
+
+/// A [`scratch`] directory, removed when dropped once the session daemon a
+/// service started there has ended ([`clear_socket`]): the service's
+/// daemon is no child of the test, and one stuck before it claimed its
+/// socket would outlive the directory.
+struct Scratch {
+	/// The directory.
+	_tmp:   tempfile::TempDir,
+	/// Its [`DAEMON_SOCKET`].
+	socket: PathBuf,
+}
+
+impl Drop for Scratch {
+	fn drop(&mut self) {
+		clear_socket(&self.socket);
+	}
+}
+
+/// `server` on localhost, its key pinned in `dir`'s known hosts.
+fn pinned(dir: &Path, server: &Server, user: Option<&str>) -> HostSpec {
+	let spec = HostSpec {
+		host: String::from("127.0.0.1"),
+		port: server.port,
+		user: user.map(str::to_owned),
+	};
+	KnownHosts::at(dir.join("known_hosts"))
+		.trust(&spec.authority(), &server.fingerprint)
+		.expect("pin");
+	spec
+}
+
+/// Options using `key` and `dir`'s known hosts, with a 10 s timeout: a
+/// shorter one can run out while a loaded machine logs in.
+fn options(dir: &Path, key: &Path) -> Options {
+	Options {
+		auth:         Auth::KeyFile(key.to_path_buf()),
+		known_hosts:  dir.join("known_hosts"),
+		timeout:      Duration::from_secs(10),
+		window:       String::new(),
+		every:        false,
+		pair:         None,
+		bound:        true,
+		legacy_until: aiden_net::LEGACY_UNTIL,
+	}
+}
+
+/// Pumps `term` until its text satisfies `done`.
+fn wait_for(term: &mut Terminal, what: &str, done: impl Fn(&str) -> bool) -> String {
+	let deadline = Instant::now() + WAIT;
+	loop {
+		term.pump();
+		let text = term.screen().scrollback_text();
+		if done(&text) {
+			return text;
+		}
+		assert!(Instant::now() < deadline, "waited for {what}; the screen reads:\n{text}");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// Polls `session` until pane `pane`'s text satisfies `done`.
+fn wait_pane(session: &mut Session, pane: u64, what: &str, done: impl Fn(&str) -> bool) -> String {
+	let deadline = Instant::now() + WAIT;
+	loop {
+		let _ = session.poll();
+		let shown = session.pane(pane).expect("the pane");
+		let text = shown
+			.term
+			.as_ref()
+			.map_or_default(|t| t.screen().scrollback_text());
+		if done(&text) {
+			return text;
+		}
+		assert!(
+			Instant::now() < deadline,
+			"waited for {what} (error: {:?}); the screen reads:\n{text}",
+			shown.error
+		);
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// Pumps `term` until its screen holds the finished lens block of a `cat` of
+/// a file ending `file`, and returns the block's role.
+fn wait_block(term: &mut Terminal, file: &str) -> String {
+	let deadline = Instant::now() + WAIT;
+	loop {
+		term.pump();
+		let block = term.screen().surfaces().iter().find(|b| {
+			b.mode() == SurfaceMode::Block
+				&& b
+					.title()
+					.is_some_and(|t| t.starts_with("cat ") && t.ends_with(file))
+				&& b
+					.doc()
+					.get("b")
+					.and_then(|node| node.prop("state"))
+					.is_some_and(|state| state == "done")
+		});
+		if let Some(block) = block {
+			return block.role().unwrap_or_default().to_owned();
+		}
+		assert!(
+			Instant::now() < deadline,
+			"waited for the block of `cat {file}`; the screen reads:\n{}",
+			term.screen().scrollback_text()
+		);
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// Types `text` into pane `pane` of `session`.
+fn type_into(session: &mut Session, pane: u64, text: &str) {
+	session
+		.pane_mut(pane)
+		.and_then(|p| p.term.as_mut())
+		.expect("a running pane")
+		.write(text.as_bytes());
+}
+
+/// Collects updates until one satisfies `want`.
+fn wait_update(client: &Client, what: &str, want: impl Fn(&Update) -> bool) -> Vec<Update> {
+	let deadline = Instant::now() + WAIT;
+	let mut seen = Vec::new();
+	loop {
+		seen.extend(client.updates());
+		if seen.iter().any(&want) {
+			return seen;
+		}
+		assert!(Instant::now() < deadline, "waited for {what}; got {seen:?}");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// Waits for `client` to receive the screen of pane `pane`, which another
+/// window started, and takes it with `config` (the window takes the
+/// screens of the panes it finds in the host's order).
+fn take(client: &Client, pane: u64, config: &Config) -> Terminal {
+	client.prioritize(&[], 0);
+	let deadline = Instant::now() + WAIT;
+	loop {
+		if let Some(term) = client.take_terminal(pane, config.clone()) {
+			return term;
+		}
+		assert!(Instant::now() < deadline, "the pane never reached this window");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// A pane running `program args…` in `cwd` (an empty program: the login
+/// shell of the account the daemon runs as).
+fn spawn(pane: u64, cwd: &Path, program: &str, args: &[&str]) -> Spawn {
+	Spawn {
+		pane,
+		cwd: cwd.to_string_lossy().into_owned(),
+		program: program.to_owned(),
+		args: args.iter().map(|a| (*a).to_owned()).collect(),
+		cols: 200,
+		rows: 12,
+		theme: None,
+		keep_open: false,
+		prompt: None,
+		plugin: None,
+		limits: None,
+		reopens: None,
+	}
+}
+
+/// The Aiden relay's loopback stand-in every relay test here shares: the
+/// client's relay ([`use_relay`]) and the one client it makes are the
+/// process's, so the whole run dials through one relay.
+struct SharedRelay {
+	/// Its URL (`http://127.0.0.1:PORT/`: a plain link).
+	url:  String,
+	/// Its port.
+	port: u16,
+}
+
+/// The [`SharedRelay`]: started on first use, on a thread and runtime of
+/// its own for the rest of the run, and the client told to dial through
+/// it.
+static RELAY: LazyLock<SharedRelay> = LazyLock::new(|| {
+	let (tx, rx) = flume::bounded(1);
+	aiden_thread::Builder::new("loopback-relay", aiden_thread::Qos::User)
+		.spawn(move || {
+			let runtime = tokio::runtime::Runtime::new().expect("runtime");
+			runtime.block_on(async move {
+				let relay = LoopbackRelay::start().await.expect("the relay starts");
+				let _ =
+					tx.send(SharedRelay { url: relay.url().to_string(), port: relay.addr().port() });
+				std::future::pending::<()>().await;
+			});
+		})
+		.expect("spawn");
+	let relay = rx.recv().expect("the relay starts");
+	use_relay(&relay.url, None).expect("the client dials through the relay");
+	relay
+});
+
+/// Starts the user service for `dir`'s keys and daemon on `port` (0: any)
+/// linked to the [`SharedRelay`], the service's environment having `env`
+/// too; returns once its link is up.
+fn serve_relayed(dir: &Path, port: u16, env: &[(&str, &str)]) -> Server {
+	let relay = &*RELAY;
+	let server = serve_env(dir, port, &["--relay", &relay.url], env);
+	server.logged("its relay link up", |l| l.contains("relay link up"));
+	server
+}
+
+#[test]
+fn a_host_reached_by_endpoint_id_logs_in_through_the_relay_and_hears_a_restart() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve_relayed(&dir, 0, &[]);
+	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
+	let opts = options(&dir, &dir.join("id_me"));
+
+	// The endpoint id is the host key: no trust prompt, and the pin is
+	// recorded — for the host's direct address too.
+	let (client, welcome) = connect_with(&spec, &opts).expect("logs in through the relay");
+	let hop = welcome.identity.acting();
+	assert_eq!(hop.method, Method::SshKey);
+	assert_eq!(hop.from, "relay", "the hop says the client came through the relay: {hop:?}");
+	let known = KnownHosts::at(dir.join("known_hosts"));
+	assert_eq!(known.pinned(&server.endpoint_id), Some(server.fingerprint.clone()));
+	let direct = HostSpec { host: String::from("127.0.0.1"), port: server.port, user: None };
+	let (by_address, _) = connect_with(&direct, &opts).expect("trusted through its endpoint id");
+	by_address.detach();
+	assert_eq!(known.pinned(&direct.authority()), Some(server.fingerprint.clone()));
+
+	// A pane's output arrives over the relayed connection.
+	let pane = welcome.ids + 1;
+	let script = "echo \"over $((6*7)) relayed\"; exec sleep 600";
+	let mut term = client.spawn(spawn(pane, &dir, "/bin/sh", &["-c", script]), Config::default());
+	wait_for(&mut term, "the pane's output", |t| t.contains("over 42 relayed"));
+
+	// A restart closes the connection saying so: the client reconnects
+	// knowing why rather than after its idle timeout.
+	let killed = Command::new("kill")
+		.args(["-TERM", &server.child.id().to_string()])
+		.status()
+		.expect("kill");
+	assert!(killed.success());
+	let updates = wait_update(&client, "the link noticing", |u| {
+		matches!(u, Update::Link(LinkState::Reconnecting { .. }))
+	});
+	assert!(
+		updates.iter().any(|u| matches!(u,
+			Update::Link(LinkState::Reconnecting { error, .. }) if error.contains("restarting"))),
+		"{updates:?}"
+	);
+	let port = server.port;
+	drop(server);
+	let server = serve_relayed(&dir, port, &[]);
+	// Back with the pane resumed from the output its mirror had (the same
+	// daemon runs it): no screen sent again.
+	let mut updates =
+		wait_update(&client, "the link coming back", |u| *u == Update::Link(LinkState::Connected));
+	let deadline = Instant::now() + WAIT;
+	while !client.in_sync(pane) {
+		assert!(Instant::now() < deadline, "the pane never came back in sync");
+		thread::sleep(Duration::from_millis(20));
+	}
+	updates.extend(client.updates());
+	assert!(!updates.contains(&Update::Resync { pane }), "{updates:?}");
+	assert_eq!(server.logged_in(1), 1, "one attempt was enough");
+	client.detach();
+}
+
+/// Whether this machine has an address other than loopback to reach
+/// itself by (a host on a network): what a direct path between two of its
+/// processes needs, as loopback is advertised by neither.
+fn has_network_address() -> bool {
+	let Ok(socket) = std::net::UdpSocket::bind("0.0.0.0:0") else {
+		return false;
+	};
+	// Connecting a UDP socket sends nothing: it asks the system which
+	// address it would send from.
+	socket.connect("192.0.2.1:9").is_ok()
+		&& socket
+			.local_addr()
+			.is_ok_and(|addr| !addr.ip().is_loopback() && !addr.ip().is_unspecified())
+}
+
+/// A server on every address, linked to `relay`, that offers only its own
+/// addresses: what public STUN servers and the router say depends on the
+/// network the tests run in.
+fn serve_punching(dir: &Path, relay: &SharedRelay) -> Server {
+	let server =
+		serve_at(dir, "0.0.0.0:0", &["--relay", &relay.url, "--no-stun", "--no-portmap"], &[]);
+	server.logged("its relay link up", |l| l.contains("relay link up"));
+	server
+}
+
+/// A client that knows the host only by its endpoint id signals over the
+/// v3 relay and punches straight onto a direct path at connect time,
+/// without relaying the login.
+#[test]
+fn a_host_reached_by_endpoint_id_punches_directly() {
+	if !has_network_address() {
+		eprintln!("skipped: this machine has no address but loopback");
+		return;
+	}
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let relay = &*RELAY;
+	let server = serve_punching(&dir, relay);
+	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
+	let opts = options(&dir, &dir.join("id_me"));
+	let (client, welcome) = connect_with(&spec, &opts).expect("punches directly");
+	let hop = welcome.identity.acting();
+	assert_ne!(hop.from, "relay", "punched directly without relaying the login: {hop:?}");
+	assert!(
+		!server
+			.log
+			.lock()
+			.iter()
+			.any(|l| l.contains("back on the relay")),
+		"the direct path held"
+	);
+	client.detach();
+}
+
+/// Waits until `dir`'s remembered direct addresses (`direct_addresses`,
+/// beside `known_hosts`) satisfy `done`.
+fn wait_memo(dir: &Path, what: &str, done: impl Fn(&str) -> bool) {
+	let deadline = Instant::now() + WAIT;
+	while !done(&std::fs::read_to_string(dir.join("direct_addresses")).unwrap_or_default()) {
+		assert!(Instant::now() < deadline, "the client never remembered {what}");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// The direct address a punched connection learned outlives the client
+/// that learned it: a later process (a fresh state directory with the same
+/// files) dials it first and logs in straight there, not through the relay.
+#[test]
+fn a_direct_address_one_process_learned_is_dialed_first_by_the_next() {
+	if !has_network_address() {
+		eprintln!("skipped: this machine has no address but loopback");
+		return;
+	}
+	let relay = &*RELAY;
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve_punching(&dir, relay);
+	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
+	let (client, welcome) =
+		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("punches directly");
+	assert_ne!(welcome.identity.acting().from, "relay", "punched directly on first connect");
+	wait_memo(&dir, "the direct address", |memo| memo.contains(&server.endpoint_id));
+	client.detach();
+
+	let (_later_tmp, later) = scratch();
+	for file in ["known_hosts", "direct_addresses", "id_me"] {
+		std::fs::copy(dir.join(file), later.join(file)).expect("copy");
+	}
+	let (client, welcome) =
+		connect_with(&spec, &options(&later, &later.join("id_me"))).expect("logs in");
+	let hop = welcome.identity.acting();
+	assert_ne!(hop.from, "relay", "the remembered address answered first: {hop:?}");
+	client.detach();
+}
+
+/// A remembered direct address nothing answers at any more costs the login
+/// no timeout: the relay, right behind it, logs in, and the address is
+/// forgotten.
+#[test]
+fn a_stale_direct_address_falls_back_to_the_relay_at_once_and_is_forgotten() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve_relayed(&dir, 0, &[]);
+	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
+	// TEST-NET-1: datagrams to it go nowhere.
+	let stale = "192.0.2.1:9";
+	std::fs::write(dir.join("direct_addresses"), format!("{} {stale}\n", server.endpoint_id))
+		.expect("the remembered address");
+	let start = Instant::now();
+	let (client, welcome) =
+		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in through the relay");
+	let took = start.elapsed();
+	assert_eq!(welcome.identity.acting().from, "relay");
+	assert!(took < Duration::from_secs(5), "the stale address held the login up for {took:?}");
+	wait_memo(&dir, "to forget the stale address", |memo| !memo.contains(stale));
+	client.detach();
+}
+
+/// An HTTP proxy on loopback: `CONNECT` tunnels and requests in absolute
+/// form, each connection's first request line kept.
+struct Proxy {
+	/// Its URL.
+	url:  String,
+	/// The request lines so far.
+	seen: Arc<parking_lot::Mutex<Vec<String>>>,
+}
+
+impl Proxy {
+	/// Waits until a request line starting with `what` came through.
+	fn saw(&self, what: &str) {
+		let deadline = Instant::now() + WAIT;
+		while !self.seen.lock().iter().any(|l| l.starts_with(what)) {
+			assert!(
+				Instant::now() < deadline,
+				"no {what:?} through the proxy: {:?}",
+				self.seen.lock()
+			);
+			thread::sleep(Duration::from_millis(20));
+		}
+	}
+}
+
+/// Starts a [`Proxy`].
+fn proxy() -> Proxy {
+	let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("proxy");
+	let url = format!("http://{}", listener.local_addr().expect("address"));
+	let seen = Arc::new(parking_lot::Mutex::new(Vec::new()));
+	let kept = Arc::clone(&seen);
+	aiden_thread::Builder::new("fake-proxy", aiden_thread::Qos::User)
+		.spawn(move || {
+			for client in listener.incoming().map_while(Result::ok) {
+				let kept = Arc::clone(&kept);
+				aiden_thread::Builder::new("fake-proxy-conn", aiden_thread::Qos::User)
+					.spawn(move || {
+						let _ = tunnel(client, &kept);
+					})
+					.expect("spawn");
+			}
+		})
+		.expect("spawn");
+	Proxy { url, seen }
+}
+
+/// Serves one proxy client: reads its request's head, connects where it
+/// asks, then carries bytes both ways.
+fn tunnel(
+	client: std::net::TcpStream,
+	seen: &parking_lot::Mutex<Vec<String>>,
+) -> std::io::Result<()> {
+	use std::io::Write as _;
+	let mut reader = BufReader::new(client.try_clone()?);
+	let mut head = Vec::new();
+	loop {
+		let mut line = String::new();
+		if reader.read_line(&mut line)? == 0 {
+			return Ok(());
+		}
+		if line == "\r\n" {
+			break;
+		}
+		head.push(line);
+	}
+	let request = head.first().cloned().unwrap_or_default();
+	seen.lock().push(request.trim_end().to_owned());
+	let mut parts = request.split_whitespace();
+	let (method, target) = (parts.next().unwrap_or_default(), parts.next().unwrap_or_default());
+	let mut back = client;
+	let mut upstream = if method == "CONNECT" {
+		let upstream = std::net::TcpStream::connect(target)?;
+		back.write_all(b"HTTP/1.1 200 Connection established\r\n\r\n")?;
+		upstream
+	} else {
+		let rest = target.strip_prefix("http://").unwrap_or(target);
+		let (authority, path) = rest
+			.split_once('/')
+			.map_or_else(|| (rest, String::from("/")), |(a, p)| (a, format!("/{p}")));
+		let mut upstream = std::net::TcpStream::connect(authority)?;
+		let version = parts.next().unwrap_or("HTTP/1.1");
+		write!(upstream, "{method} {path} {version}\r\n")?;
+		for line in head.iter().skip(1) {
+			upstream.write_all(line.as_bytes())?;
+		}
+		upstream.write_all(b"\r\n")?;
+		upstream
+	};
+	let mut down = upstream.try_clone()?;
+	let answers = aiden_thread::Builder::new("fake-proxy-down", aiden_thread::Qos::User)
+		.spawn(move || std::io::copy(&mut down, &mut back))
+		.expect("spawn");
+	std::io::copy(&mut reader, &mut upstream)?;
+	let _ = upstream.shutdown(std::net::Shutdown::Write);
+	let _ = answers.join();
+	Ok(())
+}
+
+#[test]
+fn a_host_behind_a_proxy_is_reached_by_endpoint_id_through_the_relay() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let relay = &*RELAY;
+	let proxy = proxy();
+	// The service has the relay only through its proxy, as on a corporate
+	// network (`HTTP_PROXY`: the loopback relay's URL is `http://`).
+	let server = serve_relayed(&dir, 0, &[("HTTP_PROXY", &proxy.url), ("NO_PROXY", "")]);
+	proxy.saw(&format!("CONNECT 127.0.0.1:{}", relay.port));
+
+	// A client on the same relay reaches the host by its endpoint id.
+	let spec: HostSpec = server.endpoint_id.parse().expect("an endpoint id");
+	let mut opts = options(&dir, &dir.join("id_me"));
+	let (client, welcome) = connect_with(&spec, &opts).expect("logs in through the relay");
+	assert_eq!(welcome.identity.acting().method, Method::SshKey);
+	client.detach();
+
+	// An endpoint id no host is linked to the relay as: the error names the
+	// relay and says so.
+	let nobody = aiden_net::NodeId::from_seed(&[0x99; 32]).to_string();
+	let spec: HostSpec = nobody.parse().expect("an endpoint id");
+	opts.timeout = Duration::from_secs(5);
+	let error = connect_with(&spec, &opts)
+		.map(|_| ())
+		.expect_err("nobody answers")
+		.to_string();
+	assert!(
+		error.contains(&format!("node {nobody} has no link to the relay"))
+			&& error.contains(&format!("through the relay {} to endpoint {nobody}", relay.url)),
+		"{error}"
+	);
+}
+
+/// The bound login is negotiated: a current client logs in to a host that
+/// offers only the challenged login (as builds before it), and a client
+/// that offers only that logs in to a current host.
+#[test]
+fn a_client_or_a_host_from_before_the_bound_login_still_logs_in() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let current = options(&dir, &dir.join("id_me"));
+	{
+		let older = serve_env(&dir, 0, &["--relay", "none"], &[("AIDEN_REMOTE_CHALLENGE_ONLY", "1")]);
+		let spec = pinned(&dir, &older, None);
+		let (client, _) = connect_with(&spec, &current).expect("logs in to an older host");
+		client.detach();
+		assert_eq!(older.logged_in(1), 1);
+	}
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let older = Options { bound: false, ..current };
+	let (client, _) = connect_with(&spec, &older).expect("an older client logs in");
+	client.detach();
+	assert_eq!(server.logged_in(1), 1);
+}
+
+/// What a shell prints for `echo "[$0] $(shopt -q login_shell && echo
+/// login)"` when it is a bash login shell (`$0` is `/bin/bash` or `-bash`).
+const BASH_LOGIN: &str = "bash] login";
+/// The line asking a shell what it is.
+const WHICH_SHELL: &str = "echo \"[$0] $(shopt -q login_shell && echo login)\"\r";
+
+#[test]
+fn two_people_on_two_connections_share_one_session_live() {
+	let (_tmp, dir) = scratch();
+	let (me, friend) = (key(&dir.join("id_me")), key(&dir.join("id_friend")));
+	authorize(&dir, &[&me, &friend]);
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let (mine, welcome) = connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("I log in");
+	let (theirs, joined) =
+		connect_with(&spec, &options(&dir, &dir.join("id_friend"))).expect("my friend logs in");
+	assert_ne!(
+		welcome.identity.acting().principal,
+		joined.identity.acting().principal,
+		"each connection is its own key's"
+	);
+	assert_eq!(server.logged_in(2), 2, "two connections");
+
+	// I start a program; my friend's window gets its screen, then its output.
+	let pane = welcome.ids + 1;
+	let mut here = mine.spawn(spawn(pane, &dir, "/bin/cat", &[]), Config::default());
+	let mut there = take(&theirs, pane, &Config::default());
+	there.write(b"typed on the other machine\r");
+	wait_for(&mut here, "my friend's input", |t| t.contains("typed on the other machine"));
+	wait_for(&mut there, "its echo on their side", |t| t.contains("typed on the other machine"));
+	here.write(b"and mine\r");
+	wait_for(&mut there, "my input on their side", |t| t.contains("and mine"));
+
+	mine.kill(pane);
+	mine.detach();
+	theirs.detach();
+}
+
+/// A phone asking for every window, through the network service, is
+/// welcomed with every window's sessions together, and its edit of one
+/// window's session reaches that window's structure alone.
+#[test]
+fn a_phone_sees_every_windows_sessions_through_the_service_and_edits_them_in_place() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let window = |key: &str| Options { window: key.to_owned(), ..options(&dir, &dir.join("id_me")) };
+	let names = |layout: Option<String>| session_names(layout.as_deref());
+	let (first, _) = connect_with(&spec, &window("")).expect("window 1 logs in");
+	let (second, _) = connect_with(&spec, &window("2")).expect("window 2 logs in");
+	first
+		.swap_layout(0, one_session(1, "one").to_string())
+		.expect("window 1's goes in");
+	second
+		.swap_layout(0, one_session(2, "two").to_string())
+		.expect("window 2's goes in");
+
+	let (phone, welcome) =
+		connect_with(&spec, &Options { every: true, ..window("") }).expect("the phone logs in");
+	assert!(phone.shows_every());
+	assert_eq!(names(welcome.layout), ["one", "two"]);
+
+	let all = phone.inspect().expect("the phone inspects");
+	let mut edited: serde_json::Value =
+		serde_json::from_str(all.layout.as_deref().expect("a structure")).expect("reads");
+	edited["spaces"][1]["name"] = serde_json::json!("renamed");
+	let swapped = phone
+		.swap_layout(all.revision, edited.to_string())
+		.expect("answered");
+	assert!(swapped.is_some(), "the phone's edit goes in");
+	assert_eq!(names(second.inspect().expect("window 2 inspects").layout), ["renamed"]);
+	assert_eq!(names(first.inspect().expect("window 1 inspects").layout), ["one"]);
+
+	phone.detach();
+	first.detach();
+	second.detach();
+}
+
+#[test]
+fn a_windows_splits_run_the_accounts_login_shell_over_its_one_connection() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let (client, welcome) =
+		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in");
+
+	// A window attached to the host shows its (fresh) session; a split
+	// there adds a second shell.
+	let mut session = Session::new(Settings::default(), dir.clone(), true);
+	let host = session
+		.attach_client(&spec.to_string(), client, welcome)
+		.expect("the host attaches");
+	session.set_wake(aiden_thread::Wake::Noop);
+	session.split(Axis::Row);
+	let panes = session.tab().map_or_default(Tab::visible);
+	assert_eq!(panes.len(), 2, "two splits");
+	assert!(panes.iter().all(|&p| host_of(p) == host), "both on the host: {panes:?}");
+
+	// Each runs the account's login shell (the service's `SHELL`), not the
+	// shell this window would run here.
+	for &pane in &panes {
+		type_into(&mut session, pane, WHICH_SHELL);
+		wait_pane(&mut session, pane, "the account's login shell", |t| t.contains(BASH_LOGIN));
+	}
+
+	// Go to directory and Insert path browse the host's files from a pane
+	// there, through the same link.
+	std::fs::create_dir_all(dir.join("tree/sub")).expect("mkdir");
+	std::fs::write(dir.join("tree/sub/deep.txt"), "").expect("write");
+	let source = session.source_of(panes[1]);
+	assert!(matches!(source, Source::Remote(_)), "a remote pane browses its host");
+	let finish = |mut listing: Listing| {
+		let deadline = Instant::now() + WAIT;
+		let mut entries = Vec::new();
+		loop {
+			let (more, done) = listing.drain();
+			entries.extend(more.into_iter().map(|e| e.rel));
+			if done {
+				return (entries, listing.root(), listing.error());
+			}
+			assert!(Instant::now() < deadline, "the listing never finished");
+			thread::sleep(Duration::from_millis(10));
+		}
+	};
+	let (walked, _, error) =
+		finish(source.walk(&dir.join("tree"), false, aiden_thread::Wake::Noop));
+	assert_eq!(error, None);
+	assert!(walked.contains(&String::from("sub/deep.txt")), "{walked:?}");
+	let (_, home, error) = finish(source.children(&source.home(), true, false));
+	assert_eq!(error, None);
+	assert!(home.is_some_and(|h| h.is_absolute()), "the host resolves its user's home");
+
+	assert_eq!(server.logged_in(1), 1, "every split rides the window's one connection");
+
+	for &pane in &panes {
+		type_into(&mut session, pane, "exit\r");
+	}
+	for &pane in &panes {
+		let deadline = Instant::now() + WAIT;
+		while session.pane(pane).is_some_and(|p| p.exited.is_none()) {
+			assert!(Instant::now() < deadline, "the shell never exited");
+			let _ = session.poll();
+			thread::sleep(Duration::from_millis(20));
+		}
+	}
+}
+
+#[test]
+fn a_remote_shell_starting_as_its_window_attaches_gets_the_windows_lens_and_completion_variables() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	// The host's own settings have both off: the shell's environment comes
+	// from the window that starts it, whose settings have both on.
+	std::fs::create_dir_all(dir.join("server")).expect("config directory");
+	std::fs::write(
+		dir.join("server/settings.json"),
+		r#"{"command_lenses": false, "native_completion": false}"#,
+	)
+	.expect("settings");
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let (client, welcome) =
+		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in");
+
+	// The window's first shell starts as soon as its wake is set.
+	let mut session = Session::new(Settings::default(), dir, true);
+	session
+		.attach_client(&spec.to_string(), client, welcome)
+		.expect("the host attaches");
+	session.set_wake(aiden_thread::Wake::Noop);
+	let pane = session.tab().map_or_default(Tab::visible)[0];
+	#[allow(
+		clippy::literal_string_with_formatting_args,
+		reason = "shell parameter expansions, not format arguments"
+	)]
+	let print = "printf 'vars[%s %s]\\n' \"${AIDEN_LENSES:-off}\" \"${AIDEN_COMPLETE:-off}\"\r";
+	type_into(&mut session, pane, print);
+	wait_pane(&mut session, pane, "the shell's variables", |t| t.contains("vars[1 1]"));
+
+	type_into(&mut session, pane, "exit\r");
+	let deadline = Instant::now() + WAIT;
+	while session.pane(pane).is_some_and(|p| p.exited.is_none()) {
+		assert!(Instant::now() < deadline, "the shell never exited");
+		let _ = session.poll();
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// A program that shows each file named on a line it reads the way a shell
+/// with Aiden's integration shows a `cat`: `OSC 133;C` with the command
+/// line, the file, `OSC 133;D`.
+const CAT_LOOP: &str = r#"while read f; do printf '\033]133;C;cmdline=cat\\ %s\007' "$f"; cat "$f"; printf '\033]133;D;0\007'; done"#;
+
+#[test]
+fn commands_are_lensed_in_a_pane_a_window_took_from_the_host_as_in_one_it_started() {
+	let (_tmp, dir) = scratch();
+	let (me, friend) = (key(&dir.join("id_me")), key(&dir.join("id_friend")));
+	authorize(&dir, &[&me, &friend]);
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	for name in ["a.rs", "b.rs"] {
+		std::fs::write(dir.join(name), "fn main() {\n\tprintln!(\"hi\");\n}\n").expect("source");
+	}
+	// Both windows have command lenses on and make their screens as Aiden does.
+	let env = SurfaceEnv { enabled: true, lenses: true, ..SurfaceEnv::default() };
+	let config = profile::config(
+		Theme::default(),
+		profile::SCROLLBACK_LINES,
+		Arc::new(aiden_lens::Registry::default()),
+	);
+	let (mine, welcome) = connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("I log in");
+	mine.surfaces(env);
+
+	// A window lenses what its own pane shows.
+	let pane = welcome.ids + 1;
+	let mut here = mine.spawn(spawn(pane, &dir, "/bin/sh", &["-c", CAT_LOOP]), config.clone());
+	here.write(format!("{}\n", dir.join("a.rs").display()).as_bytes());
+	assert_eq!(wait_block(&mut here, "a.rs"), "lens.view.file");
+
+	// A window lenses what a pane it took from the host shows too: the screen
+	// the host sent holds the first command's block, and the next one is
+	// diverted.
+	let (theirs, _) =
+		connect_with(&spec, &options(&dir, &dir.join("id_friend"))).expect("my friend logs in");
+	theirs.surfaces(env);
+	let mut there = take(&theirs, pane, &config);
+	assert!(
+		there
+			.screen()
+			.surfaces()
+			.iter()
+			.any(|b| b.mode() == SurfaceMode::Block),
+		"the snapshot carries the first block"
+	);
+	there.write(format!("{}\n", dir.join("b.rs").display()).as_bytes());
+	assert_eq!(wait_block(&mut there, "b.rs"), "lens.view.file");
+
+	mine.kill(pane);
+	mine.detach();
+	theirs.detach();
+}
+
+/// A service whose account's home is `dir/home` (made here), for a window's
+/// fresh session there to start in.
+fn serve_home(dir: &Path) -> (Server, PathBuf) {
+	let home = dir.join("home");
+	std::fs::create_dir_all(&home).expect("home");
+	let server =
+		serve_env(dir, 0, &["--relay", "none"], &[("HOME", home.to_str().expect("a UTF-8 path"))]);
+	(server, home)
+}
+
+/// A headless window, laid out.
+fn window(dir: &Path) -> Aiden {
+	let mut app = Aiden::new(Session::new(Settings::default(), dir.to_path_buf(), true));
+	app.ui.set_viewport(1280.0, 800.0, 1.0);
+	app
+}
+
+/// Logs `app` in to `server` with `dir`'s `id_me` and attaches the host,
+/// whose fresh session the window shows; returns the host.
+fn attach(app: &mut Aiden, dir: &Path, server: &Server) -> HostId {
+	let spec = pinned(dir, server, None);
+	let (client, welcome) = connect_with(&spec, &options(dir, &dir.join("id_me"))).expect("logs in");
+	let host = app
+		.session
+		.attach_client(&spec.to_string(), client, welcome)
+		.expect("the host attaches");
+	app.session.set_wake(aiden_thread::Wake::Noop);
+	app.render();
+	assert_eq!(app.session.current_host(), host, "the window shows the host");
+	// The host's shell gets its terminal once its first screen came, which
+	// a busy machine delivers a poll or more after attaching.
+	view_until(app, "the host's shell running", |app| {
+		let pane = app.session.focus_id()?;
+		app.session.pane(pane)?.term.as_ref().map(|_| ())
+	});
+	host
+}
+
+/// Runs `line` in pane `pane`'s shell on the host, then has the shell report
+/// where it is (OSC 7) as Aiden's shell integration does at every prompt:
+/// the served account's login shell need not load the integration (macOS's
+/// `/bin/bash` 3.2 in POSIX login mode never reads `ENV`).
+fn run_and_report_dir(app: &mut Aiden, pane: u64, line: &str) {
+	type_into(
+		&mut app.session,
+		pane,
+		&format!("{line}; printf '\\033]7;file://%s\\007' \"$PWD\"\r"),
+	);
+}
+
+/// Polls and renders `app` until `probe` finds something.
+fn view_until<T>(app: &mut Aiden, what: &str, mut probe: impl FnMut(&mut Aiden) -> Option<T>) -> T {
+	let deadline = Instant::now() + WAIT;
+	loop {
+		app.poll();
+		app.render();
+		if let Some(found) = probe(app) {
+			return found;
+		}
+		if Instant::now() >= deadline {
+			let toasts: Vec<String> = app
+				.ui
+				.query_all(".toast")
+				.unwrap_or_default()
+				.into_iter()
+				.map(|n| app.ui.text_content(n))
+				.collect();
+			panic!("waited for {what}; notebooks: {}; toasts: {toasts:?}", view::notebook::state(app));
+		}
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+#[test]
+fn a_pasted_image_reaches_a_program_there_that_reads_no_pastes_as_a_file_on_the_host() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let (server, _home) = serve_home(&dir);
+	let mut app = window(&dir);
+	attach(&mut app, &dir, &server);
+	let pane = app.session.focus_id().expect("the host's shell");
+	// Bracketed pastes but no paste events, as Claude Code or omp behind
+	// tmux: such a program reads the clipboard itself, the host's. The
+	// shell's own prompt turns bracketed paste on too (bash 5.1+, zsh) and
+	// off to run the line, so the wait is for what the program prints once
+	// it turned it on: a paste the host takes before that is not bracketed.
+	let got = dir.join("got");
+	type_into(
+		&mut app.session,
+		pane,
+		&format!(
+			"stty raw -echo; printf '\\033[?2004hready %s' $((6*7)); exec cat > '{}'\r",
+			got.display()
+		),
+	);
+	view_until(&mut app, "the program's bracketed paste", |app| {
+		let screen = app.session.pane(pane)?.term.as_ref()?.screen();
+		let printed = screen.scrollback_text().contains("ready 42");
+		(printed && screen.bracketed_paste()).then_some(())
+	});
+	view::stage::focus_grid(&mut app);
+	let pixels: Arc<[Rgba8]> = Arc::from(vec![Rgba8::new(255, 0, 0, 255); 4]);
+	let image = Image {
+		width:    2,
+		height:   2,
+		scale:    2.0,
+		pixels:   Arc::clone(&pixels),
+		template: false,
+	};
+	let data = ClipboardData { image: Some(image), ..ClipboardData::default() };
+	assert!(Doc::paste(&mut app, &data), "the pane takes the paste");
+
+	let typed = view_until(&mut app, "the paste", |_| {
+		let text = String::from_utf8(std::fs::read(&got).ok()?).ok()?;
+		let start = text.find("\x1b[200~")? + "\x1b[200~".len();
+		let end = text.find("\x1b[201~")?;
+		Some(text[start..end].to_owned())
+	});
+	let path = typed
+		.strip_suffix(' ')
+		.unwrap_or_else(|| panic!("a path and a space, as a drop types: {typed:?}"));
+	let bytes = std::fs::read(path).expect("the saved image");
+	let saved =
+		aiden_image::decode(aiden_image::Format::Png, &bytes, aiden_image::Limits::NONE)
+			.expect("a PNG");
+	assert_eq!((saved.width, saved.height), (2, 2));
+	assert_eq!(saved.pixels.as_slice(), pixels.as_ref());
+	assert_eq!(
+		aiden_image::info(&bytes)
+			.expect("PNG metadata")
+			.density
+			.map(f32::round),
+		Some(144.0)
+	);
+}
+
+#[test]
+fn a_files_pane_open_before_a_host_attaches_lists_its_folder_once_the_shell_there_reports_one() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let (server, home) = serve_home(&dir);
+	std::fs::write(home.join("notes.txt"), "").expect("write");
+
+	// The pane is open before the host attaches; the host's fresh session
+	// starts at its `~`, a folder only once its shell says where it is (the
+	// shell's own `HOME` is the account's, not the service's: it goes to
+	// the folder by name).
+	let mut app = window(&dir);
+	view::files::set_open(&mut app, true);
+	app.render();
+	let host = attach(&mut app, &dir, &server);
+	let pane = app.session.focus_id().expect("the host's shell");
+	run_and_report_dir(&mut app, pane, &format!("cd '{}'", home.display()));
+	let names = view_until(&mut app, "the host's folder in the Files pane", |app| {
+		let root = app
+			.session
+			.files
+			.root()
+			.filter(|r| r.key.host == host && r.key.path == home && r.loaded())?;
+		let tree = &root.tree;
+		Some(
+			tree
+				.kids(tree.root())
+				.iter()
+				.map(|&k| tree.name_str(k).into_owned())
+				.collect::<Vec<_>>(),
+		)
+	});
+	assert!(names.iter().any(|n| n == "notes.txt"), "the host's folder: {names:?}");
+	assert!(view::files::shows(&app), "the pane shows");
+}
+
+#[test]
+fn a_git_block_opened_in_a_remote_window_reads_the_hosts_repository_through_its_daemon() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let (server, home) = serve_home(&dir);
+	let repo = home.join("repo");
+	std::fs::create_dir_all(&repo).expect("mkdir");
+	for args in [&["init", "-q"][..], &[
+		"-c",
+		"user.name=t",
+		"-c",
+		"user.email=t@t",
+		"commit",
+		"-q",
+		"--allow-empty",
+		"-m",
+		"first",
+	]] {
+		let status = Command::new("git")
+			.args(args)
+			.current_dir(&repo)
+			.status()
+			.expect("git runs");
+		assert!(status.success(), "git {args:?}");
+	}
+
+	let mut app = window(&dir);
+	let host = attach(&mut app, &dir, &server);
+	let pane = app.session.focus_id().expect("the host's shell");
+	run_and_report_dir(&mut app, pane, &format!("cd '{}'", repo.display()));
+	view_until(&mut app, "the shell in the repository", |app| {
+		app.session
+			.pane(pane)
+			.filter(|p| p.dir.path == repo)
+			.map(|_| ())
+	});
+
+	// New git block, as the palette and its shortcut run it.
+	view::git::open(&mut app);
+	let block = app.session.focus_id().expect("the git block");
+	assert!(app.session.pane(block).and_then(|p| p.git()).is_some(), "a git block has focus");
+	assert_eq!(host_of(block), host, "the block is the host's");
+	let commits = view_until(&mut app, "the host's history in the block", |app| {
+		let root = view::git::root(app, block)?;
+		let repo = view::git::repo(app, block)?;
+		Some((root, repo.snap.commits.len())).filter(|(_, n)| *n > 0)
+	});
+	assert_eq!(commits.0.host, host);
+	assert_eq!(commits.0.root, repo, "its worktree root there");
+	assert_eq!(commits.1, 1, "one commit");
+	assert!(app.session.repos.linked(host), "read through the host's daemon");
+}
+
+#[test]
+fn a_task_manager_block_in_a_remote_window_lists_and_signals_the_hosts_processes() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let (server, _home) = serve_home(&dir);
+
+	let mut app = window(&dir);
+	let host = attach(&mut app, &dir, &server);
+	view::procs::open(&mut app);
+	let block = app.session.focus_id().expect("the task-manager block");
+	assert_eq!(host_of(block), host, "the block is the host's");
+	view_until(&mut app, "the host's processes in the block", |app| {
+		let state = view::procs::state(app);
+		(state["blocks"][0]["sampled"] == true && state["blocks"][0]["rows"].as_u64() > Some(0))
+			.then_some(())
+	});
+	// The host's daemon sampled them: this machine's sampler never ran.
+	assert!(app.procs.latest_snapshot(hosts::LOCAL).is_none(), "sampled here");
+
+	// Quit goes to the host, which ends the process there.
+	let mut sleeper = Command::new("sleep")
+		.arg("60")
+		.spawn()
+		.expect("sleep starts");
+	// Named as the host sampled it, birth and all: a bare id is refused.
+	let pid = sleeper.id();
+	let target = view_until(&mut app, "the host sampling the process", |app| {
+		app.procs.latest_snapshot(host).and_then(|s| {
+			s.procs
+				.iter()
+				.find(|p| p.pid == pid)
+				.map(view::procs::Target::of)
+		})
+	});
+	view::procs::signal(&mut app, host, vec![target], aiden_os::process::Signal::Terminate);
+	view_until(&mut app, "the host ending the process", |_| {
+		sleeper.try_wait().expect("waits").map(|_| ())
+	});
+}
+
+/// `aiden remote install --prefix ROOT --state-dir STATE --allow USER`: the
+/// state directory as installed under the prefix, and the host key's
+/// fingerprint install printed.
+fn install(root: &Path, state: &Path, allow: &str) -> (PathBuf, String) {
+	let out = Command::new(checkout::aiden())
+		.args(["remote", "install", "--prefix"])
+		.arg(root)
+		.arg("--state-dir")
+		.arg(state)
+		.args(["--allow", allow])
+		.stdin(Stdio::null())
+		.output()
+		.expect("install runs");
+	let stdout = String::from_utf8_lossy(&out.stdout);
+	assert!(out.status.success(), "{stdout}{}", String::from_utf8_lossy(&out.stderr));
+	let fingerprint = stdout
+		.lines()
+		.find_map(|l| l.strip_prefix("host key "))
+		.and_then(|l| l.split_whitespace().next())
+		.unwrap_or_else(|| panic!("install names the host key: {stdout}"))
+		.to_owned();
+	(root.join(state.strip_prefix("/").expect("absolute")), fingerprint)
+}
+
+#[test]
+fn a_host_whose_udp_never_answers_is_unreachable_naming_the_way_tried_and_the_wait() {
+	let (_tmp, dir) = scratch();
+	key(&dir.join("id_me"));
+	// A socket that swallows every packet, like a network that drops UDP.
+	let silent = std::net::UdpSocket::bind("127.0.0.1:0").expect("bind");
+	let addr = silent.local_addr().expect("addr");
+	let spec = HostSpec { host: String::from("127.0.0.1"), port: addr.port(), user: None };
+	let opts = Options { timeout: Duration::from_millis(60), ..options(&dir, &dir.join("id_me")) };
+	match connect_with(&spec, &opts) {
+		Err(ConnectError::Unreachable(Unreachable { ways, timeout: Some(waited), .. })) => {
+			assert_eq!((ways, waited), (vec![Way::Udp(addr)], opts.timeout));
+		},
+		other => panic!("a silent host got {other:?}"),
+	}
+	drop(silent);
+}
+
+#[test]
+fn a_host_saved_where_nothing_answers_logs_in_by_another_way_pinned_to_its_key() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let server = serve(&dir, 0);
+	// Saved where a socket swallows every packet, like an address whose
+	// network went away; the host's key is pinned there and, by the next
+	// line, at its real port too.
+	let silent = std::net::UdpSocket::bind("127.0.0.1:0").expect("bind");
+	let port = silent.local_addr().expect("addr").port();
+	let spec = HostSpec { host: String::from("127.0.0.1"), port, user: None };
+	KnownHosts::at(dir.join("known_hosts"))
+		.trust(&spec.authority(), &server.fingerprint)
+		.expect("pin");
+	pinned(&dir, &server, None);
+	let (client, welcome) =
+		connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in the other way");
+	assert_eq!(welcome.identity.acting().method, Method::SshKey);
+	assert_eq!(server.logged_in(1), 1, "one login, over the way that answered");
+	client.detach();
+	drop(silent);
+}
+
+#[test]
+fn the_devices_own_key_logs_in_without_an_agent_or_key_files() {
+	let (_tmp, dir) = scratch();
+	// Whatever the agent and `~/.ssh` hold, the host authorizes only the
+	// device key: the login below proves it is offered and signs.
+	let device = key(&dir.join("id_device"));
+	aiden::device::import(&aiden_secrets::secrets(), &dir.join("id_device"))
+		.expect("the device key");
+	std::fs::remove_file(dir.join("id_device")).expect("no key file left");
+	authorize(&dir, &[&device]);
+	let server = serve(&dir, 0);
+	let spec = pinned(&dir, &server, None);
+	let opts = Options { auth: Auth::Auto, ..options(&dir, &dir.join("none")) };
+	let (client, welcome) = connect_with(&spec, &opts).expect("the device key logs in");
+	let hop = welcome.identity.acting();
+	assert_eq!(hop.method, Method::SshKey);
+	let fingerprint = device.public().fingerprint();
+	assert!(hop.principal.starts_with(&fingerprint), "the device key is the identity: {hop:?}");
+	client.detach();
+}
+
+/// The system service as root, for real (ignored by default: it needs
+/// root), where Aiden keeps `utmpx` records.
+#[cfg(any(target_os = "macos", all(target_os = "linux", target_env = "gnu")))]
+mod system {
+	use std::os::unix::fs::{OpenOptionsExt as _, chown};
+
+	use aiden_os::user::Account;
+
+	use super::*;
+
+	/// Undoes what the test changed outside its temporary directory, last
+	/// change first.
+	#[derive(Default)]
+	struct Undo {
+		/// The steps, in the order the changes were made.
+		steps: Vec<Box<dyn FnOnce()>>,
+	}
+
+	impl Undo {
+		/// Runs `undo` when dropped.
+		fn push(&mut self, undo: impl FnOnce() + 'static) {
+			self.steps.push(Box::new(undo));
+		}
+	}
+
+	impl Drop for Undo {
+		fn drop(&mut self) {
+			while let Some(undo) = self.steps.pop() {
+				undo();
+			}
+		}
+	}
+
+	/// A NUL-padded `utmpx` field as text.
+	fn field(chars: &[libc::c_char]) -> String {
+		let bytes: Vec<u8> = chars
+			.iter()
+			.map(|c| c.to_ne_bytes()[0])
+			.take_while(|&b| b != 0)
+			.collect();
+		String::from_utf8_lossy(&bytes).into_owned()
+	}
+
+	/// A `utmpx` record of a Aiden login.
+	#[derive(Clone, Debug, PartialEq, Eq)]
+	struct Record {
+		/// `aiden/<pid>`.
+		line: String,
+		/// `USER_PROCESS` while logged in, `DEAD_PROCESS` after.
+		kind: libc::c_short,
+		/// Who (empty once dead).
+		user: String,
+		/// The login helper.
+		pid:  libc::pid_t,
+	}
+
+	/// Every `utmpx` record on a `aiden/…` line.
+	fn aiden_records() -> Vec<Record> {
+		let mut out = Vec::new();
+		// SAFETY: the utmpx calls are paired; each record is copied out
+		// before the next call.
+		unsafe {
+			libc::setutxent();
+			loop {
+				let entry = libc::getutxent();
+				if entry.is_null() {
+					break;
+				}
+				let entry = &*entry;
+				let line = field(&entry.ut_line);
+				if line.starts_with("aiden/") {
+					out.push(Record {
+						line,
+						kind: entry.ut_type,
+						user: field(&entry.ut_user),
+						pid: entry.ut_pid,
+					});
+				}
+			}
+			libc::endutxent();
+		}
+		out
+	}
+
+	/// Adds `line` to `account`'s own `~/.ssh/authorized_keys` (which is
+	/// what the system service reads), creating what is missing as theirs;
+	/// `undo` puts everything back.
+	fn authorize_for_real(account: &Account, line: &str, undo: &mut Undo) {
+		let ssh = account.home.join(".ssh");
+		if !ssh.exists() {
+			std::fs::create_dir(&ssh).expect("mkdir ~/.ssh");
+			std::fs::set_permissions(&ssh, std::fs::Permissions::from_mode(0o700)).expect("chmod");
+			chown(&ssh, Some(account.uid), Some(account.gid)).expect("chown ~/.ssh");
+			let dir = ssh.clone();
+			undo.push(move || {
+				let _ = std::fs::remove_dir(&dir);
+			});
+		}
+		let path = ssh.join("authorized_keys");
+		if let Ok(before) = std::fs::read(&path) {
+			let mut text = before.clone();
+			if !text.is_empty() && !text.ends_with(b"\n") {
+				text.push(b'\n');
+			}
+			text.extend_from_slice(line.as_bytes());
+			std::fs::write(&path, text).expect("add the key");
+			undo.push(move || {
+				let _ = std::fs::write(&path, before);
+			});
+		} else {
+			use std::io::Write as _;
+			std::fs::OpenOptions::new()
+				.write(true)
+				.create_new(true)
+				.mode(0o600)
+				.open(&path)
+				.and_then(|mut f| f.write_all(line.as_bytes()))
+				.expect("authorized_keys");
+			chown(&path, Some(account.uid), Some(account.gid)).expect("chown authorized_keys");
+			undo.push(move || {
+				let _ = std::fs::remove_file(&path);
+			});
+		}
+	}
+
+	/// Puts `from` at `to` unless something is there; `undo` removes it.
+	fn place(from: &Path, to: &Path, undo: &mut Undo) {
+		if to.exists() {
+			return;
+		}
+		std::fs::copy(from, to).unwrap_or_else(|e| panic!("{}: {e}", to.display()));
+		let to = to.to_path_buf();
+		undo.push(move || {
+			let _ = std::fs::remove_file(&to);
+		});
+	}
+
+	/// Waits until `records` (read afresh each time) satisfy `done`.
+	fn wait_records(what: &str, done: impl Fn(&[Record]) -> bool) -> Vec<Record> {
+		let deadline = Instant::now() + WAIT;
+		loop {
+			let records = aiden_records();
+			if done(&records) {
+				return records;
+			}
+			assert!(Instant::now() < deadline, "waited for {what}; utmpx has {records:?}");
+			thread::sleep(Duration::from_millis(50));
+		}
+	}
+
+	/// `aiden remote install --allow USER` into a temporary prefix and state
+	/// directory, `aiden remote serve` in system mode on loopback with that
+	/// state directory (its policy and host key), and a login with a
+	/// throwaway key as the user who ran sudo: the
+	/// login shows in `utmpx` while it lasts and is marked dead after, the
+	/// user's daemon runs as the user, and a pane with no program runs the
+	/// account's login shell.
+	///
+	/// It changes the machine for its duration, and puts everything back:
+	/// the key goes into the user's own `~/.ssh/authorized_keys` (the
+	/// system service reads only that) and the installed PAM profile into
+	/// `/etc/pam.d/aiden` when it is missing. It attaches to the user's
+	/// session daemon, starting it if it
+	/// is not running (a running one keeps its sessions; the test's panes
+	/// are killed at the end).
+	#[test]
+	#[ignore = "needs root: sudo -E cargo test -p aiden --test it remote:: -- --ignored"]
+	fn the_system_service_logs_the_sudo_user_in_for_real() {
+		if !aiden_os::user::is_root() {
+			eprintln!(
+				"skipped: the system service needs root; run `sudo -E cargo test -p aiden --test \
+				 remote -- --ignored`"
+			);
+			return;
+		}
+		let Some(user) = std::env::var("SUDO_USER")
+			.ok()
+			.filter(|u| !u.is_empty() && u != "root")
+		else {
+			eprintln!(
+				"skipped: run through sudo as a regular user (SUDO_USER names whom the test logs in)"
+			);
+			return;
+		};
+		let account = Account::lookup(&user).expect("the user has a password database entry");
+		let aiden = checkout::aiden();
+		// Under /tmp (root's, sticky), not the invoking user's TMPDIR: the
+		// system service takes its policy and host key only from where root
+		// alone can change them.
+		let tmp = tempfile::tempdir_in("/tmp").expect("tmp");
+		let dir = tmp.path().canonicalize().expect("real path");
+		let mut undo = Undo::default();
+
+		// Install into a prefix: the PAM profile, the state directory with
+		// the policy letting the user's own keys in, and the host key.
+		let (state, _) = install(&dir.join("root"), &dir.join("state"), &user);
+		let profile = dir.join("root/etc/pam.d/aiden");
+		assert!(state.join("access.toml").is_file() && profile.is_file(), "policy and PAM profile");
+		place(&profile, Path::new("/etc/pam.d/aiden"), &mut undo);
+
+		// A throwaway key in the user's authorized_keys.
+		let me = key(&dir.join("id_me"));
+		let line = format!("{} aiden-system-test\n", me.public().to_openssh());
+		authorize_for_real(&account, &line, &mut undo);
+
+		let server = launch(
+			Command::new(aiden)
+				.args(["remote", "serve", "--listen", "127.0.0.1:0", "--relay", "none", "--state-dir"])
+				.arg(&state),
+		);
+		let spec = pinned(&dir, &server, Some(user.as_str()));
+		let before = aiden_records();
+		let (client, welcome) =
+			connect_with(&spec, &options(&dir, &dir.join("id_me"))).expect("logs in as the user");
+		let hop = welcome.identity.acting();
+		assert_eq!((hop.method, hop.user.as_str()), (Method::SshKey, user.as_str()));
+
+		// `who` lists the login: a USER_PROCESS record on `aiden/<helper pid>`.
+		let records = wait_records("the login's record", |records| {
+			records
+				.iter()
+				.any(|r| r.kind == libc::USER_PROCESS && r.user == user && !before.contains(r))
+		});
+		let login = records
+			.into_iter()
+			.find(|r| r.kind == libc::USER_PROCESS && r.user == user && !before.contains(r))
+			.expect("the login's record");
+		assert_eq!(login.line, format!("aiden/{}", login.pid), "the line names the login helper");
+
+		// The daemon (so every pane) runs as the user, and a pane with no
+		// program is the account's login shell.
+		let home = Path::new("~");
+		let (probe, shell) = (welcome.ids + 1, welcome.ids + 2);
+		let whose = spawn(probe, home, "/bin/sh", &["-c", "echo \"uid=$(id -u)\""]);
+		let mut ids = client.spawn(whose, Config::default());
+		wait_for(&mut ids, "the pane's uid", |t| t.contains(&format!("uid={}", account.uid)));
+		let mut sh = client.spawn(spawn(shell, home, "", &[]), Config::default());
+		sh.write(b"echo \"[$0]\"\r");
+		let name = account
+			.shell
+			.as_deref()
+			.and_then(Path::file_name)
+			.expect("a shell")
+			.to_string_lossy()
+			.into_owned();
+		wait_for(&mut sh, "the account's login shell", |t| t.contains(&format!("{name}]")));
+
+		// Leaving ends the login: its record is marked dead.
+		client.kill(probe);
+		client.kill(shell);
+		client.detach();
+		wait_records("the login's record marked dead", |records| {
+			records
+				.iter()
+				.filter(|r| r.line == login.line)
+				.all(|r| r.kind == libc::DEAD_PROCESS)
+				&& records.iter().any(|r| r.line == login.line)
+		});
+		drop(server);
+	}
+}
+
+/// The host half of the served account's `kata` plugin: a widget counting
+/// held runs, kept on the host alone, that the `kata-hold` command line
+/// makes the host's worker hold one more of a moment later, from a timer
+/// (no `cx` reaches a window there).
+const KATA: &str = r#"local aiden = require("aiden")
+local held = 0
+aiden.chrome.widget("held", {
+	name = "Held runs",
+	description = "Runs waiting for you",
+	render = function()
+		return { text = held .. " held", tone = if held > 0 then "accent" else "muted" }
+	end,
+})
+aiden.on("command_started", function(ev)
+	if ev.line == "kata-hold" then
+		aiden.timer(50, function()
+			held += 1
+			aiden.chrome.refresh()
+		end)
+	end
+end)
+"#;
+
+#[test]
+fn a_host_halfs_widget_shows_in_a_remote_windows_bar_and_follows_the_host() {
+	let (_tmp, dir) = scratch();
+	let me = key(&dir.join("id_me"));
+	authorize(&dir, &[&me]);
+	let plugin = dir.join("server/plugins/kata");
+	std::fs::create_dir_all(&plugin).expect("the plugin's directory");
+	let manifest =
+		"schema = 1\nid = \"kata\"\nname = \"Kata\"\nversion = \"1\"\nhost = \"host.luau\"\n";
+	std::fs::write(plugin.join("plugin.toml"), manifest).expect("a manifest");
+	std::fs::write(plugin.join("host.luau"), KATA).expect("a host entry");
+	let (server, _home) = serve_home(&dir);
+
+	let settings =
+		Settings { widgets: vec![aiden::widgets::Placed::new("kata/held")], ..Settings::default() };
+	let mut app = Aiden::new(Session::new(settings, dir.clone(), true));
+	app.ui.set_viewport(1280.0, 800.0, 1.0);
+	let host = attach(&mut app, &dir, &server);
+	assert_ne!(host, hosts::LOCAL, "a remote window");
+	let bar = |app: &Aiden| {
+		let widget = app
+			.ui
+			.query_all("#widgetbar .wg[data-widget='kata/held']")
+			.expect("a selector");
+		widget.first().map(|&w| app.ui.text_content(w))
+	};
+	view_until(&mut app, "the host's widget in the bar", |app| {
+		bar(app).filter(|text| text.contains("0 held"))
+	});
+	let decl = aiden::plugins::widgets(&app)
+		.into_iter()
+		.find(|d| d.plugin == "kata" && d.id == "held")
+		.expect("offered to the bar's editor");
+	assert_eq!((decl.plugin_name.as_str(), decl.name.as_str()), ("Kata", "Held runs"));
+
+	let pane = app.session.focus_id().expect("the host's shell");
+	type_into(&mut app.session, pane, "printf '\\033]133;C;cmdline=kata-hold\\007'\r");
+	view_until(&mut app, "the widget after the host held a run", |app| {
+		bar(app).filter(|text| text.contains("1 held"))
+	});
+	let view = aiden::plugins::widget(&app, "kata", "held", None).expect("a view");
+	assert_eq!(view.tone.as_deref(), Some("accent"));
+}

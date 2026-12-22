@@ -1,0 +1,9 @@
+Sep 29 23:58:01 web1 CRON[4411]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Sep 29 23:59:12 web1 sshd[4420]: Accepted publickey for can from 10.0.0.5 port 51234 ssh2: ED25519 SHA256:q2x9
+Sep 29 23:59:12 web1 sshd[4420]: pam_unix(sshd:session): session opened for user can(uid=1000) by (uid=0)
+[0;1;38;5;185mSep 30 00:00:03 web1 kernel: TCP: request_sock_TCP: Possible SYN flooding on port 443. Sending cookies.[0m
+-- Boot 3f1c2a9d8e7b4c6a9f0e1d2c3b4a5968 --
+Sep 30 00:04:41 web1 kernel: Linux version 6.8.0-45-generic (buildd@lcy02-amd64-075)
+Sep 30 00:04:43 web1 systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+[0;1;31mSep 30 00:04:44 web1 nginx[845]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)[0m
+Sep 30 00:04:44 web1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.

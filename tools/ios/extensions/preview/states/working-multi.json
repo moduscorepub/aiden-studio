@@ -1,0 +1,48 @@
+{
+	"v": 2,
+	"state": "working",
+	"working": 3,
+	"waiting": 0,
+	"age_s": 248,
+	"text": {
+		"host": "studio",
+		"label": "omp · aiden",
+		"title": "Upgrading Live Activities to v2",
+		"message": "3 agents working",
+		"agents": [
+			{
+				"app": "omp",
+				"vendor": "anthropic",
+				"model": "Opus 4.5",
+				"state": "working",
+				"age_s": 248,
+				"step": "editing LockScreenView.swift",
+				"progress": 62,
+				"tokens": 182000,
+				"subs": 2
+			},
+			{
+				"app": "codex",
+				"vendor": "openai",
+				"model": "GPT-5",
+				"state": "working",
+				"age_s": 140,
+				"step": "verifying wire contract",
+				"progress": 45,
+				"tokens": 64000,
+				"subs": 0
+			},
+			{
+				"app": "omp",
+				"vendor": "anthropic",
+				"model": "Haiku",
+				"state": "working",
+				"age_s": 65,
+				"step": "scanning SVG icons",
+				"progress": 88,
+				"tokens": 21000,
+				"subs": 0
+			}
+		]
+	}
+}

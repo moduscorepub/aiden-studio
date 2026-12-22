@@ -1,0 +1,3 @@
+[35m[Kcrates/term/src/surface/mod.rs[m[K[36m[K:[m[K[32m[K3[m[K[36m[K:[m[Kuse crate::[01;31m[KSurface[m[KEnv;
+[35m[Kcrates/term/src/surface/mod.rs[m[K[36m[K:[m[K[32m[K4[m[K[36m[K:[m[Kpub struct [01;31m[KSurface[m[K {
+[35m[Kcrates/term/src/surface/wire.rs[m[K[36m[K:[m[K[32m[K20[m[K[36m[K:[m[Kimpl [01;31m[KSurface[m[K for Wire {

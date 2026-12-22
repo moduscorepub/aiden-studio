@@ -1,0 +1,16 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-trace variant="card" status="running" :age="4000" :sources='[
+ {"title":"pnpm install","href":"https://pnpm.io/cli/install","site":"pnpm.io"},
+ {"title":"Frozen lockfile in CI","href":"https://github.com/pnpm/pnpm/issues/1890","site":"github.com"}]'>
+<sf-text>The frozen install fails because the lockfile was not updated after the version bump in package.json. Check whether CI pins a pnpm version too.</sf-text>
+</sf-trace>
+<sf-trace variant="card" status="done" :took="4000" :sources='[
+ {"title":"pnpm install","href":"https://pnpm.io/cli/install","site":"pnpm.io"}]'>
+<sf-text>CI pins pnpm 8 through packageManager; the lockfile was written by pnpm 9. Regenerate it with the pinned version.</sf-text>
+</sf-trace>
+<sf-trace variant="card" status="done" :took="4000" :open="false">
+<sf-text>Folded: the head alone.</sf-text>
+</sf-trace>
+</sf-col>

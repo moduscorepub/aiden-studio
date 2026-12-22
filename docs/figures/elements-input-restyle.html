@@ -1,0 +1,17 @@
+<meta name="width" content="400">
+<meta name="role" content="plugin.notes.main">
+<style global>
+[data-surface^='plugin.notes.'] .sf-input {
+	background: transparent;
+	box-shadow: inset 0 -1px 0 var(--l2);
+	border-radius: 0;
+}
+[data-surface^='plugin.notes.'] .sf-input.focused {
+	box-shadow: inset 0 -2px 0 var(--accent);
+}
+[data-surface^='plugin.notes.'] .sf-input .sf-caret {
+	background: var(--accent);
+}
+</style>
+<sf-input id="main.filter" placeholder="Filter" :prompt='[{"t":"/","s":"muted"}]'></sf-input>
+<sf-input id="main.query" autofocus placeholder="Filter" :prompt='[{"t":"/","s":"muted"}]' :cursor="6">deploy logs</sf-input>

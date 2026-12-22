@@ -1,0 +1,1527 @@
+/* omp's tray (tray.rs, host feature `tray`): a row of live cards, one per running subagent and
+   background job, tucked 16px behind the composer: see-through glass with its own edge light and
+   shadow (the transcript scrolls under it), rounded on top, where the open composer in front is
+   painted. What floats over its cards (chevrons, the scrubber's name) is solid, never a second
+   glass. The status row
+   before it floats above it, as with no tray. What omp
+   docks between the tray and the composer (an older omp's queue) shows above the tray instead,
+   under the status row (`.sf-tray-low` below), so the tray always joins the composer; without a composer
+   at all (`.closed`) it closes on its own bottom. 64px cards that meet the composer; when they
+   overflow (`.over`) a 12px lane under them holds a 3px scrubber that maps every card; the
+   closer look's 152px panel opens over the cards (`.peek`), the tray growing upward. The chat
+   skins (omp-chat-*.css) set its width and margins on their dock lines. */
+@scope (.sf-region) {
+	.sf-dock {
+		/* the tray and the composer with what follows it come after the rest (tray.rs) */
+		> .sf-tray-low {
+			order: 1;
+		}
+		--sf-tray-ring: var(--l2);
+	}
+
+	/* a state's colors are the fleet's (omp-fleet.css: --fleet-c draws, --fleet-ink writes); an agent
+	   that runs but only waits on its own agents or jobs (`data-waiting`) has the accent at rest, its
+	   glyph too (--fg-c) */
+	.sf-col.sf-tray [data-status='running'][data-waiting],
+	.sf-deco.sf-tray-dots [data-status='running'][data-waiting] {
+		--fleet-c: var(--accent-ring);
+		--fg-c: var(--fleet-c);
+	}
+
+	/* a status row omp sends empty (a quiet tray, the main agent idle) holds nothing but the tray's
+	   dots, which are not omp's children: it still shows, where a childless row takes no box */
+	.sf-row[data-role='omp.hud.activity'].sf-void.sf-tray-dotted {
+		display: flex !important;
+	}
+
+	/* the status row carrying the tray's dots: the status words (or the idle caption) hug their
+	   text so the dots follow them, the spinner still leading the line; the words never go below
+	   9ch; the todo's label gives way first, then (tray.rs: .sf-tray-n640 by its width) it goes */
+	.sf-row[data-role='omp.hud.activity'].sf-tray-dotted {
+		> :is(.sf-col[data-role='omp.hud.status'], [data-role='omp.tray.caption']) {
+			flex: 0 1 auto;
+		}
+		> .sf-col[data-role='omp.hud.status'] {
+			min-width: 9ch;
+			:is(.sf-shimmer, [data-role='omp.working.label']) {
+				flex: 0 1 auto;
+				min-width: 9ch;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
+		> [data-role='omp.hud.todo'] {
+			flex-shrink: 100;
+		}
+		&.sf-tray-n640 > [data-role='omp.hud.todo'] .sf-ck-pill .t {
+			display: none;
+		}
+	}
+	/* idle: what runs on in the background, in place of the status */
+	[data-role='omp.tray.caption'] {
+		flex: 1 1 0;
+		min-width: 9ch;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--t2);
+	}
+}
+
+/* ---------- the composer's context line rides the tray (tray.rs `ride`): while the tray shows it
+   lies along the tray's top edge, inside its corners, instead of the composer's top edge, which
+   the tray covers. The meter says how far up and in; the line follows each frame of the tray's
+   height change. Its share and window labels sit in the 12px clear band over the tray. It is
+   placed against its containing block (what `ride` measures) even where a skin keeps it in the
+   column's flow (Console), where the insets would otherwise only shift it and a width of auto
+   shrinks it to nothing */
+@scope (.sf-region) {
+	:scope.sf-dock.sf-tray-ctx
+		.sf-col[data-role^='omp.editor']
+		> .sf-meter[data-role='omp.composer.context'] {
+		position: absolute;
+		margin: 0;
+		top: calc(-12px - var(--sf-tray-lift, 0px));
+		left: var(--sf-tray-ctx-l, 22px);
+		right: var(--sf-tray-ctx-r, 22px);
+		width: auto;
+	}
+}
+
+/* ---------- the tray */
+@scope (.sf-region) {
+	.sf-col.sf-tray {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		/* tucked 16px behind the composer, over the dock's 4px gap */
+		margin-bottom: -20px;
+		padding-bottom: 16px;
+		border-radius: 16px 16px 0 0;
+		overflow: hidden;
+		background-color: var(--pop-fill);
+		/* fully frosted, so what scrolls under the cards blurs away, but only a fifth of the tint:
+		   over the usual plain pane the face stays the pane's color and the glass reads see-through,
+		   where the popover glass lifted it to an opaque-looking gray */
+		backdrop-filter: glass(frosted, rgb(from var(--glass-tint, var(--bg-6)) r g b / 20%));
+		/* no ring: glass lights its own edge, and a hairline over it read as a painted card */
+		box-shadow: var(--pop-shadow);
+		font: 13px/16px var(--sans);
+		color: var(--t1);
+		user-select: none;
+		/* cards coming in (dots → cards) open upward from the composer as the cards row grows from 0
+		   (.sf-tray-cards); the glass forms and the shadow builds on the same 180ms */
+		transition:
+			padding-bottom 0.18s var(--out),
+			margin-bottom 0.18s var(--out),
+			margin-top 0.18s var(--out),
+			background-color 0.18s var(--ease),
+			backdrop-filter 0.18s var(--ease),
+			box-shadow 0.18s var(--ease);
+		/* something shows right above (the status row, a queue): with the dock's gap and the row's
+		   own 4px, the 12px the context line's labels take over the tray's top edge (tray.rs) */
+		&.under {
+			margin-top: 4px;
+		}
+		/* without a composer under it: closed on its own */
+		&.closed {
+			margin-bottom: 8px;
+			padding-bottom: 0;
+			border-radius: 16px;
+		}
+
+		/* ---------- the closer look's panel */
+		.sf-tray-peek {
+			flex: none;
+			height: 0;
+			overflow: hidden;
+			background-color: var(--accent-tint);
+			box-shadow: inset 0 1px 0 var(--l1);
+			transition: height 0.22s var(--out);
+		}
+		&.peek .sf-tray-peek {
+			height: 152px;
+		}
+
+		/* what omp sends for the closer look: a head (dot, name, meta, elapsed, its actions and a close
+		   button), then an agent's task and its last operations, or a job's widget beside its output */
+		.sf-col[data-role='omp.tray.peek'] {
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+			height: 152px;
+			padding: 6px 8px 10px 13px;
+			overflow: hidden;
+			white-space: nowrap;
+			> * {
+				flex: none;
+				min-width: 0;
+			}
+		}
+		/* a job with a widget: the widget at the left, its last output lines beside it */
+		.sf-col[data-role='omp.tray.peek']:has(> [data-role='omp.job.widget']) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			grid-template-rows: 26px minmax(0, 1fr);
+			column-gap: 20px;
+			row-gap: 3px;
+			> * {
+				grid-column: 1 / -1;
+			}
+			> [data-role='omp.job.widget'] {
+				grid-column: 1;
+				grid-row: 2;
+				padding-top: 2px;
+			}
+			> [data-role='omp.tray.out'] {
+				grid-column: 2;
+				grid-row: 2;
+				padding-top: 3px;
+			}
+		}
+		.sf-row[data-role='omp.tray.peek.head'] {
+			--sf-tray-head-gap: 8px;
+			align-items: center;
+			gap: var(--sf-tray-head-gap);
+			height: 26px;
+			min-width: 0;
+			[data-role='omp.tray.name'] {
+				flex: 0 0 auto;
+				max-width: 55%;
+				font-size: 13px;
+			}
+			[data-role='omp.tray.time'] {
+				margin-left: 0;
+			}
+			[data-role='omp.tray.time'] + [data-role='omp.tray.tools'] {
+				margin-left: calc(-1 * var(--sf-tray-head-gap));
+			}
+			/* the done card's look has no meta to fill the line: its close button keeps to the end */
+			> [data-role='omp.tray.name'] + .sf-button {
+				margin-left: auto;
+			}
+			.sf-button {
+				flex: none;
+				height: 22px;
+				gap: 5px;
+				padding: 0 8px;
+				border-radius: var(--r-chip);
+				font-size: 12px;
+				color: var(--t2);
+				background: none;
+				box-shadow: none;
+				&:hover {
+					color: var(--t1);
+					background: var(--fill-3);
+				}
+				&:active {
+					background: var(--fill-4);
+				}
+				&[data-tone='accent'] {
+					color: var(--accent-ink);
+				}
+				&[data-tone='error'] {
+					color: var(--bad-ink);
+				}
+				&.only-ic {
+					width: 22px;
+					padding: 0;
+					justify-content: center;
+					color: var(--t3);
+					&:hover {
+						color: var(--t1);
+					}
+				}
+				.ico {
+					width: 13px;
+					height: 13px;
+				}
+			}
+			:is([data-role='omp.tray.time'], [data-role='omp.tray.tools']) + .sf-button {
+				margin-left: 2px;
+			}
+		}
+		[data-role='omp.tray.peek.meta'] {
+			flex: 0 3 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		[data-role='omp.tray.peek.task'] {
+			margin-bottom: 2px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 12px/17px var(--sans);
+			color: var(--t2);
+		}
+		/* an agent's last operations, oldest first, ending with the call it is inside */
+		.sf-col[data-role='omp.tray.tail'] {
+			gap: 0;
+			min-width: 0;
+		}
+		.sf-row[data-role='omp.tray.ev'] {
+			align-items: baseline;
+			gap: 7px;
+			min-width: 0;
+			font: 12px/17px var(--sans);
+			color: var(--t3);
+			&::before {
+				content: '✓';
+				flex: none;
+				width: 11px;
+				text-align: center;
+				font-family: var(--sans);
+				color: var(--ok-ink);
+			}
+			&[data-state='err']::before {
+				content: '✕';
+				color: var(--bad-ink);
+			}
+			&[data-state='run'] {
+				color: var(--t1);
+				&::before {
+					content: '●';
+					font-size: 10px;
+					color: var(--accent-ink);
+					animation: sf-tray-breathe 2.4s ease-in-out infinite;
+				}
+			}
+			[data-role='omp.tray.ev.tool'] {
+				flex: none;
+				color: var(--t2);
+			}
+			[data-role='omp.tray.ev.text'] {
+				flex: 1 1 0;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			&[data-state='err'] [data-role='omp.tray.ev.text'] {
+				color: var(--bad-ink);
+			}
+			[data-role='omp.tray.time'] {
+				flex: none;
+				margin-left: 0;
+				font-size: 12px;
+				line-height: 17px;
+				color: var(--t4);
+			}
+		}
+		/* a job's widget, sized down to the panel; its output in mono beside it */
+		.sf-tray-peek [data-role='omp.job.widget'] {
+			gap: 4px;
+			min-width: 0;
+			overflow: hidden;
+			.sf-chart {
+				height: 30px;
+			}
+		}
+		.sf-tray-peek [data-role='omp.tray.out'] {
+			line-height: 17px;
+			font-size: 12px;
+		}
+
+		/* ---------- the cards row */
+		/* the cards, and under them a 14px lane: the scrubber, the counts per state, the Tape button */
+		.sf-tray-cards {
+			position: relative;
+			/* the MAIN bar's lane at the row's left: the cards share what is left */
+			--sf-tray-main-w: 20px;
+			flex: none;
+			height: 78px;
+			overflow: hidden;
+			transition:
+				height 0.18s var(--out),
+				opacity 0.18s var(--ease);
+		}
+		/* under the closer look's panel, a hairline between them */
+		&.peek .sf-tray-cards {
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.sf-tray-strip {
+			position: relative;
+			display: flex;
+			height: 64px;
+			margin-left: var(--sf-tray-main-w);
+			overflow-x: auto;
+			overflow-y: hidden;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+			&:focus {
+				outline: none;
+			}
+		}
+		/* the MAIN bar (tray.rs `main_bar`): its lane at the row's left, never scrolling, a hairline
+		   before the first card, MAIN reading bottom to top. On the main session it marks where you
+		   are, quiet; while you view a subagent (.live) it is the way back */
+		.sf-tray-main {
+			position: absolute;
+			left: 0;
+			top: 0;
+			z-index: 2;
+			display: grid;
+			/* the label's track is as wide as the label before it turns, wider than the bar: centered
+			   too, or MAIN sits right of the middle */
+			place-content: center;
+			place-items: center;
+			width: var(--sf-tray-main-w);
+			height: 64px;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+			box-shadow: inset -1px 0 0 var(--l1);
+			font: 500 11px/1 var(--sans);
+			/* on the main session the lane is just a hairline; the label shows only as the way back */
+			color: var(--t3);
+			cursor: default;
+			transition:
+				background-color 0.12s var(--ease),
+				color 0.12s var(--ease);
+			&:not(.live) .sf-tray-main-label {
+				visibility: hidden;
+			}
+			.sf-tray-main-label {
+				display: block;
+				white-space: nowrap;
+				transform: rotate(-90deg);
+			}
+			/* viewing an agent: the way back, a button on a face of its own */
+			&.live {
+				background-color: var(--fill-2);
+				color: var(--t1);
+				cursor: pointer;
+				&:hover {
+					background-color: var(--fill-3);
+					transition: none;
+				}
+				&:active {
+					background-color: var(--fill-4);
+				}
+			}
+			/* the keyboard's, as a selected card */
+			&.sel {
+				background-color: var(--row-cur);
+			}
+		}
+		.sf-tray-cards:has(> .sf-tray-strip:focus) > .sf-tray-main.sel {
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+		}
+		&.more-l .sf-tray-strip {
+			mask-image: linear-gradient(90deg, transparent, black 36px);
+		}
+		&.more-r .sf-tray-strip {
+			mask-image: linear-gradient(90deg, black calc(100% - 36px), transparent);
+		}
+		&.more-l.more-r .sf-tray-strip {
+			mask-image: linear-gradient(
+				90deg,
+				transparent,
+				black 36px,
+				black calc(100% - 36px),
+				transparent
+			);
+		}
+		&.free .sf-tray-strip {
+			scroll-snap-type: none;
+		}
+
+		/* ---------- a card: three lines, hairlines between cards, no box */
+		.sf-tray-card {
+			position: relative;
+			flex: none;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			width: var(--sf-tray-cw, 180px);
+			height: 64px;
+			padding: 9px 12px 0 13px;
+			overflow: hidden;
+			scroll-snap-align: start;
+			white-space: nowrap;
+			transition: background-color 0.12s var(--ease);
+			& + .sf-tray-card::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: 12px;
+				bottom: 8px;
+				width: 1px;
+				background: var(--l1);
+			}
+			&:hover {
+				background-color: var(--fill-2);
+				transition: none;
+			}
+			&:active {
+				background-color: var(--fill-3);
+			}
+			/* the tray cursor remains full-bleed; explicit picks read as separate list plates */
+			&[aria-selected='true']:not(.grouped) {
+				background-color: var(--row-cur);
+			}
+			&.grouped {
+				isolation: isolate;
+				background-color: transparent;
+				&::after {
+					content: '';
+					position: absolute;
+					inset: 3px;
+					z-index: -1;
+					border-radius: var(--row-r);
+					background: var(--fill-4);
+					pointer-events: none;
+				}
+			}
+			&[aria-selected='true']::before,
+			&[aria-selected='true'] + .sf-tray-card::before {
+				opacity: 0;
+			}
+		}
+		/* the agent the user views (tray.rs `mark`): the viewing header's amber for its face and a
+		   hairline ring, an eye after its dot; selected too, the neutral plate mixes under the amber */
+		.sf-tray-card.viewed:not(.grouped) {
+			background-color: var(--warn-tint);
+			box-shadow: inset 0 0 0 1px var(--warn-border);
+			&:hover {
+				background-color: var(--warn-tint-strong);
+			}
+			&::before,
+			& + .sf-tray-card::before {
+				opacity: 0;
+			}
+		}
+		.sf-tray-eye {
+			flex: none;
+			display: inline-grid;
+			place-items: center;
+			width: 12px;
+			height: 12px;
+			margin-right: -2px;
+			color: var(--warn-ink);
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+		/* a card that has a closer look says so while hovered or selected: a quiet 9px chevron-up at
+		   its top right, under the selection's bar (tray.rs `cue`); one without (`look: false`) none */
+		.sf-tray-cue {
+			position: absolute;
+			top: 3px;
+			right: 3px;
+			display: grid;
+			place-items: center;
+			width: 9px;
+			height: 9px;
+			color: var(--t4);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.12s var(--ease);
+			.ico {
+				width: 9px;
+				height: 9px;
+			}
+		}
+		.sf-tray-card:not([data-look='false']):is(:hover, [aria-selected='true']) > .sf-tray-cue {
+			opacity: 1;
+		}
+		/* the keyboard's ring, only while the row has the keyboard */
+		.sf-tray-strip:focus .sf-tray-card[aria-selected='true']:not(.grouped) {
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+			&.viewed {
+				box-shadow:
+					inset 0 0 0 1px var(--accent-ring),
+					inset 0 0 0 2px var(--warn-border);
+			}
+		}
+
+		/* line 1: dot, name, elapsed (a job: its id before it) */
+		.sf-row[data-role='omp.tray.head'] {
+			flex: none;
+			--sf-tray-head-gap: 7px;
+			align-items: center;
+			gap: var(--sf-tray-head-gap);
+			height: 16px;
+			min-width: 0;
+		}
+		[data-role='omp.tray.dot'] {
+			flex: none;
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			font-size: 0;
+			line-height: 0;
+			background: var(--fleet-c);
+		}
+		[data-status='queued'] [data-role='omp.tray.dot'] {
+			background: none;
+			box-shadow: inset 0 0 0 1.5px var(--l4);
+		}
+		/* a card's state is its shape (tray.rs `decorate`): the glyph stands in for omp's dot */
+		.sf-tray-card [data-role='omp.tray.dot'] {
+			display: none;
+		}
+		.sf-tray-g {
+			order: -1;
+			margin: 0 1px;
+		}
+		[data-status='running']:not([data-waiting]) > .sf-row > .sf-tray-g {
+			animation: sf-tray-breathe 2.4s ease-in-out infinite;
+		}
+		/* and its word, in the clock's place but while it runs or once done */
+		.sf-tray-word {
+			display: none;
+			flex: none;
+			margin-left: auto;
+			font: 500 12px/16px var(--sans);
+			color: var(--fleet-ink);
+		}
+		.sf-tray-card:is([data-status='failed'], [data-status='queued'], [data-status='stopped']) {
+			> .sf-row[data-role='omp.tray.head'] {
+				> .sf-tray-word {
+					display: block;
+				}
+				> :is([data-role='omp.tray.time'], .sf-row[data-role='omp.tray.tools']) {
+					display: none;
+				}
+			}
+		}
+		.sf-row[data-role='omp.tray.head']
+			> :is(
+				[data-role='omp.tray.id'],
+				[data-role='omp.tray.time'],
+				.sf-row[data-role='omp.tray.tools']
+			) {
+			order: 1;
+		}
+		.sf-row[data-role='omp.tray.head']:has(> [data-role='omp.tray.id']) > .sf-tray-word {
+			margin-left: 0;
+		}
+		[data-role='omp.tray.name'] {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			/* identifiers: keep both ends */
+			-aiden-ellipsis-at: middle;
+			font: 550 13px/16px var(--sans);
+			letter-spacing: -0.006em;
+			color: var(--t1);
+		}
+		.sf-badge[data-role='omp.tray.unread'] {
+			flex: none;
+			display: inline-grid;
+			place-items: center;
+			min-width: 15px;
+			height: 15px;
+			padding: 0 4px;
+			border-radius: 8px;
+			box-shadow: none;
+			font: 500 10px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--accent-ink);
+			background: var(--accent-tint);
+		}
+		[data-role='omp.tray.time'],
+		[data-role='omp.tray.id'] {
+			flex: none;
+			margin-left: auto;
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		[data-role='omp.tray.id'] {
+			padding-left: 4px;
+			color: var(--t4);
+			& + [data-role='omp.tray.time'] {
+				margin-left: 0;
+			}
+		}
+		/* an agent's tool count right after its elapsed, no gap (`32.8s/9` and a gear): the time's
+		   face and figures, the slash and the gear a step dimmer than the count; it never gives way,
+		   the name truncates first */
+		.sf-row[data-role='omp.tray.tools'] {
+			flex: none;
+			gap: 2px;
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--t3);
+			> .sf-text {
+				font: inherit;
+				color: inherit;
+			}
+			.sf-t-dim {
+				color: var(--t4);
+			}
+			> .sf-icon,
+			> .sf-icon .ico {
+				width: 10px;
+				height: 10px;
+				color: var(--t4);
+			}
+		}
+		.sf-row[data-role='omp.tray.head']
+			> [data-role='omp.tray.time']
+			+ [data-role='omp.tray.tools'] {
+			margin-left: calc(-1 * var(--sf-tray-head-gap));
+		}
+
+		/* line 2: tool · what it does */
+		[data-role='omp.tray.doing'] {
+			flex: none;
+			height: 17px;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 12px/17px var(--sans);
+			color: var(--t2);
+			.sf-t-dim {
+				font: 12px/17px var(--sans);
+				color: var(--t3);
+			}
+			&[data-tone='error'] {
+				color: var(--bad-ink);
+			}
+		}
+		.sf-tray-call-preview {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			white-space: pre;
+			overflow: hidden;
+			> .ico {
+				flex: none;
+				width: 12px;
+				height: 12px;
+			}
+			> .sf-tray-call-detail {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
+		[data-status='queued'] [data-role='omp.tray.doing'] {
+			color: var(--t3);
+		}
+		/* why a card failed: in the line of what it does */
+		[data-role='omp.tray.why'] {
+			flex: none;
+			height: 17px;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			font: 12px/17px var(--sans);
+			color: var(--bad-ink);
+			.sf-t-dim {
+				color: var(--t3);
+			}
+		}
+		.sf-tray-card:has(> [data-role='omp.tray.why'])
+			> :is([data-role='omp.tray.doing'], [data-role='omp.tray.out']) {
+			display: none;
+		}
+		/* its actions take the model's line (a job's: its stage's, which moves up into the glance's
+		   line when nothing else holds it) */
+		.sf-tray-card:has(> .sf-row[data-role='omp.tray.acts']) {
+			> .sf-row[data-role='omp.tray.meta'] {
+				display: none;
+			}
+			> .sf-row[data-role='omp.tray.glance'] {
+				height: 17px;
+				> [data-role='omp.tray.stage']:not(:only-child) {
+					display: none;
+				}
+			}
+		}
+		/* on the card's third line, the model's 15px line box and rhythm: the buttons 16px tall, so the
+		   lane keeps its air under the card */
+		.sf-row[data-role='omp.tray.acts'] {
+			flex: none;
+			align-items: center;
+			gap: 5px;
+			height: 15px;
+			min-width: 0;
+			> .sf-button {
+				flex: none;
+				height: 16px;
+				min-height: 0;
+				padding: 0 6px;
+				border: 0;
+				border-radius: 4px;
+				font: 500 11px/16px var(--sans);
+				color: var(--t2);
+				background: var(--fill-2);
+				box-shadow: none;
+				transition: background-color 0.15s var(--ease);
+				.sf-btn-label {
+					font: inherit;
+				}
+				.sf-btn-ic,
+				.kbds {
+					display: none;
+				}
+				&:hover {
+					background: var(--fill-3);
+					transition: none;
+				}
+				&:active {
+					background: var(--fill-4);
+				}
+				/* the first, the card's own answer, in its state's tint */
+				&:first-child {
+					color: var(--fleet-ink);
+					background: rgb(from var(--fleet-c) r g b / 12%);
+					box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 28%);
+					&:hover {
+						background: rgb(from var(--fleet-c) r g b / 18%);
+					}
+				}
+			}
+		}
+		[data-status='running'] > .sf-row[data-role='omp.tray.acts'] > .sf-button:first-child {
+			color: var(--t2);
+			background: var(--fill-2);
+			box-shadow: none;
+		}
+		/* Kill… pressed once: the second press, over the card's last line (tray.rs `arm_kill`) */
+		.sf-tray-kill {
+			position: absolute;
+			left: 10px;
+			right: 10px;
+			bottom: 4px;
+			z-index: 1;
+			height: 20px;
+			padding: 0 8px;
+			border: 0;
+			border-radius: 6px;
+			font: 550 11px/20px var(--sans);
+			text-align: left;
+			color: var(--bad-ink);
+			/* the bad tint over an opaque face, so the row under it does not show through */
+			background: linear-gradient(var(--bad-tint), var(--bad-tint)), var(--bg-6);
+			cursor: pointer;
+			animation: sf-tray-fade 0.14s var(--out);
+			&:hover {
+				background:
+					linear-gradient(var(--bad-tint-strong), var(--bad-tint-strong)), var(--bg-6);
+			}
+		}
+
+		/* line 3: the model takes the room and gives way first; the context share at the right */
+		.sf-row[data-role='omp.tray.meta'] {
+			flex: none;
+			gap: 8px;
+			min-width: 0;
+			font: 12px/15px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		[data-role='omp.tray.model'] {
+			flex: 1 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		[data-role='omp.tray.stats'] {
+			flex: none;
+			margin-left: auto;
+			color: var(--t4);
+		}
+
+		/* a job: its glance (figure and spark) and stage, else its last two output lines */
+		.sf-tray-card[data-item='job'] .sf-row[data-role='omp.tray.head'] {
+			margin-bottom: 1px;
+		}
+		.sf-row[data-role='omp.tray.glance'] {
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: 6px;
+			row-gap: 0;
+			min-width: 0;
+			height: 32px;
+			overflow: hidden;
+			font: 12px/17px var(--sans);
+			color: var(--t2);
+		}
+		[data-role='omp.hud.glance'] {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-variant-numeric: tabular-nums;
+			/* its spark keeps the line: the figure gives way */
+			&:has(+ .sf-chart) {
+				max-width: calc(100% - 58px);
+			}
+			.sf-t-strong {
+				font-weight: 550;
+				color: var(--t1);
+			}
+		}
+		[data-role='omp.tray.stage'] {
+			flex: 1 0 100%;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 12px/15px var(--sans);
+			color: var(--t3);
+		}
+		[data-role='omp.tray.out'] {
+			flex: none;
+			min-width: 0;
+			overflow: hidden;
+			white-space: pre;
+			text-overflow: ellipsis;
+			font: 11px/16px var(--tv-font, var(--mono));
+			color: var(--t3);
+			&[data-tone='error'] {
+				color: var(--bad-ink);
+			}
+		}
+
+		/* ---------- chevrons at the side that has more, on hover; they page by k */
+		.sf-tray-chev {
+			position: absolute;
+			top: 20px;
+			z-index: 2;
+			display: grid;
+			place-items: center;
+			width: 24px;
+			height: 24px;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			color: var(--t2);
+			background: var(--bg-6);
+			box-shadow: var(--pop-shadow);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.15s var(--ease);
+			.ico {
+				width: 13px;
+				height: 13px;
+			}
+			&.prev {
+				left: 26px;
+				.ico {
+					scale: -1 1;
+				}
+			}
+			&.next {
+				right: 6px;
+			}
+			&:hover {
+				color: var(--t1);
+			}
+			&:active {
+				scale: 0.94;
+			}
+		}
+		&.more-l .sf-tray-cards:hover .sf-tray-chev.prev,
+		&.more-r .sf-tray-cards:hover .sf-tray-chev.next {
+			opacity: 1;
+			pointer-events: auto;
+		}
+
+		/* ---------- the lane under the cards: the scrubber (a segment per card in its state's color, a
+		   failed one with its shape over it, the visible window underlined, a dot over the
+		   selection), the counts per state and the Tape button */
+		.sf-tray-lane {
+			position: absolute;
+			left: 33px;
+			right: 8px;
+			bottom: 0;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			height: 14px;
+		}
+		.sf-tray-scrub {
+			position: relative;
+			flex: 1 1 0;
+			min-width: 0;
+			height: 14px;
+		}
+		.sf-tray-counts {
+			flex: none;
+			display: flex;
+			gap: 6px;
+			font: 500 11px/14px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			> span {
+				display: inline-flex;
+				align-items: center;
+				gap: 3px;
+				color: var(--fleet-ink);
+				> .sf-fg {
+					scale: 0.85;
+				}
+			}
+		}
+		.sf-tray-tape {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			height: 14px;
+			padding: 0 6px;
+			border: 0;
+			border-radius: 4px;
+			font: 500 11px/14px var(--sans);
+			color: var(--t3);
+			background: none;
+			cursor: pointer;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease);
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition: none;
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+		}
+		.sf-tray-segs {
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 6px;
+			height: 3px;
+			display: flex;
+			align-items: flex-end;
+			gap: 1px;
+			> i {
+				position: relative;
+				flex: 1 1 0;
+				min-width: 0;
+				height: 3px;
+				border-radius: 1px;
+				background: var(--fleet-c);
+				transition:
+					opacity 0.15s var(--ease),
+					height 0.12s var(--ease);
+				&[data-status='queued'] {
+					background: var(--fill-4);
+				}
+				&.out {
+					opacity: 0.45;
+				}
+				/* what failed shows its shape over its segment, as on its card */
+				> .sf-fg {
+					display: none;
+					position: absolute;
+					left: calc(50% - 4px);
+					bottom: 5px;
+					scale: 0.7;
+				}
+				&[data-status='failed']:not(.sel, .viewed) > .sf-fg {
+					display: block;
+				}
+				&.hov {
+					height: 5px;
+					opacity: 1;
+				}
+				/* the viewed agent's: an amber cap over it, the selection's dot above that */
+				&.viewed {
+					opacity: 1;
+					&::before {
+						content: '';
+						position: absolute;
+						left: 50%;
+						bottom: 5px;
+						width: 7px;
+						height: 3px;
+						margin-left: -3.5px;
+						border-radius: 1.5px;
+						background: var(--warn-mark, var(--warn));
+					}
+				}
+				&.sel.viewed::after {
+					bottom: 9px;
+				}
+				&.sel {
+					opacity: 1;
+					&::after {
+						content: '';
+						position: absolute;
+						left: 50%;
+						bottom: 5px;
+						width: 3px;
+						height: 3px;
+						margin-left: -1.5px;
+						border-radius: 50%;
+						background: var(--accent);
+					}
+				}
+			}
+		}
+		.sf-tray-win {
+			position: absolute;
+			top: 11px;
+			left: var(--sf-tray-win-l, 0%);
+			width: var(--sf-tray-win-w, 0%);
+			height: 1px;
+			border-radius: 1px;
+			background: var(--t3);
+		}
+		/* hovering the scrubber names the card ("ScrollScan 16/52") */
+		.sf-tray-tip {
+			position: absolute;
+			bottom: 15px;
+			left: var(--sf-tray-tip-x, 0px);
+			z-index: 3;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			max-width: calc(100% - 16px);
+			height: 22px;
+			padding: 0 8px;
+			border-radius: 7px;
+			font-size: 12px;
+			white-space: nowrap;
+			background: var(--bg-6);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 4px 12px -4px rgb(0 0 0 / 18%);
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.12s var(--ease);
+			&.on {
+				opacity: 1;
+			}
+			.sf-tray-dot {
+				flex: none;
+			}
+			.sf-tray-tip-name {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				font-weight: 550;
+			}
+			.sf-tray-tip-word {
+				flex: none;
+				font: 500 12px/1 var(--sans);
+				color: var(--fleet-ink);
+			}
+			.sf-tray-tip-index {
+				flex: none;
+				font: 12px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+		}
+	}
+	/* ---------- the row tier, the urgency bar: under the header, one 28px line tucked on the
+	   composer: the selected card (at rest the most urgent) as its glyph, name, word, what it does or
+	   asks and its first action, then the counts per state and the Tape button */
+	.sf-col.sf-tray.tier-row {
+		.sf-tray-cards {
+			display: flex;
+			align-items: center;
+			height: 28px;
+		}
+		.sf-tray-strip {
+			flex: 1 1 0;
+			min-width: 0;
+			height: 28px;
+			margin-left: 8px;
+			overflow: hidden;
+			mask-image: none;
+		}
+		.sf-tray-lane {
+			position: static;
+			flex: none;
+			height: 28px;
+			padding: 0 10px 0 8px;
+		}
+		.sf-tray-scrub {
+			display: none;
+		}
+		/* the MAIN bar as a short chip at the line's left, only as the way back (or the keyboard's
+		   place once it went back): on the main session it has nothing to say on one line */
+		.sf-tray-main:not(.live, .sel) {
+			display: none;
+		}
+		.sf-tray-cards:has(> .sf-tray-main:is(.live, .sel)) > .sf-tray-strip {
+			margin-left: 52px;
+		}
+		.sf-tray-main {
+			top: 4px;
+			left: 8px;
+			width: auto;
+			height: 20px;
+			padding: 0 7px;
+			border-radius: var(--r-chip);
+			box-shadow: inset 0 0 0 1px var(--l2);
+			font: 600 11px/20px var(--sans);
+			letter-spacing: 0.02em;
+			text-transform: none;
+			.sf-tray-main-label {
+				transform: none;
+			}
+		}
+		.sf-tray-card {
+			flex-direction: row;
+			align-items: center;
+			gap: 8px;
+			width: 100%;
+			height: 28px;
+			padding: 0 6px;
+			background-color: transparent;
+			/* the line shows the selection, which stays its card while the MAIN chip has the
+			   keyboard (.line) */
+			&:not(.line) {
+				display: none;
+			}
+			&::before,
+			&::after {
+				display: none;
+			}
+			&:hover {
+				background-color: var(--fill-2);
+			}
+			> .sf-row[data-role='omp.tray.head'] {
+				display: contents;
+			}
+			[data-role='omp.tray.name'] {
+				flex: 0 1 auto;
+				max-width: 45%;
+			}
+			/* the name keeps its width; what it does (or why it failed) takes the rest */
+			:is([data-role='omp.tray.doing'], [data-role='omp.tray.why']) {
+				flex: 1000 1 0;
+				height: auto;
+			}
+			.sf-tray-word {
+				order: 0;
+				margin-left: 0;
+			}
+			/* its first action after it, at the line's end */
+			.sf-row[data-role='omp.tray.acts'] {
+				order: 2;
+				margin: 0;
+				> :not(:first-child) {
+					display: none;
+				}
+			}
+			.sf-tray-kill {
+				top: 4px;
+				bottom: auto;
+				left: auto;
+				right: 6px;
+				width: auto;
+			}
+			[data-role='omp.tray.id'] {
+				display: none;
+			}
+			/* the elapsed and the tool count after what it does, before the index */
+			[data-role='omp.tray.time'] {
+				order: 1;
+				margin-left: auto;
+				display: block;
+				line-height: 28px;
+			}
+			.sf-row[data-role='omp.tray.tools'] {
+				order: 1;
+				margin-left: -8px;
+				line-height: 28px;
+			}
+			/* a job: its glance's figure on the line, else nothing more */
+			.sf-row[data-role='omp.tray.glance'] {
+				flex: 1000 1 0;
+				height: auto;
+				flex-wrap: nowrap;
+				> :not([data-role='omp.hud.glance']) {
+					display: none;
+				}
+			}
+			:is(.sf-row[data-role='omp.tray.meta'], [data-role='omp.tray.out'], .sf-tray-cue) {
+				display: none;
+			}
+		}
+		.sf-tray-card.viewed:not(.grouped) {
+			background-color: var(--warn-tint);
+			box-shadow: inset 0 0 0 1px var(--warn-border);
+		}
+		.sf-tray-strip:focus .sf-tray-card[aria-selected='true']:not(.grouped) {
+			background-color: var(--row-cur);
+			&.viewed {
+				background-image: linear-gradient(var(--warn-tint), var(--warn-tint));
+				background-color: var(--row-cur);
+			}
+		}
+		.sf-tray-chev,
+		.sf-tray-tip {
+			display: none;
+		}
+	}
+
+	/* ---------- the dots tier: no tray surface; the composer and its context line as without a tray,
+	   and in the status row, after its words, a dot per card in the cards' order: its state's glyph,
+	   running breathing in the accent, settled ones quiet, cards in a row that settled alike one dot
+	   with their count (`✓7`); at most 8, then `+N`. Resting on a dot floats its card over the
+	   status row (the dot ringed), a click opens it */
+	.sf-col.sf-tray.tier-dots {
+		margin-top: 0;
+		margin-bottom: -4px;
+		padding-bottom: 0;
+		overflow: visible;
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+		.sf-tray-cards {
+			height: 0;
+			opacity: 0;
+			box-shadow: none;
+		}
+		&.float-open .sf-tray-float {
+			display: flex;
+		}
+		.sf-tray-main {
+			display: none;
+		}
+	}
+}
+
+/* the viewed agent's card says what the composer's viewing header would (tray.rs `mark`) */
+@scope (.sf-region) {
+	:scope.sf-dock.sf-tray-viewed
+		.sf-col[data-role^='omp.editor']
+		> [data-role='omp.composer.focus'] {
+		display: none;
+	}
+}
+
+/* the dots sit in the status row right after its words, before its todo (tray.rs `sync_dots`) */
+@scope (.sf-region) {
+	.sf-tray-dots {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 2px;
+		height: 20px;
+		animation: sf-tray-fade 0.18s var(--ease);
+		&.sf-hidden {
+			display: none;
+		}
+		/* a glyph per card, its state's shape (tray.rs `glyph`) */
+		> .sf-tray-pip {
+			flex: none;
+			display: inline-grid;
+			place-items: center;
+			width: 14px;
+			height: 14px;
+			border-radius: 4px;
+			transition: box-shadow 0.12s var(--ease);
+			/* settled (finished, stopped, the done card): quiet, never green */
+			&:is([data-status='done'], [data-status='stopped']) {
+				--fg-c: rgb(from var(--t4) r g b / 70%);
+			}
+			&[data-status='running']:not([data-waiting]) {
+				animation: sf-tray-breathe 2.4s ease-in-out infinite;
+				animation-delay: calc(var(--i, 0) * -0.3s);
+			}
+			/* the glyph whose card floats, and the keyboard's */
+			&.on {
+				box-shadow: 0 0 0 1.5px var(--fleet-c);
+				animation: none;
+			}
+			/* cards in a row that settled alike: one glyph, their count after it */
+			&.stack {
+				display: inline-flex;
+				gap: 3px;
+				width: auto;
+				padding: 0 4px 0 1px;
+				/* the check's 45° turn draws 2px past its 4.5px box on both sides */
+				> .sf-fg[data-g='done'] {
+					margin-inline: 2px;
+				}
+			}
+			> .sf-tray-pip-n {
+				font: 500 11px/14px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+		}
+		/* past eight dots: a dim `+N` pill on the dots' line; a click brings the cards in */
+		> .sf-tray-more {
+			display: inline-grid;
+			place-items: center;
+			height: 14px;
+			min-width: 14px;
+			margin-left: 3px;
+			padding: 0 5px;
+			border: 0;
+			border-radius: 999px;
+			font: 500 10px/14px var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l2);
+			&:hover {
+				color: var(--t2);
+				background: var(--fill-3);
+			}
+			&.sf-hidden {
+				display: none;
+			}
+		}
+	}
+	.sf-tray-float {
+		display: none;
+		position: absolute;
+		bottom: var(--sf-tray-float-b, 14px);
+		left: var(--sf-tray-float-x, 0px);
+		z-index: 4;
+		flex-direction: column;
+		width: 280px;
+		max-width: calc(100% - 44px);
+		padding: 10px 12px;
+		border-radius: 14px;
+		color: var(--t1);
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		-aiden-backdrop-sense: auto;
+		animation: sf-tray-float-in 0.18s var(--out);
+		/* its lines fade in over the first part of the glass forming (sf-face, input.css) */
+		> * {
+			animation: sf-face 0.1s var(--out) backwards;
+		}
+		.sf-tray-hint {
+			order: 1;
+			margin-top: 6px;
+			font-size: 12px;
+			color: var(--t4);
+		}
+	}
+	/* ---------- the phone (tray.rs, Env::phone): no tray; holding the composer lists its agents
+	   (agents.rs) */
+	.sf-col.sf-tray.phone {
+		display: none;
+	}
+
+	/* the card seated in the dots tier's floating card: its lines, no box of its own */
+	.sf-col.sf-tray .sf-tray-float .sf-tray-card {
+		width: auto;
+		height: auto;
+		padding: 0;
+		&,
+		&:hover,
+		&[aria-selected='true'] {
+			background: none;
+			box-shadow: none;
+		}
+		&::before,
+		&::after,
+		> .sf-tray-cue {
+			display: none;
+		}
+	}
+	/* the done card's closer look: one line per finished agent (dot, name, its last line, meta),
+	   scrolling in the panel; a click opens the agent, ↑/↓ and ⏎ too (.cur) */
+	.sf-col.sf-tray .sf-tray-peek .sf-col[data-role='omp.tray.done'] {
+		flex: 1 1 0;
+		min-height: 0;
+		gap: 0;
+		margin: 0 0 0 -6px;
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+		scrollbar-width: none;
+		> .sf-row[data-role='omp.tray.done.item'] {
+			flex: none;
+			/* spans the list, not its content (a clickable one hugs it in a column, controls.css):
+			   the name's 38% and the meta's place at the end are of the full line */
+			align-self: stretch;
+			align-items: center;
+			gap: 8px;
+			height: 24px;
+			min-width: 0;
+			padding: 0 6px;
+			border-radius: var(--r-chip);
+			white-space: nowrap;
+			transition: background-color 0.15s var(--ease);
+			&:hover {
+				background-color: var(--fill-2);
+				transition: none;
+			}
+			&:active {
+				background-color: var(--fill-3);
+			}
+			&.cur {
+				background-color: var(--fill-3);
+			}
+			[data-role='omp.tray.name'] {
+				flex: 0 1 auto;
+				max-width: 38%;
+			}
+			[data-role='omp.tray.line'] {
+				flex: 1 1 0;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				font: 12px/16px var(--sans);
+				color: var(--t2);
+			}
+			/* omp sends the meta before the line; it shows after it, at the row's end */
+			[data-role='omp.tray.meta'] {
+				display: block;
+				order: 1;
+				flex: none;
+				margin-left: auto;
+				font: 12px/16px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+			}
+		}
+		> [data-role='omp.tray.done.more'] {
+			flex: none;
+			padding: 4px 6px 0;
+			font-size: 12px;
+			color: var(--t4);
+		}
+	}
+}
+@keyframes sf-tray-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* the floating card's glass forms (from `none`) and its shadow builds */
+@keyframes sf-tray-float-in {
+	from {
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+	}
+}
+
+@keyframes sf-tray-breathe {
+	50% {
+		opacity: 0.45;
+	}
+}
+
+/* the keyboard is in the tray: the composer reads as not focused, no caret */
+@scope (.sf-region) {
+	.sf-region.sf-dock:has(> .sf-tray > .sf-tray-cards > .sf-tray-strip:focus)
+		.sf-col[data-role^='omp.editor']
+		.sf-caret {
+		visibility: hidden;
+	}
+	/* a card with a menu presses in under a finger's long press */
+	html.tn-phone .sf-tray-card.sf-tray-holds {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+}

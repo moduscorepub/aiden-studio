@@ -1,0 +1,21 @@
+==> git: 2.55.0 → stable 2.56.0 (bottled), HEAD
+Distributed revision control system
+https://git-scm.com
+Installed (on request)
+From: https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/git.rb
+License: GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause AND MIT
+==> Installed Versions
+git 2.55.0 → 2.56.0 (1,730 files, 63.3MB) [Linked]
+==> Dependencies
+Required (2): pcre2, gettext
+Recursive Runtime (4): all installed ✔
+==> Options
+--HEAD
+	Install HEAD version
+==> Caveats
+The Tcl/Tk GUIs (e.g. gitk, git-gui) are now in the `git-gui` formula.
+Subversion interoperability (git-svn) is now in the `git-svn` formula.
+==> Analytics
+install: 35,450 (30 days), 243,568 (90 days), 1,433,132 (365 days)
+install-on-request: 34,472 (30 days), 239,705 (90 days), 1,399,781 (365 days)
+build-error: 3,593 (30 days)

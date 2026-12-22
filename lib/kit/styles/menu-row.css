@@ -1,0 +1,27 @@
+/* Menu rows: the retained `MenuRow` component sheet. This host exports its
+   leading slot, label, detail, keys and submenu indicator as `::part()`
+   points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(lead) {
+	flex: none;
+}
+
+:host::part(label) {
+	min-width: 0;
+}
+
+:host::part(detail) {
+	min-width: 0;
+}
+
+:host::part(keys) {
+	flex: none;
+}
+
+:host::part(more) {
+	flex: none;
+}

@@ -1,0 +1,5434 @@
+/* Chat style Console (aiden_surface::Chat::Console): omp's terminal look
+   drawn natively. Every rule is scoped to .sf-chat-console, the class the
+   view puts on the regions, and restyles the DOM the omp-*.css role sheets
+   draw.
+
+   One mono face on the pane's cell grid (--sf-fs / --sf-lh / --sf-cw), a
+   3-cell glyph gutter left of the column (❯ you, ● a tool tinted by status,
+   ✻ a thought), dotted leaders running to right-aligned facts, tree rules
+   under results, color as the only hierarchy, all on a 1040px measure. The
+   composer is one prompt line in a hairline box on that measure; the status
+   line (or omp's composer bar) is a flat segmented strip across the pane.
+
+   The same language runs through every other omp surface: pickers, panels,
+   the prefs page, autocomplete, apps and the welcome card are hairline
+   boxes on the pane's color (no glass), in the one face at the grid's size
+   (--cn-fs narrows a strip to 12px); the selection is the user line's ❯ and
+   accent strip, headings are `## title`, keys are plain text, toggles are
+   [x] / (•), tabs and footers are the status line's segmented strip. */
+
+/* The skin's own tokens, defaults scoped to its regions in the `defaults` layer:
+   any unlayered rule (the host app's, a phone sheet's) customizes them. */
+@layer defaults {
+	@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+		/* ---------- tokens: the grid's metrics and the dotted leader the surfaces share */
+		:scope {
+			--cn-gut: calc(3 * var(--sf-cw, 7.2px));
+			--cn-gap: calc(0.75 * var(--sf-lh, 17px));
+			--cn-pill: calc(var(--sf-lh, 17px) + 4px);
+			--cn-lead: repeating-linear-gradient(90deg, var(--l3) 0 1px, transparent 1px 5px);
+		}
+	}
+}
+
+/* ---------- column: the gutter sits inside the region, left of the text; the bottom padding
+   is a line for the last block's hover footer to hang in */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope.sf-main {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 1040px;
+		margin: 0 auto;
+		gap: var(--cn-gap);
+		padding-bottom: var(--sf-lh, 17px);
+		padding-left: var(--cn-gut);
+		font-variant-ligatures: common-ligatures contextual;
+		font-variant-numeric: tabular-nums;
+	}
+	:scope.sf-main > * {
+		position: relative;
+	}
+	:scope.sf-main > .sf-card[data-role='omp.welcome'] {
+		margin-left: calc(0px - var(--cn-gut));
+	}
+	:scope [data-role='omp.assistant'],
+	:scope [data-role='omp.assistant.rewound'] {
+		--sf-reply-gap: var(--cn-gap);
+		padding: 0;
+	}
+	/* a chain of thoughts (omp-transcript.css): a follower's message closes the main gap */
+	:scope.sf-main > .sf-thought-tail {
+		margin-top: calc(0px - var(--cn-gap));
+	}
+	/* omp's usage line (omp-transcript.css): its block takes back the main gap */
+	:scope.sf-main > .sf-col:has(> [data-role='omp.usage.turn']) {
+		margin-top: calc(0px - var(--cn-gap));
+	}
+
+	/* ---------- user: ❯ in the gutter, a faint accent strip between hairlines, no card */
+	:scope .sf-card[data-role='omp.user'] {
+		margin: 0 0 4px -12px;
+		border-radius: 0;
+		background: linear-gradient(90deg, var(--accent-tint), transparent 70%);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope.sf-main {
+		--sf-turn-gap: 4px;
+	}
+	:scope .sf-card[data-role='omp.user'] > .sf-card-body {
+		padding: 6px 12px;
+		gap: calc(0.5 * var(--sf-lh));
+	}
+	:scope .sf-card[data-role='omp.user']::before {
+		content: '❯';
+		position: absolute;
+		left: calc(12px - var(--cn-gut));
+		top: 6px;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		line-height: var(--sf-lh);
+		color: var(--accent-ink);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope .sf-card[data-role='omp.user'] .sf-md .md {
+		color: var(--omp-userMessageText, var(--t1));
+	}
+	/* the hover footers hang flush under their block, in the main gap (and the strip's margin),
+	   a message's under its text, not the strip's edge */
+	:scope :is([data-role='omp.turn.usage'], [data-role='omp.user.tools']) {
+		padding-top: 0;
+	}
+	:scope [data-role='omp.user.tools'] {
+		left: 12px;
+	}
+	:scope .sf-card[data-role='omp.user.synthetic'] {
+		margin-left: -12px;
+		border-radius: 0;
+		background: none;
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope .sf-card[data-role='omp.user.synthetic'] > .sf-card-body {
+		padding: 6px 12px;
+	}
+	:scope .sf-card[data-role='omp.user.synthetic']::before {
+		content: '❯';
+		position: absolute;
+		left: calc(12px - var(--cn-gut));
+		top: 6px;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		line-height: var(--sf-lh);
+		color: var(--t4);
+	}
+
+	/* ---------- thinking: full text while live, fading into the disclosure on completion */
+	:scope .sf-section[data-role^='omp.thinking'] {
+		display: grid;
+		grid-template-rows: min-content 1fr;
+		row-gap: 2px;
+		transition:
+			grid-template-rows 0.28s var(--out),
+			row-gap 0.28s var(--out);
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-head {
+		position: relative;
+		justify-self: start;
+		min-height: var(--sf-lh);
+		gap: var(--sf-cw);
+		margin: 0;
+		padding: 0;
+		font-size: inherit;
+		color: var(--t4);
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsible > .sf-section-head:hover {
+		background: none;
+		color: var(--t3);
+	}
+	/* Expand thoughts (omp-transcript.css): a finished thought has no head, so the section carries
+	   the ✻ on its first line; a chain shows one */
+	:scope.sf-thoughts-open .sf-section[data-role='omp.thinking'] {
+		position: relative;
+		row-gap: 0;
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-head::before,
+	:scope.sf-thoughts-open .sf-section[data-role='omp.thinking']:not(.sf-thought-more)::before {
+		content: '✻';
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		color: var(--t4);
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-head .sf-chev {
+		width: var(--sf-cw);
+		opacity: 1;
+		color: var(--t4);
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsed > .sf-section-head .sf-chev {
+		transform: rotate(-90deg);
+	}
+	:scope .sf-section[data-role^='omp.thinking']:not(.collapsed) > .sf-section-head .sf-chev {
+		transform: none;
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body {
+		display: flex;
+		min-height: 0;
+		margin: 0 0 0 calc(0.5 * var(--sf-cw));
+		padding: 0 0 0 calc(2.5 * var(--sf-cw));
+		box-shadow: inset 1px 0 0 var(--l2);
+		font-style: normal;
+		overflow: hidden;
+		opacity: 1;
+		transition: opacity 0.2s var(--ease);
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body > * {
+		flex-shrink: 0;
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsed {
+		grid-template-rows: min-content 0fr;
+		row-gap: 0;
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsed > .sf-section-body {
+		opacity: 0;
+		visibility: hidden;
+		animation: cn-think-hide 0.28s;
+	}
+}
+/* Keep painting through the fold; hidden afterward also removes the content from keyboard navigation. */
+@keyframes cn-think-hide {
+	from,
+	to {
+		visibility: visible;
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-section[data-role='omp.thinking.live'] > .sf-section-head::before {
+		color: var(--omp-thinkingMedium, var(--accent-ink));
+	}
+	:scope [data-role='omp.thinking.spin'] {
+		display: none;
+	}
+	/* the idle recap: ※ in the gutter, the line in the thought's color */
+	:scope .sf-row[data-role='omp.recap'] {
+		position: relative;
+		font-size: inherit;
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-row[data-role='omp.recap'] > .sf-icon {
+		display: none;
+	}
+	:scope .sf-row[data-role='omp.recap']::before {
+		content: '※';
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		font-style: normal;
+		color: var(--t4);
+	}
+
+	/* ---------- the work fold: the head is one dim line with ✻ in the gutter, as a
+	   thought's; the run's blocks keep their own gutter glyphs, no rule ties them */
+	:scope.sf-main .sf-work-head {
+		min-height: var(--sf-lh);
+		gap: var(--sf-cw);
+		border-radius: 0;
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope.sf-main .sf-work-head:hover {
+		color: var(--t3);
+	}
+	:scope.sf-main :is(.sf-work-label, .sf-work-counter):focus-visible {
+		box-shadow: 0 0 0 2px var(--accent-ring);
+		border-radius: 3px;
+	}
+	:scope.sf-main .sf-work-head::before {
+		content: '✻';
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope.sf-main .sf-work-head .sf-chev {
+		width: var(--sf-cw);
+		color: inherit;
+	}
+	/* its lines a terminal row each in the one face, dim as the head */
+	:scope.sf-main {
+		--sf-work-gap: var(--cn-gap);
+	}
+	:scope.sf-main :is(.sf-work-more, .sf-work-line) {
+		border-radius: 0;
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope.sf-main .sf-work-more {
+		min-height: var(--sf-lh);
+	}
+	:scope.sf-main :is(.sf-work-more, .sf-work-line):hover {
+		color: var(--t1);
+	}
+	:scope .sf-work-line > .sf-work-row {
+		gap: var(--sf-cw);
+		min-height: var(--sf-lh);
+	}
+	/* each line's glyph in the gutter, where a tool's ● and a thought's ✻ go, dim */
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic {
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		color: var(--t4);
+	}
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic .ico {
+		display: none;
+	}
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic::before {
+		content: '●';
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-work-line.thought > .sf-work-row > .sf-work-ic::before {
+		content: '✻';
+	}
+	/* what a bash call did tints its glyph instead of a dot: amber when it wrote files, the accent
+	   when it ran an outside program (a failure's red wins) */
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic[data-access]::after {
+		content: none;
+	}
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic[data-access='write'] {
+		color: var(--omp-warning, var(--warn-ink));
+	}
+	:scope .sf-work-line > .sf-work-row > .sf-work-ic[data-access='execute'] {
+		color: var(--sf-c-accent);
+	}
+	:scope .sf-work-line[data-state='error'] > .sf-work-row > .sf-work-ic {
+		color: var(--omp-error, var(--bad-ink));
+	}
+	:scope .sf-work-row > .sf-work-spot {
+		font: inherit;
+	}
+	/* the head's words and figures on the row's baseline, as every terminal line's and its ✻:
+	   one face and line height, no trim to the capitals */
+	:scope.sf-main
+		.sf-work-head
+		:is(.sf-work-label, .sf-work-stat, .sf-work-spot-icon, .sf-work-spot-count) {
+		text-box: normal;
+	}
+	/* a thought shown whole in a run: its words on the column, as the lines' */
+	:scope.sf-main > .sf-work .sf-section[data-role^='omp.thinking'] > .sf-section-body,
+	:scope.sf-main > * > .sf-section.sf-work[data-role^='omp.thinking'] > .sf-section-body {
+		padding-left: 0;
+	}
+	/* its steps' dots in the gutter where the lines' glyphs go (✻ for the first, read inline), so
+	   the body lets them out */
+	:scope.sf-main > .sf-work .sf-section[data-role^='omp.thinking'] > .sf-section-body > .sf-rail,
+	:scope.sf-main
+		> *
+		> .sf-section.sf-work[data-role^='omp.thinking']
+		> .sf-section-body
+		> .sf-rail {
+		--sf-step-x: calc(var(--sf-cw) - var(--cn-gut));
+		--sf-step-pad: 0px;
+	}
+	:scope.sf-main
+		> .sf-work
+		.sf-section[data-role^='omp.thinking']
+		> .sf-section-body:has(> .sf-rail),
+	:scope.sf-main
+		> *
+		> .sf-section.sf-work[data-role^='omp.thinking']
+		> .sf-section-body:has(> .sf-rail) {
+		overflow: visible;
+	}
+	/* read inline (fold thinking off), a collapsed thought still shows its steps */
+	:scope.sf-main
+		> .sf-work-inline
+		.sf-section[data-role^='omp.thinking'].collapsed
+		> .sf-section-body:has(> .sf-rail),
+	:scope.sf-main
+		> *
+		> .sf-section.sf-work-inline[data-role^='omp.thinking'].collapsed
+		> .sf-section-body:has(> .sf-rail) {
+		opacity: 1;
+		visibility: visible;
+		animation: none;
+	}
+	:scope.sf-main
+		> .sf-work-inline
+		.sf-section[data-role='omp.thinking']
+		> .sf-section-body
+		> .sf-rail
+		> .sf-step
+		> .sf-step-ic,
+	:scope.sf-main
+		> *
+		> .sf-section.sf-work-inline[data-role='omp.thinking']
+		> .sf-section-body
+		> .sf-rail
+		> .sf-step
+		> .sf-step-ic {
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		color: var(--t4);
+	}
+	:scope .sf-rail > .sf-step > .sf-step-ic .ico {
+		display: none;
+	}
+	:scope .sf-rail > .sf-step > .sf-step-ic::before {
+		content: '✻';
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-col[data-role='omp.fleet.receipt'] {
+		min-height: var(--sf-lh);
+		font: inherit;
+	}
+	:scope .sf-work-row > :is(.sf-work-cmd, .sf-work-time) {
+		font: inherit;
+	}
+
+	/* ---------- tools: no frame; ● in the gutter carries the status */
+	:scope .sf-tool.card,
+	:scope .sf-tool.card.st-running,
+	:scope .sf-tool.card.st-pending,
+	:scope .sf-tool.card.st-error,
+	:scope .sf-tool.card.st-ask {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-tool-st {
+		display: none;
+	}
+	:scope .sf-tool.card.st-error > .sf-tool-head {
+		animation: none;
+	}
+	:scope .sf-tool-head,
+	:scope .sf-tool.inline > .sf-tool-head {
+		position: relative;
+		gap: var(--sf-cw);
+		min-height: var(--sf-lh);
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+	}
+	:scope .sf-tool.collapsible > .sf-tool-head:hover {
+		background: none;
+	}
+	:scope .sf-tool.collapsible > .sf-tool-head:hover .sf-tool-title {
+		text-decoration: underline;
+		text-decoration-color: var(--l3);
+	}
+	:scope .sf-tool-head:focus-visible {
+		box-shadow: 0 0 0 2px var(--accent-ring);
+		border-radius: 3px;
+	}
+	:scope .sf-tool-ic {
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		color: var(--t4);
+	}
+	:scope .sf-tool-ic .ico {
+		display: none;
+	}
+	:scope .sf-tool-ic::before {
+		content: '●';
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-tool.st-done > .sf-tool-head > .sf-tool-ic {
+		color: var(--omp-success, var(--ok-ink));
+	}
+	:scope .sf-tool.st-running > .sf-tool-head > .sf-tool-ic {
+		color: var(--live-ink);
+		animation: sf-pulse 1.2s var(--ease) infinite;
+	}
+	:scope .sf-tool.st-error > .sf-tool-head > .sf-tool-ic {
+		color: var(--omp-error, var(--bad-ink));
+	}
+	:scope .sf-tool.st-cancelled > .sf-tool-head > .sf-tool-ic {
+		color: var(--t4);
+	}
+	/* the line: title · target · leader · meta badges · note exit, then the time */
+	:scope .sf-tool-line {
+		align-items: baseline;
+		gap: var(--sf-cw);
+	}
+	:scope .sf-tool-title,
+	:scope .sf-tool-body .sf-tool-title {
+		font:
+			500 var(--sf-fs)/var(--sf-lh) var(--tv-font, var(--mono)),
+			monospace;
+		letter-spacing: 0;
+		color: var(--omp-toolTitle, var(--t1));
+	}
+	:scope .sf-tool-target {
+		font-size: inherit;
+		color: var(--t3);
+	}
+	:scope .sf-tool-target:is(.query, .pattern) {
+		color: var(--warn-ink);
+	}
+	:scope .sf-tool-target:is(.query, .pattern) .q {
+		color: inherit;
+	}
+	:scope .sf-tool-target.path .dir {
+		color: var(--t4);
+	}
+	:scope .sf-tool-target.path .name {
+		font-weight: 400;
+		color: var(--warn-ink);
+	}
+	:scope .sf-tool-target.path .ln {
+		color: var(--t4);
+	}
+	:scope .sf-tool-sp {
+		order: 1;
+		flex: 1 1 0;
+		min-width: calc(3 * var(--sf-cw));
+		height: 1px;
+		align-self: center;
+		background: repeating-linear-gradient(90deg, var(--l3) 0 1px, transparent 1px 5px);
+	}
+	:scope .sf-tool-meta,
+	:scope .sf-tool-line > .sf-badge {
+		order: 2;
+	}
+	:scope .sf-tool-note,
+	:scope .sf-tool-exit {
+		order: 3;
+	}
+	:scope .sf-tool-meta {
+		font-size: inherit;
+		color: var(--t3);
+	}
+	:scope .sf-tool-note {
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope .sf-tool-line > .sf-badge,
+	:scope .sf-tool-exit {
+		align-self: baseline;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--tc);
+	}
+	:scope .sf-tool-line > .sf-badge:not([data-tone]),
+	:scope .sf-tool-line > .sf-badge[data-tone='neutral'] {
+		color: var(--t3);
+	}
+	:scope .sf-tool-exit {
+		color: var(--omp-error, var(--bad-ink));
+	}
+	:scope .sf-tool-time {
+		font:
+			var(--sf-fs)/var(--sf-lh) var(--tv-font, var(--mono)),
+			monospace;
+		color: var(--t3);
+	}
+	:scope .sf-tool:not(.st-running):not(.st-pending) .sf-tool-time {
+		color: var(--t3);
+	}
+	:scope .sf-tool-head > .sf-chev {
+		width: var(--sf-cw);
+		color: var(--t4);
+	}
+	:scope .sf-tool-act {
+		font: 12px/1 var(--tv-font, var(--mono));
+		border-radius: 4px;
+	}
+
+	/* body: flush under the head; results as tree rows, anything else behind a 1px guide */
+	:scope .sf-tool-body,
+	:scope .sf-tool.inline > .sf-tool-body {
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		box-shadow: none;
+		color: var(--t2);
+	}
+	:scope
+		.sf-tool:not([data-role='omp.tool.eval']):not(.clamp-children)
+		> .sf-tool-body
+		> :not([data-role='omp.tool.file']):not([data-role='omp.tool.sources']):not(
+			[data-role='omp.tool.source']
+		):not([data-role='omp.tool.files']):not(.sf-tool),
+	:scope .sf-tool.clamped:not([data-role='omp.tool.eval']) > .sf-tool-body > * {
+		margin-left: calc(0.5 * var(--sf-cw));
+		padding-left: calc(2.5 * var(--sf-cw));
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	:scope .sf-tool-body > .sf-tool-hr::before {
+		display: none;
+	}
+	/* runs read as a fence after Run: ```bash, the input behind a rule, ```, the output, the foot */
+	:scope .sf-tool [data-role='omp.run'] {
+		--run-px: 0px;
+		--run-py: 0px;
+		overflow: visible;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-tool [data-role='omp.run'] > * + * {
+		box-shadow: none;
+	}
+	:scope .sf-tool [data-role='omp.run'] > .sf-code::before,
+	:scope .sf-tool [data-role='omp.run'] > .sf-code::after {
+		content: '```';
+		display: block;
+		height: var(--sf-lh);
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope .sf-tool [data-role='omp.run'] > .sf-code[data-role='omp.tool.bash.command']::before {
+		content: '```bash';
+	}
+	:scope .sf-tool [data-role='omp.run'] > .sf-code > .sf-code-body {
+		margin-left: calc(0.5 * var(--sf-cw));
+		padding-left: calc(1.5 * var(--sf-cw));
+		box-shadow: inset 1px 0 0 var(--l3);
+	}
+	:scope .sf-tool [data-role='omp.run'][data-tone='error'] > .sf-code > .sf-code-body {
+		box-shadow: inset 1px 0 0 var(--omp-error, var(--bad));
+	}
+	:scope .sf-tool [data-role='omp.run'][data-tone='warning'] > .sf-code > .sf-code-body {
+		box-shadow: inset 1px 0 0 var(--warn);
+	}
+	:scope .sf-tool [data-role='omp.run'] :is(.sf-ansi-more, .sf-code-more) {
+		height: var(--sf-lh);
+		margin: 0 0 0 -8px;
+		font:
+			12px/1 var(--tv-font, var(--mono)),
+			monospace;
+	}
+	:scope .sf-tool .sf-row[data-role='omp.run.foot'] {
+		min-height: var(--sf-lh);
+		gap: var(--sf-cw);
+		font:
+			12px/1 var(--tv-font, var(--mono)),
+			monospace;
+	}
+	:scope .sf-tool-body .sf-md .md {
+		color: var(--t3);
+	}
+	:scope .sf-tool.clamped > .sf-tool-body {
+		max-height: calc(var(--sf-clamp) + 2px);
+	}
+	/* tree rows: ├─ each, └─ on the last */
+	:scope .sf-tool-body :is([data-role='omp.tool.source'], [data-role='omp.tool.file']) {
+		gap: 0;
+		min-height: var(--sf-lh);
+		align-items: baseline;
+	}
+	:scope .sf-tool-body :is([data-role='omp.tool.source'], [data-role='omp.tool.file'])::before {
+		content: '├─';
+		flex: none;
+		width: calc(3 * var(--sf-cw));
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope
+		.sf-tool-body
+		:is([data-role='omp.tool.source'], [data-role='omp.tool.file']):last-child::before {
+		content: '└─';
+	}
+	:scope .sf-tool-body [data-role='omp.tool.sources'] {
+		gap: 0;
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > .sf-badge {
+		display: none;
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > .sf-text {
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] .sf-link {
+		color: var(--t2);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] .sf-link:hover {
+		color: var(--t1);
+		text-decoration: underline;
+		text-decoration-color: var(--l3);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > :nth-child(3) {
+		flex: none;
+		margin-left: auto;
+		padding-left: calc(2 * var(--sf-cw));
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > :nth-child(3) .sf-t-muted {
+		color: var(--t4);
+	}
+	/* the excerpt: its own lines under the title, past the branch; the title gives way so the
+	   branch, title and meta keep to the first line */
+	:scope .sf-tool-body [data-role='omp.tool.source']:has(> [data-role='omp.tool.excerpt']) {
+		flex-wrap: wrap;
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > :nth-child(2) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > [data-role='omp.tool.excerpt'] {
+		flex: 1 1 100%;
+		padding-left: calc(3 * var(--sf-cw));
+	}
+	:scope .sf-tool-body [data-role='omp.tool.source'] > [data-role='omp.tool.excerpt'] .sf-t-muted {
+		color: var(--t4);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.file'] > * + * {
+		margin-left: var(--sf-cw);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.file'] .sf-t-path {
+		color: var(--t2);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.file'] .sf-t-path .dir {
+		color: var(--t4);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.chip'] {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	/* the clamp's "N more lines": the tree's last row */
+	:scope .sf-tool-more,
+	:scope .sf-tool.inline > .sf-tool-more {
+		height: var(--sf-lh);
+		gap: var(--sf-cw);
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope .sf-tool-more::before {
+		content: '└─';
+		width: calc(2 * var(--sf-cw));
+		color: var(--t4);
+	}
+	:scope .sf-tool.clamped.tail > .sf-tool-more {
+		margin: 0;
+	}
+	:scope .sf-tool.clamped.tail > .sf-tool-more::before {
+		content: '┌─';
+	}
+	:scope .sf-tool-more:hover {
+		background: none;
+		color: var(--t2);
+	}
+	/* a terminal's page answers with ink: where no plate shows under the pointer a press adds
+	   none, and nothing dips */
+	:scope .sf-tool.collapsible > .sf-tool-head:active:not(:has(button:active)),
+	:scope .sf-tool-more:active {
+		background: none;
+	}
+	:scope .sf-tool-more:active,
+	:scope .sf-tool :is(.sf-ansi-more, .sf-code-more):active,
+	:scope [data-role='omp.composer.stop']:active,
+	:scope [data-role='omp.composer.send']:active .kbd {
+		transform: none;
+		scale: none;
+	}
+	:scope .sf-tool-more .kbd {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--t3);
+	}
+	/* nested tools and agent rows keep the tree's quiet grays */
+	:scope .sf-tool-body .sf-tool-ic {
+		left: calc(0px - 2 * var(--sf-cw));
+	}
+	:scope .sf-tool-body .sf-tool > .sf-tool-head {
+		min-height: var(--sf-lh);
+	}
+	:scope .sf-tool-body [data-role='omp.tool.stats'],
+	:scope .sf-tool-body [data-role='omp.tool.notice'],
+	:scope .sf-tool-body [data-role='omp.tool.context'] {
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope [data-role='omp.tool.bash.output'],
+	:scope [data-role='omp.tool.proc.log'] {
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	:scope .sf-agent-name,
+	:scope .sf-agent-task,
+	:scope .sf-ck-ph .t,
+	:scope .sf-ck-note {
+		font-family: inherit;
+		font-size: inherit;
+	}
+	:scope .sf-agent-row {
+		min-height: calc(1.5 * var(--sf-lh));
+	}
+	:scope .sf-ck-ph .t {
+		font-weight: 500;
+	}
+	:scope .sf-tool-body .sf-section > .sf-section-head {
+		font: inherit;
+		color: var(--t3);
+	}
+
+	/* ---------- prose: mono, color is the only hierarchy */
+	:scope .sf-md .md code {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--omp-mdCode, var(--t1));
+	}
+	:scope .sf-md .md :is(h1, h2, h3, h4) code {
+		color: inherit;
+	}
+	:scope.sf-main .sf-md .md :is(h1, h2, h3, h4),
+	:scope.sf-main .sf-md .md > :is(h1, h2, h3, h4):first-child {
+		margin: calc(0.5 * var(--sf-lh)) 0 calc(0.25 * var(--sf-lh));
+	}
+	:scope.sf-main .sf-md > .md:first-child > :is(h1, h2, h3, h4):first-child {
+		margin-top: 0;
+	}
+	:scope .sf-md .md strong {
+		color: var(--t1);
+	}
+	:scope .sf-md .md ul:not(.tasks) {
+		list-style: none;
+		padding-left: 0;
+	}
+	:scope .sf-md .md ul:not(.tasks) > li {
+		position: relative;
+		margin: 0 0 2px;
+		padding-left: calc(2 * var(--sf-cw));
+	}
+	:scope .sf-md .md ul:not(.tasks) > li::before {
+		content: '-';
+		position: absolute;
+		left: 0;
+		top: 0;
+		/* a glyph, not the house dot: none of its box */
+		width: auto;
+		height: auto;
+		border-radius: 0;
+		background: none;
+		color: var(--omp-mdListBullet, var(--t4));
+	}
+	:scope .sf-md .md li li {
+		color: var(--t2);
+	}
+	:scope .sf-md .md ul:not(.tasks) ul:not(.tasks) > li::before {
+		content: '·';
+	}
+	:scope .sf-md .md li > .li-t > :is(ul, ol) {
+		margin-top: 2px;
+	}
+	:scope .sf-md .md ol {
+		padding-left: calc(3 * var(--sf-cw));
+	}
+	:scope .sf-md .md .callout {
+		gap: var(--sf-cw);
+	}
+	/* tabs and folds on the transcript's rhythm */
+	:scope .sf-md .md :is(.md-tabs, .md-details, .md-columns) {
+		margin: calc(0.25 * var(--sf-lh)) 0 calc(0.5 * var(--sf-lh));
+	}
+	:scope .sf-md .md .md-tab {
+		padding: 0 var(--sf-cw);
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-md .md :is(.md-steps, .md-stats, .md-tree-block, .md-cards, .md-diff) {
+		margin: calc(0.25 * var(--sf-lh)) 0 calc(0.5 * var(--sf-lh));
+	}
+	/* steps, tiles, trees and diffs in the terminal's face and rhythm */
+	:scope .sf-md .md .md-step {
+		padding-bottom: calc(0.25 * var(--sf-lh));
+	}
+	:scope .sf-md .md .md-diff {
+		font: inherit;
+		--md-cw: var(--sf-cw);
+		border-radius: 0;
+		box-shadow: inset 1px 0 0 var(--l3);
+	}
+	:scope .sf-md .md .md-stat-to {
+		font-size: 1.3em;
+	}
+	:scope .sf-md .md .callout .co-ic {
+		width: 14px;
+		height: 14px;
+		margin-top: calc((var(--sf-lh) - 14px) / 2);
+	}
+	:scope .sf-md .md blockquote {
+		border-left: 0;
+		padding-left: calc(2 * var(--sf-cw));
+		box-shadow: inset 1px 0 0 var(--omp-mdQuoteBorder, var(--l3));
+	}
+	/* fences: ```lang, a left rule, ``` */
+	:scope .sf-md .md .code {
+		margin: 2px 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-md .md .code-head {
+		position: sticky;
+		justify-content: flex-start;
+		gap: 0;
+		height: var(--sf-lh);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: var(--bg-3);
+		font: inherit;
+		color: var(--t4);
+		opacity: 1;
+	}
+	:scope .sf-md .md .code-head::before {
+		content: '```';
+	}
+	:scope .sf-md .md .code-head .code-copy {
+		margin-left: auto;
+		height: var(--sf-lh);
+		padding: 0 6px;
+		border-radius: 4px;
+		font: 12px/1 var(--tv-font, var(--mono));
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+	}
+	:scope .sf-md .md .code:hover .code-copy,
+	:scope .sf-md .md .code.head-shown .code-copy,
+	:scope .sf-md .md .code-copy:focus-visible {
+		opacity: 1;
+	}
+	:scope .sf-md .md .code-head .code-run {
+		margin-left: auto;
+		height: var(--sf-lh);
+		padding: 0 6px;
+		border-radius: 4px;
+		font: 12px/1 var(--tv-font, var(--mono));
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+	}
+	:scope .sf-md .md .code-head .code-run + .code-copy {
+		margin-left: 0;
+	}
+	:scope .sf-md .md .code:hover .code-run,
+	:scope .sf-md .md .code-run:focus-visible,
+	:scope .sf-md .md .code.running .code-run {
+		opacity: 1;
+	}
+	/* a run's output follows the closing fence, as a command's output follows its prompt line */
+	:scope .sf-md .md .code.ran::after {
+		content: none;
+		display: none;
+	}
+	:scope .sf-md .md .code-out {
+		padding: 0;
+		box-shadow: none;
+	}
+	:scope .sf-md .md .code-out::before {
+		content: '```';
+		display: block;
+		height: var(--sf-lh);
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope .sf-md .md .code-out-foot {
+		height: var(--sf-lh);
+		font: 12px/1 var(--tv-font, var(--mono));
+	}
+	:scope .sf-md .md .code pre {
+		margin-left: calc(0.5 * var(--sf-cw));
+		padding: 0 0 0 calc(1.5 * var(--sf-cw));
+		box-shadow: inset 1px 0 0 var(--l3);
+		color: var(--omp-mdCodeBlock, var(--t2));
+	}
+	:scope .sf-md .md .code::after {
+		content: '```';
+		display: block;
+		height: var(--sf-lh);
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* mermaid figures read as their fence: ```mermaid · kind, the diagram behind a left rule, ```;
+	   drawn straight on the transcript, the pane's ground their paper */
+	:scope .sf-md {
+		--fig-paper: var(--bg-3);
+	}
+	:scope .sf-md .md .mfig {
+		margin: 2px 0;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	:scope .sf-md .md .mfig-head {
+		gap: 0;
+		height: var(--sf-lh);
+		padding: 0;
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope .sf-md .md .mfig-head::before {
+		content: '```';
+	}
+	:scope .sf-md .md .mfig-head .ico {
+		display: none;
+	}
+	:scope .sf-md .md .mfig-head > .btn {
+		height: var(--sf-lh);
+		padding: 0 6px;
+		border-radius: 4px;
+		font: 12px/1 var(--tv-font, var(--mono));
+	}
+	:scope .sf-md .md .mfig-body,
+	:scope .sf-md .md .mfig-src {
+		margin-left: calc(0.5 * var(--sf-cw));
+		padding: 4px 0 4px calc(1.5 * var(--sf-cw));
+		place-items: start;
+		box-shadow: inset 1px 0 0 var(--l3);
+	}
+	:scope .sf-md .md .mfig::after {
+		content: '```';
+		display: block;
+		height: var(--sf-lh);
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* model figures: ```obj, a space, what arrived; the reset button keeps its icon, a line tall */
+	:scope .sf-md .md .m3d-facts {
+		margin-left: var(--sf-cw);
+		font: inherit;
+	}
+	:scope .sf-md .md .mfig-head .m3d-reset {
+		height: var(--sf-lh);
+	}
+	:scope .sf-md .md .mfig-head .m3d-reset .ico {
+		display: block;
+	}
+	:scope .sf-md .md.streaming > :is(p, h1, h2, h3, h4):last-child::after,
+	:scope .sf-md .md.streaming > :is(ul, ol):last-child > li:last-child > .li-t::after {
+		width: var(--sf-cw);
+		height: var(--sf-lh);
+		margin-left: 1px;
+		vertical-align: top;
+		border-radius: 0;
+		background: var(--t1);
+		opacity: 0.8;
+		animation: cn-blink 1s steps(1) infinite;
+	}
+}
+@keyframes cn-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* ---------- notices, markers, errors: one line each, the gutter carries the tone */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-section[data-role^='omp.notice.'] > .sf-section-head,
+	:scope [data-role^='omp.marker.'],
+	:scope [data-role='omp.tool.elided'] {
+		font-size: inherit;
+	}
+	/* notice rows: a tone glyph for the icon (in the gutter when the row stands
+	   alone in the transcript), a warning or error line in its tone's color */
+	:scope .sf-row[data-role^='omp.notice.'] {
+		position: relative;
+		gap: var(--sf-cw);
+		font-size: inherit;
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-row[data-role^='omp.notice.'] > .sf-icon {
+		display: none;
+	}
+	:scope .sf-row[data-role^='omp.notice.']::before {
+		content: '·';
+		flex: none;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		color: var(--t4);
+	}
+	:scope .sf-row[data-role='omp.notice.success']::before {
+		content: '✓';
+		color: var(--ok);
+	}
+	:scope .sf-row[data-role='omp.notice.warning']::before {
+		content: '!';
+		color: var(--warn);
+	}
+	:scope .sf-row[data-role='omp.notice.error']::before {
+		content: '✗';
+		color: var(--bad);
+	}
+	:scope.sf-main > .sf-row[data-role^='omp.notice.']::before {
+		position: absolute;
+		left: calc(0px - var(--cn-gut));
+		top: 0;
+	}
+	:scope .sf-row[data-role='omp.notice.warning'] {
+		color: var(--sf-c-warning);
+	}
+	:scope .sf-row[data-role='omp.notice.error'] {
+		color: var(--sf-c-error);
+	}
+	:scope .sf-card[data-role='omp.error'] {
+		margin-left: -12px;
+		border-radius: 0;
+		background: linear-gradient(90deg, var(--bad-tint), transparent 70%);
+		box-shadow:
+			inset 0 1px 0 var(--bad-border),
+			inset 0 -1px 0 var(--bad-border);
+	}
+	:scope .sf-card[data-role='omp.error']::before {
+		content: '✗';
+		position: absolute;
+		left: calc(12px - var(--cn-gut));
+		top: 6px;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		line-height: var(--sf-lh);
+		color: var(--bad);
+	}
+	:scope .sf-card[data-role='omp.error'] > .sf-card-head {
+		min-height: var(--sf-lh);
+		padding: 6px 12px 2px;
+	}
+	:scope .sf-card[data-role='omp.error'] > .sf-card-head .sf-card-ic {
+		display: none;
+	}
+	:scope .sf-card[data-role='omp.error'] > .sf-card-head .sf-head {
+		font: 600 var(--sf-fs)/var(--sf-lh) var(--tv-font, var(--mono));
+		color: var(--bad-ink);
+	}
+	:scope .sf-card[data-role='omp.error'] > .sf-card-body {
+		padding: 0 12px 6px;
+		gap: 6px;
+	}
+	:scope [data-role='omp.error.actions'] {
+		margin-left: -6px;
+		font: inherit;
+	}
+	:scope [data-role='omp.error.action'] {
+		height: var(--sf-lh);
+		gap: var(--sf-cw);
+		padding: 0 6px;
+		border-radius: 3px;
+	}
+	:scope .sf-card:is([data-role='omp.custom'], [data-role='omp.hook']) > .sf-card-head .sf-head {
+		font: 600 var(--sf-fs)/var(--sf-lh) var(--tv-font, var(--mono));
+	}
+	:scope
+		:is(
+			.sf-row[data-role='omp.advisor.head'],
+			[data-role='omp.advisor.source'],
+			[data-role='omp.advisor.note']
+		) {
+		font: var(--sf-fs)/var(--sf-lh) var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope .sf-row[data-role='omp.advisor.head'] {
+		font-weight: 600;
+	}
+	:scope .sf-row[data-role='omp.advisor.note'] > .sf-icon {
+		height: 16px;
+		margin-top: calc((var(--sf-lh) - 16px) / 2);
+	}
+	:scope
+		.sf-section:is(
+			[data-role='omp.compaction'],
+			[data-role='omp.handoff'],
+			[data-role='omp.branch'],
+			[data-role='omp.task.context']
+		)
+		> .sf-section-head {
+		--divider-inset: var(--sf-cw);
+		> .sf-head {
+			height: var(--sf-lh);
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			font-size: inherit;
+			color: var(--t3);
+		}
+	}
+	:scope
+		.sf-section:is(
+			[data-role='omp.compaction'],
+			[data-role='omp.handoff'],
+			[data-role='omp.branch'],
+			[data-role='omp.task.context']
+		)
+		> .sf-section-head::before,
+	:scope
+		.sf-section:is(
+			[data-role='omp.compaction'],
+			[data-role='omp.handoff'],
+			[data-role='omp.branch'],
+			[data-role='omp.task.context']
+		)
+		> .sf-section-head::after {
+		height: 1px;
+		background: repeating-linear-gradient(90deg, var(--l3) 0 1px, transparent 1px 5px);
+	}
+	:scope [data-role='omp.compaction.caption'] {
+		font: inherit;
+		color: var(--t4);
+	}
+
+	/* ---------- dock: the activity line (working row · todo); rows start where
+	   the transcript's gutter does (the measure's left edge); a bare status
+	   column (omp-composer.css) in the line's place */
+	:scope .sf-row[data-role='omp.hud.activity'],
+	:scope.sf-dock > .sf-col[data-role='omp.hud.status'] {
+		/* the pills row over it: its pill, 6px margin, the dock's gap */
+		--sf-hud-clear: calc(var(--cn-pill) + 10px);
+		min-height: var(--sf-lh);
+		margin: 0 0 6px max(0px, (100% - 1040px) / 2);
+		font: inherit;
+	}
+	:scope .sf-row[data-role='omp.hud.activity'] {
+		gap: calc(2 * var(--sf-cw));
+	}
+	:scope .sf-row:is([data-role='omp.working'], [data-role='omp.hint.retry']) {
+		height: var(--sf-lh);
+		padding: 0;
+		gap: var(--sf-cw);
+		font: inherit;
+		color: var(--t2);
+	}
+	/* the retry hint holds the working row's place after a failed tool call; its
+	   key is plain line text, as in the terminal (with the exit hint's below) */
+	:scope .sf-row[data-role='omp.hint.retry'] {
+		color: var(--t3);
+	}
+	:scope [data-role='omp.working'] > .sf-spinner,
+	:scope [data-role='omp.hint.retry'] > .sf-icon {
+		justify-content: center;
+		width: calc(2 * var(--sf-cw));
+	}
+	:scope [data-role='omp.working'] .sf-shimmer,
+	:scope [data-role='omp.working.label'],
+	:scope [data-role='omp.working.sep'] {
+		font: inherit;
+	}
+	:scope [data-role='omp.working'] .sf-elapsed {
+		font: inherit;
+		color: var(--t3);
+	}
+	/* job lines: line text on the grid under the activity line, the trunk down
+	   the middle of the spinner's two cells, the dot in a cell of its own */
+	:scope .sf-col[data-role='omp.hud.jobs'] {
+		--job-trunk: var(--sf-cw);
+		--job-bend: 3px;
+		margin: 0 0 6px max(0px, (100% - 1040px) / 2);
+	}
+	:scope .sf-row[data-role='omp.hud.activity']:has(+ .sf-col[data-role='omp.hud.jobs']) {
+		margin-bottom: 0;
+	}
+	:scope .sf-row:is([data-role='omp.hud.job'], [data-role='omp.hud.job.more']) {
+		height: var(--sf-lh);
+		gap: var(--sf-cw);
+		font: inherit;
+		letter-spacing: 0;
+	}
+	:scope [data-role='omp.hud.job.hook'] {
+		width: var(--sf-cw);
+	}
+	:scope [data-role='omp.hud.job.time'] {
+		font: inherit;
+	}
+	/* the todo: line text, one cell of air, the hover a flat square fill */
+	:scope [data-role='omp.hud.activity'] .sf-ck-pill {
+		height: var(--sf-lh);
+		gap: var(--sf-cw);
+		padding: 0 var(--sf-cw);
+		border-radius: 4px;
+		font: inherit;
+	}
+	:scope [data-role='omp.hud.activity'] .sf-ck-pill .n {
+		font: inherit;
+	}
+	:scope .sf-row[data-role='omp.hud'],
+	:scope .sf-col[data-role='omp.queue'],
+	:scope .sf-row[data-role='omp.track'] {
+		max-width: calc(min(100%, 1040px) - var(--cn-gut));
+		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut));
+	}
+	/* the tray (omp-tray.css) on the transcript's measure, square-cornered like the prompt's box,
+	   ending over it instead of tucking behind its line; the activity line floats above it as
+	   without a tray */
+	:scope.sf-dock .sf-col[data-role='omp.tray'] {
+		box-sizing: border-box;
+		width: calc(min(100%, 1040px) - var(--cn-gut));
+		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut));
+		padding-bottom: 0;
+		border-radius: 4px;
+		backdrop-filter: none;
+		box-shadow: inset 0 0 0 1px var(--sf-tray-ring);
+	}
+	/* an extension's widget over the composer (autoresearch's status line or card) keeps the
+	   transcript's measure: its text starts and ends with the chat's */
+	:scope.sf-dock [data-role^='omp.widget.'] {
+		flex: none;
+		box-sizing: border-box;
+		width: calc(min(100%, 1040px) - var(--cn-gut));
+		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut));
+	}
+	:scope .sf-row:is([data-role='omp.hud.pill'], [data-role='omp.queue.item']) {
+		height: var(--cn-pill);
+		border-radius: 4px;
+		font: inherit;
+	}
+	:scope .sf-row[data-role='omp.hud.seg'] {
+		height: var(--sf-lh);
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+	}
+
+	/* ---------- composer: one prompt line in a hairline box. The editor column
+	   itself is bare so omp's bar under the line can run edge to edge; the box
+	   (and the attachment chips over it) sit on the measure, 12px proud of the
+	   transcript's text so the prompt's ❯ lines up with it. The box is omp's
+	   `line` row, or the editor itself when an older omp sends it bare */
+	:scope .sf-col[data-role='omp.editor'],
+	:scope .sf-col[data-role^='omp.editor.'] {
+		margin: 0;
+		min-height: 0;
+		padding: 0;
+		gap: 0;
+		border-radius: 0;
+		background: none;
+		backdrop-filter: none;
+		box-shadow: none;
+		animation: none;
+	}
+	:scope .sf-col[data-role^='omp.editor']::before,
+	:scope .sf-col[data-role^='omp.editor']::after {
+		display: none;
+	}
+	:scope
+		.sf-col[data-role^='omp.editor']
+		> :is(
+			[data-role='omp.composer.focus'],
+			[data-role='omp.composer.line'],
+			.sf-editor,
+			[data-role='omp.composer.chips']
+		) {
+		box-sizing: border-box;
+		flex: none;
+		width: calc(min(100%, 1040px) - var(--cn-gut) + 12px);
+		margin-left: calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut) - 12px);
+	}
+	/* attachments lead the column, over the context line (below), which stays on the box's edge;
+	   their margin keeps its share and window labels clear of the cards */
+	:scope .sf-col[data-role^='omp.editor'] > [data-role='omp.composer.chips'] {
+		order: -1;
+		gap: calc(0.5 * var(--sf-lh)) calc(2 * var(--sf-cw));
+		margin-bottom: 20px;
+	}
+	/* an attachment as omp's terminal draws it: 12×4 cells in a rounded frame in the chip's ink, the
+	   token bold in the top border and the caption in the bottom one, a text chip's first lines muted
+	   in it, a picture centred. The borders are the head's and the caption's corner pieces (::before,
+	   ::after) and the preview's sides, each down the middle of its cell as a box-drawing line is */
+	:scope .sf-card[data-role='omp.composer.chip'] {
+		/* omp's own color for the chip, else the tone (src/attach.rs) */
+		--chip: var(--tc, var(--accent));
+		--chip-line: 1px solid var(--chip);
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		box-sizing: border-box;
+		width: calc(14 * var(--sf-cw));
+		max-width: none;
+		height: calc(6 * var(--sf-lh));
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--chip);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-head,
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-text:nth-child(2) {
+		display: flex;
+		flex: none;
+		align-self: stretch;
+		align-items: center;
+		height: var(--sf-lh);
+		padding: 0 calc(0.5 * var(--sf-cw));
+		gap: 0;
+		font: inherit;
+		font-weight: 700;
+		letter-spacing: 0;
+		color: var(--chip);
+		white-space: pre;
+		:is(span, .sf-head) {
+			color: inherit;
+			font-weight: inherit;
+		}
+		.sf-head {
+			flex: none;
+			max-width: calc(10 * var(--sf-cw));
+			padding: 0 var(--sf-cw);
+			overflow: hidden;
+		}
+		&::before,
+		&::after {
+			content: '';
+			flex: 1 1 0;
+			min-width: var(--sf-cw);
+			height: calc(0.5 * var(--sf-lh));
+		}
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-head {
+		&::before,
+		&::after {
+			align-self: flex-end;
+			border-top: var(--chip-line);
+		}
+		&::before {
+			border-left: var(--chip-line);
+			border-top-left-radius: calc(0.5 * var(--sf-cw));
+		}
+		&::after {
+			border-right: var(--chip-line);
+			border-top-right-radius: calc(0.5 * var(--sf-cw));
+		}
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-text:nth-child(2) {
+		> span {
+			min-width: 0;
+			padding: 0 var(--sf-cw);
+			overflow: hidden;
+		}
+		&::before,
+		&::after {
+			align-self: flex-start;
+			border-bottom: var(--chip-line);
+		}
+		&::before {
+			border-left: var(--chip-line);
+			border-bottom-left-radius: calc(0.5 * var(--sf-cw));
+		}
+		&::after {
+			border-right: var(--chip-line);
+			border-bottom-right-radius: calc(0.5 * var(--sf-cw));
+		}
+	}
+	/* the interior: 12 cells between the side lines */
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > :first-child {
+		display: grid;
+		flex: 1 1 0;
+		align-self: stretch;
+		place-items: center;
+		width: auto;
+		height: auto;
+		min-width: 0;
+		/* over the picture's own `max` width (12 cells, the frame's sides included) */
+		max-width: none !important;
+		min-height: 0;
+		margin: 0 calc(0.5 * var(--sf-cw));
+		padding: 0 calc(0.5 * var(--sf-cw));
+		overflow: hidden;
+		border-left: var(--chip-line);
+		border-right: var(--chip-line);
+		border-radius: 0;
+		background: none;
+	}
+	/* no caption: the bottom border runs whole under the interior */
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > :first-child:last-child {
+		margin-bottom: calc(0.5 * var(--sf-lh));
+		border-bottom: var(--chip-line);
+		border-radius: 0 0 calc(0.5 * var(--sf-cw)) calc(0.5 * var(--sf-cw));
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] .sf-img-frame {
+		max-width: calc(12 * var(--sf-cw));
+		max-height: calc(4 * var(--sf-lh)) !important;
+		border-radius: 0;
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-meter:first-child {
+		width: auto;
+		height: auto;
+		padding: 0 calc(var(--sf-cw));
+		border-radius: 0;
+		background: none;
+	}
+	:scope
+		.sf-card[data-role='omp.composer.chip']
+		> .sf-card-body
+		> .sf-meter:first-child
+		.sf-mt-wave {
+		height: calc(2.4 * var(--sf-lh));
+		color: var(--chip);
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-text:first-child {
+		place-items: start;
+		font: inherit;
+		line-height: var(--sf-lh);
+		color: var(--sf-c-muted);
+		> span {
+			justify-self: stretch;
+			min-width: 0;
+			overflow: hidden;
+		}
+	}
+	:scope .sf-card[data-role='omp.composer.chip'] > .sf-card-body > .sf-progress {
+		left: calc(2 * var(--sf-cw));
+		right: calc(2 * var(--sf-cw));
+		bottom: calc(1.5 * var(--sf-lh));
+	}
+	/* the expand button in the box's top right, centred on its first line */
+	:scope [data-role='omp.composer.line'] > .sf-expand {
+		top: 8px;
+		right: 8px;
+	}
+	:scope .sf-col[data-role^='omp.editor'] > :is([data-role='omp.composer.line'], .sf-editor) {
+		gap: var(--sf-cw);
+		align-items: baseline;
+		min-height: 40px;
+		margin-bottom: 10px;
+		padding: calc((40px - var(--sf-lh)) / 2) 12px;
+		border-radius: 6px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+		transition:
+			box-shadow 0.3s var(--ease),
+			opacity 0.18s var(--ease),
+			margin 0.32s var(--ease);
+	}
+	/* talking to a /btw note: the box rings in the accent and glows */
+	:scope .sf-col[data-role='omp.editor.btw'] > :is([data-role='omp.composer.line'], .sf-editor) {
+		box-shadow:
+			inset 0 0 0 1px var(--accent-ring),
+			0 0 0 3px var(--accent-border),
+			0 1px 2px rgb(0 0 0 / 14%);
+	}
+	/* the context hairline runs along the box's top edge on its measure, clear of its corners, not across
+	   the pane. It stands in the column's flow, taking no room (its margins), so attachments over the box
+	   (ordered first) sit above it and never part it from the box */
+	:scope .sf-col[data-role^='omp.editor'] > .sf-meter[data-role='omp.composer.context'] {
+		/* the box starts 6px before the line, where a bud starts (its --bud-at) */
+		--ctx-bud-x: calc(var(--bud-at) - 6px);
+		position: relative;
+		top: auto;
+		right: auto;
+		flex: none;
+		left: calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut) - 6px);
+		width: calc(min(100%, 1040px) - var(--cn-gut));
+		margin: -11.5px 0 -2.5px;
+	}
+	/* viewing a subagent: a mono line over the box, on its measure, the agent in
+	   warning ink as omp's terminal names it and `esc main` as bare keys */
+	:scope .sf-col[data-role^='omp.editor'] > [data-role='omp.composer.focus'] {
+		height: 24px;
+		margin-top: 0;
+		margin-bottom: 4px;
+		padding: 0 12px;
+		box-shadow: none;
+		font: 12px/1 var(--tv-font, var(--mono));
+		color: var(--t3);
+	}
+	:scope [data-role='omp.composer.focus'] > .sf-icon,
+	:scope [data-role='omp.composer.focus'] > .sf-icon .ico {
+		width: 12px;
+		height: 12px;
+	}
+	:scope [data-role='omp.composer.crumb'],
+	:scope .sf-text[data-role='omp.composer.agent'] {
+		font: inherit;
+	}
+	:scope .sf-text[data-role='omp.composer.agent'] {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 500;
+	}
+	:scope .sf-row[data-role='omp.composer.exit'] {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:scope .sf-row[data-role='omp.composer.exit']:hover {
+		background: none;
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.exit'],
+			[data-role='omp.hint.retry'],
+			[data-role='omp.error.action']
+		)
+		.kbd {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--t2);
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor {
+		gap: var(--sf-cw);
+		align-items: baseline;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor::before {
+		content: '❯';
+		flex: none;
+		line-height: var(--sf-lh);
+		color: var(--accent-ink);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	:scope .sf-col[data-role='omp.editor.bash'] .sf-editor::before {
+		color: var(--omp-bashMode, var(--warn-ink));
+	}
+	:scope .sf-col[data-role='omp.editor.python'] .sf-editor::before {
+		color: var(--omp-pythonMode, var(--sf-info));
+	}
+	:scope .sf-col[data-role='omp.editor.btw-ask'] .sf-editor::before {
+		color: var(--omp-btwMode, var(--accent-ink));
+	}
+	/* a mode chip buds from the box's top-left rim (omp-composer.css) in the box's own fill and the
+	   terminal's face. The box's ring runs round box and bud as one contour: a stroke of their union
+	   (::before; the bud's width from view/composer.rs `fit_bud`), the btw glow a band outside it
+	   (::after), so no line crosses the bud's base. The context line lies on the ring and runs round
+	   the bud with it, and keeps the bud's room over the box, so attachments over it stay clear */
+	:scope:not(.sf-compact)
+		.sf-col[data-role^='omp.editor']:has(
+			> [data-role='omp.composer.line'] > [data-role='omp.composer.mode']
+		) {
+		--bud-at: 6px;
+		--bud-r: 4px;
+		margin-top: 0;
+		> [data-role='omp.composer.line'] {
+			--bud-plate: round-rect(0 var(--bud-h) 100% calc(100% - var(--bud-h)) / 6px);
+			position: relative;
+			box-shadow: none;
+		}
+		> [data-role='omp.composer.line']::before,
+		> [data-role='omp.composer.line']::after {
+			content: '';
+			position: absolute;
+			inset: calc(-1 * var(--bud-h)) 0 0;
+			pointer-events: none;
+			-aiden-shape: shape-union(var(--bud-f), var(--bud-plate), var(--bud-tab));
+			animation: omp-bud-rise var(--bud-in) backwards;
+		}
+		&:has(> [data-role='omp.composer.line'] > [data-role='omp.composer.mode'].sf-ghost)
+			> [data-role='omp.composer.line'] {
+			&::before,
+			&::after {
+				animation: omp-bud-sink var(--bud-out) both;
+			}
+		}
+		> [data-role='omp.composer.line']::before {
+			-aiden-shape-stroke: 1px;
+			background: var(--l3);
+		}
+		> [data-role='omp.composer.line'] > [data-role='omp.composer.mode'] {
+			padding: 0 calc(var(--bud-f) + var(--sf-cw));
+			font: inherit;
+			background: var(--bg-4);
+			backdrop-filter: none;
+		}
+		> [data-role='omp.composer.line'] > [data-role='omp.composer.mode']::before {
+			content: none;
+		}
+		> [data-role='omp.composer.line'] > [data-role='omp.composer.mode'].sf-act:hover {
+			background:
+				linear-gradient(
+					rgb(from var(--mode-color) r g b/10%),
+					rgb(from var(--mode-color) r g b/10%)
+				),
+				var(--bg-4);
+		}
+	}
+	/* the line keeps its place under a bud (omp-composer.css wraps it round the bud), the bud's
+	   room over the box in its margin */
+	html:not(.tn-phone)
+		:scope:not(.sf-compact)
+		.sf-col[data-role^='omp.editor']:has(
+			> [data-role='omp.composer.line'] > [data-role='omp.composer.mode']
+		)
+		> .sf-meter[data-role='omp.composer.context'] {
+		margin-top: calc(var(--bud-h) - 11.5px);
+	}
+	:scope:not(.sf-compact)
+		.sf-col[data-role='omp.editor.btw']:has(
+			> [data-role='omp.composer.line'] > [data-role='omp.composer.mode']
+		) {
+		> [data-role='omp.composer.line']::before {
+			background: var(--accent-ring);
+		}
+		> [data-role='omp.composer.line']::after {
+			-aiden-shape-stroke: 3px outside;
+			background: var(--accent-tint);
+		}
+	}
+	/* a block caret, as a terminal draws it: the whole cell */
+	:scope .sf-col[data-role^='omp.editor'] .sf-caret {
+		width: var(--sf-cw);
+		line-height: inherit;
+		border-radius: 0;
+		background: var(--t2);
+		opacity: 0.55;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.focused .sf-caret {
+		opacity: 0.8;
+	}
+	/* an empty draft's caret takes the first cell: its placeholder or suggestion starts a cell after it */
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.empty :is(.sf-ed-ph, .sf-ed-ghost) {
+		margin-left: calc(2 * var(--sf-cw));
+	}
+	/* tail: ◆ level · ⏎ (esc stop while working) */
+	:scope [data-role='omp.composer.tail'] {
+		gap: calc(2 * var(--sf-cw));
+	}
+	:scope [data-role='omp.composer.thinking'] {
+		height: var(--sf-lh);
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font: inherit;
+		color: var(--t2);
+	}
+	:scope [data-role='omp.composer.thinking']:hover {
+		background: none;
+		color: var(--t1);
+	}
+	/* the level's glyph becomes ◆: the pseudo takes the one visible cell, omp's ● sits clipped after it */
+	:scope [data-role='omp.composer.thinking'] > span:first-child {
+		display: inline-block;
+		width: var(--sf-cw);
+		overflow: hidden;
+		white-space: pre;
+		vertical-align: bottom;
+	}
+	:scope [data-role='omp.composer.thinking'] > span:first-child::before {
+		content: '◆';
+		display: inline-block;
+		width: var(--sf-cw);
+	}
+	:scope [data-role='omp.composer.send'] .kbd {
+		height: var(--sf-lh);
+		min-width: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope [data-role='omp.composer.send']:hover .kbd {
+		background: none;
+		color: var(--t1);
+	}
+	:scope [data-role='omp.composer.stop'] {
+		height: var(--sf-lh);
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		color: var(--t4);
+		text-transform: lowercase;
+	}
+	:scope [data-role='omp.composer.stop']::before {
+		content: 'esc ';
+		color: var(--t2);
+	}
+	:scope [data-role='omp.composer.stop']:hover {
+		background: none;
+		color: var(--omp-error, var(--bad-ink));
+	}
+
+	/* ---------- status line: a flat full-width segmented bar */
+	:scope .sf-status[data-role='omp.status'] {
+		height: 26px;
+		margin: 0 calc(0px - var(--tv-px, 0px)) calc(0px - var(--tv-py, 0px));
+		padding: 0;
+		background: var(--bg-1);
+		box-shadow: inset 0 1px 0 var(--l2);
+		font: 12px/1 var(--tv-font, var(--mono));
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	:scope .sf-status[data-role='omp.status'] :is(.sf-st-row, .sf-st-l, .sf-st-r) {
+		height: 100%;
+		gap: 0;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg {
+		height: 100%;
+		gap: 6px;
+		padding: 0 10px;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-st-r .sf-seg {
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg:hover {
+		background: var(--fill-2);
+		box-shadow: inset -1px 0 0 var(--l1);
+		color: var(--t1);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-t,
+	:scope .sf-status[data-role='omp.status'] .sf-seg .sf-seg-t {
+		font: inherit;
+		letter-spacing: 0;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-ic {
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-ic .ico {
+		width: 12px;
+		height: 12px;
+	}
+	:scope .sf-status .sf-seg[data-role='omp.status.pi'] {
+		width: auto;
+		padding: 0 10px;
+		background: var(--accent-tint-strong);
+		color: var(--accent-ink);
+		font-weight: 500;
+	}
+	:scope .sf-seg[data-role='omp.status.pi'] .sf-seg-ic {
+		color: var(--accent-ink);
+	}
+	:scope .sf-status .sf-seg[data-role='omp.status.pi']:hover {
+		background: var(--accent-tint-strong);
+	}
+	:scope .sf-status .sf-seg[data-role='omp.status.model'] {
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	:scope .sf-seg[data-role='omp.status.model'] .sf-seg-ic {
+		color: var(--t4);
+	}
+	:scope .sf-seg[data-role='omp.status.model'] .sf-seg-t {
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope
+		.sf-seg:is([data-role='omp.status.session_name'], [data-role='omp.status.session'])
+		.sf-seg-t {
+		color: var(--t3);
+	}
+	:scope .sf-seg[data-role='omp.status.token_rate'] .sf-seg-t {
+		color: var(--live-ink);
+	}
+
+	/* ---------- composer bar (model · effort · facts · usage · send): the same
+	   flat strip as the status line, edge to edge under the prompt box, led by
+	   the accent omp mark (`.sf-brand`, the view's deco) */
+	:scope .sf-row[data-role='omp.composer.bar'] {
+		align-items: stretch;
+		gap: 0;
+		height: 26px;
+		min-height: 26px;
+		margin: 0 calc(0px - var(--tv-px, 0px)) calc(0px - var(--tv-py, 0px));
+		border-radius: 0;
+		background: var(--bg-1);
+		box-shadow: inset 0 1px 0 var(--l2);
+		font: 12px/1 var(--tv-font, var(--mono));
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.composer.bar'] > .sf-brand {
+		display: flex;
+		flex: none;
+		align-items: center;
+		order: -1;
+		padding: 0 10px;
+		background: var(--accent-tint-strong);
+		box-shadow: inset -1px 0 0 var(--l1);
+		color: var(--accent-ink);
+	}
+	:scope .sf-brand > svg {
+		width: 13px;
+		height: 13px;
+	}
+	/* + is a cell of the strip, as the chips are */
+	:scope .sf-attach {
+		width: 32px;
+		height: auto;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+		color: var(--t3);
+	}
+	:scope .sf-attach:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope .sf-attach:active {
+		scale: none;
+	}
+	:scope .sf-attach .ico {
+		width: 13px;
+		height: 13px;
+	}
+	:scope .sf-row:is([data-role='omp.composer.model'], [data-role='omp.composer.effort']) {
+		height: auto;
+		gap: 6px;
+		padding: 0 10px;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope .sf-row:is([data-role='omp.composer.model'], [data-role='omp.composer.effort']):hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope .sf-row:is([data-role='omp.composer.model'], [data-role='omp.composer.effort']):active {
+		transform: none;
+		scale: none;
+	}
+	:scope .sf-row[data-role='omp.composer.model'] {
+		color: var(--t1);
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon {
+		color: var(--t4);
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon,
+	:scope [data-role='omp.composer.model'] > .sf-icon .ico,
+	:scope .sf-effort[data-role='omp.composer.model.effort'] {
+		width: 12px;
+		height: 12px;
+	}
+	/* tok/s: its own segment after the chips */
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.rate'] {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 0 10px;
+		box-shadow: inset -1px 0 0 var(--l1);
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope [data-role='omp.composer.effort'] .sf-meter {
+		--mt: var(--accent);
+	}
+	:scope [data-role='omp.composer.effort'] .sf-mt-blocks {
+		width: auto;
+		flex-wrap: nowrap;
+		gap: 1px;
+	}
+	:scope [data-role='omp.composer.effort'] .sf-mt-blocks i {
+		width: 4px;
+		height: 10px;
+		border-radius: 1px;
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] {
+		height: auto;
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] :is(.sf-st-row, .sf-st-l, .sf-st-r) {
+		height: 100%;
+		gap: 0;
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg {
+		height: 100%;
+		padding: 0 10px;
+		border-radius: 0;
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg-t,
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg[data-tone] .sf-seg-t {
+		font: inherit;
+	}
+	/* the folder: a full-height segment of the strip in its face, like the facts
+	   beside it (the dividers are its neighbours') */
+	:scope .sf-place,
+	:scope .sf-tags {
+		height: auto;
+		padding: 0 10px;
+		font: inherit;
+	}
+	:scope .sf-place,
+	:scope .sf-tags > :is(.sf-profile, .sf-pull) {
+		border-radius: 0;
+	}
+	:scope [data-role='omp.composer.usage'] {
+		display: flex;
+		align-items: center;
+		padding: 0 10px;
+		box-shadow: inset 1px 0 0 var(--l1);
+		font: inherit;
+		color: var(--t3);
+	}
+	:scope [data-role='omp.composer.usage'][data-tone='warning'] {
+		color: var(--warn-ink);
+	}
+	:scope [data-role='omp.composer.usage'][data-tone='error'] {
+		color: var(--bad-ink);
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.send'],
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.stop'] {
+		display: flex;
+		align-items: center;
+		height: auto;
+		padding: 0 10px;
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.send'] .kbd {
+		height: auto;
+	}
+	:scope [data-role='omp.composer.bar'] > [data-role='omp.composer.send']:hover {
+		background: var(--fill-2);
+	}
+	/* folded (omp-composer.css): the prompt box closes and the strip stays, the
+	   session's name as its lead segment where the omp mark was, an unsent draft
+	   after it, the usage at its right end */
+	:scope.sf-folded
+		.sf-col[data-role^='omp.editor']
+		> :is([data-role='omp.composer.line'], .sf-editor) {
+		min-height: 0;
+		margin-bottom: 0;
+	}
+	:scope .sf-caption {
+		top: 0;
+		margin: 0;
+		gap: 0;
+		font: 500 12px/26px var(--tv-font, var(--mono));
+		letter-spacing: 0;
+		color: var(--accent-ink);
+	}
+	:scope .sf-caption-name {
+		padding: 0 10px;
+		background: var(--accent-tint-strong);
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	:scope .sf-caption-draft {
+		padding: 0 10px;
+		font: inherit;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.composer.bar'] > .sf-brand {
+		transition: opacity 0.16s var(--ease);
+	}
+	/* the strip and its hairline lie on the glass */
+	:scope.sf-folded .sf-row[data-role='omp.composer.bar'] {
+		--t3: var(--glass-t3);
+		--l2: var(--glass-l2);
+	}
+	:scope.sf-folded .sf-row[data-role='omp.composer.bar'] > .sf-brand {
+		opacity: 0;
+	}
+
+	/* the hover footers (a finished turn's usage, a message's actions): one dim line */
+	:scope :is([data-role='omp.turn.usage'], [data-role='omp.user.tools']) {
+		gap: var(--sf-cw);
+		font: inherit;
+		color: var(--t4);
+	}
+	:scope :is([data-role='omp.turn.usage'], [data-role='omp.user.tools']) .sf-text {
+		font: inherit;
+	}
+
+	/* ================================================================ surfaces
+	   Pickers, panels, prefs, autocomplete, apps and the welcome card. The
+	   surface set (S below) is one :is() of the roots those sheets draw:
+	   .sf-picker, .sf-overlay, .sf-prefs, the dock sheets (omp.overlay.*), the
+	   apps (omp.app.*, omp.cleanse.*) and the welcome card. */
+
+	/* ---------- one face: the pane's mono everywhere (Nerd icon glyphs keep their
+	   patched face); the surfaces sit on the grid's size, and a container's
+	   --cn-fs narrows it (strips 12px, chart labels, corner badges) */
+	:scope :not(.sf-t-icon) {
+		font-family: var(--tv-font, var(--mono)), monospace !important;
+		letter-spacing: 0 !important;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		),
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:not(.sf-t-icon) {
+		font-size: var(--cn-fs, var(--sf-fs)) !important;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+/* ---------- full-screen covers (apps, the prefs page, screen pickers) span the pane, off the transcript's measure */
+.tv-cover > .sf-chat-console.sf-main:not([data-surface='omp.rewind']) {
+	max-width: none;
+	margin: 0;
+	padding-left: 0;
+}
+
+/* ---------- frames: a hairline box on the pane's color; no glass, rim light or drop */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .pk-dim {
+		backdrop-filter: none;
+	}
+	:scope .sf-picker .pk-sheet,
+	:scope .sf-overlay .sf-ov-card {
+		border-radius: 6px;
+		background: var(--bg-6);
+		backdrop-filter: none;
+		box-shadow: none;
+	}
+	:scope .pk-sheet::after,
+	:scope .sf-ov-card::after {
+		background: var(--fill-4);
+	}
+	/* the scope bar: the same hairline boxes, the pill and each scope a cell */
+	:scope .pk-sbar {
+		--pk-sb-r: 6px;
+	}
+	:scope .pk-sb-body {
+		background: var(--bg-6);
+		backdrop-filter: none;
+	}
+	:scope .pk-sb-rim {
+		background: var(--fill-4);
+	}
+	:scope :is(.pk-sb, .pk-sb-lead) {
+		border-radius: 6px;
+	}
+	:scope .sf-picker.sz-screen .pk-sheet {
+		border-radius: 0;
+		background: none;
+	}
+	:scope .sf-col[data-role^='omp.overlay.'] {
+		gap: 10px;
+		padding: 10px 14px 12px;
+		border-radius: 6px;
+		background: var(--bg-4);
+		backdrop-filter: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	/* a dialog over the composer: the dock panels' box, no glass */
+	:scope .sf-col[data-role='omp.dock.dialog'] {
+		margin: 0 0 8px;
+		border-radius: 6px;
+		background: var(--bg-4);
+		backdrop-filter: none;
+		-aiden-rim: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope [data-role='omp.sheet.head'] {
+		gap: var(--sf-cw);
+		font-weight: 600;
+	}
+}
+
+/* panel cards in the transcript (jobs, context): the welcome card's hairline box */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope.sf-region .sf-card:is([data-role='omp.jobs'], [data-role='omp.context']) {
+		border-radius: 6px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+}
+
+/* edge to edge with the prompt's box under it, its text on the transcript's */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-row[data-role='omp.errorBanner'] {
+		box-sizing: border-box;
+		width: calc(min(100%, 1040px) - var(--cn-gut) + 12px);
+		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut) - 12px);
+		gap: var(--sf-cw);
+		border-radius: 0;
+		background: linear-gradient(90deg, var(--bad-tint), transparent 70%);
+		box-shadow:
+			inset 0 1px 0 var(--bad-border),
+			inset 0 -1px 0 var(--bad-border);
+	}
+
+	/* ---------- shared marks: keys as plain text, tags as colored text, hits in the accent */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.kbd {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--t2);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-t-key, .sf-t-code) {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-t-key {
+		font-weight: 400;
+		color: var(--t2);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		mark.sf-mark {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: inherit;
+		color: var(--accent-ink);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-badge, .sf-chip) {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--tc);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-row.gap-xs {
+		column-gap: var(--sf-cw);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-chip {
+		color: var(--cc);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-badge:is(:not([data-tone]), [data-tone='neutral']) {
+		background: none;
+		box-shadow: none;
+		color: var(--t3);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-badge:is(:not([data-tone]), [data-tone='neutral'])::before {
+		content: '[';
+		color: var(--t4);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-badge:is(:not([data-tone]), [data-tone='neutral'])::after {
+		content: ']';
+		color: var(--t4);
+	}
+	/* disclosure chevrons as ▾ (the kinds turn it for collapsed) */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-chev, .sf-tree-tw)
+		.ico {
+		display: none;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-chev, .sf-tree-tw)::before {
+		content: '▾';
+		line-height: 1;
+		color: var(--t4);
+	}
+	/* section heads: the transcript's `## title` */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-section
+		> .sf-section-head {
+		gap: var(--sf-cw);
+		border-radius: 0;
+		font-weight: 600;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-section
+		> .sf-section-head
+		> .sf-head::before {
+		content: '## ';
+		white-space: pre;
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-section-body {
+		margin-left: calc(0.5 * var(--sf-cw));
+		padding-left: calc(2.5 * var(--sf-cw));
+	}
+	/* cards inside a surface: a hairline box, no tint */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-card:not(.bare) {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	/* kv: a dotted leader runs from the key to the right-aligned value (the hub's
+	   long-form facts stay a plain left-aligned grid) */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-kv:not(.inline) {
+		column-gap: var(--sf-cw);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-kv:not(.inline)
+		.sf-kv-k {
+		color: var(--t3);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-kv:not(.inline):not([data-role='omp.hub.kv'])
+		.sf-kv-v {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: flex-end;
+		text-align: right;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-kv:not(.inline):not([data-role='omp.hub.kv'])
+		.sf-kv-v::before {
+		content: '';
+		flex: 1 1 0;
+		min-width: calc(2 * var(--sf-cw));
+		height: 1px;
+		align-self: center;
+		margin-right: var(--sf-cw);
+		background: var(--cn-lead);
+	}
+	/* tables: quiet heads over a hairline */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tbl-h {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tree-row {
+		border-radius: 0;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-rule {
+		color: var(--t4);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-rule::before,
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-rule::after {
+		background: var(--cn-lead);
+	}
+	/* fields: the prompt box's hairline; a block caret */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-input, .sf-editor) {
+		border-radius: 3px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-input, .sf-editor).focused {
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-caret {
+		width: var(--sf-cw);
+		line-height: inherit;
+		border-radius: 0;
+		background: var(--t2);
+		opacity: 0.45;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.focused
+		.sf-caret {
+		opacity: 0.75;
+	}
+	/* tabs: a small segmented strip, the active segment in the accent */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tabs {
+		--cn-fs: 12px;
+		height: 24px;
+		gap: 0;
+		padding: 0;
+		border-radius: 3px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tabs
+		.sf-tab {
+		height: 100%;
+		padding: 0 10px;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l2);
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tabs
+		.sf-tab:last-child {
+		box-shadow: none;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tabs
+		.sf-tab:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-tabs
+		.sf-tab.on {
+		background: var(--accent-tint-strong);
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	/* lists: the selection is the user line's ❯ on the neutral plate between hairlines */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list
+		.sf-item {
+		position: relative;
+		border-radius: 0;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list
+		.sf-item.sel,
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list
+		.sf-item.sel:hover {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list
+		.sf-item.sel::after {
+		content: '❯';
+		display: block;
+		position: absolute;
+		left: calc(0.5 * var(--sf-cw));
+		top: 50%;
+		bottom: auto;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		margin-top: calc(-0.5 * var(--sf-lh));
+		border-radius: 0;
+		background: none;
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--accent-ink);
+		pointer-events: none;
+	}
+	/* a panel sheet's own caret inset (omp-panels.css) outranks the rule above: ❯ stays centered */
+	:scope .sf-overlay[data-role^='omp.overlay.'] .sf-ov-card .sf-list .sf-item.sel::after {
+		top: 50%;
+		bottom: auto;
+	}
+	:scope .sf-ov-card .sf-list .sf-item {
+		padding-left: calc(3 * var(--sf-cw));
+	}
+	/* a panel's lists run into the card's gutter, so ❯ sits where the head's text starts */
+	:scope
+		.sf-overlay[data-role^='omp.overlay.']
+		.sf-ov-body
+		.sf-list:not([data-role='omp.plan.options']):not([data-role='omp.plan.toc']) {
+		margin: 0 -16px 0 calc(-3 * var(--sf-cw));
+	}
+	/* meters: a row of cells, filled in the meter's color */
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-mt-track {
+		height: 8px;
+		border-radius: 0;
+		background: repeating-linear-gradient(90deg, var(--l2) 0 3px, transparent 3px 4px);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-mt-fill, .sf-mt-part) {
+		border-radius: 0;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		:is(.sf-mt-fill, .sf-mt-part):not(.hatch):not(.gap) {
+		background-color: transparent;
+		background-image: repeating-linear-gradient(90deg, var(--mt) 0 3px, transparent 3px 4px);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-mt-blocks
+		i {
+		border-radius: 0;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-mt-lbl {
+		color: var(--t3);
+	}
+	/* charts keep their cell metrics: small labels, square cells */
+	:scope .sf-chart {
+		--cn-fs: 10px;
+	}
+	:scope .sf-chart .sum {
+		--cn-fs: var(--sf-fs);
+	}
+	:scope .sf-chart .c {
+		border-radius: 1px;
+	}
+	:scope .sf-chart .b {
+		border-radius: 0;
+	}
+
+	/* ---------- pickers: head = title · the query as a prompt line · count · esc */
+	:scope .pk-head {
+		height: 44px;
+		gap: var(--sf-cw);
+		padding: 0 12px 0 calc(3 * var(--sf-cw));
+		box-shadow: inset 0 -1px 0 var(--l2);
+	}
+	:scope .pk-ic {
+		display: none;
+	}
+	:scope .pk-title {
+		gap: var(--sf-cw);
+	}
+	:scope .pk-title .t {
+		font-weight: 600;
+		color: var(--t1);
+	}
+	:scope .pk-title .sub {
+		color: var(--t4);
+	}
+	:scope .pk-search {
+		height: 28px;
+		margin-left: var(--sf-cw);
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope .pk-search::before {
+		content: '❯ ';
+		flex: none;
+		white-space: pre;
+		color: var(--accent-ink);
+	}
+	:scope .pk-search .ph {
+		margin-left: var(--sf-cw);
+		color: var(--t4);
+	}
+	:scope .pk-search .caret {
+		width: var(--sf-cw);
+		height: var(--sf-lh);
+		margin: 0 calc(0px - var(--sf-cw)) 0 0;
+		border-radius: 0;
+		background: var(--t2);
+		opacity: 0.75;
+	}
+	:scope .pk-count {
+		color: var(--t4);
+	}
+	:scope .pk-esc {
+		height: 24px;
+		padding: 0 4px;
+		border-radius: 3px;
+	}
+	:scope .pk-scopebtn {
+		height: 24px;
+		gap: var(--sf-cw);
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+		font-weight: 400;
+		color: var(--t2);
+	}
+	:scope .pk-scopebtn:hover {
+		background: var(--fill-2);
+	}
+
+	/* scopes: plain rows; the chosen scope takes the strip, its ❯ lit while the column has the keys */
+	:scope .pk-scopes {
+		gap: 0;
+		padding: 6px 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l2);
+	}
+	:scope .pk-scope.nav-row {
+		position: relative;
+		height: 26px;
+		gap: var(--sf-cw);
+		padding: 0 10px 0 calc(3 * var(--sf-cw));
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		color: var(--t2);
+	}
+	:scope .pk-scope.nav-row:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope.sf-region .pk-scope.nav-row.on,
+	:scope.sf-region .pk-sheet.f-scopes .pk-scope.nav-row.on {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+		color: var(--t1);
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .pk-scope.nav-row.on::after {
+		content: '❯';
+		position: absolute;
+		left: calc(0.5 * var(--sf-cw));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		line-height: 26px;
+		text-align: center;
+		color: var(--t4);
+	}
+	:scope .pk-sheet.f-scopes .pk-scope.nav-row.on::after {
+		color: var(--accent-ink);
+	}
+	:scope .pk-scope .ico {
+		width: 13px;
+		height: 13px;
+		color: var(--t4);
+		stroke: currentColor;
+	}
+	:scope .pk-scope.on .ico {
+		color: var(--t2);
+	}
+	:scope .pk-scope .meta {
+		color: var(--t4);
+	}
+	:scope .pk-sgh {
+		height: 24px;
+		margin-top: 8px;
+		padding: 0 10px 0 calc(3 * var(--sf-cw));
+		font-weight: 400;
+		color: var(--t4);
+		text-transform: lowercase;
+	}
+	:scope .pk-ssep {
+		height: 1px;
+		margin: 6px 0;
+		background: var(--cn-lead);
+	}
+	/* provider marks: small squares */
+	:scope .pk-mark {
+		--cn-fs: 10px;
+		width: 16px;
+		height: 16px;
+		border-radius: 2px;
+		font-weight: 600;
+		box-shadow: none;
+	}
+	:scope .sf-picker.lay-cards .pk-mark {
+		--cn-fs: 10px;
+		width: 18px;
+		height: 18px;
+		border-radius: 2px;
+	}
+
+	/* tabs: the status line's strip under the head */
+	:scope .pk-tabs {
+		--cn-fs: 12px;
+		height: 26px;
+		padding: 0;
+		background: var(--bg-1);
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	:scope .pk-tabs .pk-tabs-in,
+	:scope .pk-tabs.seg .pk-tabs-in {
+		align-self: stretch;
+		height: auto;
+		gap: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:scope .pk-tabs .pk-tab,
+	:scope .pk-tabs.seg .pk-tab {
+		height: 100%;
+		gap: var(--sf-cw);
+		padding: 0 10px;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .pk-tabs .pk-tab:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .pk-tabs .pk-tab.on,
+	:scope.sf-region .pk-tabs.seg .pk-tab.on {
+		background: var(--row-cur);
+		box-shadow: inset -1px 0 0 var(--l1);
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	:scope.sf-region .pk-sheet.f-tabs .pk-tabs .pk-tab.on {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	:scope .pk-tab .n {
+		color: var(--t4);
+	}
+	:scope .pk-tabs .pk-tab.on .n {
+		color: inherit;
+		opacity: 0.7;
+	}
+
+	/* column heads and group rows: `## group count`, a pane-colored sticky copy */
+	:scope .pk-colhead {
+		padding: 0 12px 5px calc(8px + 3 * var(--sf-cw));
+	}
+	:scope .pk-fact.pk-fh {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .pk-row.grp {
+		padding-bottom: 5px;
+	}
+	:scope .pk-gl {
+		gap: var(--sf-cw);
+		font-weight: 600;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	:scope .pk-gl::before {
+		content: '##';
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .pk-gc {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .pk-sticky {
+		padding: 0 12px 5px calc(8px + 3 * var(--sf-cw));
+		background: var(--bg-6);
+		backdrop-filter: none;
+		box-shadow: 0 1px 0 var(--l1);
+	}
+	:scope .sf-picker.flow-up .pk-row.grp {
+		padding-top: 5px;
+	}
+
+	/* rows: the gutter holds the selection's ❯; the bar is the accent strip between hairlines */
+	:scope .sf-picker .pk-row {
+		gap: var(--sf-cw);
+		padding: 0 12px 0 calc(3 * var(--sf-cw));
+		border-radius: 0;
+	}
+	:scope .pk-selbar {
+		border-radius: 0;
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope .pk-selbar::before {
+		content: '❯';
+		left: calc(0.5 * var(--sf-cw));
+		top: 50%;
+		bottom: auto;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		margin-top: calc(-0.5 * var(--sf-lh));
+		border-radius: 0;
+		background: none;
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--accent);
+	}
+	:scope .pk-sheet:not(.f-list) .pk-selbar::before {
+		color: var(--t4);
+	}
+	:scope .sf-picker.lay-cards .pk-selbar::before {
+		top: calc(50% - 0.5 * var(--sf-lh) - 2px);
+	}
+	:scope .pk-label {
+		color: var(--t1);
+	}
+	:scope .pk-label.path .dir {
+		color: var(--t4);
+	}
+	:scope .sf-picker.lay-cards .pk-label {
+		font-weight: 500;
+	}
+	:scope .pk-detail {
+		color: var(--t3);
+	}
+	:scope .pk-lead {
+		color: var(--t4);
+	}
+	:scope .pk-lead .ico {
+		width: 13px;
+		height: 13px;
+	}
+	:scope .pk-row.sel .pk-lead {
+		color: var(--t2);
+	}
+	:scope .pk-lead .pk-dot.corner {
+		box-shadow: 0 0 0 2px var(--bg-6);
+	}
+	/* tags: colored text; role chips in brackets */
+	:scope .pk-tags {
+		gap: var(--sf-cw);
+	}
+	:scope .pk-badge,
+	:scope .pk-badge[data-tone] {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font-weight: 400;
+		color: var(--tc);
+	}
+	:scope .pk-badge:not([data-tone]),
+	:scope .pk-badge:is([data-tone='neutral'], [data-tone='muted']) {
+		color: var(--t3);
+	}
+	:scope .pk-chip,
+	:scope .pk-chip.on,
+	:scope .pk-chip.auto {
+		gap: 0;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		outline: 0;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .pk-chip.on {
+		color: var(--t2);
+	}
+	:scope .pk-chip.auto {
+		color: var(--t4);
+	}
+	:scope .pk-chip::before {
+		content: '[';
+		color: var(--t4);
+	}
+	:scope .pk-chip::after {
+		content: ']';
+		color: var(--t4);
+	}
+	:scope .pk-cdot {
+		width: 5px;
+		height: 5px;
+		margin-right: calc(0.5 * var(--sf-cw));
+		border-radius: 1px;
+	}
+	/* the current item: ✓ in the ok color */
+	:scope .pk-cur {
+		color: var(--omp-success, var(--ok-ink));
+	}
+	:scope .pk-cur .ico {
+		display: none;
+	}
+	:scope .pk-row.cur .pk-cur::before {
+		content: '✓';
+	}
+	/* facts: right-aligned numbers; a bar fact is a row of cells */
+	:scope .pk-fact {
+		color: var(--t2);
+	}
+	:scope .pk-meter {
+		height: 8px;
+		border-radius: 0;
+		background: repeating-linear-gradient(90deg, var(--l2) 0 3px, transparent 3px 4px);
+	}
+	:scope .pk-meter > i {
+		border-radius: 0;
+		background: repeating-linear-gradient(90deg, var(--t3) 0 3px, transparent 3px 4px);
+	}
+	:scope .pk-row.sel .pk-meter > i {
+		background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 4px);
+	}
+
+	/* timeline: the rail through glyph nodes (❯ you, · the reply, ● a tool, ◆ a marker) */
+	:scope .pk-node {
+		width: auto;
+		min-width: var(--sf-cw);
+		height: var(--sf-lh);
+		border-radius: 0;
+		background: var(--bg-6);
+		box-shadow: none;
+		transform: none;
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--t4);
+	}
+	:scope .pk-node .ico {
+		display: none;
+	}
+	:scope .pk-node.n-user::before {
+		content: '❯';
+		color: var(--accent-ink);
+	}
+	:scope .pk-node.n-assistant::before {
+		content: '·';
+		color: var(--t3);
+	}
+	:scope .pk-node.n-tool::before {
+		content: '●';
+		color: var(--t4);
+	}
+	:scope .pk-node.n-marker::before {
+		content: '◆';
+	}
+	:scope .pk-row.sel .pk-node {
+		background: none;
+	}
+	:scope .sf-picker.lay-timeline .pk-row[data-node='assistant'],
+	:scope .sf-picker.lay-timeline .pk-row[data-node='tool'] {
+		padding-left: calc(3 * var(--sf-cw) + 12px);
+	}
+	:scope .sf-picker.lay-timeline .pk-row[data-node='user'] .pk-label {
+		font-weight: 500;
+	}
+	:scope
+		.sf-picker.lay-timeline
+		.pk-row:is([data-node='assistant'], [data-node='tool'])
+		.pk-label {
+		color: var(--t2);
+	}
+	/* roles: a role's fallback chain hangs under it on a tree rule */
+	:scope .pk-row[id^='pk-fallback:']::before {
+		content: '├─';
+		flex: none;
+		color: var(--t4);
+	}
+
+	/* tree: guides end in a ├─ tick; ▸ / ▾ for the fold */
+	:scope .pk-g:last-child::after {
+		content: '';
+		position: absolute;
+		left: 7px;
+		top: 50%;
+		width: 6px;
+		height: 1px;
+		background: var(--l2);
+	}
+	:scope .pk-g.on:last-child::after {
+		background: var(--fill-4);
+	}
+	:scope .pk-chev {
+		color: var(--t4);
+	}
+	:scope .pk-chev .ico {
+		display: none;
+	}
+	:scope .pk-chev:not(.leaf)::before {
+		content: '▸';
+	}
+	:scope .pk-chev.open:not(.leaf)::before {
+		content: '▾';
+	}
+
+	/* confirm: the error line's recipe in place of the row */
+	:scope .pk-confirm {
+		gap: var(--sf-cw);
+		padding: 0 8px 0 calc(3 * var(--sf-cw));
+		border-radius: 0;
+		background: linear-gradient(90deg, var(--bad-tint), transparent 70%);
+		box-shadow:
+			inset 0 1px 0 var(--bad-border),
+			inset 0 -1px 0 var(--bad-border);
+	}
+	:scope .pk-confirm > .ico {
+		display: none;
+	}
+	:scope .pk-confirm::before {
+		content: '✗';
+		position: absolute;
+		left: calc(0.5 * var(--sf-cw));
+		top: 50%;
+		width: calc(2 * var(--sf-cw));
+		height: var(--sf-lh);
+		margin-top: calc(-0.5 * var(--sf-lh));
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--bad);
+	}
+	:scope .pk-ct {
+		font-weight: 400;
+	}
+
+	/* states: skeleton rows of dim cells, a hairline error box */
+	:scope .pk-sk {
+		padding-left: calc(3 * var(--sf-cw));
+	}
+	:scope .pk-sk .b {
+		border-radius: 0;
+		background: repeating-linear-gradient(
+			90deg,
+			var(--l2) 0 calc(var(--sf-cw) - 2px),
+			transparent calc(var(--sf-cw) - 2px) var(--sf-cw)
+		);
+		animation: none;
+	}
+	:scope .pk-sk .lead {
+		border-radius: 2px;
+	}
+	:scope .pk-empty .t {
+		color: var(--t3);
+	}
+	:scope .pk-err {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+	}
+
+	/* preview: a detail pane behind a hairline; facts on dotted leaders */
+	:scope .pk-pv {
+		padding: 12px 16px 16px calc(2 * var(--sf-cw));
+		background: none;
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	:scope .sf-picker.pv-below .pk-pv,
+	:scope .sf-picker.pv-below-auto .pk-pv {
+		box-shadow: inset 0 1px 0 var(--l2);
+	}
+	:scope .sf-picker .pk-pv-slot {
+		gap: 10px;
+		line-height: var(--sf-lh);
+	}
+	:scope .pk-pv-slot [data-role='omp.picker.title'] {
+		font-weight: 600;
+		line-height: var(--sf-lh);
+		color: var(--t1);
+	}
+	:scope .pk-pv-slot .sf-kv {
+		row-gap: 2px;
+	}
+	:scope .pk-pv-slot .sf-kv-v {
+		color: var(--t1);
+	}
+	:scope .pk-pv-slot .sf-section {
+		padding-top: 6px;
+		box-shadow: none;
+	}
+	:scope .pk-pv-empty {
+		color: var(--t4);
+	}
+	/* copy: the focused block takes the selection */
+	:scope .pk-pv-slot [data-role^='omp.picker.block'] {
+		padding: 4px 8px 4px calc(3 * var(--sf-cw));
+		border-radius: 0;
+	}
+	:scope .pk-pv-slot [data-role='omp.picker.block.focused'] {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope .pk-pv-slot [data-role='omp.picker.block.focused']::before {
+		content: '❯';
+		left: calc(0.5 * var(--sf-cw));
+		top: 4px;
+		bottom: auto;
+		width: calc(2 * var(--sf-cw));
+		border-radius: 0;
+		background: none;
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--accent-ink);
+	}
+	:scope .pk-pv-slot [data-role='omp.rewind.drop'] {
+		font-weight: 400;
+	}
+
+	/* role strip: toggles as [x] / [ ] */
+	:scope .pk-strip {
+		gap: var(--sf-cw);
+		min-height: 0;
+		padding: 8px 12px 8px calc(3 * var(--sf-cw));
+		box-shadow: inset 0 1px 0 var(--l2);
+	}
+	:scope .pk-strip-l {
+		color: var(--t3);
+	}
+	:scope .pk-strip-chips {
+		gap: 2px calc(2 * var(--sf-cw));
+	}
+	:scope .pk-schip,
+	:scope .pk-schip.on {
+		height: var(--sf-lh);
+		gap: 0;
+		padding: 0 2px;
+		border-radius: 2px;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .pk-schip::before {
+		content: '[ ] ';
+		white-space: pre;
+		color: var(--t4);
+	}
+	:scope .pk-schip.on {
+		color: var(--t1);
+	}
+	:scope .pk-schip.on::before {
+		content: '[x] ';
+		color: var(--accent-ink);
+	}
+	:scope .pk-schip:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope .pk-sheet.f-strip .pk-schip.sel {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+
+	/* footer: the status line's strip; keys lead (esc close), the primary is the accent segment */
+	:scope .pk-bar,
+	:scope .sf-picker.sz-md .pk-bar {
+		--cn-fs: 12px;
+		height: 26px;
+		gap: 0;
+		padding: 0;
+		background: var(--bg-1);
+		box-shadow: inset 0 1px 0 var(--l2);
+	}
+	:scope .pk-bar-fill {
+		align-self: stretch;
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	:scope .pk-bar .pk-btn {
+		height: 100%;
+		gap: var(--sf-cw);
+		padding: 0 10px;
+		border-radius: 0;
+		background: none;
+		box-shadow: inset 1px 0 0 var(--l1);
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .pk-bar > .pk-btn:first-child {
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	/* the TUI's key legend: the key leads the label (`esc Close`), as omp's footers read */
+	:scope .pk-btn .kbds {
+		display: inline-flex;
+		gap: 2px;
+		order: -1;
+	}
+	:scope .pk-btn:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope .pk-btn:active {
+		transform: none;
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope.sf-region .pk-bar .pk-btn.primary,
+	:scope.sf-region .pk-bar .pk-btn.primary:hover {
+		margin: 0;
+		padding: 0 12px;
+		background: var(--accent-tint-strong);
+		box-shadow: inset 1px 0 0 var(--l1);
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	:scope .pk-btn.primary .kbd {
+		color: var(--accent-ink);
+	}
+	:scope .pk-btn.on {
+		background: var(--row-cur);
+		color: var(--accent-ink);
+	}
+	:scope .pk-btn.danger {
+		color: var(--omp-error, var(--bad-ink));
+	}
+	:scope .pk-btn.off:hover {
+		background: none;
+		color: var(--t4);
+	}
+	:scope .pk-confirm .pk-btn {
+		height: 22px;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		box-shadow: none;
+		color: var(--t3);
+	}
+
+	/* ---------- panels: the overlay card's head is a title line over a hairline */
+	:scope .sf-overlay .sf-ov-head {
+		min-height: 40px;
+		gap: var(--sf-cw);
+		padding: 0 16px 0 calc(3 * var(--sf-cw));
+		font-weight: 600;
+		color: var(--t1);
+		box-shadow: inset 0 -1px 0 var(--l2);
+	}
+	:scope .sf-ov-ic {
+		width: 13px;
+		height: 13px;
+		color: var(--t4);
+	}
+	:scope .sf-ov-ic :is(.ico, svg) {
+		width: 13px;
+		height: 13px;
+	}
+	:scope .sf-overlay[data-role^='omp.overlay.'] {
+		--ov-r: 6px;
+		--ov-x: 16px;
+		--ov-start: calc(3 * var(--sf-cw));
+		--ov-y: 12px;
+		--ov-end: 14px;
+		--ov-frost: none;
+	}
+	/* the pinned footer keeps the sheet's solid face over what scrolls under it */
+	:scope
+		.sf-overlay[data-role^='omp.overlay.']
+		.sf-ov-body
+		> .sf-col
+		> .sf-row[data-role='omp.actions']:last-child,
+	:scope
+		.sf-overlay[data-role='omp.overlay.hotkeys']
+		.sf-ov-body
+		> .sf-col
+		> .sf-row[data-role='omp.actions'] {
+		background: var(--bg-6);
+	}
+	:scope .sf-overlay[data-role^='omp.overlay.'] .sf-ov-body {
+		gap: 12px;
+	}
+	/* the footer's buttons line their text up with the body's (each pads one cell) */
+	:scope
+		.sf-overlay[data-role^='omp.overlay.']
+		.sf-ov-body
+		> .sf-col
+		> .sf-row[data-role='omp.actions']:last-child {
+		padding-left: calc(2 * var(--sf-cw));
+	}
+	/* keys stay the legend here (esc skip): every sheet's buttons read as a TUI hint line (the sheet
+	   roots omp-panels.css hides the keycaps in) */
+	:scope
+		:is(
+			.sf-overlay[data-role^='omp.overlay.'],
+			.sf-col[data-role^='omp.overlay.'],
+			.sf-col[data-role^='omp.editor.ask'],
+			.sf-col[data-role='omp.approval']
+		)
+		:is(.sf-row, .sf-button)[data-role='omp.btn']
+		> :is(.sf-text, .sf-btn-label)
+		+ .sf-kbd,
+	:scope
+		.sf-prefs
+		.pf-editor
+		> .sf-col
+		:is(.sf-row, .sf-button)[data-role='omp.btn']
+		> :is(.sf-text, .sf-btn-label)
+		+ .sf-kbd {
+		display: inline-flex;
+	}
+	/* the hook prompts: the same legend (esc Cancel ⏎ Submit), their parts on the console's insets
+	   with the hairlines still full-bleed */
+	:scope
+		.sf-col:is(
+			[data-role='omp.overlay.hook-input'],
+			[data-role='omp.overlay.hook-select'],
+			[data-role='omp.overlay.hook-confirm']
+		) {
+		--hi-x: calc(2 * var(--sf-cw));
+		gap: 0;
+		padding: 0;
+		> .sf-col:is([data-role='omp.hook-input.head'], [data-role='omp.hook-select.head']) {
+			padding: 8px var(--hi-x);
+		}
+		> .sf-col[data-role='omp.hook-input.field'] {
+			padding: 4px var(--hi-x) 6px;
+		}
+		/* the options: the console's rows, ❯ in the gutter where the head's text starts */
+		> .sf-list[data-role='omp.hook-select.options'] {
+			padding: 4px 0;
+			.sf-item {
+				min-height: 0;
+				padding: 0 var(--hi-x) 0 calc(3 * var(--sf-cw));
+				font: inherit;
+				letter-spacing: 0;
+			}
+		}
+		/* a typed answer (omp-panels.css) is one of those rows: a flat band, ❯ in the gutter while Enter takes it */
+		> .sf-row[data-role='omp.hook-select.field'] {
+			position: relative;
+			min-height: 0;
+			margin: 4px 0 0;
+			padding: 0 var(--hi-x) 0 calc(3 * var(--sf-cw));
+			border-radius: 0;
+			font: inherit;
+			letter-spacing: 0;
+			.sf-input,
+			.sf-input.focused {
+				--sf-lh: inherit;
+				height: var(--sf-lh);
+			}
+			> .sf-text[data-role='omp.hook-select.field-detail'] {
+				font-size: inherit;
+			}
+			&[data-tone] {
+				box-shadow:
+					inset 0 1px 0 var(--l1),
+					inset 0 -1px 0 var(--l1);
+				&::after {
+					content: '❯';
+					position: absolute;
+					left: calc(0.5 * var(--sf-cw));
+					top: 0;
+					width: calc(2 * var(--sf-cw));
+					line-height: var(--sf-lh);
+					text-align: center;
+					color: var(--accent-ink);
+					pointer-events: none;
+				}
+			}
+			&[data-tone='accent'] {
+				background: var(--row-cur);
+			}
+			+ .sf-list[data-role='omp.hook-select.options'] {
+				padding-top: 0;
+			}
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			padding: 6px var(--hi-x);
+		}
+	}
+	/* the tool approval (omp-panels.css): its parts on the console's gutter (each child already sits
+	   there, below), its text where the transcript's starts */
+	:scope .sf-col[data-role='omp.approval'] {
+		--ap-x: 12px;
+		gap: 0;
+		/* the call's terminal: square, as the console's blocks are */
+		> .sf-col[data-role='omp.approval.term'] {
+			margin-block: 4px 6px;
+			border-radius: 0;
+		}
+		> .sf-list[data-role='omp.approval.choices'] {
+			padding: 4px 0;
+			.sf-item {
+				min-height: 0;
+				padding: 0 var(--ap-x);
+				border-radius: 0;
+				font: inherit;
+				letter-spacing: 0;
+			}
+		}
+		/* the meter's share and window sit on the composer's top edge, under the bar: clear them */
+		> .sf-row[data-role='omp.actions']:last-child {
+			padding: 6px var(--ap-x) 14px;
+		}
+		/* a highlighted Deny reads as the console's highlighted Approve does: a tint, not a fill */
+		.sf-button[data-role='omp.btn'][data-variant='danger'] {
+			color: var(--bad-ink);
+			background: var(--bad-tint-strong);
+			&:hover {
+				background: var(--bad-tint-strong);
+			}
+		}
+	}
+	/* an agent's question over the composer (omp-panels.css): the hook prompts' insets */
+	:scope
+		.sf-col[data-role='omp.dock.dialog']
+		> .sf-col:is(
+			[data-role='omp.overlay.permission'],
+			[data-role='omp.overlay.ask'],
+			[data-role='omp.overlay.login']
+		) {
+		--aq-x: calc(2 * var(--sf-cw));
+		> .sf-text[data-role='omp.sheet.head'] {
+			padding-top: 8px;
+		}
+		> .sf-col {
+			padding-block: 8px;
+		}
+		> .sf-row[data-role='omp.actions']:last-child {
+			padding: 6px var(--aq-x);
+		}
+	}
+	:scope .sf-row[data-role='omp.ask.head'] {
+		margin-top: 0;
+	}
+	/* buttons: text, key first (esc skip), the accent one a filled segment */
+	:scope .sf-row[data-role='omp.actions'] {
+		gap: 4px var(--sf-cw);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+		height: 24px;
+		gap: var(--sf-cw);
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'] .sf-kbd {
+		order: -1;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'] .sf-kbd .kbd {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		color: var(--t2);
+		opacity: 1;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn']:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn']:active {
+		transform: none;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='accent'] {
+		background: var(--accent-tint-strong);
+		box-shadow: none;
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='accent']:hover {
+		filter: none;
+		background: var(--accent-tint-strong);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='accent'] .sf-kbd .kbd,
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='error'] .sf-kbd .kbd {
+		color: inherit;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='error'] {
+		background: none;
+		box-shadow: none;
+		color: var(--omp-error, var(--bad-ink));
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='error']:hover {
+		background: var(--bad-tint);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted']:hover {
+		background: none;
+		color: var(--t4);
+	}
+}
+
+/* ask: ( ) / (•) radios, [ ] / [x] checks marking what is chosen (the highlight is the row's
+   fill), the recommended tag as text; in the composer's place, every part on the prompt box's
+   measure and the action bar a key legend (esc skip) under a hairline */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-col[data-role^='omp.editor.ask'] {
+		--ask-t: 6px;
+		--ask-x: 0px;
+		gap: 8px;
+		padding: var(--ask-t) 0 0;
+	}
+}
+
+[data-theme] .sf-chat-console .sf-col[data-role^='omp.editor.ask'] {
+	--ask-t: 6px;
+	--ask-x: 0px;
+	gap: 8px;
+	padding: var(--ask-t) 0 0;
+}
+[data-theme] .sf-chat-console.sf-dock .sf-col[data-role^='omp.editor.ask'] > .sf,
+[data-theme]
+	.sf-chat-console.sf-dock
+	.sf-col[data-role^='omp.editor.ask']
+	> .sf-row[data-role='omp.actions']:last-child {
+	box-sizing: border-box;
+	flex: none;
+	width: calc(min(100%, 1040px) - var(--cn-gut) + 12px);
+	margin-left: calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut) - 12px);
+	margin-right: 0;
+}
+/* a tall ask still shrinks to the pane: what scrolls in it scrolls (omp-panels.css) */
+[data-theme]
+	.sf-chat-console.sf-dock
+	.sf-col[data-role='omp.editor.ask']
+	> :is(
+		.sf-md[data-role='omp.ask.question'],
+		.sf-md[data-role='omp.ask.preview'],
+		.sf-list[data-role='omp.ask.options'],
+		.sf-kv[data-role='omp.ask.answers']
+	) {
+	flex: 0 1 auto;
+}
+[data-theme]
+	.sf-chat-console.sf-dock
+	.sf-col[data-role='omp.editor.ask']
+	> .sf-row[data-role='omp.actions']:last-child {
+	padding: 6px 0;
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-tabs[data-role='omp.ask.questions'] .sf-tab {
+		height: 24px;
+		border-radius: 3px;
+		font: inherit;
+	}
+	:scope .sf-md[data-role='omp.ask.question'] {
+		line-height: var(--sf-lh);
+		color: var(--t1);
+	}
+	:scope .sf-md[data-role='omp.ask.question'] {
+		position: relative;
+	}
+	:scope .sf-md[data-role='omp.ask.question']::before {
+		content: '?';
+		position: absolute;
+		left: calc(-2.5 * var(--sf-cw));
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		color: var(--accent-ink);
+	}
+	/* a panel card (the custom answer prompt) has no gutter for it: its head already names the prompt */
+	:scope .sf-card[data-role^='omp.overlay.'] .sf-md[data-role='omp.ask.question']::before {
+		content: none;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] {
+		--ask-label-inset: calc(7 * var(--sf-cw));
+		.sf-list-slot {
+			gap: 0;
+		}
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item {
+		min-height: 0;
+		column-gap: var(--sf-cw);
+		row-gap: 0;
+		padding: 3px 16px 3px var(--ask-label-inset);
+		border-radius: 0;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item::before,
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-tone='accent'], [data-tone='success'])::before {
+		content: '( )';
+		left: calc(3 * var(--sf-cw));
+		top: 3px;
+		width: auto;
+		height: auto;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		line-height: var(--sf-lh);
+		white-space: pre;
+		color: var(--t4);
+	}
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-tone='accent'], [data-tone='success'])::before {
+		content: '(•)';
+		color: var(--accent-ink);
+	}
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-role='omp.ask.check'], [data-role='omp.ask.other.check'])::before {
+		content: '[ ]';
+	}
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-role='omp.ask.check'], [data-role='omp.ask.other.check']):is(
+			[data-tone='accent'],
+			[data-tone='success']
+		)::before {
+		content: '[x]';
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item .sf-item-ic {
+		display: none;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item.sel::after,
+	:scope
+		.sf-overlay[data-role^='omp.overlay.']
+		.sf-ov-card
+		.sf-list[data-role='omp.ask.options']
+		.sf-item.sel::after {
+		top: 3px;
+		margin-top: 0;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] :is(.sf-item-label, .sf-item-field) {
+		font-weight: 500;
+		line-height: var(--sf-lh);
+		color: var(--t1);
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item-detail {
+		line-height: var(--sf-lh);
+		color: var(--t3);
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item[data-role='omp.ask.other'] .sf-item-label {
+		font-weight: 400;
+		color: var(--t2);
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item-value {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		line-height: var(--sf-lh);
+		color: var(--accent-ink);
+		text-transform: lowercase;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item-value::before {
+		content: '← ';
+		white-space: pre;
+		color: var(--t4);
+	}
+	:scope .sf-tabs[data-role='omp.ask.questions'] {
+		align-self: flex-start;
+	}
+	/* an ask form's list markers take cells: the marker's and the space's */
+	:scope .sf-col[data-role='omp.editor.ask'] .sf-col[data-role='omp.ask.form'] {
+		--ask-hang: 2ch;
+		--ask-hang-wide: 4ch;
+		--ask-hang-space: 1ch;
+	}
+
+	/* usage: provider rows, windows of label · cell meter · left · reset on tracks counted in cells */
+	:scope [data-role='omp.usage.provider.head'] {
+		gap: 0;
+		font-weight: 600;
+		color: var(--t1);
+	}
+	:scope .sf-row[data-role='omp.usage.window'] {
+		grid-template-columns:
+			minmax(0, 1fr) minmax(calc(12 * var(--sf-cw)), 1fr) calc(9 * var(--sf-cw))
+			calc(16 * var(--sf-cw));
+		column-gap: calc(2 * var(--sf-cw));
+	}
+}
+
+@media (max-width: 640px) {
+	@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+		:scope .sf-row[data-role='omp.usage.window'] {
+			grid-template-columns: minmax(0, 1fr) calc(9 * var(--sf-cw)) calc(16 * var(--sf-cw));
+			column-gap: var(--sf-cw);
+		}
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope [data-role='omp.usage.stat.value'] {
+		font-weight: 600;
+	}
+	:scope [data-role='omp.usage.label'] {
+		color: var(--t2);
+	}
+	:scope [data-role='omp.usage.reset'] {
+		color: var(--t4);
+	}
+	:scope [data-role='omp.usage.footnote'] {
+		color: var(--t3);
+	}
+	:scope [data-role='omp.usage.head'] {
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
+	:scope [data-role='omp.usage.head'] .sf-elapsed {
+		color: var(--t4);
+	}
+
+	/* agent hub, context, info, jobs */
+	:scope [data-role='omp.hub.title'] {
+		gap: var(--sf-cw);
+		font-weight: 600;
+	}
+	:scope .pk-pv-slot .sf-kv[data-role='omp.hub.kv'] .sf-kv-v {
+		color: var(--t2);
+		text-align: left;
+	}
+	:scope .sf-row[data-role='omp.hub.activity.row'] {
+		border-radius: 0;
+	}
+	:scope .sf-row[data-role='omp.hub.activity.row'] .sf-text {
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* pause: no tile, the glyph bare in the attention ink; the clock a bold line */
+	:scope .sf-overlay[data-role='omp.overlay.pause'] {
+		/* glyph and text on the facts' columns (16px icon, 12px gap) */
+		.sf-row[data-role='omp.pause.hero'] {
+			gap: 12px;
+			align-items: flex-start;
+		}
+		.sf-icon[data-role='omp.pause.glyph'] {
+			width: 16px;
+			height: auto;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			.ico {
+				width: 16px;
+				height: 16px;
+				stroke-width: 2;
+			}
+		}
+		.sf-elapsed[data-role='omp.pause.clock'] {
+			font-weight: 700;
+		}
+	}
+	:scope .sf-kv[data-role='omp.context.legend'] {
+		grid-template-columns: max-content minmax(calc(12 * var(--sf-cw)), max-content);
+		row-gap: 2px;
+	}
+
+	/* plan review: a toc of plain rows, mono prose, options as text buttons; the decision dock a
+	   hairline box like the prompt's */
+	:scope
+		.sf-overlay[data-role='omp.overlay.planReview']:not(.ph)
+		.sf-ov-body
+		> .sf-col
+		> .sf-list[data-role='omp.plan.options'] {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	/* the newer dock: the same hairline box on the cell grid; Approve ▾ the accent-tinted action of
+	   the style's buttons, the model a bare `name ▾` like the composer bar's */
+	:scope .sf-overlay[data-role='omp.overlay.planReview']:not(.ph) .sf-ov-body > .sf-col {
+		> .sf-row[data-role='omp.plan.dock'] {
+			--dock-pad: 6px;
+			gap: var(--sf-cw);
+			border-radius: 3px;
+			background: none;
+			box-shadow: inset 0 0 0 1px var(--l2);
+		}
+		> .sf-row[data-role='omp.overlay.hints'] {
+			padding: 0 var(--sf-cw);
+		}
+	}
+	:scope .sf-buttons[data-variant='split'][data-role='omp.plan.approve'] {
+		--ctl-r: 3px;
+		background: none;
+		box-shadow: none;
+		/* the primary pair as the console's accent tint, not a solid slab */
+		> .sf-button[data-variant='primary'],
+		> .sf-menu:last-child:not(:first-child) > .sf-menu-trigger[data-variant='primary'] {
+			color: var(--accent-ink);
+			background: var(--accent-tint-strong);
+		}
+		> .sf-button {
+			height: 24px;
+			gap: var(--sf-cw);
+			padding: 0 var(--sf-cw);
+			font: inherit;
+			font-weight: 500;
+		}
+		> .sf-menu:last-child:not(:first-child) > .sf-menu-trigger {
+			width: calc(3 * var(--sf-cw));
+			min-height: 24px;
+			padding: 0;
+		}
+		/* the tint deepens a step under the pointer and while the options show */
+		> .sf-button[data-variant='primary']:hover,
+		> .sf-menu:last-child:not(:first-child) > .sf-menu-trigger[data-variant='primary']:hover,
+		> .sf-menu.open:last-child:not(:first-child) > .sf-menu-trigger[data-variant='primary'] {
+			background: var(--accent-tint-strong);
+		}
+		.sf-kbd {
+			order: -1;
+		}
+		.sf-kbd .kbd {
+			height: auto;
+			min-width: 0;
+			padding: 0;
+			color: inherit;
+			background: none;
+			box-shadow: none;
+		}
+	}
+	:scope .sf-menu[data-role='omp.plan.model'] {
+		> .sf-menu-trigger {
+			height: 24px;
+			gap: var(--sf-cw);
+			padding: 0 var(--sf-cw);
+			border-radius: 3px;
+			font: inherit;
+			color: var(--t3);
+			background: none;
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+			}
+			&:active {
+				scale: none;
+			}
+		}
+		&.open > .sf-menu-trigger {
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+		.sf-menu-caret {
+			color: var(--t4);
+		}
+	}
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item {
+		min-height: 22px;
+		padding-left: calc(3 * var(--sf-cw));
+		border-radius: 0;
+	}
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item[data-role='omp.plan.toc.depth1'] {
+		padding-left: calc(5 * var(--sf-cw));
+	}
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item[data-role='omp.plan.toc.depth2'] {
+		padding-left: calc(7 * var(--sf-cw));
+	}
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item[data-role='omp.plan.toc.depth3'] {
+		padding-left: calc(9 * var(--sf-cw));
+	}
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item-value {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font-weight: 400;
+		color: var(--ink-pen, var(--warn-ink));
+	}
+	:scope .sf-col[data-role='omp.plan.body'] .sf-md,
+	:scope .sf-md[data-role='omp.plan.body'] {
+		line-height: var(--sf-lh);
+	}
+	:scope [data-role='omp.plan.prompt'] {
+		font-weight: 600;
+		color: var(--t2);
+	}
+	:scope [data-role='omp.plan.note'] {
+		border-radius: 0;
+	}
+	:scope [data-role='omp.plan.feedback'] {
+		border-radius: 3px;
+	}
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item,
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item:first-child {
+		height: 24px;
+		min-height: 24px;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item:first-child {
+		background: var(--accent-tint-strong);
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item.sel,
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item.sel:hover {
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+		color: var(--t1);
+	}
+	:scope .sf-list[data-role='omp.plan.options'] .sf-item:first-child.sel {
+		background: var(--row-cur);
+		color: var(--t1);
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list[data-role='omp.plan.options']
+		.sf-item.sel::after {
+		display: none;
+	}
+
+	/* login: the pane's one mono face on the cell grid; the code and the link in hairline boxes,
+	   the field keeps its `> ` prompt */
+	:scope :is(.sf-overlay, .sf-col)[data-role='omp.overlay.login'] {
+		--login-field-x: var(--sf-cw);
+		[data-role='omp.login.lead'],
+		[data-role='omp.login.label'],
+		[data-role='omp.login.answer'],
+		[data-role='omp.login.status'],
+		[data-role='omp.login.shortcut'],
+		[data-role='omp.form.field'] > .sf-text {
+			font: var(--sf-fs) / var(--sf-lh) var(--tv-font, var(--mono));
+			letter-spacing: 0;
+		}
+		[data-role='omp.login.label'] {
+			font-weight: 600;
+		}
+		/* the grid's one size and tracking: the code stands out by its box, weight and the accent */
+		[data-role='omp.login.code'] {
+			height: calc(2 * var(--sf-lh) + 12px);
+			border-radius: 3px;
+			background: var(--bg-4);
+			box-shadow: inset 0 0 0 1px var(--l3);
+			.sf-t-mono,
+			&.sf-text {
+				line-height: calc(2 * var(--sf-lh) + 12px);
+				color: var(--accent-ink);
+			}
+			> .sf-text {
+				margin-right: 0;
+			}
+			> .sf-icon {
+				top: calc(var(--sf-lh) + 6px - 8px);
+				right: var(--sf-cw);
+			}
+			&:hover {
+				background: var(--bg-4);
+				box-shadow: inset 0 0 0 1px var(--l4);
+			}
+		}
+		[data-role='omp.login.link'] {
+			height: calc(var(--sf-lh) + 10px);
+			padding-right: 3px;
+			border-radius: 3px;
+			box-shadow: inset 0 0 0 1px var(--l3);
+			> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+				height: calc(var(--sf-lh) + 4px);
+				border-radius: 2px;
+			}
+		}
+		[data-role='omp.login.prompt'] {
+			.sf-input {
+				height: calc(var(--sf-lh) + 10px);
+				padding: 0 var(--sf-cw);
+				border-radius: 3px;
+			}
+			.sf-ed-prompt {
+				display: inline;
+				color: var(--t4);
+			}
+		}
+	}
+
+	/* hotkeys: keys as plain text, the action dimmer */
+	:scope .sf-table[data-role='omp.hotkeys.table'] .sf-tbl-c {
+		height: 22px;
+	}
+	:scope .sf-table[data-role='omp.hotkeys.table'] .sf-tbl-c:not(:first-child) {
+		color: var(--t3);
+	}
+	:scope .sf-table[data-role='omp.hotkeys.table'] .sf-t-key {
+		height: auto;
+		min-width: 0;
+		margin-right: var(--sf-cw);
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-weight: 400;
+		color: var(--t2);
+	}
+
+	/* btw history: the question rows flush in their column, ❯ in the gutter; grid-sized panes */
+	:scope .sf-overlay[data-role='omp.overlay.btwHistory'] {
+		.sf-col[data-role='omp.btw.history'] {
+			padding: 4px 0;
+		}
+		.sf-ov-card .sf-ov-body .sf-list[data-role^='omp.btw.list'] {
+			--sf-row: calc(2 * var(--sf-lh) + 10px);
+			margin: 0;
+			.sf-list-slot {
+				gap: 0;
+			}
+			.sf-item {
+				padding: 0 var(--sf-cw) 0 calc(3 * var(--sf-cw));
+			}
+			.sf-item.sel::after {
+				top: calc(5px + 0.5 * var(--sf-lh));
+			}
+		}
+		.sf-ov-card .sf-list[data-role='omp.btw.list.idle'] .sf-item.sel {
+			background: var(--row-cur);
+		}
+		.sf-col[data-role='omp.btw.reader'] {
+			padding: 12px calc(3 * var(--sf-cw)) 16px;
+		}
+		/* the answer's lists keep the console's `-` markers in their two-cell gutter */
+		.sf-col[data-role='omp.btw.answer'] > .sf-md .md {
+			ul:not(.tasks) {
+				padding-left: 0;
+			}
+			ul:not(.tasks) > li {
+				margin: 0 0 2px;
+				padding-left: calc(2 * var(--sf-cw));
+			}
+		}
+		.sf-col[data-role='omp.btw.composer'] .sf-input {
+			height: calc(var(--sf-lh) + 10px);
+			border-radius: 0;
+		}
+	}
+
+	/* ---------- codeReview, annotateText: the review desk keeps its split, so its lists stay inside
+	   their panes (no run into the card's gutter); the footer legend starts on the text column */
+	:scope
+		.sf-overlay:is([data-role='omp.overlay.codeReview'], [data-role='omp.overlay.annotateText']) {
+		.sf-ov-card .sf-ov-body .sf-list.sf {
+			margin: 0;
+		}
+		.sf-ov-card .sf-ov-body > .sf-col > .sf-row[data-role='omp.actions']:last-child {
+			padding: 6px var(--ov-x) 6px calc(3 * var(--sf-cw));
+		}
+		.sf-col[data-role='omp.review.composer'] {
+			padding-left: calc(3 * var(--sf-cw));
+		}
+		.sf-row[data-role='omp.review.head'] {
+			padding-left: calc(3 * var(--sf-cw));
+		}
+	}
+
+	/* ---------- autocomplete: a hairline box at the caret, one-line rows */
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-ov-card {
+		border-radius: 3px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-ov-body {
+		padding: 4px 0;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-list {
+		--sf-row: calc(var(--sf-lh) + 6px);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item {
+		gap: var(--sf-cw);
+		padding-right: 10px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-ic {
+		color: var(--t4);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-ic .ico {
+		width: 13px;
+		height: 13px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item.sel .sf-item-ic {
+		color: var(--t2);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-label {
+		color: var(--t1);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-detail {
+		color: var(--t3);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-value {
+		color: var(--t4);
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] mark.sf-mark {
+		font-weight: inherit;
+		color: var(--accent-ink);
+	}
+
+	/* ---------- prefs: a column nav on the strip's shade, `# page` / `## section`
+	   headings, rows as label ···· control on dotted leaders */
+	:scope .sf-prefs > .pf {
+		min-width: 0;
+	}
+	:scope.sf-region .sf-prefs .pf .pf-nav {
+		gap: 12px;
+		padding: 10px 0;
+		background: var(--bg-1);
+		box-shadow: inset -1px 0 0 var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-brand {
+		height: 28px;
+		gap: var(--sf-cw);
+		padding: 0 12px 0 calc(3 * var(--sf-cw));
+		font-weight: 600;
+	}
+	:scope .sf-prefs .pf .pf-mark {
+		width: 18px;
+		height: 18px;
+		border-radius: 3px;
+		box-shadow: none;
+	}
+	:scope .sf-prefs .pf .pf-mark .ico {
+		width: 11px;
+		height: 11px;
+	}
+	:scope .sf-prefs .pf .pf-search {
+		height: 26px;
+		margin: 0 10px;
+		gap: 0;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-search:is(:focus-within, :has(.pf-caret), :has(.sf-input.focused)) {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	:scope .sf-prefs .pf .pf-search .ico {
+		display: none;
+	}
+	:scope .sf-prefs .pf .pf-search::before {
+		content: '❯ ';
+		flex: none;
+		white-space: pre;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-caret {
+		width: var(--sf-cw);
+		height: var(--sf-lh);
+		margin: 0 calc(0px - var(--sf-cw)) 0 0;
+		border-radius: 0;
+		background: var(--t2);
+		opacity: 0.75;
+	}
+	:scope .sf-prefs .pf .pf-groups {
+		gap: 10px;
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-head {
+		height: 22px;
+		padding: 0 10px 0 calc(3 * var(--sf-cw));
+		font-weight: 400;
+		color: var(--t4);
+		text-transform: lowercase;
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row {
+		height: 24px;
+		gap: var(--sf-cw);
+		padding: 0 10px 0 calc(3 * var(--sf-cw));
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		color: var(--t2);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row .ico {
+		width: 13px;
+		height: 13px;
+		color: var(--t4);
+		stroke: currentColor;
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row:active {
+		transform: none;
+	}
+	:scope.sf-region .sf-prefs .pf-nav .nav-row.on {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+		color: var(--t1);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row.on .ico {
+		color: var(--t2);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row.on::after {
+		content: '❯';
+		position: absolute;
+		left: calc(0.5 * var(--sf-cw));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		line-height: 24px;
+		text-align: center;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row .meta {
+		color: var(--t4);
+	}
+	:scope .sf-prefs .pf .pf-nav .nav-row .meta.pf-changed {
+		color: var(--accent-ink);
+	}
+	/* narrow: the icon rail keeps its cells; ❯ hangs left of the chosen one, counts in the corner */
+	:scope .sf-prefs .pf.rail .pf-nav {
+		padding: 10px 8px;
+	}
+	:scope .sf-prefs .pf.rail .pf-brand {
+		padding: 0;
+	}
+	:scope .sf-prefs .pf.rail .pf-nav .nav-row {
+		width: 36px;
+		height: 30px;
+		padding: 0;
+		justify-content: center;
+	}
+	:scope .sf-prefs .pf.rail .pf-nav .nav-row.on::after {
+		left: 0;
+		width: var(--sf-cw);
+		line-height: 30px;
+	}
+	:scope .sf-prefs .pf.rail .pf-nav .nav-row .meta {
+		--cn-fs: 10px;
+		top: 1px;
+		right: 1px;
+	}
+	:scope .sf-prefs .pf.rail .pf-row:not(.stack) {
+		flex-wrap: wrap;
+	}
+	:scope .sf-prefs .pf.rail .pf-lbl {
+		flex: 1 1 calc(24 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf.rail .pf-ctl {
+		margin-left: auto;
+	}
+	/* docked sheet (and a settings window without room): an icon strip under the head; the chosen page underlined. A
+	   window with room (.wide) keeps the full page's labeled column */
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-nav {
+		gap: 8px;
+		padding: 8px 12px 0;
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-brand {
+		padding: 0;
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-search {
+		margin: 0;
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-nav .nav-row {
+		width: 30px;
+		height: 26px;
+		padding: 0;
+		justify-content: center;
+		border-radius: 3px;
+	}
+	:scope.sf-region .sf-prefs .pf.sheet:not(.wide) .pf-nav .nav-row.on {
+		background: none;
+		box-shadow: none;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-nav .nav-row.on .ico {
+		color: var(--accent);
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-nav .nav-row.on::after {
+		content: '';
+		left: 6px;
+		right: 6px;
+		top: auto;
+		bottom: -4px;
+		width: auto;
+		height: 2px;
+		border-radius: 0;
+		background: var(--accent);
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-nav .nav-row .meta {
+		--cn-fs: 10px;
+		min-width: 0;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		line-height: 1;
+		color: var(--accent-ink);
+	}
+	/* the document */
+	:scope .sf-prefs .pf .pf-doc {
+		padding-top: 32px;
+	}
+	:scope .sf-prefs .pf.sheet:not(.wide) .pf-doc {
+		padding-top: 14px;
+	}
+	:scope .sf-prefs .pf .pf-head {
+		padding: 0 0 12px calc(4 * var(--sf-cw));
+		border-bottom: 0;
+		box-shadow: inset 0 -1px 0 var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-eyebrow {
+		margin-bottom: 4px;
+		color: var(--t4);
+		text-transform: lowercase;
+	}
+	:scope .sf-prefs .pf .pf-title {
+		margin: 0 0 2px;
+		font-weight: 600;
+		line-height: var(--sf-lh);
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	:scope .sf-prefs .pf .pf-title::before {
+		content: '# ';
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .sf-prefs .pf .pf-lead {
+		line-height: var(--sf-lh);
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-sec {
+		margin-top: 18px;
+	}
+	:scope .sf-prefs .pf .pf-sec-t {
+		margin: 0 0 4px calc(4 * var(--sf-cw));
+		font-weight: 600;
+		line-height: var(--sf-lh);
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	:scope .sf-prefs .pf .pf-sec-t::before {
+		content: '## ';
+		white-space: pre;
+		font-weight: 400;
+		color: var(--t4);
+	}
+	/* keyboard focus on a section: its heading in accent, the rows' ❯ in its gutter */
+	:scope .sf-prefs .pf .pf-sec.focus > .pf-sec-t {
+		position: relative;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-sec.focus > .pf-sec-t::after {
+		content: '❯';
+		position: absolute;
+		left: calc(-3.5 * var(--sf-cw));
+		top: 0;
+		width: calc(2 * var(--sf-cw));
+		line-height: var(--sf-lh);
+		text-align: center;
+		font-weight: 400;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-rows {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-prefs .pf .pf-rows > *:not(:first-child) {
+		box-shadow: none;
+	}
+	:scope .sf-prefs .pf .pf-row {
+		align-items: flex-start;
+		gap: 4px calc(2 * var(--sf-cw));
+		min-height: 0;
+		padding: 5px 12px 5px calc(4 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf .pf-row.stack {
+		align-items: stretch;
+		gap: 6px;
+	}
+	:scope .sf-prefs .pf .pf-lbl .t {
+		overflow: hidden;
+		font-weight: 400;
+		line-height: var(--sf-lh);
+		color: var(--t1);
+	}
+	/* the leader: a full-width inline rule after the label that takes no room, clipped at the label's edge */
+	:scope .sf-prefs .pf .pf-row:not(.stack) .pf-lbl .t::after {
+		content: '';
+		display: inline-block;
+		width: 100%;
+		height: 1px;
+		margin: 0 -100% 0 var(--sf-cw);
+		vertical-align: middle;
+		background: var(--cn-lead);
+	}
+	:scope .sf-prefs .pf .pf-lbl .h {
+		margin-top: 0;
+		line-height: var(--sf-lh);
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-lbl .t .ico.pf-warn-ic {
+		margin-right: var(--sf-cw);
+	}
+	:scope .sf-prefs .pf .pf-lbl mark {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-ctl {
+		gap: var(--sf-cw);
+		min-height: var(--sf-lh);
+		margin-block: calc((var(--sf-lh) - 22px) / 2) 0;
+	}
+	:scope .sf-prefs .pf .pf-row.stack .pf-ctl {
+		margin-block: 0;
+	}
+	/* keyboard focus: the selection line; a changed row's • in the gutter */
+	:scope .sf-prefs .pf .pf-row.focus,
+	:scope .sf-prefs .pf .pf-rows > .pf-row.focus:not(:first-child) {
+		border-radius: 0;
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope .sf-prefs .pf .pf-row.focus::after {
+		content: '❯';
+		position: absolute;
+		left: calc(0.5 * var(--sf-cw));
+		top: 5px;
+		width: calc(2 * var(--sf-cw));
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-dot {
+		left: calc(2.5 * var(--sf-cw));
+		top: 5px;
+		width: var(--sf-cw);
+		height: var(--sf-lh);
+		border-radius: 0;
+		background: none;
+		line-height: var(--sf-lh);
+		text-align: center;
+		color: var(--accent-ink);
+		animation: none;
+	}
+	:scope .sf-prefs .pf .pf-dot::before {
+		content: '•';
+	}
+	:scope .sf-prefs .pf .pf-reset {
+		height: 22px;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		color: var(--t4);
+	}
+}
+
+/* controls: hairline boxes on the grid; switches as [x] / [ ] */
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope.sf-region .sf-prefs .btn {
+		height: 22px;
+		gap: var(--sf-cw);
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+		font-weight: 400;
+		color: var(--t1);
+	}
+	:scope.sf-region .sf-prefs .btn:hover {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l4);
+	}
+	:scope .sf-prefs .btn:active {
+		transform: none;
+	}
+	:scope.sf-region .sf-prefs .btn.on {
+		background: var(--accent-tint-strong);
+		box-shadow: inset 0 0 0 1px var(--accent-border);
+		color: var(--accent-ink);
+	}
+	:scope.sf-region .sf-prefs .btn.accent {
+		background: var(--accent-tint-strong);
+		box-shadow: none;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-pick .ico {
+		display: none;
+	}
+	:scope .sf-prefs .pf .pf-pick::after {
+		content: '▾';
+		color: var(--t4);
+	}
+	:scope .sf-prefs .icon-btn {
+		width: 22px;
+		height: 22px;
+		border-radius: 3px;
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-prefs .pf .pf-sw,
+	:scope .sf-prefs .pf .pf-sw.sm {
+		width: auto;
+		height: 22px;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		line-height: 22px;
+		color: var(--t4);
+	}
+	:scope .sf-prefs .pf .pf-sw .knob {
+		display: none;
+	}
+	:scope .sf-prefs .pf .pf-sw::before {
+		content: '[ ]';
+		white-space: pre;
+	}
+	:scope .sf-prefs .pf .pf-sw.on {
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-sw.on::before {
+		content: '[x]';
+	}
+	:scope .sf-prefs .pf .pf-seg {
+		height: 22px;
+		gap: 0;
+		padding: 0;
+		border-radius: 3px;
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--l3);
+		overflow: hidden;
+	}
+}
+
+@scope (.sf-chat-console) to (.sf-chat-reader, .sf-chat-spine) {
+	:scope .sf-prefs .pf .pf-seg button {
+		height: 100%;
+		padding: 0 var(--sf-cw);
+		border-radius: 0;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l2);
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-seg button:last-child {
+		box-shadow: none;
+	}
+	:scope.sf-region .sf-prefs .pf .pf-seg button.on {
+		box-shadow: inset -1px 0 0 var(--l2);
+		background: var(--accent-tint-strong);
+		font-weight: 500;
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-step {
+		height: 22px;
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope .sf-prefs .pf .pf-step button {
+		width: 22px;
+		height: 22px;
+		border-radius: 0;
+	}
+	:scope .sf-prefs .pf .pf-step .v {
+		min-width: calc(8 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf .pf-in,
+	:scope .sf-prefs .pf .pf-area {
+		height: 22px;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope .sf-prefs .pf .pf-area {
+		height: 150px;
+		padding: 4px var(--sf-cw);
+		line-height: var(--sf-lh);
+	}
+	:scope .sf-prefs .pf .pf-in.editing {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	/* the choice menu: a hairline box of rows; ✓ marks the current value */
+	:scope .sf-prefs .pop {
+		padding: 4px 0;
+		border-radius: 3px;
+		background: var(--bg-6);
+		backdrop-filter: none;
+		box-shadow: 0 0 0 1px var(--l3);
+	}
+	:scope .sf-prefs .pop .mi {
+		position: relative;
+		height: auto;
+		min-height: 24px;
+		gap: var(--sf-cw);
+		padding: 3px 10px 3px var(--sf-cw);
+		border-radius: 0;
+	}
+	:scope .sf-prefs .pop .mi:hover {
+		background: var(--fill-2);
+	}
+	:scope .sf-prefs .pf .pf-menu .mi.sel {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+	}
+	:scope .sf-prefs .pf .pf-check {
+		width: calc(2 * var(--sf-cw));
+		color: var(--omp-success, var(--ok-ink));
+	}
+	:scope .sf-prefs .pf .pf-check .ico {
+		display: none;
+	}
+	:scope .sf-prefs .mi.cur .pf-check::before {
+		content: '✓';
+	}
+	:scope .sf-prefs .pf .pf-menu .mi.sel .pf-check::before {
+		content: '❯';
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs .pf .pf-ml .d {
+		line-height: var(--sf-lh);
+		color: var(--t3);
+	}
+	/* multiselect and ordered lists: [x] toggles */
+	:scope .sf-prefs .pf .pf-chips {
+		gap: 2px calc(2 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf .pf-chip,
+	:scope .sf-prefs .pf .pf-chip.on {
+		height: var(--sf-lh);
+		gap: 0;
+		padding: 0 2px;
+		border-radius: 2px;
+		background: none;
+		box-shadow: none;
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-chip .ico {
+		display: none;
+	}
+	:scope .sf-prefs .pf .pf-chip::before {
+		content: '[ ] ';
+		white-space: pre;
+		color: var(--t4);
+	}
+	:scope .sf-prefs .pf .pf-chip.on {
+		color: var(--t1);
+	}
+	:scope .sf-prefs .pf .pf-chip.on::before {
+		content: '[x] ';
+		color: var(--accent-ink);
+	}
+	:scope .sf-prefs :is(.pf-chip, .pf-oi).sel {
+		outline: 1px solid var(--accent-ring);
+		outline-offset: 0;
+	}
+	:scope .sf-prefs .pf .pf-order {
+		gap: 0;
+		padding: 0;
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-oi {
+		min-height: 0;
+		gap: var(--sf-cw);
+		padding: 3px var(--sf-cw) 3px 0;
+		border-radius: 0;
+	}
+	:scope .sf-prefs .pf .pf-oi .n {
+		color: var(--t4);
+	}
+	/* status lines, definition lists, item lists, empty and found states */
+	:scope .sf-prefs .pf .pf-status {
+		min-height: 0;
+		gap: var(--sf-cw);
+		padding: 5px 12px 5px calc(4 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf .pf-status.loading {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-status code {
+		padding: 0;
+		background: none;
+		color: var(--t1);
+	}
+	:scope .sf-prefs .pf .pf-dl {
+		gap: 2px var(--sf-cw);
+		padding: 0 12px 8px calc(4 * var(--sf-cw));
+	}
+	:scope .sf-prefs .pf .pf-dl dt {
+		display: flex;
+		align-items: baseline;
+		color: var(--t3);
+	}
+	:scope .sf-prefs .pf .pf-dl dt::after {
+		content: '';
+		flex: 1 1 0;
+		min-width: var(--sf-cw);
+		height: 1px;
+		align-self: center;
+		margin-left: var(--sf-cw);
+		background: var(--cn-lead);
+	}
+	:scope .sf-prefs .pf .pf-item {
+		height: 24px;
+		gap: var(--sf-cw);
+		padding: 0 6px 0 calc(4 * var(--sf-cw));
+		border-radius: 0;
+	}
+	:scope .sf-prefs .pf .pf-item > .ico {
+		width: 13px;
+		height: 13px;
+	}
+	:scope .sf-prefs .pf .pf-none-ic {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-none .t {
+		font-weight: 600;
+	}
+	:scope .sf-prefs .pf .pf-part-h {
+		border-radius: 0;
+		font-weight: 600;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	:scope .sf-prefs .pf .pf-preview {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-editor > .sf-col {
+		--ov-r: 6px;
+		--ov-frost: none;
+		border-radius: var(--ov-r);
+		background: var(--bg-6);
+		backdrop-filter: none;
+		box-shadow: 0 0 0 1px var(--l3);
+	}
+	:scope
+		.sf-prefs
+		.pf
+		.pf-editor
+		> .sf-col
+		> .sf-col
+		> .sf-row:is([data-role='omp.actions'], [data-role='omp.overlay.hints']):last-child,
+	:scope
+		.sf-prefs
+		.pf
+		.pf-editor
+		> .sf-col
+		> .sf-card
+		> .sf-card-body
+		> .sf-row:is([data-role='omp.actions'], [data-role='omp.overlay.hints']):last-child {
+		background: var(--bg-6);
+	}
+
+	/* ---------- apps: title lines, hairline wells, plain text controls */
+	:scope .sf-row[data-role='omp.app.head'] {
+		flex-wrap: wrap;
+		row-gap: 6px;
+	}
+	:scope [data-role='omp.app.title'] {
+		font-weight: 600;
+		color: var(--t1);
+	}
+	:scope [data-role='omp.app.fresh'] {
+		color: var(--t4);
+	}
+	:scope [data-role='omp.app.empty-title'] {
+		font-weight: 600;
+	}
+	:scope :is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn'] {
+		width: 24px;
+		height: 24px;
+		border-radius: 3px;
+	}
+	:scope :is(.sf-icon, .sf-button)[data-role='omp.app.ibtn.set'] {
+		background: var(--accent-tint-strong);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.app.qbtn'] {
+		height: 22px;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.app.confirm'] {
+		border-radius: 0;
+		background: linear-gradient(90deg, rgb(from var(--tc) r g b/10%), transparent 70%);
+		box-shadow:
+			inset 0 1px 0 rgb(from var(--tc) r g b/25%),
+			inset 0 -1px 0 rgb(from var(--tc) r g b/25%);
+	}
+	:scope .sf-tabs[data-role='omp.app.seg'] {
+		align-self: center;
+	}
+	/* git: the diff in a hairline well; the changes sheet's rows take the selection */
+	:scope .sf-diff[data-role='omp.app.git.diff'] {
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-row[data-role='omp.app.git.bar'],
+	:scope .sf-row[data-role='omp.app.git.where'] {
+		flex-wrap: wrap;
+		row-gap: 4px;
+	}
+	:scope .sf-row[data-role='omp.app.git.title'] {
+		gap: var(--sf-cw);
+		font-weight: 600;
+	}
+	:scope [data-role='omp.app.git.branch'] {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: var(--accent-ink);
+	}
+	:scope .sf-row[data-role^='omp.app.git.sechead'] {
+		height: 24px;
+		border-radius: 0;
+		font-weight: 600;
+		color: var(--t2);
+	}
+	:scope .sf-row[data-role='omp.app.git.sechead.on'] {
+		background: var(--row-cur);
+		box-shadow:
+			inset 0 1px 0 var(--l1),
+			inset 0 -1px 0 var(--l1);
+		color: var(--t1);
+	}
+	:scope [data-role='omp.app.git.count'] {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .sf-list[data-role='omp.app.git.files'] .sf-item {
+		border-radius: 0;
+	}
+	:scope
+		:is(
+			.sf-picker,
+			.sf-overlay,
+			.sf-prefs,
+			[data-role^='omp.overlay.'],
+			[data-role^='omp.app.'],
+			[data-role^='omp.cleanse.'],
+			[data-role='omp.welcome'],
+			[data-role='omp.jobs'],
+			[data-role='omp.context']
+		)
+		.sf-list[data-role='omp.app.git.files']
+		.sf-item.sel::after {
+		left: 0;
+		width: var(--sf-cw);
+	}
+	:scope .sf-item[data-role^='omp.app.git.file'] .sf-item-value {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	:scope .sf-item[data-role^='omp.app.git.file'] .sf-item-hint .kbd {
+		min-width: 0;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font-weight: 600;
+		color: var(--tc);
+	}
+	:scope .sf-item[data-role^='omp.app.git.file'][data-tone='muted'] .sf-item-hint .kbd {
+		background: none;
+		color: var(--t3);
+	}
+	:scope .sf-list[data-role='omp.app.git.files'] .sf-list-empty {
+		color: var(--t4);
+	}
+	/* the commit composer: plain fields, a hairline box while one edits; [x] toggles */
+	:scope [data-role^='omp.app.git.summary'] {
+		border-radius: 3px;
+		font-weight: 600;
+	}
+	:scope :is([data-role^='omp.app.git.body'], [data-role^='omp.app.git.field']) {
+		border-radius: 3px;
+	}
+	/* `.sf` so these outrank input.css's `.sf-*[data-variant='field'](.focused)` (root == subject) */
+	:scope [data-role='omp.app.git.summary.on'] .sf-input.sf,
+	:scope .sf-editor.sf[data-role='omp.app.git.body.on'],
+	:scope .sf-input.sf[data-role='omp.app.git.field.on'] {
+		background: none;
+		box-shadow: none;
+	}
+	:scope
+		[data-role$='.on']:is(
+			[data-role^='omp.app.git.summary'],
+			[data-role^='omp.app.git.body'],
+			[data-role^='omp.app.git.field']
+		) {
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle'] {
+		height: 22px;
+		gap: 0;
+		padding: 0 var(--sf-cw);
+		border-radius: 3px;
+		font-weight: 400;
+		color: var(--t2);
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle'] .sf-icon {
+		display: none;
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle']::before {
+		content: '[ ] ';
+		white-space: pre;
+		color: var(--t4);
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle.set'] {
+		background: none;
+		color: var(--t1);
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle.set']::before {
+		content: '[x] ';
+		color: var(--accent-ink);
+	}
+	:scope [data-role='omp.app.git.subject'] {
+		font-weight: 600;
+		line-height: var(--sf-lh);
+	}
+	:scope [data-role='omp.app.git.message'] {
+		line-height: var(--sf-lh);
+	}
+	:scope [data-role='omp.app.git.avatar'] {
+		width: auto;
+		height: auto;
+		border-radius: 0;
+		background: none;
+		font-weight: 600;
+		color: var(--accent-ink);
+	}
+	/* ps: the process list on the grid; logs in a hairline well */
+	:scope .sf-list[data-role='omp.ps.processes'] .sf-item {
+		min-height: 26px;
+		gap: var(--sf-cw);
+		padding-left: calc(3 * var(--sf-cw));
+		border-radius: 0;
+	}
+	:scope .sf-ansi[data-role='omp.ps.logs'] {
+		border-radius: 3px;
+	}
+	/* cleanse board: lanes in hairline boxes */
+	:scope [data-role='omp.cleanse.lane'] {
+		border-radius: 3px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+
+	/* ---------- welcome: omp's terminal banner, centered and unframed, in the pane's
+	   face; the wordmark is its one large line */
+	:scope .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'],
+	:scope .sf-card[data-role='omp.welcome'] [data-role='omp.welcome.wordmark'] * {
+		font-size: calc(var(--sf-fs) * 3) !important;
+		font-weight: 600;
+		line-height: 0.9;
+	}
+	:scope [data-role='omp.welcome.version'] {
+		color: var(--t4);
+	}
+	:scope [data-role='omp.welcome.tip'] {
+		--cn-fs: 12px;
+		line-height: var(--sf-lh);
+		color: var(--t3);
+	}
+	:scope [data-role='omp.welcome.tip-icon'] {
+		width: 12px;
+		height: 12px;
+		margin-top: calc((var(--sf-lh) - 12px) / 2);
+	}
+	:scope [data-role='omp.welcome.new'] {
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		line-height: inherit;
+		color: var(--accent-ink);
+	}
+}

@@ -1,0 +1,1 @@
+broken/broken.go:5:26: fmt.Printf format %d has arg "s" of wrong type string

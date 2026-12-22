@@ -1,0 +1,57 @@
+fx-reset
+wait 32
+freeze-anims
+fx-snapshot fade
+wait 32
+fx-assert captured
+fx-assert removed
+motion-at 0
+shot snapshot-fade-zero
+motion-at 350
+shot snapshot-fade-mid
+motion-at 900
+wait 16
+fx-assert released
+shot snapshot-fade-end
+fx-snapshot blur
+wait 32
+fx-assert captured
+motion-at 350
+shot snapshot-blur-mid
+fx-snapshot wipe
+wait 32
+fx-assert captured
+motion-at 350
+shot snapshot-wipe-mid
+fx-snapshot genie
+wait 32
+fx-assert captured
+motion-at 350
+shot snapshot-genie-mid
+fx-snapshot poof
+wait 32
+fx-assert captured
+motion-at 350
+shot snapshot-poof-mid
+fx-snapshot mirror
+wait 32
+fx-assert source
+# Mirror resources are materialized by paint, not by advancing time.
+shot snapshot-mirror
+fx-assert mirror
+wait 200
+fx-assert mirror
+shot snapshot-mirror-retained
+# The amber Sibling must never be baked into the moved/mirrored source.
+fx-cancel
+wait 16
+shot snapshot-released
+fx-assert released
+fx-assert idle
+# Cancel before the capture paints: no stale source-removing callback.
+fx-reset
+fx-capture-cancel
+wait 32
+fx-assert released
+fx-assert source
+shot snapshot-pending-cancelled

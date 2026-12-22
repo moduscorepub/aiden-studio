@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="144">
+  <defs>
+    <linearGradient id="alpha" gradientUnits="userSpaceOnUse" x1="8" x2="228.5" color-interpolation="sRGB">
+      <stop stop-color="red"/><stop offset="1" stop-color="blue" stop-opacity=".125"/>
+    </linearGradient>
+    <linearGradient id="linear" gradientUnits="userSpaceOnUse" x1="8" x2="228.5" color-interpolation="linearRGB">
+      <stop stop-color="red"/><stop offset="1" stop-color="blue"/>
+    </linearGradient>
+    <clipPath id="outer" clipPathUnits="objectBoundingBox"><rect width=".85" height="1"/></clipPath>
+    <clipPath id="inner" clipPathUnits="objectBoundingBox" clip-path="url(#outer)">
+      <path d="M0 0H1V1H0Z M.25 .25H.6V.75H.25Z" clip-rule="evenodd"/>
+    </clipPath>
+    <mask id="alpha-mask" mask-type="alpha" maskUnits="userSpaceOnUse" x="8" y="64" width="58" height="70">
+      <circle cx="30" cy="97" r="24" fill="black"/><rect x="42" y="77" width="24" height="43" fill="black" opacity=".55"/>
+    </mask>
+    <mask id="luma-mask" mask-type="luminance" maskUnits="userSpaceOnUse" x="76" y="64" width="58" height="70">
+      <circle cx="98" cy="97" r="24" fill="red"/><rect x="110" y="77" width="24" height="43" fill="lime" opacity=".55"/>
+    </mask>
+  </defs>
+  <rect x="8" y="8" width="220" height="20" fill="url(#alpha)"/>
+  <rect x="8" y="34" width="220" height="20" fill="url(#linear)"/>
+  <g mask="url(#alpha-mask)"><rect x="8" y="64" width="60" height="68" clip-path="url(#inner)" fill="#144ceb"/></g>
+  <g mask="url(#luma-mask)"><rect x="76" y="64" width="60" height="68" fill="#144ceb"/></g>
+  <rect x="142" y="64" width="86" height="68" fill="#f4c52f"/>
+  <g style="isolation:isolate" opacity=".8">
+    <rect x="149" y="74" width="44" height="34" fill="#ed3f96"/>
+    <rect x="166" y="91" width="54" height="32" fill="#28e5db" style="mix-blend-mode:multiply"/>
+  </g>
+</svg>

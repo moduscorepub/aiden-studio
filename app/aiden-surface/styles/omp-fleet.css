@@ -1,0 +1,607 @@
+/* The fleet in the transcript (Fleet's second zoom, the thread): everything running on the user's
+   behalf in one status grammar, shape and word first, color adding meaning: ▲ failed,
+   ○ queued, ● running, ✓ done, ■ stopped. Here: the glyphs (work.rs fleet_glyph), an agent row
+   unfolded into its thread (work.rs, `.sf-agent.open`), live mention chips in prose (md.rs,
+   `.sf-fleet`), a finished item's receipt (`omp.fleet.receipt`), a message sent to an agent
+   (`omp.fleet.sent`), the composer's addressee (`omp.composer.to`) and the wait card's tiles and
+   rows when they open a thread. */
+
+/* ---------- a state's colors (fleet.rs `Status`), one definition for the whole fleet (the tray's
+   cards, segments, dots and counts, the Tape, agent rows and threads, chips, receipts, the
+   composer's addressee): --fleet-c tints and draws, --fleet-ink writes. Running is the accent,
+   not --live (Aiden derives that warm in its themes, where it would read as a warning) */
+@scope (.sf-region) {
+	:is(
+		.sf-fleet,
+		.sf-agent-g,
+		.sf-agent.open,
+		[data-role='omp.fleet.receipt'],
+		[data-role='omp.composer.to'],
+		.sf-tray [data-status],
+		.sf-tray-dots [data-status],
+		.sf-tape [data-status]
+	) {
+		--fleet-c: var(--t4);
+		--fleet-ink: var(--t2);
+		&[data-status='failed'],
+		&.st-failed {
+			--fleet-c: var(--bad);
+			--fleet-ink: var(--bad-ink, var(--bad));
+		}
+		&[data-status='running'],
+		&.st-running {
+			--fleet-c: var(--accent);
+			--fleet-ink: var(--accent-ink, var(--accent));
+		}
+		&[data-status='done'],
+		&.st-done {
+			--fleet-c: var(--omp-success, var(--ok));
+			--fleet-ink: var(--ok-ink, var(--ok));
+		}
+	}
+
+	/* ---------- the glyphs (fleet.rs `glyph`): 8px shapes, centered on the text's line box, in their
+	   state's color (--fg-own) unless where they sit says otherwise (--fg-c: the tray's waiting
+	   agents and settled dots, the Tape's spans) */
+	.sf-fg {
+		--fg-own: var(--t4);
+		--fg: var(--fg-c, var(--fg-own));
+		flex: none;
+		display: inline-block;
+		box-sizing: border-box;
+		width: 8px;
+		height: 8px;
+		background: var(--fg);
+		&[data-g='failed'] {
+			--fg-own: var(--bad);
+			width: 0;
+			height: 0;
+			background: none;
+			border-style: solid;
+			border-color: transparent transparent var(--fg);
+			border-width: 0 4.5px 8px;
+		}
+		&[data-g='queued'] {
+			background: none;
+			border-radius: 50%;
+			box-shadow: inset 0 0 0 1.5px var(--fg);
+		}
+		&[data-g='running'] {
+			--fg-own: var(--accent);
+			border-radius: 50%;
+		}
+		&[data-g='done'] {
+			--fg-own: var(--omp-success, var(--ok));
+			width: 4.5px;
+			height: 8px;
+			background: none;
+			border: solid var(--fg);
+			border-width: 0 1.6px 1.6px 0;
+			transform: translateY(-1px) rotate(45deg);
+		}
+		&[data-g='stopped'] {
+			width: 7px;
+			height: 7px;
+			border-radius: 1.5px;
+		}
+	}
+
+	/* ---------- mentions: a live chip per fleet item named in prose; a click unfolds its thread */
+	.sf-fleet {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		margin: 0 1px;
+		padding: 0 7px;
+		border-radius: 6px;
+		vertical-align: baseline;
+		font: 550 0.93em/1.45 var(--sans);
+		white-space: nowrap;
+		user-select: none;
+		-webkit-user-select: none;
+		color: var(--fleet-ink);
+		background: rgb(from var(--fleet-c) r g b / 10%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 26%);
+		transition:
+			background-color 0.15s var(--ease),
+			box-shadow 0.15s var(--ease);
+		&:hover {
+			background: rgb(from var(--fleet-c) r g b / 17%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 42%);
+			transition-duration: 0s;
+		}
+		&:active {
+			background: rgb(from var(--fleet-c) r g b / 24%);
+			transition-duration: 0s;
+		}
+		> .sf-fg[data-g='running'] {
+			animation: sf-pulse 1.6s var(--ease) infinite;
+		}
+	}
+
+	/* ---------- an agent unfolded into its thread: the row heads a card in the state's tint, the
+	   glyph a pill with its word; its last steps, output and actions below; Fold sits in the
+	   head, Kill… at the end of the actions */
+	.sf-agent.open {
+		position: relative;
+		margin: 6px 0 6px calc(var(--sf-depth, 0) * 22px);
+		padding: 0 12px 12px;
+		border-radius: 12px;
+		background: rgb(from var(--fleet-c) r g b / 3%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 30%);
+		animation: sf-fleet-open 0.32s var(--out) both;
+		& + .sf-agent {
+			box-shadow: none;
+		}
+		> .sf-agent-row {
+			min-height: 46px;
+			margin: 0 -12px;
+			padding: 0 104px 0 12px;
+			border-radius: 12px 12px 0 0;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			&:focus-visible {
+				outline: none;
+				box-shadow:
+					inset 0 -1px 0 var(--l1),
+					inset 0 0 0 1px var(--accent-ring);
+			}
+			> .sf-agent-name {
+				font-size: 14px;
+			}
+		}
+		/* the tail says what the second line would */
+		&:has(> .sf-agent-kids > [data-role='omp.agent.tail']) > .sf-agent-now {
+			display: none;
+		}
+		> .sf-agent-kids {
+			gap: 10px;
+			margin: 10px 0 0;
+			padding-left: 0;
+			box-shadow: none;
+		}
+	}
+}
+@keyframes sf-fleet-open {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+
+/* a running row's glyph keeps the row's live halo and pulse */
+@scope (.sf-region) {
+	.sf-agent-g > .sf-fg[data-g='running'] {
+		box-shadow: 0 0 0 3px rgb(from var(--fg) r g b / 18%);
+		animation: sf-pulse 1.6s var(--ease) infinite;
+	}
+	/* the state pill */
+	.sf-agent-g[data-status] {
+		width: auto;
+		height: 20px;
+		gap: 5px;
+		display: inline-flex;
+		padding: 0 8px 0 7px;
+		border-radius: 999px;
+		font: 550 12px/1 var(--sans);
+		white-space: nowrap;
+		color: var(--fleet-ink);
+		background: rgb(from var(--fleet-c) r g b / 12%);
+		box-shadow: inset 0 0 0 1px rgb(from var(--fleet-c) r g b / 28%);
+		> .sf-fg[data-g='running'] {
+			width: 7px;
+			height: 7px;
+			box-shadow: none;
+		}
+	}
+
+	/* the last steps: glyph, tool, target; the step under way in full ink */
+	.sf-col[data-role='omp.agent.tail'] {
+		gap: 0;
+		min-width: 0;
+	}
+	.sf-row[data-role='omp.agent.ev'] {
+		align-items: baseline;
+		gap: 10px;
+		min-width: 0;
+		min-height: 28px;
+		padding: 5px 0;
+		font: 13px/18px var(--sans);
+		color: var(--t2);
+		&::before {
+			content: '✓';
+			flex: none;
+			width: 12px;
+			text-align: center;
+			color: var(--omp-success, var(--ok-ink));
+		}
+		&[data-state='err']::before {
+			content: '✕';
+			color: var(--bad-ink);
+		}
+		&[data-state='run'] {
+			color: var(--t1);
+			font-weight: 550;
+			&::before {
+				content: '●';
+				font-size: 10px;
+				color: var(--accent-ink);
+				animation: sf-pulse 1.6s var(--ease) infinite;
+			}
+		}
+		> .sf-text:first-of-type {
+			flex: 0 0 64px;
+			font: 400 12px/18px var(--mono);
+			color: var(--t2);
+		}
+		> .sf-text:last-child:not(:first-of-type) {
+			flex: 1 1 0;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		&[data-state='err'] > .sf-text:last-child {
+			color: var(--bad-ink, var(--bad-ink));
+		}
+	}
+
+	/* its last output: program text in a well */
+	.sf-col[data-role='omp.agent.out'] {
+		gap: 0;
+		min-width: 0;
+		padding: 10px 12px;
+		border-radius: 8px;
+		font: 12px/19px var(--mono);
+		color: var(--t2);
+		background: var(--bg-4, var(--fill-2));
+		box-shadow: inset 0 0 0 1px var(--l1);
+		user-select: text;
+		-webkit-user-select: text;
+		> * {
+			white-space: pre-wrap;
+		}
+	}
+
+	/* the actions: Steer leading, Kill… at the end, Fold in the head */
+	.sf-row[data-role='omp.agent.acts'] {
+		gap: 8px;
+		align-items: center;
+		margin: 2px -12px 0;
+		padding: 12px 12px 0;
+		box-shadow: inset 0 1px 0 var(--l1);
+		> [data-click='tray.kill'] {
+			margin-left: auto;
+		}
+		> [data-click='agent.fold'] {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+		}
+	}
+	/* Kill… asks for a second press before it goes */
+	.sf-button[data-click='tray.kill'] {
+		color: var(--bad-ink);
+		background: none;
+		box-shadow: none;
+		&:hover {
+			background: var(--bad-tint);
+		}
+		&.armed {
+			color: var(--bad-ink, var(--bad-ink));
+			background: var(--bad-tint);
+			box-shadow: none;
+			> * {
+				display: none;
+			}
+			&::after {
+				content: attr(data-confirm);
+			}
+		}
+	}
+
+	/* ---------- a message sent to an agent: "You → UxDialogs: …" */
+	.sf-row[data-role='omp.fleet.sent'] {
+		align-items: baseline;
+		gap: 8px;
+		min-width: 0;
+		padding: 8px 12px;
+		border-radius: 8px;
+		font: 13px/18px var(--sans);
+		color: var(--t1);
+		background: var(--accent-tint);
+		box-shadow: inset 0 0 0 1px var(--accent-border);
+		user-select: text;
+		-webkit-user-select: text;
+		> [data-role='omp.fleet.sent.to'] {
+			flex: none;
+			font-weight: 600;
+			color: var(--accent-ink, var(--accent-ink));
+		}
+		> :last-child:not([data-role='omp.fleet.sent.to']) {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
+
+	/* ---------- receipts: what a finished background agent or job left (a job's in the delivery of
+	   its result, an omp.status-block with its notes). One quiet 26px work-style line on the
+	   icon/text columns: status glyph at x0+7, name + verb + stats + truncated summary at x0+22;
+	   Show waits for hover, Re-run/Retry stays visible on failures; consecutive receipts stack
+	   flush */
+	.sf-col[data-role='omp.fleet.receipt'] {
+		position: relative;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+		min-height: 26px;
+		min-width: 0;
+		padding: 0 0 0 22px;
+		border-radius: 7px;
+		font: 13px/18px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		transition: color 0.15s var(--ease);
+		animation: sf-fleet-open 0.24s var(--out) both;
+		&:hover {
+			color: var(--t1);
+			transition-duration: 0s;
+		}
+		/* consecutive receipts stack flush like work lines */
+		& + .sf-col[data-role='omp.fleet.receipt'] {
+			margin-top: calc(
+				0px - var(--rc-gap, var(--rd-gap, var(--sp-gap, var(--cn-gap, var(--sf-block-gap)))))
+			);
+		}
+		/* status glyph centered on the 14px icon axis (x0+7) */
+		&::after {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 7px;
+			box-sizing: border-box;
+			width: 4.5px;
+			height: 8px;
+			margin: -5.5px 0 0 -2.5px;
+			border: solid var(--fleet-c);
+			border-width: 0 1.8px 1.8px 0;
+			transform: rotate(45deg);
+		}
+		&[data-status='failed']::after {
+			width: 0;
+			height: 0;
+			margin: -4px 0 0 -4.5px;
+			border: solid transparent;
+			border-width: 0 4.5px 7.5px;
+			border-bottom-color: var(--fleet-c);
+			transform: none;
+		}
+		&[data-status='stopped']::after {
+			width: 7px;
+			height: 7px;
+			margin: -3.5px 0 0 -3.5px;
+			border: none;
+			border-radius: 1.5px;
+			background: var(--fleet-c);
+			transform: none;
+		}
+		> [data-role='omp.fleet.receipt.head'] {
+			display: flex;
+			flex: 0 1 auto;
+			align-items: baseline;
+			gap: 6px;
+			min-width: 0;
+			color: var(--t3);
+			> [data-role='omp.fleet.receipt.glyph'] {
+				display: none;
+			}
+			> [data-role='omp.fleet.receipt.name'] {
+				flex: 0 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font-weight: 500;
+				color: var(--t1);
+			}
+			> [data-role='omp.fleet.receipt.verb'] {
+				flex: none;
+				font-weight: 500;
+				color: var(--fleet-ink);
+			}
+			> [data-role='omp.fleet.receipt.meta'] {
+				flex: 0 1 auto;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				font: 11.5px/18px var(--tv-font, var(--mono));
+				font-variant-numeric: tabular-nums;
+				color: var(--t4);
+				&::before {
+					content: '· ';
+				}
+			}
+		}
+		> [data-role='omp.fleet.receipt.line'] {
+			flex: 1 1 0;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			font: 12.5px/18px var(--sans);
+			color: var(--t4);
+			user-select: text;
+			-webkit-user-select: text;
+		}
+		> [data-role='omp.fleet.receipt.acts'] {
+			flex: none;
+			margin-left: auto;
+			gap: 4px;
+			opacity: 0;
+			transition: opacity 0.15s var(--ease);
+			> .sf-button {
+				min-height: 20px;
+				height: 20px;
+				padding: 0 7px;
+				font-size: 11.5px;
+				line-height: 18px;
+			}
+		}
+		&:hover > [data-role='omp.fleet.receipt.acts'],
+		&:focus-within > [data-role='omp.fleet.receipt.acts'],
+		&[data-status='failed'] > [data-role='omp.fleet.receipt.acts'] {
+			opacity: 1;
+			transition-duration: 0s;
+		}
+	}
+}
+
+/* opened from a folded work line: show the full wrapped summary and keep actions visible */
+@scope (.sf-main) {
+	:scope > .sf-work-open[data-role='omp.fleet.receipt'],
+	:scope > .sf-work-open .sf-col[data-role='omp.fleet.receipt'] {
+		flex-wrap: wrap;
+		align-items: center;
+		row-gap: 2px;
+		&::after {
+			top: 13px;
+		}
+		> [data-role='omp.fleet.receipt.line'] {
+			flex: 1 0 100%;
+			white-space: normal;
+			color: var(--t2);
+		}
+		> [data-role='omp.fleet.receipt.acts'] {
+			opacity: 1;
+		}
+	}
+	/* the line of a lone receipt reads its glyph, name, verb and meta, so opened it shows no head:
+	   its summary on the line's text column, the actions beside it. Receipts delivered together
+	   keep theirs, the line only counting how they ended. */
+	:scope > .sf-work-open[data-role='omp.fleet.receipt'],
+	:scope
+		> .sf-work-open
+		.sf-col[data-role='omp.fleet.receipt']:nth-child(
+			1 of [data-role='omp.fleet.receipt']
+		):nth-last-child(1 of [data-role='omp.fleet.receipt']) {
+		&::after {
+			content: none;
+		}
+		> [data-role='omp.fleet.receipt.head'] {
+			display: none;
+		}
+		> [data-role='omp.fleet.receipt.line'] {
+			flex: 1 1 0;
+		}
+	}
+}
+
+/* a delivery's receipts stack flush; any trailing notice sits a small step below */
+@scope (.sf-region) {
+	[data-role='omp.status-block']:has(> .sf-col[data-role='omp.fleet.receipt']) {
+		--rc-gap: 4px;
+		gap: var(--rc-gap);
+	}
+
+	/* ---------- the composer's addressee: what Enter sends goes to this agent */
+	.sf-row[data-role='omp.composer.to'] {
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		min-height: 30px;
+		margin-top: -3px;
+		padding-bottom: 8px;
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+		box-shadow: inset 0 -1px 0 var(--l1);
+		animation: sf-fleet-to 0.24s var(--out) both;
+		> [data-role='omp.composer.to.name'] {
+			position: relative;
+			flex: none;
+			height: 22px;
+			padding: 0 9px 0 21px;
+			border-radius: 999px;
+			font: 600 12px/22px var(--sans);
+			color: var(--accent-ink, var(--accent-ink));
+			background: var(--accent-tint);
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+			/* the addressee's state, as its glyph */
+			&::before {
+				content: '';
+				position: absolute;
+				top: 7px;
+				left: 9px;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--fleet-c);
+			}
+		}
+		&[data-status='stopped'] > [data-role='omp.composer.to.name']::before {
+			width: 7px;
+			height: 7px;
+			border-radius: 1.5px;
+		}
+		&[data-status='queued'] > [data-role='omp.composer.to.name']::before {
+			background: none;
+			box-shadow: inset 0 0 0 1.5px var(--fleet-c);
+		}
+		> [data-role='omp.composer.to.doing'] {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		> .sf-button {
+			margin-left: auto;
+		}
+		> .sf-button ~ .sf-button {
+			margin-left: 0;
+		}
+	}
+}
+@keyframes sf-fleet-to {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+	}
+}
+
+/* ---------- the wait card's tiles and agent rows take a click: a command's tile shows its output,
+   a subagent's tile and an agent row open that agent's chat */
+@scope (.sf-region) {
+	.sf-col[data-role='omp.job.tile'].sf-act,
+	.sf-row[data-role='omp.wait.agent'].sf-act {
+		transition: background-color 0.15s var(--ease);
+		&:hover {
+			background-color: var(--sf-shade);
+			transition-duration: 0s;
+		}
+		&:active {
+			background-color: var(--fill-3);
+			transition-duration: 0s;
+		}
+	}
+	.sf-row[data-role='omp.wait.agent'].sf-act {
+		margin: 0 -6px;
+		padding-inline: 6px;
+		border-radius: 6px;
+	}
+	/* the tile whose output shows sits on the neutral selection plate */
+	.sf-col[data-role='omp.job.tile'][data-mark='pick'] {
+		background-color: var(--row-cur);
+		box-shadow: none;
+	}
+	.sf-row[data-role='omp.job.tiles'] + .sf-col[data-role='omp.run'] {
+		margin-top: 6px;
+		animation: omp-wait-console-in 0.24s var(--out);
+	}
+}
+@keyframes omp-wait-console-in {
+	from {
+		opacity: 0;
+		translate: 0 -6px;
+	}
+}

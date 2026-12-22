@@ -1,0 +1,11 @@
+<meta name="width" content="420">
+<meta name="font" content="sans">
+<sf-questions id="q" :step="2" :answers='{"dir":"deleg","detail":"Focused","parts":["api","book"]}' :items='[
+ {"id":"dir","prompt":"Direction","choices":["deleg"]},
+ {"id":"detail","prompt":"How much detail?","choices":["Focused"]},
+ {"id":"parts","prompt":"Which parts ship first?","description":"Pick any that apply.","multi":true,"other":{"placeholder":"Something else…"},"choices":[
+  {"value":"api","label":"SDK API","detail":"ask() in all four SDKs"},
+  {"value":"book","label":"Book page","detail":"Elements › Work"},
+  {"value":"lua","label":"Lua builders"}]}]'>
+<sf-input key="parts.other" placeholder="Something else…">Gallery example</sf-input>
+</sf-questions>

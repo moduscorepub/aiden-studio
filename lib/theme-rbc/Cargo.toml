@@ -1,0 +1,18 @@
+[package]
+name = "aiden-theme-rbc"
+description = "Geist Glass, the Aiden theme: design tokens, the shell's and documents' skins and the Geist, Ioskeley Mono Term and Excalifont fonts as a `aiden_kit::ThemePack`, plus the apps' product overlay (the review pen's ink)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-kit.workspace = true
+aiden-ui.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+/* Popup: the retained `Popup` component sheet. This host exports its card and
+   items as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(card) {
+	min-height: 0;
+}
+
+:host::part(item) {
+	min-width: 0;
+}

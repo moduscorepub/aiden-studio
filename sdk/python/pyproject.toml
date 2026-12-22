@@ -1,0 +1,33 @@
+[project]
+name = "aiden-sdk"
+version = "1.0.2"
+description = "Talk to Aiden over the Aiden Surface Protocol: typed nodes, diffing, flow control, events, and a plain-text fallback."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Royal Bank of Canada (RBC)" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.rbc.com/aiden/aiden-studio"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiden_sdk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"

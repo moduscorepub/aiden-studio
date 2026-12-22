@@ -1,0 +1,37 @@
+{
+  "name": "aiden",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": [
+      "sdk/typescript"
+    ],
+    "catalog": {
+      "@types/node": "25.9.1",
+      "oxfmt": "0.67.0",
+      "oxlint": "1.82.0",
+      "typescript": "6.0.3"
+    }
+  },
+  "scripts": {
+    "lint": "oxlint --disable-nested-config && oxfmt --check && bun tools/css/shadows.ts && bun tools/css/exits.ts && bun tools/css/controls.ts && bun tools/css/color-lint.ts && bun tools/css/stripes.ts",
+    "lint:shadows": "bun tools/css/shadows.ts",
+    "lint:exits": "bun tools/css/exits.ts",
+    "lint:controls": "bun tools/css/controls.ts",
+    "lint:colors": "bun tools/css/color-lint.ts",
+    "lint:stripes": "bun tools/css/stripes.ts",
+    "lint:scopes": "bun tools/css/scopes.ts",
+    "typecheck": "bun run --filter '@rbc/aiden-studio' typecheck",
+    "format": "oxfmt",
+    "check": "oxlint --disable-nested-config --fix && oxfmt",
+    "fix": "oxlint --disable-nested-config --fix --fix-suggestions --fix-dangerously && oxfmt",
+    "fix:changelog": "bun tools/build/changelog.ts fix"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

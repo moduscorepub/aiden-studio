@@ -1,0 +1,185 @@
+# GitHub blocks: a pull request's Commits, Checks and Files changed tabs.
+
+[github_tabs.commits.on]
+en = "Commits on {date}"
+fr = "Commits du {date}"
+
+[github_tabs.commits.none]
+en = "No commits yet"
+fr = "Aucun commit pour l'instant"
+
+[github_tabs.commits.message]
+en = "Show the full message"
+fr = "Afficher le message complet"
+
+[github_tabs.commits.copy]
+en = "Copy the full SHA"
+fr = "Copier le SHA complet"
+
+[github_tabs.commits.copied]
+en = "Copied"
+fr = "Copié"
+
+[github_tabs.commits.pair]
+en = "{a} and {b}"
+fr = "{a} et {b}"
+
+[github_tabs.commits.more]
+en = "{a} and {count, plural, one {{count} other} other {{count} others}}"
+fr = "{a} et {count, plural, one {{count} autre} other {{count} autres}}"
+
+[github_tabs.commits.committed]
+en = "committed {when}"
+fr = "a commité {when}"
+
+[github_tabs.checks.none]
+en = "No checks ran on this pull request's latest commit"
+fr = "Aucune vérification n'a été exécutée sur le dernier commit de cette pull request"
+
+[github_tabs.checks.all_passed]
+en = "All checks have passed"
+fr = "Toutes les vérifications ont réussi"
+
+[github_tabs.checks.some_failed]
+en = "Some checks were not successful"
+fr = "Certaines vérifications ont échoué"
+
+[github_tabs.checks.some_pending]
+en = "Some checks haven't completed yet"
+fr = "Certaines vérifications ne sont pas encore terminées"
+
+[github_tabs.checks.n_success]
+en = "{count} successful"
+fr = "{count} réussies"
+
+[github_tabs.checks.n_failure]
+en = "{count} failing"
+fr = "{count} en échec"
+
+[github_tabs.checks.n_pending]
+en = "{count} in progress"
+fr = "{count} en cours"
+
+[github_tabs.checks.n_skipped]
+en = "{count} skipped"
+fr = "{count} ignorées"
+
+[github_tabs.checks.on_commit]
+en = "on"
+fr = "sur"
+
+[github_tabs.checks.other]
+en = "Other checks"
+fr = "Autres vérifications"
+
+[github_tabs.checks.statuses]
+en = "Commit statuses"
+fr = "Statuts du commit"
+
+[github_tabs.checks.details]
+en = "Details"
+fr = "Détails"
+
+[github_tabs.files.tree]
+en = "File tree"
+fr = "Arborescence des fichiers"
+
+[github_tabs.files.changed]
+en = "{count, plural, one {{count} file changed} other {{count} files changed}}"
+fr = "{count, plural, one {{count} fichier modifié} other {{count} fichiers modifiés}}"
+
+[github_tabs.files.viewed_of]
+en = "{viewed} / {count} viewed"
+fr = "{viewed} / {count} vus"
+
+[github_tabs.files.layout]
+en = "Diff layout"
+fr = "Disposition du diff"
+
+[github_tabs.files.unified]
+en = "Unified"
+fr = "Unifié"
+
+[github_tabs.files.split]
+en = "Side by side"
+fr = "Côte à côte"
+
+[github_tabs.files.diff_failed]
+en = "Couldn't load the diff"
+fr = "Impossible de charger le diff"
+
+[github_tabs.files.comments_failed]
+en = "Couldn't load review comments"
+fr = "Impossible de charger les commentaires de revue"
+
+[github_tabs.files.retry]
+en = "Try again"
+fr = "Réessayer"
+
+[github_tabs.files.fold]
+en = "Fold or open the file"
+fr = "Replier ou ouvrir le fichier"
+
+[github_tabs.files.comments]
+en = "{count, plural, one {{count} review comment} other {{count} review comments}}"
+fr = "{count, plural, one {{count} commentaire de revue} other {{count} commentaires de revue}}"
+
+[github_tabs.files.viewed]
+en = "Viewed"
+fr = "Vu"
+
+[github_tabs.files.copy_path]
+en = "Copy the path"
+fr = "Copier le chemin"
+
+[github_tabs.files.open]
+en = "Open the file on GitHub"
+fr = "Ouvrir le fichier sur GitHub"
+
+[github_tabs.files.load]
+en = "Load diff"
+fr = "Charger le diff"
+
+[github_tabs.files.held_generated]
+en = "Generated files are not rendered by default."
+fr = "Les fichiers générés ne sont pas affichés par défaut."
+
+[github_tabs.files.binary]
+en = "Binary file not shown."
+fr = "Fichier binaire non affiché."
+
+[github_tabs.files.mode]
+en = "File mode changed from {old} to {new}."
+fr = "Le mode du fichier est passé de {old} à {new}."
+
+[github_tabs.files.moved]
+en = "File renamed without changes."
+fr = "Fichier renommé sans modification."
+
+[github_tabs.files.empty]
+en = "No changed lines to show."
+fr = "Aucune ligne modifiée à afficher."
+
+[github_tabs.files.outdated]
+en = "Outdated"
+fr = "Obsolète"
+
+[github_tabs.files.added]
+en = "Added"
+fr = "Ajouté"
+
+[github_tabs.files.modified]
+en = "Modified"
+fr = "Modifié"
+
+[github_tabs.files.deleted]
+en = "Deleted"
+fr = "Supprimé"
+
+[github_tabs.files.renamed]
+en = "Renamed"
+fr = "Renommé"
+
+[github_tabs.files.copied]
+en = "Copied"
+fr = "Copié"

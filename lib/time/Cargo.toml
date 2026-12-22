@@ -1,0 +1,19 @@
+[package]
+name = "aiden-time"
+description = "The pinnable wall clock, relative time and elapsed duration formatting shared by Aiden applications."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff.workspace = true
+aiden-i18n.workspace = true
+web-time.workspace = true
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2-foundation.workspace = true
+
+[lints]
+workspace = true

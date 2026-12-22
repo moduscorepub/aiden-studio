@@ -1,0 +1,28 @@
+/* Dialogs (`.mdl-layer`): the retained `Dialog` component sheet. The skin
+   stays in dialog.css for every caller of the classes; this host exports its
+   card, head, body, error and foot regions as `::part()` points. */
+
+:host {
+	position: absolute;
+	inset: 0;
+}
+
+:host::part(card) {
+	min-height: 0;
+}
+
+:host::part(head) {
+	flex: none;
+}
+
+:host::part(body) {
+	min-height: 0;
+}
+
+:host::part(error) {
+	flex: none;
+}
+
+:host::part(foot) {
+	flex: none;
+}

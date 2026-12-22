@@ -1,0 +1,25 @@
+[package]
+name = "aiden-sshkey"
+description = "OpenSSH keys and signatures without OpenSSH: public keys, unencrypted openssh-key-v1 private keys, SSHSIG signatures and authorized_keys entries, for Ed25519, ECDSA (P-256, P-384, P-521), RSA and security keys."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+ed25519-dalek.workspace = true
+getrandom.workspace = true
+p256.workspace = true
+p384.workspace = true
+p521.workspace = true
+rsa.workspace = true
+sha2.workspace = true
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

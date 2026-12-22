@@ -1,0 +1,3002 @@
+/* Pickers: the data-first `picker` kind, kinds/picker.rs.
+   The node is the sheet, drawn on the kit ⌘K palette's anatomy so omp's
+   overlays and Aiden's own read as one family: a glass panel over a dim,
+   blurred backdrop in the layer (`lg` top-centered up to 1120×760, `md` a
+   palette-sized sheet), or the whole surface (`screen`). The head *is* the
+   search (no field box, no focus ring), group labels are quiet text, the
+   selection is one neutral bar with the brand-gradient edge, color is left
+   to the data (tones, thinking dots, provider marks), and the primary action
+   sits in the footer's corner. Geist for people, mono for machine strings;
+   rows are virtualized. */
+
+/* ---------- frame */
+@scope (.sf-region, .sf-picker) {
+	.sf-picker {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		pointer-events: none;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		/* keyboard focus: the app's ring, over the buttons' selection and material shadows */
+		button:focus-visible {
+			outline: none;
+			box-shadow: 0 0 0 1px var(--accent) !important;
+		}
+	}
+	.pk-dim {
+		position: absolute;
+		inset: 0;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		pointer-events: auto;
+	}
+	.pk-sheet {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		overflow: hidden;
+		pointer-events: auto;
+		width: calc(100% - 48px);
+		max-width: 1120px;
+		height: calc(100% - 56px);
+		max-height: 760px;
+		margin-top: 28px;
+		border-radius: var(--r-panel);
+		/* the host's modal glass: it lenses its edge and lights its rim */
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+		/* over text or detail the host's shadow deepens (Aiden: its `*-busy` shadows) */
+		-aiden-backdrop-sense: auto;
+		/* the host's modal shadow where it names one (Aiden: the palette's, one ladder for all that
+		   floats); the kit palette's lift otherwise */
+		box-shadow: var(--modal-shadow);
+		transform-origin: 50% 0;
+	}
+	.pk-sheet:-aiden-backdrop-busy {
+		box-shadow: var(--modal-shadow-busy, var(--modal-shadow));
+	}
+	/* A definite height: the list flexes between head and footer and scrolls
+	   inside it (an auto-height sheet capped by max-height let rows run under
+	   the footer). picker.rs's fit sets --pk-fit to the chrome plus the rows, so
+	   a short list gets a short sheet. */
+	.sf-picker.sz-md .pk-sheet {
+		max-width: 680px;
+		height: min(540px, calc(100% - 96px), var(--pk-fit, 540px));
+		max-height: none;
+		margin-top: 72px;
+	}
+	.sf-picker.sz-md .pk-list {
+		flex: 1;
+		min-height: 0;
+	}
+	/* rising from the composer (`anchor: "composer"`: the model switcher), a drop-up: picker.rs's fit sizes it to two thirds
+	   of the composer's width (`--pk-w`) and at most 380px tall, puts the left edge on the composer's (`--pk-left`), the bottom edge over its top
+	   (`--pk-edge`, from the layer's bottom) and caps the height at the room above it (`--pk-room`); with too little room
+	   above it drops from the composer's bottom instead (`.drop`, `--pk-edge` from the layer's top), and with too little
+	   on either side it rises from inside the composer's bottom edge, over the composer. A sheet at the caret
+	   (`anchor: {caret}`: the `@` palette) sits by the caret's line instead: 4px under it while it fits there, else
+	   4px over it, its left edge 16px left of the caret */
+	.sf-picker.sz-md.at-composer .pk-sheet {
+		position: absolute;
+		left: 0;
+		/* where the caret puts it, moved as a transform (no relayout per keystroke) */
+		translate: var(--pk-left, 8px) 0;
+		bottom: var(--pk-edge, 8px);
+		width: var(--pk-w, min(820px, calc(100% - 16px)));
+		max-width: none;
+		height: min(380px, var(--pk-room, 380px), var(--pk-fit, 380px));
+		margin: 0;
+		transform-origin: 0 100%;
+	}
+	.sf-picker.sz-md.at-composer.drop .pk-sheet {
+		top: var(--pk-edge, 8px);
+		bottom: auto;
+		transform-origin: 0 0;
+	}
+	.sf-picker.pk-inline.at-composer .pk-sheet {
+		border-radius: 12px;
+		box-shadow: var(--pop-shadow);
+	}
+	/* placed (fit.rs `.moored`), it follows the caret and its rows; the first placement lands at once */
+	.sf-picker.pk-inline.at-composer.moored .pk-sheet {
+		transition:
+			translate 0.08s var(--ease),
+			height 0.1s var(--ease);
+	}
+	.sf-picker.pk-inline.at-composer .pk-sheet:-aiden-backdrop-busy {
+		box-shadow: var(--pop-shadow-busy, var(--pop-shadow));
+	}
+	.sf-picker.sq-none:not(.ph) .pk-head {
+		display: none;
+	}
+	/* ---------- the scope bar (`search: "bar"`, picker/bar.rs): the search is a pill of its own
+	   between an anchored sheet and its anchor (under a sheet that rises, over one that drops), and the
+	   scopes follow it as round buttons, every one but the active scope, whose icon leads the pill and
+	   whose hue (`--pk-c`) rings it. Pill and bubbles are one liquid body: its layers share a
+	   `-aiden-shape` union bar.rs lays out and flows on springs (the glass, its shadow, its
+	   contact line, the ring), with the pill's content and the buttons over them.
+	   Nothing here sets a box for pill or bubble: bar.rs places them in the bar's height, 6px apart */
+	.pk-sbar {
+		/* the active scope's hue, and that hue as the body wears it: the pill's ring and icon (a host
+		   whose body is far from the page's color retunes `--pk-ring`) */
+		--pk-c: var(--accent);
+		--pk-ring: var(--pk-c);
+		/* vibrant ink: the labels and symbols on the glass take the backdrop's hue (the sensed mean,
+		   `--backdrop-color`) at a fixed lightness, a little of its chroma, so they belong to the
+		   material over any backdrop. On the light face Oklab .32 is relative luminance ~.033: 4.8:1
+		   on the darkest it gets (.35, over black), more over anything lighter; the secondary tier
+		   (counts, the search glyph) keeps 3:1 there and 4.5:1 over the light backdrops it is for.
+		   The dark face (white maps to .42) stays below relative luminance ~.15, where the light ink
+		   (Oklab .95) keeps 4.5:1 over the brightest backdrop */
+		--pk-sb-ink: light-dark(
+			oklch(from var(--backdrop-color, var(--t1)) 0.32 min(c * 0.4, 0.05) h),
+			oklch(from var(--backdrop-color, var(--t1)) 0.95 min(c * 0.4, 0.03) h)
+		);
+		--pk-sb-ink2: light-dark(
+			oklch(from var(--backdrop-color, var(--t1)) 0.46 min(c * 0.4, 0.05) h),
+			oklch(from var(--backdrop-color, var(--t1)) 0.86 min(c * 0.4, 0.03) h)
+		);
+		/* small glass flips with what is under it, both ways, as Apple's does (menus and sheets, too
+		   big for it, never flip): the bar senses its backdrop and its scheme follows, the glass, ink
+		   and pill (theme.css) with it: dark over a dark one (a terminal, a dark page), light over a
+		   light one in the dark theme */
+		-aiden-backdrop-sense: auto;
+		--t1: var(--glass-t1);
+		--t2: var(--glass-t2);
+		--t3: var(--glass-t3);
+		--t4: var(--glass-t4);
+		--l1: var(--glass-l1);
+		--l2: var(--glass-l2);
+		display: none;
+	}
+	.pk-sbar:-aiden-backdrop-dark {
+		color-scheme: dark;
+	}
+	:where([data-theme='dark']) .pk-sbar:-aiden-backdrop-light {
+		color-scheme: light;
+	}
+	.sf-picker.sq-bar :is(.pk-head, .pk-scopes, .pk-scopebtn) {
+		display: none;
+	}
+	.sf-picker.sz-md.sq-bar.at-composer {
+		/* the bar's height and its gap to the sheet (bar.rs HEIGHT, SHEET_GAP) */
+		--pk-sbar: 40px;
+		.pk-sheet {
+			bottom: calc(var(--pk-edge, 8px) + var(--pk-sbar));
+			height: min(380px, calc(var(--pk-room, 380px) - var(--pk-sbar)), var(--pk-fit, 380px));
+		}
+		&.drop .pk-sheet {
+			top: calc(var(--pk-edge, 8px) + var(--pk-sbar));
+			bottom: auto;
+		}
+		.pk-sbar {
+			display: block;
+			position: absolute;
+			left: 0;
+			/* where the caret puts it, moved as a transform (no relayout per keystroke) */
+			translate: var(--pk-left, 8px) 0;
+			bottom: var(--pk-edge, 8px);
+			width: var(--pk-w, min(820px, calc(100% - 16px)));
+			height: 34px;
+			pointer-events: none;
+			/* it pops out of the caret's corner, as the sheet sits by it; its parts fade in, never
+			   the bar: opacity (or a filter) on it would isolate the face from the backdrop it shows */
+			transform-origin: 16px 100%;
+			animation: pk-sb-in 0.34s var(--out) both;
+			> * {
+				animation: pk-sb-fade 0.34s var(--out) backwards;
+			}
+		}
+		&.drop .pk-sbar {
+			top: var(--pk-edge, 8px);
+			bottom: auto;
+			transform-origin: 16px 0;
+		}
+		&.moored .pk-sbar {
+			transition: translate 0.08s var(--ease);
+		}
+	}
+	/* the list arrives where it sits, out of the composer edge the bar grows from: a popover's
+	   arrival (sf-pop, input.css), never travel across the pane. Zero specificity past the sheet's
+	   own class, so any rule that names the sheet outranks it */
+	:where(.sf-picker.sz-md.sq-bar.at-composer) .pk-sheet {
+		animation: pk-rise 0.22s var(--out);
+	}
+	:where(.sf-picker.sz-md.sq-bar.at-composer.drop) .pk-sheet {
+		animation-name: sf-pop;
+	}
+}
+/* the glass materializes as the sheet rises (glass(… 0%) is no glass yet) */
+@keyframes pk-rise {
+	from {
+		opacity: 0;
+		transform: scale(0.97) translateY(3px);
+		backdrop-filter: glass(regular 0%);
+	}
+}
+
+@keyframes pk-sb-in {
+	from {
+		transform: scale(0.6);
+	}
+}
+
+@keyframes pk-sb-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@scope (.sf-region, .sf-picker) {
+	.pk-sb-body,
+	.pk-sb-shade,
+	.pk-sb-cast,
+	.pk-sb-edge,
+	.pk-sb-rim,
+	.pk-sb-ring {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	/* the glass: the popover glass in the union's shape, which lenses its edge and lights its rim */
+	.pk-sb-body {
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+	}
+	/* the shadow: the caster is the union filled, the shade around it keeps only what lies outside
+	   the contour (a band past the shadow's reach), so nothing darkens the face: black, a tight core
+	   under the contact line and a drop pushed down, gone within ~10px as Apple's */
+	.pk-sb-shade {
+		-aiden-shape-stroke: 20px outside;
+	}
+	.pk-sb-cast {
+		background: #000;
+		filter: drop-shadow(0 1px 1.5px light-dark(rgb(0 0 0/10%), rgb(0 0 0/40%)))
+			drop-shadow(0 3px 8px light-dark(rgb(0 0 0/12%), rgb(0 0 0/45%)));
+	}
+	/* over text or detail the shadow deepens, so the glass still lifts off what it covers */
+	.pk-sbar:-aiden-backdrop-busy .pk-sb-cast {
+		filter: drop-shadow(0 1px 1.5px light-dark(rgb(0 0 0/15%), rgb(0 0 0/50%)))
+			drop-shadow(0 3px 8px light-dark(rgb(0 0 0/22%), rgb(0 0 0/55%)));
+	}
+	/* the contact line: a 1px band just outside the contour, the shadow ladder's edge */
+	.pk-sb-edge {
+		-aiden-shape-stroke: 1px outside;
+		background: var(--pop-edge, var(--fill-4));
+	}
+	/* the rim layer is a hairline only where a chat style draws one (the glass lights its own rim) */
+	.pk-sb-rim {
+		-aiden-shape-stroke: 0.5px;
+	}
+	/* in the scope's hue while one is active: it arrives on bar.rs's wipe, and fades when the scope
+	   is given up */
+	.pk-sb-ring {
+		-aiden-shape-stroke: 1.5px;
+		background: var(--pk-ring);
+		opacity: 0;
+		transition: opacity 0.18s var(--ease);
+	}
+	.pk-sbar.scoped .pk-sb-ring {
+		opacity: 1;
+		transition-duration: 0s;
+	}
+	.pk-sb-pill {
+		box-sizing: border-box;
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		padding: 0 13px 0 5px;
+		pointer-events: auto;
+		.pk-search {
+			flex: 1;
+			min-width: 0;
+			height: auto;
+			margin: 0;
+			padding: 0;
+			box-shadow: none;
+			font-size: 13px;
+			letter-spacing: -0.003em;
+		}
+	}
+	/* an inline picker's caret is its editor's, until the bar is where the query is typed
+	   (`anchor.query`, `.sq-held`): the pill then draws the caret, and a query longer than it keeps
+	   its width for bar.rs to scroll its end into sight */
+	.sf-picker.pk-inline:not(.sq-held) .pk-sb-pill .pk-search .caret {
+		display: none;
+	}
+	.sf-picker.sq-held .pk-sb-pill .pk-search .q {
+		flex: none;
+	}
+	/* the selected item completing the query (bar.rs `Bar::complete`), in the search line after what is
+	   typed so it takes the query's font and baseline (a host sizes the search: the chat reader's is
+	   15px): what accepting it adds, dim, or its label after a gap when it does not extend the query.
+	   It gives way first when the pill runs short, and the placeholder gives way to it */
+	.pk-search .pk-sb-gh {
+		flex: 0 1000 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: pre;
+		color: var(--pk-sb-ink2);
+		&.label {
+			margin-left: 8px;
+		}
+	}
+	.pk-sbar.ghosted .pk-search .ph {
+		display: none;
+	}
+	/* the bar's item changed: its completion fades in (typing over the same item leaves it be) */
+	.pk-search .pk-sb-gh.new {
+		animation: pk-sb-gh-in 0.16s var(--out) both;
+	}
+}
+@keyframes pk-sb-gh-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@scope (.sf-region, .sf-picker) {
+	.pk-sb-lead {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--pk-sb-ink2);
+		pointer-events: none;
+		transition: background-color 0.15s var(--ease);
+		.ico {
+			width: 15px;
+			height: 15px;
+		}
+	}
+	/* the pill's own lead (a button), not the hot face's copy laid over it, which stays inert */
+	.pk-sbar.scoped button.pk-sb-lead {
+		color: var(--pk-ring);
+		pointer-events: auto;
+		&:hover {
+			background: var(--fill-2);
+			transition-duration: 0s;
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	.pk-sb-n {
+		flex: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--pk-sb-ink2);
+	}
+	/* the pill's face dissolves to the new scope's with the neck (bar.rs alternates the class so each change runs):
+	   eased out and done by ~120ms; the count waits until the pill has covered the incoming bubble. Typed text
+	   (`.pk-search`) never fades: what is typed shows at once */
+	.pk-sb-pill.face-a > :not(.pk-search, .pk-sb-lead) {
+		animation: pk-sb-face-a 0.12s var(--out) both;
+	}
+	.pk-sb-pill.face-b > :not(.pk-search, .pk-sb-lead) {
+		animation: pk-sb-face-b 0.12s var(--out) both;
+	}
+	.pk-sb-pill.face-a > .pk-sb-n,
+	.pk-sb-pill.face-b > .pk-sb-n {
+		/* the count comes in only once the absorbed bubble's glyph is out (old out, then new in) */
+		animation-delay: 0.09s;
+	}
+}
+@keyframes pk-sb-face-a {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes pk-sb-face-b {
+	from {
+		opacity: 0;
+	}
+}
+
+@scope (.sf-region, .sf-picker) {
+	.pk-sb-row {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		transition: opacity 0.15s var(--ease);
+	}
+	/* a typed query takes the whole bar (bar.rs): the scopes dim as the pill draws them in */
+	.sf-picker.filtering .pk-sb-row {
+		opacity: 0.5;
+	}
+	.pk-sb {
+		/* its scope's hue, which the ring wears once the scope is active; the bubble's icon is ink:
+		   color on the bar says which scope is active and nothing else */
+		--pk-c: var(--t2);
+		--pk-ring: var(--pk-c);
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--pk-sb-ink);
+		pointer-events: auto;
+		transition:
+			opacity 0.12s var(--ease),
+			background-color 0.15s var(--ease);
+		.ico {
+			width: 15px;
+			height: 15px;
+		}
+		.pk-sb-l {
+			font-size: 12px;
+			font-weight: 550;
+		}
+		.pk-dot {
+			position: absolute;
+			top: 5px;
+			right: 5px;
+		}
+		&:hover {
+			background: var(--fill-2);
+			transition-duration: 0.12s, 0s;
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		/* its scope is in the pill, or the row had no room for it */
+		&.off {
+			opacity: 0;
+			pointer-events: none;
+		}
+	}
+	/* without `-aiden-shape` the parts are plain boxes */
+	.pk-sbar.plain {
+		:is(.pk-sb-body, .pk-sb-shade, .pk-sb-edge, .pk-sb-rim, .pk-sb-ring) {
+			display: none;
+		}
+		:is(.pk-sb-pill, .pk-sb) {
+			/* controls-lint: allow floating scope bar shape */
+			border-radius: 999px;
+			background: var(--pop-fill);
+			/* controls-lint: allow the floating scope bar is glass */
+			backdrop-filter: var(--pop-filter);
+		}
+		&.scoped .pk-sb-pill {
+			box-shadow: inset 0 0 0 1.5px var(--pk-ring);
+		}
+	}
+	/* ---------- tiles (`layout: "tiles"`): the items left to right in a sheet as wide as they are, each
+	   its icon and label; picker.rs's fit swaps the labels for the short names (.tf-short), then drops
+	   both for the icons alone (.tf-icon) while the tiles overflow. The lit tile (`selected`), or the
+	   one under the pointer, writes its short name and detail on the line under them, which never
+	   widens the sheet */
+	.sf-picker.lay-tiles :is(.pk-list, .pk-colhead, .pk-state),
+	.sf-picker:not(.lay-tiles) :is(.pk-tiles, .pk-tdesc) {
+		display: none;
+	}
+	.sf-picker.lay-tiles .pk-sheet,
+	.sf-picker.sz-md.lay-tiles.at-composer .pk-sheet {
+		width: max-content;
+		min-width: 300px;
+		max-width: calc(100% - 16px);
+		height: auto;
+	}
+	/* the sheet is as tall as its tiles and line: no part flexes to a height it lacks */
+	.sf-picker.lay-tiles .pk-sheet :is(.pk-body, .pk-main) {
+		flex: none;
+	}
+	.sf-picker.lay-tiles .pk-sheet .pk-center {
+		flex: 1 1 auto;
+	}
+	.sf-picker.lay-tiles .pk-main {
+		position: relative;
+		padding-bottom: 34px;
+	}
+	.pk-tiles {
+		display: flex;
+		gap: 2px;
+		padding: 6px 6px 0;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.pk-cell {
+		/* the tile's hue: its icon, its tint when lit */
+		--pk-c: var(--t2);
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		height: 32px;
+		padding: 0 12px 0 10px;
+		border-radius: 8px;
+		font-size: 13px;
+		font-weight: 500;
+		white-space: nowrap;
+		color: var(--t2);
+		transition:
+			background-color 0.12s var(--ease),
+			color 0.12s var(--ease),
+			box-shadow 0.12s var(--ease);
+		.ico {
+			width: 15px;
+			height: 15px;
+			color: var(--pk-c);
+			opacity: 0.72;
+			transition: opacity 0.12s var(--ease);
+		}
+		&.hot {
+			color: var(--t1);
+			background: var(--fill-2);
+			.ico {
+				opacity: 1;
+			}
+		}
+		&.sel {
+			color: var(--t1);
+			background: rgb(from var(--pk-c) r g b/12%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--pk-c) r g b/30%);
+			.ico {
+				opacity: 1;
+			}
+			.pk-cell-n {
+				color: var(--t3);
+			}
+		}
+		&.off {
+			opacity: 0.45;
+		}
+	}
+	.pk-cell-s {
+		display: none;
+		font: 500 12px/1 var(--sans);
+	}
+	.pk-cell-n {
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.sf-picker.tf-short .pk-cell-l,
+	.sf-picker.tf-icon :is(.pk-cell-l, .pk-cell-n) {
+		display: none;
+	}
+	.sf-picker.tf-short .pk-cell-s {
+		display: inline;
+	}
+	.sf-picker.tf-icon .pk-cell {
+		padding: 0 9px;
+	}
+	.pk-tdesc {
+		--pk-c: var(--t2);
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 34px;
+		padding: 0 16px 2px;
+		font-size: 13px;
+		color: var(--t3);
+		white-space: nowrap;
+		.k {
+			flex: none;
+			font: 600 12px/1 var(--sans);
+			color: var(--pk-c);
+		}
+		.d {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+	/* omp's mention categories, each tile and its line, and each scope on the bar, in the hue the
+	   terminal draws that category in */
+	.sf-picker[data-role='omp.mention-picker'] :is(.pk-cell, .pk-tdesc, .pk-sbar, .pk-sb) {
+		&[data-icon='file'] {
+			--pk-c: var(--omp-statusLinePath, var(--sf-c-path));
+		}
+		&[data-icon='cpu'] {
+			--pk-c: var(--omp-statusLineModel, var(--sf-c-accent));
+		}
+		&[data-icon='users'] {
+			--pk-c: var(--omp-statusLineSubagents, var(--sf-c-info));
+		}
+		&[data-icon='message'] {
+			--pk-c: var(--omp-customMessageLabel, var(--sf-c-accent));
+		}
+		&[data-icon='branch'] {
+			--pk-c: var(--omp-statusLineGitClean, var(--sf-c-success));
+		}
+		&:is([data-icon='merge'], [data-icon='info']) {
+			--pk-c: var(--omp-success, var(--sf-c-success));
+		}
+		/* Integrations: MCP resources and the scope (link), Computer use (monitor), Browser use (globe) */
+		&:is([data-icon='link'], [data-icon='monitor'], [data-icon='globe']) {
+			--pk-c: var(--omp-syntaxType, var(--sf-c-info));
+		}
+		&[data-icon='laptop'] {
+			--pk-c: var(--omp-mdLink, var(--sf-c-link));
+		}
+	}
+	.sf-picker.sz-screen {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		height: 100%;
+	}
+	.sf-picker.sz-screen .pk-sheet {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border-radius: 0;
+		animation: none;
+		background: none;
+		backdrop-filter: none;
+		box-shadow: none;
+	}
+	.sf-picker.sz-screen .pk-sheet::after {
+		display: none;
+	}
+
+	/* ---------- head: icon · title │ query · count · esc */
+	.pk-head {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 52px;
+		padding: 0 14px 0 18px;
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	.sf-picker .pk-ic {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		color: var(--t3);
+	}
+	.sf-picker .pk-ic .ico {
+		width: 16px;
+		height: 16px;
+	}
+	.pk-title {
+		flex: none;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		min-width: 0;
+		max-width: 42%;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.pk-title .t {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 14px;
+		font-weight: 550;
+		letter-spacing: -0.012em;
+		color: var(--t1);
+	}
+	.pk-title .sub {
+		flex: 0 100 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 13px;
+		color: var(--t3);
+	}
+	.sf-picker.sz-md .pk-title .sub {
+		display: none;
+	}
+	/* the query is the head's hero: 15px, no box, a hairline divider before it */
+	.pk-search {
+		flex: 1;
+		min-width: 120px;
+		display: flex;
+		align-items: center;
+		height: 24px;
+		margin-left: 4px;
+		padding-left: 14px;
+		box-shadow: inset 1px 0 0 var(--l2);
+		font-size: 15px;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	/* untitled: the search follows the icon with no divider */
+	.sf-picker.no-title .pk-search {
+		margin-left: 0;
+		padding-left: 0;
+		box-shadow: none;
+	}
+	/* the query splits around omp's caret: spaces at either side stay, and the caret takes no room */
+	.pk-search .q {
+		color: var(--t1);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: pre;
+	}
+	/* the query selected whole (⌘A, Ctrl+A): typing replaces it, ⌫ clears it */
+	.pk-search .q.sel {
+		border-radius: 3px;
+		background: var(--accent-tint-strong);
+	}
+	.pk-search .ph {
+		color: var(--t3);
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.pk-search .caret {
+		flex: none;
+		width: 1.5px;
+		height: 18px;
+		margin: 0 -0.75px;
+		border-radius: 1px;
+		background: var(--accent);
+		animation: sf-blink 1.1s steps(1) infinite;
+	}
+	.pk-sheet:not(.f-list) .pk-search .caret {
+		opacity: 0;
+		animation: none;
+	}
+	.pk-count {
+		flex: none;
+		margin-left: auto;
+		font: 12px var(--sans);
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+	}
+	.pk-esc {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		height: 26px;
+		padding: 0 3px;
+		border: 0;
+		border-radius: 7px;
+		background: none;
+		transition:
+			background-color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.pk-esc:hover {
+		background: var(--fill-2);
+		transition:
+			background-color 0s,
+			transform 0.3s var(--out);
+	}
+	.pk-esc:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.pk-esc .kbd {
+		height: 20px;
+		min-width: 28px;
+		font-size: 11px;
+		color: var(--t3);
+	}
+	/* head actions (`head: true`): bare 26px icon buttons before the esc keycap, the label and keys as tooltip; a pressed
+	   toggle (`on`, the switcher's Task / Main) takes the accent's tint */
+	.pk-hacts {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+	}
+	.pk-hact {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 26px;
+		height: 26px;
+		padding: 0;
+		border: 0;
+		border-radius: 7px;
+		background: none;
+		color: var(--t3);
+		font: 600 11px var(--sans);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+		.ico {
+			width: 15px;
+			height: 15px;
+		}
+		&:hover {
+			background: var(--fill-2);
+			color: var(--t1);
+			transition:
+				background-color 0s,
+				color 0s,
+				transform 0.3s var(--out);
+		}
+		&:active {
+			transform: scale(0.94);
+			transition: transform 0.1s var(--out);
+		}
+		&.on {
+			background: var(--row-cur);
+			color: var(--accent-ink);
+		}
+		&.off {
+			opacity: 0.45;
+			pointer-events: none;
+		}
+	}
+	/* a bar action bound to escape stands in for it, until a tight bar folds it here */
+	.pk-esc.dup {
+		display: none;
+	}
+	.sf-picker.fold-esc .pk-esc.folds {
+		display: inline-flex;
+	}
+	/* narrow: the scope column folds into this button (menu of scopes) */
+	.pk-scopebtn {
+		flex: none;
+		display: none;
+		align-items: center;
+		gap: 6px;
+		height: 28px;
+		padding: 0 8px 0 10px;
+		border: 0;
+		border-radius: var(--ctl-r);
+		background: var(--fill-2);
+		color: var(--t1);
+		font: 500 13px var(--sans);
+		max-width: 160px;
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.pk-scopebtn .lbl {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.pk-scopebtn .ico {
+		width: 12px;
+		height: 12px;
+		color: var(--t3);
+	}
+	.pk-scopebtn:hover {
+		background: var(--fill-3);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.pk-scopebtn:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	.sf-picker.narrow .pk-scopebtn.has {
+		display: inline-flex;
+	}
+	.sf-picker.narrow .pk-title {
+		max-width: 30%;
+	}
+	.sf-picker.narrow .pk-title .sub,
+	.sf-picker.pv-hide .pk-count {
+		display: none;
+	}
+	/* an md sheet without a search (`query` absent: a hook selector's question):
+	   the title owns the head and wraps whole, line breaks kept, the subtitle
+	   (shown here, narrow too) on its own lines under it */
+	.sf-picker.sz-md.no-query .pk-head {
+		height: auto;
+		min-height: 56px;
+		padding: 16px 14px 16px 18px;
+		align-items: flex-start;
+	}
+	.sf-picker.sz-md.no-query .pk-ic {
+		margin-top: 1px;
+	}
+	/* the count sits on the title's first line (its line box, not its own smaller one) */
+	.sf-picker.sz-md.no-query .pk-count {
+		line-height: 20px;
+	}
+	.sf-picker.sz-md.no-query .pk-title {
+		flex: 1 1 auto;
+		max-width: none;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		overflow: visible;
+	}
+	.sf-picker.sz-md.no-query .pk-title .t,
+	.sf-picker.sz-md.no-query .pk-title .sub {
+		flex: none;
+		overflow: visible;
+	}
+	/* a long question (a command up for approval) scrolls in its own box, about twelve lines, so the
+	   options and the action bar stay in reach under it */
+	.sf-picker.sz-md.no-query .pk-title .sub {
+		display: block;
+		line-height: 1.45;
+		max-height: min(216px, 30vh);
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+		scrollbar-width: thin;
+	}
+
+	/* ---------- body: scopes | list (| preview) */
+	.pk-body {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+	}
+	.pk-center {
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+		display: flex;
+	}
+	.pk-main {
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.sf-picker.pv-below .pk-center,
+	.sf-picker.pv-below-auto .pk-center {
+		flex-direction: column;
+	}
+
+	/* scope column: kit NavRow metrics on a faint sidebar tint */
+	.pk-scopes {
+		flex: none;
+		width: 220px;
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		padding: 10px 8px;
+		overflow-y: auto;
+		scrollbar-width: none;
+		background: var(--fill-1);
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	.sf-picker.narrow .pk-scopes {
+		display: none;
+	}
+	/* the kit tab list is the column's own flex line, its gap and alignment inherited from the
+	   column (so a theme's `.pk-scopes` gap still parts the tabs); a scope's label slot generates
+	   no box, so its mark, label, count and lock are the tab's own flex items */
+	.pk-scopes > .kit-tabs {
+		display: flex;
+		flex-direction: column;
+		flex: none;
+		gap: inherit;
+		align-items: inherit;
+	}
+	.pk-scope .pk-scope-t {
+		display: contents;
+	}
+	/* the row's ink and its states, over the kit tab's own (the kit `.kit-tab` colors a bare tab) */
+	.pk-scope:not(.on, :hover) {
+		color: var(--t2);
+	}
+	.pk-scope.nav-row {
+		height: 30px;
+		flex: none;
+		gap: 9px;
+		padding: 0 8px;
+		border-radius: var(--ctl-r);
+		font-size: 13px;
+	}
+	.pk-scope .ico {
+		width: 15px;
+		height: 15px;
+		flex: none;
+	}
+	.pk-scope .lbl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.pk-scope .meta {
+		font: 12px var(--sans);
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+		gap: 6px;
+	}
+	.pk-scope.on .meta {
+		color: var(--t3);
+	}
+	.pk-scope.dis {
+		opacity: 0.5;
+	}
+	.pk-scope.dis:hover {
+		opacity: 0.8;
+	}
+	.pk-scope .pk-lock {
+		display: none;
+		flex: none;
+		color: var(--t3);
+	}
+	.pk-scope .pk-lock .ico {
+		width: 13px;
+		height: 13px;
+	}
+	.pk-scope.dis:hover .pk-lock {
+		display: inline-flex;
+	}
+	.pk-scope.dis:hover .meta {
+		display: none;
+	}
+	/* the rail (`scopeStyle: "rail"`): icons only, label and count as tooltip, kept on narrow sheets; the active scope is
+	   the neutral plate (no accent, no edge bar), groups part by short hairlines */
+	.sf-picker.sc-rail {
+		.pk-scopes {
+			width: 52px;
+			align-items: center;
+			gap: 2px;
+			padding: 8px 0;
+		}
+		&.narrow .pk-scopes {
+			display: flex;
+		}
+		.pk-scopes.sf-hidden {
+			display: none;
+		}
+		.pk-scope.nav-row {
+			width: 34px;
+			height: 34px;
+			padding: 0;
+			justify-content: center;
+			border-radius: 9px;
+			.lbl,
+			.meta {
+				display: none;
+			}
+			.ico {
+				width: 16px;
+				height: 16px;
+			}
+			.pk-mark {
+				width: 20px;
+				height: 20px;
+			}
+			.pk-mark.logo svg {
+				width: 18px !important;
+				height: 18px !important;
+			}
+			&.on {
+				background: var(--row-cur);
+				box-shadow: none;
+				.ico {
+					color: var(--t1);
+				}
+			}
+		}
+		/* a signed-out scope keeps its lock in the corner */
+		.pk-scope.dis .pk-lock {
+			display: inline-flex;
+			position: absolute;
+			right: 1px;
+			bottom: 1px;
+			.ico {
+				width: 11px;
+				height: 11px;
+			}
+		}
+		.pk-ssep {
+			width: 18px;
+			margin: 6px 0;
+		}
+	}
+	.pk-sgh {
+		flex: none;
+		display: flex;
+		align-items: center;
+		height: 26px;
+		margin-top: 10px;
+		padding: 0 8px;
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--t3);
+	}
+	.pk-ssep {
+		flex: none;
+		height: 1px;
+		margin: 6px 8px;
+		background: var(--l1);
+	}
+
+	/* provider/avatar marks and status dots */
+	.pk-mark {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		border-radius: 5px;
+		font: 600 11px/1 var(--sans);
+		color: #fff;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+	}
+	.pk-mark.none {
+		background: var(--fill-2);
+		box-shadow: none;
+	}
+	/* a provider's logo in the mark's box: its own colors, or the ink for a monochrome one */
+	.pk-mark.logo {
+		color: var(--t1);
+		box-shadow: none;
+	}
+	/* logos draw at their viewBox size inline; the mark fits them in its box */
+	.pk-mark.logo svg {
+		width: 16px !important;
+		height: 16px !important;
+	}
+	.pk-dot {
+		flex: none;
+		display: inline-block;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--tc);
+	}
+	.pk-dot[data-tone='muted'] {
+		background: none;
+		box-shadow: inset 0 0 0 1.25px var(--t4);
+	}
+	.pk-dot[data-tone='pending'] {
+		animation: sf-pulse 1.6s var(--ease) infinite;
+	}
+	/* a scope's dot is the provider's model discovery, not a failure: an unreachable list draws as
+	   the hollow signed-out ring, red stays for errors in the list itself */
+	.pk-scope .pk-dot[data-tone='error'] {
+		background: none;
+		box-shadow: inset 0 0 0 1.25px var(--t4);
+	}
+
+	/* tabs: segmented (≤ 4) or a chip row that scrolls with a fade */
+	.pk-tabs {
+		flex: none;
+		display: flex;
+		align-items: center;
+		height: 42px;
+		padding: 0 12px;
+		overflow: hidden;
+	}
+	.pk-tabs-in {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		min-width: 0;
+	}
+	/* chips: a joined track, the words on one --l1 track, the active one on a flat --l2 plate. More
+	   categories than fit scroll sideways: the track ends in a 16px fade over the tab under the edge,
+	   which shows enough of itself to say the row goes on; the last one scrolls clear of it */
+	.pk-tabs.chips .pk-tabs-in {
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent);
+		mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent);
+		padding: 2px 16px 2px 2px;
+		border-radius: var(--ctl-r);
+		background: var(--fill-2);
+	}
+	/* seg: the segmented recipe (kit .seg.mode-seg), an outlined group with hairline dividers */
+	.pk-tabs.seg .pk-tabs-in {
+		gap: 0;
+		padding: 0;
+		border-radius: var(--ctl-r);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+	}
+	/* `.kit-tabs` is nearer to the tab than this scope, so name it: beats the kit tab's `@scope (.kit-tabs) .kit-tab` color */
+	.pk-tabs .pk-tab {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 26px;
+		padding: 0 10px;
+		border: 0;
+		border-radius: var(--ctl-r-sm);
+		background: none;
+		font: 500 13px var(--sans);
+		color: var(--t2);
+		white-space: nowrap;
+		/* the tint lands with the pointer and eases out behind it; a press tints a step deeper */
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.pk-tab:hover {
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			color 0s;
+	}
+
+	.pk-tab .pk-tab-t {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+	}
+	.pk-tab .n {
+		font: 12px var(--sans);
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+	}
+	/* the glyph shows on the chip row only (the segments and the phone's row stay words) */
+	.pk-tab > .ico {
+		display: none;
+	}
+	/* chips: each category its glyph alone, label and count in its tooltip; the chosen one adds its
+	   12px label on the flat plate. A tab without a glyph keeps its label */
+	html:not(.tn-phone) .pk-tabs.chips .pk-tab:has(> .ico) {
+		justify-content: center;
+		gap: 6px;
+		min-width: 30px;
+		padding: 0 7px;
+		> .ico {
+			display: block;
+			flex: none;
+			width: 15px;
+			height: 15px;
+			color: var(--t3);
+		}
+		&:hover > .ico {
+			color: var(--t2);
+		}
+		&:not(.on) > .pk-tab-t,
+		.n {
+			display: none;
+		}
+		&.on {
+			padding: 0 10px 0 8px;
+			> .ico {
+				color: var(--t1);
+			}
+		}
+		.lbl {
+			font: 500 12px/1 var(--sans);
+		}
+	}
+	.pk-tabs.chips .pk-tab.on {
+		background: var(--fill-3);
+		color: var(--t1);
+	}
+	.pk-tabs.chips .pk-tab.on .n {
+		color: inherit;
+		opacity: 0.7;
+	}
+	.pk-tabs.seg .pk-tab {
+		height: 28px;
+		border-radius: 0;
+		color: var(--t3);
+		&:hover {
+			color: var(--t2);
+		}
+		& + .pk-tab {
+			box-shadow: inset 1px 0 0 var(--l2);
+		}
+	}
+	.pk-tabs.seg .pk-tab.on {
+		background: var(--fill-2);
+		color: var(--t1);
+	}
+	/* keyboard focus on the strip: a 1px accent line, no halo */
+	.pk-sheet.f-tabs .pk-tab.on {
+		box-shadow: inset 0 0 0 1px var(--accent);
+	}
+
+	/* column heads: their own quiet row only when the list opens without a
+	   group header (otherwise the first header and the sticky copy carry them) */
+	.pk-colhead {
+		flex: none;
+		display: flex;
+		align-items: flex-end;
+		gap: 10px;
+		height: 28px;
+		padding: 0 18px 7px 20px;
+	}
+	.pk-colhead.pk-off {
+		visibility: hidden;
+	}
+	/* the search in the list (`search: "list"`, the model switcher): no head row; a search glyph and the query lead the
+	   column heads' row, and the head actions top the rail, level with it */
+	.sf-picker.sq-list {
+		.pk-head {
+			display: none;
+		}
+		.pk-colhead {
+			align-items: center;
+			height: 44px;
+			padding: 0 18px 0 14px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			.pk-ic {
+				color: var(--t3);
+			}
+			.pk-ch-fill {
+				display: none;
+			}
+			.pk-search {
+				flex: 1;
+				min-width: 80px;
+				margin: 0;
+				padding: 0;
+				box-shadow: none;
+				font-size: 14px;
+			}
+		}
+		&.sc-rail .pk-body {
+			position: relative;
+		}
+		&.sc-rail .pk-scopes {
+			padding-top: 52px;
+		}
+		&.sc-rail .pk-hacts {
+			position: absolute;
+			z-index: 2;
+			top: 0;
+			left: 0;
+			justify-content: center;
+			width: 52px;
+			height: 44px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			.pk-hact {
+				width: 34px;
+				height: 34px;
+				border-radius: 9px;
+				.ico {
+					width: 16px;
+					height: 16px;
+				}
+			}
+		}
+	}
+	/* snug (`density: "snug"`, the model switcher): rows 30px and group headers 26px (picker.rs), the search row, rail and
+	   level row tightened to match */
+	.sf-picker.snug {
+		.pk-head {
+			height: 46px;
+		}
+		&.sq-list .pk-colhead {
+			height: 40px;
+		}
+		&.sc-rail .pk-scopes {
+			gap: 0;
+			padding-bottom: 6px;
+		}
+		&.sc-rail .pk-scope.nav-row {
+			width: 30px;
+			height: 30px;
+			border-radius: 8px;
+			&.on::before {
+				left: -11px;
+				top: 8px;
+				bottom: 8px;
+			}
+			.pk-mark {
+				width: 18px;
+				height: 18px;
+			}
+			.pk-mark.logo svg {
+				width: 16px !important;
+				height: 16px !important;
+			}
+		}
+		&.sq-list.sc-rail .pk-scopes {
+			padding-top: 46px;
+		}
+		&.sq-list.sc-rail .pk-hacts {
+			height: 40px;
+			.pk-hact {
+				width: 30px;
+				height: 30px;
+				border-radius: 8px;
+			}
+		}
+		.pk-level {
+			height: 38px;
+		}
+		.pk-lv-track {
+			height: 24px;
+			--pk-lv-r: 12px;
+		}
+		.pk-lv-fill,
+		.pk-lv-glow {
+			min-width: 24px;
+		}
+	}
+	.pk-ch-fill {
+		flex: 1;
+	}
+	.pk-fact.pk-fh {
+		overflow: visible;
+		font: 500 11px/1 var(--sans);
+		letter-spacing: 0;
+		color: var(--t4);
+	}
+
+	/* ---------- the list: virtual rows + one selection bar under them. The bar lands with the key
+	   and the rows highlight with the pointer: nothing trails behind the arrow keys */
+	.pk-list {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.pk-scroll {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		overflow-x: hidden;
+		scrollbar-width: thin;
+		padding: 2px 0 8px;
+	}
+	/* a list reading up from its bar (`flow: "up"`): its last row, the one by the bar, clears the
+	   sheet's edge */
+	.sf-picker.flow-up .pk-scroll {
+		padding-bottom: 14px;
+	}
+	.pk-rows {
+		position: relative;
+		margin: 0 8px;
+	}
+	.pk-selbar {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		border-radius: 8px;
+		pointer-events: none;
+		background: var(--row-cur);
+	}
+	/* positioned so the rows paint over the sliding selection plate */
+	.pk-row {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 10px 0 12px;
+		border-radius: 8px;
+		white-space: nowrap;
+	}
+	.pk-row:not(.grp):hover {
+		background: color-mix(in srgb, var(--fill-2) 60%, transparent);
+	}
+	.pk-row.sel,
+	.pk-row.sel:hover {
+		background: none;
+	}
+	.pk-row.off {
+		cursor: default;
+	}
+	/* a placeholder for an entry outside the program's window: the loading skeleton's bars, inert */
+	.pk-row.pend,
+	.pk-row.pend:hover {
+		cursor: default;
+		background: none;
+	}
+	.pk-row.off .pk-txt,
+	.pk-row.off .pk-lead,
+	.pk-row.off .pk-facts {
+		opacity: 0.5;
+	}
+	/* a changed row set (a tab, a scope, a live update) dissolves in place: one short fade for the
+	   whole set, no rise and no stagger (picker.rs still sets a per-row delay). Under a query
+	   (`.filtering`) the rows just show: results keep up with the typing */
+	.pk-row.arr-a {
+		animation: pk-arrive-a 0.1s var(--ease) both;
+		animation-delay: 0s !important;
+	}
+	.pk-row.arr-b {
+		animation: pk-arrive-b 0.1s var(--ease) both;
+		animation-delay: 0s !important;
+	}
+	.sf-picker.filtering .pk-row:is(.arr-a, .arr-b) {
+		animation: none;
+	}
+	/* a list reading up (`flow: "up"`) whose rows change, as typing refines them: a row that was not in
+	   sight fades up into its place, quickly, while the rows that stay hold still, so the results
+	   settle in rather than swap at once */
+	.pk-row.new-a {
+		animation: pk-new-a 0.16s var(--out) both;
+		animation-delay: 0s !important;
+	}
+	.pk-row.new-b {
+		animation: pk-new-b 0.16s var(--out) both;
+		animation-delay: 0s !important;
+	}
+}
+@keyframes pk-new-a {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+	}
+}
+
+@keyframes pk-new-b {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+	}
+}
+
+@keyframes pk-arrive-a {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes pk-arrive-b {
+	from {
+		opacity: 0;
+	}
+}
+
+/* group headers (and the sticky copy): quiet sentence-case labels, no rules */
+@scope (.sf-region, .sf-picker) {
+	.pk-row.grp {
+		cursor: default;
+		align-items: flex-end;
+		padding-bottom: 7px;
+		border-radius: 0;
+	}
+	.pk-gl {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: baseline;
+		gap: 6px;
+		overflow: hidden;
+		white-space: nowrap;
+		font-size: 12px;
+		line-height: 1;
+		font-weight: 500;
+		color: var(--t3);
+	}
+	.pk-gc {
+		flex: none;
+		font: 11px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+	}
+	.pk-sticky {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 32px;
+		z-index: 4;
+		padding: 0 18px 7px 20px;
+		/* a scroll edge, not a second glass: the sheet's glass shows through, the rows scrolling under
+		   it blur */
+		background: none;
+		backdrop-filter: blur(24px);
+		box-shadow: 0 1px 0 var(--l1);
+	}
+	.sf-picker.sz-screen .pk-sticky {
+		background: var(--bg-3);
+		backdrop-filter: none;
+	}
+	/* a list reading up from its bar (`flow: "up"`) mirrors its groups: each header sits under its
+	   items with the label by them, and the sticky copy holds the bottom edge */
+	.sf-picker.flow-up .pk-row.grp {
+		align-items: flex-start;
+		padding-top: 7px;
+		padding-bottom: 0;
+	}
+	.sf-picker.flow-up .pk-sticky {
+		top: auto;
+		bottom: 0;
+		box-shadow: 0 -1px 0 var(--l1);
+	}
+
+	/* lead: icon, mark, dot */
+	.pk-lead {
+		position: relative;
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		color: var(--t3);
+	}
+	.pk-lead .ico {
+		width: 15px;
+		height: 15px;
+	}
+	.pk-lead.none {
+		display: none;
+	}
+	.pk-lead .pk-dot.corner {
+		position: absolute;
+		right: -3px;
+		bottom: -3px;
+		width: 7px;
+		height: 7px;
+	}
+	.pk-row.sel .pk-lead {
+		color: var(--t1);
+	}
+
+	/* the current item's check, in a slot every row keeps while one is current */
+	.pk-cur {
+		flex: none;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 14px;
+		height: 14px;
+		color: var(--accent-ink);
+	}
+	.sf-picker.has-cur .pk-cur {
+		display: inline-flex;
+	}
+	.pk-cur .ico {
+		width: 14px;
+		height: 14px;
+	}
+
+	/* text */
+	.pk-txt {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 2px;
+	}
+	.pk-l1 {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+	/* the label keeps its width (up to the whole line); tags and detail take what is left */
+	.pk-label {
+		flex: 0 0 auto;
+		max-width: 100%;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		margin-right: 2px;
+		font-size: 13px;
+		color: var(--t1);
+	}
+	.pk-label.mono {
+		font: 13px var(--sans);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0;
+	}
+	.pk-label .sf-t-dim {
+		color: var(--t3);
+	}
+	/* paths truncate in the middle: the directory gives way before the name */
+	.pk-label.path {
+		display: flex;
+		align-items: baseline;
+	}
+	.pk-label.path .dir {
+		flex: 0 1000 auto;
+		min-width: 14px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	.pk-label.path .name {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t1);
+	}
+	.pk-label mark.sf-mark {
+		color: var(--t1);
+		font-weight: 600;
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	.pk-detail {
+		flex: 1 1 0;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 13px;
+		color: var(--t3);
+	}
+	/* inline, the detail drops out whole when under 40px is left: its text wraps
+	   onto a hidden second line (behind a zero-width lead), never a lone `…` */
+	.pk-l1 .pk-detail {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		height: 18px;
+		margin-left: 4px;
+	}
+	.pk-l1 .pk-detail::before {
+		content: '';
+		flex: none;
+		width: 0;
+		height: 18px;
+	}
+	.pk-l1 .pk-detail > .t {
+		flex: 1 1 0;
+		min-width: 40px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* badges and role chips: small, ringless tags; tones and thinking dots carry the color */
+	.pk-badge {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		height: 18px;
+		padding: 0 6px;
+		border-radius: 5px;
+		font: 500 11px/1 var(--sans);
+		color: var(--t2);
+		background: var(--fill-2);
+	}
+	.pk-badge[data-tone] {
+		color: var(--tc);
+		background: rgb(from var(--tc) r g b/12%);
+	}
+	.pk-badge[data-tone='neutral'],
+	.pk-badge[data-tone='muted'] {
+		color: var(--t2);
+		background: var(--fill-2);
+	}
+	/* tags give way to the label: the strip shrinks and tags that no longer fit
+	   wrap onto a hidden second line, so none is ever cut (the zero-width lead
+	   lets the first one wrap away too). The fit hides low-priority fact columns
+	   first (picker.rs `line_need`), so a longer label does not cost its row a
+	   tag its neighbours show */
+	.pk-tags {
+		flex: 0 1 auto;
+		min-width: 0;
+		height: 18px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+		overflow: hidden;
+	}
+	.pk-tags::before {
+		content: '';
+		flex: none;
+		width: 0;
+		height: 18px;
+		margin-right: -4px;
+	}
+	.pk-tags > * {
+		flex: none;
+	}
+	.pk-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		height: 18px;
+		padding: 0 6px;
+		border-radius: 5px;
+		font: 500 11px/1 var(--sans);
+		color: var(--t3);
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.pk-chip.on {
+		color: var(--t2);
+		background: var(--fill-2);
+		box-shadow: none;
+	}
+	.pk-chip.auto {
+		box-shadow: none;
+		outline: 1px dashed var(--l3);
+		outline-offset: -1px;
+	}
+	.pk-cdot {
+		flex: none;
+		display: inline-block;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--pk-cdot, var(--t3));
+	}
+
+	/* facts: right-aligned mono columns; lowest priority hides first (.h<i>) */
+	.pk-facts {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.pk-row.grp .pk-facts,
+	.pk-colhead .pk-facts {
+		align-items: flex-end;
+	}
+	.pk-fact {
+		flex: none;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		text-align: right;
+		font: 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+		&.c0 {
+			width: var(--pk-w0);
+		}
+		&.c1 {
+			width: var(--pk-w1);
+		}
+		&.c2 {
+			width: var(--pk-w2);
+		}
+		&.c3 {
+			width: var(--pk-w3);
+		}
+		&.c4 {
+			width: var(--pk-w4);
+		}
+		&.c5 {
+			width: var(--pk-w5);
+		}
+		&.c6 {
+			width: var(--pk-w6);
+		}
+		&.c7 {
+			width: var(--pk-w7);
+		}
+	}
+	.pk-fact.f-dim,
+	.pk-fact.f-time {
+		color: var(--t3);
+	}
+	.pk-fact.f-price .sf-t-dim {
+		color: var(--t4);
+	}
+	.pk-fact.f-bar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: flex-end;
+	}
+	.pk-meter {
+		position: relative;
+		display: block;
+		width: 36px;
+		height: 4px;
+		border-radius: 2px;
+		background: var(--fill-3);
+		overflow: hidden;
+	}
+	.pk-meter > i {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: inherit;
+		background: var(--t3);
+		transition: background 0.16s var(--ease);
+	}
+	.pk-meter > i.grow {
+		animation: pk-fill 0.6s var(--out);
+	}
+	.pk-row.sel .pk-meter > i {
+		background: var(--accent);
+	}
+}
+@keyframes pk-fill {
+	from {
+		width: 0;
+	}
+}
+
+@scope (.sf-region, .sf-picker) {
+	.sf-picker.h0 .c0,
+	.sf-picker.h1 .c1,
+	.sf-picker.h2 .c2,
+	.sf-picker.h3 .c3,
+	.sf-picker.h4 .c4,
+	.sf-picker.h5 .c5,
+	.sf-picker.h6 .c6,
+	.sf-picker.h7 .c7 {
+		display: none;
+	}
+
+	/* ---------- layouts */
+	/* Resume results: stable 1-line rows that smoothly unfold a 2nd line for matching passages. */
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row:is(.arr-a, .arr-b) {
+		animation: none;
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row:not(.grp) {
+		align-items: flex-start;
+		padding-top: 7px;
+		padding-bottom: 7px;
+		overflow: hidden;
+		transition: height 0.2s var(--out);
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-selbar {
+		transition: height 0.2s var(--out);
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row:not(.grp) .pk-txt {
+		justify-content: flex-start;
+		gap: 2px;
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row:not(.grp) .pk-facts {
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+		height: 20px;
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row .pk-label {
+		font-size: 16px;
+		font-weight: 550;
+		line-height: 20px;
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row .pk-detail {
+		font-size: 14px;
+		line-height: 18px;
+	}
+	.sf-picker.snug[data-role='omp.picker.sessions'] .pk-row .pk-detail.detail-in {
+		animation: pk-detail-in 0.2s var(--out) both;
+	}
+}
+@keyframes pk-detail-in {
+	from {
+		opacity: 0;
+		translate: 0 -4px;
+	}
+}
+
+/* cards: two lines, facts stacked right */
+@scope (.sf-region, .sf-picker) {
+	.sf-picker.lay-cards .pk-row {
+		align-items: center;
+		gap: 12px;
+	}
+	.sf-picker.lay-cards .pk-row.grp {
+		align-items: flex-end;
+	}
+	.sf-picker.lay-cards .pk-label {
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: -0.006em;
+	}
+	.sf-picker.lay-cards .pk-txt {
+		gap: 3px;
+	}
+	/* the second line: its own height in the column, one line cut with an ellipsis */
+	.sf-picker.lay-cards .pk-detail {
+		flex: none;
+		white-space: nowrap;
+	}
+	.sf-picker.lay-cards .pk-row:not(.grp) .pk-facts {
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 3px;
+	}
+	.sf-picker.lay-cards .pk-fact {
+		font-size: 12px;
+	}
+	.sf-picker.lay-cards .pk-lead {
+		width: 22px;
+		height: 22px;
+	}
+	.sf-picker.lay-cards .pk-mark {
+		width: 22px;
+		height: 22px;
+		border-radius: 6px;
+		font-size: 11px;
+	}
+	.sf-picker.lay-cards .pk-mark.logo svg {
+		width: 20px !important;
+		height: 20px !important;
+	}
+
+	/* timeline: a rail with turn nodes */
+	.sf-picker.lay-timeline .pk-row {
+		gap: 10px;
+	}
+	.pk-lead.pk-tl {
+		width: 20px;
+		height: 100%;
+		align-self: stretch;
+	}
+	.pk-lead.pk-tl::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		margin-left: -0.5px;
+		background: var(--l2);
+		/* the rail parts around its node (the sheet is glass: no ring of a face color cuts it) */
+		mask-image: linear-gradient(
+			#000 calc(50% - var(--pk-tl-gap, 0px)),
+			transparent calc(50% - var(--pk-tl-gap, 0px)),
+			transparent calc(50% + var(--pk-tl-gap, 0px)),
+			#000 calc(50% + var(--pk-tl-gap, 0px))
+		);
+	}
+	.pk-lead.pk-tl:has(> .n-user) {
+		--pk-tl-gap: 8px;
+	}
+	.pk-lead.pk-tl:has(> .n-assistant) {
+		--pk-tl-gap: 6px;
+	}
+	.pk-lead.pk-tl:has(> .n-tool) {
+		--pk-tl-gap: 7px;
+	}
+	.pk-node {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+	}
+	.pk-node.n-user {
+		width: 8px;
+		height: 8px;
+		background: var(--accent);
+		box-shadow: 0 0 0 1.5px var(--accent);
+	}
+	.pk-node.n-assistant {
+		width: 6px;
+		height: 6px;
+		box-shadow: inset 0 0 0 1.25px var(--t3);
+	}
+	.pk-node.n-tool {
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+	}
+	.pk-node.n-tool .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.pk-node.n-marker {
+		width: 6px;
+		height: 6px;
+		border-radius: 1px;
+		transform: rotate(45deg);
+		background: var(--t4);
+	}
+	.sf-picker.lay-timeline .pk-row[data-node='user'] .pk-label {
+		font-weight: 500;
+	}
+	.sf-picker.lay-timeline .pk-row[data-node='assistant'],
+	.sf-picker.lay-timeline .pk-row[data-node='tool'] {
+		padding-left: 24px;
+	}
+	.sf-picker.lay-timeline .pk-row[data-node='assistant'] .pk-label,
+	.sf-picker.lay-timeline .pk-row[data-node='tool'] .pk-label {
+		font-size: 13px;
+		color: var(--t2);
+	}
+	.sf-picker.lay-timeline .pk-row[data-node='tool'] .pk-label {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+		font-size: 12px;
+	}
+
+	/* tree: kit Tree metrics */
+	.sf-picker.lay-tree .pk-row {
+		gap: 4px;
+		padding-left: 8px;
+	}
+	.pk-guides {
+		flex: none;
+		display: inline-flex;
+		align-self: stretch;
+	}
+	.pk-g {
+		position: relative;
+		width: 14px;
+	}
+	.pk-g::before {
+		content: '';
+		position: absolute;
+		left: 7px;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--l2);
+	}
+	.pk-g.on::before {
+		background: var(--fill-4);
+	}
+	.pk-chev {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+	}
+	.pk-chev .ico {
+		width: 11px;
+		height: 11px;
+		transition: transform 0.2s var(--out);
+	}
+	.pk-chev.open .ico {
+		transform: rotate(90deg);
+	}
+	.sf-picker.lay-tree .pk-lead {
+		width: 16px;
+	}
+	.sf-picker.lay-tree .pk-lead.none {
+		display: inline-flex;
+		width: 6px;
+	}
+	.sf-picker.lay-tree .pk-label {
+		font-size: 13px;
+	}
+
+	/* ---------- confirm strip (replaces the selected row) */
+	.pk-confirm {
+		position: absolute;
+		left: 0;
+		right: 0;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 8px 0 12px;
+		border-radius: 8px;
+		background: var(--bad-tint);
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+		color: var(--t1);
+		animation: sf-fade 0.16s var(--ease);
+	}
+	.pk-confirm > .ico {
+		width: 14px;
+		height: 14px;
+		color: var(--bad);
+	}
+	.pk-ct {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: 500;
+	}
+	.pk-rows.confirming .pk-row {
+		opacity: 0.5;
+	}
+	.pk-rows.confirming .pk-row.sel {
+		visibility: hidden;
+	}
+	.pk-rows.confirming .pk-selbar {
+		opacity: 0;
+	}
+
+	/* ---------- states in the list area */
+	.pk-state {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		padding: 8px;
+	}
+	/* The short sheet fits the state's message or a few loading rows, not
+	   the previous list's viewport. Keep their intrinsic heights measurable. */
+	.sf-layer.sf-short-list .sf-picker.sz-md.at-composer:not(.lay-tiles) .pk-state {
+		overflow-y: auto;
+		> * {
+			flex: none;
+		}
+	}
+	.pk-state.empty,
+	.pk-state.error {
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+	}
+	.pk-sk {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 36px;
+		padding: 0 12px;
+	}
+	.sf-picker.lay-cards .pk-sk {
+		height: 54px;
+	}
+	.pk-sk .b,
+	.pk-row.pend .b {
+		display: block;
+		height: 9px;
+		border-radius: 5px;
+		background: linear-gradient(90deg, var(--l1) 0%, var(--l2) 50%, var(--l1) 100%);
+		background-size: 200% 100%;
+		animation: pk-shimmer 1.6s linear infinite;
+	}
+	.pk-sk .lead,
+	.pk-row.pend .lead {
+		width: 16px;
+		height: 16px;
+		border-radius: 5px;
+	}
+	.pk-sk .line,
+	.pk-row.pend .line {
+		flex: none;
+	}
+	.pk-sk .fact,
+	.pk-row.pend .fact {
+		margin-left: auto;
+		width: 56px;
+	}
+}
+@keyframes pk-shimmer {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: -100% 0;
+	}
+}
+
+@scope (.sf-region, .sf-picker) {
+	.pk-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+		max-width: 420px;
+		text-align: center;
+	}
+	.pk-empty .t {
+		font-size: 14px;
+		color: var(--t3);
+	}
+	.pk-err {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		max-width: 520px;
+		padding: 18px 20px;
+		border-radius: 12px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		text-align: center;
+	}
+	.pk-err .ic {
+		color: var(--bad-ink);
+	}
+	.pk-err .ic .ico {
+		width: 18px;
+		height: 18px;
+	}
+	.pk-err .msg {
+		font: 13px/1.5 var(--tv-font, var(--mono));
+		color: var(--t2);
+		white-space: pre-wrap;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+
+	/* ---------- preview */
+	.pk-pv {
+		position: relative;
+		flex: none;
+		width: 340px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding: 18px 20px 20px;
+		background: var(--fill-1);
+		box-shadow: inset 1px 0 0 var(--l1);
+	}
+	.sf-picker.lay-timeline .pk-pv {
+		width: 55%;
+	}
+	.sf-picker.pv-below .pk-pv,
+	.sf-picker.pv-below-auto .pk-pv {
+		width: auto;
+		height: 36%;
+		flex: none;
+		box-shadow: inset 0 1px 0 var(--l1);
+		padding: 12px 20px;
+	}
+	.sf-picker.pv-hide:not(.pv-aside) .pk-pv {
+		display: none;
+	}
+	.pk-pv-empty {
+		margin: auto;
+		font-size: 13px;
+		color: var(--t4);
+	}
+	.pk-pv-slot {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+		font: 13px/1.5 var(--sans);
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.pk-pv-slot > .sf {
+		min-width: 0;
+	}
+	.pk-pv-slot [data-role='omp.picker.title'] {
+		font: 550 17px/1.3 var(--sans);
+		letter-spacing: -0.018em;
+		color: var(--t1);
+	}
+	/* the preview's own gutter: `.sf-kv.inline` (data.css) is nearer its root, so name the row */
+	.pk-pv-slot .sf.sf-kv {
+		column-gap: 16px;
+		row-gap: 5px;
+		font-size: 13px;
+	}
+	.pk-pv-slot .sf-kv-k {
+		font-family: var(--sans);
+		color: var(--t3);
+	}
+	.pk-pv-slot .sf-kv-v {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+		text-align: right;
+	}
+	.pk-pv-slot .sf-md {
+		font-family: var(--sans);
+		font-size: var(--sf-fs, 12px);
+		line-height: var(--sf-lh, 17px);
+	}
+	.pk-pv-slot .sf-section {
+		box-shadow: inset 0 1px 0 var(--l1);
+		padding-top: 10px;
+	}
+	.pk-pv-slot .sf-badge {
+		border-radius: 5px;
+		box-shadow: none;
+		background: rgb(from var(--tc) r g b/12%);
+	}
+	.pk-pv-slot .sf-badge:not([data-tone]),
+	.pk-pv-slot .sf-badge[data-tone='neutral'] {
+		background: var(--fill-2);
+	}
+	/* md sheets: the preview is one quiet summary line under the list */
+	.sf-picker.sz-md.pv-below .pk-pv {
+		height: auto;
+		max-height: 120px;
+		padding: 11px 20px 12px;
+		background: none;
+	}
+	.sf-picker.sz-md.pv-below .pk-pv-slot {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 14px;
+		row-gap: 6px;
+	}
+	.sf-picker.sz-md.pv-below .pk-pv-slot .sf-kv.inline {
+		font-size: 12px;
+	}
+	.sf-picker.sz-md.pv-below .pk-pv-slot .sf-kv.inline .sf-kv-v {
+		color: var(--t2);
+	}
+	.sf-picker.sz-md.pv-below .pk-pv-slot .sf-kv.inline .sf-kv-sep {
+		color: var(--l4);
+	}
+	/* copy: blocks are borderless sections; the focused one takes the selection plate */
+	.pk-pv-slot [data-role^='omp.picker.block'] {
+		position: relative;
+		padding: 8px 10px;
+		border-radius: 8px;
+		box-shadow: none;
+	}
+	.pk-pv-slot [data-role^='omp.picker.block']:hover {
+		background: var(--fill-2);
+	}
+	.pk-pv-slot [data-role='omp.picker.block.focused'] {
+		background: var(--fill-3);
+	}
+	/* rewind: the drop warning above the turn */
+	.pk-pv-slot [data-role='omp.rewind.drop'] {
+		font: 500 13px var(--sans);
+		color: var(--warn-ink);
+	}
+	.pk-sheet.f-preview .pk-pv {
+		box-shadow:
+			inset 1px 0 0 var(--l1),
+			inset 0 0 0 1px var(--accent-ring);
+	}
+	/* the aside card (`preview: "aside"`, fit.rs `Aside`): the preview in a glass card of its own beside
+	   an anchored md sheet, out of the sheet's box (its sibling, as the scope bar is), on the side with
+	   more room (`.aside-l`: the left), `--pk-aw` wide and `--pk-ah` tall at `--pk-ax`, sharing the
+	   sheet's bottom edge while it rises (`--pk-ae` from the layer's bottom) and its top while it drops;
+	   hidden (`.aside-off`) while that side is too narrow or there is nothing to show. The sheet's
+	   material and arrival, a beat after it */
+	.sf-picker.pv-aside .pk-pv {
+		position: absolute;
+		left: 0;
+		translate: var(--pk-ax, 8px) 0;
+		bottom: var(--pk-ae, 8px);
+		width: var(--pk-aw, 360px);
+		height: var(--pk-ah, 260px);
+		padding: 14px 16px 16px;
+		isolation: isolate;
+		pointer-events: auto;
+		border-radius: var(--r-panel);
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+		-aiden-backdrop-sense: auto;
+		box-shadow: var(--modal-shadow);
+		transform-origin: 0 100%;
+		animation: pk-rise 0.22s var(--out) 0.04s backwards;
+		&.aside-l {
+			transform-origin: 100% 100%;
+		}
+	}
+	.sf-picker.pv-aside .pk-pv:-aiden-backdrop-busy {
+		box-shadow: var(--modal-shadow-busy, var(--modal-shadow));
+	}
+	.sf-picker.pv-aside.drop .pk-pv {
+		top: var(--pk-ae, 8px);
+		bottom: auto;
+		transform-origin: 0 0;
+		animation-name: sf-pop;
+		&.aside-l {
+			transform-origin: 100% 0;
+		}
+	}
+	.sf-picker.pv-aside.pk-inline .pk-pv {
+		border-radius: 12px;
+		box-shadow: var(--pop-shadow);
+	}
+	.sf-picker.pv-aside.pk-inline .pk-pv:-aiden-backdrop-busy {
+		box-shadow: var(--pop-shadow-busy, var(--pop-shadow));
+	}
+	/* placed, it follows the sheet as the sheet follows the caret and its rows */
+	.sf-picker.pv-aside.moored .pk-pv {
+		transition:
+			translate 0.08s var(--ease),
+			height 0.1s var(--ease);
+	}
+	.sf-picker.pv-aside.aside-off .pk-pv {
+		display: none;
+	}
+	.sf-picker.pv-aside .pk-sheet.f-preview ~ .pk-pv {
+		box-shadow:
+			var(--modal-shadow),
+			inset 0 0 0 1px var(--accent-ring);
+	}
+	/* a scatter fills the card: whatever holds it and its plot take the height the heading, the labels
+	   and the legend leave (the chart's y labels follow the plot as drawn) */
+	.sf-picker.pv-aside .pk-pv-slot {
+		flex: 1 1 auto;
+		min-height: 0;
+		/* the scatter's labels lift off its line and dots on the card's own face */
+		--chart-halo: rgb(from var(--bg-6) r g b/78%);
+	}
+	.sf-picker.pv-aside .pk-pv-slot .sf:has(.sf-chart[data-kind='scatter']),
+	.sf-picker.pv-aside .pk-pv-slot .sf-chart[data-kind='scatter'] {
+		flex: 1 1 0;
+		min-height: 0;
+	}
+	.sf-picker.pv-aside .pk-pv-slot .sf-chart[data-kind='scatter'] {
+		.sc {
+			flex: 1 1 0;
+			min-height: 0;
+		}
+		.pc {
+			min-height: 0;
+		}
+		.plot {
+			flex: 1 1 0;
+			height: auto;
+			min-height: 60px;
+		}
+	}
+	/* the pane's hairline frames (omp-chat-console.css): the card is one more box on the pane's color */
+	.sf-chat-console .sf-picker.pv-aside .pk-pv {
+		--chart-halo: var(--bg-6);
+		border-radius: 6px;
+		background: var(--bg-6);
+		backdrop-filter: none;
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+
+	/* ---------- level (`level`, picker_level.rs): one row at the sheet's foot, the label then a pill track whose fill runs to
+	   the value named in a dark chip in the middle behind the composer's thinking ring. The fill is a `flux()`
+	   shader heating up the ladder (`data-heat` 0–5): still gray, then sky, blue, violet and magenta with energy drifting
+	   faster and brighter, filaments and a breathing glow from 3, and fire with sparks on the top step. Its clock
+	   (`-aiden-time`) runs only where something moves */
+	.sf-picker .pk-level {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		height: 44px;
+		padding: 0 14px 0 20px;
+		box-shadow: inset 0 1px 0 var(--l1);
+		user-select: none;
+		&.dis {
+			opacity: 0.5;
+			.pk-lv-track {
+				cursor: default;
+			}
+		}
+	}
+	.pk-lv-l {
+		flex: none;
+		font: 12.5px var(--sans);
+		color: var(--t2);
+		/* an icon in place of the label (`icon`) */
+		&.ic {
+			display: inline-flex;
+			color: var(--t3);
+			.ico {
+				width: 16px;
+				height: 16px;
+			}
+		}
+	}
+	.pk-lv-track {
+		position: relative;
+		flex: 1;
+		height: 26px;
+		border-radius: 999px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		cursor: ew-resize;
+	}
+	.pk-lv-fill,
+	.pk-lv-glow {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		min-width: 26px;
+		border-radius: 999px;
+		transition: width 0.26s var(--out);
+	}
+	/* the fill's colors per heat: one hue, fire-tinted at the top; a bright rim on top */
+	.pk-lv-fill {
+		overflow: hidden;
+		background: flux(0, var(--t4), var(--t3));
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+		-aiden-time: 0s;
+		.pk-level[data-heat='1'] & {
+			background: flux(0.2, var(--data-0), var(--data-4));
+		}
+		.pk-level[data-heat='2'] & {
+			background: flux(0.4, var(--accent-fill), var(--accent));
+		}
+		.pk-level[data-heat='3'] & {
+			background: flux(0.6, var(--live-fill), var(--live));
+		}
+		.pk-level[data-heat='4'] & {
+			background: flux(0.8, var(--data-7), var(--data-3));
+		}
+		.pk-level[data-heat='5'] & {
+			background: flux(1, var(--bad), var(--warn));
+		}
+		.pk-level:not([data-heat='0']) & {
+			animation: pk-lv-clock 60s linear infinite;
+		}
+	}
+	/* the glow under the fill, breathing from heat 3, flickering at 5 */
+	.pk-lv-glow {
+		opacity: 0;
+		.pk-level[data-heat='3'] & {
+			opacity: 1;
+			/* shadow-lint: allow the heat glow is the level's light, not a shadow */
+			box-shadow: 0 0 10px rgb(146 104 247 / 45%);
+			animation: pk-lv-breathe 2.4s var(--ease) infinite alternate;
+		}
+		.pk-level[data-heat='4'] & {
+			opacity: 1;
+			/* shadow-lint: allow the heat glow is the level's light, not a shadow */
+			box-shadow: 0 0 14px 1px rgb(232 65 143 / 55%);
+			animation: pk-lv-breathe 1.4s var(--ease) infinite alternate;
+		}
+		.pk-level[data-heat='5'] & {
+			opacity: 1;
+			/* shadow-lint: allow the heat glow is the level's light, not a shadow */
+			box-shadow:
+				0 0 18px 2px rgb(255 160 60 / 65%),
+				0 0 6px rgb(240 68 26 / 80%);
+			animation: pk-lv-flicker 0.32s steps(2) infinite alternate;
+		}
+	}
+	/* the steps: dots along the foot where the fill's end lands on each */
+	.pk-lv-ticks {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.pk-lv-tick {
+		position: absolute;
+		left: calc(var(--pk-lv-step) - var(--pk-lv-r, 13px));
+		bottom: 4px;
+		width: 3px;
+		height: 3px;
+		margin-left: -1.5px;
+		border-radius: 50%;
+		background: var(--t4);
+		&.lit {
+			color: #fff;
+			background: currentColor;
+			opacity: 0.55;
+		}
+		/* under the chip */
+		&.mid {
+			display: none;
+		}
+	}
+	/* the value in a dark chip in the middle (a readout on the sheet's glass, never a second glass): the composer's
+	   thinking ring (kinds/effort.rs, drawn white here, gold flames at the top) and the name in mono lowercase,
+	   morphing from the last one */
+	.pk-lv-chip {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 18px;
+		padding: 0 9px 0 5px;
+		/* controls-lint: allow non-interactive value label on the level slider */
+		border-radius: 999px;
+		/* controls-lint: allow non-interactive value label on the level slider */
+		background: light-dark(rgb(0 0 0 / 64%), rgb(0 0 0 / 42%));
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+		white-space: nowrap;
+		.sf-effort {
+			width: 12px;
+			height: 12px;
+		}
+		.sf-eff .track {
+			stroke: rgb(255 255 255 / 28%);
+		}
+		.sf-eff .arc {
+			stroke: #fff !important;
+		}
+	}
+	/* the note after the value (`detail`): the switcher's highlighted `provider/id` */
+	.pk-lv-note {
+		margin-left: -2px;
+		font: 11.5px/1 var(--sans);
+		color: #fff;
+		opacity: 0.6;
+	}
+	/* the name (mono) and the note (sans) share a baseline whatever the fonts, each a box the chip's height with its text
+	   centered, which centers the band from ascender to baseline in the pill. The chip stays 18px snug too: shorter, an
+	   i's dot meets the rim */
+	.pk-lv-name,
+	.pk-lv-note {
+		display: inline-flex;
+		align-items: center;
+		align-self: baseline;
+		height: 100%;
+	}
+	.pk-lv-name {
+		font: 500 11.5px/1 var(--tv-font, var(--mono));
+		letter-spacing: 0;
+		text-transform: lowercase;
+		color: #fff;
+		-aiden-text-effect: morph;
+		-aiden-text-duration: 280ms;
+		-aiden-text-offset: 0 6px;
+		-aiden-text-blur: 3px;
+	}
+}
+@keyframes pk-lv-clock {
+	from {
+		-aiden-time: 0s;
+	}
+	to {
+		-aiden-time: 60s;
+	}
+}
+
+@keyframes pk-lv-breathe {
+	from {
+		opacity: 0.45;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes pk-lv-flicker {
+	from {
+		opacity: 0.7;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* ---------- strip (role assignment) */
+@scope (.sf-region, .sf-picker) {
+	.pk-strip {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 48px;
+		padding: 8px 18px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.pk-strip-l {
+		flex: none;
+		max-width: 40%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 13px;
+		color: var(--t3);
+	}
+	.pk-strip-l .sf-t-code {
+		font-family: var(--tv-font, var(--mono));
+		color: var(--t1);
+	}
+	.pk-strip-l .sf-t-mono {
+		color: var(--t1);
+	}
+	.pk-strip-chips {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		padding: 2px;
+		border-radius: var(--ctl-r);
+		background: var(--fill-2);
+	}
+	/* the strip is a joined track: words in --t2, the chosen one on a flat --l2 plate */
+	.pk-schip {
+		flex: 1 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		height: 24px;
+		padding: 0 10px;
+		border: 0;
+		border-radius: var(--ctl-r-sm);
+		background: none;
+		font: 500 12px var(--sans);
+		color: var(--t2);
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.pk-schip:hover {
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			color 0s;
+	}
+	.pk-schip.on {
+		color: var(--t1);
+		background: var(--fill-3);
+	}
+	/* keyboard focus on the strip: a 1px accent line, no halo */
+	.pk-sheet.f-strip .pk-schip.sel {
+		box-shadow: inset 0 0 0 1px var(--accent);
+	}
+
+	/* ---------- footer: secondary actions · end actions · the primary in the corner */
+	.pk-bar {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		height: 48px;
+		padding: 0 10px 0 12px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.pk-bar-fill {
+		flex: 1;
+	}
+	/* tight bars (picker.rs `Fold`): the escape action moves to the head */
+	.sf-picker.fold-esc .pk-btn.esc {
+		display: none;
+	}
+	.pk-btn {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		height: 28px;
+		padding: 0 10px;
+		border: 0;
+		border-radius: var(--ctl-r);
+		background: var(--fill-2);
+		font: 500 13px var(--sans);
+		color: var(--t1);
+		white-space: nowrap;
+		/* the panels' button (omp-panels.css omp.btn): the tint lands with the pointer and eases out
+		   behind it, the press dips on the pointer's frame and lets go slowly */
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	.pk-btn:hover {
+		background: var(--fill-3);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.pk-btn:active {
+		background: var(--fill-4);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	/* a button says what it does; its key is in its tooltip (`Select  ⏎`), not repeated on it */
+	.pk-btn .kbds {
+		display: none;
+	}
+	/* the primary: solid accent, flat (kit .btn.accent) */
+	.pk-btn.primary {
+		margin-left: 6px;
+		padding: 0 12px;
+		color: #fff;
+		background: var(--accent-fill);
+	}
+	.pk-btn.primary:hover {
+		background: var(--accent-fill-hover);
+	}
+	.pk-btn.primary:active {
+		background: var(--accent-fill-press);
+	}
+	.pk-btn.on {
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+	}
+	/* danger: its ink on its own tint (kit .btn.bad) */
+	.pk-btn.danger {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+	}
+	.pk-btn.danger:hover {
+		background: var(--bad-tint-strong);
+	}
+	/* disabled: dim, and nothing answers the pointer (no tint, no dip). An opacity, so it holds
+	   whatever ink a chat style gives the bar's buttons */
+	.pk-btn.off {
+		opacity: 0.45;
+		cursor: default;
+	}
+	.pk-btn.off:hover {
+		background: var(--fill-2);
+	}
+	.pk-btn.primary.off:hover {
+		background: var(--accent-fill);
+	}
+	.pk-btn.off:active {
+		transform: none;
+	}
+	.pk-confirm .pk-btn {
+		height: 24px;
+	}
+
+	/* Desktop Reader sheets: compact controls, with the concluding pair set in from the edge. */
+	.sf-chat-reader .sf-picker:not(.ph) .pk-bar {
+		gap: 8px;
+		padding: 0 20px;
+	}
+	.sf-chat-reader .sf-picker:not(.ph) .pk-bar .pk-btn {
+		height: 24px;
+		padding: 0 12px;
+		border-radius: var(--ctl-r-sm);
+	}
+	.sf-chat-reader .sf-picker:not(.ph) .pk-bar .pk-btn.primary {
+		height: 24px;
+		margin-left: 0;
+		padding: 0 12px;
+	}
+
+	/* ---------- md sheets: list-first */
+	.sf-picker.sz-md .pk-body {
+		flex: 1 1 0;
+		min-height: 0;
+	}
+	.sf-picker.sz-md .pk-center {
+		flex-direction: column;
+		min-height: 0;
+	}
+	.sf-picker.sz-md .pk-main {
+		min-height: 0;
+	}
+	.sf-picker.sz-md .pk-bar {
+		height: 46px;
+	}
+
+	/* omp's `mono` names and ids (picker.rs): sans, tabular figures */
+	.pk-label.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* a nested row outside a tree (a role's fallback chain): 20px in under its parent, on a 1px guide */
+	.sf-picker [data-pk][data-depth] {
+		position: relative;
+		padding-left: calc(12px + 20px * var(--pk-depth, 1));
+		&::before {
+			content: '';
+			position: absolute;
+			left: 20px;
+			top: 0;
+			bottom: 0;
+			width: 1px;
+			background: var(--l2);
+		}
+	}
+	.sf-picker [data-pk][data-depth='2'] {
+		--pk-depth: 2;
+	}
+	.sf-picker [data-pk][data-depth='3'] {
+		--pk-depth: 3;
+	}
+
+	/* the pill's active face (bar.rs `hot`): the active scope's icon and count in its hue, laid over the pill and
+	   revealed by the ring's moving hue (a clip-path per flow frame), so the face changes with the fill */
+	.pk-sb-hot {
+		pointer-events: none;
+		background: none;
+		.pk-sb-lead,
+		.pk-sb-n {
+			color: var(--pk-c);
+		}
+		.pk-sb-gap {
+			flex: 1;
+		}
+	}
+	.pk-sb-hot.face-a > .pk-sb-n {
+		animation: pk-sb-face-a 0.12s var(--out) 0.09s both;
+	}
+	.pk-sb-hot.face-b > .pk-sb-n {
+		animation: pk-sb-face-b 0.12s var(--out) 0.09s both;
+	}
+	.pk-sbar:is(.plain, :not(.scoped)) .pk-sb-hot {
+		display: none;
+	}
+}

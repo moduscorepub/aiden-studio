@@ -1,0 +1,24 @@
+[package]
+name = "shader-bench"
+description = "GPU timing and pixel-parity harness for the repo's WGSL shaders: cases drawn by the real renderer (or their own passes), timed with the GPU's timestamps; `sb` compares a work checkout against a pristine one."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+bytemuck.workspace = true
+serde_json.workspace = true
+aiden-color.workspace = true
+aiden-effects.workspace = true
+aiden-gfx = { workspace = true, features = ["custom-gpu", "shader-patch"] }
+aiden-math.workspace = true
+aiden-model.workspace = true
+aiden-path.workspace = true
+aiden-ui.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+<meta name="width" content="460">
+<style>
+.board {
+	display: grid;
+	grid-template-columns: 120px repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+.board > div {
+	padding: 8px;
+	border-radius: 6px;
+	background: var(--accent-tint-strong);
+}
+.board .tall { grid-row: span 2; }
+.board .wide { grid-column: 2 / span 2; }
+</style>
+<div class="board">
+<div class="tall">tall (span 2)</div>
+<div>1fr</div>
+<div>1fr</div>
+<div class="wide">wide (2 / span 2)</div>
+</div>

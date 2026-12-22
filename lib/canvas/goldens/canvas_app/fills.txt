@@ -1,0 +1,180 @@
+# Fill styles on a box, a polygon, a closed curve and a pen loop (a stroke
+# ending where it began closes, its fill under the band): solid, semi (the
+# paper, over the grid), pattern (hatching over a faint tint) and none, rows
+# top to bottom, in blue. Then the sketch look (solid is hachure, pattern
+# cross-hatches), and the style panel's Fill row for a selected box with the
+# Pattern button's tooltip. Run with --theme both.
+size 1440 900
+seed empty
+look clean
+run paper_grid
+run tool_rect
+wait 200
+# Fill color blue, from the style panel's Fill tab.
+click ".cv-style .cv-tab[aria-checked=false]"
+click ".cv-style .cv-sw[aria-label=Blue]"
+key Escape
+# Solid.
+select none
+run fill_solid
+run tool_rect
+down 80 50
+move 160 110
+move 230 170
+up 230 170
+run tool_polygon
+click 300 170
+click 380 50
+click 460 170
+click 300 170
+run tool_curve
+click 540 70
+click 680 60
+click 660 160
+click 560 170
+click 540 70
+run tool_draw
+pen down 820.0 50.0 pressure 0.5
+pen move 842.6 54.4 steps 3
+pen move 861.9 67.1 steps 3
+pen move 875.0 86.1 steps 3
+pen move 880.0 108.6 steps 3
+pen move 876.1 131.3 steps 3
+pen move 863.9 150.9 steps 3
+pen move 845.2 164.4 steps 3
+pen move 822.8 169.9 steps 3
+pen move 800.0 166.6 steps 3
+pen move 780.1 154.9 steps 3
+pen move 766.2 136.5 steps 3
+pen move 760.1 114.2 steps 3
+pen move 763.0 91.3 steps 3
+pen move 774.2 71.2 steps 3
+pen move 792.2 56.8 steps 3
+pen move 814.4 50.3 steps 3
+pen up
+# Semi.
+select none
+run fill_semi
+run tool_rect
+down 80 230
+move 160 290
+move 230 350
+up 230 350
+run tool_polygon
+click 300 350
+click 380 230
+click 460 350
+click 300 350
+run tool_curve
+click 540 250
+click 680 240
+click 660 340
+click 560 350
+click 540 250
+run tool_draw
+pen down 820.0 230.0 pressure 0.5
+pen move 842.6 234.4 steps 3
+pen move 861.9 247.1 steps 3
+pen move 875.0 266.1 steps 3
+pen move 880.0 288.6 steps 3
+pen move 876.1 311.3 steps 3
+pen move 863.9 330.9 steps 3
+pen move 845.2 344.4 steps 3
+pen move 822.8 349.9 steps 3
+pen move 800.0 346.6 steps 3
+pen move 780.1 334.9 steps 3
+pen move 766.2 316.5 steps 3
+pen move 760.1 294.2 steps 3
+pen move 763.0 271.3 steps 3
+pen move 774.2 251.2 steps 3
+pen move 792.2 236.8 steps 3
+pen move 814.4 230.3 steps 3
+pen up
+# Pattern.
+select none
+run fill_pattern
+run tool_rect
+down 80 410
+move 160 470
+move 230 530
+up 230 530
+run tool_polygon
+click 300 530
+click 380 410
+click 460 530
+click 300 530
+run tool_curve
+click 540 430
+click 680 420
+click 660 520
+click 560 530
+click 540 430
+run tool_draw
+pen down 820.0 410.0 pressure 0.5
+pen move 842.6 414.4 steps 3
+pen move 861.9 427.1 steps 3
+pen move 875.0 446.1 steps 3
+pen move 880.0 468.6 steps 3
+pen move 876.1 491.3 steps 3
+pen move 863.9 510.9 steps 3
+pen move 845.2 524.4 steps 3
+pen move 822.8 529.9 steps 3
+pen move 800.0 526.6 steps 3
+pen move 780.1 514.9 steps 3
+pen move 766.2 496.5 steps 3
+pen move 760.1 474.2 steps 3
+pen move 763.0 451.3 steps 3
+pen move 774.2 431.2 steps 3
+pen move 792.2 416.8 steps 3
+pen move 814.4 410.3 steps 3
+pen up
+# None.
+select none
+run fill_none
+run tool_rect
+down 80 590
+move 160 650
+move 230 710
+up 230 710
+run tool_polygon
+click 300 710
+click 380 590
+click 460 710
+click 300 710
+run tool_curve
+click 540 610
+click 680 600
+click 660 700
+click 560 710
+click 540 610
+run tool_draw
+pen down 820.0 590.0 pressure 0.5
+pen move 842.6 594.4 steps 3
+pen move 861.9 607.1 steps 3
+pen move 875.0 626.1 steps 3
+pen move 880.0 648.6 steps 3
+pen move 876.1 671.3 steps 3
+pen move 863.9 690.9 steps 3
+pen move 845.2 704.4 steps 3
+pen move 822.8 709.9 steps 3
+pen move 800.0 706.6 steps 3
+pen move 780.1 694.9 steps 3
+pen move 766.2 676.5 steps 3
+pen move 760.1 654.2 steps 3
+pen move 763.0 631.3 steps 3
+pen move 774.2 611.2 steps 3
+pen move 792.2 596.8 steps 3
+pen move 814.4 590.3 steps 3
+pen up
+select none
+wait 300
+shot fills
+look sketch
+wait 300
+shot fills-sketch
+look clean
+select 0
+wait 300
+hover ".cv-style .cv-opt[aria-label=\"Pattern fill\"]"
+wait 700
+shot fills-panel

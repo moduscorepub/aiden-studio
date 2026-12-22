@@ -1,0 +1,19 @@
+/* Form rows (`.fm-*`): the retained `FormRow` component sheet. The skin stays
+   in dialog.css for every caller of the classes; this host exports its label,
+   control and note as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(label) {
+	flex: none;
+}
+
+:host::part(control) {
+	min-width: 0;
+}
+
+:host::part(note) {
+	min-width: 0;
+}

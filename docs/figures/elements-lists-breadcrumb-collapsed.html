@@ -1,0 +1,8 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 116px }</style>
+<sf-col gap="lg">
+<sf-breadcrumb id="path" variant="path" :max="2" :items='[{"id": "work", "label": "work"}, {"id": "aiden", "label": "aiden"}, {"id": "crates", "label": "crates"}, {"id": "surface", "label": "surface"}, {"id": "src", "label": "src"}]'></sf-breadcrumb>
+<sf-breadcrumb id="trail" :max="3" open active="infra" :items='[{"id": "acme", "label": "acme", "icon": "folder"}, {"id": "infra", "label": "infra", "icon": "folder"}, {"id": "k8s", "label": "k8s", "icon": "folder"}, {"id": "clusters", "label": "clusters"}, {"id": "prod-eu", "label": "prod-eu"}]'></sf-breadcrumb>
+<div class="room"></div>
+</sf-col>

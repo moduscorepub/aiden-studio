@@ -1,0 +1,36 @@
+<meta name="width" content="460">
+<style>
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 8px; }
+.tile { display: flex; flex-direction: column; gap: 6px; color: var(--t3); }
+.swatch { height: 72px; }
+.field {
+	border-radius: 10px;
+	background: color-field(
+		anchor(var(--a1), 20% 30%, 90%),
+		anchor(var(--a2), 80% 70%, 90%),
+		anchor(var(--ok), 75% 0, 50%));
+}
+.mesh {
+	border-radius: 10px;
+	background: mesh-gradient(
+		vertices(vertex(var(--a1), 0 0), vertex(var(--a2), 100% 0),
+			vertex(var(--ok), 100% 100%), vertex(var(--warn), 0 100%)),
+		triangles(triangle(0 1 2), triangle(0 2 3)));
+}
+.edge {
+	border-radius: 10px;
+	background: perimeter-gradient(10px, 0, var(--a1), var(--a2), var(--ok), var(--a1));
+}
+.blob {
+	background: var(--accent);
+	-aiden-shape: shape-union(12px,
+		round-rect(0 0 60% 60% / 12px),
+		round-rect(40% 40% 60% 60% / 12px));
+}
+</style>
+<div class="tiles">
+<div class="tile"><div class="swatch field"></div>color-field</div>
+<div class="tile"><div class="swatch mesh"></div>mesh-gradient</div>
+<div class="tile"><div class="swatch edge"></div>perimeter-gradient</div>
+<div class="tile"><div class="swatch blob"></div>-aiden-shape</div>
+</div>

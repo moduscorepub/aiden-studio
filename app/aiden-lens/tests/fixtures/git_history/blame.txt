@@ -1,0 +1,40 @@
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  1) [workspace]
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  2) members = ["crates/*"]
+d0509c07a Cargo.toml        (rbcdev 2026-09-28 11:05:02 +0200  3) # Patched third-party sources (see `[patch.crates-io]`) and the repo's standalone
+d0509c07a Cargo.toml        (rbcdev 2026-09-28 11:05:02 +0200  4) # crates (the ui bindgen crate, canvas examples) are not members.
+d0509c07a Cargo.toml        (rbcdev 2026-09-28 11:05:02 +0200  5) exclude = ["vendor/*", "crates/ui/bindgen", "crates/canvas/examples"]
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  6) resolver = "3"
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  7) 
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  8) # Members inherit every key here (`version.workspace = true`, …) and opt into
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200  9) # the lint policy below with `[lints] workspace = true`.
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 10) [workspace.package]
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 11) version = "0.1.0"
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 12) edition = "2024"
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 13) publish = false
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 14) authors = ["Royal Bank of Canada (RBC)"]
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 15) 
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 16) # All dependency versions and feature unions live here; member crates use
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 17) # `dep.workspace = true` and never select dependency features locally.
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 18) [workspace.dependencies]
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 19) # Workspace crates.
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 20) aiden-app = { path = "crates/app" }
+dceae65c0 Cargo.toml        (rbcdev 2026-09-28 17:00:19 +0200 21) aiden-color = { path = "crates/color" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 22) aiden-css = { path = "crates/css" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 23) aiden-diagram = { path = "crates/diagram" }
+1c86391b7 Cargo.toml        (rbcdev 2026-09-28 17:08:14 +0200 24) aiden-diff = { path = "crates/diff" }
+dd681a96e Cargo.toml        (rbcdev 2026-09-29 18:17:40 +0200 25) aiden-editor = { path = "crates/editor" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 26) aiden-engine = { path = "crates/engine" }
+dd681a96e Cargo.toml        (rbcdev 2026-09-29 18:17:40 +0200 27) aiden-files = { path = "crates/files" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 28) aiden-gfx = { path = "crates/gfx" }
+abf78dc75 native/Cargo.toml (rbcdev 2026-09-28 10:53:19 +0200 29) aiden-icons = { path = "crates/icons" }
+dceae65c0 Cargo.toml        (rbcdev 2026-09-28 17:00:19 +0200 30) aiden-image = { path = "crates/image" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 31) aiden-kit = { path = "crates/kit" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 32) aiden-macros = { path = "crates/macros" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 33) aiden-markdown = { path = "crates/markdown" }
+dceae65c0 Cargo.toml        (rbcdev 2026-09-28 17:00:19 +0200 34) aiden-math = { path = "crates/math" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 35) aiden-platform = { path = "crates/platform" }
+dd681a96e Cargo.toml        (rbcdev 2026-09-29 18:17:40 +0200 36) aiden-surface = { path = "crates/surface" }
+6f0465619 Cargo.toml        (rbcdev 2026-09-28 17:07:41 +0200 37) aiden-term = { path = "crates/term" }
+1c86391b7 Cargo.toml        (rbcdev 2026-09-28 17:08:14 +0200 38) aiden-termview = { path = "crates/termview" }
+dd681a96e Cargo.toml        (rbcdev 2026-09-29 18:17:40 +0200 39) aiden-aiden = { path = "crates/aiden" }
+a2cbd77f4 native/Cargo.toml (rbcdev 2026-09-28 07:48:33 +0200 40) aiden-text = { path = "crates/text" }

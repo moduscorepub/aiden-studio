@@ -1,0 +1,245 @@
+{
+	"about": "over the retention budget the oldest main children are evicted and reported gone while settled; an unsettled one stays, and so does every child after it",
+	"config": {
+		"budget": 3000
+	},
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"b0",
+						"main",
+						null,
+						{
+							"id": "b0",
+							"k": "md",
+							"p": {
+								"text": "block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 block 0 "
+							}
+						}
+					],
+					[
+						"add",
+						"b1",
+						"main",
+						null,
+						{
+							"id": "b1",
+							"k": "md",
+							"p": {
+								"text": "block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 "
+							}
+						}
+					],
+					[
+						"add",
+						"b2",
+						"main",
+						null,
+						{
+							"id": "b2",
+							"k": "md",
+							"p": {
+								"text": "block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 "
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"settle",
+						"b0"
+					],
+					[
+						"settle",
+						"b2"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"add",
+						"b3",
+						"main",
+						null,
+						{
+							"id": "b3",
+							"k": "md",
+							"p": {
+								"text": "block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 "
+							}
+						}
+					],
+					[
+						"add",
+						"b4",
+						"main",
+						null,
+						{
+							"id": "b4",
+							"k": "md",
+							"p": {
+								"text": "block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 "
+							}
+						}
+					],
+					[
+						"add",
+						"b5",
+						"main",
+						null,
+						{
+							"id": "b5",
+							"k": "md",
+							"p": {
+								"text": "block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 "
+							}
+						}
+					]
+				]
+			},
+			"evicts": [
+				"b0"
+			]
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 4,
+				"ops": [
+					[
+						"set",
+						"b0",
+						{
+							"x": 1
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": "live",
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "b1",
+							"k": "md",
+							"p": {
+								"text": "block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 block 1 "
+							}
+						},
+						{
+							"id": "b2",
+							"k": "md",
+							"p": {
+								"text": "block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 block 2 "
+							}
+						},
+						{
+							"id": "b3",
+							"k": "md",
+							"p": {
+								"text": "block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 block 3 "
+							}
+						},
+						{
+							"id": "b4",
+							"k": "md",
+							"p": {
+								"text": "block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 block 4 "
+							}
+						},
+						{
+							"id": "b5",
+							"k": "md",
+							"p": {
+								"text": "block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 block 5 "
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 4,
+				"op": 0,
+				"msg": "unknown id b0"
+			}
+		],
+		"settled": [
+			"b2"
+		],
+		"focus": null,
+		"suspended": false,
+		"events": [
+			{
+				"ev": "gone",
+				"sf": "s1",
+				"ids": [
+					"b0"
+				]
+			}
+		]
+	}
+}

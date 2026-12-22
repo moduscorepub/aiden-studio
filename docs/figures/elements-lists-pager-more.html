@@ -1,0 +1,29 @@
+<meta name="width" content="560">
+<style>.cap { font: 12px var(--sans); color: var(--t3); margin-bottom: 2px; }</style>
+<sf-col gap="lg">
+<sf-col gap="none">
+<sf-table :cols='[{"id": "name", "head": "Deployment", "grow": 1}, {"id": "env", "head": "Env"}, {"id": "age", "head": "Age", "align": "end"}]' :rows='[{"id": "a", "cells": {"name": "api-7f3c", "env": "prod", "age": "2m"}}, {"id": "b", "cells": {"name": "worker-91ad", "env": "prod", "age": "14m"}}]'></sf-table>
+<sf-pager id="main.first" variant="more" :page="1" :total="312" :size="50"></sf-pager>
+</sf-col>
+<sf-col gap="none">
+<span class="cap">Loading the next page</span>
+<sf-pager id="main.loading" variant="more" :page="2" :total="312" :size="50" loading></sf-pager>
+</sf-col>
+<sf-col gap="none">
+<span class="cap">The last page, partly full</span>
+<sf-pager id="main.last" variant="more" :page="6" :total="312" :size="50" label="commits"></sf-pager>
+</sf-col>
+<sf-col gap="none">
+<span class="cap">Everything loaded</span>
+<sf-pager id="main.done" variant="more" :page="7" :total="312" :size="50" label="commits"></sf-pager>
+</sf-col>
+<sf-col gap="none">
+<span class="cap">A page count but no total, then no count at all</span>
+<sf-pager id="main.pages" variant="more" :page="2" :pages="5"></sf-pager>
+<sf-pager id="main.open" variant="more" :page="3" :size="100" label="events"></sf-pager>
+</sf-col>
+<sf-col gap="none">
+<span class="cap">Huge</span>
+<sf-pager id="main.huge" variant="more" :page="9000" :total="1048576" :size="50"></sf-pager>
+</sf-col>
+</sf-col>

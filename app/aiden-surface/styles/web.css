@@ -1,0 +1,213 @@
+/* ---------- web: a live page in the transcript (kinds/web.rs). The frame takes the column's
+   width and its height from the sizer, an invisible 16:10 image, so the box follows the
+   width without a fit pass: at most 60% of the window's height. `w` sets the frame's width
+   and `h` the sizer's height (.tall: no cap); `h` alone (.fit) lets the frame shrink to the
+   width 16:10 gives. The page element is the web view's box and ignores the pointer until
+   the node is .focused, so the wheel over it scrolls the transcript and a click lands on
+   the frame. Under the web view, and wherever none shows (idle, failed, headless), the card
+   or the page's last still (.still). ---------- */
+@scope (.sf-region, .sf-web) {
+	.sf-web {
+		display: block;
+		min-width: 0;
+
+		/* a frame narrower than the column (`.fit`): the node is as wide as the frame, so the
+		   caption's Visit ends at the frame's edge, not the column's */
+		&:has(> .sf-web-box.fit) {
+			display: grid;
+			grid-template-columns: minmax(0, auto);
+			justify-content: start;
+		}
+
+		& .sf-web-box {
+			position: relative;
+			display: block;
+			width: 100%;
+			max-width: 100%;
+			border-radius: 8px;
+			background: var(--fill-1);
+			box-shadow: 0 0 0 1px var(--l1);
+			cursor: pointer;
+			transition: box-shadow 0.15s var(--ease);
+
+			&.fit {
+				display: inline-block;
+				width: auto;
+				vertical-align: top;
+			}
+		}
+		&:not(.focused) .sf-web-box:hover {
+			box-shadow: 0 0 0 1px var(--l3);
+		}
+		/* the ring sits outside the box: the web view covers its inside */
+		&.focused .sf-web-box {
+			cursor: default;
+			box-shadow: 0 0 0 1px var(--accent);
+		}
+		&.none .sf-web-box,
+		&.none .sf-web-visit {
+			display: none;
+		}
+
+		& .sf-web-sizer {
+			display: block;
+			width: 100%;
+			height: auto;
+			max-height: 60vh;
+			visibility: hidden;
+		}
+		& .sf-web-box.tall .sf-web-sizer {
+			max-height: none;
+		}
+		& .sf-web-box.fit .sf-web-sizer {
+			width: auto;
+			max-width: 100%;
+		}
+
+		& .sf-web-page {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			border-radius: inherit;
+			pointer-events: none;
+		}
+		&.focused .sf-web-page {
+			pointer-events: auto;
+		}
+
+		& .sf-web-card {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 2px;
+			max-width: 100%;
+			min-width: 0;
+			padding: 0 16px;
+			font: 12px/1.4 var(--sans);
+			color: var(--t3);
+			text-align: center;
+			user-select: none;
+			-webkit-user-select: none;
+
+			& > * {
+				max-width: 100%;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			& > :empty {
+				display: none;
+			}
+		}
+		& .sf-web-card-ic {
+			display: grid;
+			place-items: center;
+			width: 28px;
+			height: 28px;
+			margin-bottom: 6px;
+			border-radius: 8px;
+			color: var(--t3);
+			box-shadow: inset 0 0 0 1px var(--l2);
+
+			& .ico {
+				width: 16px;
+				height: 16px;
+			}
+		}
+		& .sf-web-card-t {
+			color: var(--t1);
+			font-weight: 550;
+		}
+		& .sf-web-card-n {
+			margin-top: 4px;
+			color: var(--t4);
+		}
+		&.failed .sf-web-card-n {
+			color: var(--bad-ink);
+			white-space: normal;
+		}
+
+		& .sf-web-still {
+			position: absolute;
+			inset: 0;
+			display: none;
+		}
+		&.still .sf-web-still {
+			display: block;
+		}
+
+		& .sf-web-cap {
+			/* adds nothing to the frame's width; stretches across it */
+			contain: inline-size;
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+			min-width: 0;
+			margin-top: 6px;
+			font: 12px/1.4 var(--sans);
+			color: var(--t3);
+
+			& > span:empty {
+				display: none;
+			}
+		}
+		& .sf-web-title {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			color: var(--t2);
+			font-weight: 500;
+		}
+		& .sf-web-host,
+		& .sf-web-err {
+			flex: none;
+			max-width: 50%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		& .sf-web-host:not(:first-child)::before,
+		& .sf-web-err:not(:first-child)::before {
+			content: '· ';
+			color: var(--t4);
+		}
+		& .sf-web-err {
+			flex: 0 1 auto;
+			color: var(--bad-ink);
+		}
+		/* the card in the frame already says why: the caption doesn't say it again */
+		&.failed:not(.still) .sf-web-cap .sf-web-err {
+			display: none;
+		}
+		& .sf-web-visit {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 3px;
+			margin-left: auto;
+			padding: 0;
+			border: 0;
+			background: none;
+			font: inherit;
+			color: var(--t3);
+			cursor: pointer;
+			transition: color 0.15s var(--ease);
+
+			&:hover {
+				color: var(--t1);
+			}
+			& .ico {
+				width: 11px;
+				height: 11px;
+			}
+		}
+		& .sf-web-visit-ic {
+			display: grid;
+			place-items: center;
+		}
+	}
+}

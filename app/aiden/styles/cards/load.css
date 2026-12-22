@@ -1,0 +1,137 @@
+/* The Load average widget's card (view/widgets/cards/load.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-load-*`.
+
+   .wgc-load-top     the hero (1-minute figure · trend chip · share) and the
+                     sentence saying what it means (.wgc-load-say)
+   .wgc-load-hist    the 1-minute graph under the dashed all-cores line
+   .wgc-load-avgs    the three averages as columns: label, figure, gauge, share
+   .wgc-load-off     a count the OS doesn't tell (hidden) */
+
+.wgc[data-widget='load'] {
+	.wgc-head {
+		padding-bottom: 6px;
+	}
+	.wgc-hero {
+		gap: 8px;
+		padding-bottom: 4px;
+	}
+	.wgc-load-top {
+		flex: none;
+		padding-bottom: 10px;
+	}
+	.wgc-load-trend {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		height: 18px;
+		padding: 0 7px 0 5px;
+		border-radius: 999px;
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--t2);
+		background: var(--fill-2);
+		--wgc-tone: var(--t2);
+		&[data-level] {
+			color: var(--wgc-tone);
+			background: rgb(from var(--wgc-tone) r g b / 12%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--wgc-tone) r g b / 20%);
+		}
+		&[data-level='warn'] {
+			--wgc-tone: var(--warn);
+		}
+		&[data-level='bad'] {
+			--wgc-tone: var(--bad);
+		}
+		&[data-trend='down'] .wgc-load-tico {
+			transform: rotate(90deg);
+		}
+	}
+	.wgc-load-tico {
+		display: inline-grid;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+	.wgc-load-say {
+		margin: 0;
+		padding: 0 12px;
+		font-size: 12px;
+		line-height: 16px;
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		text-wrap: balance;
+	}
+	.wgc-load-word {
+		font-weight: 550;
+		color: var(--t1);
+	}
+	.wgc-load-span {
+		font: 400 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+
+	.wgc-load-hist {
+		padding-bottom: 10px;
+	}
+	.wgc-load-graph {
+		position: relative;
+		margin-top: 4px;
+		.wgc-spark {
+			height: 44px;
+			color: var(--wgc-fill);
+		}
+	}
+	.wgc-load-full {
+		color: var(--t4);
+	}
+	.wgc-load-fl {
+		position: absolute;
+		right: 0;
+		font: 10.5px/12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+
+	.wgc-load-avgs {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 14px;
+		padding: 4px 0 2px;
+	}
+	.wgc-load-avg {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		min-width: 0;
+		.wgc-meter {
+			margin: 2px 0 1px;
+		}
+	}
+	.wgc-load-al {
+		font-size: 11.5px;
+		color: var(--t3);
+	}
+	.wgc-load-an {
+		font: 500 15px/18px var(--sans);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.02em;
+		color: var(--t1);
+	}
+	.wgc-load-ap {
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	[data-level] > .wgc-load-ap {
+		color: var(--wgc-fill);
+	}
+
+	.wgc-load-off {
+		display: none;
+	}
+}

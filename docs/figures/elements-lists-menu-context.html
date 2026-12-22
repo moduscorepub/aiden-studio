@@ -1,0 +1,8 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 250px } .file { display: flex; gap: 8px; align-items: center }</style>
+<div class="file">
+<sf-text>deploy.log</sf-text>
+<sf-menu id="file.menu" trigger="quiet" title="File actions" align="start" open active="reveal" :items='[{"id": "open", "label": "Open", "icon": "file", "keys": ["enter"]}, {"id": "reveal", "label": "Reveal in Finder", "icon": "folder-open", "keys": ["cmd", "alt", "R"]}, {"id": "share", "label": "Share link", "icon": "link"}, "-", {"id": "rename", "label": "Rename…", "icon": "pencil", "keys": ["F2"]}, {"id": "copy", "label": "Copy", "icon": "copy", "keys": ["cmd", "C"]}, "-", {"id": "trash", "label": "Move to Trash", "icon": "trash", "keys": ["cmd", "backspace"], "danger": true}]'></sf-menu>
+</div>
+<div class="room"></div>

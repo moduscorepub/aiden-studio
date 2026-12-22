@@ -1,0 +1,32 @@
+[package]
+name = "aiden-login"
+description = "The environment a fresh login gives programs (the login shell's PATH and XDG directories), and the user's omp found and run in it, for apps started outside a shell."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# `home`: the private home the process entered last.
+parking_lot.workspace = true
+# `console::windowless` (omp starts without a console window on Windows) and
+# `path`.
+aiden-os.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+# The login shell (`path::executable`, `path::which`), read on a thread of
+# its own until a deadline.
+[target.'cfg(unix)'.dependencies]
+flume.workspace = true
+aiden-thread.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# `env::pane`: the user's environment as the registry has it now.
+windows-sys = { workspace = true, features = ["Win32_System_Environment"] }
+
+[lints]
+workspace = true

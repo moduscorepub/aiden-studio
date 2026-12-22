@@ -1,0 +1,5 @@
+# A selected labelled box: handles and the style panel.
+seed demo
+select 1
+wait 400
+shot selection

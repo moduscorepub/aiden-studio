@@ -1,0 +1,16 @@
+/* Tab lists (`.kit-tabs`): the retained `Tabs` component sheet. The strip skin
+   stays in chrome-controls.css for every caller of the classes; this host
+   exports the tab button, its `label` container (with `Tab::label_slot`), the
+   decorative icon, the badge and the close button. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(badge) {
+	flex: none;
+}
+
+:host::part(close) {
+	flex: none;
+}

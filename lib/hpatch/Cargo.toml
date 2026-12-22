@@ -1,0 +1,16 @@
+[package]
+name = "aiden-hpatch"
+description = "Pure-Rust generation and streaming application of HDiffPatch single-stream binary patches (zstd or uncompressed)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+ruzstd = { workspace = true, features = ["hash"] }
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+CONTAINER ID   IMAGE                               COMMAND                  CREATED          STATUS                        PORTS                                                    NAMES
+9f2c1e7a4b3d   nginx:1.27                          "/docker-entrypoint.…"   2 hours ago      Up 2 hours (healthy)          0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                  web-1
+4a8d2b6c9e10   postgres:16                         "docker-entrypoint.s…"   2 hours ago      Up 2 hours (unhealthy)        5432/tcp                                                 db-1
+c3e5f7a9b1d2   redis:7-alpine                      "docker-entrypoint.s…"   3 hours ago      Restarting (1) 5 seconds ago                                                           cache-1
+348e8e895894   mysql:8.4                           "docker-entrypoint.s…"   7 days ago       Exited (255) 4 days ago       0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp, 33060/tcp   shop-mysql-1
+f73148a475b2   clickhouse/clickhouse-server:24.8   "/entrypoint.sh"         12 days ago      Exited (0) 11 days ago                                                                 shop-clickhouse-1

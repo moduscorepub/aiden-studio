@@ -1,0 +1,18 @@
+<meta name="width" content="460">
+<style global>
+.sf-block[data-role='lens.plugin.build.make'][data-state='running']::before {
+	background: var(--accent);
+}
+.sf-block[data-role='lens.plugin.build.make'].failed .sf-block-body {
+	background: var(--bad-tint);
+	border-radius: 6px;
+}
+</style>
+<sf-block lens="plugin.build.make" cmd="make test" state="running">
+<sf-ansi>cc -c parse.c
+cc -c eval.c</sf-ansi>
+</sf-block>
+<sf-block lens="plugin.build.make" cmd="make test" state="done" :exit="2" :took="4200">
+<sf-ansi>eval.c:41: error: 'env' undeclared
+make: [eval.o] Error 1</sf-ansi>
+</sf-block>

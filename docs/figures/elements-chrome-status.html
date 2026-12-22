@@ -1,0 +1,15 @@
+<meta name="width" content="520">
+<sf-dock gap="xs">
+<sf-status id="dock.bar">
+<sf-seg id="dock.bar.branch" icon="branch" text="main" :priority="3"></sf-seg>
+<sf-seg id="dock.bar.path" :spans='[{"t":"~/work/aiden/crates/surface","s":"path"}]' :min='{"w":"12ch"}' :priority="5"></sf-seg>
+<sf-seg id="dock.bar.errors" side="right" icon="warn" tone="error" text="2" :priority="4" :actions='{"click":"show-errors"}'></sf-seg>
+<sf-seg id="dock.bar.clock" side="right" text="14:32" :priority="1"></sf-seg>
+</sf-status>
+<sf-status id="dock.narrow" :max='{"w":0.45}'>
+<sf-seg id="dock.narrow.branch" icon="branch" text="main" :priority="3"></sf-seg>
+<sf-seg id="dock.narrow.path" :spans='[{"t":"~/work/aiden/crates/surface","s":"path"}]' :min='{"w":"12ch"}' :priority="5"></sf-seg>
+<sf-seg id="dock.narrow.errors" side="right" icon="warn" tone="error" text="2" :priority="4" :actions='{"click":"show-errors"}'></sf-seg>
+<sf-seg id="dock.narrow.clock" side="right" text="14:32" :priority="1"></sf-seg>
+</sf-status>
+</sf-dock>

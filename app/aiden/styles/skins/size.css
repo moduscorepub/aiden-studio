@@ -1,0 +1,59 @@
+/* The Grid size widget in the bar (view/widgets/skins/size.rs), over
+   widgets.css: `.wg[data-widget='size']`, classes `.wg-size-*`.
+
+   svg.wg-size-map        the tab's pictogram (map): its panes as
+                          rect.wg-size-pane, the focused one `.focus` in
+                          outline; `.split` when the tab has several (the
+                          focused one then in the accent)
+   .wg-size-pair          columns × rows: .wg-size-n numbers, .wg-size-x
+   .wg-size-n             a number; `.short` under the classic 80 × 24
+   .wg-size-u             a unit (cols, px) */
+
+.wg[data-widget='size'] {
+	gap: 5px;
+
+	.wg-size-map {
+		flex: none;
+		width: 16px;
+		height: 12px;
+		overflow: visible;
+		color: var(--t3);
+	}
+	.wg-size-pane {
+		fill: currentColor;
+		fill-opacity: 0.32;
+		stroke: none;
+		transition: fill-opacity 0.2s var(--ease);
+		&.focus {
+			fill-opacity: 0.12;
+			stroke: currentColor;
+			stroke-width: 1.2;
+		}
+	}
+	.wg-size-map.split .wg-size-pane.focus {
+		fill: var(--accent);
+		fill-opacity: 0.2;
+		stroke: var(--accent);
+	}
+
+	.wg-size-pair {
+		display: inline-flex;
+		align-items: baseline;
+	}
+	.wg-size-n {
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+		transition: color 0.2s var(--ease);
+		&.short {
+			color: var(--warn-ink);
+		}
+	}
+	.wg-size-x {
+		margin: 0 1px;
+		color: var(--t4);
+	}
+	.wg-size-u {
+		margin-left: -2px;
+		color: var(--t4);
+	}
+}

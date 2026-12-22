@@ -1,0 +1,9 @@
+<meta name="width" content="560">
+<sf-col gap="lg">
+<sf-pager id="main.range" :page="2" :total="312" :size="12" label="rows"></sf-pager>
+<sf-pager id="main.pages" variant="pages" :page="3" :total="312" :size="12"></sf-pager>
+<sf-col gap="none">
+<sf-table :cols='[{"id": "name", "head": "Deployment", "grow": 1}, {"id": "env", "head": "Env"}, {"id": "age", "head": "Age", "align": "end"}]' :rows='[{"id": "a", "cells": {"name": "api-7f3c", "env": "prod", "age": "2m"}}, {"id": "b", "cells": {"name": "worker-91ad", "env": "prod", "age": "14m"}}, {"id": "c", "cells": {"name": "web-0b2e", "env": "staging", "age": "1h"}}]'></sf-table>
+<sf-pager id="main.more" variant="more" :page="1" :total="312" :size="50"></sf-pager>
+</sf-col>
+</sf-col>

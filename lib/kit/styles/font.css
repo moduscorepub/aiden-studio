@@ -1,0 +1,8 @@
+/* The retained `FontField` (`RetainedComponent::SHEET`, `data-component="font"`).
+   The field skin stays in controls.css for every caller of `.font`; this host
+   exposes the chevron and the popover's specimen as `::part()` points an app
+   can restyle without reaching into the subtree. */
+
+:host::part(toggle) {
+	flex: none;
+}

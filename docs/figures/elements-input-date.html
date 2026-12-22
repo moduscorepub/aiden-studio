@@ -1,0 +1,14 @@
+<meta name="width" content="560">
+<meta name="font" content="sans">
+<style>.room { height: 262px }</style>
+<sf-row gap="lg" align="start">
+<sf-col gap="md">
+<sf-date id="due" value="2026-10-30" today="2026-10-30"></sf-date>
+<sf-date id="start" today="2026-10-30" placeholder="Start date"></sf-date>
+<sf-date id="sprint" range :value='["2026-10-19","2026-10-30"]' today="2026-10-30"></sf-date>
+</sf-col>
+<sf-col>
+<sf-date id="ship" value="2026-10-30" today="2026-10-30" open :marks='["2026-10-21"]'></sf-date>
+<div class="room"></div>
+</sf-col>
+</sf-row>

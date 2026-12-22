@@ -1,0 +1,17 @@
+Filesystem            Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1       1.8Ti    13Gi   476Gi     3%    484k  4.3G    0%   /
+devfs                370Ki   370Ki     0Bi   100%    1.3k     0  100%   /dev
+/dev/disk3s6         1.8Ti    24Ki   476Gi     1%       0  5.0G    0%   /System/Volumes/VM
+/dev/disk3s2         1.8Ti    10Gi   476Gi     3%    1.0k  5.0G    0%   /System/Volumes/Preboot
+/dev/disk3s4         1.8Ti    80Mi   476Gi     1%     111  5.0G    0%   /System/Volumes/Update
+/dev/disk1s2         500Mi   6.0Mi   481Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1         500Mi   5.8Mi   481Mi     2%      31  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3         500Mi   2.3Mi   481Mi     1%      61  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5         1.8Ti   801Gi   476Gi    63%    9.7M  5.0G    0%   /System/Volumes/Data
+/dev/disk3s8         1.8Ti   554Gi   476Gi    54%    5.2M  5.0G    0%   /work
+/dev/disk3s9         1.8Ti    68Ki   476Gi     1%      10  5.0G    0%   /srv
+map auto_home          0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk3s7         1.8Ti   1.9Gi   476Gi     1%     60k  5.0G    0%   /lab
+/dev/disk3s3         1.8Ti   1.4Gi   476Gi     1%      65  5.0G    0%   /Volumes/Recovery
+/dev/disk5s1          17Gi    16Gi   438Mi    98%    608k  4.5M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23D8133
+OrbStack:/OrbStack   511Gi    58Gi   453Gi    12%       0     0     -   /Users/alice/OrbStack

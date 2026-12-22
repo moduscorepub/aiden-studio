@@ -1,0 +1,9 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<sf-col id="main.jobs">
+<sf-row id="main.jobs.bar" justify="between" align="center">
+<sf-text :spans='[{"t": "2 of 14 jobs", "s": "muted"}]'></sf-text>
+<sf-tabs id="main.jobs.bar.filter" variant="segmented" active="failed" :items='[{"id": "all", "label": "All"}, {"id": "failed", "label": "Failed"}, {"id": "running", "label": "Running"}]'></sf-tabs>
+</sf-row>
+<sf-table :cols='[{"id": "job", "head": "Job", "grow": 1, "priority": 9}, {"id": "took", "head": "Took", "align": "end", "mono": true, "priority": 8}]' :rows='[{"id": "lint", "cells": {"job": {"text": "lint", "dot": "error"}, "took": "41s"}}, {"id": "e2e", "cells": {"job": {"text": "e2e (macos)", "dot": "error"}, "took": "6m 12s"}}]'></sf-table>
+</sf-col>

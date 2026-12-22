@@ -1,0 +1,26 @@
+<main width="236" height="180">
+<style>
+html{font-size:20px}
+body{margin:0;background:#fff}
+main{margin:8px;font:24px/29px Geist;color:#19233b}
+.units{display:flex;flex-direction:column;gap:3px}
+.units div{height:5px;background:#316de2}
+#rem{width:3rem}
+#cap{width:4cap}
+#ch{width:7ch}
+#em{width:3em}
+#mixed{width:calc(10vw + 2rem - 1ch)}
+.axes span{display:inline-block}
+#light{font-weight:700;font-variation-settings:"wght" 200}
+#heavy{font-weight:200;font-variation-settings:"wght" 800}
+.gradient{width:220px;height:20px;margin-top:3px;background-image:linear-gradient(90deg in srgb, rgb(255 0 0), rgb(0 0 255 / 12.5%) calc(100% + .5px))}
+</style>
+<div class="units">
+  <div id="rem" data-measure=""></div><div id="cap" data-measure=""></div>
+  <div id="ch" data-measure=""></div><div id="em" data-measure=""></div>
+  <div id="mixed" data-measure=""></div>
+</div>
+<div class="axes"><span id="light" data-measure="">VARIABLE 017</span></div>
+<div class="axes"><span id="heavy" data-measure="">VARIABLE 017</span></div>
+<div class="gradient" id="css-alpha" data-measure=""></div>
+</main>

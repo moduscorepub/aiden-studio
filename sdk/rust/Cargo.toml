@@ -1,0 +1,30 @@
+[package]
+name = "aiden-sdk"
+description = "Talk to Aiden over the Aiden Surface Protocol: typed node builders, diffing with derived ids, flow control, event routing, print/ask helpers and a plain-text fallback."
+# Aiden's release version (tools/build/release.sh), not the workspace's.
+version = "1.0.2"
+edition.workspace = true
+publish = true
+authors.workspace = true
+license = "MIT"
+repository = "https://github.rbc.com/aiden/aiden-studio"
+
+[lib]
+name = "aiden_sdk"
+
+[dependencies]
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[lints]
+workspace = true

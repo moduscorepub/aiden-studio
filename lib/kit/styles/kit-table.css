@@ -1,0 +1,19 @@
+/* Tables (`.table-*`): the retained `Table` component sheet. The skin stays in
+   table.css for every caller of the classes; this host exports its header,
+   body and columns as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(head) {
+	flex: none;
+}
+
+:host::part(body) {
+	position: relative;
+}
+
+:host::part(column) {
+	min-width: 0;
+}

@@ -1,0 +1,191 @@
+/* suggestions (kinds/suggestions.rs): suggested prompts, one click each.
+   chips: wrapping pills; rows: full-width rows with keycaps; cards: a 2-column grid. */
+@scope (.sf-region, .sf-suggestions) {
+	.sf-suggestions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		min-width: 0;
+
+		.sf-sug {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			min-width: 0;
+			color: var(--t1);
+			cursor: pointer;
+			user-select: none;
+			animation: sf-sug-in 260ms var(--out) both;
+			animation-delay: calc(var(--i, 0) * 40ms);
+			transition:
+				background-color 120ms var(--ease),
+				border-color 120ms var(--ease),
+				box-shadow 160ms var(--ease),
+				transform 160ms var(--ease);
+		}
+		.sf-sug-ic {
+			display: inline-grid;
+			place-items: center;
+			flex: none;
+			width: 14px;
+			height: 14px;
+			color: var(--accent-ink);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.sf-sug-body {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			flex: 1 1 auto;
+		}
+		.sf-sug-text {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.sf-sug-detail {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			color: var(--t3);
+			font-size: 0.92em;
+		}
+
+		/* A: chips: flat, a step deeper under the pointer */
+		&[data-variant='chips'] .sf-sug {
+			height: 28px;
+			max-width: 100%;
+			padding: 0 12px 0 10px;
+			border-radius: var(--ctl-r);
+			background: var(--fill-2);
+			&:hover {
+				background: var(--fill-3);
+			}
+			&:active {
+				background: var(--fill-4);
+				transform: scale(0.98);
+			}
+		}
+
+		/* B: rows */
+		&[data-variant='rows'] {
+			flex-direction: column;
+			flex-wrap: nowrap;
+			gap: 1px;
+			.sf-sug {
+				min-height: 30px;
+				padding: 4px 6px 4px 8px;
+				border-radius: var(--ctl-r);
+				.sf-sug-ic {
+					color: var(--t3);
+					transition:
+						color 120ms var(--ease),
+						transform 160ms var(--ease);
+				}
+				.sf-sug-body {
+					flex-direction: row;
+					align-items: baseline;
+					gap: 8px;
+				}
+				.sf-sug-text {
+					flex: 0 1 auto;
+				}
+				.sf-sug-detail {
+					flex: 0 10000 auto;
+				}
+				&:hover {
+					background: var(--fill-2);
+					.sf-sug-ic {
+						color: var(--accent-ink);
+						transform: translateX(2px);
+					}
+					.kbd {
+						color: var(--t1);
+						border-color: var(--l3);
+					}
+				}
+				&:active {
+					background: var(--fill-3);
+				}
+			}
+		}
+		.sf-sug-keys {
+			display: inline-flex;
+			gap: 3px;
+			flex: none;
+			margin-left: auto;
+			.kbd {
+				display: inline-grid;
+				place-items: center;
+				box-sizing: border-box;
+				height: 18px;
+				min-width: 18px;
+				padding: 0 4px;
+				border-radius: 5px;
+				border: 1px solid var(--l2);
+				border-bottom-width: 1.5px;
+				background: var(--fill-2);
+				color: var(--t2);
+				font: 500 11px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+				transition:
+					color 120ms var(--ease),
+					border-color 120ms var(--ease);
+			}
+		}
+
+		/* C: cards */
+		&[data-variant='cards'] {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8px;
+			.sf-sug {
+				align-items: flex-start;
+				gap: 8px;
+				padding: 9px 12px 10px;
+				border-radius: var(--r-card);
+				background: var(--bg-4);
+				border: 1px solid var(--l2);
+				box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+				.sf-sug-ic {
+					margin-top: 2px;
+				}
+				.sf-sug-body {
+					gap: 2px;
+				}
+				.sf-sug-text,
+				.sf-sug-detail {
+					display: -webkit-box;
+					-webkit-box-orient: vertical;
+					-webkit-line-clamp: 2;
+					white-space: normal;
+				}
+				.sf-sug-text {
+					font-weight: 500;
+				}
+				&:hover {
+					border-color: var(--accent-ring);
+					box-shadow: var(--lift-shadow);
+					transform: translateY(-1px);
+				}
+				&:active {
+					transform: translateY(0) scale(0.99);
+					box-shadow: none;
+				}
+			}
+		}
+	}
+}
+
+@keyframes sf-sug-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+	}
+}

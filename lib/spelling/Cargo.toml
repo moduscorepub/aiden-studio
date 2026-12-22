@@ -1,0 +1,27 @@
+[package]
+name = "aiden-spelling"
+description = "Spell checking of Aiden documents' text fields as a `aiden-window` extension: the platform checker on a worker thread in a window, a deterministic dictionary headless, and the Electron-style text-field context menu."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+serde_json.workspace = true
+aiden-i18n.workspace = true
+aiden-platform = { workspace = true, features = ["spelling"] }
+aiden-thread.workspace = true
+aiden-ui.workspace = true
+aiden-window.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+aiden-harness.workspace = true
+
+[lints]
+workspace = true

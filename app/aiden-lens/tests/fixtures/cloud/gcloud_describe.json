@@ -1,0 +1,7 @@
+{
+  "name": "projects/acme-prod",
+  "projectId": "acme-prod",
+  "projectNumber": "123456789012",
+  "lifecycleState": "ACTIVE",
+  "labels": {"env": "prod"}
+}

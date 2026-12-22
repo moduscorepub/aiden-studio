@@ -1,0 +1,5 @@
+git is /opt/homebrew/bin/git
+git is /opt/homebrew/bin/git
+git is /usr/bin/git
+git is /opt/homebrew/bin/git
+ls is /bin/ls

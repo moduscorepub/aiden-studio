@@ -1,0 +1,20 @@
+<meta name="width" content="760">
+<meta name="font" content="sans">
+<sf-rule label="Loading"></sf-rule>
+<sf-shimmer>Fetching services…</sf-shimmer>
+<sf-rule label="Empty"></sf-rule>
+<sf-col id="main.empty">
+<sf-row justify="between" align="center">
+<sf-text :spans='[{"t": "Degraded, down or waiting", "s": "muted"}]'></sf-text>
+<sf-tabs variant="segmented" active="attention" :items='[{"id": "all", "label": "All"}, {"id": "attention", "label": "Needs attention"}]'></sf-tabs>
+</sf-row>
+<sf-table empty="No service needs attention" :cols='[{"id": "name", "head": "Service", "grow": 1, "truncate": "middle", "priority": 9}, {"id": "state", "head": "State", "priority": 6}, {"id": "version", "head": "Version", "mono": true, "priority": 2}, {"id": "p95", "head": "p95", "align": "end", "mono": true, "priority": 8}, {"id": "err", "head": "Errors", "align": "end", "mono": true, "priority": 7}, {"id": "trend", "head": "Latency", "priority": 3}]' :rows='[]'></sf-table>
+</sf-col>
+<sf-rule label="Error"></sf-rule>
+<sf-card id="main.error" icon="server" head="Couldn't fetch services" tone="error" end="main.error.end">
+<sf-button id="main.error.end" icon="repeat" :keys='["r"]' :actions='{"click":"refresh"}'>Retry</sf-button>
+<sf-code>
+error: GET /api/services: 503 Service Unavailable
+  upstream connect error before headers
+</sf-code>
+</sf-card>

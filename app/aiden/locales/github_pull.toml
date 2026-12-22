@@ -1,0 +1,577 @@
+# GitHub blocks: pull request and issue pages.
+
+[github_pull.commented]
+en = "commented"
+fr = "a commenté"
+
+[github_pull.compose.approve]
+en = "Approve"
+fr = "Approuver"
+
+[github_pull.compose.close_completed]
+en = "Close as completed"
+fr = "Fermer comme terminée"
+
+[github_pull.compose.close_issue]
+en = "Close issue"
+fr = "Fermer l'issue"
+
+[github_pull.compose.close_not_planned]
+en = "Close as not planned"
+fr = "Fermer comme non planifiée"
+
+[github_pull.compose.close_options]
+en = "Close options"
+fr = "Options de fermeture"
+
+[github_pull.compose.close_pull]
+en = "Close pull request"
+fr = "Fermer la pull request"
+
+[github_pull.compose.close_with_comment]
+en = "Close with comment"
+fr = "Fermer avec un commentaire"
+
+[github_pull.compose.comment]
+en = "Comment"
+fr = "Commentaire"
+
+[github_pull.compose.label]
+en = "Comment"
+fr = "Commentaire"
+
+[github_pull.compose.placeholder]
+en = "Leave a comment"
+fr = "Laisser un commentaire"
+
+[github_pull.compose.reopen_issue]
+en = "Reopen issue"
+fr = "Rouvrir l'issue"
+
+[github_pull.compose.reopen_pull]
+en = "Reopen pull request"
+fr = "Rouvrir la pull request"
+
+[github_pull.compose.request_changes]
+en = "Request changes"
+fr = "Demander des modifications"
+
+[github_pull.compose.request_changes_needs_text]
+en = "Say what needs to change first"
+fr = "Indiquez d'abord ce qui doit changer"
+
+[github_pull.edited]
+en = "edited"
+fr = "modifié"
+
+[github_pull.ev.added]
+en = "added"
+fr = "ajouté"
+
+[github_pull.ev.added_commits]
+en = "{count, plural, one {added {count} commit} other {added {count} commits}}"
+fr = "{count, plural, one {a ajouté {count} commit} many {a ajouté {count} commits} other {a ajouté {count} commits}}"
+
+[github_pull.ev.and_removed]
+en = "and removed"
+fr = "et retiré"
+
+[github_pull.ev.assigned]
+en = "assigned"
+fr = "a assigné"
+
+[github_pull.ev.auto_merge_off]
+en = "disabled auto-merge"
+fr = "a désactivé la fusion automatique"
+
+[github_pull.ev.auto_merge_on]
+en = "enabled auto-merge"
+fr = "a activé la fusion automatique"
+
+[github_pull.ev.base_changed]
+en = "changed the base branch"
+fr = "a changé la branche de base"
+
+[github_pull.ev.branch_to]
+en = "branch to"
+fr = "vers"
+
+[github_pull.ev.closed]
+en = "closed this"
+fr = "a fermé ceci"
+
+[github_pull.ev.closed_completed]
+en = "closed this as completed"
+fr = "a fermé ceci comme terminé"
+
+[github_pull.ev.closed_not_planned]
+en = "closed this as not planned"
+fr = "a fermé ceci comme non planifié"
+
+[github_pull.ev.connected]
+en = "linked a pull request that will close this"
+fr = "a lié une pull request qui fermera ceci"
+
+[github_pull.ev.deleted_branch]
+en = "deleted the branch"
+fr = "a supprimé la branche"
+
+[github_pull.ev.demilestoned]
+en = "removed this from the milestone"
+fr = "a retiré ceci du jalon"
+
+[github_pull.ev.disconnected]
+en = "removed a linked pull request"
+fr = "a retiré une pull request liée"
+
+[github_pull.ev.dismissed_review]
+en = "dismissed a review"
+fr = "a rejeté une relecture"
+
+[github_pull.ev.drafted]
+en = "marked this pull request as draft"
+fr = "a marqué cette pull request comme brouillon"
+
+[github_pull.ev.duplicate]
+en = "marked this as a duplicate"
+fr = "a marqué ceci comme doublon"
+
+[github_pull.ev.force_pushed]
+en = "force-pushed the"
+fr = "a forcé le push de la branche"
+
+[github_pull.ev.into]
+en = "into"
+fr = "dans"
+
+[github_pull.ev.locked]
+en = "locked the conversation"
+fr = "a verrouillé la conversation"
+
+[github_pull.ev.locked_as]
+en = "locked the conversation as {reason}"
+fr = "a verrouillé la conversation : {reason}"
+
+[github_pull.ev.mentioned_in]
+en = "mentioned this in"
+fr = "a mentionné ceci dans"
+
+[github_pull.ev.merged]
+en = "merged commit"
+fr = "a fusionné le commit"
+
+[github_pull.ev.milestoned]
+en = "added this to the milestone"
+fr = "a ajouté ceci au jalon"
+
+[github_pull.ev.pinned]
+en = "pinned this"
+fr = "a épinglé ceci"
+
+[github_pull.ev.ready]
+en = "marked this pull request as ready for review"
+fr = "a marqué cette pull request comme prête pour la revue"
+
+[github_pull.ev.referenced]
+en = "added a commit that referenced this"
+fr = "a ajouté un commit qui référence ceci"
+
+[github_pull.ev.removed]
+en = "removed"
+fr = "supprimé"
+
+[github_pull.ev.removed_review_request]
+en = "removed the review request for"
+fr = "a retiré la demande de revue pour"
+
+[github_pull.ev.renamed]
+en = "changed the title"
+fr = "a modifié le titre"
+
+[github_pull.ev.reopened]
+en = "reopened this"
+fr = "a rouvert ceci"
+
+[github_pull.ev.requested_review]
+en = "requested a review from"
+fr = "a demandé une revue à"
+
+[github_pull.ev.restored_branch]
+en = "restored the branch"
+fr = "a restauré la branche"
+
+[github_pull.ev.self_assigned]
+en = "self-assigned this"
+fr = "s'est assigné ceci"
+
+[github_pull.ev.self_unassigned]
+en = "removed their assignment"
+fr = "a retiré son assignation"
+
+[github_pull.ev.unassigned]
+en = "unassigned"
+fr = "a retiré l'assignation de"
+
+[github_pull.ev.unlocked]
+en = "unlocked the conversation"
+fr = "a déverrouillé la conversation"
+
+[github_pull.ev.unpinned]
+en = "unpinned this"
+fr = "a désépinglé ceci"
+
+[github_pull.merge.about]
+en = "Merging"
+fr = "Fusion en cours"
+
+[github_pull.merge.approved]
+en = "Changes approved"
+fr = "Modifications approuvées"
+
+[github_pull.merge.auto_on]
+en = "Auto-merge ({how}) enabled by {who}"
+fr = "Fusion automatique ({how}) activée par {who}"
+
+[github_pull.merge.behind]
+en = "This branch is out of date with the base branch"
+fr = "Cette branche est en retard sur la branche de base"
+
+[github_pull.merge.behind_sub]
+en = "Merge the latest changes from the base branch into it."
+fr = "Fusionnez-y les dernières modifications de la branche de base."
+
+[github_pull.merge.blocked]
+en = "Merging is blocked"
+fr = "La fusion est bloquée"
+
+[github_pull.merge.blocked_sub]
+en = "The base branch's rules aren't met yet."
+fr = "Les règles de la branche de base ne sont pas encore respectées."
+
+[github_pull.merge.changes_requested]
+en = "Changes requested"
+fr = "Modifications demandées"
+
+[github_pull.merge.checking]
+en = "Checking whether it can merge…"
+fr = "Vérification de la possibilité de fusionner…"
+
+[github_pull.merge.checks_failing]
+en = "{count, plural, one {{count} failing check} other {{count} failing checks}}"
+fr = "{count, plural, one {{count} vérification en échec} many {{count} vérifications en échec} other {{count} vérifications en échec}}"
+
+[github_pull.merge.checks_passed]
+en = "All checks have passed"
+fr = "Toutes les vérifications ont réussi"
+
+[github_pull.merge.checks_pending]
+en = "Some checks haven't completed yet"
+fr = "Certaines vérifications ne sont pas encore terminées"
+
+[github_pull.merge.clean]
+en = "No conflicts with the base branch"
+fr = "Aucun conflit avec la branche de base"
+
+[github_pull.merge.clean_sub]
+en = "Merging can be performed automatically."
+fr = "La fusion peut être effectuée automatiquement."
+
+[github_pull.merge.closed]
+en = "Closed {when}"
+fr = "Fermée {when}"
+
+[github_pull.merge.conflicts]
+en = "This branch has conflicts that must be resolved"
+fr = "Cette branche a des conflits à résoudre"
+
+[github_pull.merge.conflicts_sub]
+en = "Resolve them on GitHub or in a checkout, then push."
+fr = "Résolvez-les sur GitHub ou dans une copie locale, puis poussez."
+
+[github_pull.merge.delete_branch]
+en = "Delete branch after merge"
+fr = "Supprimer la branche après la fusion"
+
+[github_pull.merge.deletes_branch]
+en = "The branch is deleted after merging"
+fr = "La branche est supprimée après la fusion"
+
+[github_pull.merge.disable_auto]
+en = "Disable"
+fr = "Désactiver"
+
+[github_pull.merge.draft]
+en = "This pull request is still a draft"
+fr = "Cette pull request est toujours un brouillon"
+
+[github_pull.merge.draft_sub]
+en = "Mark it ready for review to merge it."
+fr = "Marquez-la comme prête pour la revue pour la fusionner."
+
+[github_pull.merge.enable_auto]
+en = "Enable auto-merge"
+fr = "Activer la fusion automatique"
+
+[github_pull.merge.how_merge]
+en = "merge"
+fr = "fusion"
+
+[github_pull.merge.how_rebase]
+en = "rebase"
+fr = "rebase"
+
+[github_pull.merge.how_squash]
+en = "squash"
+fr = "squash"
+
+[github_pull.merge.merge]
+en = "Create a merge commit"
+fr = "Créer un commit de fusion"
+
+[github_pull.merge.merged_by]
+en = "Merged by {who} {when}"
+fr = "Fusionnée par {who} {when}"
+
+[github_pull.merge.n_approvals]
+en = "{count, plural, one {{count} approving review} other {{count} approving reviews}}"
+fr = "{count, plural, one {{count} revue approuvée} many {{count} revues approuvées} other {{count} revues approuvées}}"
+
+[github_pull.merge.n_failing]
+en = "{count} failing"
+fr = "{count} en échec"
+
+[github_pull.merge.n_pending]
+en = "{count} pending"
+fr = "{count} en attente"
+
+[github_pull.merge.n_skipped]
+en = "{count} skipped"
+fr = "{count} ignorées"
+
+[github_pull.merge.n_successful]
+en = "{count} successful"
+fr = "{count} réussies"
+
+[github_pull.merge.no_reviews]
+en = "No reviews yet"
+fr = "Aucune revue pour le moment"
+
+[github_pull.merge.no_write]
+en = "Only people with write access can merge this pull request."
+fr = "Seules les personnes disposant d'un accès en écriture peuvent fusionner cette pull request."
+
+[github_pull.merge.options]
+en = "Merge options"
+fr = "Options de fusion"
+
+[github_pull.merge.ready]
+en = "Ready for review"
+fr = "Prête pour la revue"
+
+[github_pull.merge.rebase]
+en = "Rebase and merge"
+fr = "Rebaser et fusionner"
+
+[github_pull.merge.requested_by]
+en = "Requested by {who}"
+fr = "Demandée par {who}"
+
+[github_pull.merge.review_required]
+en = "Review required"
+fr = "Relecture requise"
+
+[github_pull.merge.review_required_sub]
+en = "At least one approving review is needed to merge."
+fr = "Au moins une revue approuvée est nécessaire pour fusionner."
+
+[github_pull.merge.squash]
+en = "Squash and merge"
+fr = "Squasher et fusionner"
+
+[github_pull.merge.unstable_sub]
+en = "Some checks failed, but merging is allowed."
+fr = "Certaines vérifications ont échoué, mais la fusion est autorisée."
+
+[github_pull.merge.waiting_on]
+en = "Waiting on {who}"
+fr = "En attente de {who}"
+
+[github_pull.meta.closed]
+en = "closed this issue {when}"
+fr = "a fermé ce ticket {when}"
+
+[github_pull.meta.comments]
+en = "{count, plural, one {{count} comment} other {{count} comments}}"
+fr = "{count, plural, one {{count} commentaire} many {{count} commentaires} other {{count} commentaires}}"
+
+[github_pull.meta.from]
+en = "from"
+fr = "depuis"
+
+[github_pull.meta.merged]
+en = "{count, plural, one {merged {count} commit into} other {merged {count} commits into}}"
+fr = "{count, plural, one {a fusionné {count} commit dans} many {a fusionné {count} de commits dans} other {a fusionné {count} commits dans}}"
+
+[github_pull.meta.opened]
+en = "opened this issue {when}"
+fr = "a ouvert ce ticket {when}"
+
+[github_pull.meta.wants_to_merge]
+en = "{count, plural, one {wants to merge {count} commit into} other {wants to merge {count} commits into}}"
+fr = "{count, plural, one {souhaite fusionner {count} commit dans} many {souhaite fusionner {count} de commits dans} other {souhaite fusionner {count} commits dans}}"
+
+[github_pull.no_description]
+en = "No description provided."
+fr = "Aucune description fournie."
+
+[github_pull.outdated]
+en = "Outdated"
+fr = "Obsolète"
+
+[github_pull.rail.about]
+en = "Details"
+fr = "Détails"
+
+[github_pull.rail.approved]
+en = "Approved"
+fr = "Approuvé"
+
+[github_pull.rail.assignees]
+en = "Assignees"
+fr = "Personnes assignées"
+
+[github_pull.rail.changes_requested]
+en = "Requested changes"
+fr = "Modifications demandées"
+
+[github_pull.rail.commented]
+en = "Commented"
+fr = "A commenté"
+
+[github_pull.rail.development]
+en = "Development"
+fr = "Développement"
+
+[github_pull.rail.dismissed]
+en = "Review dismissed"
+fr = "Revue rejetée"
+
+[github_pull.rail.due]
+en = "Due {date}"
+fr = "Échéance : {date}"
+
+[github_pull.rail.edit]
+en = "Edit {section}"
+fr = "Modifier {section}"
+
+[github_pull.rail.labels]
+en = "Labels"
+fr = "Étiquettes"
+
+[github_pull.rail.milestone]
+en = "Milestone"
+fr = "Jalon"
+
+[github_pull.rail.no_issues]
+en = "No linked issues"
+fr = "Aucun ticket lié"
+
+[github_pull.rail.no_labels]
+en = "None yet"
+fr = "Aucune pour l'instant"
+
+[github_pull.rail.no_milestone]
+en = "No milestone"
+fr = "Aucun jalon"
+
+[github_pull.rail.no_one]
+en = "No one"
+fr = "Personne"
+
+[github_pull.rail.no_projects]
+en = "None yet"
+fr = "Aucune pour l'instant"
+
+[github_pull.rail.no_pulls]
+en = "No linked pull requests"
+fr = "Aucune pull request liée"
+
+[github_pull.rail.no_reviewers]
+en = "No reviews"
+fr = "Aucune revue"
+
+[github_pull.rail.pending]
+en = "Awaiting review"
+fr = "En attente de revue"
+
+[github_pull.rail.projects]
+en = "Projects"
+fr = "Projets"
+
+[github_pull.rail.reviewers]
+en = "Reviewers"
+fr = "Relecteurs"
+
+[github_pull.role.collaborator]
+en = "Collaborator"
+fr = "Collaborateur"
+
+[github_pull.role.contributor]
+en = "Contributor"
+fr = "Contributeur"
+
+[github_pull.role.first_time_contributor]
+en = "First-time contributor"
+fr = "Premier contributeur"
+
+[github_pull.role.first_timer]
+en = "First-timer"
+fr = "Nouveau venu"
+
+[github_pull.role.member]
+en = "Member"
+fr = "Membre"
+
+[github_pull.role.owner]
+en = "Owner"
+fr = "Propriétaire"
+
+[github_pull.tab.about]
+en = "Pull request"
+fr = "Pull request"
+
+[github_pull.tab.checks]
+en = "Checks"
+fr = "Vérifications"
+
+[github_pull.tab.commits]
+en = "Commits"
+fr = "Commits"
+
+[github_pull.tab.conversation]
+en = "Conversation"
+fr = "Conversation"
+
+[github_pull.tab.files]
+en = "Files changed"
+fr = "Fichiers modifiés"
+
+[github_pull.timeline_failed]
+en = "Couldn't load the conversation"
+fr = "Impossible de charger la conversation"
+
+[github_pull.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[github_pull.verdict.approved]
+en = "approved these changes"
+fr = "a approuvé ces modifications"
+
+[github_pull.verdict.changes_requested]
+en = "requested changes"
+fr = "a demandé des modifications"
+
+[github_pull.verdict.reviewed]
+en = "reviewed"
+fr = "a relu"

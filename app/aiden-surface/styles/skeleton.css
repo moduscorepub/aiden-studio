@@ -1,0 +1,233 @@
+/* ---------- skeleton: the shape of content still loading ----------
+   One ink for every variant: the `shimmer` kind's colors (--sh-lo / --sh-mid / --sh-hi, else
+   --t3 / --t2 / --t1) as faint tints, the tone's color under [data-tone]. Shapes (`i.sk-b`) take
+   their widths from the kit placeholder, seeded by the node id.
+   - shimmer (default): soft blocks under one band crossing the whole skeleton on the shimmer kind's
+     clock (2 s). Each shape paints its slice of it: its ::after is the run
+     (--sk-run: the skeleton's width plus a band, set by the kind's fit) laid back by the shape's
+     offset (--sk-x) and a band (--sk-band), carrying the band at its start, and translates by its
+     own width. Unmeasured, each shape sweeps alone (the fallbacks).
+   - pulse: the same blocks breathing, 2 s.
+   - wire: dashed hairline outlines, no fill, no motion.
+   Still (.sf-paused): the blocks without the band or the pulse. */
+@scope (.sf-region, .sf-skeleton) {
+	.sf-skeleton {
+		--sk-fill: rgb(from var(--sh-lo, var(--t3)) r g b / 20%);
+		--sk-mid: rgb(from var(--sh-mid, var(--t2)) r g b / 10%);
+		--sk-hi: rgb(from var(--sh-hi, var(--t1)) r g b / 14%);
+		--sk-wire: rgb(from var(--sh-lo, var(--t3)) r g b / 60%);
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+
+		&[data-tone] {
+			--sh-lo: var(--tc);
+			--sh-mid: var(--tc);
+			--sh-hi: var(--tc);
+		}
+
+		& > .sk-in {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+			min-width: 0;
+			min-height: 0;
+		}
+
+		& .sk-b {
+			display: block;
+			flex: none;
+			box-sizing: border-box;
+			height: 9px;
+			border-radius: 999px;
+			background: var(--sk-fill);
+		}
+
+		/* one text line per line: the skeleton is as tall as the text it stands for */
+		& .sk-line {
+			display: flex;
+			align-items: center;
+			min-width: 0;
+			height: var(--sf-lh, 18px);
+		}
+
+		/* avatar: a 32px disc beside a name and a meta line */
+		&[data-shape='avatar'] > .sk-in {
+			flex-direction: row;
+			align-items: center;
+			gap: 12px;
+		}
+		& .sk-av {
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+		}
+		& .sk-col {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+			min-width: 0;
+
+			& > .sk-line {
+				height: 16px;
+			}
+		}
+		& .sk-name {
+			height: 10px;
+			max-width: 260px;
+		}
+		& .sk-meta {
+			height: 8px;
+			max-width: 170px;
+		}
+
+		/* rows: a table's rhythm, hairlines between */
+		& .sk-row {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			min-width: 0;
+			height: 28px;
+			padding: 0 4px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+
+			&:last-child {
+				box-shadow: none;
+			}
+		}
+		& .sk-dot {
+			width: 8px;
+			height: 8px;
+		}
+		& .sk-bar {
+			width: auto;
+			max-width: 420px;
+		}
+		& .sk-end {
+			margin-left: auto;
+			height: 8px;
+		}
+
+		/* card: stat tiles, a label over a value and a sub line */
+		&[data-shape='card'] > .sk-in {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		& .sk-tile {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 0;
+			gap: 9px;
+			min-width: 120px;
+			max-width: 280px;
+			padding: 11px 13px;
+			border: 1px solid var(--l2);
+			border-radius: var(--r-card);
+		}
+		& .sk-lbl,
+		& .sk-sub {
+			height: 7px;
+		}
+		& .sk-val {
+			height: 16px;
+			border-radius: var(--r-chip);
+		}
+
+		/* block: one rect, 72px tall unless min/max size the node */
+		& .sk-blk {
+			flex: 1 1 72px;
+			min-height: 0;
+			height: auto;
+			border-radius: var(--r-card);
+		}
+
+		/* B · shimmer */
+		&[data-variant='shimmer'] .sk-b {
+			position: relative;
+			overflow: hidden;
+
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: calc(-1 * var(--sk-x, 0px) - var(--sk-band, 100%));
+				width: var(--sk-run, 200%);
+				background-image: linear-gradient(
+					90deg,
+					transparent 0%,
+					color-mix(in srgb, var(--sk-mid) 29%, transparent) 12.5%,
+					var(--sk-mid) 25%,
+					color-mix(in srgb, var(--sk-hi) 71%, var(--sk-mid)) 37.5%,
+					var(--sk-hi) 50%,
+					color-mix(in srgb, var(--sk-hi) 71%, var(--sk-mid)) 62.5%,
+					var(--sk-mid) 75%,
+					color-mix(in srgb, var(--sk-mid) 29%, transparent) 87.5%,
+					transparent 100%
+				);
+				background-size: var(--sk-band, 50%) 100%;
+				background-repeat: no-repeat;
+				animation: sk-sweep 2s linear infinite;
+			}
+		}
+
+		/* A · pulse */
+		&[data-variant='pulse'] {
+			--sk-fill: rgb(from var(--sh-mid, var(--t2)) r g b / 18%);
+
+			& > .sk-in {
+				animation: sk-pulse 2s ease-in-out infinite;
+			}
+		}
+
+		/* C · wire */
+		&[data-variant='wire'] {
+			& .sk-b {
+				border: 1px dashed var(--sk-wire);
+				background: none;
+			}
+			/* a dot is too small for dashes: a solid hairline ring */
+			& .sk-dot {
+				border-style: solid;
+			}
+			& .sk-tile {
+				border: 1px dashed var(--sk-wire);
+			}
+			& .sk-row {
+				box-shadow: none;
+			}
+		}
+	}
+}
+@keyframes sk-sweep {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes sk-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* Still while hidden or hibernated. */
+@scope (.sf-region, .sf-skeleton) {
+	:is(.sf-paused, .sf-hibernated) .sf-skeleton {
+		& .sk-b::after {
+			display: none;
+			animation: none;
+		}
+		& > .sk-in {
+			animation: none;
+		}
+	}
+}

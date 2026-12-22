@@ -1,0 +1,10 @@
+  0B	Cargo.toml
+4.0K	README.md
+300K	big.bin
+  0B	docs
+4.0K	my notes.txt
+4.0K	package.json
+  0B	photo.png
+  0B	readme-link
+4.0K	run.sh
+8.0K	src

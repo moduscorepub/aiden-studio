@@ -1,0 +1,33 @@
+[package]
+name = "aiden-archive"
+description = "UI-free archive and compression container reader: ZIP (including ZIP64) and gzip with zip-bomb resource limits, pure Rust and wasm32-clean."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aes.workspace = true
+bzip2-rs.workspace = true
+cab.workspace = true
+ctr.workspace = true
+hmac.workspace = true
+lzma-rust2.workspace = true
+miniz_oxide.workspace = true
+ruzstd.workspace = true
+sevenz-rust2.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+aiden-i18n.workspace = true
+aiden-xml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tar.workspace = true
+
+[lints]
+workspace = true

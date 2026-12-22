@@ -1,0 +1,16 @@
+/* trees (Tree, TreePane): the retained components' sheet. The .tree/.tree-row
+   skin stays in tree.css for every caller of the classes; this host exports a
+   row, its disclosure, icon, label, meta and badge, its child group, and the
+   pane's filter, body and foot as ::part() points. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(toggle) {
+	flex: none;
+}
+
+:host::part(badge) {
+	flex: none;
+}

@@ -1,0 +1,81 @@
+/* syntax highlighting: the .tk-* classes of highlight::Token */
+/* the nineteen categories on the Aiden lane hues, deepened for light pages and lifted for dark ones; painters read --tk-* through computed style */
+/* the newer eight fill the hue gaps between the first (OKLCH, same lightness band): constants gold, macros magenta, tags coral, links sky, headings violet; fields a muted slate, doc comments a teal-gray, escapes a deeper (light) or paler (dark) string green */
+:root {
+	--tk-comment: var(--t3);
+	--tk-doc: light-dark(#35726b, #7bb9b0);
+	--tk-keyword: light-dark(#8a3fd6, #c29bff);
+	--tk-function: light-dark(#2448c4, #8fb6ff);
+	--tk-macro: light-dark(#a52a9a, #f08ade);
+	--tk-variable: var(--t1);
+	--tk-property: light-dark(#325a86, #a8d1ee);
+	--tk-string: light-dark(#1d7f52, #5fd39c);
+	--tk-escape: light-dark(#055c3e, #a0f8c5);
+	--tk-number: light-dark(#b25e00, #f5b54a);
+	--tk-constant: light-dark(#737007, #e0da69);
+	--tk-type: light-dark(#0b7894, #4fd2ee);
+	--tk-tag: light-dark(#b63b32, #f8907f);
+	--tk-heading: light-dark(#6744c5, #b6a5fd);
+	--tk-link: light-dark(#0070a6, #6fc1f6);
+	--tk-operator: light-dark(#c2335f, #ff8db2);
+	--tk-punct: var(--t2);
+	--tk-inserted: var(--ok);
+	--tk-deleted: var(--bad);
+}
+.tk-comment {
+	color: var(--tk-comment);
+}
+.tk-doc {
+	color: var(--tk-doc, var(--tk-comment));
+}
+.tk-macro {
+	color: var(--tk-macro, var(--tk-function));
+}
+.tk-property {
+	color: var(--tk-property, var(--tk-variable));
+}
+.tk-escape {
+	color: var(--tk-escape, var(--tk-string));
+}
+.tk-constant {
+	color: var(--tk-constant, var(--tk-number));
+}
+.tk-tag {
+	color: var(--tk-tag, var(--tk-keyword));
+}
+.tk-heading {
+	color: var(--tk-heading, var(--tk-keyword));
+}
+.tk-link {
+	color: var(--tk-link, var(--tk-function));
+}
+.tk-keyword {
+	color: var(--tk-keyword);
+}
+.tk-function {
+	color: var(--tk-function);
+}
+.tk-variable {
+	color: var(--tk-variable);
+}
+.tk-string {
+	color: var(--tk-string);
+}
+.tk-number {
+	color: var(--tk-number);
+}
+.tk-type {
+	color: var(--tk-type);
+}
+.tk-operator {
+	color: var(--tk-operator);
+}
+.tk-punct {
+	color: var(--tk-punct);
+}
+.tk-inserted {
+	color: var(--tk-inserted);
+}
+.tk-deleted {
+	color: var(--tk-deleted);
+}

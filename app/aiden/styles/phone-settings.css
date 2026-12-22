@@ -1,0 +1,11 @@
+/* Settings on the phone (html.tn-phone; view/prefs/phone.rs): what Aiden adds to the kit's stacked
+   sheet. The edge pull moves the page with the finger (no transition while it does); let go short of
+   halfway, it springs home. */
+
+@layer defaults;
+
+@scope (html.tn-phone) {
+	:scope .pf.sheet.stack .pf-scroll.tn-pf-home {
+		transition: transform 0.5s spring(0.5s, 0);
+	}
+}

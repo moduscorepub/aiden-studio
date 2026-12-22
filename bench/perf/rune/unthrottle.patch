@@ -1,0 +1,342 @@
+diff -r pristine/rune-gpu/src/metal/queue.rs edit/rune-gpu/src/metal/queue.rs
+--- a/rune-gpu/src/metal/queue.rs
++++ b/rune-gpu/src/metal/queue.rs
+@@ -154,6 +154,11 @@
+     }
+ 
+     pub(super) fn present_direct(&self, output: &MetalOutput) {
++        #[cfg(target_os = "macos")]
++        if let Some(unpaced) = &output.unpaced {
++            self.present_unpaced(output, unpaced);
++            return;
++        }
+         let Some(drawable) = &output.drawable else { return };
+         let mtl_drawable: &MTLDrawable = drawable;
+         let is_current = || {
+@@ -214,6 +219,36 @@
+         }
+     }
+ 
++    /// ui-bench patch: commits a frame rendered into an unthrottled surface's offscreen texture,
++    /// copying it into a drawable and presenting it when the last one is on screen.
++    #[cfg(target_os = "macos")]
++    fn present_unpaced(&self, output: &MetalOutput, unpaced: &Arc<super::surface::Unpaced>) {
++        let is_current = || {
++            output
++                .present_gate
++                .as_ref()
++                .is_none_or(|(gate, acquired)| gate.is_current(*acquired))
++        };
++        let mut st = self.0.lock();
++        let Held { cb, value, keep, has_external_wait } = match st.held.take() {
++            Some(held) => held,
++            None if !is_current() => return,
++            None => {
++                let Some(cb) = self.0.command_buffer() else {
++                    let lost = self.0.record_lost(&mut st, crate::types::DeviceLostReason::Unknown, "Metal could not create a command buffer".to_owned());
++                    drop(st);
++                    if lost { self.0.dispatch(); }
++                    return;
++                };
++                st.last += 1;
++                Held { cb, value: st.last, keep: Keep::default(), has_external_wait: false }
++            }
++        };
++        let drawable = if is_current() { unpaced.present_on(&cb) } else { None };
++        self.0.commit_pending(&mut st, Pending { value, cb, keep, drawable, has_external_wait });
++        st.frames.push_back(FrameEntry { surface_id: output.surface_id, value, transaction: false });
++    }
++
+     /// Commits `cb` and any queued clears/uploads without retiring or dispatching pending
+     /// callbacks, so a multi-command-buffer batch commits completely before any callback runs.
+     pub(crate) fn submit_direct_no_drain(
+diff -r pristine/rune-gpu/src/metal/surface.rs edit/rune-gpu/src/metal/surface.rs
+--- a/rune-gpu/src/metal/surface.rs
++++ b/rune-gpu/src/metal/surface.rs
+@@ -35,6 +35,142 @@
+ /// Monotonic surface identifier for per-surface in-flight pacing and completion wakes.
+ static NEXT_SURFACE_ID: AtomicU64 = AtomicU64::new(1);
+ 
++/// ui-bench patch (bench/perf/rune/unthrottle.patch): `RUNE_UNTHROTTLED=1` with a vsync-off
++/// present mode renders every frame into an offscreen texture instead of waiting for a drawable,
++/// and copies the newest frame into a drawable whenever the last one presented is on screen.
++#[cfg(target_os = "macos")]
++pub(crate) fn unthrottled() -> bool {
++    static UNTHROTTLED: std::sync::LazyLock<bool> =
++        std::sync::LazyLock::new(|| std::env::var_os("RUNE_UNTHROTTLED").is_some_and(|v| v == "1"));
++    *UNTHROTTLED
++}
++
++/// ui-bench patch: an unthrottled surface's offscreen frame and what it has on screen.
++#[cfg(target_os = "macos")]
++#[derive(Debug)]
++pub(crate) struct Unpaced {
++    texture: Obj<rune_objc::metal::MTLTexture>,
++    queue: Obj<rune_objc::metal::MTLCommandQueue>,
++    layer: Retained<CAMetalLayer>,
++    width: usize,
++    height: usize,
++    /// (a presented drawable is not on screen yet, a newer frame waits for it)
++    state: Mutex<(bool, bool)>,
++}
++
++#[cfg(target_os = "macos")]
++send_sync!(Unpaced);
++
++#[cfg(target_os = "macos")]
++impl Unpaced {
++    fn new(
++        shared: &Shared,
++        layer: Retained<CAMetalLayer>,
++        format: rune_objc::metal::MTLPixelFormat,
++        width: u32,
++        height: u32,
++        view_alias: bool,
++    ) -> Option<Arc<Self>> {
++        use rune_objc::metal::{MTLStorageMode, MTLTextureDescriptor, MTLTextureType, MTLTextureUsage};
++        let (width, height) = (usize::try_from(width.max(1)).ok()?, usize::try_from(height.max(1)).ok()?);
++        let d = MTLTextureDescriptor::new();
++        d.set_texture_type(MTLTextureType::Type2D);
++        d.set_pixel_format(format);
++        // SAFETY: nonzero sizes, one level, one layer.
++        unsafe {
++            d.set_width(width);
++            d.set_height(height);
++        }
++        let mut usage = MTLTextureUsage::RenderTarget | MTLTextureUsage::ShaderRead;
++        if view_alias {
++            usage |= MTLTextureUsage::PixelFormatView;
++        }
++        d.set_usage(usage);
++        d.set_storage_mode(MTLStorageMode::Private);
++        let texture = shared.device.new_texture_with_descriptor(&d)?;
++        Some(Arc::new(Self { texture, queue: shared.queue.clone(), layer, width, height, state: Mutex::new((false, false)) }))
++    }
++
++    /// Called as a frame rendered into the offscreen texture is committed on `cb`: copies it into
++    /// a drawable and presents it unless the last drawable is not on screen yet.
++    pub(super) fn present_on(self: &Arc<Self>, cb: &rune_objc::metal::MTLCommandBuffer) -> Option<Obj<CAMetalDrawable>> {
++        {
++            let mut state = self.state.lock();
++            if state.0 {
++                state.1 = true;
++                return None;
++            }
++            *state = (true, false);
++        }
++        let drawable = self.show(cb);
++        if drawable.is_none() {
++            self.state.lock().0 = false;
++        }
++        drawable
++    }
++
++    fn show(self: &Arc<Self>, cb: &rune_objc::metal::MTLCommandBuffer) -> Option<Obj<CAMetalDrawable>> {
++        use rune_objc::metal::{MTLDrawable, MTLOrigin, MTLSize};
++        autoreleasepool(|| {
++            let drawable = self.layer.next_drawable()?;
++            let target = drawable.texture();
++            let blit = cb.blit_command_encoder()?;
++            let origin = MTLOrigin { x: 0, y: 0, z: 0 };
++            let size = MTLSize { width: self.width.min(target.width()), height: self.height.min(target.height()), depth: 1 };
++            // SAFETY: both textures are 2D, one level, and `size` fits both.
++            unsafe { blit.copy_from_texture_to_texture(&self.texture, 0, 0, origin, size, &target, 0, 0, origin) };
++            blit.end_encoding();
++            let this = Arc::clone(self);
++            let handler: rune_objc::RcBlock<dyn Fn(std::ptr::NonNull<MTLDrawable>)> =
++                rune_objc::RcBlock::new(move |_| this.on_screen());
++            let mtl_drawable: &MTLDrawable = &drawable;
++            // SAFETY: Metal copies the `'static` block, which captures only an `Arc<Unpaced>`
++            // (`Send + Sync`).
++            unsafe { mtl_drawable.add_presented_handler(handler.as_ptr()) };
++            cb.present_drawable(mtl_drawable);
++            Some(drawable)
++        })
++    }
++
++    /// The last presented drawable is on screen: show the newest frame if one was skipped, so the
++    /// last frame drawn always reaches the screen. Core Animation holds the drawable's lock
++    /// during this callback, so the copy runs on a global dispatch queue.
++    fn on_screen(self: &Arc<Self>) {
++        unsafe extern "C" {
++            fn dispatch_get_global_queue(identifier: isize, flags: usize) -> *const std::ffi::c_void;
++            fn dispatch_async_f(queue: *const std::ffi::c_void, context: *mut std::ffi::c_void, work: extern "C" fn(*mut std::ffi::c_void));
++        }
++        extern "C" fn catch_up(context: *mut std::ffi::c_void) {
++            // SAFETY: `context` is the `Box<Arc<Unpaced>>` leaked below, run exactly once.
++            let this = unsafe { Box::from_raw(context.cast::<Arc<Unpaced>>()) };
++            this.catch_up();
++        }
++        {
++            let mut state = self.state.lock();
++            if !state.1 {
++                state.0 = false;
++                return;
++            }
++            state.1 = false;
++        }
++        let context = Box::into_raw(Box::new(Arc::clone(self))).cast();
++        // SAFETY: QOS_CLASS_USER_INTERACTIVE's global queue; `catch_up` takes `context` back.
++        unsafe { dispatch_async_f(dispatch_get_global_queue(0x21, 0), context, catch_up) };
++    }
++
++    fn catch_up(self: &Arc<Self>) {
++        let shown = autoreleasepool(|| {
++            let cb = self.queue.command_buffer()?;
++            let drawable = self.show(&cb);
++            cb.commit();
++            drawable
++        });
++        if shown.is_none() {
++            self.state.lock().0 = false;
++        }
++    }
++}
++
+ const TIMEOUT_NONE: u8 = 0;
+ const TIMEOUT_SLOT_BUSY: u8 = 1;
+ const TIMEOUT_NEXT_DRAWABLE_NIL: u8 = 2;
+@@ -97,6 +233,9 @@
+     /// Serialized `(suppressed, generation)` gate shared with each checked-out `MetalOutput`
+     /// so stale or hidden drawables are never presented.
+     present_gate: Arc<PresentGate>,
++    /// ui-bench patch: set by `configure` when unthrottled.
++    #[cfg(target_os = "macos")]
++    unpaced: Mutex<Option<Arc<Unpaced>>>,
+ }
+ 
+ impl Drop for MetalSurface {
+@@ -130,6 +269,9 @@
+     acquired_drawables: Option<Arc<AtomicUsize>>,
+     /// Shared `(gate, acquired_generation)` checked under lock right before `presentDrawable:`.
+     pub(super) present_gate: Option<(Arc<PresentGate>, u64)>,
++    /// ui-bench patch: the frame went to this surface's offscreen texture, not a drawable.
++    #[cfg(target_os = "macos")]
++    pub(super) unpaced: Option<Arc<Unpaced>>,
+ }
+ 
+ impl Drop for MetalOutput {
+@@ -184,6 +326,8 @@
+         host_occluded: AtomicBool::new(false),
+         off_main_lease: AtomicBool::new(false),
+         present_gate: Arc::new(PresentGate::new()),
++        #[cfg(target_os = "macos")]
++        unpaced: Mutex::new(None),
+     }
+ }
+ 
+@@ -533,7 +677,16 @@
+             #[cfg(target_os = "macos")]
+             {
+                 layer.set_allows_next_drawable_timeout(true);
+-                layer.set_display_sync_enabled(!matches!(config.present_mode, crate::types::PresentMode::Immediate | crate::types::PresentMode::AutoNoVsync));
++                let vsync = !matches!(config.present_mode, crate::types::PresentMode::Immediate | crate::types::PresentMode::AutoNoVsync);
++                layer.set_display_sync_enabled(vsync);
++                let unpaced = (unthrottled() && !vsync)
++                    .then(|| Unpaced::new(&device.shared, self.layer.clone(), mtl_format, config.width, config.height, has_view_alias))
++                    .flatten();
++                if unpaced.is_some() {
++                    // The offscreen frame is copied into each drawable.
++                    layer.set_framebuffer_only(false);
++                }
++                *self.unpaced.lock() = unpaced;
+             }
+             (prev_shared, prev_configured)
+         };
+@@ -555,6 +708,8 @@
+                     shared,
+                     acquired_drawables: None,
+                     present_gate: None,
++                    #[cfg(target_os = "macos")]
++                    unpaced: None,
+                 },
+             )
+         };
+@@ -607,6 +762,30 @@
+                 return none(crate::types::SurfaceStatus::Timeout, Some(shared.clone()));
+             }
+         }
++        #[cfg(target_os = "macos")]
++        if !transaction && let Some(unpaced) = self.unpaced.lock().clone() {
++            self.acquired_drawables.fetch_add(1, Ordering::AcqRel);
++            let output = MetalOutput {
++                drawable: None,
++                transaction: false,
++                surface_id,
++                shared: shared.clone(),
++                acquired_drawables: Some(Arc::clone(&self.acquired_drawables)),
++                present_gate: Some((Arc::clone(&self.present_gate), present_generation)),
++                unpaced: Some(Arc::clone(&unpaced)),
++            };
++            drop(layer_guard);
++            if self.wake_armed.swap(false, Ordering::AcqRel)
++                && let Some(shared) = &shared
++            {
++                shared.cancel_pace_wake(surface_id);
++            }
++            let raw = match &shared {
++                Some(s) => s.pool.make_drawable_texture(unpaced.texture.clone(), format, usage, view_formats),
++                None => Arc::new(TextureRaw::drawable(unpaced.texture.clone(), format, usage, view_formats)),
++            };
++            return (Some(MetalTexture { raw, shared }), crate::types::SurfaceStatus::Good, output);
++        }
+         let Some((drawable, raw_texture)) = autoreleasepool(|| {
+             let drawable = self.layer.next_drawable()?;
+             let texture = drawable.texture();
+@@ -632,6 +811,8 @@
+             shared: shared.clone(),
+             acquired_drawables: Some(Arc::clone(&self.acquired_drawables)),
+             present_gate: Some((Arc::clone(&self.present_gate), present_generation)),
++            #[cfg(target_os = "macos")]
++            unpaced: None,
+         };
+         drop(layer_guard);
+         if self.wake_armed.swap(false, Ordering::AcqRel)
+diff -r pristine/rune-host/src/platform/display_link/mod.rs edit/rune-host/src/platform/display_link/mod.rs
+--- a/rune-host/src/platform/display_link/mod.rs
++++ b/rune-host/src/platform/display_link/mod.rs
+@@ -52,6 +52,14 @@
+ 
+ static NEXT_DISPLAY_LINK_ID: AtomicU64 = AtomicU64::new(1);
+ 
++/// ui-bench patch (bench/perf/rune/unthrottle.patch): `RUNE_UNTHROTTLED=1`, set by the
++/// ui-bench app for `--unthrottled` on macOS.
++#[doc(hidden)] pub fn unthrottled() -> bool {
++    static UNTHROTTLED: std::sync::LazyLock<bool> =
++        std::sync::LazyLock::new(|| std::env::var_os("RUNE_UNTHROTTLED").is_some_and(|v| v == "1"));
++    *UNTHROTTLED
++}
++
+ /// Saved pre-claim state so an unchanged quiet `DisplayTick` can release its vsync slot without
+ /// advancing `last_target`, shifting `CADisplayLink` phase, losing the tick/interval, or dropping
+ /// the prior frame's CPU measurement.
+@@ -220,6 +228,11 @@
+     }
+ 
+     #[doc(hidden)] pub fn new(window: &Window, wake: crate::runtime::Waker) -> Option<Self> {
++        // ui-bench patch (bench/perf/rune/unthrottle.patch): unthrottled windows run without
++        // a display link, so no frame waits for a display tick.
++        if unthrottled() {
++            return None;
++        }
+         let observer_wake = Arc::clone(&wake);
+         let callback = Arc::new(Callback::new(wake, host_clock_frequency()));
+         let backend = match create_backend(window, &callback) {
+diff -r pristine/rune-host/src/window/host/draw/settle_pace.rs edit/rune-host/src/window/host/draw/settle_pace.rs
+--- a/rune-host/src/window/host/draw/settle_pace.rs
++++ b/rune-host/src/window/host/draw/settle_pace.rs
+@@ -542,7 +542,13 @@
+         #[cfg(target_os = "macos")]
+         if !crate::platform::display_link::DisplayLink::start_slot(&mut l.native.pacing, &l.window)
+         {
+-            l.backoff_step(BackoffEvent::At(now + TIMER_FRAME));
++            // ui-bench patch: unthrottled windows have no display link and redraw at once, as
++            // vsync-off windows do on Linux, instead of on the 60 Hz fallback timer.
++            if crate::platform::display_link::unthrottled() {
++                l.request_redraw();
++            } else {
++                l.backoff_step(BackoffEvent::At(now + TIMER_FRAME));
++            }
+         }
+         #[cfg(target_os = "windows")]
+         {

@@ -1,0 +1,19 @@
+flowchart LR
+  client(["Client"])
+  subgraph server["src/server.ts"]
+    router["routes/index.ts"]
+  end
+  subgraph mod["src/billing"]
+    ctrl["billing.controller.ts"]
+    svc["billing.service.ts"]
+    store["store.ts"]
+  end
+  db[("Postgres")]
+  job["jobs/billing-sync.ts"]
+  client --> router
+  router -->|"GET /billing/:id"| ctrl
+  router -->|"POST /billing"| ctrl
+  ctrl --> svc
+  svc --> store
+  store --> db
+  job --> svc

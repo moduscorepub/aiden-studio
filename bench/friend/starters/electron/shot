@@ -1,0 +1,6 @@
+#!/bin/sh
+# Renders the app's window and saves it, 1280×800, to shot.png in this directory (or to $1):
+# as it first appears, or ($2) the frame that many milliseconds after its first frame.
+set -e
+dir=$(dirname "$0")
+exec "$dir/node_modules/.bin/electron" "$dir" --shot "${1:-$dir/shot.png}" ${2:+--at "$2"}

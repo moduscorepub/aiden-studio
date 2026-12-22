@@ -1,0 +1,324 @@
+/* Aiden Surface Protocol lists (aiden-surface kinds/list.rs): list, item,
+   tabs. Selection = the neutral plate (--row-cur), no leading bar; hover = --l1; filter
+   hits are mark.sf-mark (tinted in surface.css, never bolded). Rows are the
+   terminal mono face, --sf-row tall: one line (--sf-lh) + 6px, which a sheet
+   may raise; `max {lines:N}` caps the list at N of them (list.rs). A virtual
+   list's slot is an engine virtual container of rows list.rs sizes at one
+   line + 6px, or at its tallest drawn row when a sheet makes rows taller.
+   Lists opt out of text selection; a command lens's lists opt back in
+   (lens.css). */
+
+/* ---------- list */
+@scope (.sf-region, .sf-list, .sf-item, .sf-tabs) {
+	.sf-list {
+		--sf-row: calc(var(--sf-lh) + 6px);
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-list-scroll {
+		position: relative;
+		min-width: 0;
+	}
+	.sf-list-scroll.max {
+		max-height: calc(var(--sf-max-rows) * var(--sf-row));
+		overflow-y: auto;
+		overflow-x: hidden;
+		scrollbar-width: thin;
+		scrollbar-color: var(--l3) transparent;
+		overscroll-behavior-y: contain;
+	}
+	.sf-list-slot {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.sf-list-empty {
+		padding: 3px 10px;
+		color: var(--t3);
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* ---------- item */
+	.sf-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		min-height: var(--sf-row, calc(var(--sf-lh) + 6px));
+		padding: 0 8px 0 10px;
+		white-space: pre;
+		color: var(--t1);
+		/* rows highlight with the pointer and the selection lands with the key: no fade to trail
+		   behind the arrow keys */
+	}
+	.sf-list .sf-item:hover {
+		background-color: var(--fill-2);
+	}
+	.sf-item.sel,
+	.sf-list .sf-item.sel:hover {
+		background-color: var(--row-cur);
+	}
+	.sf-item.off {
+		color: var(--t4);
+		cursor: default;
+		pointer-events: none;
+	}
+	/* ---------- split lists (list/split.rs): the action's variants sit in its chevron's menu, which
+	   opens upward (a split row ends its sheet) */
+	.sf-item.more {
+		display: none;
+	}
+	/* the menu hangs from the whole split button, not its chevron */
+	.sf-item:has(> .sf-list-more) {
+		position: relative;
+	}
+	.sf-menu.sf-list-more {
+		position: static;
+		align-self: stretch;
+		margin-left: auto;
+		> .sf-menu-trigger {
+			display: grid;
+			place-items: center;
+			width: 28px;
+			height: 100%;
+			padding: 0;
+			border: 0;
+			border-radius: 0 var(--ctl-r) var(--ctl-r) 0;
+			color: inherit;
+			background: none;
+			/* a hairline parts it from the action */
+			box-shadow: inset 1px 0 0 rgb(0 0 0/18%);
+			&:hover {
+				background: var(--fill-3);
+			}
+			&.sel {
+				outline: 1px solid var(--accent);
+				outline-offset: 2px;
+			}
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+		&.open > .sf-menu-trigger {
+			color: inherit;
+			background: var(--fill-3);
+		}
+		> .sf-menu-pop {
+			top: auto;
+			bottom: calc(100% + 6px);
+		}
+	}
+	.sf-item-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		color: var(--t3);
+	}
+	.sf-item-ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	.sf-item[data-tone] .sf-item-ic {
+		color: var(--tc);
+	}
+	.sf-item[data-tone='neutral'] .sf-item-ic {
+		color: var(--t3);
+	}
+	.sf-item.sel:not([data-tone]) .sf-item-ic {
+		color: var(--accent-ink);
+	}
+	.sf-item.off .sf-item-ic {
+		color: var(--t4);
+	}
+	.sf-item-label {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* children in the label's place (kinds/list.rs): a field there edits the row in place, in the
+	   row's type and without a well (`.sf` outranks input.css's focused ring) */
+	.sf-item-field {
+		flex: 1 1 0;
+		min-width: 0;
+		> :is(.sf-editor, .sf-input).sf {
+			height: auto;
+			min-height: 0;
+			padding: 0;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			font: inherit;
+		}
+	}
+	.sf-item-detail {
+		flex: 1 1 0;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	.sf-item.off .sf-item-detail {
+		color: var(--t4);
+	}
+	.sf-item-value {
+		flex: none;
+		max-width: 40%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t3);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-item-hint {
+		flex: none;
+		gap: 2px;
+	}
+	.sf-item-hint .kbd {
+		min-width: 16px;
+		height: 16px;
+		padding: 0 4px;
+		border-radius: 4px;
+		font-size: 11px;
+	}
+	/* The detail takes a line; only its text-sized button edits the note. */
+	.sf-item.sf-note-row {
+		flex-wrap: wrap;
+		row-gap: 1px;
+		> .sf-item-detail {
+			order: 9;
+			flex: 1 0 100%;
+			display: flex;
+		}
+	}
+	.sf-item-note {
+		display: block;
+		min-width: 0;
+		max-width: 100%;
+		padding: 0;
+		border-radius: var(--ctl-r-sm);
+		background: transparent;
+		color: var(--t3);
+		font: 400 12px/18px var(--sans);
+		text-align: start;
+		white-space: pre-wrap;
+		cursor: default;
+		&:hover,
+		&:focus-visible {
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+		&:focus-visible {
+			box-shadow: inset 0 0 0 1px var(--accent);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	/* a phone strip's fill arrow (omp-phone.css shows it on command rows) */
+	.sf-item-fill {
+		display: none;
+	}
+	.sf-item.sel mark.sf-mark {
+		background: var(--accent-tint-strong);
+	}
+	/* in overlays the selection is the palette's (kit ⌘K, pickers): the neutral
+	   plate alone, so color stays with the content */
+	.sf-ov-card .sf-list .sf-item {
+		position: relative;
+	}
+	.sf-ov-card .sf-list .sf-item:hover {
+		background-color: color-mix(in srgb, var(--fill-2) 60%, transparent);
+	}
+	.sf-ov-card .sf-item.sel,
+	.sf-ov-card .sf-list .sf-item.sel:hover {
+		background-color: var(--row-cur);
+		box-shadow: none;
+	}
+
+	/* ---------- tabs: accent underline on the active tab over a hairline */
+	.sf-tabs {
+		align-items: stretch;
+		gap: 2px;
+		min-width: 0;
+		overflow: hidden;
+		box-shadow: inset 0 -1px 0 var(--l2);
+		font: 500 12px/1 var(--sans);
+		letter-spacing: -0.003em;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-tab {
+		flex: none;
+		height: 28px;
+		padding: 0 10px;
+		border-radius: 6px 6px 0 0;
+		white-space: pre;
+	}
+	.sf-tab.on {
+		color: var(--t1);
+		box-shadow: inset 0 -2px 0 var(--accent);
+	}
+	.sf-tab.on:hover {
+		background-color: transparent;
+	}
+	.sf-tab > [part='icon'] {
+		color: var(--tc, currentColor);
+	}
+
+	/* ---------- segmented tabs (`variant:"segmented"`): the kit's outlined group (.seg.mode-seg),
+	   hairline dividers, a flat plate under the active tab, as wide as its tabs */
+	.sf-tabs.seg {
+		flex: none;
+		align-self: center;
+		gap: 0;
+		height: 28px;
+		padding: 0;
+		border-radius: var(--ctl-r);
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+	}
+	:where(.sf-col, .sf-card-body, .sf-section-body, .sf-ov-body) > .sf-tabs.seg {
+		align-self: flex-start;
+	}
+	.sf-tabs.seg > .sf-tab {
+		height: 28px;
+		padding: 0 10px;
+		border-radius: 0;
+		font: 500 13px/1 var(--sans);
+		color: var(--t3);
+		box-shadow: none;
+		transition:
+			color 0.15s var(--ease),
+			background-color 0.2s var(--ease);
+	}
+	.sf-tabs.seg > .sf-tab + .sf-tab {
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-tabs.seg > .sf-tab:hover {
+		color: var(--t2);
+		background-color: transparent;
+		transition:
+			color 0s,
+			background-color 0.2s var(--ease);
+	}
+	.sf-tabs.seg > .sf-tab.on {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+}
+
+@scope (html.tn-phone) {
+	html.tn-phone .sf-item.sf-note-row {
+		--sf-note-hit: 44px;
+		min-height: var(--sf-note-hit);
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "name": "aiden",
+  "version": "0.1.0",
+  "deps": ["serde", "tokio"],
+  "meta": {"ok": true, "n": 3}
+}

@@ -1,0 +1,14 @@
+# devtools-audits: DevTools Audits panel after Run on Aiden split in two panes: category scores and issues with element and stylesheet links.
+size 1440 900
+ready
+split right
+ready
+wait 300
+devtools
+target devtools
+wait 300
+click .dt-tabs > .dt-tab:nth-child(9)
+wait 200
+click .dt-au-run
+wait 500
+shot devtools-audits

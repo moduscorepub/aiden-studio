@@ -1,0 +1,30 @@
+{
+	"src": "# Incident 0412 postmortem\n\nCredential stuffing against `POST /login` on 12 April 2026. Severity 2, blameless format.\n\n## Summary\n\nBetween 02:14 and 05:34 UTC an attacker replayed a leaked credential list against `POST /login`: 41,212 attempts from 1,934 IPs. 212 attempts succeeded. Nothing throttled the endpoint, so the only thing slowing the attack down was bcrypt.\n\n## Impact\n\n| Metric | Value |\n| --- | --- |\n| Login attempts | 41,212 |\n| Distinct source IPs | 1,934 |\n| Successful logins | 212 |\n| Accounts force-reset | 212 |\n| p95 login latency at peak | 2.8 s |\n\n## Timeline (UTC)\n\n| Time | Event |\n| --- | --- |\n| 02:14 | First burst of 401s from a residential proxy range |\n| 02:51 | `login_401_rate` alert fires; on-call acknowledges |\n| 03:40 | Offending ranges blocked at the load balancer |\n| 04:12 | Attack resumes from new IPs |\n| 05:34 | Last attempt; 212 affected accounts force-reset |\n\n## Root cause\n\n`POST /login` accepts unlimited attempts per IP and per account. The load balancer blocklist was manual, and the attacker rotated addresses faster than we could update it.\n\n```mermaid\nsequenceDiagram\n  participant A as Attacker\n  participant LB as Load balancer\n  participant API as login.controller.ts\n  A->>LB: POST /login (1,934 IPs)\n  LB->>API: forwarded, no limit\n  API-->>A: 401 × 41,000\n  API-->>A: 200 × 212\n```\n\n## Action items\n\n- [x] Page on-call when `login_401_rate` exceeds 50/s (Jon Lee)\n- [x] Force-reset affected accounts (Maya Keller)\n- [ ] Rate limit `POST /login` per IP and per account (platform-auth)\n- [ ] Revoke sessions on password change (platform-auth)\n",
+	"skipTitle": false,
+	"html": "<h1 id=\"h-incident-0412-postmortem\">Incident 0412 postmortem</h1>\n<p>Credential stuffing against <code>POST /login</code> on 12 April 2026. Severity 2, blameless format.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<p>Between 02:14 and 05:34 UTC an attacker replayed a leaked credential list against <code>POST /login</code>: 41,212 attempts from 1,934 IPs. 212 attempts succeeded. Nothing throttled the endpoint, so the only thing slowing the attack down was bcrypt.</p>\n<h2 id=\"h-impact\">Impact</h2>\n<div class=\"tbl\"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Login attempts</td><td>41,212</td></tr><tr><td>Distinct source IPs</td><td>1,934</td></tr><tr><td>Successful logins</td><td>212</td></tr><tr><td>Accounts force-reset</td><td>212</td></tr><tr><td>p95 login latency at peak</td><td>2.8 s</td></tr></tbody></table></div>\n<h2 id=\"h-timeline-utc\">Timeline (UTC)</h2>\n<div class=\"tbl\"><table><thead><tr><th>Time</th><th>Event</th></tr></thead><tbody><tr><td>02:14</td><td>First burst of 401s from a residential proxy range</td></tr><tr><td>02:51</td><td><code>login_401_rate</code> alert fires; on-call acknowledges</td></tr><tr><td>03:40</td><td>Offending ranges blocked at the load balancer</td></tr><tr><td>04:12</td><td>Attack resumes from new IPs</td></tr><tr><td>05:34</td><td>Last attempt; 212 affected accounts force-reset</td></tr></tbody></table></div>\n<h2 id=\"h-root-cause\">Root cause</h2>\n<p><code>POST /login</code> accepts unlimited attempts per IP and per account. The load balancer blocklist was manual, and the attacker rotated addresses faster than we could update it.</p>\n<figure class=\"mfig\" data-m=\"0\"><div class=\"mfig-head\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.75\" y=\"2\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><rect x=\"8.75\" y=\"10.25\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><path d=\"M4.5 5.75V12.1h4.25\"/></svg><span>mermaid · sequenceDiagram</span><span class=\"grow\"></span><button class=\"btn sm quiet mfig-open\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.25h6.75V10M12.5 3.5l-9 9\"/></svg>Open</button></div><div class=\"mfig-body mmd\"></div></figure>\n<h2 id=\"h-action-items\">Action items</h2>\n<ul class=\"tasks\"><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">Page on-call when <code>login_401_rate</code> exceeds 50/s (Jon Lee)</span></li><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">Force-reset affected accounts (Maya Keller)</span></li><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Rate limit <code>POST /login</code> per IP and per account (platform-auth)</span></li><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Revoke sessions on password change (platform-auth)</span></li></ul>",
+	"mermaid": [
+		"sequenceDiagram\n  participant A as Attacker\n  participant LB as Load balancer\n  participant API as login.controller.ts\n  A->>LB: POST /login (1,934 IPs)\n  LB->>API: forwarded, no limit\n  API-->>A: 401 × 41,000\n  API-->>A: 200 × 212"
+	],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "impact",
+			"text": "Impact"
+		},
+		{
+			"id": "timeline-utc",
+			"text": "Timeline (UTC)"
+		},
+		{
+			"id": "root-cause",
+			"text": "Root cause"
+		},
+		{
+			"id": "action-items",
+			"text": "Action items"
+		}
+	]
+}

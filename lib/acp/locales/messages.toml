@@ -1,0 +1,91 @@
+[error.unsupported_agent]
+en = "Aiden doesn't serve {method} for this agent"
+fr = "Aiden ne prend pas en charge {method} pour cet agent"
+
+[error.unsupported_method]
+en = "{method} is not supported"
+fr = "{method} n’est pas pris en charge"
+
+[error.run]
+en = "couldn't run {command}: {error}"
+fr = "Impossible d’exécuter {command} : {error}"
+
+[error.terminal]
+en = "there is no terminal {id}"
+fr = "Le terminal {id} n’existe pas"
+
+[error.not_found]
+en = "{path} does not exist"
+fr = "{path} n’existe pas"
+
+[error.read]
+en = "couldn't read {path}: {error}"
+fr = "Impossible de lire {path} : {error}"
+
+[error.write]
+en = "couldn't write {path}: {error}"
+fr = "Impossible d’écrire dans {path} : {error}"
+
+[error.relative_path]
+en = "{path} is not an absolute path"
+fr = "{path} n’est pas un chemin absolu"
+
+[error.missing_bin]
+en = "{package} has no bin to run"
+fr = "{package} ne fournit aucun exécutable"
+
+[error.invalid_params]
+en = "invalid params: {error}"
+fr = "Paramètres non valides : {error}"
+
+[error.missing_pipes]
+en = "its pipes are missing"
+fr = "Ses canaux d’entrée/sortie sont manquants"
+
+[error.malformed]
+en = "the agent sent a malformed error"
+fr = "L’agent a envoyé une erreur mal formée"
+
+[error.not_installed]
+en = "The agent isn't installed yet"
+fr = "L’agent n’est pas encore installé"
+
+[error.missing_runner]
+en = "Node.js or Bun is needed to run this agent"
+fr = "Node.js ou Bun est nécessaire pour exécuter cet agent"
+
+[error.missing_program]
+en = "`{program}` wasn't found on PATH"
+fr = "`{program}` est introuvable dans le PATH"
+
+[error.runner_needed]
+en = "Node.js (npm) or Bun is needed to install {package}"
+fr = "Node.js (npm) ou Bun est nécessaire pour installer {package}"
+
+[error.install_failed]
+en = "Installing the adapter failed ({status}):\n{output}"
+fr = "Échec de l’installation de l’adaptateur ({status}) :\n{output}"
+
+[error.no_adapter]
+en = "{name} has no adapter to install"
+fr = "{name} n’a pas d’adaptateur à installer"
+
+[error.registry_fetch]
+en = "Couldn't fetch the ACP registry: {error}"
+fr = "Impossible de récupérer le registre ACP : {error}"
+
+[error.registry_malformed]
+en = "The ACP registry's index is malformed: {error}"
+fr = "L’index du registre ACP est mal formé : {error}"
+
+[error.registry_cache]
+en = "Couldn't cache the ACP registry: {error}"
+fr = "Impossible de mettre en cache le registre ACP : {error}"
+
+[error.spawn]
+en = "couldn't start {program}: {source}"
+fr = "Impossible de démarrer {program} : {source}"
+
+[install.progress]
+en = "Installing {package}"
+fr = "Installation de {package}"

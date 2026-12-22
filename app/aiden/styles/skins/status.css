@@ -1,0 +1,188 @@
+/* The Plugin segments widget in the bar (view/widgets/skins/status.rs), over
+   widgets.css: `.wg[data-widget='status']`, classes `.wg-status-*`.
+
+   Every drawn style sets a segment's tone through `--tc` (from its
+   `data-tone`; none: the bar's ink) and draws its mark: `.wg-status-ico`
+   (its icon) or `.wg-status-dot`. Segments also wear widgets.css's
+   `.wg-seg` (for plugins' sheets); one with a command (`.run`) is a button:
+   its tint deepens under the pointer and it dips on the press.
+   chips     .wg-status-chip   a capsule tinted by the tone, mark · text
+   divided   .wg-status-part   quiet text, the mark in tone, `.wg-status-rule`
+                               hairlines between
+   icons     .wg-status-sq     the mark alone on a tinted square */
+
+.wg[data-widget='status'] {
+	[data-tone] {
+		--tc: var(--t2);
+	}
+	[data-tone='accent'] {
+		--tc: var(--accent);
+	}
+	[data-tone='ok'] {
+		--tc: var(--ok);
+	}
+	[data-tone='warn'] {
+		--tc: var(--warn);
+	}
+	[data-tone='error'],
+	[data-tone='bad'] {
+		--tc: var(--bad);
+	}
+	[data-tone='muted'] {
+		--tc: var(--t4);
+	}
+
+	.wg-status-ico {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		color: var(--tc, var(--t3));
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+	.wg-status-dot {
+		flex: none;
+		width: 6px;
+		height: 6px;
+		margin: 0 3px;
+		border-radius: 999px;
+		background: var(--tc, var(--t4));
+	}
+	.wg-status-text {
+		min-width: 0;
+		max-width: 160px;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.run {
+		transition:
+			background 0.15s var(--ease),
+			color 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			transform 0.3s var(--out);
+		&:hover {
+			transition: transform 0.3s var(--out);
+		}
+		&:active {
+			transform: scale(0.97);
+		}
+	}
+
+	/* chips: one tinted capsule per segment, the tone in its fill and ink;
+	   an error's chip rings itself too, so it reads first */
+	&[data-style='chips'] {
+		gap: 4px;
+		.wg-status-chip {
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			gap: 4px;
+			height: 18px;
+			padding: 0 7px 0 4px;
+			border-radius: 999px;
+			font-size: 11px;
+			color: var(--tc, var(--t2));
+			background: rgb(from var(--tc, var(--t2)) r g b / 12%);
+			&:not([data-tone]) {
+				background: var(--fill-2);
+				box-shadow: inset 0 0 0 1px var(--l1);
+			}
+			&[data-tone='muted'] {
+				color: var(--t3);
+				background: var(--fill-2);
+				.wg-status-dot {
+					background: var(--t4);
+				}
+			}
+			&[data-tone='error'],
+			&[data-tone='bad'] {
+				box-shadow: inset 0 0 0 1px var(--bad-border);
+			}
+			&.run:hover {
+				background: rgb(from var(--tc, var(--t2)) r g b / 20%);
+			}
+			&.run:not([data-tone]):hover,
+			&.run[data-tone='muted']:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			.wg-status-ico {
+				color: inherit;
+			}
+			.wg-status-dot {
+				width: 5px;
+				height: 5px;
+				margin: 0 2px 0 3px;
+			}
+			.wg-status-text {
+				max-width: 140px;
+			}
+		}
+	}
+
+	/* divided: a status line of facts, the bar's ink for the words and the
+	   tone on the marks only, a hairline between */
+	&[data-style='divided'] {
+		gap: 8px;
+		.wg-status-part {
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			gap: 5px;
+			color: var(--t3);
+			border-radius: 4px;
+			&[data-tone='muted'] {
+				color: var(--t4);
+			}
+			&.run:hover {
+				color: var(--t1);
+				box-shadow:
+					inset 0 0 0 20px var(--l1),
+					0 0 0 3px var(--l1);
+			}
+		}
+		.wg-status-rule {
+			flex: none;
+			width: 1px;
+			height: 10px;
+			background: var(--l3);
+		}
+	}
+
+	/* icons: the marks alone, each on a square tinted by its tone */
+	&[data-style='icons'] {
+		gap: 3px;
+		.wg-status-sq {
+			display: inline-grid;
+			flex: none;
+			place-items: center;
+			width: 18px;
+			height: 18px;
+			border-radius: 5px;
+			background: rgb(from var(--tc, var(--t2)) r g b / 12%);
+			&:not([data-tone]),
+			&[data-tone='muted'] {
+				background: var(--fill-2);
+			}
+			&.run:hover {
+				background: rgb(from var(--tc, var(--t2)) r g b / 22%);
+			}
+			&.run:not([data-tone]):hover,
+			&.run[data-tone='muted']:hover {
+				background: var(--fill-3);
+			}
+			.wg-status-ico svg {
+				width: 12px;
+				height: 12px;
+			}
+			.wg-status-dot {
+				margin: 0;
+			}
+		}
+	}
+}

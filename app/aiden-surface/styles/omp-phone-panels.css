@@ -1,0 +1,804 @@
+/* omp panels on a phone (html.tn-phone): plan review, usage and sign-in as phone sheets.
+   omp-phone.css holds the shared grammar; kinds/panels_phone.rs adds the parts styled here: the
+   head's title and mono subtitle (.pp-ht), its leading text action (.pp-lead) and
+   Later (.pp-trail), the footer (.pp-bar: one solid primary .pp-go, a quiet .pp-quiet or a bare ⋯
+   .pp-more), the menu (.pp-menu over .pp-dim), plan review's section track (.pp-chips) and
+   heading (.pp-h1), and sign-in's Paste. */
+
+@scope (html.tn-phone) {
+	html.tn-phone
+		.sf-overlay.ph:is(
+			[data-role='omp.overlay.planReview'],
+			[data-role='omp.overlay.usage'],
+			[data-role='omp.overlay.login']
+		) {
+		/* the body's side and bottom inset; the footer's measures (its insets, the pill, the gap
+		   beside it), which the ⋯ menu over it and plan review's dock are placed by */
+		--pp-x: 20px;
+		--pp-bar-top: 12px;
+		--pp-bar-end: 14px;
+		--pp-go: 52px;
+		--pp-gap: 10px;
+		/* ---------- head: leading text action · centered title over a mono subtitle · Done/Later */
+		.sf-ov-head {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			align-items: center;
+			column-gap: 8px;
+			padding: 0 12px;
+			> * {
+				grid-row: 1;
+			}
+			> :is(.sf-ov-ic, .sf-ov-title, .sf-ov-meta) {
+				display: none;
+			}
+			> .pp-lead {
+				grid-column: 1;
+				justify-self: start;
+			}
+			/* the title spans the head, kept clear of the text actions on either side so a long subtitle
+			   ellipsizes instead of covering them */
+			> .pp-ht {
+				grid-column: 1 / -1;
+				margin: 0 96px;
+			}
+			> :is(.sf-ov-done, .pp-trail, .sf-ov-end) {
+				grid-column: 3;
+				justify-self: end;
+			}
+		}
+		/* the title block takes a hold (usage's refresh): at least 34px tall */
+		.pp-ht {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			min-height: 34px;
+			min-width: 0;
+			text-align: center;
+		}
+		.pp-title {
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			font: 600 17px/22px var(--sans);
+			letter-spacing: -0.02em;
+			color: var(--t1);
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		/* a block, so a long subtitle ends in an ellipsis instead of cutting both ends */
+		.pp-sub {
+			display: block;
+			text-align: center;
+			max-width: 100%;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			font: 13px/17px var(--sans);
+			color: var(--t3);
+			/* usage's "Updated 25s ago", moved here, reads as the mono phrase */
+			> .sf-row {
+				justify-content: center;
+				gap: 0.6ch;
+				text-transform: lowercase;
+				> * {
+					font: inherit;
+					color: inherit;
+				}
+			}
+		}
+		/* the head's actions are text: the leading one quiet, the trailing one (Done, Later) accent */
+		:is(.pp-lead, .pp-trail) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 2px;
+			height: var(--tp-ctl);
+			padding: 0 8px;
+			border: 0;
+			background: none;
+			font: 17px/1 var(--sans);
+			color: var(--t2);
+			white-space: nowrap;
+			-aiden-vibrancy: none;
+		}
+		.pp-trail {
+			font-weight: 600;
+			color: var(--accent-ink);
+		}
+		.sf-ov-body {
+			gap: 14px;
+			padding: 4px var(--pp-x) var(--pp-x);
+		}
+		/* omp's own footer rows and keycap hints give way to the sheet's footer */
+		.sf-ov-body > .sf-col > .sf-row[data-role='omp.actions'],
+		.sf-row[data-role='omp.overlay.hints'] {
+			display: none;
+		}
+
+		/* ---------- footer: one solid primary, at most one quiet action or a bare ⋯ */
+		.pp-bar {
+			flex: none;
+			display: flex;
+			align-items: center;
+			gap: var(--pp-gap);
+			padding: var(--pp-bar-top) 16px var(--pp-bar-end);
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		.pp-go {
+			flex: 1 1 auto;
+			min-width: 0;
+			height: var(--pp-go);
+			padding: 0 20px;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			background-color: var(--accent-fill);
+			font: 600 17px/1 var(--sans);
+			letter-spacing: -0.01em;
+			color: #fff;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			&:active {
+				background-color: var(--accent-fill-press);
+			}
+			/* Cancel job: the destructive primary */
+			&.danger {
+				background-color: var(--bad-fill);
+				&:active {
+					background-color: var(--bad-fill-press);
+				}
+			}
+		}
+		.pp-more {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: var(--pp-go);
+			height: var(--pp-go);
+			padding: 0;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			background: none;
+			color: var(--t2);
+			&:active {
+				background: var(--fill-2);
+			}
+			.ico {
+				width: 20px;
+				height: 20px;
+			}
+		}
+		.pp-quiet {
+			flex: none;
+			height: var(--tp-ctl);
+			padding: 0 12px;
+			border: 0;
+			background-color: transparent;
+			font: 500 16px/1 var(--sans);
+			color: var(--t1);
+			white-space: nowrap;
+		}
+
+		/* ---------- menu: grows from ⋯ (over the footer) or from a long-pressed paragraph */
+		.pp-dim {
+			position: absolute;
+			inset: 0;
+			z-index: 29;
+		}
+		.pp-menu {
+			position: absolute;
+			left: 12px;
+			z-index: 30;
+			display: flex;
+			flex-direction: column;
+			width: min(320px, calc(100% - 24px));
+			padding: 6px 0;
+			border-radius: 22px;
+			background: var(--bg-6);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 24px 60px -12px rgba(0, 0, 0, 0.6);
+			transform-origin: 24px 100%;
+			animation: pp-grow 0.8s var(--ph-spring);
+			&.at-foot {
+				bottom: calc(
+					var(--pp-bar-top) + var(--pp-go) + var(--pp-bar-end) + 2px + var(--tn-home, 0px)
+				);
+			}
+		}
+		.pp-row {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+			column-gap: 12px;
+			min-height: 52px;
+			padding: 8px 20px;
+			border: 0;
+			background-color: transparent;
+			text-align: left;
+			color: var(--t1);
+			> .pp-row-l {
+				grid-column: 1;
+				font: 17px/22px var(--sans);
+				letter-spacing: -0.01em;
+			}
+			> .pp-row-d {
+				grid-column: 1;
+				font: 13px/17px var(--sans);
+				color: var(--t3);
+			}
+			> .pp-row-ic {
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				color: var(--t2);
+				.ico {
+					width: 18px;
+					height: 18px;
+				}
+			}
+		}
+	}
+
+	/* the pull-to-refresh line shows only while a usage pull is under way */
+	html.tn-phone .sf-overlay.ph .pp-pull {
+		display: none;
+	}
+
+	/* ---------- plan review: one reading column under section chips */
+	html.tn-phone .sf-overlay.ph[data-role='omp.overlay.planReview'] {
+		/* the dock's second line: the model and Save */
+		--pp-minor: 40px;
+		/* the sections: one joined track; the current one a flat plate */
+		.pp-chips {
+			flex: none;
+			display: flex;
+			gap: 0;
+			margin: 2px 16px 12px;
+			padding: 2px;
+			border-radius: var(--ctl-r-touch);
+			background-color: var(--fill-2);
+			overflow-x: auto;
+			scrollbar-width: none;
+			-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+			mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+		}
+		.pp-chip {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			height: 36px;
+			padding: 0 14px;
+			border: 0;
+			border-radius: 6px;
+			background-color: transparent;
+			font: 500 14px/1 var(--sans);
+			color: var(--t2);
+			white-space: nowrap;
+			&.on {
+				background-color: var(--fill-3);
+				color: var(--t1);
+			}
+		}
+		.pp-chip-n {
+			font: 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--ink-pen, var(--warn-ink));
+		}
+		/* the plan scrolls as one column in the body; a long press opens its menu, not a selection */
+		.sf-ov-body {
+			gap: 16px;
+			user-select: none;
+			-webkit-user-select: none;
+			> .sf-col {
+				flex: none;
+				min-height: auto;
+				> :is(.sf-row:not([data-role]), [data-role='omp.plan.body']) {
+					flex: none;
+					min-height: auto;
+				}
+				> .sf-row:not([data-role]) > *,
+				> [data-role='omp.plan.body'] {
+					overflow: visible;
+				}
+				/* the Contents rail becomes the chips; tools, prompt and exits move to the head and footer */
+				> .sf-row:not([data-role]) > .sf-col:not([data-role]),
+				> :is(
+					[data-role='omp.plan.tools'],
+					[data-role='omp.plan.prompt'],
+					[data-role='omp.plan.options']
+				) {
+					display: none;
+				}
+				/* the newer omp's dock is the footer itself (.pp-bar stays away: it reads the older
+				   exits): stuck to the sheet's foot over the scrolling plan, Approve ▾ the solid primary,
+				   the model and Save on a line under it (their menus open upward, clear of the sheet's
+				   foot); Cancel is the head's Later */
+				> [data-role='omp.plan.dock'] {
+					position: sticky;
+					bottom: 0;
+					z-index: 1;
+					flex-wrap: wrap;
+					gap: var(--pp-gap);
+					margin: 0 calc(0px - var(--pp-x)) calc(0px - var(--pp-x));
+					padding: var(--pp-bar-top) 16px var(--pp-bar-end);
+					/* the sheet's scroll edge: the plan passes under it frosted past reading */
+					backdrop-filter: blur(24px);
+					box-shadow: inset 0 1px 0 var(--l1);
+					> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+						height: 32px;
+						padding: 0 14px;
+						border-radius: var(--ctl-r-touch);
+						font: 500 14px/1 var(--sans);
+					}
+					> :is(.sf-row, .sf-button)[data-role='omp.btn'][data-id$='cancel'] {
+						display: none;
+					}
+				}
+			}
+		}
+		.sf-buttons[data-variant='split'][data-role='omp.plan.approve'] {
+			order: -1;
+			flex: 1 1 100%;
+			> .sf-button {
+				flex: 1 1 auto;
+				justify-content: center;
+				height: var(--pp-go);
+				padding: 0 20px;
+				font: 600 17px/1 var(--sans);
+				letter-spacing: -0.01em;
+			}
+			> .sf-menu:last-child:not(:first-child) > .sf-menu-trigger {
+				width: 56px;
+				min-height: var(--pp-go);
+			}
+			.sf-kbd {
+				display: none;
+			}
+		}
+		.sf-menu[data-role='omp.plan.model'] > .sf-menu-trigger {
+			height: var(--pp-minor);
+			padding: 0 14px 0 16px;
+			font: 500 15px/1 var(--sans);
+		}
+		/* their menus as the sheet's own menu (.pp-menu): opaque, round, rows a finger tall */
+		:is(.sf-buttons[data-role='omp.plan.approve'], .sf-menu[data-role='omp.plan.model'])
+			.sf-menu-pop {
+			padding: 6px;
+			border-radius: 22px;
+			background: var(--bg-6);
+			box-shadow:
+				0 0 0 0.5px var(--pop-edge),
+				0 24px 60px -12px rgba(0, 0, 0, 0.6);
+			.sf-menu-item.rich {
+				min-height: 56px;
+				padding-right: 14px;
+				border-radius: 16px;
+				font-size: 16px;
+			}
+			.sf-menu-detail {
+				font-size: 13px;
+			}
+		}
+		/* the plan as a `doc` grows with the column: the body scrolls it, so the doc's comment strip
+		   (doc.css .narrow) sticks above the dock: --doc-foot is the dock's height (its two lines,
+		   the gap between them and its insets) */
+		.sf-col[data-role='omp.plan.body'] > .sf-doc[data-role='omp.plan.doc'] {
+			--doc-foot: calc(
+				var(--pp-bar-top) + var(--pp-go) + var(--pp-gap) + var(--pp-minor) + var(--pp-bar-end)
+			);
+			flex: none;
+			-webkit-mask-image: none;
+			mask-image: none;
+			> .sf-doc-scroll {
+				overflow: visible;
+			}
+			.sf-doc-card {
+				padding: 12px 14px;
+				border-radius: 16px;
+				font: 15px/1.45 var(--sans);
+			}
+		}
+		.pp-h1 {
+			font: 700 26px/1.2 var(--sans);
+			letter-spacing: -0.025em;
+			color: var(--t1);
+		}
+		.sf-col[data-role='omp.plan.body'] {
+			gap: 18px;
+			> * {
+				max-width: none;
+			}
+			.sf-md {
+				font-size: 17px;
+				line-height: 1.6;
+				h2 {
+					font-size: 21px;
+				}
+			}
+		}
+		[data-role='omp.plan.note'] {
+			margin: 2px 0 4px;
+			padding: 12px 14px;
+			border-radius: 14px;
+			font: 15px/1.45 var(--sans);
+			background: rgb(from var(--ink-pen, var(--warn)) r g b / 12%);
+			box-shadow: inset 0 0 0 1px rgb(from var(--ink-pen, var(--warn)) r g b / 22%);
+			> .sf-text:first-child:not(:last-child) {
+				color: var(--ink-pen, var(--warn-ink));
+			}
+		}
+		/* a note being written: omp's field under the plan, its keycap hints gone */
+		[data-role='omp.plan.feedback'] {
+			padding: 12px 14px;
+			border-radius: 14px;
+			font: 15px/1.45 var(--sans);
+			background: rgb(from var(--ink-pen, var(--warn)) r g b / 10%);
+		}
+	}
+
+	/* ---------- usage: Overview | Details, wrapping figures, a quota bar per window */
+	html.tn-phone .sf-overlay.ph[data-role='omp.overlay.usage'] {
+		/* a provider's status dot at a readable size */
+		[data-role='omp.usage.dot'] {
+			width: 12px;
+			font-size: 11px;
+		}
+		/* pull to refresh (panels_phone.rs `pull_to_refresh`): the content's top follows the finger,
+		   a line under the head says what letting go does; armed, it reads in the accent */
+		.pp-pull {
+			flex: none;
+			height: 0;
+			overflow: hidden;
+			text-align: center;
+			font: 500 13px/1 var(--sans);
+			color: var(--t3);
+		}
+		.sf-ov-card.pp-pulling .pp-pull {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: var(--pp-pull, 0px);
+		}
+		.sf-ov-card.pp-armed .pp-pull {
+			color: var(--accent-ink);
+		}
+		/* at its top the body takes no vertical pans: a finger's pull reaches pull_to_refresh */
+		.sf-ov-body.pp-top {
+			touch-action: pan-x pinch-zoom;
+		}
+		.sf-row[data-role='omp.usage.head'] {
+			gap: 10px;
+			min-height: 40px;
+			> .sf-spacer {
+				display: none;
+			}
+			/* the outlined group: a hairline round the whole, dividers, the current one a flat plate */
+			> .sf-tabs {
+				flex: 1 1 auto;
+				height: 34px;
+				padding: 0;
+				overflow: hidden;
+				border-radius: var(--ctl-r-touch);
+				background: none;
+				box-shadow: inset 0 0 0 1px var(--l2);
+				.sf-tab {
+					flex: 1 1 0;
+					justify-content: center;
+					height: 34px;
+					border-radius: 0;
+					background: none;
+					box-shadow: none;
+					font: 500 14px/1 var(--sans);
+					color: var(--t3);
+					& + .sf-tab {
+						box-shadow: inset 1px 0 0 var(--l2);
+					}
+					&.on {
+						background: var(--fill-2);
+						-aiden-rim: none;
+						color: var(--t1);
+					}
+				}
+			}
+			> [data-role='omp.btn'] {
+				height: 32px;
+				padding: 0 12px;
+				border-radius: var(--ctl-r-touch);
+				font: 500 14px/1 var(--sans);
+				box-shadow: none;
+			}
+		}
+		/* four figures as two by two tiles; a figure wraps instead of cutting to "$71." */
+		.sf-row[data-role='omp.usage.stats'] {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+			padding: 0;
+			background: none;
+			box-shadow: none;
+		}
+		.sf-col[data-role='omp.usage.stat'] {
+			gap: 4px;
+			padding: 14px 16px 16px;
+			border-radius: 22px;
+			background: var(--fill-2);
+			box-shadow: none;
+			&:first-child {
+				box-shadow: none;
+			}
+			.sf-chart[data-kind='spark'] {
+				display: none;
+			}
+		}
+		[data-role='omp.usage.stat.label'] {
+			font: 14px/18px var(--sans);
+		}
+		:is([data-role='omp.usage.stat.value'], [data-role='omp.usage.stat.sub']) {
+			min-width: 0;
+			white-space: normal;
+			overflow: visible;
+			text-overflow: clip;
+			overflow-wrap: anywhere;
+		}
+		[data-role='omp.usage.stat.value'] {
+			font: 600 30px/36px var(--sans);
+			.sf-t-dim {
+				font-size: 17px;
+			}
+		}
+		[data-role='omp.usage.stat.sub'] {
+			font: 14px/19px var(--sans);
+		}
+		.sf-row[data-role='omp.usage.section'] {
+			min-height: 36px;
+			> [data-role='omp.usage.section.title'] {
+				font: 500 15px/1.3 var(--sans);
+				color: var(--t3);
+			}
+			> :is([data-role='omp.usage.section.meta'], .sf-spinner) {
+				font-size: 14px;
+			}
+		}
+		/* a provider: name, accounts and banked resets on one line (a chevron when it opens Details),
+		   then each window's label and what's left over its bar and reset time */
+		.sf-row[data-role='omp.usage.provider'] {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 6px;
+			margin: 0 -12px;
+			padding: 14px 12px;
+			border-radius: 18px;
+		}
+		.sf-col[data-role='omp.usage.provider.head'] {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: 10px;
+			padding-top: 0;
+		}
+		.pp-prov .sf-col[data-role='omp.usage.provider.head']::after {
+			content: '›';
+			margin-left: auto;
+			font: 400 24px/1 var(--sans);
+			color: var(--t4);
+		}
+		[data-role='omp.usage.provider.name'] {
+			font: 600 17px/24px var(--sans);
+		}
+		[data-role='omp.usage.provider.meta'] {
+			padding-left: 0;
+			font: 14px/20px var(--sans);
+			&[title*='banked'] {
+				padding: 0 10px;
+				border-radius: 999px;
+				background: var(--ok-tint);
+			}
+		}
+		.sf-col[data-role='omp.usage.windows'] {
+			gap: 10px;
+		}
+		.sf-row[data-role='omp.usage.window'] {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-rows: auto auto auto;
+			row-gap: 6px;
+			column-gap: 12px;
+			> * {
+				grid-row: auto;
+			}
+			> [data-role='omp.usage.label'] {
+				grid-column: 1;
+				grid-row: 1;
+				font: 16px/21px var(--sans);
+				color: var(--t1);
+				white-space: normal;
+			}
+			> :is([data-role='omp.usage.pct'], [data-role='omp.usage.amount']) {
+				grid-column: 2;
+				grid-row: 1;
+				font: 15px/21px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+			> :is(.sf-meter, .sf-progress) {
+				grid-column: 1 / span 2;
+				grid-row: 2;
+			}
+			> [data-role='omp.usage.reset'] {
+				grid-column: 1 / span 2;
+				grid-row: 3;
+				font-size: 13px;
+				text-align: left;
+			}
+		}
+		/* quota bars fill from empty when they first show (smooth .6s) */
+		.sf-row[data-role='omp.usage.window'] .sf-meter {
+			.sf-mt-track {
+				height: 6px;
+				border-radius: 999px;
+			}
+			.sf-mt-fill {
+				transform-origin: 0 50%;
+				animation: pp-fill 0.6s spring(600ms, 0) both;
+			}
+		}
+		.sf-row[data-role='omp.usage.footnote'] {
+			grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+			column-gap: 12px;
+			font-size: 14px;
+			> [data-role='omp.usage.footnote.k'] {
+				padding-left: 0;
+			}
+		}
+		.sf-col[data-role='omp.usage.activity'] .sf-chart[data-kind='heatmap'] {
+			overflow-x: auto;
+		}
+	}
+
+	/* ---------- sign-in: the code is the hero; one pill copies it and opens the page */
+	html.tn-phone .sf-overlay.ph[data-role='omp.overlay.login'] {
+		[data-role='omp.login.lead'] {
+			font: 15px/21px var(--sans);
+			text-align: center;
+		}
+		[data-role='omp.login.code'] {
+			height: 112px;
+			border-radius: 22px;
+			background-color: rgb(0 0 0 / 22%);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			.sf-t-mono,
+			&.sf-text {
+				font: 500 38px/112px var(--sans);
+				font-variant-numeric: tabular-nums;
+				letter-spacing: 0.16em;
+			}
+			> .sf-icon {
+				display: none;
+			}
+			/* a tap copied it: "✓ Copied" under the code for 2 s */
+			&.pp-copied::after {
+				content: '✓ Copied';
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 12px;
+				font: 500 15px/20px var(--sans);
+				letter-spacing: 0;
+				text-align: center;
+				color: var(--ok-ink);
+				animation: ph-fade 0.2s linear;
+			}
+		}
+		[data-role='omp.login.link'] {
+			height: 56px;
+			padding: 0 12px 0 16px;
+			gap: 10px;
+			border-radius: var(--ctl-r-touch);
+			background: var(--fill-2);
+			box-shadow: none;
+			> [data-role='omp.btn'] {
+				height: 32px;
+				padding: 0 12px;
+				border-radius: var(--ctl-r-touch);
+				background-color: var(--fill-3);
+				box-shadow: none;
+				font: 500 14px/1 var(--sans);
+				color: var(--t1);
+			}
+		}
+		[data-role='omp.login.url'] .sf-t-mono {
+			font-size: 15px;
+		}
+		[data-role='omp.login.shortcut'] {
+			margin-top: -4px;
+			padding-left: 18px;
+			font-size: 14px;
+		}
+		[data-role='omp.login.status'] {
+			gap: 10px;
+			font: 15px/21px var(--sans);
+		}
+		/* a finished stage's check draws on */
+		[data-role='omp.login.done']:not([data-tone]) > .sf-icon {
+			color: var(--ok);
+			animation: pp-draw 0.26s var(--ph-spring) both;
+		}
+		/* a field: its label and Paste on one line, the field under them */
+		[data-role='omp.login.prompt'] {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 10px;
+			> [data-role='omp.login.label'] {
+				flex: 1 1 0;
+				min-width: 0;
+				font: 500 15px/21px var(--sans);
+			}
+			> [data-role='omp.form.field'] {
+				flex: 1 0 100%;
+				order: 2;
+			}
+			> .pp-paste {
+				order: 1;
+			}
+			.sf-input {
+				height: 52px;
+				padding: 0 16px;
+				border-radius: var(--ctl-r-touch);
+			}
+			.sf-ed-text,
+			.sf-ed-ph {
+				font-size: 15px;
+			}
+			[data-role='omp.form.field'] > .sf-text {
+				font: 14px/19px var(--sans);
+			}
+		}
+		.pp-paste {
+			flex: none;
+			height: 32px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: var(--ctl-r-touch);
+			background-color: var(--fill-2);
+			font: 500 14px/1 var(--sans);
+			color: var(--t1);
+		}
+	}
+}
+
+@keyframes pp-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pp-fill {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes pp-grow {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+}
+
+@keyframes pp-draw {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+}
+
+/* holds (panels_phone.rs .pp-holds): the title while it refreshes, plan review's sections */
+@scope (html.tn-phone) {
+	html.tn-phone .sf-overlay.ph .pp-holds {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+		&.pp-ht {
+			-aiden-hold: var(--tp-hold, 0.96);
+		}
+	}
+}

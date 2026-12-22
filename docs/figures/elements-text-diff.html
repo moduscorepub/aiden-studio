@@ -1,0 +1,28 @@
+<sf-col gap="sm">
+<sf-diff path="src/app.lua" mode="unified">
+@@ -3,4 +3,4 @@ function start(cfg)
+ local port = cfg.port
+-local host = "localhost"
++local host = cfg.host
+ log("on " .. port)
+-return serve(host)
++return serve(host, tls)
+@@ -20,2 +20,3 @@ return {
+ start = start,
++stop = stop,
+ }
+</sf-diff>
+<sf-diff path="src/app.lua" mode="split">
+@@ -3,4 +3,4 @@ function start(cfg)
+ local port = cfg.port
+-local host = "localhost"
++local host = cfg.host
+ log("on " .. port)
+-return serve(host)
++return serve(host, tls)
+@@ -20,2 +20,3 @@ return {
+ start = start,
++stop = stop,
+ }
+</sf-diff>
+</sf-col>

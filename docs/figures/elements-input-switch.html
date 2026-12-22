@@ -1,0 +1,20 @@
+<meta name="width" content="720">
+<meta name="font" content="sans">
+<sf-row gap="lg">
+<sf-col gap="sm" :grow="1">
+<sf-switch label="Wrap long lines" hint="Soft-wrap instead of scrolling" on></sf-switch>
+<sf-switch label="Show timestamps"></sf-switch>
+<sf-switch label="Sync settings" hint="Sign in to sync" disabled="Sign in to sync"></sf-switch>
+</sf-col>
+<sf-col gap="xs" :grow="1">
+<sf-switch variant="compact" label="Follow output" on></sf-switch>
+<sf-switch variant="compact" label="Show hidden files"></sf-switch>
+<sf-switch variant="compact" label="Group by status" on></sf-switch>
+<sf-switch variant="compact" label="Locked" on disabled></sf-switch>
+</sf-col>
+<sf-col gap="sm" :grow="1">
+<sf-switch variant="segment" label="Auto-update" on></sf-switch>
+<sf-switch variant="segment" label="Telemetry"></sf-switch>
+<sf-switch variant="segment" label="Theme" :labels='["Light","Dark"]' on></sf-switch>
+</sf-col>
+</sf-row>

@@ -1,0 +1,15 @@
+[work_review.title]
+en = "Review recorded changes"
+fr = "Examiner les modifications enregistrées"
+
+[work_review.no_files]
+en = "No files were recorded for these changes."
+fr = "Aucun fichier n’a été enregistré pour ces modifications."
+
+[work_review.no_patch]
+en = "No diff lines were recorded for this file."
+fr = "Aucune ligne de diff n’a été enregistrée pour ce fichier."
+
+[work_review.file_stat]
+en = "{path}, lines added: {added}, lines removed: {removed}"
+fr = "{path}, lignes ajoutées : {added}, lignes supprimées : {removed}"

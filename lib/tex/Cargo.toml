@@ -1,0 +1,22 @@
+[package]
+name = "aiden-tex"
+description = "TeX math typeset natively: a TeX parser, TeX/OpenType MATH layout on the bundled Latin Modern Math font, and vector glyph outlines for SVG."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+parking_lot.workspace = true
+skrifa.workspace = true
+aiden-color.workspace = true
+aiden-i18n.workspace = true
+aiden-math.workspace = true
+aiden-text.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- The reference render of DESIGN.md. bench.ts shoots it through the Electron starter to make
+     reference.png; it never enters a trial workspace. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url("fonts/GeistVariable.ttf"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; background: #fff; }
+body { font-family: Geist; color: #1d1c1d; position: relative; }
+.row { display: flex; align-items: center; }
+.center { display: flex; align-items: center; justify-content: center; }
+
+/* Top bar */
+.top { position: absolute; left: 0; top: 0; width: 1280px; height: 44px; background: #2d1030; }
+.search { position: absolute; left: 360px; top: 8px; width: 560px; height: 28px; border-radius: 6px; background: #4f2a52; padding-left: 12px; font-size: 13px; line-height: 20px; color: #d5c7d6; }
+.me { position: absolute; left: 1240px; top: 8px; width: 28px; height: 28px; border-radius: 6px; background: #1d4ed8; color: #fff; font-size: 11px; line-height: 16px; font-weight: 700; }
+.presence { position: absolute; width: 10px; height: 10px; border-radius: 5px; }
+.presence::after { content: ""; position: absolute; left: 2px; top: 2px; width: 6px; height: 6px; border-radius: 3px; background: var(--dot); }
+
+/* Workspace rail */
+.rail { position: absolute; left: 0; top: 44px; width: 64px; height: 756px; background: #2d1030; }
+.tile { position: absolute; left: 14px; width: 36px; height: 36px; border-radius: 8px; font-size: 16px; line-height: 20px; font-weight: 700; }
+
+/* Channel sidebar */
+.side { position: absolute; left: 64px; top: 44px; width: 260px; height: 756px; background: #3d1640; border-right: 1px solid #5b2e5e; }
+.side-head { height: 52px; border-bottom: 1px solid #5b2e5e; padding: 0 16px; justify-content: space-between; }
+.ws { font-size: 18px; line-height: 24px; font-weight: 700; color: #fff; }
+.compose { width: 28px; height: 28px; border-radius: 6px; background: #fff; color: #3d1640; font-size: 18px; line-height: 20px; font-weight: 600; }
+.items { padding: 8px 8px 0; }
+.item { height: 28px; border-radius: 6px; padding: 0 8px 0 12px; font-size: 14px; line-height: 20px; color: #d5c7d6; position: relative; }
+.item .grow { flex: 1; }
+.label { margin-top: 16px; height: 28px; padding-left: 12px; font-size: 13px; line-height: 20px; font-weight: 500; color: #a895aa; }
+.hash { width: 16px; }
+.unread { color: #fff; font-weight: 700; }
+.selected { background: #1264a3; color: #fff; }
+.badge { height: 18px; min-width: 18px; border-radius: 9px; padding: 0 6px; background: #e01e5a; color: #fff; font-size: 12px; line-height: 16px; font-weight: 700; }
+.dm-avatar { position: relative; width: 20px; height: 20px; border-radius: 4px; color: #fff; font-size: 9px; line-height: 12px; font-weight: 700; margin-right: 8px; }
+.dm-avatar .presence { left: 15px; top: 15px; background: #3d1640; }
+.you { margin-left: 6px; font-size: 13px; color: #a895aa; }
+
+/* Main */
+.main { position: absolute; left: 324px; top: 44px; width: 956px; height: 756px; }
+.head { height: 52px; border-bottom: 1px solid #e8e8e8; padding: 0 20px; justify-content: space-between; }
+.channel { font-size: 18px; line-height: 24px; font-weight: 700; }
+.members { height: 32px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 10px 0 4px; }
+.stack { position: relative; width: 60px; height: 24px; }
+.stack div { position: absolute; top: 0; width: 24px; height: 24px; border-radius: 6px; border: 2px solid #fff; }
+.count { margin-left: 6px; font-size: 13px; line-height: 20px; font-weight: 600; color: #616061; }
+.tabs { height: 36px; border-bottom: 1px solid #e8e8e8; padding: 0 20px; gap: 24px; align-items: stretch; }
+.tab { font-size: 13px; line-height: 20px; font-weight: 500; color: #616061; display: flex; align-items: center; position: relative; }
+.tab.on { font-weight: 600; color: #1d1c1d; }
+.tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #1d1c1d; }
+
+.feed { padding: 16px 20px 0; }
+.today { height: 24px; position: relative; }
+.today::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 1px; background: #e8e8e8; }
+.today span { position: relative; height: 24px; border: 1px solid #dddddd; border-radius: 12px; background: #fff; padding: 0 12px; font-size: 12px; line-height: 16px; font-weight: 600; display: flex; align-items: center; }
+.msg { display: flex; gap: 8px; margin-top: 16px; }
+.msg.first { margin-top: 8px; }
+.msg.grouped { margin-top: 4px; padding-left: 44px; }
+.avatar { width: 36px; height: 36px; border-radius: 8px; color: #fff; font-size: 14px; line-height: 20px; font-weight: 700; flex: none; }
+.body { width: 872px; }
+.name-line { display: flex; align-items: baseline; gap: 8px; }
+.name { font-size: 15px; line-height: 22px; font-weight: 700; }
+.time { font-size: 12px; line-height: 16px; color: #616061; }
+.text { font-size: 15px; line-height: 22px; }
+.mention { display: inline-block; line-height: 20px; padding: 0 2px; border-radius: 4px; background: #e8f5fa; color: #1264a3; font-weight: 500; }
+.reactions { margin-top: 6px; display: flex; gap: 6px; }
+.reaction { height: 24px; border-radius: 12px; border: 1px solid #f4f4f4; background: #f4f4f4; padding: 0 8px 0 6px; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.reaction.mine { background: #e8f5fa; border-color: #1d9bd1; color: #1264a3; }
+.emoji { width: 14px; height: 14px; border-radius: 7px; }
+.thread { margin-top: 4px; height: 28px; font-size: 13px; line-height: 20px; }
+.mini { width: 20px; height: 20px; border-radius: 4px; color: #fff; font-size: 9px; line-height: 12px; font-weight: 700; margin-right: 4px; }
+.replies { margin-left: 4px; font-weight: 700; color: #1264a3; }
+.last { margin-left: 8px; color: #616061; }
+.new { margin-top: 16px; height: 16px; gap: 8px; }
+.new::before { content: ""; flex: 1; height: 1px; background: #e01e5a; }
+.new span { font-size: 12px; line-height: 16px; font-weight: 700; color: #e01e5a; }
+.file { margin-top: 6px; width: 360px; height: 60px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; gap: 12px; }
+.pdf { width: 36px; height: 36px; border-radius: 6px; background: #e01e5a; color: #fff; font-size: 10px; line-height: 12px; font-weight: 700; }
+.fname { font-size: 14px; line-height: 20px; font-weight: 600; }
+.fmeta { font-size: 12px; line-height: 16px; color: #616061; }
+
+.composer { position: absolute; left: 20px; top: 640px; width: 916px; height: 96px; border: 1px solid #bbbabb; border-radius: 8px; }
+.placeholder { position: absolute; left: 11px; top: 11px; font-size: 14px; line-height: 20px; color: #8d8c8d; }
+.toolbar { position: absolute; left: 11px; right: 7px; bottom: 7px; height: 28px; justify-content: space-between; }
+.tools { gap: 12px; font-weight: 500; color: #616061; }
+.plus { width: 24px; height: 24px; border-radius: 12px; background: #f4f4f4; font-size: 16px; line-height: 20px; }
+.aa { font-size: 13px; line-height: 20px; font-weight: 600; }
+.at { font-size: 14px; line-height: 20px; }
+.send { height: 28px; border-radius: 6px; padding: 0 12px; background: #007a5a; color: #fff; font-size: 13px; line-height: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+	<div class="top">
+		<div class="search row">Search Northwind</div>
+		<div class="me center">MK<div class="presence" style="left: 23px; top: 23px; background: #2d1030; --dot: #2bac76"></div></div>
+	</div>
+
+	<div class="rail">
+		<div class="tile center" style="top: 12px; background: #fff; color: #3d1640">N</div>
+		<div class="tile center" style="top: 60px; background: #ecb22e; color: #2d1030">D</div>
+		<div class="tile center" style="top: 108px; background: #4f2a52; color: #d5c7d6; font-size: 20px; line-height: 24px; font-weight: 400">+</div>
+	</div>
+
+	<div class="side">
+		<div class="side-head row"><div class="ws">Northwind</div><div class="compose center">+</div></div>
+		<div class="items">
+			<div class="item row">Threads</div>
+			<div class="item row"><span class="grow">Mentions &amp; reactions</span><span class="badge center">2</span></div>
+			<div class="item row">Drafts &amp; sent</div>
+			<div class="label row">Channels</div>
+			<div class="item row"><span class="hash">#</span>general</div>
+			<div class="item row selected"><span class="hash">#</span>design-system</div>
+			<div class="item row unread"><span class="hash">#</span>engineering</div>
+			<div class="item row"><span class="hash">#</span>launches</div>
+			<div class="item row"><span class="hash">#</span>random</div>
+			<div class="label row">Direct messages</div>
+			<div class="item row"><div class="dm-avatar center" style="background: #0b7a75">PR<div class="presence" style="--dot: #2bac76"></div></div>Priya Raman</div>
+			<div class="item row"><div class="dm-avatar center" style="background: #c2410c">TO<div class="presence" style="--dot: #a895aa"></div></div>Tomás Ortega</div>
+			<div class="item row unread"><div class="dm-avatar center" style="background: #9d174d">LF<div class="presence" style="--dot: #2bac76"></div></div><span class="grow">Lena Fischer</span><span class="badge center">1</span></div>
+			<div class="item row"><div class="dm-avatar center" style="background: #1d4ed8">MK<div class="presence" style="--dot: #2bac76"></div></div>Mira Kowalski<span class="you">you</span></div>
+		</div>
+	</div>
+
+	<div class="main">
+		<div class="head row">
+			<div class="channel"># design-system</div>
+			<div class="members row">
+				<div class="stack">
+					<div style="left: 0; background: #0b7a75"></div>
+					<div style="left: 18px; background: #c2410c"></div>
+					<div style="left: 36px; background: #9d174d"></div>
+				</div>
+				<div class="count">24</div>
+			</div>
+		</div>
+		<div class="tabs row"><div class="tab on">Messages</div><div class="tab">Files</div><div class="tab">Pins</div></div>
+
+		<div class="feed">
+			<div class="today center"><span>Today</span></div>
+
+			<div class="msg first">
+				<div class="avatar center" style="background: #0b7a75">PR</div>
+				<div class="body">
+					<div class="name-line"><span class="name">Priya Raman</span><span class="time">10:02 AM</span></div>
+					<div class="text">Morning! The new token pipeline is live on staging: every color, radius and spacing value now comes from one source, and the Figma variables sync on each merge to main. Shout if anything looks off.</div>
+					<div class="reactions">
+						<div class="reaction mine row"><div class="emoji" style="background: #ecb22e"></div>3</div>
+						<div class="reaction row"><div class="emoji" style="background: #2bac76"></div>2</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="msg">
+				<div class="avatar center" style="background: #c2410c">TO</div>
+				<div class="body">
+					<div class="name-line"><span class="name">Tomás Ortega</span><span class="time">10:14 AM</span></div>
+					<div class="text">Ported the button and input specs to the new tokens. <span class="mention">@Priya Raman</span> can you check the focus states before Thursday?</div>
+					<div class="thread row">
+						<div class="mini center" style="background: #0b7a75">PR</div>
+						<div class="mini center" style="background: #9d174d">LF</div>
+						<span class="replies">3 replies</span><span class="last">Last reply 12 minutes ago</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="new row"><span>New</span></div>
+
+			<div class="msg">
+				<div class="avatar center" style="background: #9d174d">LF</div>
+				<div class="body">
+					<div class="name-line"><span class="name">Lena Fischer</span><span class="time">10:31 AM</span></div>
+					<div class="text">Uploaded the component audit for the dashboard:</div>
+					<div class="file row">
+						<div class="pdf center">PDF</div>
+						<div><div class="fname">dashboard-audit.pdf</div><div class="fmeta">PDF · 2.4 MB</div></div>
+					</div>
+				</div>
+			</div>
+			<div class="msg grouped"><div class="text">Biggest gaps are empty states and the table density toggle.</div></div>
+
+			<div class="msg">
+				<div class="avatar center" style="background: #1d4ed8">MK</div>
+				<div class="body">
+					<div class="name-line"><span class="name">Mira Kowalski</span><span class="time">10:40 AM</span></div>
+					<div class="text">Thanks both, I'll pair with Priya on focus rings tomorrow and post the before and after here.</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="composer">
+			<div class="placeholder">Message #design-system</div>
+			<div class="toolbar row">
+				<div class="tools row"><div class="plus center">+</div><span class="aa">Aa</span><span class="at">@</span></div>
+				<div class="send center">Send</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

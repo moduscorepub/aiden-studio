@@ -1,0 +1,4 @@
+app.py:3: error: Incompatible return value type (got "int", expected "str")  [return-value]
+app.py:5: error: Incompatible types in assignment (expression has type "str", variable has type "int")  [assignment]
+app.py:6: note: Revealed type is "Literal[1]?"
+Found 2 errors in 1 file (checked 1 source file)

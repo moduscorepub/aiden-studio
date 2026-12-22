@@ -1,0 +1,7 @@
+/* The retained menu's host (`data-component="kit-menu"`): it owns the menu's
+   state and holds the popover it opens (an owned layer, skinned by the shared
+   `.pop` rules in controls.css), so it must not take part in layout.
+   Registered per host by the menu component, never as a document sheet. */
+:host {
+	display: contents;
+}

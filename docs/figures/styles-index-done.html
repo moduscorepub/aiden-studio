@@ -1,0 +1,20 @@
+<meta name="width" content="460">
+<meta name="role" content="plugin.todo.list">
+<style global>
+.sf-checklist[data-role='todo.steps'] .sf-ck-item.st-done {
+	opacity: 0.5;
+}
+.sf-main[data-surface='plugin.todo.list'] .sf-item[data-mark='done'] .sf-t-del {
+	opacity: 0.6;
+}
+</style>
+<sf-row gap="lg" align="start">
+<sf-col gap="sm" :grow="1" :basis="0">
+<sf-checklist :phases='[{"id":"p","items":[{"id":"a","text":"Draft","status":"done"},{"id":"b","text":"Review","status":"done"},{"id":"c","text":"Ship","status":"active"}]}]'></sf-checklist>
+<sf-list><sf-item id="i1" :label='[{"t":"Buy milk","s":"del"}]'></sf-item></sf-list>
+</sf-col>
+<sf-col gap="sm" :grow="1" :basis="0">
+<sf-checklist role="todo.steps" :phases='[{"id":"p","items":[{"id":"a","text":"Draft","status":"done"},{"id":"b","text":"Review","status":"done"},{"id":"c","text":"Ship","status":"active"}]}]'></sf-checklist>
+<sf-list><sf-item id="i2" mark="done" :label='[{"t":"Buy milk","s":"del"}]'></sf-item></sf-list>
+</sf-col>
+</sf-row>

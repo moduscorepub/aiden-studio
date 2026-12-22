@@ -1,0 +1,18 @@
+<meta name="width" content="760">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-split variant="gutter" :sizes='[0.24,0.46,0.3]' :active="1">
+<sf-list id="nav" selected="nav.inbox">
+<sf-item id="nav.inbox" label="Inbox" value="12"></sf-item>
+<sf-item id="nav.sent" label="Sent"></sf-item>
+<sf-item id="nav.drafts" label="Drafts" value="2"></sf-item>
+</sf-list>
+<sf-text>The middle pane takes what the outer two leave; dragging a handle only moves the two panes beside it.</sf-text>
+<sf-kv :items='[{"k":"from","v":"Ada · Oct 31"}]'></sf-kv>
+</sf-split>
+<sf-split :sizes='[0.25,0.5,0.25]'>
+<sf-text>Left</sf-text>
+<sf-text>Center</sf-text>
+<sf-text>Right</sf-text>
+</sf-split>
+</sf-col>

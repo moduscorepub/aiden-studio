@@ -1,0 +1,27 @@
+# Text edited in place over a selected box's label; a long label grows the
+# box as it is typed (bound arrows follow), and Escape keeps it.
+seed demo
+select 1
+run edit_text
+type " notes"
+wait 400
+shot text-edit
+type " that run on long enough to need more room than the box has, so the box grows down to fit them"
+wait 300
+shot text-edit-grown
+key Escape
+wait 300
+shot text-edit-done
+run tool_text
+click 200 200
+type "asdsadda"
+wait 200
+key Enter
+wait 200
+shot text-edit-enter
+type "s"
+wait 200
+shot text-edit-enter-typed
+key Escape
+wait 200
+shot text-edit-enter-done

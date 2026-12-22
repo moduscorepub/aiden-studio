@@ -1,0 +1,7 @@
+{
+	"src": "- one\n- two\n  continued lazily\n- three\n\nBetween.\n\n* star\n\nAnd.\n\n+ plus",
+	"skipTitle": true,
+	"html": "<ul><li><span class=\"li-t\">one</span></li><li><span class=\"li-t\">two continued lazily</span></li><li><span class=\"li-t\">three</span></li></ul>\n<p>Between.</p>\n<ul><li><span class=\"li-t\">star</span></li></ul>\n<p>And.</p>\n<ul><li><span class=\"li-t\">plus</span></li></ul>",
+	"mermaid": [],
+	"heads": []
+}

@@ -1,0 +1,25 @@
+[package]
+name = "aiden-pdf-gfx"
+description = "Retained GPU display lists for PDF pages over aiden-gfx, aiden-svg-gfx, aiden-path and aiden-text."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+aiden-cache.workspace = true
+aiden-color.workspace = true
+aiden-gfx.workspace = true
+aiden-hash.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-path.workspace = true
+aiden-pdf.workspace = true
+aiden-svg-gfx.workspace = true
+aiden-text.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

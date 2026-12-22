@@ -1,0 +1,19 @@
+/* Banners: the retained `Banners` component sheet. This host exports its slot,
+   card and close button as `::part()` points. */
+
+:host {
+	display: flex;
+	flex-direction: column;
+}
+
+:host::part(slot) {
+	min-height: 0;
+}
+
+:host::part(card) {
+	position: relative;
+}
+
+:host::part(close) {
+	flex: none;
+}

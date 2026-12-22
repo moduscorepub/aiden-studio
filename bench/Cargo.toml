@@ -1,0 +1,58 @@
+# The benchmarks' Cargo workspace: the AidenKit ui-bench app (perf/aiden),
+# kept out of the root workspace so building Aiden never resolves or compiles
+# benchmark code. Build from here: `cargo build --release` (binaries land in
+# ./target). GPUI's and Rune's ui-bench apps (perf/gpui, perf/rune) and the
+# ui-agent-bench starters stay workspaces of their own: the unthrottle patches
+# replace sources in their own Cargo.lock, and neither the root nor this
+# workspace fetches them.
+#
+# The AidenKit crates it builds still inherit their dependencies from the
+# root workspace. What a workspace sets for every package it builds (the
+# vendored patches, the release profile) is mirrored from the root Cargo.toml,
+# so the benchmark measures what Aiden ships: keep the two in step.
+[workspace]
+members = ["perf/aiden"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+authors = ["Royal Bank of Canada (RBC)"]
+license = "MIT"
+
+[workspace.dependencies]
+serde_json = { version = "1.0.154", features = ["float_roundtrip", "preserve_order", "raw_value"] }
+aiden-harness = { path = "../lib/harness" }
+aiden-trace = { path = "../lib/trace" }
+aiden-ui = { path = "../lib/ui" }
+aiden-window = { path = "../lib/window" }
+
+# The root's release profile.
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 16
+strip = "debuginfo"
+
+[profile.release.package."*"]
+opt-level = 3
+codegen-units = 16
+
+[profile.release.package.aiden-macros]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.aiden-i18n-macros]
+opt-level = 3
+codegen-units = 16
+
+# The root's patched third-party sources that this graph uses (the root's
+# `[patch.crates-io]` says why; Cargo warns about patches nothing uses).
+[patch.crates-io]
+android-activity = { path = "../vendor/android-activity" }
+khronos-egl = { path = "../vendor/khronos-egl" }
+mio = { path = "../vendor/mio" }
+tracing-core = { path = "../vendor/tracing-core" }
+x11rb = { path = "../vendor/x11rb" }

@@ -1,0 +1,7 @@
+/* Meters (`.kit-meter`): the retained `Meter` component sheet. The meter skin
+   stays in meter.css for every caller of the class; this host exports the
+   fill element. */
+
+:host::part(fill) {
+	pointer-events: none;
+}

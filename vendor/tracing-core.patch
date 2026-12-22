@@ -1,0 +1,549 @@
+Stencil's patch on tracing-core 0.1.36 (crates.io), vendored as
+vendor/tracing-core.
+
+With `--cfg=stencil_shipping` (CI's shipped builds), `Metadata::new` omits
+file, line and module locations, and `metadata!` redacts automatic event and
+hint names and replaces module-path targets with the calling crate's name.
+Without the cfg, upstream behavior is unchanged. The details, and what it does
+not redact, are in the vendored CHANGELOG.md's first section. Also removes
+upstream tests that pinned compiler-selected `Option<Level>` layout or only
+checked macro compilation, and trailing whitespace in the CHANGELOG.
+
+Reapply on a fresh copy of a newer tracing-core:
+`patch -p1 -d vendor/tracing-core < vendor/tracing-core.patch`.
+
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,23 @@
++# Stencil shipping patch
++
++With `--cfg=stencil_shipping`, `Metadata::new` omits file, line and module
++locations and redacts exact automatic event/hint names. `metadata!` evaluates
++name/target redaction in constants and replaces module-path targets with the
++calling crate's independent `CARGO_CRATE_NAME` literal. Explicit semantic
++names/targets remain unchanged; explicit values identical to automatic values
++cannot be distinguished at this API boundary. Shipping macro name, target and
++kind expressions must be const-evaluable, as at normal static tracing callsites.
++Without the cfg, upstream behavior is unchanged.
++
++This does not redact application field values, explicit path-bearing names or
++targets, or the separate `log` facade's metadata. Direct constructor callers
++must supply a safe target themselves: the constructor has no caller crate name.
++Private debug symbols are unaffected.
++
++Removed upstream tests that pinned compiler-selected `Option<Level>` layout
++or only checked macro compilation, and the obsolete `no_mangle_generic_items`
++lint. Level filtering uses explicit atomic encoding, not that memory layout.
++
+ # 0.1.36 (December 18, 2025)
+ 
+ - Fix `record_all` panic ([#3432])
+@@ -368,7 +388,7 @@
+ Thanks to new contributors @jsgf and @maxburke for contributing to this
+ release!
+ 
+-[#1549]: https://github.com/tokio-rs/tracing/pull/1549 
++[#1549]: https://github.com/tokio-rs/tracing/pull/1549
+ [#1507]: https://github.com/tokio-rs/tracing/pull/1507
+ 
+ # 0.1.19 (August 17, 2021)
+@@ -417,7 +437,7 @@
+ 
+ - `Copy` implementations for `Level` and `LevelFilter` ([#992])
+ 
+-Thanks to new contributors @jyn514 and @TaKO8Ki for contributing to this 
++Thanks to new contributors @jyn514 and @TaKO8Ki for contributing to this
+ release!
+ 
+ [#994]: https://github.com/tokio-rs/tracing/pull/994
+@@ -450,14 +470,14 @@
+ 
+ - Incorrect calculation of global max level filter which could result in fast
+   filtering paths not being taken (#908)
+-  
++
+ # 0.1.13 (August 4, 2020)
+ 
+ ### Fixed
+ 
+ - Missing `fmt::Display` impl for `field::DisplayValue` causing a compilation
+   failure when the "log" feature is enabled (#887)
+-  
++
+ Thanks to @d-e-s-o for contributing to this release!
+ 
+ # 0.1.12 (July 31, 2020)
+@@ -468,7 +488,7 @@
+   that any subscriber will enable (#853)
+ - `Subscriber::max_level_hint` optional trait method, for setting the value
+   returned by `LevelFilter::current()` (#853)
+-  
++
+ ### Fixed
+ 
+ - **docs**: Removed outdated reference to a Tokio API that no longer exists
+@@ -485,7 +505,7 @@
+ ### Added
+ 
+ - `must_use` warning to guards returned by `dispatcher::set_default` (#686)
+-- `fmt::Debug` impl to `dyn Value`s (#696) 
++- `fmt::Debug` impl to `dyn Value`s (#696)
+ - Functions to convert between `span::Id` and `NonZeroU64` (#770)
+ - More obvious warnings in documentation (#769)
+ 
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -7,7 +7,7 @@
+ #
+ # If you are reading this file be aware that the original Cargo.toml
+ # will likely look very different (and much more reasonable).
+-# See Cargo.toml.orig for the original contents.
++# Vendored from tracing-core 0.1.36 with Stencil shipping metadata redaction.
+ 
+ [package]
+ edition = "2018"
+@@ -101,6 +101,7 @@
+ priority = 0
+ check-cfg = [
+     "cfg(flaky_tests)",
++    "cfg(stencil_shipping)",
+     "cfg(tracing_unstable)",
+     "cfg(unsound_local_offset)",
+ ]
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -133,7 +133,6 @@
+     dead_code,
+     improper_ctypes,
+     non_shorthand_field_patterns,
+-    no_mangle_generic_items,
+     overflowing_literals,
+     path_statements,
+     patterns_in_fns_without_body,
+@@ -158,6 +157,8 @@
+     // a crate to be named `core` and avoid name clashes.
+     // See here: https://github.com/tokio-rs/tracing/issues/2761
+     pub use core::{file, line, module_path, option::Option};
++    #[cfg(stencil_shipping)]
++    pub use core::env;
+ }
+ 
+ /// Statically constructs an [`Identifier`] for the provided [`Callsite`].
+@@ -226,6 +227,7 @@
+ ///
+ /// [metadata]: metadata::Metadata
+ /// [`Metadata::new`]: metadata::Metadata::new
++#[cfg(not(stencil_shipping))]
+ #[macro_export]
+ macro_rules! metadata {
+     (
+@@ -266,6 +268,44 @@
+     };
+ }
+ 
++/// Statically constructs metadata without automatic source locations in Stencil
++/// shipping builds. Named constants force redaction before code generation,
++/// including when the macro is used outside a static initializer.
++#[cfg(stencil_shipping)]
++#[macro_export]
++macro_rules! metadata {
++    (
++        name: $name:expr,
++        target: $target:expr,
++        level: $level:expr,
++        fields: $fields:expr,
++        callsite: $callsite:expr,
++        kind: $kind:expr $(,)?
++    ) => {{
++        const NAME: &str = $crate::metadata::__shipping_name(
++            $name,
++            $crate::__macro_support::Option::Some($crate::__macro_support::file!()),
++            $crate::__macro_support::Option::Some($crate::__macro_support::line!()),
++            &$kind,
++        );
++        const TARGET: &str = $crate::metadata::__shipping_target(
++            $target,
++            $crate::__macro_support::module_path!(),
++            $crate::__macro_support::env!("CARGO_CRATE_NAME"),
++        );
++        $crate::metadata::Metadata::new(
++            NAME,
++            TARGET,
++            $level,
++            $crate::__macro_support::Option::None,
++            $crate::__macro_support::Option::None,
++            $crate::__macro_support::Option::None,
++            $crate::field::FieldSet::new($fields, $crate::identify_callsite!($callsite)),
++            $kind,
++        )
++    }};
++}
++
+ pub(crate) mod lazy;
+ 
+ // Trimmed-down vendored version of spin 0.5.2 (0387621)
+--- a/src/metadata.rs
++++ b/src/metadata.rs
+@@ -244,11 +244,127 @@
+ 
+ static MAX_LEVEL: AtomicUsize = AtomicUsize::new(LevelFilter::OFF_USIZE);
+ 
++/// Macro support for replacing automatic targets with an independent crate-name
++/// literal. Public only because `metadata!` expands in downstream crates.
++///
++/// Values equal to the callsite's module path are treated as automatic, including
++/// an explicitly supplied target with that exact value. No substring of the
++/// original module-path allocation is returned.
++#[cfg(stencil_shipping)]
++#[doc(hidden)]
++pub const fn __shipping_target<'a>(
++    target: &'a str,
++    module_path: &str,
++    crate_name: &'a str,
++) -> &'a str {
++    if strings_equal(target, module_path) {
++        crate_name
++    } else {
++        target
++    }
++}
++
++/// Macro support for redacting only the exact location-derived event/hint name.
++/// Public only because `metadata!` expands in downstream crates.
++///
++/// An explicit name equal to the generated name is indistinguishable from the
++/// automatic name. Span names and other explicit event names remain unchanged.
++#[cfg(stencil_shipping)]
++#[doc(hidden)]
++pub const fn __shipping_name(
++    name: &'static str,
++    file: Option<&str>,
++    line: Option<u32>,
++    kind: &Kind,
++) -> &'static str {
++    let replacement = if kind.0 & Kind::HINT_BIT != 0 {
++        "enabled"
++    } else if kind.0 & Kind::EVENT_BIT != 0 {
++        "event"
++    } else {
++        return name;
++    };
++    let (file, mut line) = match (file, line) {
++        (Some(file), Some(line)) => (file.as_bytes(), line),
++        _ => return name,
++    };
++    let bytes = name.as_bytes();
++    let prefix = replacement.as_bytes();
++    // Require "<prefix> <file>:<canonical decimal line>", not merely a prefix.
++    if bytes.len() < prefix.len() + file.len() + 3 {
++        return name;
++    }
++    let mut i = 0;
++    while i < prefix.len() {
++        if bytes[i] != prefix[i] {
++            return name;
++        }
++        i += 1;
++    }
++    if bytes[i] != b' ' {
++        return name;
++    }
++    i += 1;
++    let mut j = 0;
++    while j < file.len() {
++        if bytes[i + j] != file[j] {
++            return name;
++        }
++        j += 1;
++    }
++    i += file.len();
++    if bytes[i] != b':' {
++        return name;
++    }
++    let digits_start = i + 1;
++    let mut end = bytes.len();
++    loop {
++        if end == digits_start {
++            return name;
++        }
++        end -= 1;
++        if bytes[end] != b'0' + (line % 10) as u8 {
++            return name;
++        }
++        line /= 10;
++        if line == 0 {
++            break;
++        }
++    }
++    if end == digits_start {
++        replacement
++    } else {
++        name
++    }
++}
++
++#[cfg(stencil_shipping)]
++const fn strings_equal(left: &str, right: &str) -> bool {
++    let left = left.as_bytes();
++    let right = right.as_bytes();
++    if left.len() != right.len() {
++        return false;
++    }
++    let mut i = 0;
++    while i < left.len() {
++        if left[i] != right[i] {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
+ // ===== impl Metadata =====
+ 
+ impl<'a> Metadata<'a> {
+     /// Construct new metadata for a span or event, with a name, target, level, field
+     /// names, and optional source code location.
++    ///
++    /// Stencil shipping builds discard source locations and replace automatically
++    /// generated event/hint names with independent, location-free literals.
++    /// Target normalization requires the caller's crate name and is performed by
++    /// [`crate::metadata!`], not this constructor.
+     pub const fn new(
+         name: &'static str,
+         target: &'a str,
+@@ -259,6 +375,14 @@
+         fields: field::FieldSet,
+         kind: Kind,
+     ) -> Self {
++        #[cfg(stencil_shipping)]
++        let name = __shipping_name(name, file, line, &kind);
++        #[cfg(stencil_shipping)]
++        let (file, line, module_path) = {
++            let _ = module_path;
++            (None, None, None)
++        };
++
+         Metadata {
+             name,
+             target,
+@@ -1055,7 +1179,6 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use core::mem;
+ 
+     #[test]
+     fn level_from_str() {
+@@ -1086,37 +1209,6 @@
+                     assert_eq!(actual, *filter);
+                 }
+             }
+-        }
+-    }
+-
+-    #[test]
+-    fn level_filter_is_usize_sized() {
+-        assert_eq!(
+-            mem::size_of::<LevelFilter>(),
+-            mem::size_of::<usize>(),
+-            "`LevelFilter` is no longer `usize`-sized! global MAX_LEVEL may now be invalid!"
+-        )
+-    }
+-
+-    #[test]
+-    fn level_filter_reprs() {
+-        let mapping = [
+-            (LevelFilter::OFF, LevelInner::Error as usize + 1),
+-            (LevelFilter::ERROR, LevelInner::Error as usize),
+-            (LevelFilter::WARN, LevelInner::Warn as usize),
+-            (LevelFilter::INFO, LevelInner::Info as usize),
+-            (LevelFilter::DEBUG, LevelInner::Debug as usize),
+-            (LevelFilter::TRACE, LevelInner::Trace as usize),
+-        ];
+-        for &(filter, expected) in &mapping {
+-            let repr = unsafe {
+-                // safety: The entire purpose of this test is to assert that the
+-                // actual repr matches what we expect it to be --- we're testing
+-                // that *other* unsafe code is sound using the transmuted value.
+-                // We're not going to do anything with it that might be unsound.
+-                mem::transmute::<LevelFilter, usize>(filter)
+-            };
+-            assert_eq!(expected, repr, "repr changed for {:?}", filter)
+         }
+     }
+ }
+--- a/tests/macros.rs
++++ b/tests/macros.rs
+@@ -5,44 +5,138 @@
+     subscriber::Interest,
+ };
+ 
++struct RedactionCallsite;
++
++impl Callsite for RedactionCallsite {
++    fn set_interest(&self, _: Interest) {}
++
++    fn metadata(&self) -> &Metadata<'_> {
++        &REDACTION_METADATA
++    }
++}
++
++static REDACTION_CALLSITE: RedactionCallsite = RedactionCallsite;
++static REDACTION_METADATA: Metadata<'static> = metadata! {
++    name: "diagnostics",
++    target: "semantic",
++    level: Level::INFO,
++    fields: &[],
++    callsite: &REDACTION_CALLSITE,
++    kind: Kind::SPAN,
++};
++
++macro_rules! location_metadata {
++    ($prefix:literal, $kind:expr) => {
++        metadata! {
++            name: concat!($prefix, " ", file!(), ":", line!()),
++            target: module_path!(),
++            level: Level::INFO,
++            fields: &[],
++            callsite: &REDACTION_CALLSITE,
++            kind: $kind,
++        }
++    };
++}
++
++mod nested {
++    use super::*;
++
++    pub fn metadata() -> [Metadata<'static>; 3] {
++        [
++            location_metadata!("event", Kind::EVENT),
++            location_metadata!("enabled", Kind::HINT),
++            location_metadata!("event", Kind::SPAN),
++        ]
++    }
++}
++
+ #[test]
+-fn metadata_macro_api() {
+-    // This test should catch any inadvertent breaking changes
+-    // caused by changes to the macro.
+-    struct TestCallsite;
++fn automatic_names_and_targets_follow_build_mode() {
++    let [event, hint, span] = nested::metadata();
+ 
+-    impl Callsite for TestCallsite {
+-        fn set_interest(&self, _: Interest) {
+-            unimplemented!("test")
+-        }
+-        fn metadata(&self) -> &Metadata<'_> {
+-            unimplemented!("test")
+-        }
++    if cfg!(stencil_shipping) {
++        assert_eq!(event.name(), "event");
++        assert_eq!(hint.name(), "enabled");
++        assert_eq!(event.target(), env!("CARGO_CRATE_NAME"));
++    } else {
++        assert!(event.name().starts_with(concat!("event ", file!(), ":")));
++        assert!(hint.name().starts_with(concat!("enabled ", file!(), ":")));
++        assert_eq!(event.target(), concat!(module_path!(), "::nested"));
+     }
++    // Even a path-shaped span name is application-supplied, not automatic.
++    assert!(span.name().starts_with(concat!("event ", file!(), ":")));
++    assert_eq!(REDACTION_METADATA.name(), "diagnostics");
++    assert_eq!(REDACTION_METADATA.target(), "semantic");
++}
+ 
+-    static CALLSITE: TestCallsite = TestCallsite;
+-    let _metadata = metadata! {
+-        name: "test_metadata",
+-        target: "test_target",
+-        level: Level::DEBUG,
+-        fields: &["foo", "bar", "baz"],
+-        callsite: &CALLSITE,
+-        kind: Kind::SPAN,
+-    };
+-    let _metadata = metadata! {
+-        name: "test_metadata",
+-        target: "test_target",
+-        level: Level::TRACE,
++#[test]
++fn explicit_event_names_are_not_prefix_redacted() {
++    let explicit = metadata! {
++        name: "event received",
++        target: "queue::ingress",
++        level: Level::INFO,
+         fields: &[],
+-        callsite: &CALLSITE,
++        callsite: &REDACTION_CALLSITE,
+         kind: Kind::EVENT,
+     };
+-    let _metadata = metadata! {
+-        name: "test_metadata",
+-        target: "test_target",
+-        level: Level::INFO,
+-        fields: &[],
+-        callsite: &CALLSITE,
+-        kind: Kind::EVENT
+-    };
++    assert_eq!(explicit.name(), "event received");
++    assert_eq!(explicit.target(), "queue::ingress");
++    for name in [
++        "event processed",
++        "event elsewhere.rs:42",
++        "event source.rs:0042",
++        "event source.rs:420",
++        "event source.rs:42 trailing",
++        "enabled source.rs:42",
++    ] {
++        let metadata = Metadata::new(
++            name,
++            "queue",
++            Level::INFO,
++            Some("source.rs"),
++            Some(42),
++            Some("application::queue"),
++            tracing_core::field::FieldSet::new(
++                &[],
++                tracing_core::identify_callsite!(&REDACTION_CALLSITE),
++            ),
++            Kind::EVENT,
++        );
++        assert_eq!(metadata.name(), name);
++        assert_eq!(metadata.target(), "queue");
++    }
++}
++
++#[test]
++fn constructor_redacts_exact_automatic_names_without_macro() {
++    for (name, line) in [
++        ("event source.rs:0", 0),
++        ("event source.rs:42", 42),
++        ("event source.rs:4294967295", u32::MAX),
++    ] {
++        let metadata = Metadata::new(
++            name,
++            "queue",
++            Level::INFO,
++            Some("source.rs"),
++            Some(line),
++            Some("application::queue"),
++            tracing_core::field::FieldSet::new(
++                &[],
++                tracing_core::identify_callsite!(&REDACTION_CALLSITE),
++            ),
++            Kind::EVENT,
++        );
++        if cfg!(stencil_shipping) {
++            assert_eq!(metadata.name(), "event");
++            assert_eq!(metadata.file(), None);
++            assert_eq!(metadata.line(), None);
++            assert_eq!(metadata.module_path(), None);
++        } else {
++            assert_eq!(metadata.name(), name);
++            assert_eq!(metadata.file(), Some("source.rs"));
++            assert_eq!(metadata.line(), Some(line));
++            assert_eq!(metadata.module_path(), Some("application::queue"));
++        }
++    }
+ }

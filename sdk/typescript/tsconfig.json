@@ -1,0 +1,25 @@
+{
+   "compilerOptions": {
+      "target": "ES2022",
+      "lib": ["ES2024", "ESNext.Disposable"],
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "strict": true,
+      "noEmit": true,
+      "skipLibCheck": true,
+      "isolatedModules": true,
+      "verbatimModuleSyntax": true,
+      "noUncheckedIndexedAccess": true,
+      "exactOptionalPropertyTypes": true,
+      "resolveJsonModule": true,
+      "jsx": "react-jsx",
+      "jsxImportSource": "@rbc/aiden-studio",
+      "types": ["node", "bun"],
+      "paths": {
+         "@rbc/aiden-studio": ["./src/index.ts"],
+         "@rbc/aiden-studio/jsx-runtime": ["./src/jsx-runtime.ts"],
+         "@rbc/aiden-studio/jsx-dev-runtime": ["./src/jsx-dev-runtime.ts"]
+      }
+   },
+   "include": ["src", "test", "examples"]
+}

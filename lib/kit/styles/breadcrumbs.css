@@ -1,0 +1,12 @@
+/* Breadcrumbs (`.kit-breadcrumbs`): the retained `Breadcrumbs` component
+   sheet. The skin stays in chrome-controls.css for every caller of the class;
+   this host exports each crumb as `::part(crumb)` and each separator between
+   them as `::part(separator)` for an app to restyle. */
+
+:host::part(crumb) {
+	min-width: 0;
+}
+
+:host::part(separator) {
+	flex: none;
+}

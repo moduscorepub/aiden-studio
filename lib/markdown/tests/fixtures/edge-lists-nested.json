@@ -1,0 +1,7 @@
+{
+	"src": "- parent\n  - child one\n  - child two\n    - grandchild\n  back in child\n- parent two\n  1. ordered child\n  2. ordered child two",
+	"skipTitle": false,
+	"html": "<ul><li><span class=\"li-t\">parent<ul><li><span class=\"li-t\">child one</span></li><li><span class=\"li-t\">child two<ul><li><span class=\"li-t\">grandchild back in child</span></li></ul></span></li></ul></span></li><li><span class=\"li-t\">parent two<ol><li><span class=\"li-t\">ordered child</span></li><li><span class=\"li-t\">ordered child two</span></li></ol></span></li></ul>",
+	"mermaid": [],
+	"heads": []
+}

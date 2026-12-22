@@ -1,0 +1,521 @@
+/* Project search (view/search): a bar that drops from the top of the window over the dim, the
+   Replace and filters bars under it, and the card its matches stream into. Each is its own glass
+   on the modal step of the shadow ladder: the bars are capsules, as Spotlight's, the card a
+   rounded panel whose rows sit concentric in it. Sizes are drawn at the default font size and
+   follow it (`zoom: var(--tn-zoom)`); vh and vw stay window px under the zoom. */
+
+@layer defaults;
+
+@scope (#tn-ps) {
+	:scope {
+		position: fixed;
+		inset: 0;
+		z-index: 91;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		/* Esc, a press outside and an opened match fade it as one (motion.css `.closing`) */
+		--leave: var(--leave-modal);
+		&[hidden] {
+			display: none;
+		}
+	}
+	/* arrivals: the dim fades in, the bar drops from above as its glass forms, its content a beat
+	   later; a bar opened later buds down out of the one above it, and the card rises under them
+	   as the first matches stream in */
+	:scope:not(.closing) {
+		animation: fadeIn 0.18s var(--ease);
+		.ps-bar {
+			animation:
+				glassIn 0.38s var(--out),
+				psDrop 0.38s var(--out);
+			> * {
+				animation: psFace 0.2s var(--out) 0.06s backwards;
+			}
+		}
+		.ps-sub {
+			animation:
+				glassIn 0.26s var(--out),
+				psBud 0.26s var(--out);
+		}
+		.ps-card {
+			animation:
+				glassIn 0.28s var(--out),
+				psBud 0.28s var(--out);
+			> * {
+				animation: psFace 0.18s var(--out) 0.05s backwards;
+			}
+		}
+	}
+
+	.ps-col {
+		position: absolute;
+		left: 50%;
+		top: 10vh;
+		width: min(680px, calc(100vw - 48px));
+		transform: translateX(-50%);
+		zoom: var(--tn-zoom, 1);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.ps-bar,
+	.ps-card {
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+		box-shadow: var(--modal-shadow);
+		-aiden-backdrop-sense: auto;
+		&:-aiden-backdrop-busy {
+			box-shadow: var(--modal-shadow-busy);
+		}
+	}
+
+	/* the query's bar: a 52px capsule, the glyph, the query at 20px, then the options */
+	.ps-bar {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		height: 52px;
+		padding: 0 10px 0 18px;
+		border-radius: 26px;
+		> .ico {
+			flex: none;
+			width: 18px;
+			height: 18px;
+			color: var(--t3);
+		}
+		&.off {
+			display: none;
+		}
+	}
+	/* the Replace and filters bars: 44px capsules, their fields at 14px */
+	.ps-sub {
+		gap: 10px;
+		height: 44px;
+		padding: 0 8px 0 18px;
+		border-radius: 22px;
+		> .ico {
+			width: 15px;
+			height: 15px;
+		}
+		.ps-in {
+			font-size: 14px;
+			letter-spacing: -0.003em;
+		}
+	}
+
+	.ps-in {
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: none;
+		box-shadow: none;
+		font: 400 20px/24px var(--sans);
+		letter-spacing: -0.016em;
+		color: var(--t1);
+		caret-color: var(--accent);
+		&::placeholder {
+			color: var(--t3);
+		}
+	}
+
+	/* the folder Find in Folder… pinned the search to: a flat chip before the query, its name
+	   cut in the middle, the × widening the search to the project */
+	.ps-scope {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		max-width: 40%;
+		height: 28px;
+		padding: 0 4px 0 8px;
+		border-radius: var(--ctl-r, 6px);
+		background: var(--fill-2);
+		color: var(--t2);
+		font: 500 13px/16px var(--sans);
+		-aiden-vibrancy: secondary;
+		> .ico {
+			flex: none;
+			width: 14px;
+			height: 14px;
+			color: var(--t3);
+		}
+	}
+	.ps-scope-name {
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		-aiden-ellipsis-at: middle;
+		text-box: trim-both cap alphabetic;
+	}
+	.ps-scope-x {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		padding: 0;
+		border: 0;
+		border-radius: 4px;
+		background: none;
+		color: var(--t3);
+		> .ico {
+			width: 12px;
+			height: 12px;
+		}
+		&:hover {
+			background: var(--fill-3);
+			color: var(--t1);
+		}
+		&:active {
+			background: var(--fill-4);
+		}
+	}
+
+	/* Aa ab .* and the bar glyphs: bare until hovered, an accent plate while on */
+	.ps-opts {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 2px;
+	}
+	.ps-opt {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 30px;
+		height: 30px;
+		padding: 0 6px;
+		border: 0;
+		border-radius: 9px;
+		background: none;
+		color: var(--t3);
+		font: 500 13px/1 var(--sans);
+		-aiden-vibrancy: secondary;
+		> .ico {
+			width: 16px;
+			height: 16px;
+		}
+		&:hover {
+			background: var(--fill-2);
+			color: var(--t1);
+			-aiden-vibrancy: primary;
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		&.on {
+			background: var(--accent-tint-strong);
+			color: var(--accent-ink);
+			-aiden-vibrancy: none;
+		}
+		/* the funnel while its bar shows with no filter set */
+		&.open:not(.on) {
+			background: var(--fill-2);
+			color: var(--t1);
+		}
+		&.word {
+			text-decoration: underline;
+		}
+	}
+	.ps-sep {
+		flex: none;
+		width: 1px;
+		height: 18px;
+		margin: 0 6px;
+		background: var(--l2);
+	}
+
+	/* Replace All, and its question once asked: flat chips, the destructive one in red ink */
+	.ps-ask {
+		flex: none;
+		font: 13px/16px var(--sans);
+		color: var(--t2);
+		white-space: nowrap;
+		&.off {
+			display: none;
+		}
+	}
+	.ps-btn {
+		flex: none;
+		height: 28px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: var(--ctl-r, 6px);
+		background: var(--fill-2);
+		color: var(--t1);
+		font: 500 13px/1 var(--sans);
+		&:hover {
+			background: var(--fill-3);
+		}
+		&:active {
+			background: var(--fill-4);
+		}
+		&.bad {
+			background: var(--bad-tint);
+			color: var(--bad-ink);
+			-aiden-vibrancy: none;
+			&:hover {
+				background: var(--bad-tint-strong);
+			}
+		}
+		&.off {
+			display: none;
+		}
+	}
+
+	/* the card the matches stream into: the list, a calm line when nothing matched, the tally */
+	.ps-card {
+		display: flex;
+		flex-direction: column;
+		border-radius: 22px;
+		overflow: hidden;
+		&.off {
+			display: none;
+		}
+	}
+	/* a long list fades out over the footer's hairline instead of cutting a row in half */
+	.ps-list {
+		max-height: min(560px, calc(88vh - 180px));
+		overflow-y: auto;
+		padding: 6px 6px 14px;
+		scroll-padding: 6px 6px 20px;
+		scrollbar-width: thin;
+		mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+		&.off {
+			display: none;
+		}
+	}
+
+	/* rows: a file's head, then its matching lines indented under its name, the house plate on
+	   hover and selection; a row's buttons take its count's place while it's under the pointer */
+	.ps-file,
+	.ps-hit {
+		display: flex;
+		align-items: center;
+		border-radius: 10px;
+		&:hover {
+			background: var(--fill-2);
+		}
+		&.on {
+			background: var(--row-cur);
+		}
+		&:active {
+			background: var(--row-press);
+		}
+		&:hover {
+			.ps-acts {
+				display: flex;
+			}
+			.ps-lno,
+			.ps-count {
+				display: none;
+			}
+		}
+	}
+	.ps-file {
+		height: 32px;
+		gap: 8px;
+		padding: 0 10px 0 12px;
+	}
+	.ps-file-ic {
+		flex: none;
+		display: flex;
+		color: var(--t2);
+		> .ico {
+			width: 15px;
+			height: 15px;
+		}
+	}
+	.ps-name {
+		flex: none;
+		max-width: 60%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font: 550 13px/16px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+	}
+	.ps-dir {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		-aiden-ellipsis-at: path;
+		white-space: nowrap;
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+	}
+	.ps-count {
+		flex: none;
+		font: 12px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	.ps-fold {
+		flex: none;
+		display: flex;
+		color: var(--t4);
+		transition: transform 0.2s var(--ease);
+		> .ico {
+			width: 12px;
+			height: 12px;
+		}
+	}
+	.ps-file.folded .ps-fold {
+		transform: rotate(-90deg);
+	}
+	.ps-hit {
+		height: 26px;
+		gap: 10px;
+		padding: 0 10px 0 35px;
+	}
+	.ps-code {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: pre;
+		font: 12px/16px var(--mono);
+		color: var(--t2);
+	}
+	.ps-lno {
+		flex: none;
+		min-width: 24px;
+		text-align: right;
+		font: 11px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	/* a match lifts to primary ink on an accent wash; while Replace shows, the match is struck in
+	   red and what replaces it follows in green */
+	.ps-mark {
+		border-radius: 3px;
+		background: var(--accent-tint-strong);
+		color: var(--t1);
+	}
+	.ps-del {
+		border-radius: 3px;
+		background: var(--bad-tint);
+		color: var(--bad-ink);
+		text-decoration: line-through;
+	}
+	.ps-ins {
+		border-radius: 3px;
+		background: var(--ok-tint-strong);
+		color: var(--ok-ink);
+	}
+	.ps-acts {
+		flex: none;
+		display: none;
+		align-items: center;
+		gap: 2px;
+	}
+	.ps-act {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		border: 0;
+		border-radius: 6px;
+		background: none;
+		color: var(--t3);
+		> .ico {
+			width: 13px;
+			height: 13px;
+		}
+		&:hover {
+			background: var(--fill-3);
+			color: var(--t1);
+		}
+	}
+
+	.ps-empty {
+		padding: 17px 20px;
+		font: 13px/16px var(--sans);
+		color: var(--t3);
+		&.off {
+			display: none;
+		}
+	}
+	.ps-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 34px;
+		padding: 0 18px;
+		border-top: 1px solid var(--l1);
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+		&.flush {
+			border-top: 0;
+		}
+		&.off {
+			display: none;
+		}
+	}
+	.ps-status {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+		font-variant-numeric: tabular-nums;
+		/* a search under way breathes a live dot before its count */
+		&.live::before {
+			content: '';
+			flex: none;
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: var(--live);
+			animation: psPulse 0.9s var(--ease) infinite alternate;
+		}
+		&.err {
+			padding: 9px 0;
+			color: var(--bad-ink);
+		}
+	}
+	.ps-hint {
+		flex: none;
+		white-space: nowrap;
+		&.off {
+			display: none;
+		}
+	}
+}
+
+/* a phone has no room above the bar: it hangs under the status bar, nearly as wide as the screen */
+html.tn-phone #tn-ps .ps-col {
+	top: calc(var(--tn-top, 0px) + 10px);
+	width: calc(100vw - 16px);
+}
+
+@keyframes psDrop {
+	from {
+		transform: translateY(-34px);
+	}
+}
+@keyframes psBud {
+	from {
+		transform: translateY(-10px) scale(0.985);
+	}
+}
+@keyframes psFace {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes psPulse {
+	to {
+		opacity: 0.35;
+	}
+}

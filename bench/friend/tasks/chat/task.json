@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "id": "regions",
+      "check": "A dark purple top bar across the full width; below it, from left to right, a narrow darker rail, a purple channel sidebar about 260px wide, and a white main area."
+    },
+    {
+      "id": "search",
+      "check": "A wide rounded search field centered in the top bar with the light placeholder 'Search Northwind'."
+    },
+    {
+      "id": "me",
+      "check": "At the top bar's right end, a small blue rounded square avatar 'MK' with a green presence dot at its bottom-right corner."
+    },
+    {
+      "id": "rail",
+      "check": "The rail holds three rounded square tiles stacked from the top: a white one with a purple 'N', an amber one with a dark 'D', and a muted purple one with a '+'."
+    },
+    {
+      "id": "sidebar-header",
+      "check": "Sidebar top: 'Northwind' in bold white with a small white rounded '+' button at the right, and a thin line below them."
+    },
+    {
+      "id": "shortcuts",
+      "check": "Below the header: 'Threads', 'Mentions & reactions' and 'Drafts & sent'; 'Mentions & reactions' has a red rounded badge '2' at the row's right."
+    },
+    {
+      "id": "channels",
+      "check": "A small muted 'Channels' label above five channels, each a '#' then its name with the names aligned: general, design-system, engineering, launches, random."
+    },
+    {
+      "id": "channel-states",
+      "check": "'design-system' sits on a blue rounded row with white text; 'engineering' is bold and white; the other channels are a lighter, regular-weight lavender."
+    },
+    {
+      "id": "dms",
+      "check": "A 'Direct messages' label above four people, each with a small colored square avatar with initials: Priya Raman (PR), Tomás Ortega (TO), Lena Fischer (LF), Mira Kowalski (MK) followed by a muted 'you'."
+    },
+    {
+      "id": "presence",
+      "check": "Each direct-message avatar has a small dot at its bottom-right corner, ringed in the sidebar's color: green for Priya, Lena and Mira, muted gray-purple for Tomás."
+    },
+    {
+      "id": "dm-unread",
+      "check": "'Lena Fischer' is bold and white with a red badge '1' at the row's right; the other names are regular-weight lavender."
+    },
+    {
+      "id": "channel-header",
+      "check": "Top of the main area: '# design-system' in bold on the left; on the right a bordered rounded button holding three overlapping colored avatar tiles with white borders and the gray count '24'; a thin line below."
+    },
+    {
+      "id": "tabs",
+      "check": "A row of tabs 'Messages', 'Files', 'Pins' with a line below; 'Messages' is dark and semibold with a dark underline bar, the others gray."
+    },
+    {
+      "id": "today",
+      "check": "Below the tabs, a thin line across the content with a white rounded 'Today' pill with a border centered on it."
+    },
+    {
+      "id": "message-layout",
+      "check": "Each message has a larger rounded square avatar with initials on the left and, beside it, the bold name followed by a smaller gray time on the same baseline, with the message text below in regular weight."
+    },
+    {
+      "id": "message-1",
+      "check": "Priya Raman at 10:02 AM: the text from 'Morning! The new token pipeline is live on staging' to 'Shout if anything looks off.', wrapped onto two lines at the same place as in the reference."
+    },
+    {
+      "id": "reactions",
+      "check": "Under Priya's message, two small rounded reaction pills: the first light blue with a blue border, an amber circle and a blue '3'; the second light gray with a green circle and a '2'."
+    },
+    {
+      "id": "message-2",
+      "check": "Tomás Ortega at 10:14 AM: 'Ported the button and input specs to the new tokens. @Priya Raman can you check the focus states before Thursday?' on one line."
+    },
+    {
+      "id": "mention",
+      "check": "'@Priya Raman' in Tomás's message is blue on a pale blue rounded plate, sitting on the same baseline as the surrounding text."
+    },
+    {
+      "id": "thread",
+      "check": "Below Tomás's message, a thread row: two small avatars (PR, LF), then '3 replies' in bold blue and 'Last reply 12 minutes ago' in gray."
+    },
+    {
+      "id": "new-divider",
+      "check": "A thin red line across the content ending in a bold red 'New' at the right."
+    },
+    {
+      "id": "message-3",
+      "check": "Lena Fischer at 10:31 AM: 'Uploaded the component audit for the dashboard:' followed by a bordered rounded file card with a red 'PDF' tile, 'dashboard-audit.pdf' in semibold over gray 'PDF · 2.4 MB'."
+    },
+    {
+      "id": "continuation",
+      "check": "Under the file card, without another avatar or name, aligned with Lena's text: 'Biggest gaps are empty states and the table density toggle.'"
+    },
+    {
+      "id": "message-4",
+      "check": "Mira Kowalski at 10:40 AM with a blue MK avatar: 'Thanks both, I'll pair with Priya on focus rings tomorrow and post the before and after here.'"
+    },
+    {
+      "id": "composer",
+      "check": "Near the bottom, a large rounded box with a gray border holding the gray placeholder 'Message #design-system' at its top left."
+    },
+    {
+      "id": "toolbar",
+      "check": "Along the composer's bottom: a light gray circle with '+', then 'Aa' and '@' on the left, and a green rounded 'Send' button with white text on the right."
+    },
+    {
+      "id": "typography",
+      "check": "All text is in the same geometric sans-serif as the reference (Geist), with matching sizes and weights; no serif or other fallback font, no text noticeably larger or smaller."
+    },
+    {
+      "id": "geometry",
+      "check": "Region positions, widths, paddings and gaps match the reference within a few pixels, including the vertical positions of the messages; nothing overlaps, wraps differently or is clipped."
+    },
+    {
+      "id": "extras",
+      "check": "Nothing the reference lacks: no title bar, scrollbars, icons or images, shadows, focus rings, extra borders or extra text."
+    }
+  ]
+}

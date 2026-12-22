@@ -1,0 +1,19 @@
+<meta name="width" content="560">
+<style>.backdrop { height: 420px }</style>
+<div class="backdrop">
+<sf-text text="Choose the model for this session."></sf-text>
+</div>
+<sf-layer>
+<sf-picker id="layer.models" size="md" title="Model" noun="models" query="cl"
+	selected="sonnet" :current='["opus"]'
+	:items='[
+		{"id":"opus","label":"anthropic/claude-opus","mono":true,"icon":"model","hits":[[10,12]],"facts":{"ctx":200000,"price":"$15"}},
+		{"id":"sonnet","label":"anthropic/claude-sonnet","mono":true,"icon":"model","hits":[[10,12]],"facts":{"ctx":1000000,"price":"$3"}},
+		{"id":"haiku","label":"anthropic/claude-haiku","mono":true,"icon":"model","hits":[[10,12]],"facts":{"ctx":200000,"price":"$1"}},
+		{"id":"local","label":"ollama/llama-cl","mono":true,"icon":"model","hits":[[13,15]],"facts":{"ctx":128000,"price":"free"},"disabled":"Ollama is not running"}
+	]'
+	:order='[{"group":"anthropic","label":"Anthropic","count":3},"opus","sonnet","haiku",{"group":"local","label":"Local","count":1},"local"]'
+	:columns='[{"id":"ctx","head":"Context","format":"num"},{"id":"price","head":"$/M","format":"price","priority":50}]'
+	:actions='[{"id":"close","label":"Cancel","keys":["esc"]},{"id":"use","label":"Use","keys":["enter"],"primary":true}]'
+></sf-picker>
+</sf-layer>

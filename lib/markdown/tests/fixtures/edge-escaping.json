@@ -1,0 +1,7 @@
+{
+	"src": "Less < more & \"quotes\" and 'apostrophes' > all.\n\nA `<b>tag</b> & \"code\"` span.",
+	"skipTitle": false,
+	"html": "<p>Less &lt; more &amp; &quot;quotes&quot; and &#39;apostrophes&#39; &gt; all.</p>\n<p>A <code>&lt;b&gt;tag&lt;/b&gt; &amp; &quot;code&quot;</code> span.</p>",
+	"mermaid": [],
+	"heads": []
+}

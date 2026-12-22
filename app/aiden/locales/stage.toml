@@ -1,0 +1,5098 @@
+# Stage, panes, and terminal chrome.
+
+[stage.addstrip.board]
+en = "Board"
+fr = "Tableau"
+
+[stage.addstrip.browser]
+en = "Browser"
+fr = "Navigateur"
+
+[stage.addstrip.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[stage.addstrip.database]
+en = "Database"
+fr = "Base de données"
+
+[stage.addstrip.git]
+en = "Git"
+fr = "Git"
+
+[stage.addstrip.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[stage.addstrip.note]
+en = "Note"
+fr = "Note"
+
+[stage.addstrip.notebook]
+en = "Notebook"
+fr = "Notebook"
+
+[stage.addstrip.screen]
+en = "Screen"
+fr = "Écran"
+
+[stage.addstrip.task_manager]
+en = "Task manager"
+fr = "Gestionnaire de tâches"
+
+[stage.addstrip.terminal]
+en = "Terminal"
+fr = "Terminal"
+
+[stage.annotate.annotate]
+en = "Annotate {name}"
+fr = "Annoter {name}"
+
+[stage.annotate.annotate_2]
+en = "Annotate"
+fr = "Annoter"
+
+[stage.annotate.annotate_image]
+en = "Annotate image"
+fr = "Annoter l’image"
+
+[stage.annotate.arrow]
+en = "Arrow"
+fr = "Flèche"
+
+[stage.annotate.attach_the_annotated_image]
+en = "Attach the annotated image  {shortcut}"
+fr = "Joindre l’image annotée  {shortcut}"
+
+[stage.annotate.black]
+en = "Black"
+fr = "Noir"
+
+[stage.annotate.blue]
+en = "Blue"
+fr = "Bleu"
+
+[stage.annotate.can_t_annotate_this_image]
+en = "Can't annotate this image"
+fr = "Impossible d’annoter cette image"
+
+[stage.annotate.can_t_attach_the_annotated_image]
+en = "Can't attach the annotated image"
+fr = "Impossible de joindre l’image annotée"
+
+[stage.annotate.can_t_redact_the_picture]
+en = "Can't redact the picture"
+fr = "Impossible de masquer des éléments de l’image"
+
+[stage.annotate.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.annotate.color]
+en = "Color"
+fr = "Couleur"
+
+[stage.annotate.color_shortcut]
+en = "{name}  {key}"
+fr = "{name}  {key}"
+
+[stage.annotate.crop]
+en = "Crop  C"
+fr = "Recadrer  C"
+
+[stage.annotate.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[stage.annotate.discard_the_drawing_esc]
+en = "Discard the drawing  Esc"
+fr = "Abandonner le dessin  Esc"
+
+[stage.annotate.done]
+en = "Done"
+fr = "Terminer"
+
+[stage.annotate.ellipse]
+en = "Ellipse"
+fr = "Ellipse"
+
+[stage.annotate.green]
+en = "Green"
+fr = "Vert"
+
+[stage.annotate.highlighter]
+en = "Highlighter"
+fr = "Surligneur"
+
+[stage.annotate.numbered_steps]
+en = "Numbered steps: click to place 1, 2, 3…  N"
+fr = "Étapes numérotées : cliquer pour placer 1, 2, 3…  N"
+
+[stage.annotate.pen]
+en = "Pen"
+fr = "Stylo"
+
+[stage.annotate.rectangle]
+en = "Rectangle"
+fr = "Rectangle"
+
+[stage.annotate.red]
+en = "Red"
+fr = "Rouge"
+
+[stage.annotate.redact]
+en = "Redact: drag over what the agent must not see  B"
+fr = "Masquer : faire glisser le pointeur sur ce que l’agent ne doit pas voir  B"
+
+[stage.annotate.redo]
+en = "Redo  {shortcut}"
+fr = "Rétablir  {shortcut}"
+
+[stage.annotate.select]
+en = "Select"
+fr = "Sélectionner"
+
+[stage.annotate.aiden_can_t_read_its_format]
+en = "Aiden can't read its format"
+fr = "Aiden ne peut pas lire ce format"
+
+[stage.annotate.aiden_can_t_read_the_picture_s]
+en = "Aiden can't read the picture's format"
+fr = "Aiden ne peut pas lire le format de l’image"
+
+[stage.annotate.text]
+en = "Text"
+fr = "Texte"
+
+[stage.annotate.the_annotator_closed]
+en = "The annotator closed"
+fr = "L’outil d’annotation s’est fermé"
+
+[stage.annotate.the_picture_did_not_encode]
+en = "The picture did not encode"
+fr = "L’encodage de l’image a échoué"
+
+[stage.annotate.the_picture_is_gone]
+en = "The picture is gone"
+fr = "L’image n’est plus disponible"
+
+[stage.annotate.the_program_that_showed_it_is_gone]
+en = "The program that showed it is gone"
+fr = "Le programme qui l’affichait n’est plus disponible"
+
+[stage.annotate.tool_shortcut]
+en = "{name}  {key}"
+fr = "{name}  {key}"
+
+[stage.annotate.undo]
+en = "Undo  {shortcut}"
+fr = "Annuler  {shortcut}"
+
+[stage.annotate.white]
+en = "White"
+fr = "Blanc"
+
+[stage.annotate.yellow]
+en = "Yellow"
+fr = "Jaune"
+
+[stage.ask.a_program_that_does_not_expect_them]
+en = "A program that does not expect them can run them as commands."
+fr = "Un programme qui ne s’y attend pas peut les exécuter comme des commandes."
+
+[stage.ask.address]
+en = "Address: {link_spec}"
+fr = "Adresse : {link_spec}"
+
+[stage.ask.allow_copy]
+en = "Allow copy?"
+fr = "Autoriser la copie ?"
+
+[stage.ask.allow_paste]
+en = "Allow paste?"
+fr = "Autoriser le collage ?"
+
+[stage.ask.apply_the_limits]
+en = "apply the limits"
+fr = "appliquer les limites"
+
+[stage.ask.bring_back]
+en = "Bring {name} back?"
+fr = "Rapatrier {name} ?"
+
+[stage.ask.bring_back_and_discard_the_machine]
+en = "Bring back and discard the machine"
+fr = "Rapatrier et supprimer la machine"
+
+[stage.ask.bring_back_and_keep_it_paused]
+en = "Bring back and keep it paused"
+fr = "Rapatrier et laisser la machine en pause"
+
+[stage.ask.bring_back_from_cloud]
+en = "Bring back from cloud"
+fr = "Rapatrier depuis le cloud"
+
+[stage.ask.busy_omp_sessions]
+en = "{count, plural, one {{count}} other {{count}}} omp sessions are still working. Send now or wait until they finish?"
+fr = "{count, plural, one {{count} session omp est encore en cours} other {{count} sessions omp sont encore en cours}}. Envoyer maintenant ou attendre la fin ?"
+
+[stage.ask.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.ask.clear]
+en = "Clear"
+fr = "Effacer"
+
+[stage.ask.clear_data_detail]
+en = "Sites using it sign you out and forget their settings. Pages using it reload."
+fr = "Les sites concernés vous déconnectent et oublient leurs réglages. Les pages concernées se rechargent."
+
+[stage.ask.clear_the_cookies_storage_and_caches_of]
+en = "Clear the cookies, storage and caches of “{label}”?"
+fr = "Effacer les cookies, les données stockées et les caches de « {label} » ?"
+
+[stage.ask.clear_website_data]
+en = "Clear website data?"
+fr = "Effacer les données du site ?"
+
+[stage.ask.clipboard]
+en = "clipboard"
+fr = "presse-papiers"
+
+[stage.ask.close]
+en = "Close {what}?"
+fr = "Fermer {what} ?"
+
+[stage.ask.close_action]
+en = "Close"
+fr = "Fermer"
+
+[stage.ask.copy]
+en = "Copy"
+fr = "Copier"
+
+[stage.ask.copy_link]
+en = "Copy Link"
+fr = "Copier le lien"
+
+[stage.ask.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[stage.ask.delete_profile]
+en = "Delete profile?"
+fr = "Supprimer le profil ?"
+
+[stage.ask.delete_profile_detail]
+en = "Browser blocks using it keep it until you pick another; it starts empty."
+fr = "Les blocs de navigation qui utilisent ce profil le conservent jusqu’à ce que vous en choisissiez un autre. Le nouveau profil est vide au départ."
+
+[stage.ask.delete_the_profile_and_its_cookies_storage]
+en = "Delete the profile “{name}” and its cookies, storage and caches?"
+fr = "Supprimer le profil « {name} » ainsi que ses cookies, ses données stockées et ses caches ?"
+
+[stage.ask.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[stage.ask.discard_discovery_detail]
+en = "The environment is saved and builds on its own. Discard {name}'s discovery machine and everything on it that isn't pushed?"
+fr = "L’environnement est sauvegardé et se construit automatiquement. Abandonner la machine de découverte de {name} et tout ce qui n’a pas été poussé vers le dépôt distant ?"
+
+[stage.ask.discard_machine]
+en = "Discard machine?"
+fr = "Abandonner la machine ?"
+
+[stage.ask.discard_machine_2]
+en = "Discard machine"
+fr = "Abandonner la machine"
+
+[stage.ask.discard_the_discovery_machine]
+en = "Discard the discovery machine?"
+fr = "Abandonner la machine de découverte ?"
+
+[stage.ask.discover_consent]
+en = "Discovery runs omp on the machine, so it needs your model sign-ins there. Send them this time?"
+fr = "La découverte exécute omp sur cette machine et a besoin de vos identifiants d’accès aux modèles. Les envoyer cette fois-ci ?"
+
+[stage.ask.don_t_copy]
+en = "Don't Copy"
+fr = "Ne pas copier"
+
+[stage.ask.force_quit]
+en = "Force quit"
+fr = "Forcer la fermeture"
+
+[stage.ask.force_quit_2]
+en = "Force Quit"
+fr = "Forcer la fermeture"
+
+[stage.ask.force_quit_question]
+en = "Force quit?"
+fr = "Forcer la fermeture ?"
+
+[stage.ask.host_key]
+en = "Host key: {link_fingerprint}"
+fr = "Clé d’hôte : {link_fingerprint}"
+
+[stage.ask.hyperlink_activated]
+en = "Hyperlink activated"
+fr = "Lien hypertexte activé"
+
+[stage.ask.is_running]
+en = "“{one}” is running."
+fr = "« {one} » est en cours d’exécution."
+
+[stage.ask.it_ends]
+en = "It ends"
+fr = "Il s’arrête"
+
+[stage.ask.keep]
+en = "Keep"
+fr = "Conserver"
+
+[stage.ask.keep_going]
+en = "Keep Going"
+fr = "Continuer"
+
+[stage.ask.keeps_programs]
+en = "Its programs keep running in the background; reopening Aiden brings them back."
+fr = "Ses programmes continuent de s’exécuter en arrière-plan et réapparaissent à la réouverture de Aiden."
+
+[stage.ask.network]
+en = "Network: {addrs_join}"
+fr = "Réseau : {addrs_join}"
+
+[stage.ask.ok]
+en = "OK"
+fr = "OK"
+
+[stage.ask.omp_is_still_working_send_now_or]
+en = "omp is still working. Send now or wait until it finishes?"
+fr = "omp est toujours en cours d’exécution. Envoyer maintenant ou attendre la fin ?"
+
+[stage.ask.on]
+en = " on {h_name}"
+fr = " sur {h_name}"
+
+[stage.ask.open]
+en = "Open"
+fr = "Ouvrir"
+
+[stage.ask.open_this_link]
+en = "Open this link?"
+fr = "Ouvrir ce lien ?"
+
+[stage.ask.pair]
+en = "Pair"
+fr = "Associer"
+
+[stage.ask.pair_with]
+en = "Pair with “{name}”?"
+fr = "Associer à « {name} » ?"
+
+[stage.ask.pairing_detail]
+en = "{facts}\n\nAiden trusts this host key for {name}, saves the host and connects as {user} with your keys. Pair only with a computer showing you this code now."
+fr = "{facts}\n\nAiden fait confiance à cette clé d’hôte pour {name}, enregistre l’hôte et se connecte en tant que {user} avec vos clés. N’associez Aiden qu’à un ordinateur qui affiche ce code en ce moment."
+
+[stage.ask.paste]
+en = "Paste"
+fr = "Coller"
+
+[stage.ask.paste_anyway]
+en = "Paste Anyway"
+fr = "Coller quand même"
+
+[stage.ask.pasting_this_much_into_a_shell_can]
+en = "Pasting this much into a shell can be slow."
+fr = "Coller autant de texte dans un shell peut prendre du temps."
+
+[stage.ask.primary_selection]
+en = "primary selection"
+fr = "sélection primaire"
+
+[stage.ask.programs_end]
+en = "They end at once, without saving anything."
+fr = "Ils s’arrêtent immédiatement, sans rien enregistrer."
+
+[stage.ask.programs_keep_running_in_the_background_reopening]
+en = "Programs keep running in the background; reopening Aiden brings them back."
+fr = "Les programmes continuent de s’exécuter en arrière-plan et réapparaissent à la réouverture de Aiden."
+
+[stage.ask.programs_on_this_machine_end_at_once]
+en = "Programs on this machine end at once, without saving anything."
+fr = "Les programmes de cette machine s’arrêtent immédiatement, sans rien enregistrer."
+
+[stage.ask.programs_running]
+en = "{many_len, plural, one {{many_len}} other {{many_len}}} programs are running."
+fr = "Programmes en cours d’exécution : {many_len, plural, one {{many_len}} other {{many_len}}}."
+
+[stage.ask.quit]
+en = "Quit"
+fr = "Quitter"
+
+[stage.ask.quit_processes]
+en = "{verb} {many_len, plural, one {{many_len}} other {{many_len}}} processes{on}?"
+fr = "{verb} {many_len, plural, one {{many_len} processus} other {{many_len} processus}}{on} ?"
+
+[stage.ask.quit_question]
+en = "Quit?"
+fr = "Quitter ?"
+
+[stage.ask.quit_aiden]
+en = "Quit Aiden?"
+fr = "Quitter Aiden ?"
+
+[stage.ask.quit_aiden_is_running]
+en = "Quit Aiden? “{one}” is running."
+fr = "Quitter Aiden ? « {one} » est en cours d’exécution."
+
+[stage.ask.quit_with_programs]
+en = "Quit Aiden? {many_len, plural, one {{many_len}} other {{many_len}}} programs are running."
+fr = "Quitter Aiden ? Programmes en cours d’exécution : {many_len, plural, one {{many_len}} other {{many_len}}}."
+
+[stage.ask.remove_the_limits]
+en = "remove the limits"
+fr = "supprimer les limites"
+
+[stage.ask.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[stage.ask.restart_detail]
+en = "{list}{ends} at once, without saving anything, and the tab's blocks start again."
+fr = "{list}{ends} immédiatement, sans rien enregistrer, et les blocs de l’onglet redémarrent."
+
+[stage.ask.restart_programs]
+en = "Restart programs?"
+fr = "Redémarrer les programmes ?"
+
+[stage.ask.restart_programs_count]
+en = "Restart {many_len, plural, one {{many_len}} other {{many_len}}} programs to {goal}?"
+fr = "Redémarrer les programmes ({many_len, plural, one {{many_len}} other {{many_len}}}) pour {goal} ?"
+
+[stage.ask.restart_to]
+en = "Restart “{one}” to {goal}?"
+fr = "Redémarrer « {one} » pour {goal} ?"
+
+[stage.ask.resume]
+en = "Resume"
+fr = "Reprendre"
+
+[stage.ask.resume_link_detail]
+en = "{file}\n\nA link opened outside Aiden asks to run omp --resume with this file. Resume only a session you expect."
+fr = "{file}\n\nUn lien ouvert en dehors de Aiden demande d’exécuter omp --resume avec ce fichier. Ne reprenez la session que si vous vous attendiez à l’ouvrir."
+
+[stage.ask.resume_omp_session]
+en = "Resume omp session?"
+fr = "Reprendre la session omp ?"
+
+[stage.ask.resume_this_omp_session_in_a_new]
+en = "Resume this omp session in a new tab on {on}?"
+fr = "Reprendre cette session omp dans un nouvel onglet sur {on} ?"
+
+[stage.ask.sanitize_and_paste]
+en = "Sanitize and Paste"
+fr = "Nettoyer et coller"
+
+[stage.ask.send]
+en = "Send"
+fr = "Envoyer"
+
+[stage.ask.send_now]
+en = "Send Now"
+fr = "Envoyer maintenant"
+
+[stage.ask.send_sign_ins]
+en = "Send sign-ins"
+fr = "Envoyer les connexions"
+
+[stage.ask.send_to_cloud]
+en = "Send to cloud?"
+fr = "Envoyer vers le cloud ?"
+
+[stage.ask.send_to_cloud_2]
+en = "Send to cloud"
+fr = "Envoyer vers le cloud"
+
+[stage.ask.sending_now_ends_the_turn_where_it]
+en = "Sending now ends the turn where it is."
+fr = "Envoyer maintenant met fin au tour en cours."
+
+[stage.ask.set_up_cloud_environment]
+en = "Set up cloud environment"
+fr = "Configurer l’environnement cloud"
+
+[stage.ask.shells_end]
+en = "Its shells end."
+fr = "Ses shells se ferment."
+
+[stage.ask.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[stage.ask.stop_sending_to_cloud]
+en = "Stop sending to cloud?"
+fr = "Arrêter l’envoi vers le cloud ?"
+
+[stage.ask.stop_sending_to_cloud_its_cloud_machine]
+en = "Stop sending to cloud {name}? Its cloud machine is discarded."
+fr = "Arrêter l’envoi vers le cloud {name} ? Sa machine cloud sera supprimée."
+
+[stage.ask.the_text_to_paste_holds_control_codes]
+en = "The text to paste holds control codes or line breaks."
+fr = "Le texte à coller contient des caractères de contrôle ou des sauts de ligne."
+
+[stage.ask.the_text_to_paste_is_very_large]
+en = "The text to paste is very large."
+fr = "Le texte à coller est très volumineux."
+
+[stage.ask.these_stop_here_and_start_fresh_on]
+en = "These stop here and start fresh on the machine:"
+fr = "Les éléments suivants s’arrêtent ici et repartent de zéro sur la machine :"
+
+[stage.ask.they_are_asked_to_quit_and_may]
+en = "They are asked to quit and may save first. Force Quit ends them at once, without saving."
+fr = "Une demande de fermeture leur est envoyée pour leur permettre d’enregistrer leur travail. Forcer à quitter les ferme immédiatement, sans enregistrement."
+
+[stage.ask.they_end]
+en = "They end"
+fr = "Ils s’arrêtent"
+
+[stage.ask.they_end_at_once_without_saving_anything]
+en = "They end at once, without saving anything."
+fr = "Ils s’arrêtent immédiatement, sans rien enregistrer."
+
+[stage.ask.this_is_aiden_itself_this_window_closes]
+en = "This is Aiden itself: this window closes."
+fr = "Il s’agit de Aiden lui-même : cette fenêtre se ferme."
+
+[stage.ask.truncated_preview]
+en = "{shown}…\n\n{count, plural, one {{count}} other {{count}}} characters"
+fr = "{shown}…\n\n{count, plural, one {{count} caractère} other {{count} caractères}}"
+
+[stage.ask.wait]
+en = "Wait"
+fr = "Attendre"
+
+[stage.ask.wants_to_replace_the]
+en = "{name} wants to replace the {what}."
+fr = "{name} souhaite remplacer : {what}."
+
+[stage.attach.attach]
+en = "Attach"
+fr = "Joindre"
+
+[stage.attach.attach_files]
+en = "Attach files"
+fr = "Joindre des fichiers"
+
+[stage.attach.attach_image]
+en = "Attach image"
+fr = "Joindre une image"
+
+[stage.attach.choose_files]
+en = "Choose Files"
+fr = "Choisir des fichiers"
+
+[stage.attach.couldn_t_attach]
+en = "Couldn't attach {name}"
+fr = "Impossible de joindre {name}"
+
+[stage.attach.images]
+en = "Images"
+fr = "Images"
+
+[stage.attach.it_has_no_path_on_this_machine]
+en = "It has no path on this machine to attach it by"
+fr = "Impossible de joindre cet élément : il n’a pas de chemin sur cette machine"
+
+[stage.attach.photo_library]
+en = "Photo Library"
+fr = "Photothèque"
+
+[stage.attach.take_photo]
+en = "Take Photo"
+fr = "Prendre une photo"
+
+[stage.attach.unsupported_picture]
+en = "Only PNG, JPEG, GIF and WebP pictures can be attached"
+fr = "Seules les images PNG, JPEG, GIF et WebP peuvent être jointes"
+
+[stage.automation.a_browser_op_is_a_json]
+en = "a browser op is a JSON object"
+fr = "Une opération du navigateur est un objet JSON"
+
+[stage.automation.act_action_names_the_action]
+en = "act: `action` names the action"
+fr = "act : `action` indique le nom de l’action"
+
+[stage.automation.act_press_empty_key]
+en = "act press: empty key"
+fr = "act press : touche vide"
+
+[stage.automation.act_press_keys_holds_strings]
+en = "act press: `keys` holds strings"
+fr = "act press : `keys` contient des chaînes"
+
+[stage.automation.act_press_keys_is_a_chord]
+en = "act press: `keys` is a chord or array of chords"
+fr = "act press : `keys` est une combinaison de touches ou un tableau de combinaisons"
+
+[stage.automation.act_press_keys_is_required]
+en = "act press: `keys` is required"
+fr = "act press : `keys` est obligatoire"
+
+[stage.automation.act_press_keys_must_not_be]
+en = "act press: `keys` must not be empty"
+fr = "act press : `keys` ne doit pas être vide"
+
+[stage.automation.act_press_unknown_modifier]
+en = "act press: unknown modifier"
+fr = "act press : modificateur inconnu"
+
+[stage.automation.act_ref_names_a_snapshot_element]
+en = "act: `ref` names a snapshot element"
+fr = "act : `ref` désigne un élément de l’instantané"
+
+[stage.automation.act_text_is_required]
+en = "act: `text` is required"
+fr = "act : `text` est obligatoire"
+
+[stage.automation.act_unknown_action]
+en = "act: unknown action"
+fr = "act : action inconnue"
+
+[stage.automation.block_names_the_browser_block]
+en = "`block` names the browser block"
+fr = "`block` indique le nom du bloc de navigateur"
+
+[stage.automation.browser_automation_needs_aiden_on_macos]
+en = "browser automation needs Aiden on macOS, Linux or Windows"
+fr = "L’automatisation du navigateur nécessite Aiden sous macOS, Linux ou Windows"
+
+[stage.automation.clipboard_text_must_be_a_string]
+en = "clipboard: `text` must be a string"
+fr = "clipboard : `text` doit être une chaîne"
+
+[stage.automation.dialogs_policy_is_accept_dismiss_or]
+en = "dialogs: `policy` is accept, dismiss or default"
+fr = "dialogs : `policy` vaut accept, dismiss ou default"
+
+[stage.automation.dom_reader_returned_no_value]
+en = "DOM reader returned no value"
+fr = "Le lecteur du DOM n’a renvoyé aucune valeur"
+
+[stage.automation.goto_url_is_the_address_to]
+en = "goto: `url` is the address to load"
+fr = "goto : `url` est l’adresse à charger"
+
+[stage.automation.nav_go_is_back_forward_reload]
+en = "nav: `go` is back, forward, reload or stop"
+fr = "nav : `go` vaut back, forward, reload ou stop"
+
+[stage.automation.no_dialog_is_open]
+en = "no dialog is open"
+fr = "Aucune boîte de dialogue n’est ouverte"
+
+[stage.automation.no_element_center]
+en = "no element center"
+fr = "Aucun centre d’élément"
+
+[stage.automation.op_names_the_operation]
+en = "`op` names the operation"
+fr = "`op` indique le nom de l’opération"
+
+[stage.automation.open_corner_and_show_false_place]
+en = "open: `corner` and `show: false` place a picture in picture, not a block `how` docks"
+fr = "open : `corner` et `show: false` placent la page en incrustation, et non dans un bloc ancré par `how`"
+
+[stage.automation.open_corner_is_tl_tr_bl]
+en = "open: `corner` is tl, tr, bl or br"
+fr = "open : `corner` vaut tl, tr, bl ou br"
+
+[stage.automation.open_how_is_beside_below_or]
+en = "open: `how` is beside, below or over"
+fr = "open : `how` vaut beside, below ou over"
+
+[stage.automation.open_owner_names_the_block_to]
+en = "open: `owner` names the block to float over or dock by"
+fr = "open : `owner` désigne le bloc à survoler ou à côté duquel s’ancrer"
+
+[stage.automation.open_profile_must_be_a_name]
+en = "open: `profile` must be a name or null"
+fr = "open : `profile` doit être un nom ou null"
+
+[stage.automation.open_show_must_be_true_or]
+en = "open: `show` must be true or false"
+fr = "open : `show` doit valoir true ou false"
+
+[stage.automation.open_url_must_be_a_string]
+en = "open: `url` must be a string"
+fr = "open : `url` doit être une chaîne"
+
+[stage.automation.remote_host_op_reaches_this_machine]
+en = "{op}: it reaches this machine's files or clipboard, which a remote host's scripts may not"
+fr = "{op} : accède aux fichiers ou au presse-papiers de cette machine, ce que les scripts d’un hôte distant ne peuvent pas toujours faire"
+
+[stage.automation.remote_host_pages_load_here]
+en = "browser automation from a remote host needs its pages to load through it: Aiden on macOS 14 or later or on Linux here, and a host whose access policy forwards them (`forward` other than \"off\")"
+fr = "l’automatisation du navigateur depuis un hôte distant exige que ses pages se chargent via Aiden : Aiden sous macOS 14 ou ultérieur ou sous Linux ici, et un hôte dont la politique d’accès les transmet (`forward` autre que « off »)"
+
+[stage.automation.remote_host_url_scheme]
+en = "{op}: a remote host's scripts load http, https and about:blank addresses"
+fr = "{op} : les scripts d’un hôte distant chargent des adresses http, https et about:blank"
+
+[stage.automation.snapshot_root_is_a_ref_or]
+en = "snapshot: `root` is a ref or CSS selector"
+fr = "snapshot : `root` est une référence ou un sélecteur CSS"
+
+[stage.automation.the_block_is_docked_its_page]
+en = "the block is docked: its page takes the block's size"
+fr = "Le bloc est ancré : sa page prend les dimensions du bloc"
+
+[stage.automation.the_browser_block_closed_before_its]
+en = "the browser block closed before its page opened"
+fr = "Le bloc de navigateur s’est fermé avant l’ouverture de sa page"
+
+[stage.automation.the_browser_block_did_not_mount]
+en = "the browser block did not mount"
+fr = "Le bloc de navigateur n’a pas pu être monté"
+
+[stage.automation.viewport_width_and_height_are_the]
+en = "viewport: `width` and `height` are the page's CSS px"
+fr = "viewport : `width` et `height` sont les dimensions de la page en px CSS"
+
+[stage.browser.copied]
+en = "Copied"
+fr = "Copié"
+
+[stage.browser.copy_link]
+en = "Copy link"
+fr = "Copier le lien"
+
+[stage.browser.find_on_page]
+en = "Find on page"
+fr = "Rechercher dans la page"
+
+[stage.browser.forward]
+en = "Forward"
+fr = "Suivant"
+
+[stage.browser.more]
+en = "More"
+fr = "Plus"
+
+[stage.browser.no_browser_block_has_focus]
+en = "no browser block has focus"
+fr = "aucun bloc de navigation n’a le focus"
+
+[stage.browser.open_in_safari]
+en = "Open in Safari"
+fr = "Ouvrir dans Safari"
+
+[stage.browser.page]
+en = "Page"
+fr = "Page"
+
+[stage.browser.reload]
+en = "Reload"
+fr = "Recharger"
+
+[stage.browser.share]
+en = "Share"
+fr = "Partager"
+
+[stage.browser.share_2]
+en = "Share…"
+fr = "Partager…"
+
+[stage.browser.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[stage.browser.tools]
+en = "Tools"
+fr = "Outils"
+
+[stage.browser.web_inspector]
+en = "Web Inspector"
+fr = "Inspecteur web"
+
+[stage.browser.website_data]
+en = "Website data"
+fr = "Données des sites web"
+
+[stage.card.click_outside_or_press]
+en = "Click outside or press"
+fr = "Cliquer en dehors ou appuyer sur"
+
+[stage.card.drag_onto_a_block_a_tab_or]
+en = "Drag onto a block, a tab or New tab to keep it there"
+fr = "Glisser sur un bloc, un onglet ou sur Nouvel onglet pour le conserver à cet endroit"
+
+[stage.card.keep_beside]
+en = "Keep beside"
+fr = "Conserver à côté"
+
+[stage.card.keep_in_a_new_tab]
+en = "Keep in a new tab"
+fr = "Conserver dans un nouvel onglet"
+
+[stage.card.to_close_drag_the_header_to_keep]
+en = "to close · drag the header to keep it"
+fr = "pour fermer · glisser l’en-tête pour le conserver"
+
+[stage.card.go_to_its_tab]
+en = "Go to its tab"
+fr = "Aller à son onglet"
+
+[stage.card.answer_later]
+en = "Answer later"
+fr = "Répondre plus tard"
+
+[stage.card.answer_it_and_it_goes_back_or_press]
+en = "Answer it and it goes back, or press"
+fr = "Répondez-lui et il retourne à sa place, ou appuyez sur"
+
+[stage.card.to_leave_it_in_the_inbox]
+en = "to leave it in the inbox"
+fr = "pour le laisser dans la boîte de réception"
+
+[stage.summon.bring_label_forward]
+en = "Bring {label} forward"
+fr = "Amener {label} au premier plan"
+
+[stage.chooser.agent]
+en = "Agent"
+fr = "Agent"
+
+[stage.chooser.block_types]
+en = "Block types"
+fr = "Types de blocs"
+
+[stage.chooser.companion]
+en = "Companion"
+fr = "Companion"
+
+[stage.chooser.choose_a_block]
+en = "Choose a block"
+fr = "Choisir un bloc"
+
+[stage.chooser.filter_block_types]
+en = "Filter block types"
+fr = "Filtrer les types de blocs"
+
+[stage.chooser.no_block_type_matches]
+en = "No block type matches"
+fr = "Aucun type de bloc ne correspond"
+
+[stage.chooser.open_a_block_here]
+en = "Open a block here"
+fr = "Ouvrir un bloc ici"
+
+[stage.chooser.settings_general]
+en = "Settings › General"
+fr = "Paramètres › Général"
+
+[stage.chooser.settings_hint]
+en = "Choose what new tabs and splits open in "
+fr = "Choisir le contenu des nouveaux onglets et volets dans "
+
+[stage.cloud.a_send_to_cloud_is_under_way]
+en = "A send to cloud is under way"
+fr = "Un envoi vers le cloud est en cours"
+
+[stage.cloud.booting_aiden]
+en = "Booting Aiden…"
+fr = "Démarrage de Aiden…"
+
+[stage.cloud.bringing_tab_back_from_cloud]
+en = "Bringing tab back from cloud…"
+fr = "Rapatriement de l’onglet depuis le cloud…"
+
+[stage.cloud.check_your_cloud_credentials_in_settings_hosts]
+en = "Check your cloud credentials in Settings › Hosts › Cloud"
+fr = "Vérifier vos identifiants cloud dans Paramètres › Hôtes › Cloud"
+
+[stage.cloud.cloud_environment_setup_canceled]
+en = "Cloud environment setup canceled"
+fr = "Configuration de l’environnement cloud annulée"
+
+[stage.cloud.cloud_environments_need_a_local_pane_in]
+en = "Cloud environments need a local pane in a git repository"
+fr = "Les environnements cloud nécessitent un volet local dans un dépôt Git"
+
+[stage.cloud.cloud_machine_is_gone]
+en = "Cloud machine is gone"
+fr = "La machine cloud n’existe plus"
+
+[stage.cloud.cloud_transfer_click_to_stop]
+en = "Cloud transfer · {n} · Click to stop"
+fr = "Transfert cloud · {n} · Cliquer pour arrêter"
+
+[stage.cloud.connecting]
+en = "Connecting…"
+fr = "Connexion…"
+
+[stage.cloud.could_not_resume_chat]
+en = "Couldn't resume the chat"
+fr = "Impossible de reprendre la conversation"
+
+[stage.cloud.couldn_t_bring_back_from_cloud]
+en = "Couldn't bring back from cloud"
+fr = "Impossible de rapatrier l’onglet depuis le cloud"
+
+[stage.cloud.couldn_t_connect_to]
+en = "Couldn't connect to {host}"
+fr = "Impossible de se connecter à {host}"
+
+[stage.cloud.couldn_t_discard_machine]
+en = "Couldn't discard machine"
+fr = "Impossible de supprimer la machine"
+
+[stage.cloud.couldn_t_follow_s_environment_draft]
+en = "Couldn't follow {name}'s environment draft"
+fr = "Impossible de suivre le brouillon d’environnement de {name}"
+
+[stage.cloud.couldn_t_forget_cloud_machine]
+en = "Couldn't forget cloud machine"
+fr = "Impossible d’oublier la machine cloud"
+
+[stage.cloud.couldn_t_load_cloud_machines]
+en = "Couldn't load cloud machines"
+fr = "Impossible de charger les machines cloud"
+
+[stage.cloud.couldn_t_save_cloud_machine]
+en = "Couldn't save cloud machine"
+fr = "Impossible d’enregistrer la machine cloud"
+
+[stage.cloud.couldn_t_send_to_cloud]
+en = "Couldn't send to cloud"
+fr = "Impossible d’envoyer vers le cloud"
+
+[stage.cloud.couldn_t_send_to_cloud_2]
+en = "Couldn't send {name} to cloud"
+fr = "Impossible d’envoyer {name} vers le cloud"
+
+[stage.cloud.couldn_t_set_up_s_cloud_environment]
+en = "Couldn't set up {name}'s cloud environment"
+fr = "Impossible de configurer l’environnement cloud de {name}"
+
+[stage.cloud.couldn_t_set_up_the_cloud_environment]
+en = "Couldn't set up the cloud environment"
+fr = "Impossible de configurer l’environnement cloud"
+
+[stage.cloud.discarding_cloud_machine]
+en = "Discarding cloud machine"
+fr = "Suppression de la machine cloud"
+
+[stage.cloud.draft_ready]
+en = "Draft ready"
+fr = "Brouillon prêt"
+
+[stage.cloud.environment_missing]
+en = "No cloud environment for {project}: set one up so machines start ready"
+fr = "Aucun environnement cloud pour {project} : en configurer un pour que les machines soient prêtes dès le démarrage"
+
+[stage.cloud.its_draft_environment_opens_here_when_it]
+en = "Its draft environment opens here when it's ready"
+fr = "Son brouillon d’environnement s’ouvrira ici dès qu’il sera prêt"
+
+[stage.cloud.no_github_sign_in_to_send]
+en = "No GitHub sign-in to send"
+fr = "Connexion à GitHub requise pour l’envoi"
+
+[stage.cloud.no_pane_of_this_tab_is_in]
+en = "No pane of this tab is in a git checkout"
+fr = "Aucun volet de cet onglet ne se trouve dans un dépôt Git"
+
+[stage.cloud.no_tab_to_send]
+en = "No tab to send"
+fr = "Aucun onglet à envoyer"
+
+[stage.cloud.omp_is_setting_up_in_the_cloud]
+en = "omp is setting up {name} in the cloud"
+fr = "omp configure {name} dans le cloud"
+
+[stage.cloud.omp_s_environment_draft_isn_t_valid]
+en = "omp's environment draft isn't valid"
+fr = "Le brouillon d’environnement d’omp n’est pas valide"
+
+[stage.cloud.only_a_tab_on_this_computer_can]
+en = "Only a tab on this computer can be sent"
+fr = "Seuls les onglets ouverts sur cet ordinateur peuvent être envoyés"
+
+[stage.cloud.packing]
+en = "Packing {name}…"
+fr = "Préparation de {name}…"
+
+[stage.cloud.pauses_after_the_configured_idle_timeout]
+en = "Pauses after the configured idle timeout"
+fr = "Se met en pause après le délai d’inactivité configuré"
+
+[stage.cloud.review_the_cloud_environment_then_save_to]
+en = "Review the cloud environment, then Save to build it"
+fr = "Vérifier l’environnement cloud, puis cliquer sur Enregistrer pour le créer"
+
+[stage.cloud.run_gh_auth_login_on_the_machine]
+en = "Run gh auth login on the machine to push"
+fr = "Exécuter gh auth login sur la machine pour pousser les commits"
+
+[stage.cloud.send_to_cloud_canceled]
+en = "Send to cloud canceled"
+fr = "Envoi vers le cloud annulé"
+
+[stage.cloud.send_to_cloud_needs_a_pane_in]
+en = "Send to cloud needs a pane in a git checkout"
+fr = "L’envoi vers le cloud nécessite un volet dans un dépôt Git"
+
+[stage.cloud.sending_to_cloud]
+en = "Sending to cloud"
+fr = "Envoi vers le cloud"
+
+[stage.cloud.sent_to_cloud]
+en = "Sent {name} to cloud"
+fr = "{name} a été envoyé vers le cloud"
+
+[stage.cloud.sent_with_a_problem]
+en = "Sent {name} with a problem"
+fr = "{name} envoyé avec un problème"
+
+[stage.cloud.set_up]
+en = "Set up"
+fr = "Configurer"
+
+[stage.cloud.setting_up]
+en = "Setting up {name} · {line}"
+fr = "Configuration de {name} · {line}"
+
+[stage.cloud.shell_quoting]
+en = "Aiden doesn't know how your shell quotes {file}. Resume it with omp yourself."
+fr = "Aiden ne sait pas comment votre shell met {file} entre guillemets. Reprenez la session vous-même avec omp."
+
+[stage.cloud.sign_in_to_aiden_to_send_to]
+en = "Sign in to Aiden to send to Aiden Cloud"
+fr = "Se connecter à Aiden pour envoyer vers Aiden Cloud"
+
+[stage.cloud.sign_in_to_aiden_to_use_aiden]
+en = "Sign in to Aiden to use Aiden Cloud"
+fr = "Se connecter à Aiden pour utiliser Aiden Cloud"
+
+[stage.cloud.starting_a_cloud_machine]
+en = "Starting a cloud machine…"
+fr = "Démarrage d’une machine dans le cloud…"
+
+[stage.cloud.this_computer_s_session_daemon_isn_t]
+en = "This computer's session daemon isn't connected"
+fr = "Le démon de session de cet ordinateur n’est pas connecté"
+
+[stage.cloud.uploading_mb]
+en = "Uploading {mb_sent}/{mb_total} MB…"
+fr = "Envoi de {mb_sent}/{mb_total} Mo…"
+
+[stage.cloud.waiting_for_omp_to_finish]
+en = "Waiting for omp to finish…"
+fr = "Attente de la fin de l’exécution d’omp…"
+
+[stage.cloud_env.a_build_leaves_its_output_here_once]
+en = "A build leaves its output here once it runs"
+fr = "La sortie de la compilation s’affichera ici après son exécution"
+
+[stage.cloud_env.a_quick_incremental_step_after_every_send]
+en = "A quick incremental step after every Send's checkout, such as installing dependencies"
+fr = "Une étape incrémentale rapide après la récupération du code à chaque envoi, par exemple pour installer les dépendances"
+
+[stage.cloud_env.add_a_variable]
+en = "Add a variable"
+fr = "Ajouter une variable"
+
+[stage.cloud_env.add_variable]
+en = "Add variable"
+fr = "Ajouter une variable"
+
+[stage.cloud_env.agent_fix]
+en = "Fix with agent"
+fr = "Corriger avec un agent"
+
+[stage.cloud_env.agent_fix_hint]
+en = "omp fixes setup on a fresh machine from the failed build's log; its draft opens here"
+fr = "omp corrige la configuration sur une nouvelle machine à partir du journal de la compilation qui a échoué ; son brouillon s’ouvre ici"
+
+[stage.cloud_env.agent_start]
+en = "Set up with agent"
+fr = "Configurer avec un agent"
+
+[stage.cloud_env.agent_start_hint]
+en = "omp works out this project's setup on a fresh machine while you watch; its draft opens here"
+fr = "omp détermine la configuration du projet sur une nouvelle machine sous vos yeux ; son brouillon s’ouvre ici"
+
+[stage.cloud_env.ago]
+en = "{age} ago"
+fr = "Il y a {age}"
+
+[stage.cloud_env.build_log]
+en = "Build log"
+fr = "Journal de compilation"
+
+[stage.cloud_env.build_the_saved_environment_again_from_the]
+en = "Build the saved environment again from the default branch"
+fr = "Reconstruire l’environnement enregistré à partir de la branche par défaut"
+
+[stage.cloud_env.building]
+en = "Building…"
+fr = "Compilation…"
+
+[stage.cloud_env.bytes]
+en = "{grouped_n} / {grouped_notes_max} bytes"
+fr = "{grouped_n} / {grouped_notes_max} octets"
+
+[stage.cloud_env.close]
+en = "Close"
+fr = "Fermer"
+
+[stage.cloud_env.cloud_environment]
+en = "Cloud environment"
+fr = "Environnement cloud"
+
+[stage.cloud_env.cloud_environments_need_a_local_pane_in]
+en = "Cloud environments need a local pane in a git repository"
+fr = "Les environnements cloud nécessitent un volet local ouvert dans un dépôt Git"
+
+[stage.cloud_env.couldn_t_open_the_cloud_environment]
+en = "Couldn't open the cloud environment"
+fr = "Impossible d’ouvrir l’environnement cloud"
+
+[stage.cloud_env.couldn_t_read_this_project_s_environment]
+en = "Couldn't read this project's environment"
+fr = "Impossible de lire l’environnement de ce projet"
+
+[stage.cloud_env.default]
+en = "Default"
+fr = "Par défaut"
+
+[stage.cloud_env.directory]
+en = "Directory"
+fr = "Répertoire"
+
+[stage.cloud_env.directory_on_the_machine]
+en = "Directory on the machine"
+fr = "Répertoire sur la machine"
+
+[stage.cloud_env.environment]
+en = "Environment"
+fr = "Environnement"
+
+[stage.cloud_env.environment_variables]
+en = "Environment variables"
+fr = "Variables d’environnement"
+
+[stage.cloud_env.failed]
+en = "Failed"
+fr = "Échec"
+
+[stage.cloud_env.install_the_aiden_github_app_so_the]
+en = "Install the Aiden GitHub App so the cloud can fetch this repo"
+fr = "Installer l’application GitHub de Aiden pour que le cloud puisse récupérer ce dépôt"
+
+[stage.cloud_env.is_set_twice]
+en = "{key} is set twice"
+fr = "{key} est définie deux fois"
+
+[stage.cloud_env.just_now]
+en = "just now"
+fr = "À l’instant"
+
+[stage.cloud_env.large]
+en = "Large"
+fr = "Grande"
+
+[stage.cloud_env.machine_size]
+en = "Machine size"
+fr = "Taille de la machine"
+
+[stage.cloud_env.maintenance]
+en = "Maintenance"
+fr = "Maintenance"
+
+[stage.cloud_env.maintenance_script]
+en = "Maintenance script"
+fr = "Script de maintenance"
+
+[stage.cloud_env.name]
+en = "NAME"
+fr = "NOM"
+
+[stage.cloud_env.name_every_variable_that_has_a_value]
+en = "Name every variable that has a value"
+fr = "Donnez un nom à chaque variable qui a une valeur"
+
+[stage.cloud_env.no_build_log_yet]
+en = "No build log yet"
+fr = "Aucun journal de compilation pour l’instant"
+
+[stage.cloud_env.not_built]
+en = "Not built"
+fr = "Pas encore construit"
+
+[stage.cloud_env.not_secret_saved_with_the_environment_and]
+en = "Not secret: saved with the environment and set on every machine"
+fr = "Non secrète : enregistrée avec l’environnement et définie sur chaque machine"
+
+[stage.cloud_env.notes]
+en = "Notes"
+fr = "Notes"
+
+[stage.cloud_env.notes_are_longer_than_16_kib]
+en = "Notes are longer than 16 KiB"
+fr = "Les notes dépassent 16 Kio"
+
+[stage.cloud_env.notes_hint]
+en = "What agents on the machine should know: how to test and run the project"
+fr = "Indiquez aux agents comment tester et exécuter le projet sur la machine"
+
+[stage.cloud_env.project]
+en = "~/project"
+fr = "~/project"
+
+[stage.cloud_env.reading]
+en = "Reading…"
+fr = "Lecture…"
+
+[stage.cloud_env.reading_this_project_s_environment]
+en = "Reading this project's environment…"
+fr = "Lecture de l’environnement de ce projet…"
+
+[stage.cloud_env.ready]
+en = "Ready · {short} · {age}"
+fr = "Prêt · {short} · {age}"
+
+[stage.cloud_env.ready_2]
+en = "Ready · {age}"
+fr = "Prêt · {age}"
+
+[stage.cloud_env.rebuild]
+en = "Rebuild"
+fr = "Reconstruire"
+
+[stage.cloud_env.remove_variable]
+en = "Remove variable {n}"
+fr = "Supprimer la variable {n}"
+
+[stage.cloud_env.remove_variable_2]
+en = "Remove variable"
+fr = "Supprimer la variable"
+
+[stage.cloud_env.save]
+en = "Save"
+fr = "Enregistrer"
+
+[stage.cloud_env.scripts]
+en = "Scripts"
+fr = "Scripts"
+
+[stage.cloud_env.set_up_with_agent]
+en = "Set up with agent"
+fr = "Configurer avec un agent"
+
+[stage.cloud_env.setup]
+en = "Setup"
+fr = "Configuration"
+
+[stage.cloud_env.setup_hint]
+en = "Required and idempotent: runs in the directory with bash -euo pipefail, services up; the machine it leaves is the snapshot every Send starts from"
+fr = "Script obligatoire et idempotent : il s’exécute dans le répertoire avec bash -euo pipefail, pendant que les services tournent. Un instantané de la machine ainsi configurée sert de point de départ à chaque envoi"
+
+[stage.cloud_env.setup_needs_at_least_one_command]
+en = "Setup needs at least one command"
+fr = "La configuration nécessite au moins une commande"
+
+[stage.cloud_env.setup_script]
+en = "Setup script"
+fr = "Script de configuration"
+
+[stage.cloud_env.small]
+en = "Small"
+fr = "Petit"
+
+[stage.cloud_env.start]
+en = "Start"
+fr = "Démarrer"
+
+[stage.cloud_env.start_script]
+en = "Start script"
+fr = "Script de démarrage"
+
+[stage.cloud_env.starts_the_project_s_services_once_the]
+en = "Starts the project's services once the checkout is in place"
+fr = "Démarre les services du projet une fois le code extrait"
+
+[stage.cloud_env.the_cloud_environment_worker_stopped]
+en = "The cloud environment worker stopped"
+fr = "Le processus de l’environnement cloud s’est arrêté"
+
+[stage.cloud_env.the_directory_must_be_absolute_or_start]
+en = "The directory must be absolute or start with ~/"
+fr = "Le chemin du dossier doit être absolu ou commencer par ~/"
+
+[stage.cloud_env.the_last_build_s_output]
+en = "The last build's output"
+fr = "Sortie de la dernière compilation"
+
+[stage.cloud_env.this_snapshot_is_out_of_date_it]
+en = "This snapshot is out of date: it rebuilds after the next Send, or Rebuild now"
+fr = "Cet instantané n’est plus à jour : il sera reconstruit au prochain envoi. Vous pouvez aussi le reconstruire maintenant."
+
+[stage.cloud_env.value]
+en = "value"
+fr = "valeur"
+
+[stage.cloud_env.variable_name]
+en = "Variable {n} name"
+fr = "Nom de la variable {n}"
+
+[stage.cloud_env.variable_value]
+en = "Variable {n} value"
+fr = "Valeur de la variable {n}"
+
+[stage.cloud_env.variables]
+en = "Variables"
+fr = "Variables"
+
+[stage.cloud_env.version]
+en = "Version {version} · {text}"
+fr = "Version {version} · {text}"
+
+[stage.cloud_env.version_built]
+en = "Version {version} · built {date}"
+fr = "Version {version} · compilée le {date}"
+
+[stage.cloud_env.view_log]
+en = "View log"
+fr = "Afficher le journal"
+
+[stage.cloud_env.where_the_checkout_lands_on_the_machine]
+en = "Where the checkout lands on the machine: absolute, or ~/ for its home"
+fr = "Emplacement du code extrait sur la machine : chemin absolu ou chemin commençant par ~/ pour le dossier personnel"
+
+[stage.complete.complete]
+en = "Complete"
+fr = "Compléter"
+
+[stage.complete.completions]
+en = "Completions"
+fr = "Suggestions de complétion"
+
+[stage.complete.done]
+en = "Done"
+fr = "Terminé"
+
+[stage.complete.filter_completions]
+en = "Filter completions"
+fr = "Filtrer les suggestions"
+
+[stage.complete.more_type_to_narrow]
+en = "{count} more · type to narrow"
+fr = "{count} de plus · saisir du texte pour affiner"
+
+[stage.complete.no_matches]
+en = "No matches"
+fr = "Aucun résultat"
+
+[stage.complete.of_total]
+en = " of {total}"
+fr = " sur {total}"
+
+[stage.complete.other]
+en = "Other"
+fr = "Autre"
+
+[stage.complete.searching]
+en = "Searching…"
+fr = "Recherche…"
+
+[stage.complete.the_shell_sent_the_first_ones_type]
+en = "The shell sent the first ones · type to narrow"
+fr = "Le shell a envoyé les premières suggestions · saisir du texte pour affiner"
+
+[stage.crumbs.browse_folder]
+en = "Browse folder"
+fr = "Parcourir le dossier"
+
+[stage.crumbs.empty]
+en = "Empty"
+fr = "Vide"
+
+[stage.crumbs.files]
+en = "Files"
+fr = "Fichiers"
+
+[stage.crumbs.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[stage.crumbs.filter_files]
+en = "Filter files"
+fr = "Filtrer les fichiers"
+
+[stage.crumbs.loading]
+en = "Loading…"
+fr = "Chargement…"
+
+[stage.crumbs.more_type_to_narrow]
+en = "{count} more · type to narrow"
+fr = "{count} de plus · saisir du texte pour affiner"
+
+[stage.crumbs.no_matches]
+en = "No matches"
+fr = "Aucun résultat"
+
+[stage.daemon.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.daemon.couldn_t_open_a_new_window]
+en = "Couldn't open a new window"
+fr = "Impossible d’ouvrir une nouvelle fenêtre"
+
+[stage.daemon.it_can_t_switch_to_this_build]
+en = "It can't switch to this build and keep them. {ENDS}"
+fr = "Il ne peut pas passer à cette version sans arrêter ses programmes. {ENDS}"
+
+[stage.daemon.keep]
+en = "Keep"
+fr = "Conserver"
+
+[stage.daemon.keeps_everything]
+en = "Everything it runs keeps running."
+fr = "Tous ses programmes continuent de tourner."
+
+[stage.daemon.later]
+en = "Later"
+fr = "Plus tard"
+
+[stage.daemon.renew_detail]
+en = "It runs an older copy of Aiden than this window, so macOS may keep its programs out of Documents and other folders. {programs}"
+fr = "Le démon utilise une version de Aiden plus ancienne que celle de cette fenêtre. macOS peut donc bloquer l’accès de ses programmes à Documents et à d’autres dossiers. {programs}"
+
+[stage.daemon.renew_restarts_shells]
+en = "Restarting it ends the programs it runs: omp sessions resume, agents and editors start again, other panes come back as shells."
+fr = "Le redémarrage arrête ses programmes : les sessions omp reprennent, les agents et les éditeurs redémarrent, et les autres volets s’ouvrent de nouveau avec un shell."
+
+[stage.daemon.replace]
+en = "Replace"
+fr = "Remplacer"
+
+[stage.daemon.replace_the_session_daemon_from_an_older]
+en = "Replace the session daemon from an older Aiden?"
+fr = "Remplacer le démon de session d’une ancienne version de Aiden ?"
+
+[stage.daemon.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[stage.daemon.restart_detail]
+en = "It runs an older Aiden, which starts new panes with that version's code. {ends} Restart session daemon in the command palette does it later."
+fr = "Le démon utilise une ancienne version de Aiden et ouvre les nouveaux volets avec le code de cette version. {ends} Pour le redémarrer plus tard, utiliser « Redémarrer le démon de session » dans la palette de commandes."
+
+[stage.daemon.restart_the_session_daemon]
+en = "Restart the session daemon"
+fr = "Redémarrer le démon de session"
+
+[stage.daemon.restart_the_session_daemon_and_end_its]
+en = "Restart the session daemon and end its programs?"
+fr = "Redémarrer le démon de session et arrêter ses programmes ?"
+
+[stage.daemon.restart_the_session_daemon_to_finish_updating]
+en = "Restart the session daemon to finish updating?"
+fr = "Redémarrer le démon de session pour terminer la mise à jour ?"
+
+[stage.daemon.restarts_shells]
+en = "Restarting it ends the programs it runs: omp sessions resume, agents and editors start again, other panes come back as shells with their scrollback."
+fr = "Le redémarrage arrête ses programmes : les sessions omp reprennent, les agents et les éditeurs redémarrent, et les autres volets s’ouvrent de nouveau avec un shell et retrouvent leur historique de défilement."
+
+[stage.daemon.session_daemon]
+en = "Session daemon"
+fr = "Démon de session"
+
+[stage.daemon.the_session_daemon_runs_an_older_aiden]
+en = "The session daemon runs an older Aiden"
+fr = "Le démon de session utilise une ancienne version de Aiden"
+
+[stage.daemon.the_session_daemon_runs_an_older_aiden_2]
+en = "The session daemon runs an older Aiden: restart it first"
+fr = "Le démon de session utilise une ancienne version de Aiden : le redémarrer d’abord"
+
+[stage.daemon.update_keeps_programs]
+en = "Restart it to finish updating: everything keeps running"
+fr = "Redémarrer pour terminer la mise à jour : aucun programme ne sera interrompu"
+
+[stage.daemon.update_restarts_programs]
+en = "Restart it to finish updating: omp sessions resume, agents and editors start again, other programs end"
+fr = "Redémarrer pour terminer la mise à jour : les sessions omp reprennent, les agents et les éditeurs redémarrent, les autres programmes s’arrêtent"
+
+[stage.deck.failed]
+en = "failed"
+fr = "échec"
+
+[stage.deck.finished]
+en = "finished"
+fr = "terminé"
+
+[stage.deck.mark_suffix]
+en = " · {mark}"
+fr = " · {mark}"
+
+[stage.deck.rang_the_bell]
+en = "rang the bell"
+fr = "a émis un signal sonore"
+
+[stage.deck.waiting_for_you]
+en = "waiting for you"
+fr = "attend votre réponse"
+
+[stage.deck.working]
+en = "working"
+fr = "en cours"
+
+[stage.draft.already_sent]
+en = "Already sent"
+fr = "Déjà envoyé"
+
+[stage.draft.attachments]
+en = "Attachments"
+fr = "Pièces jointes"
+
+[stage.draft.back_to_the_composer]
+en = "Back to the composer"
+fr = "Revenir à la zone de rédaction"
+
+[stage.draft.click_outside_or_press]
+en = "Click outside or press"
+fr = "Cliquer en dehors ou appuyer sur"
+
+[stage.draft.close]
+en = "Close"
+fr = "Fermer"
+
+[stage.draft.copy]
+en = "Copy"
+fr = "Copier"
+
+[stage.draft.cut]
+en = "Cut"
+fr = "Couper"
+
+[stage.draft.draft]
+en = "Draft"
+fr = "Brouillon"
+
+[stage.draft.draft_program]
+en = "{name}, {program}"
+fr = "{name}, {program}"
+
+[stage.draft.paste]
+en = "Paste"
+fr = "Coller"
+
+[stage.draft.pasted_text]
+en = "Pasted text"
+fr = "Texte collé"
+
+[stage.draft.rendered]
+en = "Rendered"
+fr = "Rendu"
+
+[stage.draft.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[stage.draft.source]
+en = "Source"
+fr = "Source"
+
+[stage.draft.to_put_it_back_in_the_composer]
+en = "to put it back in the composer"
+fr = "pour le remettre dans la zone de rédaction"
+
+[stage.draft.unsent]
+en = "Unsent draft"
+fr = "Brouillon non envoyé"
+
+[stage.draft.unsent_hint]
+en = "The original chat didn’t reopen. Copy this text to the chat you want, or close to keep it here."
+fr = "Le chat d'origine ne s'est pas rouvert. Copiez ce texte dans le chat de votre choix, ou fermez pour le conserver ici."
+
+[stage.draft.use_selection_for_find]
+en = "Use Selection for Find"
+fr = "Rechercher le texte sélectionné"
+
+[stage.draft.wrap_lines]
+en = "Wrap Lines"
+fr = "Activer le retour à la ligne automatique"
+
+[stage.fileworld.no_file_block]
+en = "no file block"
+fr = "aucun bloc de fichier"
+
+[stage.find.done]
+en = "Done"
+fr = "Terminer"
+
+[stage.find.find_in_scrollback]
+en = "Find in scrollback"
+fr = "Rechercher dans l’historique du terminal"
+
+[stage.find.matches]
+en = "{count, plural, one {{count} matches} other {{count} matches}}"
+fr = "{count, plural, one {{count} résultat} many {{count} résultats} other {{count} résultats}}"
+
+[stage.find.next_match]
+en = "Next match"
+fr = "Occurrence suivante"
+
+[stage.find.no_matches]
+en = "No matches"
+fr = "Aucune occurrence"
+
+[stage.find.of_total]
+en = " of {count}"
+fr = " sur {count}"
+
+[stage.find.previous_match]
+en = "Previous match"
+fr = "Occurrence précédente"
+
+[stage.gitworld.git_ai_head_has_no_commit]
+en = "git ai: HEAD has no commit"
+fr = "git ai : HEAD ne pointe vers aucun commit"
+
+[stage.gitworld.git_context_no_diff_is_open]
+en = "git context: no diff is open"
+fr = "git context : aucun diff n’est ouvert"
+
+[stage.gitworld.git_find_no_file_is_open]
+en = "git find: no file is open"
+fr = "git find : aucun fichier n’est ouvert"
+
+[stage.gitworld.git_peek_no_commits]
+en = "git peek: no commits"
+fr = "git peek : aucun commit"
+
+[stage.gitworld.git_peek_the_commit_s_row]
+en = "git peek: the commit's row is not drawn"
+fr = "git peek : la ligne du commit n’est pas affichée"
+
+[stage.gitworld.git_pick_no_diff_is_open]
+en = "git pick: no diff is open"
+fr = "git pick : aucun diff n’est ouvert"
+
+[stage.gitworld.git_review_branch_head_is_detached]
+en = "git review branch: HEAD is detached"
+fr = "git review branch : HEAD est détachée"
+
+[stage.gitworld.no_git_block_git_open_first]
+en = "no git block (git open first)"
+fr = "aucun bloc Git (exécuter git open d’abord)"
+
+[stage.gitworld.the_git_block_s_repository_is]
+en = "the git block's repository is not open"
+fr = "le dépôt du bloc Git n’est pas ouvert"
+
+[stage.glass.blur]
+en = "Blur"
+fr = "Flou"
+
+[stage.glass.clear]
+en = "Clear"
+fr = "Transparent"
+
+[stage.glass.glass]
+en = "Glass"
+fr = "Verre"
+
+[stage.glass.liquid_glass]
+en = "Liquid Glass"
+fr = "Liquid Glass"
+
+[stage.glass.liquid_glass_blurs_on_its_own_moving]
+en = "Liquid Glass blurs on its own; moving Blur switches to Clear."
+fr = "Liquid Glass applique son propre flou ; déplacer le curseur Flou fait passer au mode Transparent."
+
+[stage.glass.off]
+en = "Off"
+fr = "Désactivé"
+
+[stage.glass.on]
+en = "On"
+fr = "Activé"
+
+[stage.glass.opacity]
+en = "Opacity"
+fr = "Opacité"
+
+[stage.glass.solid]
+en = "Solid: always opaque"
+fr = "Uni : toujours opaque"
+
+[stage.gaps.gaps]
+en = "Gaps"
+fr = "Espacements"
+
+[stage.gaps.between_panes]
+en = "Between panes"
+fr = "Entre les volets"
+
+[stage.gaps.at_the_edges]
+en = "At the edges"
+fr = "Aux bords"
+
+[stage.gaps.only_cards]
+en = "Panes stand apart as cards in Tiles or with the Islands density."
+fr = "Les volets sont séparés sous forme de cartes dans Tuiles ou avec la densité Îlots."
+
+[stage.guard.is_locked]
+en = "“{name}” is locked"
+fr = "« {name} » est verrouillé"
+
+[stage.guard.unlock_the_session_to_close_it_its]
+en = "Unlock the session to close it, its tabs or its blocks."
+fr = "Déverrouiller la session pour pouvoir la fermer ou fermer ses onglets ou ses blocs."
+
+[stage.hangs.cannot_draw]
+en = "Aiden can't draw"
+fr = "Aiden ne peut plus afficher ses fenêtres"
+
+[stage.hangs.device_lost]
+en = "The graphics device stopped working"
+fr = "Le périphérique graphique a cessé de fonctionner"
+
+[stage.hangs.integrated_mac]
+en = "on the Mac's integrated graphics, if it has them"
+fr = "avec la puce graphique intégrée du Mac, s’il en possède une"
+
+[stage.hangs.integrated_or_cpu]
+en = "on the integrated graphics, or else on the CPU"
+fr = "avec la puce graphique intégrée ou, à défaut, avec le processeur"
+
+[stage.hangs.later]
+en = "Later"
+fr = "Plus tard"
+
+[stage.hangs.lost_detail]
+en = "{gpu} stopped working{why}, so Aiden's windows can't draw any more. Restart Aiden to draw again; your programs keep running."
+fr = "{gpu} a cessé de fonctionner{why}. Aiden ne peut donc plus afficher ses fenêtres. Redémarrez Aiden pour rétablir l’affichage ; vos programmes continuent de tourner."
+
+[stage.hangs.restart_now]
+en = "Restart Now"
+fr = "Redémarrer maintenant"
+
+[stage.hangs.stopped_detail]
+en = "{gpu} stopped responding while Aiden was drawing, which can freeze the screen. From its next start, Aiden draws without it: {instead}. Restart now to switch; your programs keep running."
+fr = "{gpu} a cessé de répondre pendant que Aiden actualisait l’affichage, ce qui peut figer l’écran. Dès le prochain démarrage, Aiden utilisera un autre mode d’affichage : {instead}. Redémarrez maintenant pour basculer ; vos programmes continuent de tourner."
+
+[stage.hangs.stopped_message]
+en = "The graphics card stopped responding"
+fr = "La carte graphique ne répond plus"
+
+[stage.hangs.stopped_title]
+en = "Graphics card stopped responding"
+fr = "La carte graphique ne répond plus"
+
+[stage.hosts.a_browser_tab_reaches_only_the_machine]
+en = "A browser tab reaches only the machine serving it: add hosts in the Aiden app"
+fr = "Un onglet du navigateur ne peut accéder qu’à la machine qui l’héberge : ajoutez des hôtes dans l’application Aiden"
+
+[stage.hosts.a_machine_you_can_ssh_into_which]
+en = "A machine you can ssh into, which Aiden sets up, or one running "
+fr = "Une machine accessible en SSH que Aiden configure, ou une machine qui exécute "
+
+[stage.hosts.act_as]
+en = "Act as"
+fr = "Se connecter en tant que"
+
+[stage.hosts.act_as_your_user_there]
+en = "Act as: your user there"
+fr = "Se connecter en tant que : votre compte sur cet hôte"
+
+[stage.hosts.add_host]
+en = "Add host"
+fr = "Ajouter un hôte"
+
+[stage.hosts.add_it_to_ssh_authorized_keys_on]
+en = "Add it to ~/.ssh/authorized_keys on the host"
+fr = "L’ajouter à ~/.ssh/authorized_keys sur l’hôte"
+
+[stage.hosts.add_remote_host]
+en = "Add remote host"
+fr = "Ajouter un hôte distant"
+
+[stage.hosts.also_attached]
+en = "Also attached"
+fr = "Également connectés"
+
+[stage.hosts.also_attached_here]
+en = "Also attached here"
+fr = "Également connectés ici"
+
+[stage.hosts.also_attached_to_this_host]
+en = "Also attached to this host: {names_join}"
+fr = "Également connectés à cet hôte : {names_join}"
+
+[stage.hosts.availability]
+en = "{state} · {sessions}{current}"
+fr = "{state} · {sessions}{current}"
+
+[stage.hosts.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.hosts.changed_tabs]
+en = "{when} · changed tabs"
+fr = "{when} · onglets modifiés"
+
+[stage.hosts.check_s_key]
+en = "Check {name}’s key"
+fr = "Vérifier la clé de {name}"
+
+[stage.hosts.clients_attached_to_this_host_from_other]
+en = "Clients attached to this host from other machines, each named by the SSH key or Tailscale login it signed in with"
+fr = "Clients connectés à cet hôte depuis d’autres machines, identifiés par la clé SSH ou le compte Tailscale utilisé pour se connecter"
+
+[stage.hosts.connect]
+en = "Connect"
+fr = "Se connecter"
+
+[stage.hosts.connected_to]
+en = "Connected to {name}"
+fr = "Connecté à {name}"
+
+[stage.hosts.connecting]
+en = "Connecting…"
+fr = "Connexion en cours…"
+
+[stage.hosts.connection_configured]
+en = "configured"
+fr = "configuré"
+
+[stage.hosts.connection_offline]
+en = " · offline"
+fr = " · hors ligne"
+
+[stage.hosts.copied]
+en = "Copied"
+fr = "Copié"
+
+[stage.hosts.copied_this_device_s_key]
+en = "Copied this device's key"
+fr = "Clé de cet appareil copiée"
+
+[stage.hosts.copy]
+en = "Copy"
+fr = "Copier"
+
+[stage.hosts.copy_the_fingerprint]
+en = "Copy the fingerprint"
+fr = "Copier l’empreinte"
+
+[stage.hosts.could_not_add_again]
+en = "Could not add {name} again"
+fr = "Impossible d’ajouter de nouveau {name}"
+
+[stage.hosts.could_not_forget]
+en = "Could not forget {name}"
+fr = "Impossible d’oublier {name}"
+
+[stage.hosts.could_not_forget_the_key]
+en = "Could not forget the key"
+fr = "Impossible d’oublier la clé"
+
+[stage.hosts.current]
+en = " · current"
+fr = " · actuel"
+
+[stage.hosts.disconnect]
+en = "Disconnect"
+fr = "Se déconnecter"
+
+[stage.hosts.disconnected]
+en = "Disconnected"
+fr = "Déconnecté"
+
+[stage.hosts.disconnected_from]
+en = "Disconnected from {name}"
+fr = "Déconnecté de {name}"
+
+[stage.hosts.discovered_hosts]
+en = "Discovered hosts"
+fr = "Hôtes détectés"
+
+[stage.hosts.doesn_t_match_cancel_something_answered_as]
+en = "Doesn't match? Cancel: something answered as {name} that isn't it."
+fr = "L’empreinte ne correspond pas ? Annulez : un autre hôte a répondu à la place de {name}."
+
+[stage.hosts.first_connection_compare_it_with_the_one]
+en = "First connection. Compare it with the one "
+fr = "Première connexion. Comparez-la avec celle "
+
+[stage.hosts.first_connection_compare_this_fingerprint_with_the]
+en = "First connection. Compare this fingerprint with the one "
+fr = "Première connexion. Comparez cette empreinte avec celle "
+
+[stage.hosts.forget]
+en = "Forget {name}?"
+fr = "Oublier {name} ?"
+
+[stage.hosts.forget_2]
+en = "Forget"
+fr = "Oublier"
+
+[stage.hosts.forget_host]
+en = "Forget host?"
+fr = "Oublier l’hôte ?"
+
+[stage.hosts.forgot]
+en = "Forgot {name}"
+fr = "{name} oublié"
+
+[stage.hosts.from]
+en = "from {hop_from} "
+fr = "depuis {hop_from} "
+
+[stage.hosts.go_to_aiden]
+en = "Go to Aiden"
+fr = "Accéder à Aiden"
+
+[stage.hosts.host]
+en = "Host"
+fr = "Hôte"
+
+[stage.hosts.host_2]
+en = "Host"
+fr = "Hôte"
+
+[stage.hosts.host_address]
+en = "Host address"
+fr = "Adresse de l’hôte"
+
+[stage.hosts.host_details]
+en = "Host details"
+fr = "Détails de l’hôte"
+
+[stage.hosts.host_named]
+en = "Host {name}"
+fr = "Hôte {name}"
+
+[stage.hosts.hosts_in_your_ssh_config]
+en = "Hosts in your SSH config"
+fr = "Hôtes de votre configuration SSH"
+
+[stage.hosts.identity_chain]
+en = "Identity chain"
+fr = "Chaîne d’identités"
+
+[stage.hosts.in_your_ssh_config]
+en = "In your SSH config"
+fr = "Dans votre configuration SSH"
+
+[stage.hosts.its_sessions_are_in_the_tab_list]
+en = "Its sessions are in the tab list"
+fr = "Ses sessions figurent dans la liste des onglets"
+
+[stage.hosts.not_a_link_to_a_host_window]
+en = "It is not a link to a window of a host."
+fr = "Ce n'est pas un lien vers une fenêtre d'un hôte."
+
+[stage.hosts.couldn_t_attach_to]
+en = "Couldn't attach to {host}"
+fr = "Impossible de se rattacher à {host}"
+
+[stage.hosts.its_sessions_keep_running_there]
+en = "Its sessions keep running there"
+fr = "Ses sessions continuent de tourner sur cet hôte"
+
+[stage.hosts.known_once_connected]
+en = "Known once connected"
+fr = "Connu une fois connecté"
+
+[stage.hosts.ms]
+en = "{line} · {ms} ms"
+fr = "{line} · {ms} ms"
+
+[stage.hosts.new_session_on]
+en = "New session on {name}"
+fr = "Nouvelle session sur {name}"
+
+[stage.hosts.no_host_on_your_tailnet_by_that]
+en = "No host on your tailnet by that name"
+fr = "Aucun hôte de ce nom sur votre tailnet"
+
+[stage.hosts.no_aiden_hosts_on_your_tailnet_type]
+en = "No Aiden hosts on your tailnet. Type an address above."
+fr = "Aucun hôte Aiden sur votre tailnet. Saisissez une adresse ci-dessus."
+
+[stage.hosts.on_your_tailnet]
+en = "On your tailnet"
+fr = "Sur votre tailnet"
+
+[stage.hosts.opens_your_account_on]
+en = "Opens your account on {host}"
+fr = "Ouvre votre compte sur {host}"
+
+[stage.hosts.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[stage.hosts.runs_an_older_aiden]
+en = "{name} runs an older Aiden"
+fr = "{name} utilise une version plus ancienne de Aiden"
+
+[stage.hosts.scan_code]
+en = "Scan code"
+fr = "Scanner le code"
+
+[stage.hosts.session_count]
+en = "{count, plural, one {1 session} other {{count} sessions}}"
+fr = "{count, plural, one {1 session} many {{count} sessions} other {{count} sessions}}"
+
+[stage.hosts.set_up_over_ssh]
+en = "{alias} · set up over SSH"
+fr = "{alias} · configuré via SSH"
+
+[stage.hosts.set_up_over_ssh_2]
+en = "Set up {host_trim} over SSH"
+fr = "Configurer {host_trim} via SSH"
+
+[stage.hosts.settings]
+en = "Settings…"
+fr = "Paramètres…"
+
+[stage.hosts.sha256]
+en = "SHA256"
+fr = "SHA256"
+
+[stage.hosts.show]
+en = "Show {name}"
+fr = "Afficher {name}"
+
+[stage.hosts.sign_out]
+en = "Sign out"
+fr = "Se déconnecter"
+
+[stage.hosts.signed_in_as]
+en = "Signed in as"
+fr = "Connecté en tant que"
+
+[stage.hosts.signed_in_to_aiden_as]
+en = "Signed in to Aiden as {me}"
+fr = "Connecté à Aiden en tant que {me}"
+
+[stage.hosts.signed_in_to_aiden_as_also_attached]
+en = "Signed in to Aiden as {me} · Also attached to this host: {names_join}"
+fr = "Connecté à Aiden en tant que {me} · Également associés à cet hôte : {names_join}"
+
+[stage.hosts.spark_devbox_local_10_0_0_4]
+en = "spark, devbox.local, 10.0.0.4:8376"
+fr = "spark, devbox.local, 10.0.0.4:8376"
+
+[stage.hosts.ssh_host_hostname_ip_port_or_endpoint]
+en = "ssh host, hostname, IP[:port] or endpoint id"
+fr = "Hôte SSH, nom d’hôte, IP[:port] ou identifiant de point de terminaison"
+
+[stage.hosts.ssh_host_hostname_or_ip_port_or]
+en = "ssh host, hostname or IP[:port], or endpoint id"
+fr = "Hôte SSH, nom d’hôte, IP[:port] ou identifiant de point de terminaison"
+
+[stage.hosts.ssh_not_set_up]
+en = "ssh · not set up"
+fr = "SSH · non configuré"
+
+[stage.hosts.aiden_account]
+en = "Aiden account · {host}"
+fr = "Compte Aiden · {host}"
+
+[stage.hosts.switch_host]
+en = "Switch host…"
+fr = "Changer d’hôte…"
+
+[stage.hosts.tailnet]
+en = "tailnet · {os} · {login}{seen}"
+fr = "tailnet · {os} · {login}{seen}"
+
+[stage.hosts.this_device]
+en = "This device"
+fr = "Cet appareil"
+
+[stage.hosts.trust_and_connect]
+en = "Trust and connect"
+fr = "Faire confiance et se connecter"
+
+[stage.hosts.type_a_host_name_or_pick_one]
+en = "Type a host name or pick one below"
+fr = "Saisir un nom d’hôte ou en choisir un ci-dessous"
+
+[stage.hosts.update_aiden_on_settings_hosts_update_to]
+en = "Update Aiden on {name} (Settings › Hosts › Update) to {to}."
+fr = "Mettre à jour Aiden sur {name} vers la version {to} (Paramètres › Hôtes › Mettre à jour)."
+
+[stage.hosts.user_to_act_as]
+en = "User to act as"
+fr = "Compte utilisateur à utiliser"
+
+[stage.hosts.verify]
+en = "Verify {host_name}"
+fr = "Vérifier {host_name}"
+
+[stage.hosts.verify_s_host_key]
+en = "Verify {name}’s host key"
+fr = "Vérifier la clé d’hôte de {name}"
+
+[stage.hosts.windows]
+en = "{other_windows} windows · {when}"
+fr = "{other_windows} fenêtres · {when}"
+
+[stage.hosts.your_user_there]
+en = "your user there"
+fr = "votre compte sur cet hôte"
+
+[stage.keymap.is_a_modifier_alone]
+en = "`{spelled}` is a modifier alone"
+fr = "`{spelled}` est une touche de modification utilisée seule"
+
+[stage.keymap.is_a_sequence]
+en = "`{spelled}` is a sequence"
+fr = "`{spelled}` est une séquence de touches"
+
+[stage.keymap.keymap_prefix_is_a_modifier_alone]
+en = "`keymap_prefix`: `{spelled}` is a modifier alone"
+fr = "`keymap_prefix` : `{spelled}` est une touche de modification utilisée seule"
+
+[stage.keymap.keymap_prefix_is_a_sequence]
+en = "`keymap_prefix`: `{spelled}` is a sequence"
+fr = "`keymap_prefix` : `{spelled}` est une séquence de touches"
+
+[stage.keymap.scoped_needs_one_chord]
+en = "`{spelled}`: `{name}` runs in a block, so it takes one key that starts no sequence"
+
+[stage.keymap.runs_on_one_chord_not_a_sequence]
+en = "`{spelled}`: `{name}` runs on one chord, not a sequence"
+fr = "`{spelled}` : `{name}` se déclenche avec une seule combinaison de touches, pas avec une séquence"
+
+[stage.keymap.starts_sequences_so_it_waits_for_their]
+en = "`{spelled}`: starts sequences, so it waits for their next key"
+fr = "`{spelled}` : amorce une séquence et attend donc la touche suivante"
+
+[stage.lightbox.actual_size]
+en = "Actual size"
+fr = "Taille réelle"
+
+[stage.lightbox.avatar_no_files]
+en = "A model written in a chat loads no other files"
+fr = "Un modèle écrit dans une conversation ne charge aucun autre fichier"
+
+[stage.lightbox.close]
+en = "Close"
+fr = "Fermer"
+
+[stage.lightbox.close_esc]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[stage.lightbox.copy_color]
+en = "Copy color"
+fr = "Copier la couleur"
+
+[stage.lightbox.copy_image]
+en = "Copy image"
+fr = "Copier l’image"
+
+[stage.lightbox.fit]
+en = "Fit"
+fr = "Ajuster à la fenêtre"
+
+[stage.lightbox.image]
+en = "Image"
+fr = "Image"
+
+[stage.lightbox.image_2]
+en = "Image: {name}"
+fr = "Image : {name}"
+
+[stage.lightbox.image_failed]
+en = "Can’t show this image"
+fr = "Impossible d’afficher cette image"
+
+[stage.lightbox.mermaid_diagram]
+en = "Mermaid diagram"
+fr = "Diagramme Mermaid"
+
+[stage.lightbox.mermaid_failed]
+en = "Mermaid can’t draw this diagram"
+fr = "Mermaid ne peut pas tracer ce diagramme"
+
+[stage.lightbox.mermaid_source]
+en = "Its source is under Source"
+fr = "Le code source se trouve dans la section Source"
+
+[stage.lightbox.model_label]
+en = "3D model: {title}"
+fr = "Modèle 3D : {title}"
+
+[stage.lightbox.next_image]
+en = "Next image  →"
+fr = "Image suivante  →"
+
+[stage.lightbox.next_image_2]
+en = "Next image"
+fr = "Image suivante"
+
+[stage.lightbox.open]
+en = "Open"
+fr = "Ouvrir"
+
+[stage.lightbox.open_in_its_app]
+en = "Open in its app"
+fr = "Ouvrir dans l’application associée"
+
+[stage.lightbox.open_in_its_app_2]
+en = "Open in Its App"
+fr = "Ouvrir dans l’application associée"
+
+[stage.lightbox.previous_image]
+en = "Previous image  ←"
+fr = "Image précédente  ←"
+
+[stage.lightbox.previous_image_2]
+en = "Previous image"
+fr = "Image précédente"
+
+[stage.lightbox.svg_figure]
+en = "SVG figure"
+fr = "Figure SVG"
+
+[stage.lightbox.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[stage.link.connecting]
+en = "Connecting…"
+fr = "Connexion…"
+
+[stage.link.details]
+en = "Details"
+fr = "Détails"
+
+[stage.link.disconnected]
+en = "disconnected"
+fr = "déconnecté"
+
+[stage.link.disconnected_2]
+en = "{w_name} disconnected: {why}"
+fr = "{w_name} : connexion interrompue ({why})"
+
+[stage.link.drop_held_keys]
+en = "{count, plural, one {Drop 1 key} other {Drop {count} keys}}"
+fr = "{count, plural, one {Ignorer 1 frappe} many {Ignorer {count} frappes} other {Ignorer {count} frappes}}"
+
+[stage.link.held_keys]
+en = "{count, plural, one {1 key} other {{count} keys}}"
+fr = "{count, plural, one {1 frappe} many {{count} frappes} other {{count} frappes}}"
+
+[stage.link.host]
+en = "Host"
+fr = "Hôte"
+
+[stage.link.host_no_answer]
+en = "{host} didn't answer. Your sessions are still there; try again or pick another host."
+fr = "{host} n’a pas répondu. Vos sessions sont toujours disponibles ; réessayez ou choisissez un autre hôte."
+
+[stage.link.m_s]
+en = "{secs_60}m {secs_60_2}s"
+fr = "{secs_60}m {secs_60_2}s"
+
+[stage.link.no_answer_for]
+en = "No answer for {elapsed_lost_ms}"
+fr = "Aucune réponse depuis {elapsed_lost_ms}"
+
+[stage.link.reconnecting_to]
+en = "Reconnecting to {w_name}"
+fr = "Reconnexion à {w_name}"
+
+[stage.link.reconnecting_to_2]
+en = "Reconnecting to {w_name}, {meta}"
+fr = "Reconnexion à {w_name}, {meta}"
+
+[stage.link.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[stage.link.retry_now]
+en = "Retry now"
+fr = "Réessayer maintenant"
+
+[stage.link.retrying]
+en = "Retrying…"
+fr = "Nouvelle tentative…"
+
+[stage.link.signed_in_as]
+en = "Signed in as"
+fr = "Connecté en tant que"
+
+[stage.link.status]
+en = "Status"
+fr = "État"
+
+[stage.link.switch_host]
+en = "Switch host…"
+fr = "Changer d’hôte…"
+
+[stage.link.try]
+en = "try {a} · {value_2}"
+fr = "tentative {a} · {value_2}"
+
+[stage.link.typing_waits_for]
+en = "Typing waits for {w_name} · {keys}"
+fr = "Saisie en attente de la connexion à {w_name} · {keys}"
+
+[stage.link.wait_for_send_or_drop_them]
+en = "{keys} wait for {w_name}: send or drop them"
+fr = "{keys} en attente de la connexion à {w_name} : les envoyer ou les ignorer"
+
+[stage.link.your_sessions_resume_as_soon_as_answers]
+en = "Your sessions resume as soon as {c_name} answers."
+fr = "Vos sessions reprennent dès que {c_name} répond."
+
+[stage.link.your_sessions_show_here_as_soon_as]
+en = "Your sessions show here as soon as it answers."
+fr = "Vos sessions s’afficheront ici dès que l’hôte répondra."
+
+[stage.managed.a_local_build_at]
+en = "A local build at {place_tool}"
+fr = "Une version compilée localement se trouve dans {place_tool}"
+
+[stage.managed.a_local_build_of_is_at_aiden]
+en = "A local build of {title} is at {at}; Aiden leaves it"
+fr = "Une version de {title} compilée localement se trouve dans {at} ; Aiden n’y touche pas"
+
+[stage.managed.a_source_checkout]
+en = "{shown_other_path} (a source checkout, {shown_repo})"
+fr = "{shown_other_path} (copie de travail du code source, {shown_repo})"
+
+[stage.managed.another_install_at]
+en = "Another install at {place_tool}"
+fr = "Une autre installation se trouve dans {place_tool}"
+
+[stage.managed.at]
+en = "{title} {v} at {at}"
+fr = "{title} {v} à l’emplacement {at}"
+
+[stage.managed.at_2]
+en = "{name} {version} at {place_tool}"
+fr = "{name} {version} à l’emplacement {place_tool}"
+
+[stage.managed.build_aiden_so_has_none_for_this]
+en = "artifactory.rbc.com/artifactory/aiden-release has none for this machine yet; Aiden checks every hour"
+fr = "artifactory.rbc.com/artifactory/aiden-release ne propose encore aucune mise à jour pour cette machine ; Aiden vérifie toutes les heures"
+
+[stage.managed.build_aiden_so_is_making_its_update]
+en = "artifactory.rbc.com/artifactory/aiden-release is making its update patch; Aiden installs it soon"
+fr = "artifactory.rbc.com/artifactory/aiden-release prépare le correctif de mise à jour ; Aiden l’installera sous peu"
+
+[stage.managed.check_for_updates]
+en = "Check for Updates"
+fr = "Rechercher des mises à jour"
+
+[stage.managed.checked]
+en = "{name} {version}{via} · {reach_tool_report} · checked {checked}"
+fr = "{name} {version}{via} · {reach_tool_report} · dernière vérification : {checked}"
+
+[stage.managed.checking]
+en = "Checking…"
+fr = "Vérification en cours…"
+
+[stage.managed.checking_for_updates]
+en = "Checking for {name} updates…"
+fr = "Recherche de mises à jour pour {name}…"
+
+[stage.managed.copied_from]
+en = "Copied from {theirs_from}"
+fr = "Copié depuis {theirs_from}"
+
+[stage.managed.couldn_t_check_for_updates]
+en = "Couldn't check for {name} updates"
+fr = "Impossible de rechercher des mises à jour pour {name}"
+
+[stage.managed.couldn_t_install]
+en = "Couldn't install {name}"
+fr = "Impossible d’installer {name}"
+
+[stage.managed.couldn_t_stop_managing]
+en = "Couldn't stop managing {name}"
+fr = "Impossible d’arrêter la gestion de {name}"
+
+[stage.managed.downloaded]
+en = "Downloaded"
+fr = "Téléchargé"
+
+[stage.managed.downloading]
+en = "Downloading {name} {version}…"
+fr = "Téléchargement de {name} {version}…"
+
+[stage.managed.downloading_2]
+en = "Downloading {name} {version} · {percent_min_100}%"
+fr = "Téléchargement de {name} {version} · {percent_min_100} %"
+
+[stage.managed.in_aiden_s_terminals_no_folder_on]
+en = "In Aiden's terminals; no folder on your PATH took the link"
+fr = "Disponible dans les terminaux de Aiden ; impossible de créer le lien dans un dossier de votre PATH"
+
+[stage.managed.install]
+en = "Install {tool_title}"
+fr = "Installer {tool_title}"
+
+[stage.managed.install_omp]
+en = "Install omp"
+fr = "Installer omp"
+
+[stage.managed.installed]
+en = "{name} {now} installed"
+fr = "{name} {now} installé"
+
+[stage.managed.installed_2]
+en = "{name} {version} installed · {reach_tool_report}"
+fr = "{name} {version} installé · {reach_tool_report}"
+
+[stage.managed.is_in_use_aiden_takes_it_over]
+en = "{what} is in use; Aiden takes it over at a later check"
+fr = "{what} est en cours d’utilisation ; Aiden en prendra la gestion lors d’une prochaine vérification"
+
+[stage.managed.is_on_its_way]
+en = "{name} {version} is on its way"
+fr = "{name} {version} arrive bientôt"
+
+[stage.managed.is_on_your_path]
+en = "{shown_link} is on your Path"
+fr = "{shown_link} est dans votre PATH"
+
+[stage.managed.isn_t_installed]
+en = "{name} isn't installed"
+fr = "{name} n’est pas installé"
+
+[stage.managed.let_aiden_keep_omp_up_to_date]
+en = "Let Aiden keep omp up to date?"
+fr = "Laisser Aiden tenir omp à jour ?"
+
+[stage.managed.linked_as]
+en = "Linked as {shown_link}"
+fr = "Lié sous le nom {shown_link}"
+
+[stage.managed.links_elsewhere]
+en = "{place_tool} links elsewhere"
+fr = "{place_tool} pointe ailleurs"
+
+[stage.managed.links_to_aiden_leaves_it]
+en = "{at} links to {shown_to}; Aiden leaves it"
+fr = "{at} pointe vers {shown_to} ; Aiden n’y touche pas"
+
+[stage.managed.looking_for]
+en = "Looking for {name}…"
+fr = "Recherche de {name}…"
+
+[stage.managed.manage_omp]
+en = "Manage omp"
+fr = "Gérer omp"
+
+[stage.managed.managed_by_aiden]
+en = "Managed by Aiden"
+fr = "Géré par Aiden"
+
+[stage.managed.no_build_published_for_this_machine_yet]
+en = "No {name} build published for this machine yet · checked {checked}"
+fr = "Aucune version de {name} encore publiée pour cette machine · vérification : {checked}"
+
+[stage.managed.no_build_to_install_yet]
+en = "No {name} build to install yet"
+fr = "Aucune version de {name} à installer pour le moment"
+
+[stage.managed.no_build_yet]
+en = "No build yet"
+fr = "Aucune version pour le moment"
+
+[stage.managed.not_installed_yet]
+en = "Not installed yet"
+fr = "Pas encore installé"
+
+[stage.managed.not_linked_at_yet]
+en = "Not linked at {place_tool} yet"
+fr = "Pas encore de lien à l’emplacement {place_tool}"
+
+[stage.managed.not_now]
+en = "Not Now"
+fr = "Pas maintenant"
+
+[stage.managed.off_in_headless_runs]
+en = "Off in headless runs"
+fr = "Désactivé dans les exécutions sans interface"
+
+[stage.managed.on_path]
+en = "{other_origin_label} on PATH"
+fr = "{other_origin_label} dans le PATH"
+
+[stage.managed.only_desktop_windows_do]
+en = "Only desktop windows do"
+fr = "Seules les fenêtres de l’application de bureau le font"
+
+[stage.managed.patched_from]
+en = "Patched from {theirs_from}"
+fr = "Correctif appliqué à partir de {theirs_from}"
+
+[stage.managed.patched_from_the_version_before]
+en = "Patched from the version before"
+fr = "Correctif appliqué à partir de la version précédente"
+
+[stage.managed.removing_aiden_s]
+en = "Removing Aiden's {name}…"
+fr = "Suppression de la version de {name} gérée par Aiden…"
+
+[stage.managed.runs_from]
+en = "{name} runs from {other_words_other}"
+fr = "{name} s’exécute depuis {other_words_other}"
+
+[stage.managed.runs_from_a_source_checkout]
+en = "{name} runs from a source checkout ({shown_repo})"
+fr = "{name} s’exécute depuis une copie locale du dépôt source ({shown_repo})"
+
+[stage.managed.stays_as_it_was]
+en = "{other_words_other} stays as it was"
+fr = "{other_words_other} reste tel quel"
+
+[stage.managed.still_comes_first_on_your_path]
+en = "{other_words_other} still comes first on your PATH"
+fr = "{other_words_other} reste prioritaire dans votre PATH"
+
+[stage.managed.stop_managing]
+en = "Stop Managing"
+fr = "Ne plus gérer"
+
+[stage.managed.aiden_can_t_manage_here]
+en = "Aiden can't manage {tool_title} here"
+fr = "Aiden ne peut pas gérer {tool_title} ici"
+
+[stage.managed.aiden_doesn_t_manage]
+en = "Aiden doesn't manage {name}"
+fr = "Aiden ne gère pas {name}"
+
+[stage.managed.aiden_doesn_t_manage_2]
+en = "Aiden doesn't manage {name} · {other_words_other}"
+fr = "Aiden ne gère pas {name} · {other_words_other}"
+
+[stage.managed.aiden_doesn_t_manage_3]
+en = "Aiden doesn't manage {name} · {value_2}"
+fr = "Aiden ne gère pas {name} · {value_2}"
+
+[stage.managed.aiden_has_no_folder_to_install_in]
+en = "Aiden has no folder to install {name} in"
+fr = "Aiden n’a aucun dossier où installer {name}"
+
+[stage.managed.aiden_is_better_with_omp_install_it]
+en = "Aiden is better with omp. Install it?"
+fr = "Aiden fonctionne mieux avec omp. L’installer ?"
+
+[stage.managed.aiden_keeps_up_to_date]
+en = "Aiden keeps {tool_title} up to date"
+fr = "Aiden maintient {tool_title} à jour"
+
+[stage.managed.aiden_leaves_as_it_is]
+en = "Aiden leaves {place_tool} as it is"
+fr = "Aiden ne modifie pas {place_tool}"
+
+[stage.managed.aiden_no_longer_manages]
+en = "Aiden no longer manages {name}"
+fr = "Aiden ne gère plus {name}"
+
+[stage.managed.the_at]
+en = "The {title} at {at}"
+fr = "{title} à l’emplacement {at}"
+
+[stage.managed.waits_for_its_patch_checked]
+en = "{name} {waiting} waits for its patch · checked {checked}"
+fr = "{name} {waiting} attend son correctif · dernière vérification : {checked}"
+
+[stage.managed.your_at]
+en = "your {name} at {shown_theirs_path}"
+fr = "votre installation de {name} à l’emplacement {shown_theirs_path}"
+
+[stage.managed.your_homebrew]
+en = "your Homebrew {name}"
+fr = "votre installation de {name} via Homebrew"
+
+[stage.managed.your_install_stays_as_it_is]
+en = "Your {name} install stays as it is."
+fr = "Votre installation de {name} reste inchangée."
+
+[stage.managed.your_mise]
+en = "your mise {name}"
+fr = "votre installation de {name} via mise"
+
+[stage.managed.your_omp_at_stays_as_it_is]
+en = "Your omp at {shown_path} stays as it is."
+fr = "Votre installation d’omp à l’emplacement {shown_path} reste inchangée."
+
+[stage.navworld.no_such_pane]
+en = "no such pane"
+fr = "volet introuvable"
+
+[stage.needs.allow_all]
+en = "{count, plural, one {Allow {count}} other {Allow all {count}}}"
+fr = "{count, plural, one {Autoriser {count}} many {Tout autoriser ({count})} other {Tout autoriser ({count})}}"
+
+[stage.needs.allow_for_this_session]
+en = "Allow for this session"
+fr = "Autoriser pour cette session"
+
+[stage.needs.allow_once]
+en = "Allow once"
+fr = "Autoriser une fois"
+
+[stage.needs.allowed_for_this_session]
+en = "Allowed for this session"
+fr = "Autorisé pour cette session"
+
+[stage.needs.allowed_once]
+en = "Allowed once"
+fr = "Autorisé une fois"
+
+[stage.needs.answered]
+en = "Answered"
+fr = "Répondu"
+
+[stage.needs.approvals]
+en = "Approvals"
+fr = "Approbations"
+
+[stage.needs.approve]
+en = "Approve"
+fr = "Approuver"
+
+[stage.needs.approved]
+en = "Approved"
+fr = "Approuvé"
+
+[stage.needs.collapse]
+en = "Collapse"
+fr = "Réduire"
+
+[stage.needs.copy_code]
+en = "Copy {code}"
+fr = "Copier {code}"
+
+[stage.needs.denied]
+en = "Denied"
+fr = "Refusé"
+
+[stage.needs.deny]
+en = "Deny"
+fr = "Refuser"
+
+[stage.needs.expand]
+en = "Expand"
+fr = "Développer"
+
+[stage.needs.failed]
+en = "Failed"
+fr = "Échec"
+
+[stage.needs.go_to_tab]
+en = "Go to tab"
+fr = "Aller à l’onglet"
+
+[stage.needs.later]
+en = "Later"
+fr = "Plus tard"
+
+[stage.needs.later_all]
+en = "Later, all of them"
+fr = "Plus tard, tous"
+
+[stage.needs.more]
+en = "{count} more"
+fr = "{count} de plus"
+
+[stage.needs.more_label]
+en = "{count, plural, one {{count} more needs you: open the Notification Center ({keys})} other {{count} more need you: open the Notification Center ({keys})}}"
+fr = "{count, plural, one {{count} autre a besoin de vous : ouvrez le Centre de notifications ({keys})} many {{count} autres ont besoin de vous : ouvrez le Centre de notifications ({keys})} other {{count} autres ont besoin de vous : ouvrez le Centre de notifications ({keys})}}"
+
+[stage.needs.mute_this_tab]
+en = "Mute this tab"
+fr = "Mettre cet onglet en sourdine"
+
+[stage.needs.n_choices]
+en = "{count, plural, one {{count} choice} other {{count} choices}}"
+fr = "{count, plural, one {{count} choix} many {{count} choix} other {{count} choix}}"
+
+[stage.needs.needs_you]
+en = "Needs you"
+fr = "Besoin de vous"
+
+[stage.needs.none_on_stage]
+en = "No needs-you stack shows on the stage"
+fr = "Aucune pile « besoin de vous » n’est affichée sur la scène"
+
+[stage.needs.open_link]
+en = "Open link"
+fr = "Ouvrir le lien"
+
+[stage.needs.options]
+en = "Options"
+fr = "Options"
+
+[stage.needs.peek]
+en = "Peek"
+fr = "Aperçu"
+
+[stage.needs.plans]
+en = "Plans"
+fr = "Plans"
+
+[stage.needs.questions]
+en = "Questions"
+fr = "Questions"
+
+[stage.needs.reply]
+en = "Reply…"
+fr = "Répondre…"
+
+[stage.needs.send_return]
+en = "Send Return"
+fr = "Envoyer Entrée"
+
+[stage.needs.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[stage.needs.sign_ins]
+en = "Sign-ins"
+fr = "Connexions"
+
+[stage.needs.snooze]
+en = "Snooze 10 min"
+fr = "Reporter de 10 min"
+
+[stage.needs.snoozed_left]
+en = "snoozed · {time} left"
+fr = "reporté · {time} restantes"
+
+[stage.needs.stack_label]
+en = "{name}, {count, plural, one {{count} item} other {{count} items}}"
+fr = "{name}, {count, plural, one {{count} élément} many {{count} éléments} other {{count} éléments}}"
+
+[stage.needs.waiting]
+en = "Waiting"
+fr = "En attente"
+
+[stage.needs.waiting_min]
+en = "Waiting {minutes} min"
+fr = "En attente depuis {minutes} min"
+
+[stage.open.a_preview_shows_one_file]
+en = "a preview shows one file"
+fr = "un aperçu n’affiche qu’un seul fichier"
+
+[stage.open.cannot_open_in_a_file_block]
+en = "{target_path} cannot open in a file block"
+fr = "Impossible d’ouvrir {target_path} dans un bloc de fichier"
+
+[stage.open.cannot_open_in_a_sqlite_block]
+en = "{db_path} cannot open in a SQLite block"
+fr = "Impossible d’ouvrir {db_path} dans un bloc SQLite"
+
+[stage.open.crash_pane_needs_a_pane]
+en = "crash-pane needs a pane"
+fr = "crash-pane nécessite un volet"
+
+[stage.open.aiden_on_a_phone_or_tablet_can]
+en = "Aiden on a phone or tablet can't transfer files"
+fr = "Aiden ne peut pas transférer de fichiers sur un téléphone ou une tablette"
+
+[stage.open.the_pane_s_files_are_on_already]
+en = "the pane's files are on {hosts_this_machine} already"
+fr = "Les fichiers du volet sont déjà sur {hosts_this_machine}"
+
+[stage.pair.could_not_pair_with]
+en = "Could not pair with {link_name}"
+fr = "Impossible de jumeler Aiden avec {link_name}"
+
+[stage.pair.show_a_new_one_on_your_computer]
+en = "{why}. Show a new one on your computer and scan it again."
+fr = "{why}. Affichez un nouveau code sur votre ordinateur et scannez-le."
+
+[stage.pair.aiden_can_t_use_this_code]
+en = "Aiden can't use this code"
+fr = "Aiden ne peut pas utiliser ce code"
+
+[stage.panedrag.bottom]
+en = "Bottom"
+fr = "En bas"
+
+[stage.panedrag.left]
+en = "Left"
+fr = "À gauche"
+
+[stage.panedrag.open_here]
+en = "Open here"
+fr = "Ouvrir ici"
+
+[stage.panedrag.pane_menu]
+en = "Pane menu"
+fr = "Menu du volet"
+
+[stage.panedrag.picture_in_picture]
+en = "Picture in picture"
+fr = "Image dans l’image"
+
+[stage.panedrag.right]
+en = "Right"
+fr = "À droite"
+
+[stage.panedrag.sheet]
+en = "Sheet"
+fr = "Feuille"
+
+[stage.panedrag.swap]
+en = "Swap"
+fr = "Permuter"
+
+[stage.panedrag.tile]
+en = "Tile"
+fr = "Tuile"
+
+[stage.panedrag.top]
+en = "Top"
+fr = "En haut"
+
+[stage.pathask.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[stage.peek.back_to_the_terminal_esc]
+en = "Back to the terminal  Esc"
+fr = "Revenir au terminal  Esc"
+
+[stage.peek.every_block_by_session_and_tab]
+en = "Every block by session and tab"
+fr = "Tous les blocs par session et par onglet"
+
+[stage.peek.tab_menu_f10]
+en = "{key_title}  ↵ · Tab menu  ⇧F10"
+fr = "{key_title}  ↵ · Menu de l’onglet  ⇧F10"
+
+[stage.peek.tab_overview]
+en = "Tab overview"
+fr = "Vue d’ensemble des onglets"
+
+[stage.peek.tabs_in_this_session]
+en = "Tabs in this session"
+fr = "Onglets de cette session"
+
+[stage.permissions.ask_again]
+en = "Ask again"
+fr = "Redemander"
+
+[stage.permissions.asked_macos_for_local_network_access]
+en = "Asked macOS for Local Network access"
+fr = "Accès au réseau local demandé à macOS"
+
+[stage.permissions.developer_tools]
+en = "Developer Tools"
+fr = "Outils de développement"
+
+[stage.permissions.developer_tools_instruction]
+en = "Drag Aiden into the list. Not in Privacy & Security? Show the pane first."
+fr = "Faites glisser Aiden dans la liste. Le volet n’apparaît pas dans Confidentialité et sécurité ? Affichez-le d’abord."
+
+[stage.permissions.developer_tools_reason]
+en = "Programs you build start at once, without macOS scanning each new binary first."
+fr = "Les programmes que vous compilez démarrent immédiatement, sans que macOS analyse chaque nouveau binaire au préalable."
+
+[stage.permissions.done]
+en = "Done"
+fr = "Terminé"
+
+[stage.permissions.drag_installed]
+en = "Drag Aiden into a list in System Settings"
+fr = "Faire glisser Aiden dans une liste des Réglages Système"
+
+[stage.permissions.drag_into_a_list_in_system_settings]
+en = "Drag into a list in System Settings"
+fr = "Faire glisser dans une liste des Réglages Système"
+
+[stage.permissions.drag_missing]
+en = "Aiden drags from its app bundle only"
+fr = "Aiden ne peut être glissé que depuis son paquet d’application"
+
+[stage.permissions.full_disk_access]
+en = "Full Disk Access"
+fr = "Accès complet au disque"
+
+[stage.permissions.full_disk_access_instruction]
+en = "Drag Aiden into the list, then switch it on."
+fr = "Faites glisser Aiden dans la liste, puis activez-le."
+
+[stage.permissions.full_disk_access_reason]
+en = "Read Mail, Messages, Safari and other apps' data, and Time Machine backups."
+fr = "Lire les données de Mail, de Messages, de Safari et d’autres apps, ainsi que les sauvegardes Time Machine."
+
+[stage.permissions.granted]
+en = "Granted"
+fr = "Accordée"
+
+[stage.permissions.granted_detail]
+en = "Aiden has {permission}"
+fr = "Aiden dispose de l’autorisation suivante : {permission}"
+
+[stage.permissions.have_macos_ask_aiden_again]
+en = "Have macOS ask Aiden again"
+fr = "Demander à macOS de présenter à nouveau la demande d’autorisation pour Aiden"
+
+[stage.permissions.it_asks_once_no_question_means_you]
+en = "It asks once: no question means you answered before, so switch Aiden on in Local Network"
+fr = "macOS ne pose la question qu’une fois. Si rien ne s’affiche, vous avez déjà répondu : activez Aiden dans Réseau local"
+
+[stage.permissions.local_network]
+en = "Local Network"
+fr = "Réseau local"
+
+[stage.permissions.local_network_instruction]
+en = "Switch on Aiden. Not in the list? Ask again, or add it with + (macOS 27.2 and later). Already on but still blocked? Switch it off and on again."
+fr = "Activez Aiden. Il ne figure pas dans la liste ? Redemandez l’accès ou ajoutez-le avec + (macOS 27.2 ou version ultérieure). Il est déjà activé, mais l’accès reste bloqué ? Désactivez-le, puis réactivez-le."
+
+[stage.permissions.local_network_reason]
+en = "Reach servers, printers and other devices on your network, such as a model server on another Mac."
+fr = "Accéder aux serveurs, imprimantes et autres appareils de votre réseau, par exemple à un serveur de modèles sur un autre Mac."
+
+[stage.permissions.macos_permissions]
+en = "macOS permissions"
+fr = "Autorisations macOS"
+
+[stage.permissions.not_granted_detail]
+en = "Aiden doesn't have {permission} yet"
+fr = "Aiden ne dispose pas encore de l’autorisation suivante : {permission}"
+
+[stage.permissions.not_yet]
+en = "Not yet"
+fr = "Pas encore"
+
+[stage.permissions.open]
+en = "Open"
+fr = "Ouvrir"
+
+[stage.permissions.open_settings_pane]
+en = "Open Privacy & Security › {permission}"
+fr = "Ouvrir Confidentialité et sécurité › {permission}"
+
+[stage.permissions.programs_you_run_in_aiden_have_aiden]
+en = "Programs you run in Aiden have Aiden's permissions."
+fr = "Les programmes lancés dans Aiden bénéficient des mêmes autorisations que Aiden."
+
+[stage.permissions.runs_sudo_spctl_developer_mode_enable_terminal]
+en = "Runs sudo spctl developer-mode enable-terminal in a new tab, then opens the pane"
+fr = "Exécute sudo spctl developer-mode enable-terminal dans un nouvel onglet, puis ouvre le volet"
+
+[stage.permissions.show_pane]
+en = "Show pane…"
+fr = "Afficher le volet…"
+
+[stage.picker.a_window_of_its_own]
+en = "a window of its own"
+fr = "Une fenêtre dédiée"
+
+[stage.picker.break_the_pane_out]
+en = "break the pane out"
+fr = "Détacher le volet"
+
+[stage.picker.change_interface_style]
+en = "Change interface style"
+fr = "Changer le style de l’interface"
+
+[stage.picker.choices]
+en = "Choices"
+fr = "Options"
+
+[stage.picker.choose]
+en = "Choose"
+fr = "Choisir"
+
+[stage.picker.clear_hint]
+en = "the desktop blurred, without the system tint"
+fr = "Bureau flouté, sans teinte système"
+
+[stage.picker.compact_hint]
+en = "flush panes, hairline dividers"
+fr = "Volets jointifs, séparateurs très fins"
+
+[stage.picker.could_not_list_the_folder]
+en = "Could not list the folder"
+fr = "Impossible de lister le contenu du dossier"
+
+[stage.picker.couldn_t_browse_the_host]
+en = "Couldn't browse the host"
+fr = "Impossible de parcourir l’hôte"
+
+[stage.picker.couldn_t_list_the_windows_of]
+en = "Couldn't list the windows of {name}"
+fr = "Impossible de lister les fenêtres de {name}"
+
+[stage.picker.current]
+en = "Current"
+fr = "Actuel"
+
+[stage.picker.current_directory]
+en = "This directory"
+fr = "Ce dossier"
+
+[stage.picker.density_group]
+en = "Density"
+fr = "Densité"
+
+[stage.picker.dock_hint]
+en = "tabs and a command field in one capsule at the foot"
+fr = "Onglets et champ de commande réunis dans une barre arrondie en bas"
+
+[stage.picker.enter_text]
+en = "Enter text"
+fr = "Saisir du texte"
+
+[stage.picker.file_name]
+en = "File name"
+fr = "Nom du fichier"
+
+[stage.picker.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[stage.picker.find_a_file]
+en = "Find a file…"
+fr = "Rechercher un fichier…"
+
+[stage.picker.find_a_file_on]
+en = "Find a file on {host}…"
+fr = "Rechercher un fichier sur {host}…"
+
+[stage.picker.float_hint]
+en = "a glass pill that hides while you type"
+fr = "une pastille translucide qui se masque pendant la saisie"
+
+[stage.picker.float_the_block_over]
+en = "Float the block over…"
+fr = "Faire flotter le bloc au-dessus de…"
+
+[stage.picker.glass_hint]
+en = "translucent, the desktop shows through"
+fr = "translucide, laisse entrevoir le bureau"
+
+[stage.picker.go_to_directory]
+en = "Go to directory"
+fr = "Accéder au dossier"
+
+[stage.picker.goto_placeholder]
+en = "Go to a directory"
+fr = "Accéder à un dossier"
+
+[stage.picker.hint_cancel]
+en = "cancel"
+fr = "annuler"
+
+[stage.picker.hint_choose]
+en = "choose"
+fr = "choisir"
+
+[stage.picker.hint_insert]
+en = "insert"
+fr = "insérer"
+
+[stage.picker.hint_move]
+en = "move"
+fr = "déplacer"
+
+[stage.picker.hint_open]
+en = "open"
+fr = "ouvrir"
+
+[stage.picker.hint_save]
+en = "save"
+fr = "enregistrer"
+
+[stage.picker.hint_send]
+en = "send"
+fr = "envoyer"
+
+[stage.picker.hint_up]
+en = "up"
+fr = "remonter"
+
+[stage.picker.insert_path]
+en = "Insert path"
+fr = "Insérer le chemin"
+
+[stage.picker.insert_placeholder]
+en = "Insert a path"
+fr = "Insérer un chemin"
+
+[stage.picker.islands_hint]
+en = "padded pane cards with a gutter"
+fr = "des volets en cartes, avec des marges intérieures et un espace entre eux"
+
+[stage.picker.it_already_exists_replaces_it]
+en = "it already exists; ↵ replaces it"
+fr = "existe déjà ; ↵ pour remplacer"
+
+[stage.picker.it_isn_t_connected]
+en = "It isn't connected."
+fr = "La connexion n’est pas établie."
+
+[stage.picker.layout_group]
+en = "Layout"
+fr = "Disposition"
+
+[stage.picker.layout_material_density]
+en = "Layout, material, density…"
+fr = "Disposition, apparence, densité…"
+
+[stage.picker.local_placeholder]
+en = "{placeholder}…"
+fr = "{placeholder}…"
+
+[stage.picker.looking]
+en = "Looking…"
+fr = "Recherche en cours…"
+
+[stage.picker.material_group]
+en = "Material"
+fr = "Apparence"
+
+[stage.picker.move_agent]
+en = "Move agent to directory"
+fr = "Déplacer l'agent vers un dossier"
+
+[stage.picker.move_agent_placeholder]
+en = "Move the agent to a directory"
+fr = "Déplacer l'agent vers un dossier"
+
+[stage.picker.move_here]
+en = "Move here"
+fr = "Déplacer ici"
+
+[stage.picker.move_pane_to_session]
+en = "Move pane to session"
+fr = "Déplacer le volet vers une session"
+
+[stage.picker.move_pane_to_tab]
+en = "Move pane to tab"
+fr = "Déplacer le volet vers un onglet"
+
+[stage.picker.move_pane_to_window]
+en = "Move pane to window"
+fr = "Déplacer le volet vers une fenêtre"
+
+[stage.picker.move_tab_placeholder]
+en = "Move the tab to…"
+fr = "Déplacer l’onglet vers…"
+
+[stage.picker.move_tab_to_window]
+en = "Move tab to window"
+fr = "Déplacer l’onglet vers une fenêtre"
+
+[stage.picker.move_the_pane_to]
+en = "Move the pane to…"
+fr = "Déplacer le volet vers…"
+
+[stage.picker.move_the_pane_to_a_new_tab]
+en = "Move the pane to a new tab in…"
+fr = "Déplacer le volet dans un nouvel onglet de…"
+
+[stage.picker.new_tab]
+en = "new tab"
+fr = "nouvel onglet"
+
+[stage.picker.new_tab_2]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[stage.picker.new_window]
+en = "New window"
+fr = "Nouvelle fenêtre"
+
+[stage.picker.no_matches]
+en = "Nothing matches"
+fr = "Aucun résultat"
+
+[stage.picker.no_window_open]
+en = "no window open"
+fr = "aucune fenêtre ouverte"
+
+[stage.picker.on]
+en = "{placeholder} on {host}…"
+fr = "{placeholder} sur {host}…"
+
+[stage.picker.open_folder]
+en = "open folder"
+fr = "ouvrir le dossier"
+
+[stage.picker.open_here]
+en = "Open here"
+fr = "Ouvrir ici"
+
+[stage.picker.other_agents]
+en = "Other agents"
+fr = "Autres agents"
+
+[stage.picker.pane_count]
+en = "{count, plural, one {1 pane} other {{count} panes}}"
+fr = "{count, plural, one {1 volet} other {{count} volets}}"
+
+[stage.picker.picker]
+en = "Picker"
+fr = "Sélecteur"
+
+[stage.picker.picture_in_picture_over]
+en = "Picture in picture over"
+fr = "Incrustation au-dessus de"
+
+[stage.picker.rail_hint]
+en = "tabs down the left edge"
+fr = "des onglets le long du bord gauche"
+
+[stage.picker.replace]
+en = "Replace “{name}”"
+fr = "Remplacer « {name} »"
+
+[stage.picker.save_file]
+en = "Save “{name}”"
+fr = "Enregistrer « {name} »"
+
+[stage.picker.save_location]
+en = "in {host}{path}"
+fr = "dans {host}{path}"
+
+[stage.picker.send_selection_to_agent]
+en = "Send selection to agent"
+fr = "Envoyer la sélection à un agent"
+
+[stage.picker.send_the_selection_to]
+en = "Send the selection to…"
+fr = "Envoyer la sélection à…"
+
+[stage.picker.send_file_to_agent]
+en = "Send file to agent"
+fr = "Envoyer le fichier à l’agent"
+
+[stage.picker.send_the_file_to]
+en = "Send the file to…"
+fr = "Envoyer le fichier à…"
+
+[stage.picker.sessions]
+en = "Sessions"
+fr = "Sessions"
+
+[stage.picker.show_the_host_s_window]
+en = "Show the host's window…"
+fr = "Afficher la fenêtre de l’hôte…"
+
+[stage.picker.solid_hint]
+en = "opaque system colors"
+fr = "des couleurs système opaques"
+
+[stage.picker.studio_hint]
+en = "tab pills in the titlebar, a header on every pane"
+fr = "des onglets en pastilles dans la barre de titre, un en-tête par volet"
+
+[stage.picker.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[stage.picker.tiles_hint]
+en = "every pane its own card"
+fr = "une carte par volet"
+
+[stage.picker.used_last]
+en = "Used last"
+fr = "Dernière utilisation"
+
+[stage.picker.window_open]
+en = "open"
+fr = "ouverte"
+
+[stage.picker.windows]
+en = "Windows"
+fr = "Fenêtres"
+
+[stage.picker.windows_of]
+en = "Windows of {name}"
+fr = "Fenêtres de {name}"
+
+[stage.picker.attach_to_a_session_running_on]
+en = "Attach to a session running on {name} instead…"
+fr = "Se rattacher plutôt à une session en cours sur {name}…"
+
+[stage.picker.hint_attach]
+en = "attach"
+fr = "rattacher"
+
+[stage.picker.hint_keep_new_session]
+en = "keep the new session"
+fr = "garder la nouvelle session"
+
+[stage.place.ahead]
+en = " · {a} ahead of {upstream}"
+fr = " · {a} d’avance sur {upstream}"
+
+[stage.place.behind]
+en = " · {b} behind {upstream}"
+fr = " · {b} de retard sur {upstream}"
+
+[stage.place.clean]
+en = " · clean"
+fr = " · propre"
+
+[stage.place.conflicted_count]
+en = "{count} conflicted"
+fr = "{count} en conflit"
+
+[stage.place.detached_at]
+en = "Detached at {name_s}"
+fr = "HEAD détachée sur {name_s}"
+
+[stage.place.diverged]
+en = " · {a} ahead, {b} behind {upstream}"
+fr = " · {a} d’avance, {b} de retard sur {upstream}"
+
+[stage.place.modified_count]
+en = "{count} modified"
+fr = "{count} modifiés"
+
+[stage.place.staged_count]
+en = "{count} staged"
+fr = "{count} indexés"
+
+[stage.place.untracked_count]
+en = "{count} untracked"
+fr = "{count} non suivis"
+
+[stage.place.up_to_date]
+en = " · up to date with {upstream}"
+fr = " · à jour avec {upstream}"
+
+[stage.push.awaiting_permissions]
+en = "Waiting for permission to send notifications."
+fr = "En attente de l’autorisation d’envoyer des notifications."
+
+[stage.push.notifications_off]
+en = "Off: turn on Needs attention or Turn finished to be notified."
+fr = "Désactivées : activez « Attention requise » ou « Tour terminé » pour recevoir des notifications."
+
+[stage.push.notifications_on]
+en = "Notifications reach this device."
+fr = "Les notifications sont envoyées à cet appareil."
+
+[stage.push.unavailable]
+en = "Unavailable: {reason}"
+fr = "Indisponible : {reason}"
+
+[stage.qol.no_pane_has_focus]
+en = "no pane has focus"
+fr = "aucun volet n’a le focus"
+
+[stage.quick.clear]
+en = "Clear"
+fr = "Effacer"
+
+[stage.quick.clear_the_screen_and_scrollback]
+en = "Clear the screen and scrollback"
+fr = "Effacer l’écran et l’historique de défilement"
+
+[stage.quick.couldn_t_keep_it_as_a_tab]
+en = "Couldn't keep it as a tab"
+fr = "Impossible de le conserver comme onglet"
+
+[stage.quick.earlier]
+en = "{count} earlier"
+fr = "{count} plus tôt"
+
+[stage.quick.its_program_ended_follows_tmux_or_the]
+en = "Its program ended, follows tmux, or the session daemon needs a restart"
+fr = "Son programme s’est arrêté, il est géré par tmux ou le démon de session doit être redémarré"
+
+[stage.quick.keep_tab]
+en = "Keep as a tab"
+fr = "Conserver comme onglet"
+
+[stage.quick.keep_this_terminal_as_a_tab_of]
+en = "Keep this terminal as a tab of the main window"
+fr = "Conserver ce terminal comme onglet de la fenêtre principale"
+
+[stage.quick.quick_terminal]
+en = "Quick Terminal"
+fr = "Terminal rapide"
+
+[stage.quick.quick_terminal_2]
+en = "Quick terminal"
+fr = "Terminal rapide"
+
+[stage.quick.show_the_whole_chat]
+en = "Show the whole chat"
+fr = "Afficher toute la conversation"
+
+[stage.quicklook.a_peek_is_read_only_open_it]
+en = "A peek is read-only: open it to edit  ⏎"
+fr = "Aperçu en lecture seule : ouvrir pour modifier  ⏎"
+
+[stage.quicklook.is_too_large_to_peek_at]
+en = "{human_size} is too large to peek at"
+fr = "{human_size} : fichier trop volumineux pour l’aperçu"
+
+[stage.quicklook.open]
+en = "Open"
+fr = "Ouvrir"
+
+[stage.quicklook.open_file_shortcuts]
+en = "Open  ⏎ · Beside  ⌥⏎"
+fr = "Ouvrir  ⏎ · Ouvrir à côté  ⌥⏎"
+
+[stage.quicklook.open_url_shortcuts]
+en = "Open in your browser  ⏎ · In a browser block  ⌥⏎"
+fr = "Ouvrir dans votre navigateur  ⏎ · Ouvrir dans un bloc de navigateur  ⌥⏎"
+
+[stage.quicklook.peek]
+en = "Peek"
+fr = "Afficher un aperçu"
+
+[stage.quicklook.peek_2]
+en = "Peek: {name}"
+fr = "Aperçu : {name}"
+
+[stage.quicklook.quick_look]
+en = "Quick Look: {name}"
+fr = "Coup d’œil : {name}"
+
+[stage.quicklook.remote_media]
+en = "Files on another host play when opened"
+fr = "Les fichiers hébergés sur un autre hôte sont lus à l’ouverture"
+
+[stage.quicklook.the_first_of]
+en = "The first {human_hex_bytes} of {human_size}"
+fr = "Premiers {human_hex_bytes} sur {human_size}"
+
+[stage.quicklook.the_first_of_open_it_for_the]
+en = "The first {human_text_bytes} of {human_size}: open it for the rest"
+fr = "Premiers {human_text_bytes} sur {human_size} : ouvrir le fichier pour voir la suite"
+
+[stage.received.attach_to_a_chat]
+en = "Attach to a chat"
+fr = "Joindre à un chat"
+
+[stage.received.connecting_to]
+en = "Connecting to {host}…"
+fr = "Connexion à {host}…"
+
+[stage.received.no_chats]
+en = "No open chat takes pictures. Start an agent chat, then share again."
+fr = "Aucun chat ouvert n'accepte les images. Démarrez un chat d'agent, puis partagez à nouveau."
+
+[stage.received.pictures]
+en = "{count, plural, one {# picture} other {# pictures}}"
+fr = "{count, plural, one {# image} many {# d'images} other {# images}}"
+
+[stage.received.session_on_host]
+en = "{session} on {host}"
+fr = "{session} sur {host}"
+
+[stage.record.can_t_record_this_pane]
+en = "Can't record this pane"
+fr = "Impossible d’enregistrer ce volet"
+
+[stage.record.clip_uploaded]
+en = "Clip uploaded"
+fr = "Clip téléversé"
+
+[stage.record.could_not_reach]
+en = "Could not reach {origin}: {e}"
+fr = "Impossible de joindre {origin} : {e}"
+
+[stage.record.could_not_read_the_answer_from]
+en = "Could not read the answer from {origin}: {e}"
+fr = "Impossible de lire la réponse de {origin} : {e}"
+
+[stage.record.couldn_t_keep_the_recording]
+en = "Couldn't keep the recording"
+fr = "Impossible de conserver l’enregistrement"
+
+[stage.record.couldn_t_upload_the_clip]
+en = "Couldn't upload the clip"
+fr = "Impossible de téléverser le clip"
+
+[stage.record.its_host_is_not_connected]
+en = "Its host is not connected"
+fr = "L’hôte de ce volet n’est pas connecté"
+
+[stage.record.limit_reached]
+en = "Limit reached"
+fr = "Limite atteinte"
+
+[stage.record.link_copied]
+en = "Link copied · {url}"
+fr = "Lien copié · {url}"
+
+[stage.record.not_saved]
+en = "{error} · not saved: {why}"
+fr = "{error} · non sauvegardé : {why}"
+
+[stage.record.open]
+en = "Open"
+fr = "Ouvrir"
+
+[stage.record.pause_recording]
+en = "Pause recording"
+fr = "Mettre l’enregistrement en pause"
+
+[stage.record.paused]
+en = "Paused"
+fr = "En pause"
+
+[stage.record.recording]
+en = "Recording"
+fr = "Enregistrement en cours"
+
+[stage.record.recording_failed]
+en = "Recording failed"
+fr = "Échec de l’enregistrement"
+
+[stage.record.recordings_upload_to_live_omp_sh_with]
+en = "Recordings upload to live.omp.sh with your Aiden account"
+fr = "Les enregistrements sont téléversés sur live.omp.sh via votre compte Aiden"
+
+[stage.record.resume_recording]
+en = "Resume recording"
+fr = "Reprendre l’enregistrement"
+
+[stage.record.saved_to]
+en = "{error} · saved to {path_display}"
+fr = "{error} · sauvegardé dans {path_display}"
+
+[stage.record.sign_in_to_record_panes]
+en = "Sign in to record panes"
+fr = "Se connecter pour enregistrer les volets"
+
+[stage.record.sign_in_to_aiden_to_upload_recordings]
+en = "Sign in to Aiden to upload recordings"
+fr = "Se connecter à Aiden pour téléverser les enregistrements"
+
+[stage.record.stop_recording]
+en = "Stop recording"
+fr = "Arrêter l’enregistrement"
+
+[stage.record.stop_recording_and_upload]
+en = "Stop recording and upload"
+fr = "Arrêter l’enregistrement et le téléverser"
+
+[stage.record.stop_recordings_in_aiden_for_the_desktop]
+en = "Stop recordings in Aiden for the desktop to upload them"
+fr = "Arrêtez les enregistrements dans l’application Aiden pour les téléverser"
+
+[stage.record.aiden_has_no_state_directory]
+en = "Aiden has no state directory"
+fr = "Aiden n’a pas de répertoire d’état"
+
+[stage.record.the_clip_service_answered]
+en = "The clip service answered {status}"
+fr = "Le service de clips a renvoyé le statut {status}"
+
+[stage.record.the_clip_service_gave_no_link]
+en = "The clip service gave no link"
+fr = "Le service de clips n’a renvoyé aucun lien"
+
+[stage.record.uploading]
+en = "Uploading…"
+fr = "Téléversement en cours…"
+
+[stage.record.uploading_recordings_needs_aiden_for_the_desktop]
+en = "Uploading recordings needs Aiden for the desktop"
+fr = "Le téléversement des enregistrements nécessite l’application Aiden"
+
+[stage.relocate.couldn_t_move_aiden_to_applications]
+en = "Couldn't move Aiden to Applications"
+fr = "Impossible de déplacer Aiden dans Applications"
+
+[stage.relocate.don_t_ask_again]
+en = "Don't ask again"
+fr = "Ne plus demander"
+
+[stage.relocate.move_aiden_to_applications]
+en = "Move Aiden to Applications?"
+fr = "Déplacer Aiden dans Applications ?"
+
+[stage.relocate.move_to_applications]
+en = "Move to Applications"
+fr = "Déplacer dans Applications"
+
+[stage.relocate.not_now]
+en = "Not Now"
+fr = "Pas maintenant"
+
+[stage.relocate.aiden_keeps_itself_up_to_date_from]
+en = "Aiden keeps itself up to date from the Applications folder."
+fr = "Aiden se met à jour automatiquement depuis le dossier Applications."
+
+[stage.replay.frames_bin_cut_short]
+en = "frames.bin: cut short"
+fr = "frames.bin : fichier tronqué"
+
+[stage.replay.not_a_recording]
+en = "frames.bin: not a recording"
+fr = "frames.bin : ce fichier n’est pas un enregistrement"
+
+[stage.report.choose_image]
+en = "Choose image…"
+
+[stage.report.drag_to_redact]
+en = "Drag to black out private details"
+
+[stage.report.undo]
+en = "Undo"
+
+[stage.report.performance]
+en = "Performance"
+
+[stage.report.image_failed]
+en = "Couldn’t load the screenshot"
+
+[stage.report.can_t_profile_aiden]
+en = "Can't profile Aiden"
+fr = "Impossible de profiler Aiden"
+
+[stage.report.cancel_profiling]
+en = "Cancel profiling"
+fr = "Annuler le profilage"
+
+[stage.report.couldn_t_save_the_report]
+en = "Couldn't save the report"
+fr = "Impossible d’enregistrer le rapport"
+
+[stage.report.couldn_t_start_the_agent]
+en = "Couldn't start the agent"
+fr = "Impossible de lancer l’agent"
+
+[stage.report.feature_prompt]
+en = "What should Aiden do, and what would it help you with?"
+fr = "Que devrait faire Aiden et en quoi cela vous aiderait-il ?"
+
+[stage.report.feature_request]
+en = "Feature request"
+fr = "Demande de fonctionnalité"
+
+[stage.report.finish_now]
+en = "Finish now"
+fr = "Terminer maintenant"
+
+[stage.report.finish_profiling_now]
+en = "Finish profiling now"
+fr = "Terminer le profilage maintenant"
+
+[stage.report.fix_it]
+en = "Fix it"
+fr = "Corriger"
+
+[stage.report.include_aiden_s_recent_log]
+en = "Include Aiden's recent log"
+fr = "Inclure le journal récent de Aiden"
+
+[stage.report.issue]
+en = "Issue"
+fr = "Problème"
+
+[stage.report.issue_prompt]
+en = "What happened, and what did you expect?"
+fr = "Que s’est-il passé et à quoi vous attendiez-vous ?"
+
+[stage.report.profiling]
+en = "Profiling"
+fr = "Profilage"
+
+[stage.report.profiling_stopped_early]
+en = "Profiling stopped early"
+fr = "Profilage interrompu avant la fin"
+
+[stage.report.profiling_aiden]
+en = "Profiling Aiden"
+fr = "Profilage de Aiden en cours"
+
+[stage.report.remove_screenshot]
+en = "Remove screenshot"
+fr = "Retirer la capture d’écran"
+
+[stage.report.report]
+en = "Report"
+fr = "Rapport"
+
+[stage.report.report_issue]
+en = "Report an issue"
+fr = "Signaler un problème"
+
+[stage.report.report_not_sent_yet]
+en = "Report not sent yet"
+fr = "Rapport pas encore envoyé"
+
+[stage.report.report_saved]
+en = "Report saved"
+fr = "Rapport enregistré"
+
+[stage.report.report_sent]
+en = "Report sent"
+fr = "Rapport envoyé"
+
+[stage.report.reproduce_the_slowness_now]
+en = "Reproduce the slowness now"
+fr = "Reproduire le ralentissement maintenant"
+
+[stage.report.request_feature]
+en = "Request a feature"
+fr = "Demander une fonctionnalité"
+
+[stage.report.save]
+en = "Save"
+fr = "Enregistrer"
+
+[stage.report.saved_in_the_logs_folder]
+en = "Saved in the logs folder"
+fr = "Enregistré dans le dossier des journaux"
+
+[stage.report.saving_report]
+en = "Saving report…"
+fr = "Enregistrement du rapport…"
+
+[stage.report.screenshot]
+en = "Screenshot"
+fr = "Capture d’écran"
+
+[stage.report.send]
+en = "Send"
+fr = "Envoyer"
+
+[stage.report.sending_report]
+en = "Sending report…"
+fr = "Envoi du rapport…"
+
+[stage.report.something_else_stopped_aiden_s_profile]
+en = "Something else stopped Aiden's profile"
+fr = "Le profilage de Aiden a été interrompu pour une autre raison"
+
+[stage.report.aiden_adds_its_version_and_your_system]
+en = "Aiden adds its version and your system."
+fr = "Aiden ajoute sa version et votre système."
+
+[stage.report.aiden_is_profiling_itself_for_seconds]
+en = "Aiden is profiling itself for {seconds} seconds"
+fr = "Aiden se profile pendant {seconds} secondes"
+
+[stage.report.aiden_sends_it_at_a_later_launch]
+en = "{why} · Aiden sends it at a later launch"
+fr = "{why} · Aiden enverra le rapport lors d’un prochain lancement"
+
+[stage.report.thanks_for_helping_make_aiden_better]
+en = "Thanks for helping make Aiden better"
+fr = "Merci de contribuer à améliorer Aiden"
+
+[stage.report.the_build_service_answered_it_is_saved]
+en = "The build service answered {status} · it is saved in the logs folder"
+fr = "Le service de compilation a répondu {status} · le rapport est enregistré dans le dossier des journaux"
+
+[stage.report.the_report_was_not_accepted]
+en = "The report was not accepted"
+fr = "Le rapport n’a pas été accepté"
+
+[stage.report.this_session_keeps_no_files]
+en = "This session keeps no files"
+fr = "Cette session ne conserve aucun fichier"
+
+[stage.report.to_the_aiden_team]
+en = "To the Aiden team"
+fr = "À l’équipe de Aiden"
+
+[stage.runs.elsewhere]
+en = "code runs only for programs on this machine"
+fr = "le code ne s’exécute que pour les programmes de cette machine"
+
+[stage.runs.no_folder]
+en = "no folder {cwd_display}"
+fr = "dossier {cwd_display} introuvable"
+
+[stage.scan.acts_as]
+en = "Acts as"
+fr = "Agit en tant que"
+
+[stage.scan.add_host]
+en = "Add a host by address"
+fr = "Ajouter un hôte par son adresse"
+
+[stage.scan.ask_for_camera]
+en = "Allow Aiden to use the camera to scan the code"
+fr = "Autoriser Aiden à utiliser la caméra pour scanner le code"
+
+[stage.scan.camera]
+en = "Camera"
+fr = "Caméra"
+
+[stage.scan.camera_denied]
+en = "Aiden isn't allowed to use the camera. Turn it on for Aiden in Settings, then try again."
+fr = "Aiden n’a pas accès à la caméra. Autorisez cet accès dans Réglages, puis réessayez."
+
+[stage.scan.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.scan.code]
+en = "Code"
+fr = "Code"
+
+[stage.scan.connect_from_mobile]
+en = "Connect from mobile…"
+fr = "Se connecter depuis un mobile…"
+
+[stage.scan.expired]
+en = "Expired"
+fr = "Expiré"
+
+[stage.scan.hold_the_code_inside_the_frame]
+en = "Hold the code inside the frame"
+fr = "Maintenir le code à l’intérieur du cadre"
+
+[stage.scan.host_key]
+en = "Host key"
+fr = "Clé d’hôte"
+
+[stage.scan.in_aiden_s_command_palette]
+en = " in Aiden's command palette."
+fr = " dans la palette de commandes de Aiden."
+
+[stage.scan.looking_for_a_aiden_code]
+en = "Looking for a Aiden code…"
+fr = "Recherche d’un code Aiden…"
+
+[stage.scan.on_your_computer_choose]
+en = "On your computer, choose "
+fr = "Sur votre ordinateur, choisissez "
+
+[stage.scan.on_your_computer_open_aiden_and_choose]
+en = "On your computer, open Aiden and choose "
+fr = "Sur votre ordinateur, ouvrez Aiden et choisissez "
+
+[stage.scan.pair_a_computer]
+en = "Pair a computer"
+fr = "Associer un ordinateur"
+
+[stage.scan.pair_action]
+en = "Pair"
+fr = "Associer"
+
+[stage.scan.pair_with]
+en = "Pair with {name}?"
+fr = "Associer à {name} ?"
+
+[stage.scan.phone_access]
+en = "This phone acts as you on {name}. Remove it any time from Hosts on either side."
+fr = "Ce téléphone agit en votre nom sur {name}. Vous pouvez le retirer à tout moment depuis la section Hôtes de l’un ou l’autre appareil."
+
+[stage.scan.phone_scanner_only]
+en = "the phone's scanner only"
+fr = "uniquement le scanner du téléphone"
+
+[stage.scan.point_this_phone_at_the_code_it]
+en = "Point this phone at the code. It works once, for 10 minutes."
+fr = "Pointez ce téléphone vers le code. Ce code est à usage unique et valable 10 minutes."
+
+[stage.scan.s_code]
+en = "{name}'s code"
+fr = "Code de {name}"
+
+[stage.scan.scan_a_code]
+en = "Scan a code"
+fr = "Scanner un code"
+
+[stage.scan.scan_a_pairing_code]
+en = "Scan a pairing code"
+fr = "Scanner un code d’appairage"
+
+[stage.scan.settings_hosts_or_the_palette]
+en = " (Settings › Hosts, or the palette)."
+fr = " (Paramètres › Hôtes, ou via la palette de commandes)."
+
+[stage.scan.starting_camera]
+en = "Starting the camera…"
+fr = "Démarrage de la caméra…"
+
+[stage.scan.that_s_not_a_aiden_code]
+en = "That's not a Aiden code"
+fr = "Ce n’est pas un code Aiden"
+
+[stage.scan.that_s_not_a_aiden_pairing_code]
+en = "That's not a Aiden pairing code"
+fr = "Ce n’est pas un code d’appairage Aiden"
+
+[stage.scan.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[stage.screenshot.screenshot_copied]
+en = "Screenshot copied"
+fr = "Capture d’écran copiée"
+
+[stage.screenshot.screenshot_copied_and_saved]
+en = "Screenshot copied and saved"
+fr = "Capture d’écran copiée et enregistrée"
+
+[stage.screenshot.screenshot_copied_but_not_saved]
+en = "Screenshot copied, but not saved"
+fr = "Capture d’écran copiée, mais non enregistrée"
+
+[stage.session_link.connect_to_it_in_this_window_then]
+en = "Connect to it in this window, then open the link again."
+fr = "Connectez-vous à cet hôte dans cette fenêtre, puis ouvrez de nouveau le lien."
+
+[stage.session_link.copied_link_to_session]
+en = "Copied link to session"
+fr = "Lien vers la session copié"
+
+[stage.session_link.couldn_t_find_the_session]
+en = "Couldn't find the session"
+fr = "Session introuvable"
+
+[stage.session_link.couldn_t_reach]
+en = "Couldn't reach {name}"
+
+[stage.session_link.couldn_t_resume_the_session]
+en = "Couldn't resume the session"
+fr = "Impossible de reprendre la session"
+
+[stage.session_link.host_no_session]
+en = "Its host has no session open in this window."
+fr = "Aucune session n’est ouverte pour cet hôte dans cette fenêtre."
+
+[stage.session_link.is_no_longer_on]
+en = "{file} is no longer on {on}."
+fr = "{file} ne se trouve plus sur {on}."
+
+[stage.session_link.it_is_not_a_link_to_an]
+en = "It is not a link to an omp session that this Aiden understands."
+fr = "Ce lien ne pointe pas vers une session omp reconnue par cette instance de Aiden."
+
+[stage.session_link.its_block_closed_and_omp_never_said]
+en = "Its block closed, and omp never said which session it was."
+fr = "Le bloc a été fermé sans qu’omp ait indiqué de quelle session il s’agissait."
+
+[stage.session_link.its_block_had_closed]
+en = "Its block had closed."
+fr = "Le bloc de la session avait été fermé."
+
+[stage.session_link.no_directory_for_the_daemon_s_socket]
+en = "no directory for the daemon's socket"
+fr = "Aucun répertoire pour le socket du démon"
+
+[stage.session_link.no_aiden_window_took_the_session]
+en = "no Aiden window took the session"
+fr = "Aucune fenêtre Aiden n’a pris en charge la session"
+
+[stage.session_link.not_connected_to]
+en = "Not connected to {name}"
+fr = "Pas de connexion à {name}"
+
+[stage.session_link.omp_has_not_named_its_session_yet]
+en = "omp has not named its session yet: the link finds this block while it runs"
+fr = "omp n’a pas encore nommé sa session : le lien repère ce bloc pendant son exécution"
+
+[stage.session_link.resumed_the_session]
+en = "Resumed the session"
+fr = "Session reprise"
+
+[stage.session_link.aiden_can_t_open_this_link]
+en = "Aiden can't open this link"
+fr = "Aiden ne peut pas ouvrir ce lien"
+
+[stage.session_link.aiden_doesn_t_know_how_s_shell]
+en = "Aiden doesn't know how {on}'s shell quotes {file}. Resume it there."
+fr = "Aiden ne sait pas comment le shell de {on} protège le chemin {file}. Reprenez la session sur {on}."
+
+[stage.session_link.the_chat_is_gone]
+en = "The chat is gone"
+fr = "La conversation n’est plus disponible"
+
+[stage.session_link.the_session_is_gone]
+en = "The session is gone"
+fr = "La session n’est plus disponible"
+
+[stage.sessworld.no_focused_block]
+en = "no focused block"
+fr = "Aucun bloc n’a le focus"
+
+[stage.stage.agent]
+en = "Agent"
+fr = "Agent"
+
+[stage.stage.agent_block]
+en = "Agent block"
+fr = "Bloc d’agent"
+
+[stage.stage.agent_block_a]
+en = "Agent block  ⇧⌘A"
+fr = "Bloc d’agent  ⇧⌘A"
+
+[stage.stage.block_chooser]
+en = "Block chooser"
+fr = "Sélecteur de blocs"
+
+[stage.stage.browser_block]
+en = "Browser block"
+fr = "Bloc de navigation web"
+
+[stage.stage.companion_block]
+en = "Companion block"
+fr = "Bloc Companion"
+
+[stage.stage.close]
+en = "Close"
+fr = "Fermer"
+
+[stage.stage.close_block]
+en = "Close block"
+fr = "Fermer le bloc"
+
+[stage.stage.could_not_start_block]
+en = "Could not start the block"
+fr = "Impossible de démarrer le bloc"
+
+[stage.stage.could_not_start_shell]
+en = "Could not start the shell"
+fr = "Impossible de démarrer le shell"
+
+[stage.stage.drag_to_resize_double_click_to_even]
+en = "Drag to resize · double-click to even out"
+fr = "Faites glisser pour redimensionner · double-cliquez pour égaliser les tailles"
+
+[stage.stage.edited]
+en = "Edited"
+fr = "Modifié"
+
+[stage.stage.every_tab_closed_open_one_to_start]
+en = "Every tab closed. Open one to start a shell."
+fr = "Tous les onglets sont fermés. Ouvrez-en un pour lancer un shell."
+
+[stage.stage.exit]
+en = "exit {status}"
+fr = "Code de sortie : {status}"
+
+[stage.stage.expand_picture_in_picture]
+en = "Expand picture in picture  {keys}"
+fr = "Agrandir la fenêtre incrustée  {keys}"
+
+[stage.stage.expand_picture_in_picture_2]
+en = "Expand picture in picture"
+fr = "Agrandir la fenêtre incrustée"
+
+[stage.stage.file_block]
+en = "File block, {head_title}"
+fr = "Bloc de fichier, {head_title}"
+
+[stage.stage.file_block_edited]
+en = "File block, {head_title}, edited"
+fr = "Bloc de fichier, {head_title}, modifié"
+
+[stage.stage.git_block]
+en = "Git block"
+fr = "Bloc Git"
+
+[stage.stage.loading_from]
+en = "Loading from {w_host}…"
+fr = "Chargement depuis {w_host}…"
+
+[stage.stage.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[stage.stage.no_terminals_open]
+en = "No terminals open"
+fr = "Aucun terminal ouvert"
+
+[stage.stage.notebook_block]
+en = "Notebook block, {head_title}"
+fr = "Bloc de notebook, {head_title}"
+
+[stage.stage.picture_in_picture]
+en = "Picture in picture"
+fr = "Image dans l’image"
+
+[stage.stage.profile_block]
+en = "Profile block, {head_title}"
+fr = "Bloc de profil, {head_title}"
+
+[stage.stage.reconnecting_to]
+en = "Reconnecting to {w_host}…"
+fr = "Reconnexion à {w_host}…"
+
+[stage.stage.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[stage.stage.restore_pane]
+en = "Restore pane  {keys}"
+fr = "Restaurer le volet  {keys}"
+
+[stage.stage.restore_pane_2]
+en = "Restore pane"
+fr = "Restaurer le volet"
+
+[stage.stage.restore_picture_in_picture]
+en = "Restore picture in picture  {keys}"
+fr = "Rétablir le mode image dans l’image  {keys}"
+
+[stage.stage.restore_picture_in_picture_2]
+en = "Restore picture in picture"
+fr = "Rétablir le mode image dans l’image"
+
+[stage.stage.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[stage.stage.return_to_split]
+en = "Return to split  {pip}"
+fr = "Revenir à la vue scindée  {pip}"
+
+[stage.stage.return_to_split_2]
+en = "Return to split"
+fr = "Revenir à la vue scindée"
+
+[stage.stage.running]
+en = "Running"
+fr = "En cours d’exécution"
+
+[stage.stage.saving]
+en = "Saving"
+fr = "Enregistrement en cours"
+
+[stage.stage.saving_progress]
+en = "Saving…"
+fr = "Enregistrement…"
+
+[stage.stage.screen_block]
+en = "Screen block"
+fr = "Bloc d’écran"
+
+[stage.stage.shell_block]
+en = "Shell block"
+fr = "Bloc shell"
+
+[stage.stage.shell_exited_with_code]
+en = "Shell exited with code {status}"
+fr = "Le shell s’est terminé avec le code {status}"
+
+[stage.stage.split_down]
+en = "Split down"
+fr = "Scinder vers le bas"
+
+[stage.stage.split_right]
+en = "Split right"
+fr = "Scinder vers la droite"
+
+[stage.stage.sqlite_block]
+en = "SQLite block, {head_title}"
+fr = "Bloc SQLite, {head_title}"
+
+[stage.stage.task_manager_block]
+en = "Task-manager block"
+fr = "Bloc du gestionnaire de tâches"
+
+[stage.stage.unsaved_changes]
+en = "Unsaved changes  ⌘S"
+fr = "Modifications non enregistrées  ⌘S"
+
+[stage.stage.workplane]
+en = "Workplane"
+fr = "Workplane"
+
+[stage.stage.zoom_block]
+en = "Zoom block"
+fr = "Agrandir le bloc"
+
+[stage.standing.count_done]
+en = "done"
+fr = "terminés"
+
+[stage.standing.count_failed]
+en = "failed"
+fr = "en échec"
+
+[stage.standing.count_idle]
+en = "idle"
+fr = "inactifs"
+
+[stage.standing.count_need_you]
+en = "need you"
+fr = "en attente de votre intervention"
+
+[stage.standing.count_working]
+en = "working"
+fr = "en cours"
+
+[stage.standing.done]
+en = "Done"
+fr = "Terminé"
+
+[stage.standing.failed]
+en = "Failed"
+fr = "Échec"
+
+[stage.standing.idle]
+en = "Idle"
+fr = "Inactif"
+
+[stage.standing.just_now]
+en = "just now"
+fr = "à l’instant"
+
+[stage.standing.needs_you]
+en = "Needs you"
+fr = "En attente de votre intervention"
+
+[stage.standing.time_ago]
+en = "{length} ago"
+fr = "il y a {length}"
+
+[stage.standing.working]
+en = "Working"
+fr = "En cours"
+
+[stage.surface.chat]
+en = "Chat"
+fr = "Conversation"
+
+[stage.surface_media.a_folder]
+en = "A folder"
+fr = "Un dossier"
+
+[stage.surface_media.actual_size]
+en = "Actual size"
+fr = "Taille réelle"
+
+[stage.surface_media.at]
+en = "{path_unwrap_or_default} at {rev}"
+fr = "{path_unwrap_or_default} à la révision {rev}"
+
+[stage.surface_media.can_t_read_the_file]
+en = "Can't read the file"
+fr = "Impossible de lire le fichier"
+
+[stage.surface_media.can_t_show_this_file]
+en = "Can't show this file"
+fr = "Impossible d’afficher ce fichier"
+
+[stage.surface_media.copy_color]
+en = "Copy color"
+fr = "Copier la couleur"
+
+[stage.surface_media.copy_image]
+en = "Copy image"
+fr = "Copier l’image"
+
+[stage.surface_media.expand]
+en = "Expand"
+fr = "Développer"
+
+[stage.surface_media.expand_image]
+en = "Expand image"
+fr = "Agrandir l’image"
+
+[stage.surface_media.files_on_the_host_don_t_open]
+en = "Files on the host don't open in the browser"
+fr = "Les fichiers de l’hôte ne s’ouvrent pas dans le navigateur"
+
+[stage.surface_media.fit]
+en = "Fit"
+fr = "Ajuster à la fenêtre"
+
+[stage.surface_media.git_lfs_pull_fetches_it]
+en = "{short} · {human_size_size} (git lfs pull fetches it)"
+fr = "{short} · {human_size_size} (à récupérer avec git lfs pull)"
+
+[stage.surface_media.is_outside]
+en = "{file_path_display} is outside {root_root_display}"
+fr = "{file_path_display} se trouve en dehors de {root_root_display}"
+
+[stage.surface_media.is_over_the_a_viewer_reads]
+en = "{human_size_size} is over the {human_size_full} a viewer reads"
+fr = "{human_size_size} dépasse la limite d’affichage de {human_size_full}"
+
+[stage.surface_media.it_is_on_which_is_not_attached]
+en = "It is on {name}, which is not attached to Aiden"
+fr = "Ce fichier se trouve sur {name}, qui n’est pas relié à Aiden"
+
+[stage.surface_media.its_pane_closed]
+en = "Its pane closed"
+fr = "Son volet a été fermé"
+
+[stage.surface_media.lfs_object_not_fetched]
+en = "LFS object not fetched"
+fr = "Objet LFS non récupéré"
+
+[stage.surface_media.no_preview]
+en = "No preview"
+fr = "Aucun aperçu"
+
+[stage.surface_media.not_found]
+en = "Not found"
+fr = "Introuvable"
+
+[stage.surface_media.not_in_a_git_repository]
+en = "Not in a git repository"
+fr = "Ne se trouve dans aucun dépôt Git"
+
+[stage.surface_media.not_in_the_repository]
+en = "Not in the repository"
+fr = "Absent du dépôt"
+
+[stage.surface_media.not_in_this_revision]
+en = "Not in this revision"
+fr = "Absent de cette révision"
+
+[stage.surface_media.outside_the_repository]
+en = "Outside the repository"
+fr = "En dehors du dépôt"
+
+[stage.surface_media.the_node_names_no_file]
+en = "The node names no file"
+fr = "Le nœud ne désigne aucun fichier"
+
+[stage.surface_media.the_repository_closed]
+en = "The repository closed"
+fr = "Le dépôt a été fermé"
+
+[stage.surface_media.too_large]
+en = "Too large"
+fr = "Trop volumineux"
+
+[stage.surface_media.too_large_2]
+en = "Too large ({human_size_size})"
+fr = "Trop volumineux ({human_size_size})"
+
+[stage.surface_media.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[stage.surface_read.it_is_not_text]
+en = "It is not text"
+fr = "Ce n’est pas du texte"
+
+[stage.tabrow.current]
+en = "current"
+fr = "actuel"
+
+[stage.tabrow.new_tab_in]
+en = "New tab in {name}"
+fr = "Nouvel onglet dans {name}"
+
+[stage.tabrow.session]
+en = "Session {name}"
+fr = "Session {name}"
+
+[stage.term_blocks.copy_sha]
+en = "Copy SHA"
+fr = "Copier le SHA"
+
+[stage.term_blocks.open_in_git]
+en = "Open in Git"
+fr = "Ouvrir dans Git"
+
+[stage.term_history.copy]
+en = "Copy"
+fr = "Copier"
+
+[stage.term_history.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[stage.term_history.earlier]
+en = "Earlier"
+fr = "Plus tôt"
+
+[stage.term_history.everywhere]
+en = "Everywhere"
+fr = "Partout"
+
+[stage.term_history.exited]
+en = "Exited {e_status}"
+fr = "Code de sortie : {e_status}"
+
+[stage.term_history.history]
+en = "History"
+fr = "Historique"
+
+[stage.term_history.insert]
+en = "Insert"
+fr = "Insérer"
+
+[stage.term_history.no_commands_yet]
+en = "No commands yet"
+fr = "Aucune commande pour l’instant"
+
+[stage.term_history.nothing_run_in_this_folder_yet]
+en = "Nothing run in this folder yet"
+fr = "Aucune commande exécutée dans ce dossier pour l’instant"
+
+[stage.term_history.run]
+en = "Run"
+fr = "Exécution"
+
+[stage.term_history.search_commands]
+en = "Search commands"
+fr = "Rechercher des commandes"
+
+[stage.term_history.succeeded]
+en = "Succeeded"
+fr = "Réussi"
+
+[stage.term_history.today]
+en = "Today"
+fr = "Aujourd’hui"
+
+[stage.term_history.where]
+en = "Where"
+fr = "Où"
+
+[stage.term_history.yesterday]
+en = "Yesterday"
+fr = "Hier"
+
+[stage.term_run.and_everything_it_started_at_once_it]
+en = ") and everything it started at once. It can't save or clean up."
+fr = ") et tout ce qu’il a lancé, d’un seul coup. Il ne peut ni enregistrer ni effectuer de nettoyage."
+
+[stage.term_run.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[stage.term_run.clear_line_count]
+en = "{count, plural, one {Clear {lines} line} other {Clear {lines} lines}}"
+fr = "{count, plural, one {Effacer {lines} ligne} other {Effacer {lines} lignes}}"
+
+[stage.term_run.clear_question]
+en = "Clear screen and scrollback?"
+fr = "Effacer l’écran et l’historique de défilement ?"
+
+[stage.term_run.close]
+en = "Close"
+fr = "Fermer"
+
+[stage.term_run.close_block]
+en = "Close block"
+fr = "Fermer le bloc"
+
+[stage.term_run.closed]
+en = "Closed {name}"
+fr = "{name} fermé"
+
+[stage.term_run.copied]
+en = "Copied"
+fr = "Copié"
+
+[stage.term_run.couldn_t_kill_the_program]
+en = "Couldn't kill the program"
+fr = "Impossible de forcer l’arrêt du programme"
+
+[stage.term_run.crashed_pane]
+en = "Crashed pane"
+fr = "Volet planté"
+
+[stage.term_run.ends]
+en = "Ends "
+fr = "Met fin à "
+
+[stage.term_run.exited]
+en = "{name} exited"
+fr = "{name} s’est terminé"
+
+[stage.term_run.exited_prefix]
+en = "{name} exited · "
+fr = "{name} s’est terminé · "
+
+[stage.term_run.interrupt]
+en = "Interrupt"
+fr = "Interrompre"
+
+[stage.term_run.kill]
+en = "Kill {front_name}…"
+fr = "Forcer l’arrêt de {front_name}…"
+
+[stage.term_run.kill_2]
+en = "Kill {name}?"
+fr = "Forcer l’arrêt de {name} ?"
+
+[stage.term_run.kill_3]
+en = "Kill {name}"
+fr = "Forcer l’arrêt de {name}"
+
+[stage.term_run.line_suffix]
+en = "{count, plural, one { line} other { lines}}"
+fr = "{count, plural, one { ligne} other { lignes}}"
+
+[stage.term_run.pid]
+en = "pid {front_pid}"
+fr = "pid {front_pid}"
+
+[stage.term_run.pid_2]
+en = " (pid "
+fr = " (pid "
+
+[stage.term_run.quit]
+en = "Quit"
+fr = "Quitter"
+
+[stage.term_run.reconnect]
+en = "Reconnect"
+fr = "Se reconnecter"
+
+[stage.term_run.reload]
+en = "Reload"
+fr = "Recharger"
+
+[stage.term_run.removed_blocks]
+en = "{count, plural, one { and {blocks} command block} other { and {blocks} command blocks}}"
+fr = "{count, plural, one { et {blocks} bloc de commande} other { et {blocks} blocs de commande}}"
+
+[stage.term_run.removed_from]
+en = " from {shell} in "
+fr = " de {shell} dans "
+
+[stage.term_run.removes]
+en = "Removes "
+fr = "Supprime "
+
+[stage.term_run.report]
+en = "Report"
+fr = "Signaler"
+
+[stage.term_run.restart_shell]
+en = "Restart shell"
+fr = "Redémarrer le shell"
+
+[stage.term_run.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[stage.term_run.running_programs_keep_running]
+en = ". Running programs keep running."
+fr = ". Les programmes en cours continuent de s’exécuter."
+
+[stage.term_run.signals]
+en = "Signals"
+fr = "Signaux"
+
+[stage.term_run.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[stage.term_run.stop_sends_control_c_hold_for_signals]
+en = "Stop, sends Control-C; hold for signals"
+fr = "Arrêter en envoyant Control-C ; maintenir enfoncé pour accéder aux signaux"
+
+[stage.term_run.suspend]
+en = "Suspend"
+fr = "Suspendre"
+
+[stage.theme_picker.apply]
+en = "apply"
+fr = "Appliquer"
+
+[stage.theme_picker.dark_theme]
+en = "Dark theme"
+fr = "Thème sombre"
+
+[stage.theme_picker.filter_themes]
+en = "Filter themes…"
+fr = "Filtrer les thèmes…"
+
+[stage.theme_picker.filter_themes_2]
+en = "Filter themes"
+fr = "Filtrer les thèmes"
+
+[stage.theme_picker.light_theme]
+en = "Light theme"
+fr = "Thème clair"
+
+[stage.theme_picker.no_theme_matches]
+en = "No theme matches “{query}”"
+fr = "Aucun thème ne correspond à « {query} »"
+
+[stage.theme_picker.preview]
+en = "preview"
+fr = "prévisualiser"
+
+[stage.theme_picker.restore]
+en = "restore"
+fr = "restaurer"
+
+[stage.theme_picker.saved_theme]
+en = "Saved theme"
+fr = "Thème enregistré"
+
+[stage.theme_picker.switch_appearance]
+en = "Dark / Light"
+fr = "Sombre / Clair"
+
+[stage.theme_picker.themes]
+en = "Themes"
+fr = "Thèmes"
+
+[stage.theme_picker.try_a_name_like_nord_dracula_or]
+en = "Try a name like nord, dracula or catppuccin."
+fr = "Essayer un nom comme nord, dracula ou catppuccin."
+
+[stage.tmux.tmux_session]
+en = "tmux session"
+fr = "Session tmux"
+
+[stage.tmux.tmux_windows]
+en = "tmux windows"
+fr = "Fenêtres tmux"
+
+[stage.tmux.window]
+en = "Window {w_index}: {w_name}"
+fr = "Fenêtre {w_index} : {w_name}"
+
+[stage.transfer.cache_missing]
+en = "this device has no cache folder"
+fr = "cet appareil n’a pas de dossier de cache"
+
+[stage.transfer.changes_stay_on_this_device]
+en = "Changes stay on this device"
+fr = "Les modifications restent sur cet appareil"
+
+[stage.transfer.couldn_t_download_files_from]
+en = "Couldn't download files from {name}"
+fr = "Impossible de télécharger les fichiers depuis {name}"
+
+[stage.transfer.couldn_t_download_from]
+en = "Couldn't download {name} from {j_host}"
+fr = "Impossible de télécharger {name} depuis {j_host}"
+
+[stage.transfer.couldn_t_open_a_copy_of_from]
+en = "Couldn't open a copy of {name} from {j_host}"
+fr = "Impossible d’ouvrir une copie de {name} depuis {j_host}"
+
+[stage.transfer.couldn_t_upload_files_to]
+en = "Couldn't upload files to {name}"
+fr = "Impossible d’envoyer les fichiers vers {name}"
+
+[stage.transfer.couldn_t_upload_to]
+en = "Couldn't upload {name} to {j_host}"
+fr = "Impossible d’envoyer {name} vers {j_host}"
+
+[stage.transfer.deep_or_many]
+en = "its folders go too deep or hold too many files"
+fr = "ses dossiers sont trop imbriqués ou contiennent trop de fichiers"
+
+[stage.transfer.download_folder]
+en = "the Downloads folder"
+fr = "le dossier Téléchargements"
+
+[stage.transfer.downloaded]
+en = "Downloaded {j_label}"
+fr = "{j_label} téléchargé"
+
+[stage.transfer.downloading]
+en = "Downloading {label}…"
+fr = "Téléchargement de {label}…"
+
+[stage.transfer.downloading_2]
+en = "Downloading {j_label}…"
+fr = "Téléchargement de {j_label}…"
+
+[stage.transfer.file_upload]
+en = "the files"
+fr = "les fichiers"
+
+[stage.transfer.folders_too_deep]
+en = "its folders go too deep"
+fr = "ses sous-dossiers sont trop imbriqués"
+
+[stage.transfer.from]
+en = "{what_names} from {name}"
+fr = "{what_names} depuis {name}"
+
+[stage.transfer.from_2]
+en = "{name} from {host}"
+fr = "{name} depuis {host}"
+
+[stage.transfer.isn_t_connected]
+en = "{name} isn't connected"
+fr = "{name} n’est pas connecté"
+
+[stage.transfer.it_is_a_folder]
+en = "it is a folder"
+fr = "il s’agit d’un dossier"
+
+[stage.transfer.it_is_not_a_file]
+en = "it is not a file"
+fr = "il ne s’agit pas d’un fichier"
+
+[stage.transfer.no_files_to_download]
+en = "no files to download"
+fr = "aucun fichier à télécharger"
+
+[stage.transfer.no_files_to_upload]
+en = "no files to upload"
+fr = "aucun fichier à envoyer"
+
+[stage.transfer.no_files_were_picked]
+en = "no files were picked"
+fr = "aucun fichier sélectionné"
+
+[stage.transfer.of]
+en = "{human_sent} of {human_total}"
+fr = "{human_sent} sur {human_total}"
+
+[stage.transfer.of_2]
+en = "{at} of {of}"
+fr = "{at} sur {of}"
+
+[stage.transfer.of_files_of]
+en = "{fetch_done_1} of {fetch_files} files · {at} of {of}"
+fr = "{fetch_done_1} fichiers sur {fetch_files} · {at} sur {of}"
+
+[stage.transfer.opened_a_copy_of]
+en = "Opened a copy of {j_label}"
+fr = "Une copie de {j_label} a été ouverte"
+
+[stage.transfer.pick_files_and_folders_to_upload_into]
+en = "Pick files and folders to upload into {dir} on {to}."
+fr = "Sélectionnez les fichiers et dossiers à envoyer dans {dir} sur {to}."
+
+[stage.transfer.show]
+en = "Show"
+fr = "Afficher"
+
+[stage.transfer.to]
+en = "{what_names} to {name}"
+fr = "{what_names} vers {name}"
+
+[stage.transfer.too_many_files]
+en = "it holds too many files"
+fr = "il contient trop de fichiers"
+
+[stage.transfer.upload]
+en = "Upload"
+fr = "Envoyer"
+
+[stage.transfer.upload_to]
+en = "Upload to {to}"
+fr = "Envoyer vers {to}"
+
+[stage.transfer.uploaded]
+en = "Uploaded {j_label}"
+fr = "{j_label} a été envoyé"
+
+[stage.transfer.uploading]
+en = "Uploading {label}…"
+fr = "Envoi de {label}…"
+
+[stage.transfer.uploading_2]
+en = "Uploading {j_label}…"
+fr = "Envoi de {j_label}…"
+
+[stage.upload.couldn_t_attach_files_on]
+en = "Couldn't attach files on {host_name_app_host}"
+fr = "Impossible de joindre des fichiers sur {host_name_app_host}"
+
+[stage.upload.couldn_t_upload_the_files]
+en = "Couldn't upload the files"
+fr = "Impossible d’envoyer les fichiers"
+
+[stage.upload.couldn_t_upload_to]
+en = "Couldn't upload {name} to {host}"
+fr = "Impossible d’envoyer {name} vers {host}"
+
+[stage.upload.document]
+en = "Document"
+fr = "Document"
+
+[stage.upload.files_from]
+en = "{verb} files from {hosts_this_machine}"
+fr = "{verb} des fichiers depuis {hosts_this_machine}"
+
+[stage.upload.host_timed_out]
+en = "the host did not answer"
+fr = "l’hôte n’a pas répondu"
+
+[stage.upload.isn_t_connected]
+en = "{host_name_app_host} isn't connected"
+fr = "{host_name_app_host} n’est pas connecté"
+
+[stage.upload.many_len_plural_one_other_files_to]
+en = "{many_len, plural, one {{many_len}} other {{many_len}}} files to {host}"
+fr = "{many_len, plural, one {{many_len} fichier} many {{many_len} fichiers} other {{many_len} fichiers}} vers {host}"
+
+[stage.upload.no_folder_attachment]
+en = "Folders can't be attached"
+fr = "Impossible de joindre des dossiers"
+
+[stage.upload.of]
+en = "{human_sent} of {human_total}"
+fr = "{human_sent} sur {human_total}"
+
+[stage.upload.the_host_did_not_answer]
+en = "the host did not answer"
+fr = "l’hôte n’a pas répondu"
+
+[stage.upload.the_other_host]
+en = "the other host"
+fr = "l’autre hôte"
+
+[stage.upload.to]
+en = "{one_name} to {host}"
+fr = "{one_name} vers {host}"
+
+[stage.upload.uploaded]
+en = "Uploaded {label}"
+fr = "{label} a été envoyé"
+
+[stage.upload.uploading]
+en = "Uploading {label}…"
+fr = "Envoi de {label}…"
+
+[stage.workplane_ring.agent]
+en = "agent"
+fr = "agent"
+
+[stage.workplane_ring.back]
+en = "Back to {agent}"
+fr = "Retour à {agent}"
+
+[stage.workplane_ring.done]
+en = "done · {time}"
+fr = "terminé · {time}"
+
+[stage.workplane_ring.failed]
+en = "failed · {time}"
+fr = "échec · {time}"
+
+[stage.workplane_ring.no_subagent]
+en = "no subagent {agent} on that ring"
+fr = "aucun sous-agent {agent} sur cet anneau"
+
+[stage.workplane_ring.seconds]
+en = "{value}s"
+fr = "{value} s"
+
+[stage.workplane_ring.starting]
+en = "starting"
+fr = "démarrage"
+
+[stage.workplane_ring.stopped]
+en = "stopped"
+fr = "arrêté"
+
+[stage.workplane_ring.subagent]
+en = "Subagent"
+fr = "Sous-agent"
+
+[stage.workplane_ring.tools]
+en = "{count, plural, one {# tool} other {# tools}}"
+fr = "{count, plural, one {# outil} many {# d’outils} other {# outils}}"
+
+[stage.workplane_ring.working]
+en = "working"
+fr = "en cours"
+
+[stage.webdata.clear_website_data]
+en = "Clear website data…"
+fr = "Effacer les données des sites web…"
+
+[stage.webdata.new_profile]
+en = "New profile…"
+fr = "Nouveau profil…"
+
+[stage.webdata.not_a_profile_name]
+en = "Not a profile name"
+fr = "Nom de profil non valide"
+
+[stage.webdata.profile_names_can_t_hold]
+en = "Profile names can't hold “:”."
+fr = "Les noms de profil ne peuvent pas contenir le caractère « : »."
+
+[stage.workplane.badge_new]
+en = "new"
+fr = "nouveau"
+
+[stage.workplane.badge_updated]
+en = "updated"
+fr = "mis à jour"
+
+[stage.workplane.cannot_dispatch]
+en = "Cannot start the agent"
+fr = "Impossible de démarrer l’agent"
+
+[stage.workplane.dispatch]
+en = "Start agent"
+fr = "Démarrer l’agent"
+
+[stage.workplane.dispatch_hint]
+en = "Start agent  Return"
+fr = "Démarrer l’agent  Entrée"
+
+[stage.workplane.done]
+en = "Done"
+fr = "Terminé"
+
+[stage.workplane.failed]
+en = "Failed"
+fr = "Échec"
+
+[stage.workplane.hint_key]
+en = "opens the prompt at the center"
+fr = "ouvre l’invite au centre"
+
+[stage.workplane.hint_start]
+en = "Double-click anywhere to start an agent"
+fr = "Double-cliquez n’importe où pour démarrer un agent"
+
+[stage.workplane.kind_agent]
+en = "Agent"
+fr = "Agent"
+
+[stage.workplane.kind_shell]
+en = "Terminal"
+fr = "Terminal"
+
+[stage.workplane.needs_you]
+en = "Needs you"
+fr = "Besoin de vous"
+
+[stage.workplane.new_agent]
+en = "new agent"
+fr = "nouvel agent"
+
+[stage.workplane.plane]
+en = "Workplane"
+fr = "Workplane"
+
+[stage.workplane.prompt]
+en = "New agent prompt"
+fr = "Invite du nouvel agent"
+
+[stage.workplane.prompt_missing]
+en = "Write a prompt to start an agent"
+fr = "Écrivez une invite pour démarrer un agent"
+
+[stage.workplane.prompt_placeholder]
+en = "Start a new agent here"
+fr = "Démarrer un nouvel agent ici"
+
+[stage.workplane.ready]
+en = "Ready"
+fr = "Prêt"
+
+[stage.workplane.sheet_title]
+en = "· {title}"
+fr = "· {title}"
+
+[stage.workplane.starting]
+en = "Starting…"
+fr = "Démarrage…"
+
+[stage.workplane.tools]
+en = "{count, plural, one {{count} tool} other {{count} tools}}"
+fr = "{count, plural, one {{count} outil} many {{count} d’outils} other {{count} outils}}"
+
+[stage.workplane.waiting_on]
+en = "{count, plural, one {Waiting on {count} subagent} other {Waiting on {count} subagents}}"
+fr = "{count, plural, one {En attente de {count} sous-agent} many {En attente de {count} de sous-agents} other {En attente de {count} sous-agents}}"
+
+[stage.workplane.working]
+en = "Working…"
+fr = "En cours…"
+
+[stage.workplane.xp_close]
+en = "Close"
+fr = "Fermer"
+
+[stage.workplane.xp_close_hint]
+en = "Back to the plane  Esc"
+fr = "Retour au plan de travail  Échap"
+
+[stage.workplane.xp_subagent]
+en = "Subagent"
+fr = "Sous-agent"
+
+[stage.workplane.xp_tile]
+en = "Preview"
+fr = "Aperçu"
+
+[stage.windows.a_window_s_sessions_need_this_machine]
+en = "A window's sessions need this machine's session daemon"
+fr = "Les sessions d’une fenêtre nécessitent le démon de session de cette machine"
+
+[stage.windows.couldn_t_move_it]
+en = "Couldn't move it"
+fr = "Impossible de déplacer cet élément"
+
+[stage.windows.couldn_t_open_a_new_window]
+en = "Couldn't open a new window"
+fr = "Impossible d’ouvrir une nouvelle fenêtre"
+
+[stage.windows.couldn_t_open_the_quick_terminal]
+en = "Couldn't open the quick terminal"
+fr = "Impossible d’ouvrir le terminal rapide"
+
+[stage.windows.couldn_t_open_what_aiden_was_started]
+en = "Couldn't open what Aiden was started with"
+fr = "Impossible d’ouvrir les éléments transmis à Aiden au démarrage"
+
+[stage.windows.couldn_t_reopen_a_window]
+en = "Couldn't reopen a window"
+fr = "Impossible de rouvrir une fenêtre"
+
+[stage.windows.no_global_hotkey]
+en = "No global hotkey"
+fr = "Aucun raccourci global"
+
+[stage.windows.only_a_tab_of_terminals_running_on]
+en = "Only a tab of terminals running on this machine can move to another window"
+fr = "Seul un onglet dont les terminaux s’exécutent sur cette machine peut être déplacé vers une autre fenêtre"
+
+[stage.windows.only_a_terminal_running_on_this_machine]
+en = "Only a terminal running on this machine can move to another window"
+fr = "Seul un terminal qui s’exécute sur cette machine peut être déplacé vers une autre fenêtre"
+
+[stage.windows.quick_terminal]
+en = "Quick terminal"
+fr = "Terminal rapide"
+
+[stage.windows.this_machine_s_session_daemon_runs_another]
+en = "This machine's session daemon runs another build: restart it first"
+fr = "Le démon de session de cette machine exécute une autre version : redémarrez-le d’abord"
+
+[stage.windows.window]
+en = "Window {key}"
+fr = "Fenêtre {key}"
+
+[stage.windows.window_1]
+en = "Window 1"
+fr = "Fenêtre 1"
+
+[stage.webext.extensions]
+en = "Extensions"
+fr = "Extensions"
+
+[stage.pane.wake_input_canceled]
+en = "Some input couldn’t be restored. Check the draft before trying again."
+fr = "Une partie de la saisie n'a pas pu être restaurée. Vérifiez le brouillon avant de réessayer."
+
+[stage.pane.wake_failed]
+en = "Couldn't wake this pane"
+fr = "Impossible de réveiller ce volet"

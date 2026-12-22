@@ -1,0 +1,151 @@
+/* The CPU widget's card (view/widgets/cards/cpu.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-cpu-*`.
+
+   .wgc-cpu-chip              the chip's name, right in the head
+   .wgc-cpu-ll                "Load" before the load averages (hero caption)
+   .wgc-cpu-chart             the use graph (svg.wgc-spark, `data-level`) over
+     .wgc-cpu-axis            its span left, .wgc-cpu-stats (avg, peak) right
+   .wgc-cpu-cores             the cores' section: .wgc-cpu-kinds in its
+     .wgc-cpu-bars            heading, one .wgc-cpu-core column per core
+       .wgc-cpu-cf            its fill, `data-level` past 80 % / 95 %
+   .wgc-cpu-top               the busiest processes: .wgc-cpu-pr rows (icon
+                              .wgc-cpu-pi, name .wgc-cpu-pn, arguments
+                              .wgc-cpu-pa, share .wgc-v), .wgc-cpu-note
+   .wgc-cpu-up                the foot's uptime (a .wgc-hint, tabular) before
+                              its task-manager .wgc-btn */
+
+.wgc[data-widget='cpu'] {
+	.wgc-cpu-chip {
+		flex: none;
+		max-width: 160px;
+		overflow: hidden;
+		font-size: 11.5px;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+
+	.wgc-hero {
+		padding-bottom: 4px;
+		.wgc-unit {
+			margin-left: -4px;
+		}
+	}
+	.wgc-cap {
+		color: var(--t2);
+	}
+	.wgc-cpu-ll {
+		margin-right: 6px;
+		font-family: var(--sans);
+		color: var(--t3);
+	}
+
+	.wgc-cpu-chart {
+		flex: none;
+		padding: 0 12px 10px;
+		.wgc-spark {
+			height: 56px;
+		}
+	}
+	.wgc-cpu-axis {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+		margin-top: 5px;
+		font-size: 11px;
+		line-height: 14px;
+		color: var(--t3);
+	}
+	.wgc-cpu-sk {
+		margin: 0 4px 0 10px;
+	}
+	.wgc-cpu-sv {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+	}
+
+	.wgc-cpu-kinds {
+		overflow: hidden;
+		font-weight: 400;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-cpu-bars {
+		display: flex;
+		gap: 3px;
+		height: 28px;
+		margin: 4px 0 2px;
+		&.many {
+			gap: 1px;
+		}
+	}
+	.wgc-cpu-core {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		border-radius: 2px;
+		background: var(--fill-2);
+	}
+	.wgc-cpu-cf {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		border-radius: 2px;
+		background: var(--t4);
+		transition: height 0.4s var(--out);
+		&[data-level] {
+			background: var(--wgc-fill);
+		}
+	}
+
+	.wgc-cpu-col {
+		font-weight: 400;
+	}
+	.wgc-cpu-pr {
+		gap: 6px;
+	}
+	.wgc-cpu-pi {
+		display: inline-grid;
+		flex: none;
+		align-self: center;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	.wgc-cpu-pn {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t1);
+	}
+	.wgc-cpu-pa {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		font: 11px var(--sans);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	.wgc-cpu-note {
+		/* As tall as the rows it stands for: the card keeps its height. */
+		min-height: 110px;
+		line-height: 22px;
+		color: var(--t3);
+	}
+
+	.wgc-cpu-up {
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+}

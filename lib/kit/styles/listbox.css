@@ -1,0 +1,18 @@
+/* Listbox: the retained `Listbox` component sheet. This host exports its row,
+   group and empty state as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(row) {
+	min-width: 0;
+}
+
+:host::part(group) {
+	flex: none;
+}
+
+:host::part(empty) {
+	min-width: 0;
+}

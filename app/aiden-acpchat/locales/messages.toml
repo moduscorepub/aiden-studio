@@ -1,0 +1,1611 @@
+[model.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[model.restart]
+en = "Restart"
+fr = "Redémarrer"
+
+[model.sign_in]
+en = "Sign in"
+fr = "Se connecter"
+
+[model.passthrough]
+en = "Use {name}'s own interface"
+fr = "Utiliser l’interface de {name}"
+
+[app_agent.preparing]
+en = "Preparing"
+fr = "Préparation en cours"
+
+[app_agent.couldn_t_set_up]
+en = "Couldn't set up {agent}"
+fr = "Impossible de configurer {agent}"
+
+[app_agent.couldn_t_update_s_adapter]
+en = "Couldn't update {agent}'s adapter: {error}"
+fr = "Impossible de mettre à jour l’adaptateur de {agent} : {error}"
+
+[app_agent.couldn_t_start]
+en = "{agent} couldn't start"
+fr = "{agent} n’a pas pu démarrer"
+
+[app_agent.ready]
+en = "Ready"
+fr = "Prêt"
+
+[app_answers.stopped_opening_the_session_new_starts_one]
+en = "Stopped opening the session; /new starts one"
+fr = "Ouverture de la session interrompue ; utilisez /new pour en démarrer une"
+
+[app_answers.cancelled]
+en = "Cancelled"
+fr = "Annulé"
+
+[app_answers.the_sign_in_was_cancelled]
+en = "The sign-in was cancelled"
+fr = "Connexion annulée"
+
+[app_answers.resumed_without_showing_earlier_messages]
+en = "{agent} resumed without showing earlier messages"
+fr = "{agent} a repris la session sans afficher les messages précédents"
+
+[app_answers.signed_out_of]
+en = "Signed out of {agent}"
+fr = "Déconnexion de {agent} effectuée"
+
+[app_answers.answered_in_a_way_aiden_doesn_t_understand]
+en = "{agent} answered {method} in a way Aiden doesn't understand"
+fr = "Aiden ne comprend pas la réponse de {agent} à {method}"
+
+[app_answers.couldn_t_open_a_session]
+en = "{agent} couldn't open a session"
+fr = "{agent} n’a pas pu ouvrir de session"
+
+[app_answers.didn_t_initialize]
+en = "{agent} didn't initialize"
+fr = "{agent} ne s’est pas initialisé"
+
+[app_answers.couldn_t_sign_out_of]
+en = "Couldn't sign out of {agent}: {error}"
+fr = "Impossible de se déconnecter de {agent} : {error}"
+
+[app_answers.protocol_version]
+en = "{agent} speaks ACP version {version}; Aiden supports version 1"
+fr = "{agent} utilise la version {version} d’ACP ; Aiden prend en charge la version 1"
+
+[app_commands.copied_the_last_answer]
+en = "Copied the last answer"
+fr = "Dernière réponse copiée"
+
+[app_commands.nothing_to_copy_yet]
+en = "Nothing to copy yet"
+fr = "Rien à copier pour l’instant"
+
+[app_commands.this_also_signs_you_out_of_the_claude_command_line]
+en = "This also signs you out of the claude command line."
+fr = "Cela vous déconnecte aussi de l’interface en ligne de commande claude."
+
+[app_commands.has_no_settings_to_change]
+en = "{agent} has no settings to change"
+fr = "{agent} n’a aucun paramètre modifiable"
+
+[app_commands.can_t_list_sessions]
+en = "{agent} can't list sessions"
+fr = "{agent} ne peut pas lister les sessions"
+
+[app_commands.can_t_sign_out]
+en = "{agent} can't sign out"
+fr = "{agent} ne permet pas de se déconnecter"
+
+[app_commands.saved_the_log_to]
+en = "Saved the log to {path}"
+fr = "Journal enregistré dans {path}"
+
+[app_commands.couldn_t_save_the_log_to]
+en = "Couldn't save the log to {path}: {error}"
+fr = "Impossible d’enregistrer le journal dans {path} : {error}"
+
+[app_commands.offers_no_model_choice]
+en = "{agent} offers no model choice"
+fr = "{agent} ne permet pas de choisir le modèle"
+
+[app_commands.has_no_modes]
+en = "{agent} has no modes"
+fr = "{agent} ne propose aucun mode"
+
+[app_events.aiden_doesn_t_know_this_elicitation_mode]
+en = "Aiden doesn't know this elicitation mode"
+fr = "Aiden ne reconnaît pas ce mode de sollicitation"
+
+[app_events.method_unsupported]
+en = "Aiden doesn't handle {method}"
+fr = "Aiden ne prend pas en charge {method}"
+
+[app_events.invalid_method]
+en = "Aiden couldn't read this {method}"
+fr = "Aiden n’a pas pu lire ce message {method}"
+
+[app_events.agent_exited]
+en = "{agent} exited ({status})"
+fr = "{agent} s’est arrêté ({status})"
+
+[app_input.press_ctrl_c_again_to_exit]
+en = "Press Ctrl+C again to exit"
+fr = "Appuyez de nouveau sur Ctrl+C pour quitter"
+
+[app_input.press_esc_again_to_clear]
+en = "Press Esc again to clear the draft"
+fr = "Appuyez de nouveau sur Échap pour effacer le brouillon"
+
+[app_rewind.stop_the_turn_first]
+en = "Stop the turn (Esc) before going back to a message"
+fr = "Arrêtez le tour (Échap) avant de revenir à un message"
+
+[app_input.no_session_to_fork_yet]
+en = "No session to fork yet"
+fr = "Aucune session à bifurquer pour l’instant"
+
+[app_input.forking_needs_a_aiden_pane]
+en = "Forking needs a Aiden pane"
+fr = "Un volet Aiden est nécessaire pour créer une branche"
+
+[app_input.not_signed_in]
+en = "Not signed in"
+fr = "Non connecté"
+
+[app_input.stop_the_turn_esc_before_opening_another_session]
+en = "Stop the turn (Esc) before opening another session"
+fr = "Interrompez le tour en cours (Échap) avant d’ouvrir une autre session"
+
+[app_input.copied]
+en = "Copied"
+fr = "Copié"
+
+[app_input.permission]
+en = "Permission"
+fr = "Autorisation"
+
+[app_input.question]
+en = "Question"
+fr = "Question"
+
+[app_input.plan]
+en = "Plan"
+fr = "Plan"
+
+[app_input.can_t_fork_sessions]
+en = "{agent} can't fork sessions"
+fr = "{agent} ne permet pas de créer des branches de session"
+
+[app_input.needs_you_to_sign_in_before_it_can_answer]
+en = "{agent} needs you to sign in before it can answer"
+fr = "Vous devez vous connecter pour que {agent} puisse répondre"
+
+[app_requests.request_cancelled]
+en = "Request cancelled"
+fr = "Requête annulée"
+
+[app_session.this_deletes_its_transcript]
+en = "This deletes its transcript."
+fr = "Cela supprime la transcription de la session."
+
+[app_session.can_t_fork_sessions_this_is_a_new_one]
+en = "{agent} can't fork sessions; this is a new one"
+fr = "{agent} ne permet pas de créer des branches de session ; une nouvelle session a été créée"
+
+[app_session.stop_the_turn_esc_before_moving_to_another_folder]
+en = "Stop the turn (Esc) before moving to another folder"
+
+[app_session.wait_for_the_session_to_open_before_moving]
+en = "Wait for the session to open before moving to another folder"
+
+[app_session.can_t_reopen_sessions_this_is_a_new_one]
+en = "{agent} can't reopen sessions; this is a new one"
+fr = "{agent} ne peut pas rouvrir les sessions ; une nouvelle session a été créée"
+
+[app_session.not_an_existing_absolute_directory_left_out]
+en = "Not an existing absolute directory, left out: {paths}"
+fr = "Chemins ignorés : ils ne désignent pas de répertoires existants via un chemin absolu : {paths}"
+
+[app_session.has_no_model_named]
+en = "{agent} has no model named {model}"
+fr = "{agent} n’a pas de modèle nommé {model}"
+
+[app_session.has_no_effort_named]
+en = "{agent} has no effort level named {effort}"
+fr = "{agent} n’a pas de niveau d’effort de raisonnement nommé {effort}"
+
+[app_session.has_no_mode_named]
+en = "{agent} has no mode named {mode}"
+fr = "{agent} n’a pas de mode nommé {mode}"
+
+[app_session.mcp_excluded]
+en = "{agent} can't reach these MCP servers' transports; left out: {servers}"
+fr = "{agent} ne peut pas utiliser les transports de ces serveurs MCP ; serveurs ignorés : {servers}"
+
+[app_session.no_extra_dirs]
+en = "{agent} doesn't take extra directories; --add-dir is ignored"
+fr = "{agent} n’accepte pas de répertoires supplémentaires ; --add-dir est ignoré"
+
+[app_sign_in.run_goose_configure]
+en = "Run goose configure"
+fr = "Exécuter goose configure"
+
+[app_sign_in.program_exited]
+en = "{program} exited ({status})"
+fr = "{program} s’est arrêté ({status})"
+
+[app_sign_in.run_failed]
+en = "Couldn't run {program}: {error}"
+fr = "Impossible d’exécuter {program} : {error}"
+
+[overlays_ask.the_agent_has_a_question]
+en = "The agent has a question"
+fr = "L’agent a une question"
+
+[overlays_ask.type_the_secret]
+en = "Type the secret"
+fr = "Saisissez le secret"
+
+[overlays_ask.type_a_number]
+en = "Type a number"
+fr = "Saisissez un nombre"
+
+[overlays_ask.type_your_answer]
+en = "Type your answer"
+fr = "Saisissez votre réponse"
+
+[overlays_ask.an_email_address]
+en = "an email address"
+fr = "une adresse e-mail"
+
+[overlays_ask.a_uri_scheme]
+en = "a URI (scheme:…)"
+fr = "un URI (scheme:…)"
+
+[overlays_ask.a_date_yyyy_mm_dd]
+en = "a date (YYYY-MM-DD)"
+fr = "une date (YYYY-MM-DD)"
+
+[overlays_ask.a_date_and_time_with_an_offset_yyyy_mm_ddthh_mm_ssz]
+en = "a date and time with an offset (YYYY-MM-DDTHH:MM:SSZ)"
+fr = "une date et une heure avec décalage UTC (YYYY-MM-DDTHH:MM:SSZ)"
+
+[overlays_ask.enter_tab_next_field]
+en = "enter · tab next field"
+fr = "Entrée · Tab : champ suivant"
+
+[overlays_ask.decline]
+en = "Decline"
+fr = "Refuser"
+
+[overlays_ask.skip]
+en = "Skip"
+fr = "Passer"
+
+[overlays_ask.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[overlays_ask.submit]
+en = "Submit"
+fr = "Envoyer"
+
+[overlays_ask.must_be_a_number]
+en = "{label} must be a number"
+fr = "{label} doit être un nombre"
+
+[overlays_ask.must_be_a_whole_number]
+en = "{label} must be a whole number"
+fr = "{label} doit être un nombre entier"
+
+[overlays_ask.pick_at_least_for]
+en = "Pick at least {min} for {label}"
+fr = "Sélectionnez au moins {min} éléments pour {label}"
+
+[overlays_ask.pick_at_most_for]
+en = "Pick at most {max} for {label}"
+fr = "Sélectionnez au plus {max} éléments pour {label}"
+
+[overlays_ask.needs_an_answer]
+en = "{label} needs an answer"
+fr = "Une réponse est requise pour {label}"
+
+[overlays_ask.must_be_at_least]
+en = "{label} must be at least {min}"
+fr = "{label} doit valoir au moins {min}"
+
+[overlays_ask.must_be_at_most]
+en = "{label} must be at most {max}"
+fr = "{label} doit valoir au plus {max}"
+
+[overlays_ask.needs_at_least_characters]
+en = "{label} needs at least {min} characters"
+fr = "{label} doit contenir au moins {min} caractères"
+
+[overlays_ask.takes_at_most_characters]
+en = "{label} takes at most {max} characters"
+fr = "{label} doit contenir au plus {max} caractères"
+
+[overlays_ask.must_match]
+en = "{label} must match {source}"
+fr = "{label} doit correspondre à {source}"
+
+[overlays_ask.must_be]
+en = "{label} must be {what}"
+fr = "{label} doit être {what}"
+
+[overlays_ask.yes]
+en = "Yes"
+fr = "Oui"
+
+[overlays_ask.no]
+en = "No"
+fr = "Non"
+
+[overlays_auth.paste_the_api_key_first]
+en = "Paste the API key first."
+fr = "Collez d’abord la clé API."
+
+[overlays_auth.paste_the_api_key]
+en = "Paste the API key"
+fr = "Collez la clé API"
+
+[overlays_auth.signing_in]
+en = "Signing in…"
+fr = "Connexion en cours…"
+
+[overlays_auth.back]
+en = "Back"
+fr = "Retour"
+
+[overlays_auth.sign_in]
+en = "Sign in"
+fr = "Se connecter"
+
+[overlays_auth.not_now]
+en = "Not now"
+fr = "Pas maintenant"
+
+[overlays_auth.enter_1_9_pick]
+en = "enter · 1–9 pick"
+fr = "Entrée · 1–9 : choisir"
+
+[overlays_auth.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[overlays_auth.sign_out]
+en = "Sign out"
+fr = "Se déconnecter"
+
+[overlays_auth.runs_in_the_terminal]
+en = "Runs `{command}` in the terminal"
+fr = "Exécute `{command}` dans le terminal"
+
+[overlays_auth.sign_in_to]
+en = "Sign in to {agent}"
+fr = "Se connecter à {agent}"
+
+[overlays_auth.offers_no_way_to_sign_in_from_here]
+en = "{agent} offers no way to sign in from here."
+fr = "{agent} ne permet pas de se connecter depuis cet écran."
+
+[overlays_auth.sign_out_of]
+en = "Sign out of {agent}?"
+fr = "Se déconnecter de {agent} ?"
+
+[overlays_auth.provider_key]
+en = "{method} · {provider} API key"
+fr = "{method} · Clé API de {provider}"
+
+[overlays_auth.api_key]
+en = "{method} · API key"
+fr = "{method} · Clé API"
+
+[overlays_completion.no_files]
+en = "No files"
+fr = "Aucun fichier"
+
+[overlays_completion.no_commands]
+en = "No commands"
+fr = "Aucune commande"
+
+[overlays_help.action]
+en = "Action"
+fr = "Action"
+
+[overlays_help.key]
+en = "Key"
+fr = "Touche"
+
+[overlays_help.command]
+en = "Command"
+fr = "Commande"
+
+[overlays_help.commands_and_shortcuts]
+en = "Commands and shortcuts"
+fr = "Commandes et raccourcis"
+
+[overlays_help.close]
+en = "Close"
+fr = "Fermer"
+
+[overlays_help.editing]
+en = "Editing"
+fr = "Édition"
+
+[overlays_help.send_message]
+en = "Send message"
+fr = "Envoyer le message"
+
+[overlays_help.send_after_the_turn]
+en = "Send after the turn instead of interrupting it"
+fr = "Envoyer après le tour au lieu de l’interrompre"
+
+[overlays_help.new_line]
+en = "New line"
+fr = "Insérer un saut de ligne"
+
+[overlays_help.move_between_lines_browse_history]
+en = "Move between lines / browse history"
+fr = "Se déplacer entre les lignes / parcourir l’historique"
+
+[overlays_help.accept_the_completion]
+en = "Accept the completion"
+fr = "Accepter la suggestion de saisie"
+
+[overlays_help.move_by_word]
+en = "Move by word"
+fr = "Se déplacer mot par mot"
+
+[overlays_help.start_end_of_line]
+en = "Start / end of line"
+fr = "Début / fin de ligne"
+
+[overlays_help.delete_word_backwards]
+en = "Delete word backwards"
+fr = "Supprimer le mot précédent"
+
+[overlays_help.delete_to_start_of_line]
+en = "Delete to start of line"
+fr = "Supprimer jusqu’au début de la ligne"
+
+[overlays_help.delete_word_forward]
+en = "Delete word forward"
+fr = "Supprimer le mot suivant"
+
+[overlays_help.delete_to_end_of_line]
+en = "Delete to end of line"
+fr = "Supprimer jusqu’à la fin de la ligne"
+
+[overlays_help.paste_the_last_deleted_text]
+en = "Paste the last deleted text"
+fr = "Coller le dernier texte supprimé"
+
+[overlays_help.undo_redo]
+en = "Undo / redo"
+fr = "Annuler / rétablir"
+
+[overlays_help.control]
+en = "Control"
+fr = "Contrôle"
+
+[overlays_help.close_the_completion_stop_the_turn]
+en = "Close the completion / stop the turn"
+fr = "Fermer les suggestions de saisie / interrompre le tour"
+
+[overlays_help.switch_mode]
+en = "Switch mode"
+fr = "Changer de mode"
+
+[overlays_help.edit_the_last_queued_prompt]
+en = "Edit the last queued prompt"
+fr = "Modifier la dernière requête mise en file d’attente"
+
+[overlays_help.clear_the_draft_stop_exit_twice]
+en = "Clear the draft / stop / exit (twice)"
+fr = "Effacer le brouillon / interrompre / quitter (deux fois)"
+
+[overlays_help.exit_empty_prompt]
+en = "Exit (empty prompt)"
+fr = "Quitter (champ de saisie vide)"
+
+[overlays_help.search_prompt_history]
+en = "Search prompt history"
+fr = "Rechercher dans l'historique des messages"
+
+[overlays_help.paste_text_or_an_image]
+en = "Paste text or an image"
+fr = "Coller du texte ou une image"
+
+[overlays_help.clear_the_draft_twice]
+en = "Clear the draft (twice)"
+fr = "Effacer le brouillon (deux fois)"
+
+[overlays_help.switch_model]
+en = "Switch model"
+fr = "Changer de modèle"
+
+[overlays_help.change_thinking_level]
+en = "Change thinking level"
+fr = "Changer le niveau de réflexion"
+
+[overlays_help.show_every_tool_output]
+en = "Show / hide every tool's output"
+fr = "Afficher / masquer la sortie de tous les outils"
+
+[overlays_help.show_hide_the_to_do_list]
+en = "Show / hide the to-do list"
+fr = "Afficher / masquer la liste des tâches"
+
+[overlays_help.show_shortcuts_empty_prompt]
+en = "Show these shortcuts (empty prompt)"
+fr = "Afficher ces raccourcis (champ de saisie vide)"
+
+[overlays_link.copy_code]
+en = "Copy code"
+fr = "Copier le code"
+
+[overlays_link.open_sign_in_page]
+en = "Open sign-in page ↗"
+fr = "Ouvrir la page de connexion ↗"
+
+[overlays_link.copy_the_sign_in_link]
+en = "Copy the sign-in link"
+fr = "Copier le lien de connexion"
+
+[overlays_link.copy_link]
+en = "Copy link"
+fr = "Copier le lien"
+
+[overlays_link.waiting_for_the_browser]
+en = "Waiting for the browser…"
+fr = "En attente du navigateur…"
+
+[overlays_link.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[overlays_link.continue]
+en = "Continue"
+fr = "Continuer"
+
+[overlays_link.sign_in_to]
+en = "Sign in to {agent}"
+fr = "Se connecter à {agent}"
+
+[overlays_permission.allow_this_tool_call]
+en = "Allow this tool call?"
+fr = "Autoriser cet appel d’outil ?"
+
+[overlays_plan.to_do]
+en = "To do"
+fr = "À faire"
+
+[overlays_plan.type_what_to_change_to_ask_for_a_revision]
+en = "Type what to change to ask for a revision"
+fr = "Indiquez les modifications souhaitées pour demander une révision"
+
+[overlays_plan.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[overlays_plan.revise]
+en = "Revise"
+fr = "Réviser"
+
+[overlays_plan.accept]
+en = "Accept"
+fr = "Accepter"
+
+[overlays_plan.enter_type_to_revise]
+en = "enter · type to revise"
+fr = "Entrée · saisissez les modifications souhaitées"
+
+[overlays_plan.phase]
+en = "Phase {number}"
+fr = "Phase {number}"
+
+[overlays_plan.proposes_a_plan]
+en = "{agent} proposes a plan"
+fr = "{agent} propose un plan"
+
+[overlays_plan.proposes_named_plan]
+en = "{agent} proposes a plan: **{name}**"
+fr = "{agent} propose un plan : **{name}**"
+
+[overlays_picker.on]
+en = "on"
+fr = "activé"
+
+[overlays_picker.off]
+en = "off"
+fr = "désactivé"
+
+[overlays_picker.noun_values]
+en = "values"
+fr = "valeurs"
+
+[overlays_picker.the_open_session_can_t_be_deleted_start_a_new_one_first]
+en = "The open session can't be deleted; start a new one first."
+fr = "Impossible de supprimer la session ouverte. Lancez d’abord une nouvelle session."
+
+[overlays_picker.oh_my_pi_s_own_chat]
+en = "Oh My Pi's own chat"
+fr = "Chat intégré à Oh My Pi"
+
+[overlays_picker.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[overlays_picker.all_folders]
+en = "All folders"
+fr = "Tous les dossiers"
+
+[overlays_picker.this_folder]
+en = "This folder"
+fr = "Ce dossier"
+
+[overlays_picker.close]
+en = "Close"
+fr = "Fermer"
+
+[overlays_picker.matches]
+en = "Matches"
+fr = "Résultats"
+
+[overlays_picker.untitled_session]
+en = "Untitled session"
+fr = "Session sans titre"
+
+[overlays_picker.deleting]
+en = "deleting"
+fr = "suppression en cours"
+
+[overlays_picker.search]
+en = "Search {noun}…"
+fr = "Rechercher {noun}…"
+
+[overlays_picker.empty_folder]
+en = "No {noun} in this folder"
+fr = "Ce dossier ne contient pas de {noun}"
+
+[overlays_picker.empty]
+en = "No {noun}"
+fr = "Pas de {noun}"
+
+[overlays_picker.confirm_delete]
+en = "Delete “{label}”? {note}"
+fr = "Supprimer « {label} » ? {note}"
+
+[overlays_picker.noun_models]
+en = "models"
+fr = "modèles"
+
+[overlays_picker.title_models]
+en = "Model"
+fr = "Modèle"
+
+[overlays_picker.noun_modes]
+en = "modes"
+fr = "modes"
+
+[overlays_picker.title_modes]
+en = "Mode"
+fr = "Mode"
+
+[overlays_picker.noun_config]
+en = "settings"
+fr = "paramètres"
+
+[overlays_picker.title_config]
+en = "Settings"
+fr = "Paramètres"
+
+[overlays_picker.noun_sessions]
+en = "sessions"
+fr = "sessions"
+
+[overlays_picker.title_sessions]
+en = "Sessions"
+fr = "Sessions"
+
+[overlays_picker.noun_agents]
+en = "agents"
+fr = "agents"
+
+[overlays_picker.title_agents]
+en = "Agents"
+fr = "Agents"
+
+[overlays_picker.verb_switch]
+en = "Switch"
+fr = "Basculer"
+
+[overlays_picker.verb_change]
+en = "Change"
+fr = "Changer"
+
+[overlays_picker.verb_resume]
+en = "Resume"
+fr = "Reprendre"
+
+[overlays_picker.title_prompts]
+en = "Prompt history"
+fr = "Historique des messages"
+
+[overlays_picker.noun_prompts]
+en = "prompts"
+fr = "messages"
+
+[overlays_picker.verb_edit]
+en = "Edit"
+fr = "Modifier"
+
+[overlays_picker.day_today]
+en = "Today"
+fr = "Aujourd’hui"
+
+[overlays_picker.day_yesterday]
+en = "Yesterday"
+fr = "Hier"
+
+[overlays_picker.day_this_week]
+en = "This week"
+fr = "Cette semaine"
+
+[overlays_picker.day_earlier]
+en = "Earlier"
+fr = "Plus tôt"
+
+[overlays_roster.open_transcript]
+en = "Open transcript"
+fr = "Ouvrir la transcription"
+
+[overlays_roster.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[overlays_roster.close]
+en = "Close"
+fr = "Fermer"
+
+[overlays_roster.no_output_yet]
+en = "*No output yet.*"
+fr = "*Pas encore de sortie.*"
+
+[overlays_roster.agents]
+en = "Agents"
+fr = "Agents"
+
+[overlays_roster.no_subagents_yet]
+en = "No subagents yet"
+fr = "Pas encore de sous-agents"
+
+[overlays_roster.running]
+en = "running"
+fr = "en cours d’exécution"
+
+[overlays_roster.done]
+en = "done"
+fr = "terminé"
+
+[overlays_roster.failed]
+en = "failed"
+fr = "échec"
+
+[overlays_roster.cancelled]
+en = "cancelled"
+fr = "annulé"
+
+[overlays_roster.summary]
+en = "### {name}\n\n*{status}* · {count, plural, one {{count} tool} other {{count} tools}}\n\n"
+fr = "### {name}\n\n*{status}* · {count, plural, one {{count} outil} other {{count} outils}}\n\n"
+
+[overlays_roster.task]
+en = "**Task**\n\n"
+fr = "**Tâche**\n\n"
+
+[overlays_roster.output]
+en = "**Output**\n\n"
+fr = "**Sortie**\n\n"
+
+[overlays_traffic.response]
+en = "{arrow} #{id} {kind}"
+fr = "{arrow} #{id} {kind}"
+
+[overlays_traffic.reply]
+en = "reply"
+fr = "réponse"
+
+[overlays_traffic.acp_log]
+en = "ACP log"
+fr = "Journal ACP"
+
+[overlays_traffic.filter_messages]
+en = "Filter messages…"
+fr = "Filtrer les messages…"
+
+[overlays_traffic.no_traffic_yet]
+en = "No traffic yet"
+fr = "Aucun échange pour l’instant"
+
+[overlays_traffic.copy]
+en = "Copy"
+fr = "Copier"
+
+[overlays_traffic.export]
+en = "Export"
+fr = "Exporter"
+
+[overlays_traffic.close]
+en = "Close"
+fr = "Fermer"
+
+[overlays_traffic.subtitle]
+en = "{agent} · {count, plural, one {{count} message} other {{count} messages}}"
+fr = "{agent} · {count, plural, one {{count} message} other {{count} messages}}"
+
+[overlays_traffic.invalid]
+en = "{arrow} (not JSON-RPC)"
+fr = "{arrow} (pas au format JSON-RPC)"
+
+[overlays_traffic.noun]
+en = "messages"
+fr = "messages"
+
+[overlays_traffic.error]
+en = "error"
+fr = "erreur"
+
+[view_dock.stop_esc]
+en = "Stop  esc"
+fr = "Arrêter  Échap"
+
+[view_dock.edit]
+en = "Edit"
+fr = "Modifier"
+
+[view_dock.steering]
+en = "Steering"
+fr = "Guidage"
+
+[view_dock.queued]
+en = "Queued"
+fr = "En file d’attente"
+
+[view_dock.not_signed_in]
+en = "Not signed in"
+fr = "Non connecté"
+
+[view_dock.session_cost]
+en = "Session cost"
+fr = "Coût de la session"
+
+[view_dock.send]
+en = "Send  ⏎"
+fr = "Envoyer  ⏎"
+
+[view_dock.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[view_dock.limit_reached]
+en = "limit reached"
+fr = "limite atteinte"
+
+[view_dock.limit]
+en = "limit"
+fr = "limite"
+
+[view_dock.read_only]
+en = "read-only"
+fr = "lecture seule"
+
+[view_dock.running_agents]
+en = "{count, plural, one {{count} agent running} other {{count} agents running}}"
+fr = "{count, plural, one {{count} agent actif} other {{count} agents actifs}}"
+
+[view_dock.remove_image]
+en = "Remove image"
+
+[view_dock.image_number]
+en = "Image {number}"
+fr = "Image {number}"
+
+[view_dock.model_title]
+en = "Model: {model} · click to switch"
+fr = "Modèle : {model} · cliquez pour changer"
+
+[view_dock.thinking_title]
+en = "Thinking: {effort} · click to cycle  ⇧⇥"
+fr = "Réflexion : {effort} · cliquez pour passer au niveau suivant  ⇧⇥"
+
+[view_dock.mode_title]
+en = "Mode: {mode} · click to switch"
+fr = "Mode : {mode} · cliquez pour changer"
+
+[view_dock.resets_at]
+en = "Resets at {time}"
+fr = "Réinitialisation à {time}"
+
+[view_tools_agents.background]
+en = "background"
+fr = "en arrière-plan"
+
+[view_tools_agents.isolated]
+en = "isolated"
+fr = "isolé"
+
+[view_tools_agents.risk]
+en = "{risk} risk"
+fr = "risque : {risk}"
+
+[view_tools_agents.task]
+en = "Task"
+fr = "Tâche"
+
+[view_tools_agents.task_failed]
+en = "Task failed"
+fr = "Échec de la tâche"
+
+[view_tools_agents.ask]
+en = "Ask"
+fr = "Demander"
+
+[view_tools_agents.waiting_for_your_answer]
+en = "Waiting for your answer…"
+fr = "En attente de votre réponse…"
+
+[view_tools_agents.cancelled]
+en = "Cancelled"
+fr = "Annulé"
+
+[view_tools_agents.plan]
+en = "Plan"
+fr = "Plan"
+
+[view_tools_agents.enter_plan_mode]
+en = "enter plan mode"
+fr = "passer en mode planification"
+
+[view_tools_agents.yes]
+en = "Yes"
+fr = "Oui"
+
+[view_tools_agents.no_keep_planning]
+en = "No, keep planning"
+fr = "Non, poursuivre la planification"
+
+[view_tools_agents.yes_implement_this_plan]
+en = "Yes, implement this plan"
+fr = "Oui, mettre en œuvre ce plan"
+
+[view_tools_agents.no_and_tell_codex_what_to_do_differently]
+en = "No, and tell Codex what to do differently"
+fr = "Non, indiquer à Codex ce qu’il doit faire autrement"
+
+[view_tools_agents.ready_to_code]
+en = "Ready to code?"
+fr = "On passe au code ?"
+
+[view_tools_agents.implement_this_plan]
+en = "Implement this plan?"
+fr = "Mettre en œuvre ce plan ?"
+
+[view_tools_agents.plan_failed]
+en = "Plan failed"
+fr = "Échec du plan"
+
+[view_tools_agents.skill]
+en = "Skill"
+fr = "Compétence"
+
+[view_tools_agents.send_message]
+en = "Send message"
+fr = "Envoyer un message"
+
+[view_tools_agents.stop_task]
+en = "Stop task"
+fr = "Arrêter la tâche"
+
+[view_tools_agents.list_agents]
+en = "List agents"
+fr = "Lister les agents"
+
+[view_tools_agents.stop_agents]
+en = "{count, plural, one {Stop agent} other {Stop agents}}"
+
+[view_tools_agents.stop_all_agents]
+en = "Stop all agents"
+
+[view_tools_agents.review]
+en = "Review"
+fr = "Examiner"
+
+[view_tools_agents.authorization]
+en = "Authorization "
+fr = "Autorisation "
+
+[view_tools_agents.compacting]
+en = "Compacting"
+fr = "Compression en cours"
+
+[view_tools_agents.compacted]
+en = "Compacted"
+fr = "Compressé"
+
+[view_tools_agents.compaction]
+en = "Compaction"
+fr = "Compression"
+
+[view_tools_agents.questions]
+en = "{count, plural, one {{count} questions} other {{count} questions}}"
+fr = "{count, plural, one {{count} question} other {{count} questions}}"
+
+[view_tools_agents.tool_failed]
+en = "{tool} failed"
+fr = "{tool} a échoué"
+
+[view_tools_agents.monitor]
+en = "Monitor"
+fr = "Surveiller"
+
+[view_tools_agents.agent]
+en = "Agent"
+fr = "Agent"
+
+[view_tools_agents.accepted_badge]
+en = "accepted"
+fr = "accepté"
+
+[view_tools_agents.rejected_badge]
+en = "rejected"
+fr = "refusé"
+
+[view_tools_agents.cancelled_badge]
+en = "cancelled"
+fr = "annulé"
+
+[view_tools_agents.approved_badge]
+en = "approved"
+fr = "approuvé"
+
+[view_tools_agents.denied_badge]
+en = "denied"
+fr = "refusé"
+
+[view_tools_agents.aborted_badge]
+en = "aborted"
+fr = "interrompu"
+
+[view_tools_agents.timed_out_badge]
+en = "timed out"
+fr = "délai dépassé"
+
+[view_tools_files.cell]
+en = "cell {id}"
+fr = "cellule {id}"
+
+[view_tools_files.pages]
+en = "pages {pages}"
+fr = "pages {pages}"
+
+[view_tools_files.read]
+en = "Read"
+fr = "Lire"
+
+[view_tools_files.read_failed]
+en = "Read failed"
+fr = "Échec de la lecture"
+
+[view_tools_files.unchanged_since_the_last_read]
+en = "Unchanged since the last read"
+fr = "Inchangé depuis la dernière lecture"
+
+[view_tools_files.no_content]
+en = "(no content)"
+fr = "(aucun contenu)"
+
+[view_tools_files.create]
+en = "Create"
+fr = "Créer"
+
+[view_tools_files.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[view_tools_files.edit]
+en = "Edit"
+fr = "Modifier"
+
+[view_tools_files.write]
+en = "Write"
+fr = "Écrire"
+
+[view_tools_files.truncated]
+en = "File truncated: showing {shown} of {total} lines"
+fr = "Fichier tronqué : {shown} lignes affichées sur {total}"
+
+[view_tools_files.hidden]
+en = "… {count, plural, one {{count} more lines} other {{count} more lines}}"
+fr = "… {count, plural, one {{count} ligne supplémentaire} other {{count} lignes supplémentaires}}"
+
+[view_tools_generic.generate_image]
+en = "Generate image"
+fr = "Générer une image"
+
+[view_tools_generic.tool]
+en = "Tool"
+fr = "Outil"
+
+[view_tools_generic.no_output]
+en = "(no output)"
+fr = "(aucune sortie)"
+
+[view_tools_search.grep]
+en = "Grep"
+fr = "Grep"
+
+[view_tools_search.no_matches]
+en = "No matches"
+fr = "Aucune correspondance"
+
+[view_tools_search.glob]
+en = "Glob"
+fr = "Glob"
+
+[view_tools_search.find]
+en = "Find"
+fr = "Rechercher"
+
+[view_tools_search.0_matches]
+en = "0 matches"
+fr = "0 correspondance"
+
+[view_tools_search.0_files]
+en = "0 files"
+fr = "0 fichier"
+
+[view_tools_search.0_hits]
+en = "0 hits"
+fr = "0 résultat"
+
+[view_tools_shell.runs_in_the_background]
+en = "Runs in the background"
+fr = "S’exécute en arrière-plan"
+
+[view_tools_shell.in_background]
+en = "In background"
+fr = "En arrière-plan"
+
+[view_tools_shell.running]
+en = "Running"
+fr = "En cours d’exécution"
+
+[view_tools_shell.timed_out]
+en = "Timed out"
+fr = "Délai dépassé"
+
+[view_tools_shell.cancelled]
+en = "Cancelled"
+fr = "Annulé"
+
+[view_tools_shell.failed]
+en = "Failed"
+fr = "Échec"
+
+[view_tools_shell.done]
+en = "Done"
+fr = "Terminé"
+
+[view_tools_shell.proc_stdin]
+en = "Proc stdin"
+fr = "stdin du processus"
+
+[view_tools_shell.proc_kill]
+en = "Proc kill"
+fr = "Arrêter le processus"
+
+[view_tools_shell.proc]
+en = "Proc"
+fr = "Processus"
+
+[view_tools_shell.no_output]
+en = "(no output)"
+fr = "(aucune sortie)"
+
+[view_tools_shell.background_job]
+en = "Backgrounded as job {job}"
+fr = "Passé en arrière-plan (tâche {job})"
+
+[view_tools_shell.output_truncated]
+en = "Output truncated{detail}"
+fr = "Sortie tronquée{detail}"
+
+[view_tools_shell.timeout_notice]
+en = "timed out"
+fr = "délai dépassé"
+
+[view_tools_shell.exit_code]
+en = "exit {code}"
+fr = "code de sortie {code}"
+
+[view_tools_shell.job]
+en = "job {id}"
+fr = "job {id}"
+
+[view_tools_todo.create]
+en = "create"
+fr = "créer"
+
+[view_tools_todo.create_with_subject]
+en = "create {subject}"
+fr = "créer {subject}"
+
+[view_tools_todo.done]
+en = "done"
+fr = "terminé"
+
+[view_tools_todo.start]
+en = "start"
+fr = "démarrer"
+
+[view_tools_todo.drop]
+en = "drop"
+fr = "supprimer"
+
+[view_tools_todo.update]
+en = "update"
+fr = "mettre à jour"
+
+[view_tools_todo.op]
+en = "{op}{id}"
+fr = "{op}{id}"
+
+[view_tools_todo.get]
+en = "get{id}"
+fr = "récupérer{id}"
+
+[view_tools_todo.list]
+en = "list"
+fr = "lister"
+
+[view_tools_todo.update_items]
+en = "{count, plural, one {update {count} item} other {update {count} items}}"
+fr = "{count, plural, one {mettre à jour {count} élément} other {mettre à jour {count} éléments}}"
+
+[view_tools_todo.todo]
+en = "Todo"
+fr = "Tâches"
+
+[view_tools_todo.no_todos]
+en = "No todos"
+fr = "Aucune tâche"
+
+[view_tools_todo.plan]
+en = "Plan"
+fr = "Plan"
+
+[view_tools_todo.high_priority]
+en = "high priority"
+fr = "priorité élevée"
+
+[view_tools_todo.failed]
+en = "failed"
+fr = "échec"
+
+[view_tools_todo.to_do]
+en = "To do"
+fr = "À faire"
+
+[view_tools_web.read]
+en = "Read"
+fr = "Lire"
+
+[view_tools_web.grep]
+en = "Grep"
+fr = "Grep"
+
+[view_tools_web.no_sources_returned]
+en = "No sources returned"
+fr = "Aucune source renvoyée"
+
+[view_tools_web.web_search]
+en = "Web search"
+fr = "Recherche web"
+
+[view_transcript.cached_tokens]
+en = " · {count} cached"
+fr = " · {count} en cache"
+
+[view_transcript.token_title]
+en = "This turn: {duration} · {count} tokens ({input} in{cached} · {output} out){cost}"
+fr = "Ce tour : {duration} · {count} tokens (entrée : {input}{cached} · sortie : {output}){cost}"
+
+[view_transcript.model_tokens]
+en = "\n{model}: {count} tokens"
+fr = "\n{model} : {count} tokens"
+
+[view_transcript.turn_tokens]
+en = "{duration} · {count} tok{cost} this turn"
+fr = "{duration} · {count} tok{cost} pour ce tour"
+
+[view_transcript.cache_line]
+en = "\nCache: {read} read · {written} written · {hit}% hit"
+
+[view_transcript.first_output]
+en = "\nFirst output after {duration}"
+
+[view_transcript.copy_reply]
+en = "Copy reply"
+
+[view_transcript.edit_message]
+en = "Edit message"
+fr = "Modifier le message"
+
+[view_transcript.copy_message]
+en = "Copy message"
+fr = "Copier le message"
+
+[view_transcript.started_by_the_agent]
+en = "Started by the agent"
+fr = "Lancé par l’agent"
+
+[view_transcript.request_failed]
+en = "Request failed"
+fr = "Échec de la requête"
+
+[view_transcript.interrupted]
+en = "Interrupted"
+fr = "Interrompu"
+
+[view_transcript.thinking]
+en = "Thinking…"
+fr = "Réflexion en cours…"
+
+[view_transcript.thought]
+en = "Thought"
+fr = "Réflexion"
+
+[view_transcript.warning]
+en = "Warning"
+fr = "Avertissement"
+
+[view_transcript.error]
+en = "Error"
+fr = "Erreur"
+
+[view_transcript.compacting_context]
+en = "Compacting context"
+fr = "Compression du contexte"
+
+[view_transcript.compacted]
+en = "Compacted"
+fr = "Compressé"
+
+[view_transcript.compaction_failed]
+en = "Compaction failed"
+fr = "Échec de la compression"
+
+[view_transcript.compaction_cancelled]
+en = "Compaction cancelled"
+fr = "Compression annulée"
+
+[view_transcript.summary_of_the_earlier_conversation]
+en = "Summary of the earlier conversation"
+fr = "Résumé des échanges précédents"
+
+[view_transcript.images]
+en = "{count, plural, one {{count} image} other {{count} images}}"
+fr = "{count, plural, one {{count} image} other {{count} images}}"
+
+[view_transcript.thought_for]
+en = "Thought for {duration}"
+fr = "Réflexion pendant {duration}"
+
+[view_transcript.setting_up]
+en = "Setting up {agent}"
+fr = "Configuration de {agent}"
+
+[app_prompts.doesn_t_take_images]
+en = "{agent} doesn't take images"
+fr = "{agent} n’accepte pas les images"
+
+[app_prompts.left_out_other_can_t_take_too_large_or_too_many]
+en = "Left out {count, plural, one {{count} image(s)} other {{count} image(s)}} {agent} can't take: too large or too many"
+fr = "{count, plural, one {{count} image ignorée} other {{count} images ignorées}} : {agent} ne peut pas les accepter (taille ou nombre dépassant la limite)"
+
+[app_render.ask_commands_files]
+en = "Ask {agent} — / commands · @ files"
+fr = "Interroger {agent} — / commandes · @ fichiers"
+
+[app_render.stopping]
+en = "Stopping…"
+fr = "Arrêt en cours…"
+
+[app_render.working]
+en = "Working"
+fr = "En cours"
+
+[commands.agent]
+en = "Switch to another agent"
+fr = "Changer d’agent"
+
+[commands.model]
+en = "Choose the model"
+fr = "Choisir le modèle"
+
+[commands.mode]
+en = "Choose the mode"
+fr = "Choisir le mode"
+
+[commands.config]
+en = "Change the agent's settings"
+fr = "Modifier les paramètres de l’agent"
+
+[commands.sessions]
+en = "Open an earlier session"
+fr = "Ouvrir une session précédente"
+
+[commands.new]
+en = "Start a new session"
+fr = "Démarrer une nouvelle session"
+
+[commands.fork]
+en = "Fork this chat into a new pane"
+fr = "Créer une branche de cette conversation dans un nouveau volet"
+
+[commands.agents]
+en = "Show the subagents"
+fr = "Afficher les sous-agents"
+
+[commands.copy]
+en = "Copy the last answer"
+fr = "Copier la dernière réponse"
+
+[commands.log]
+en = "Show the messages exchanged with the agent"
+fr = "Afficher les messages échangés avec l’agent"
+
+[commands.logout]
+en = "Sign out of the agent"
+fr = "Se déconnecter de l’agent"
+
+[commands.help]
+en = "Keys and commands"
+fr = "Raccourcis et commandes"
+
+[commands.quit]
+en = "Leave the chat"
+fr = "Quitter la conversation"
+
+[counts.tools]
+en = "{count, plural, one {{count} tool} other {{count} tools}}"
+fr = "{count, plural, one {{count} outil} other {{count} outils}}"
+
+[counts.agents]
+en = "{count, plural, one {{count} agent} other {{count} agents}}"
+fr = "{count, plural, one {{count} agent} other {{count} agents}}"
+
+[counts.sources]
+en = "{count, plural, one {{count} source} other {{count} sources}}"
+fr = "{count, plural, one {{count} source} other {{count} sources}}"
+
+[counts.files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[counts.more_lines]
+en = "{count, plural, one {{count} more line} other {{count} more lines}}"
+fr = "{count, plural, one {{count} ligne de plus} other {{count} lignes de plus}}"
+
+[counts.lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[counts.matches]
+en = "{count, plural, one {{count} match} other {{count} matches}}"
+fr = "{count, plural, one {{count} correspondance} other {{count} correspondances}}"
+
+[counts.more_files]
+en = "{count, plural, one {{count} more file} other {{count} more files}}"
+fr = "{count, plural, one {{count} fichier de plus} other {{count} fichiers de plus}}"
+
+[counts.hits]
+en = "{count, plural, one {{count} hit} other {{count} hits}}"
+fr = "{count, plural, one {{count} résultat} other {{count} résultats}}"
+
+[counts.more_hits]
+en = "{count, plural, one {{count} more hit} other {{count} more hits}}"
+fr = "{count, plural, one {{count} résultat de plus} other {{count} résultats de plus}}"
+
+[welcome.tip]
+en = "Esc stops a turn · ⇧Tab changes thinking level · /agent switches agents · @ attaches files"
+fr = "Échap arrête un tour · ⇧Tab change le niveau de réflexion · /agent change d’agent · @ joint des fichiers"
+
+[transcript.background]
+en = "Background"
+fr = "Arrière-plan"
+
+[transcript.goal]
+en = "Goal"
+fr = "Objectif"
+
+[transcript.agent]
+en = "Agent"
+fr = "Agent"
+
+[transcript.output_limit]
+en = "Stopped at the output limit"
+fr = "Arrêt : limite de sortie atteinte"
+
+[transcript.request_limit]
+en = "Stopped after too many requests"
+fr = "Arrêt : trop de requêtes"
+
+[transcript.declined]
+en = "The model declined"
+fr = "Le modèle a refusé"
+
+[transcript.thread_closed]
+en = "This thread was closed"
+fr = "Ce fil a été fermé"
+
+[transcript.thread_archived]
+en = "This thread was archived"
+fr = "Ce fil a été archivé"
+
+[transcript.retrying]
+en = "Retrying: {error}"
+fr = "Nouvelle tentative : {error}"
+
+[transcript.needs_input]
+en = "needs input"
+fr = "en attente de votre réponse"
+
+[transcript.disconnected]
+en = "disconnected"
+fr = "déconnecté"
+
+[view_tools_mod.cancelled]
+en = "cancelled"
+fr = "annulé"
+
+[view_tools_mod.tool_failed]
+en = "{tool} failed"
+fr = "Échec de {tool}"
+
+[sessions.writing]
+en = "writing {path}: {error}"
+fr = "écriture de {path} : {error}"
+
+[sessions.encoding]
+en = "encoding the session index: {error}"
+fr = "encodage de l’index des sessions : {error}"
+
+[offer.title]
+en = "Open {name} in Aiden?"
+fr = "Ouvrir {name} dans Aiden ?"
+
+[offer.body]
+en = "Aiden can show {name} as a native chat in this pane instead of its own interface."
+fr = "Aiden peut afficher {name} sous forme de conversation native dans ce volet au lieu de son interface."
+
+[offer.help]
+en = "Aiden remembers your choice. Change it anytime in Settings › Agents."
+fr = "Aiden mémorise votre choix. Vous pouvez le modifier à tout moment dans Paramètres › Agents."
+
+[offer.open]
+en = "Open in Aiden"
+fr = "Ouvrir dans Aiden"
+
+[commands.rewind]
+en = "Rewind to a prompt and edit it"
+fr = "Revenir à une invite et la modifier"
+
+[overlays_picker.title_rewind]
+en = "Rewind to a prompt"
+fr = "Revenir à une invite"

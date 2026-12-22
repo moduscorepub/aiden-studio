@@ -1,0 +1,403 @@
+/* Screen blocks (view/screen): a toolbar (display · zoom · control · grab ·
+   status · keys · sound · quality · full screen) over the shared display's canvas,
+   letterboxed on a faint well or zoomed and panned (the canvas paints the
+   placement itself). Cards over the canvas say it connects, its host is
+   gone or sharing failed; a glass pill says why input goes nowhere. Full
+   screen, the block covers the window. The canvas is drawn in window px
+   (no zoom: its frame is device pixels); the chrome over it follows the
+   font size. */
+@layer defaults {
+	:host {
+		--sc-bar: 40px;
+	}
+}
+
+:host {
+	background: var(--bg-3);
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	color: var(--t2);
+}
+
+/* bar: display picker · zoom · control · grab · spacer · status ·
+   keys · sound · quality · full screen */
+.sc-bar {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: var(--sc-bar);
+	padding: 0 10px 0 6px;
+	font-size: 12.5px;
+	box-shadow: inset 0 -1px 0 var(--l1);
+	overflow: hidden;
+	zoom: var(--tn-zoom, 1);
+}
+.sc-pick {
+	flex: 0 1 auto;
+	min-width: 0;
+	gap: 6px;
+	padding: 0 8px;
+	color: var(--t1);
+	.lbl {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.ico {
+		width: 14px;
+		height: 14px;
+		flex: none;
+		color: var(--t3);
+		&:last-child {
+			width: 10px;
+			height: 10px;
+		}
+	}
+}
+.sc-zoom {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 1px;
+	.icon {
+		width: 24px;
+		padding: 0;
+	}
+	.ico {
+		width: 13px;
+		height: 13px;
+	}
+}
+.sc-zl {
+	min-width: 46px;
+	padding: 0 6px;
+	justify-content: center;
+	font-variant-numeric: tabular-nums;
+}
+.sc-ctl {
+	flex: none;
+	gap: 6px;
+	padding: 0 9px;
+}
+.sc-ctl-i {
+	display: inline-flex;
+	.ico {
+		width: 14px;
+		height: 14px;
+	}
+}
+.sc-grab,
+.sc-q {
+	flex: none;
+	gap: 6px;
+	padding: 0 9px;
+	.ico {
+		width: 14px;
+		height: 14px;
+	}
+}
+.sc-q .ico:last-child {
+	width: 10px;
+	height: 10px;
+	color: var(--t3);
+}
+/* keys only across conventions; sound and quality only when offered */
+.sc-keys.off,
+.sc-sound.off,
+.sc-q.off {
+	display: none;
+}
+.sc-grab.dis {
+	opacity: 0.45;
+	pointer-events: none;
+}
+.sc-keys,
+.sc-sound,
+.sc-full {
+	flex: none;
+	width: 26px;
+	padding: 0;
+	.ico {
+		width: 14px;
+		height: 14px;
+	}
+}
+.sc-sound.failed .ico {
+	color: var(--bad-ink);
+}
+/* controlling: the switch keeps its accent tint, which answers the pointer
+   a step at a time (the kit's quiet button would swap it for gray) */
+:host(.grab) .sc-grab,
+:host(.ctl) .sc-ctl {
+	color: var(--accent-ink);
+	background: var(--accent-tint);
+	&:hover {
+		background: var(--accent-tint-strong);
+	}
+	&:active {
+		background: var(--accent-tint-strong);
+	}
+}
+.sc-sp {
+	flex: 1 1 0;
+	min-width: 0;
+}
+.sc-status {
+	flex: 0 1 auto;
+	min-width: 0;
+	font: 11.5px var(--sans);
+	color: var(--t3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-variant-numeric: tabular-nums;
+}
+:host(.compact) :is(.sc-status, .sc-ctl .lbl, .sc-grab .lbl, .sc-q .lbl, .sc-zoom .icon) {
+	display: none;
+}
+
+/* the canvas: it places the display itself (letterboxed or zoomed) */
+.sc-stage {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--fill-2);
+}
+.sc-canvas {
+	position: absolute;
+	inset: 0;
+	outline: none;
+	cursor: default;
+	/* a zoomed display pans with a drag while view only */
+	:host(.zoomed:not(.ctl)) & {
+		cursor: grab;
+	}
+	/* the host's pointer draws under the local one, which hides; a
+	   grabbed pointer hides wherever it is */
+	:host(.ctl) &.over,
+	:host(.grab) & {
+		cursor: none;
+	}
+}
+
+/* full screen: the block over the whole window, its toolbar on top */
+:host(.full) {
+	position: fixed;
+	inset: 0;
+	z-index: 900;
+}
+
+/* the hidden input that takes the keys (and shows an input method's text) */
+.sc-input {
+	position: absolute;
+	left: 12px;
+	top: 52px;
+	z-index: 3;
+	width: 2px;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	overflow: hidden;
+	font: 13px var(--sans);
+	color: transparent;
+	caret-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	opacity: 0;
+	pointer-events: none;
+	&:focus,
+	&:focus-visible {
+		outline: none;
+		box-shadow: none;
+	}
+	/* an input method composes here: a small field floating over the
+	   frame on the popovers' glass (themes.css), its focus the accent
+	   hairline */
+	&.ime {
+		opacity: 1;
+		width: 240px;
+		padding: 0 4px;
+		color: var(--t1);
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		border-radius: 4px;
+		box-shadow:
+			inset 0 0 0 1px var(--accent-ring),
+			var(--pop-shadow);
+		@media (prefers-contrast: more) {
+			background: var(--bg-6);
+			backdrop-filter: none;
+		}
+	}
+}
+
+/* connecting, out of reach, failed: a card over the canvas */
+.sc-note {
+	display: none;
+	:host(.noted) & {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: calc(var(--sc-bar) * var(--tn-zoom, 1));
+		bottom: 0;
+		z-index: 4;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		background: var(--bg-3);
+	}
+}
+.sc-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	max-width: 420px;
+	min-width: 0;
+	text-align: center;
+	zoom: var(--tn-zoom, 1);
+	animation: scIn 0.35s var(--out);
+}
+.sc-ring {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	color: var(--accent-ink);
+	background: var(--accent-tint);
+	box-shadow: 0 0 0 6px var(--accent-border);
+	.ico {
+		width: 20px;
+		height: 20px;
+	}
+	&.wait {
+		animation: scPulse 1.6s var(--ease) infinite;
+	}
+	&.bad {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+		box-shadow: 0 0 0 6px var(--bad-border);
+	}
+}
+.sc-card-t {
+	font: 550 15px/1.3 var(--sans);
+	letter-spacing: -0.014em;
+	color: var(--t1);
+	overflow-wrap: anywhere;
+}
+.sc-card-s {
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: var(--t3);
+	overflow-wrap: anywhere;
+}
+.sc-card-err {
+	max-width: 100%;
+	margin: 4px 0 0;
+	padding: 8px 10px;
+	border-radius: 8px;
+	font: 11.5px/1.5 var(--sans);
+	color: var(--bad-ink);
+	text-align: left;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--bad-tint);
+	box-shadow: inset 0 0 0 1px var(--bad-border);
+	user-select: text;
+}
+.sc-card-acts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+@keyframes scIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+@keyframes scPulse {
+	50% {
+		box-shadow: 0 0 0 10px var(--accent-border);
+	}
+}
+
+/* view only while the host refuses input: a glass pill over the frame */
+.sc-banner {
+	display: none;
+	&.on {
+		position: absolute;
+		left: 12px;
+		right: 12px;
+		top: calc((var(--sc-bar) + 8px) * var(--tn-zoom, 1));
+		z-index: 3;
+		display: flex;
+		justify-content: center;
+		pointer-events: none;
+	}
+}
+.sc-pill {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	max-width: 100%;
+	height: 32px;
+	padding: 0 4px 0 12px;
+	/* controls-lint: allow floating banner shape */
+	border-radius: 999px;
+	pointer-events: auto;
+	font-size: 12.5px;
+	color: var(--t2);
+	/* the house floating material (themes.css), as the banners' capsules */
+	background: var(--pop-fill);
+	/* controls-lint: allow floating banner material */
+	backdrop-filter: var(--pop-filter);
+	box-shadow: var(--pop-shadow);
+	@media (prefers-contrast: more) {
+		background: var(--bg-6);
+		backdrop-filter: none;
+	}
+	zoom: var(--tn-zoom, 1);
+	animation: scIn 0.3s var(--out);
+	> .ico {
+		width: 14px;
+		height: 14px;
+		flex: none;
+		color: var(--warn);
+	}
+}
+.sc-pill-t {
+	flex: none;
+	font-weight: 550;
+	color: var(--t1);
+}
+.sc-pill-s {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--t3);
+}
+.sc-pill .btn {
+	flex: none;
+	height: 24px;
+	border-radius: var(--ctl-r-sm);
+}

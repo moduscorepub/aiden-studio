@@ -1,0 +1,12 @@
+{
+	"src": "Emoji 🚀 and **fête** and *naïve* and `ünï.md` and ~~ß~~.\n\n## Straße & Café 🚀\n\nNBSP *em* here and　*ideographic*　space.",
+	"skipTitle": false,
+	"html": "<p>Emoji 🚀 and <strong>fête</strong> and <em>naïve</em> and <code>ünï.md</code> and <del>ß</del>.</p>\n<h2 id=\"h-stra-e-caf\">Straße &amp; Café 🚀</h2>\n<p>NBSP <em>em</em> here and　<em>ideographic</em>　space.</p>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "stra-e-caf",
+			"text": "Straße & Café 🚀"
+		}
+	]
+}

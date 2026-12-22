@@ -1,0 +1,23 @@
+<meta name="width" content="460">
+<style global>
+.sf-block[data-role='lens.plugin.disk.du'] .sf-table {
+	font-variant-numeric: tabular-nums;
+}
+/* .sf-tbl-h and .sf-tbl-c are inner parts: anchored to the lens, may change */
+.sf-block[data-role='lens.plugin.disk.du'] .sf-tbl-h {
+	height: 20px;
+	line-height: 20px;
+}
+.sf-block[data-role='lens.plugin.disk.du'] .sf-tbl-c {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+</style>
+<sf-row gap="lg" align="start">
+<sf-block lens="plugin.disk.ls" cmd="du -sh *" state="done" :grow="1" :basis="0">
+<sf-table :cols='[{"id":"p","head":"Path"},{"id":"s","head":"Size","align":"end"}]' :rows='[{"id":"a","cells":{"p":"src","s":"12M"}},{"id":"b","cells":{"p":"docs","s":"880K"}},{"id":"c","cells":{"p":"target","s":"3.1G"}}]'></sf-table>
+</sf-block>
+<sf-block lens="plugin.disk.du" cmd="du -sh *" state="done" :grow="1" :basis="0">
+<sf-table :cols='[{"id":"p","head":"Path"},{"id":"s","head":"Size","align":"end"}]' :rows='[{"id":"a","cells":{"p":"src","s":"12M"}},{"id":"b","cells":{"p":"docs","s":"880K"}},{"id":"c","cells":{"p":"target","s":"3.1G"}}]'></sf-table>
+</sf-block>
+</sf-row>

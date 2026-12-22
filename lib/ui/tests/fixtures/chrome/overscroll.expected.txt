@@ -1,0 +1,59 @@
+# scrollLeft,scrollTop of each pair (-o outer, -i inner, -d deep) after each
+# wheel (CDP mouseWheel at the middle of the visible part of the target,
+# --disable-smooth-scrolling, 300ms between wheels unless noted).
+# Chrome/159.0.8154.58
+
+## overscroll-chaining.html
+  start  auto-o=0,0 auto-i=0,90 contain-o=0,0 contain-i=0,90 none-o=0,0 none-i=0,90 rapid-o=0,0 rapid-i=0,90 y-contain-x-wheel-o=0,0 y-contain-x-wheel-i=90,90 x-contain-x-wheel-o=0,0 x-contain-x-wheel-i=90,90 x-none-y-contain-o=0,0 x-none-y-contain-i=90,90 x-contain-no-x-overflow-o=0,0 x-contain-no-x-overflow-i=0,0 auto-no-x-overflow-o=0,0 auto-no-x-overflow-i=0,0 contain-nothing-to-scroll-o=0,0 contain-nothing-to-scroll-i=0,0 auto-nothing-to-scroll-o=0,0 auto-nothing-to-scroll-i=0,0 hidden-contain-o=0,0 hidden-contain-i=0,0 hidden-auto-o=0,0 hidden-auto-i=0,0 clip-contain-o=0,0 clip-contain-i=0,0 visible-contain-o=0,0 visible-contain-i=0,0 contain-top-o=0,50 contain-top-i=0,0 contain-diagonal-o=0,0 contain-diagonal-i=90,90 diagonal-at-edge-o=0,0 diagonal-at-edge-i=100,100 diagonal-at-edge-auto-o=0,0 diagonal-at-edge-auto-i=100,100 three-levels-o=0,0 three-levels-i=0,0 three-levels-d=0,130 hidden-x-contain-o=0,0 hidden-x-contain-i=0,0 hidden-x-auto-o=0,0 hidden-x-auto-i=0,0 inline-block-o=0,0 inline-block-i=90,90
+  wheel "#auto-i" 0,100 -> auto-o=0,0 auto-i=0,100
+  wheel "#auto-i" 0,100 -> auto-o=0,100 auto-i=0,100
+  wheel "#contain-i" 0,100 -> contain-o=0,0 contain-i=0,100
+  wheel "#contain-i" 0,100 -> contain-o=0,0 contain-i=0,100
+  wheel "#none-i" 0,100 -> none-o=0,0 none-i=0,100
+  wheel "#none-i" 0,100 -> none-o=0,0 none-i=0,100
+  wheel "#rapid-i" 0,100 -> rapid-o=0,0 rapid-i=0,100
+  wheel "#rapid-i" 0,100 -> rapid-o=0,100 rapid-i=0,100
+  wheel "#rapid-i" 0,100 -> rapid-o=0,180 rapid-i=0,100
+  wheel "#y-contain-x-wheel-i" 100,0 -> y-contain-x-wheel-o=0,0 y-contain-x-wheel-i=100,90
+  wheel "#y-contain-x-wheel-i" 100,0 -> y-contain-x-wheel-o=100,0 y-contain-x-wheel-i=100,90
+  wheel "#y-contain-x-wheel-i" 0,100 -> y-contain-x-wheel-o=100,0 y-contain-x-wheel-i=100,100
+  wheel "#y-contain-x-wheel-i" 0,100 -> y-contain-x-wheel-o=100,0 y-contain-x-wheel-i=100,100
+  wheel "#x-contain-x-wheel-i" 100,0 -> x-contain-x-wheel-o=0,0 x-contain-x-wheel-i=100,90
+  wheel "#x-contain-x-wheel-i" 100,0 -> x-contain-x-wheel-o=0,0 x-contain-x-wheel-i=100,90
+  wheel "#x-contain-x-wheel-i" 0,100 -> x-contain-x-wheel-o=0,0 x-contain-x-wheel-i=100,100
+  wheel "#x-contain-x-wheel-i" 0,100 -> x-contain-x-wheel-o=0,100 x-contain-x-wheel-i=100,100
+  wheel "#x-none-y-contain-i" 100,0 -> x-none-y-contain-o=0,0 x-none-y-contain-i=100,90
+  wheel "#x-none-y-contain-i" 100,0 -> x-none-y-contain-o=0,0 x-none-y-contain-i=100,90
+  wheel "#x-none-y-contain-i" 0,100 -> x-none-y-contain-o=0,0 x-none-y-contain-i=100,100
+  wheel "#x-none-y-contain-i" 0,100 -> x-none-y-contain-o=0,0 x-none-y-contain-i=100,100
+  wheel "#x-contain-no-x-overflow-i" 100,0 -> x-contain-no-x-overflow-o=0,0 x-contain-no-x-overflow-i=0,0
+  wheel "#x-contain-no-x-overflow-i" 0,100 -> x-contain-no-x-overflow-o=0,0 x-contain-no-x-overflow-i=0,100
+  wheel "#x-contain-no-x-overflow-i" 0,100 -> x-contain-no-x-overflow-o=0,100 x-contain-no-x-overflow-i=0,100
+  wheel "#auto-no-x-overflow-i" 100,0 -> auto-no-x-overflow-o=100,0 auto-no-x-overflow-i=0,0
+  wheel "#auto-no-x-overflow-i" 0,100 -> auto-no-x-overflow-o=100,0 auto-no-x-overflow-i=0,100
+  wheel "#auto-no-x-overflow-i" 0,100 -> auto-no-x-overflow-o=100,100 auto-no-x-overflow-i=0,100
+  wheel "#contain-nothing-to-scroll-i" 0,100 -> contain-nothing-to-scroll-o=0,0 contain-nothing-to-scroll-i=0,0
+  wheel "#contain-nothing-to-scroll-i" 100,0 -> contain-nothing-to-scroll-o=0,0 contain-nothing-to-scroll-i=0,0
+  wheel "#auto-nothing-to-scroll-i" 0,100 -> auto-nothing-to-scroll-o=0,100 auto-nothing-to-scroll-i=0,0
+  wheel "#hidden-contain-i" 0,100 -> hidden-contain-o=0,0 hidden-contain-i=0,0
+  wheel "#hidden-contain-i" 0,100 -> hidden-contain-o=0,0 hidden-contain-i=0,0
+  wheel "#hidden-auto-i" 0,100 -> hidden-auto-o=0,100 hidden-auto-i=0,0
+  wheel "#clip-contain-i" 0,100 -> clip-contain-o=0,100 clip-contain-i=0,0
+  wheel "#visible-contain-i" 0,100 -> visible-contain-o=0,100 visible-contain-i=0,0
+  wheel "#contain-top-i" 0,-100 -> contain-top-o=0,50 contain-top-i=0,0
+  wheel "#contain-diagonal-i" 100,100 -> contain-diagonal-o=0,0 contain-diagonal-i=100,100
+  wheel "#diagonal-at-edge-i" 100,100 -> diagonal-at-edge-o=0,0 diagonal-at-edge-i=100,100
+  wheel "#diagonal-at-edge-i" 100,30 -> diagonal-at-edge-o=0,0 diagonal-at-edge-i=100,100
+  wheel "#diagonal-at-edge-i" 30,100 -> diagonal-at-edge-o=0,0 diagonal-at-edge-i=100,100
+  wheel "#diagonal-at-edge-auto-i" 100,100 -> diagonal-at-edge-auto-o=100,100 diagonal-at-edge-auto-i=100,100
+  wheel "#three-levels-d" 0,100 -> three-levels-o=0,0 three-levels-i=0,0 three-levels-d=0,140
+  wheel "#three-levels-d" 0,100 -> three-levels-o=0,0 three-levels-i=0,100 three-levels-d=0,140
+  wheel "#three-levels-d" 0,100 -> three-levels-o=0,0 three-levels-i=0,180 three-levels-d=0,140
+  wheel "#three-levels-d" 0,100 -> three-levels-o=0,0 three-levels-i=0,180 three-levels-d=0,140
+  wheel "#hidden-x-contain-i" 100,0 -> hidden-x-contain-o=0,0 hidden-x-contain-i=0,0
+  wheel "#hidden-x-contain-i" 0,100 -> hidden-x-contain-o=0,0 hidden-x-contain-i=0,100
+  wheel "#hidden-x-auto-i" 100,0 -> hidden-x-auto-o=100,0 hidden-x-auto-i=0,0
+  wheel "#inline-block-i" 100,0 -> inline-block-o=0,0 inline-block-i=100,90
+  wheel "#inline-block-i" 100,0 -> inline-block-o=0,0 inline-block-i=100,90
+  wheel "#inline-block-i" 0,100 -> inline-block-o=0,0 inline-block-i=100,100
+  wheel "#inline-block-i" 0,100 -> inline-block-o=0,100 inline-block-i=100,100

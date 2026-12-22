@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "unicorn/no-new-array": "off"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "*",
+    "!*/",
+    "!sdk/**/*.ts",
+    "!sdk/**/*.tsx",
+    "**/gen/**",
+    "**/dist/**",
+    "**/target/**",
+    "**/.wt/**",
+    "**/.worktrees/**"
+  ]
+}

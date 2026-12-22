@@ -1,0 +1,39 @@
+[error.render]
+en = "mermaid render failed: {reason}"
+fr = "échec du rendu mermaid : {reason}"
+
+[error.no_diagram]
+en = "source contains no mermaid diagram"
+fr = "la source ne contient aucun diagramme mermaid"
+
+[error.xml]
+en = "diagram SVG is not well-formed: {reason}"
+fr = "le SVG du diagramme est mal formé : {reason}"
+
+[error.view_box]
+en = "diagram SVG has no usable {attribute}"
+fr = "le SVG du diagramme ne contient pas de {attribute} exploitable"
+
+[error.svg]
+en = "diagram SVG rejected by {library}: {reason}"
+fr = "SVG du diagramme rejeté par {library} : {reason}"
+
+[example.unnamed_fixture]
+en = "fixture without a name"
+fr = "jeu de données de test sans nom"
+
+[example.rendered]
+en = "{path} ({width}x{height})"
+fr = "{path} ({width}x{height})"
+
+[example.render_error]
+en = "{name} ({theme}): {reason}"
+fr = "{name} ({theme}) : {reason}"
+
+[example.failed]
+en = "{count} diagram(s) failed"
+fr = "Échec du rendu pour {count} diagramme(s)"
+
+[error.dot]
+en = "Graphviz DOT parse failed: {reason}"
+fr = "échec de l’analyse Graphviz DOT : {reason}"

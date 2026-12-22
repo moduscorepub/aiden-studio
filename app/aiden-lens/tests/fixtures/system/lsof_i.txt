@@ -1,0 +1,15 @@
+COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ControlCe   705  alice    9u  IPv4 0xd0298416c6463252      0t0  TCP *:7000 (LISTEN)
+ControlCe   705  alice   10u  IPv6 0xfcda56a4cb283cbd      0t0  TCP *:7000 (LISTEN)
+ControlCe   705  alice   11u  IPv4 0x32a2b6700a94426f      0t0  TCP *:5000 (LISTEN)
+ControlCe   705  alice   12u  IPv6 0xe22b66e844cddbea      0t0  TCP *:5000 (LISTEN)
+rapportd    724  alice   11u  IPv4 0xa2b1ae2fba25c07e      0t0  TCP *:49152 (LISTEN)
+rapportd    724  alice   12u  IPv6 0x503fd53d01bf4904      0t0  TCP *:49152 (LISTEN)
+rapportd    724  alice   17u  IPv6 0xfa6d7683e4d69c7e      0t0  TCP *:60288 (LISTEN)
+rapportd    724  alice   19u  IPv6 0xcc11e48b3a335ef7      0t0  TCP *:60289 (LISTEN)
+rapportd    724  alice   29u  IPv4 0x40ee650c1d9fbc71      0t0  TCP 192.168.10.222:49532->192.168.10.173:49153 (ESTABLISHED)
+identitys   756  alice    7u  IPv4 0x504a954e8a0cb385      0t0  UDP *:*
+identitys   756  alice   18u  IPv4 0xd549139b423c94b4      0t0  UDP *:*
+identitys   756  alice   23u  IPv4 0x9644b36b7b6d169e      0t0  UDP *:*
+identitys   756  alice   33u  IPv6 0x69d50d60412a47fb      0t0  TCP [fe80:21::2ac1:a87e:a1ab:804b]:1024->[fe80:21::2d51:e95:49a1:b7dd]:1024 (ESTABLISHED)
+identitys   756  alice   34u  IPv6 0x3ffa7c11e89b48bf      0t0  TCP [fe80:21::2ac1:a87e:a1ab:804b]:1027->[fe80:21::2d51:e95:49a1:b7dd]:1025 (ESTABLISHED)

@@ -1,0 +1,40 @@
+{
+	"engine": "webkit",
+	"version": "26.6",
+	"platform": "darwin-arm64 27.2.0",
+	"dpr": 2,
+	"fontSha256": "519acde6c92a7aa8d1124bc8a210adac6eba9de1210005bcc42d835aaad1d372",
+	"emojiSha256": "65d6c5071b215cf256867bb3b60a520f9054d8bd64a757a9894daed8b6403150",
+	"fixtures": [
+		{
+			"file": "css.html",
+			"sha256": "c5456a2d0ff942daf4985b846fe7bffcc710ea2d1864f4965c59e5fb0e85cd95",
+			"width": 236,
+			"height": 180
+		},
+		{
+			"file": "filters.svg",
+			"sha256": "b5bb8c8f798b67bfe16382617b31b5f72ecc13a8f4174a7d992b925bb5f82a08",
+			"width": 236,
+			"height": 130
+		},
+		{
+			"file": "geometry-text.svg",
+			"sha256": "10c8ce366649025e4cb9e17aff6b147e2d6a518aa04fb82411551831bdf1abee",
+			"width": 236,
+			"height": 245
+		},
+		{
+			"file": "paint.svg",
+			"sha256": "ef873ed007c22cd74c3888c733dd395ee36a2a5e0c221212b8b9e6d6b61f4067",
+			"width": 236,
+			"height": 144
+		},
+		{
+			"file": "parity.svg",
+			"sha256": "1af8344529de56be401cf7e2d6380082282332bfc351835cce2c0a2dc14754c0",
+			"width": 96,
+			"height": 48
+		}
+	]
+}

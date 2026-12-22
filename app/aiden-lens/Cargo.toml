@@ -1,0 +1,29 @@
+[package]
+name = "aiden-lens"
+description = "Command lenses for Aiden: recognizers that read a shell command line, parse the command's output and build a native TSP view of it (tables, trees, diffs, diagnostics, meters)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+aiden-filetype.workspace = true
+jiff.workspace = true
+# The registry's switches, shared by every screen.
+parking_lot.workspace = true
+regex.workspace = true
+# Unused: the features build-time code enables, so it builds once ("One
+# build", workspace manifest).
+regex-automata.workspace = true
+serde_json.workspace = true
+# `path::file_url`: the links of paths.
+aiden-os.workspace = true
+aiden-term.workspace = true
+aiden-time.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[lints]
+workspace = true

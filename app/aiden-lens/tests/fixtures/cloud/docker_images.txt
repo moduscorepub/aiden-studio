@@ -1,0 +1,6 @@
+REPOSITORY                             TAG        IMAGE ID       CREATED         SIZE
+aiden-linux                          latest     14b4be483ddc   18 hours ago    2.8GB
+postgres                               16         4a8d2b6c9e10   3 weeks ago     438MB
+nginx                                  1.27       9f2c1e7a4b3d   4 weeks ago     192MB
+redis                                  7-alpine   c3e5f7a9b1d2   2 months ago    41.4MB
+<none>                                 <none>     0b1c2d3e4f50   3 months ago    7.8MB

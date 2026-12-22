@@ -1,0 +1,56 @@
+<meta name="width" content="560">
+<style>
+
+.sw { display: flex; flex-direction: column; gap: 10px; }
+.grp { display: flex; flex-direction: column; gap: 4px; }
+.gh { font: 500 10.5px/1.4 var(--sans); color: var(--t3); text-transform: uppercase; letter-spacing: 0.04em; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.grid.g8 { grid-template-columns: repeat(8, 1fr); }
+.cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.chip { height: 26px; border-radius: 6px; background: var(--c); box-shadow: inset 0 0 0 1px var(--l2); }
+.lbl { font: 400 10.5px/1.3 var(--mono); color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-tone] > .chip { background: var(--tc); }
+.c1 { --c: var(--sf-c-muted); }
+.c2 { --c: var(--sf-c-dim); }
+.c3 { --c: var(--sf-c-accent); }
+.c4 { --c: var(--sf-c-success); }
+.c5 { --c: var(--sf-c-warning); }
+.c6 { --c: var(--sf-c-error); }
+.c7 { --c: var(--sf-c-info); }
+.c8 { --c: var(--sf-c-link); }
+.c9 { --c: var(--sf-c-num); }
+.c10 { --c: var(--sf-c-path); }
+.c11 { --c: var(--sf-c-key); }
+.c12 { --c: var(--sf-c-ins); }
+.c13 { --c: var(--sf-c-del); }
+.c14 { --c: var(--sf-c-code); }
+</style>
+<div class="sw">
+<div class="grp"><div class="gh">Tones: --tc of each tone</div><div class="grid">
+<div class="cell" tone="neutral"><div class="chip"></div><div class="lbl">neutral</div></div>
+<div class="cell" tone="accent"><div class="chip"></div><div class="lbl">accent</div></div>
+<div class="cell" tone="info"><div class="chip"></div><div class="lbl">info</div></div>
+<div class="cell" tone="success"><div class="chip"></div><div class="lbl">success</div></div>
+<div class="cell" tone="warning"><div class="chip"></div><div class="lbl">warning</div></div>
+<div class="cell" tone="error"><div class="chip"></div><div class="lbl">error</div></div>
+<div class="cell" tone="pending"><div class="chip"></div><div class="lbl">pending</div></div>
+<div class="cell" tone="muted"><div class="chip"></div><div class="lbl">muted</div></div>
+<div class="cell" tone="user"><div class="chip"></div><div class="lbl">user</div></div>
+</div></div>
+<div class="grp"><div class="gh">Span token colors</div><div class="grid">
+<div class="cell c1"><div class="chip"></div><div class="lbl">--sf-c-muted</div></div>
+<div class="cell c2"><div class="chip"></div><div class="lbl">--sf-c-dim</div></div>
+<div class="cell c3"><div class="chip"></div><div class="lbl">--sf-c-accent</div></div>
+<div class="cell c4"><div class="chip"></div><div class="lbl">--sf-c-success</div></div>
+<div class="cell c5"><div class="chip"></div><div class="lbl">--sf-c-warning</div></div>
+<div class="cell c6"><div class="chip"></div><div class="lbl">--sf-c-error</div></div>
+<div class="cell c7"><div class="chip"></div><div class="lbl">--sf-c-info</div></div>
+<div class="cell c8"><div class="chip"></div><div class="lbl">--sf-c-link</div></div>
+<div class="cell c9"><div class="chip"></div><div class="lbl">--sf-c-num</div></div>
+<div class="cell c10"><div class="chip"></div><div class="lbl">--sf-c-path</div></div>
+<div class="cell c11"><div class="chip"></div><div class="lbl">--sf-c-key</div></div>
+<div class="cell c12"><div class="chip"></div><div class="lbl">--sf-c-ins</div></div>
+<div class="cell c13"><div class="chip"></div><div class="lbl">--sf-c-del</div></div>
+<div class="cell c14"><div class="chip"></div><div class="lbl">--sf-c-code</div></div>
+</div></div>
+</div>

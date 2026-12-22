@@ -1,0 +1,17 @@
+<meta name="width" content="460">
+<style>
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 8px; }
+.tile { display: flex; flex-direction: column; gap: 6px; color: var(--t3); }
+.slot { height: 56px; border: 1px dashed var(--t3); border-radius: 8px; perspective: 200px; }
+.slot div { height: 100%; border-radius: 8px; background: linear-gradient(135deg, var(--a1), var(--a2)); opacity: .9; }
+.rotate { transform: rotate(-12deg); }
+.skew { transform: skewX(-15deg); }
+.scale { transform: scale(.7) translateX(12px); }
+.flip { transform: rotateY(50deg); transform-origin: left center; }
+</style>
+<div class="tiles">
+<div class="tile"><div class="slot"><div class="rotate"></div></div>rotate</div>
+<div class="tile"><div class="slot"><div class="skew"></div></div>skewX</div>
+<div class="tile"><div class="slot"><div class="scale"></div></div>scale</div>
+<div class="tile"><div class="slot"><div class="flip"></div></div>rotateY</div>
+</div>

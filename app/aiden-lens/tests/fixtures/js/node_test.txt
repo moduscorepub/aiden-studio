@@ -1,0 +1,37 @@
+✔ adds (0.30675ms)
+✖ fails (0.35825ms)
+▶ group
+  ✔ inner ok (0.062125ms)
+  ﹣ skipped (0.032125ms) # SKIP
+✔ group (0.517917ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 41.025083
+
+✖ failing tests:
+
+test at t/n.test.mjs:4:1
+✖ fails (0.35825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///private/tmp/jsfx/t/n.test.mjs:4:30)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1366:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:946:18)
+      at Test.postRun (node:internal/test_runner/test:1506:19)
+      at Test.run (node:internal/test_runner/test:1431:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

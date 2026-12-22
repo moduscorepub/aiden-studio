@@ -1,0 +1,88 @@
+{
+	"about": "a chunk sequence waits for its tail however long the host clock runs: joining reads the bytes alone",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					]
+				]
+			}
+		},
+		{
+			"raw": "\u001b_tsp;f;c=b;m=1;{\"sf\":\"s1\",\"s\":2,\"ops\":[[\"add\",\"t1\",\"main\",null,\u001b\\",
+			"delivers": null
+		},
+		{
+			"tick": 999
+		},
+		{
+			"tick": 2000
+		},
+		{
+			"raw": "\u001b_tsp;f;c=b;{\"id\":\"t1\",\"k\":\"text\"}]]}\u001b\\",
+			"delivers": null
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "t1",
+							"k": "text"
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false,
+		"events": []
+	}
+}

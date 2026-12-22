@@ -1,0 +1,25 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<style>.room { height: 150px }</style>
+<sf-main>
+<sf-text text="Build finished in 4.2s."></sf-text>
+<div class="room"></div>
+</sf-main>
+<sf-dock>
+<sf-menubar id="dock.bar" open="file" active="open"
+	:menus='[
+		{"id":"file","label":"File","items":[{"id":"new","label":"New window","keys":["cmd","N"]},{"id":"open","label":"Open…","keys":["cmd","O"]},"-",{"id":"close","label":"Close","keys":["cmd","W"]}]},
+		{"id":"edit","label":"Edit","items":[{"id":"undo","label":"Undo","keys":["cmd","Z"]},{"id":"redo","label":"Redo","keys":["shift","cmd","Z"]}]},
+		{"id":"view","label":"View","items":[
+			{"id":"zoom-in","label":"Zoom in","keys":["cmd","+"]},
+			{"id":"zoom-out","label":"Zoom out","keys":["cmd","-"]},
+			{"id":"actual","label":"Actual size","keys":["cmd","0"]},
+			"-",
+			{"id":"sidebar","label":"Sidebar","checked":true,"keys":["cmd","\\"]},
+			{"id":"status","label":"Status bar","checked":true}
+		]},
+		{"id":"go","label":"Go","items":[{"id":"back","label":"Back","keys":["cmd","["]}]},
+		{"id":"help","label":"Help","items":[{"id":"docs","label":"Documentation"}]}
+	]'
+></sf-menubar>
+</sf-dock>

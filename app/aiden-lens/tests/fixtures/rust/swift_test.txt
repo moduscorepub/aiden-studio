@@ -1,0 +1,41 @@
+Building for debugging...
+[Planning deferred tasks]
+[1 / 21]
+[4 / 30]
+[5 / 30]
+[8 / 30]
+/private/tmp/lensswift/Sources/LensSwift/LensSwift.swift:2:9: warning: initialization of immutable value 'unused' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+1 | public func add(_ a: Int, _ b: Int) -> Int {
+2 |     let unused = 1
+  |         `- warning: initialization of immutable value 'unused' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+3 |     return a + b
+4 | }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/private/tmp/lensswift/Package.swift: LensSwift: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[18 / 29] LensSwiftTests-product
+[29 / 55]
+[33 / 55]
+[36 / 55]
+[39 / 55]
+[41 / 55]
+[49 / 55] LensSwiftTests-product
+/private/tmp/lensswift/Package.swift: LensSwiftTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/private/tmp/lensswift/Package.swift: LensSwiftTests-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/private/tmp/lensswift/Package.swift: LensSwiftTests-product: ld: warning: building for macOS-12.0, but linking with dylib '@rpath/Testing.framework/Versions/A/Testing' which was built for newer version 14.0
+[51 / 55] LensSwiftTests-product
+Build complete! (13,28 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test adds() started.
+◇ Test broken() started.
+➜ Test skipped() skipped: "not today"
+✔ Test adds() passed after 0.001 seconds.
+✘ Test broken() recorded an issue at LensSwiftTests.swift:9:5: Expectation failed: add(1, 1) == 3
+↳ add(1, 1) == 3 → false
+↳   add(1, 1) → 2
+✘ Test broken() failed after 0.001 seconds with 1 issue.
+✘ Test run with 3 tests in 0 suites failed after 0.001 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - LensSwiftTests (Swift Testing)

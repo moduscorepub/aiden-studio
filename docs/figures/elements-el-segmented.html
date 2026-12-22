@@ -1,0 +1,41 @@
+<meta name="width" content="320">
+<meta name="role" content="plugin.files.browse">
+<style global>
+[data-surface='plugin.files.browse'] .segs {
+	display: inline-flex;
+	align-self: flex-start;
+	padding: 2px;
+	gap: 2px;
+	border-radius: 7px;
+	background: var(--l2);
+}
+
+[data-surface='plugin.files.browse'] .seg {
+	gap: 0;
+}
+
+[data-surface='plugin.files.browse'] .seg [role='radio'] {
+	display: none;
+}
+
+[data-surface='plugin.files.browse'] .seg span {
+	padding: 2px 10px;
+	border-radius: 5px;
+	color: var(--t3);
+}
+
+[data-surface='plugin.files.browse'] .seg span:hover {
+	color: var(--t1);
+}
+
+[data-surface='plugin.files.browse'] .seg :checked + span {
+	background: var(--bg-4);
+	color: var(--t1);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+</style>
+<div class="segs" aria="view" :attrs='{"role":"radiogroup"}'>
+<label class="seg"><input type="radio" name="view" value="list"><span>List</span></label>
+<label class="seg"><input type="radio" name="view" value="grid" checked><span>Grid</span></label>
+<label class="seg"><input type="radio" name="view" value="tree"><span>Tree</span></label>
+</div>

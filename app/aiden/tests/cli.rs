@@ -1,0 +1,1171 @@
+//! The scripting commands end to end: `aiden ls`, `aiden inspect`, `aiden
+//! split`, `aiden move`, `aiden run`, `aiden wait`, `aiden capture`, `aiden
+//! events` and `aiden open` against a real `aiden daemon` on a temporary
+//! socket, with a stand-in window that publishes a structure and adopts the
+//! ones the commands publish (edits made at once all landing), and with a
+//! real window session that must show what the commands add and keep it
+//! when it publishes again; `aiden agents` against stand-in windows that
+//! answer the control lines relayed to them; `aiden park` and `aiden unpark`
+//! with a stand-in window answering the lines they relay; and `aiden plugin`
+//! on a temporary plugins directory with no daemon.
+#![cfg(unix)]
+
+use std::{
+	io::{BufRead as _, BufReader},
+	path::{Path, PathBuf},
+	process::{Child, Command, Output, Stdio},
+	thread,
+	time::{Duration, Instant},
+};
+
+use flume::Receiver;
+use serde_json::{Value, json};
+use aiden_term::Config;
+use aiden::{
+	daemon::{
+		client::{Client, Update, Welcome},
+		script::{Launch, Script},
+		wire::{ClientKind, Spawn},
+	},
+	layout::Axis,
+	session::{Session, Tab},
+	settings::Settings,
+};
+
+#[cfg(target_os = "macos")]
+use crate::daemon::descriptors_above_stdio;
+use crate::{checkout, daemon::clear_socket};
+
+/// A daemon on its own socket. Dropped, it is killed, and every other
+/// daemon on its socket is ended with it ([`clear_socket`]).
+struct Daemon {
+	/// The process.
+	child:  Child,
+	/// Its socket.
+	socket: PathBuf,
+}
+
+impl Drop for Daemon {
+	fn drop(&mut self) {
+		let _ = self.child.kill();
+		let _ = self.child.wait();
+		clear_socket(&self.socket);
+	}
+}
+
+/// The state file of the daemon on `socket`.
+fn state_of(socket: &Path) -> PathBuf {
+	socket.with_added_extension("state")
+}
+
+/// Starts `aiden daemon` on a fresh socket; blocks run `/bin/sh` as their
+/// login shell there.
+fn daemon(name: &str) -> Daemon {
+	let socket = std::env::temp_dir().join(format!("aiden-cli-{name}-{}.sock", std::process::id()));
+	let _ = std::fs::remove_file(&socket);
+	let _ = std::fs::remove_file(state_of(&socket));
+	let child = Command::new(checkout::aiden())
+		.args(["daemon", "--socket"])
+		.arg(&socket)
+		.env("SHELL", "/bin/sh")
+		.spawn()
+		.expect("the daemon starts");
+	Daemon { child, socket }
+}
+
+/// Connects a window, waiting for the daemon to listen.
+fn connect(socket: &Path) -> (Client, Welcome) {
+	let deadline = Instant::now() + Duration::from_secs(10);
+	loop {
+		match Client::connect_to(socket) {
+			Ok(attached) => return attached,
+			Err(error) if Instant::now() >= deadline => {
+				panic!("no daemon on {}: {error}", socket.display())
+			},
+			Err(_) => thread::sleep(Duration::from_millis(20)),
+		}
+	}
+}
+
+/// `aiden ARGS…` against the daemon on `socket`, not started.
+fn command(socket: &Path, args: &[&str]) -> Command {
+	let mut command = Command::new(checkout::aiden());
+	command
+		.args(args)
+		.env("AIDEN_DAEMON_SOCKET", socket)
+		.env_remove("AIDEN_PANE_SOCKET")
+		.env_remove("AIDEN_WINDOW_SOCKET")
+		.env_remove("AIDEN_WINDOW_KEY");
+	command
+}
+
+/// `aiden ARGS…` against the daemon on `socket`.
+fn aiden(socket: &Path, args: &[&str]) -> Output {
+	command(socket, args).output().expect("aiden runs")
+}
+
+/// What `aiden ARGS…` printed, asserting it succeeded.
+fn ok(socket: &Path, args: &[&str]) -> String {
+	let output = aiden(socket, args);
+	assert!(
+		output.status.success(),
+		"aiden {args:?} failed ({}): {}",
+		output.status,
+		String::from_utf8_lossy(&output.stderr)
+	);
+	String::from_utf8(output.stdout).expect("UTF-8 output")
+}
+
+/// What `aiden ARGS… --json` printed, parsed.
+fn json_of(socket: &Path, args: &[&str]) -> Value {
+	let text = ok(socket, args);
+	serde_json::from_str(&text)
+		.unwrap_or_else(|e| panic!("aiden {args:?} printed no JSON ({e}): {text}"))
+}
+
+/// The next structure the window gets from the daemon.
+fn next_layout(window: &Client) -> Value {
+	let deadline = Instant::now() + Duration::from_secs(10);
+	loop {
+		let layout = window.updates().into_iter().find_map(|u| match u {
+			Update::Layout { json, .. } => Some(json),
+			_ => None,
+		});
+		if let Some(json) = layout {
+			return serde_json::from_str(&json).expect("the structure is JSON");
+		}
+		assert!(Instant::now() < deadline, "the window got no structure");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// Asks `probe` until it has an answer.
+fn eventually<T>(what: &str, mut probe: impl FnMut() -> Option<T>) -> T {
+	let deadline = Instant::now() + Duration::from_secs(10);
+	loop {
+		if let Some(found) = probe() {
+			return found;
+		}
+		assert!(Instant::now() < deadline, "waited for {what}");
+		thread::sleep(Duration::from_millis(50));
+	}
+}
+
+/// `aiden events` running, its lines parsed as they come; killed when
+/// dropped.
+struct Feed {
+	/// The process.
+	child: Child,
+	/// Its events.
+	lines: Receiver<Value>,
+}
+
+impl Feed {
+	/// Starts `aiden events ARGS…` against the daemon on `socket`.
+	fn start(socket: &Path, args: &[&str]) -> Self {
+		let mut child = Command::new(checkout::aiden())
+			.arg("events")
+			.args(args)
+			.env("AIDEN_DAEMON_SOCKET", socket)
+			.env_remove("AIDEN_PANE_SOCKET")
+			.env_remove("AIDEN_WINDOW_SOCKET")
+			.env_remove("AIDEN_WINDOW_KEY")
+			.stdout(Stdio::piped())
+			.spawn()
+			.expect("aiden events runs");
+		let stdout = child.stdout.take().expect("its output");
+		let (tx, lines) = flume::unbounded();
+		aiden_thread::Builder::new("cli-events", aiden_thread::Qos::User)
+			.spawn(move || {
+				for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+					let event = serde_json::from_str(&line).expect("each line is a JSON event");
+					if tx.send(event).is_err() {
+						return;
+					}
+				}
+			})
+			.expect("spawn");
+		Self { child, lines }
+	}
+
+	/// Events until one satisfies `done`, which is returned.
+	fn until(&self, what: &str, done: impl Fn(&Value) -> bool) -> Value {
+		let deadline = Instant::now() + Duration::from_secs(10);
+		loop {
+			let left = deadline.saturating_duration_since(Instant::now());
+			let event = self
+				.lines
+				.recv_timeout(left)
+				.unwrap_or_else(|error| panic!("no event for {what}: {error}"));
+			if done(&event) {
+				return event;
+			}
+		}
+	}
+}
+
+impl Drop for Feed {
+	fn drop(&mut self) {
+		let _ = self.child.kill();
+		let _ = self.child.wait();
+	}
+}
+
+#[test]
+fn commands_edit_the_structure_every_window_follows_and_drive_blocks() {
+	let d = daemon("drive");
+	let (window, welcome) = connect(&d.socket);
+	let (session, tab, shell) = (welcome.ids, welcome.ids + 1, welcome.ids + 2);
+	let tmp = std::env::temp_dir().to_string_lossy().into_owned();
+	window.start(Spawn {
+		pane:      shell,
+		cwd:       tmp.clone(),
+		program:   String::from("/bin/sh"),
+		args:      vec![String::from("-i")],
+		cols:      80,
+		rows:      24,
+		theme:     None,
+		keep_open: false,
+		prompt:    None,
+		plugin:    None,
+		limits:    None,
+		reopens:   None,
+	});
+	window.publish(
+		json!({
+			"spaces": [{ "id": session, "name": "work" }],
+			"space": session,
+			"tabs": [{
+				"id": tab, "space": session, "name": null, "root": { "Leaf": shell },
+				"focus": shell, "zoomed": false,
+			}],
+			"active": tab,
+			"panes": [{ "id": shell, "cwd": tmp, "command": null }],
+			"recent": [],
+		})
+		.to_string(),
+	);
+	// An answer on the same connection: the structure is in.
+	window.inspect().expect("the daemon answers");
+
+	let ls = json_of(&d.socket, &["ls", "--json"]);
+	let work = &ls["sessions"][0];
+	assert_eq!((&work["name"], &work["shown"]), (&json!("work"), &json!(true)), "{ls:#}");
+	let block = &work["tabs"][0]["blocks"][0];
+	assert_eq!(block["id"], shell);
+	assert_eq!(block["program"], "/bin/sh");
+	assert_eq!(block["focused"], true);
+	assert!(ok(&d.socket, &["ls"]).contains("work (shown)"));
+
+	let inspect = json_of(&d.socket, &["inspect", "--json"]);
+	let clients = inspect["clients"].as_array().expect("clients");
+	assert!(clients.iter().any(|c| c["kind"] == "window"), "{inspect:#}");
+	// Each client says its window key beside its conn: the first window's
+	// is empty, and `--window` takes it as inspect spells it.
+	assert!(
+		clients
+			.iter()
+			.any(|c| c["kind"] == "window" && c["window"] == ""),
+		"{inspect:#}"
+	);
+	assert!(ok(&d.socket, &["inspect"]).contains("window \"\""));
+	assert!(ok(&d.socket, &["ls", "--window", ""]).contains("work (shown)"));
+	let missing = aiden(&d.socket, &["ls", "--window", "7"]);
+	assert!(!missing.status.success());
+	let why = String::from_utf8_lossy(&missing.stderr);
+	assert!(why.contains("no window has key 7; window keys: \"\" (the first)"), "{why}");
+	assert!(
+		inspect["panes"]
+			.as_array()
+			.expect("panes")
+			.iter()
+			.any(|p| p["pane"] == shell)
+	);
+
+	// Events flow once the feed is subscribed: another client connecting
+	// shows it.
+	let feed = Feed::start(&d.socket, &["--filter", "client_connected,pane_spawned,layout_changed"]);
+	eventually("the feed to hear a client", || {
+		ok(&d.socket, &["ls"]);
+		feed.lines.recv_timeout(Duration::from_millis(200)).ok()
+	});
+
+	// A split starts its block and every window gets it live.
+	let created = json_of(&d.socket, &[
+		"split",
+		&shell.to_string(),
+		"right",
+		"--keep-open",
+		"--json",
+		"--",
+		"sh",
+		"-c",
+		"echo hello-$((6*7)); exit 3",
+	]);
+	assert_eq!((&created["session"], &created["tab"]), (&json!(session), &json!(tab)));
+	let new = created["block"].as_u64().expect("the new block");
+	let layout = next_layout(&window);
+	let split = &layout["tabs"][0]["root"]["Split"];
+	assert_eq!(
+		(&split["axis"], &split["a"], &split["b"]),
+		(&json!("Row"), &json!({ "Leaf": shell }), &json!({ "Leaf": new }))
+	);
+	assert_eq!(layout["tabs"][0]["focus"], shell, "the focus stays");
+	let saved = layout["panes"]
+		.as_array()
+		.expect("panes")
+		.iter()
+		.find(|p| p["id"] == new);
+	assert_eq!(saved.map(|p| &p["command"]), Some(&json!("sh -c 'echo hello-$((6*7)); exit 3'")));
+	assert!(
+		window.take_terminal(new, Config::default()).is_some(),
+		"the window has the block's screen before the structure naming it"
+	);
+	feed.until("the spawn", |e| e["event"] == "pane_spawned" && e["pane"] == new);
+	feed.until("the structure change", |e| e["event"] == "layout_changed");
+
+	// The block's program exits with 3; kept open, its screen stays.
+	let waited = aiden(&d.socket, &["wait", &new.to_string(), "--timeout", "20"]);
+	assert_eq!(waited.status.code(), Some(3), "{}", String::from_utf8_lossy(&waited.stderr));
+	assert!(ok(&d.socket, &["capture", &new.to_string()]).contains("hello-42"));
+
+	// `shell` is the block whose shell is at its prompt.
+	ok(&d.socket, &["move", "shell", "right-of", &new.to_string()]);
+	let layout = next_layout(&window);
+	let split = &layout["tabs"][0]["root"]["Split"];
+	assert_eq!((&split["a"], &split["b"]), (&json!({ "Leaf": new }), &json!({ "Leaf": shell })));
+	let ls = json_of(&d.socket, &["ls", "--json"]);
+	let ids: Vec<&Value> = ls["sessions"][0]["tabs"][0]["blocks"]
+		.as_array()
+		.expect("blocks")
+		.iter()
+		.map(|b| &b["id"])
+		.collect();
+	assert_eq!(ids, [&json!(new), &json!(shell)]);
+
+	// A command typed into the shell runs there.
+	ok(&d.socket, &["run", &shell.to_string(), "echo ran-$((6*7))"]);
+	eventually("the command's output", || {
+		ok(&d.socket, &["capture", &shell.to_string()])
+			.contains("ran-42")
+			.then_some(())
+	});
+
+	// A block moves to window 2, which shows it in a new tab of a session
+	// made for it; the first window's sessions hold it no more.
+	let (_second, _) =
+		Client::connect_as(&d.socket, ClientKind::Window, "2").expect("a second window connects");
+	let moved = json_of(&d.socket, &["move", &new.to_string(), "window", "2", "--json"]);
+	assert_eq!(moved["block"], new, "{moved:#}");
+	let blocks_of = |ls: &Value| -> Vec<Value> {
+		ls["sessions"]
+			.as_array()
+			.expect("sessions")
+			.iter()
+			.flat_map(|s| s["tabs"].as_array().expect("tabs").clone())
+			.flat_map(|t| t["blocks"].as_array().expect("blocks").clone())
+			.map(|b| b["id"].clone())
+			.collect()
+	};
+	let there = json_of(&d.socket, &["ls", "--window", "2", "--json"]);
+	assert_eq!(blocks_of(&there), [json!(new)], "{there:#}");
+	let here = json_of(&d.socket, &["ls", "--json"]);
+	assert_eq!(blocks_of(&here), [json!(shell)], "{here:#}");
+}
+
+/// A script connected to the daemon on `socket` for the first window,
+/// having loaded what runs there.
+fn script(socket: &Path) -> Script {
+	Script::connect_in(socket, "").expect("the script connects")
+}
+
+/// The blocks `aiden ls` lists in tabs, in id order, and those it lists in
+/// none (`detached`).
+fn placed(socket: &Path) -> (Vec<u64>, Vec<u64>) {
+	let ls = json_of(socket, &["ls", "--json"]);
+	let ids = |blocks: &Value| -> Vec<u64> {
+		blocks
+			.as_array()
+			.into_iter()
+			.flatten()
+			.filter_map(|b| b["id"].as_u64())
+			.collect()
+	};
+	let mut tabbed: Vec<u64> = ls["sessions"]
+		.as_array()
+		.into_iter()
+		.flatten()
+		.flat_map(|s| s["tabs"].as_array().into_iter().flatten())
+		.flat_map(|t| ids(&t["blocks"]))
+		.collect();
+	tabbed.sort_unstable();
+	(tabbed, ids(&ls["detached"]))
+}
+
+#[test]
+fn structure_edits_made_at_once_all_land() {
+	let d = daemon("swap");
+	let (window, welcome) = connect(&d.socket);
+	let (session, tab, shell) = (welcome.ids, welcome.ids + 1, welcome.ids + 2);
+	let tmp = std::env::temp_dir().to_string_lossy().into_owned();
+	window.start(Spawn {
+		pane:      shell,
+		cwd:       tmp.clone(),
+		program:   String::from("/bin/sh"),
+		args:      vec![String::from("-i")],
+		cols:      80,
+		rows:      24,
+		theme:     None,
+		keep_open: false,
+		prompt:    None,
+		plugin:    None,
+		limits:    None,
+		reopens:   None,
+	});
+	window.publish(
+		json!({
+			"spaces": [{ "id": session, "name": "work" }],
+			"space": session,
+			"tabs": [{
+				"id": tab, "space": session, "name": null, "root": { "Leaf": shell },
+				"focus": shell, "zoomed": false,
+			}],
+			"active": tab,
+			"panes": [{ "id": shell, "cwd": tmp, "command": null }],
+			"recent": [],
+		})
+		.to_string(),
+	);
+	window.inspect().expect("the daemon answers");
+	let launch = Launch { command: Some(String::from("sleep 60")), ..Launch::default() };
+
+	// Two scripts load the same structure, then each opens a tab: the
+	// second edited a structure the first replaced, so its tab goes in over
+	// the first's instead of in place of it.
+	let (mut a, mut b) = (script(&d.socket), script(&d.socket));
+	let one = a.new_tab(session, &launch).expect("a tab");
+	let two = b.new_tab(session, &launch).expect("another tab");
+	// So do splits of blocks in different tabs.
+	let (mut a, mut b) = (script(&d.socket), script(&d.socket));
+	let right = a.split(one.block, Axis::Row, &launch).expect("a split");
+	let down = b
+		.split(two.block, Axis::Column, &launch)
+		.expect("another split");
+	let mut want = vec![shell, one.block, two.block, right.block, down.block];
+	want.sort_unstable();
+	assert_eq!(placed(&d.socket), (want.clone(), Vec::new()));
+
+	// A split of a block another script closed meanwhile fails, and the
+	// block started for it does not run on in no tab.
+	let (mut a, mut b) = (script(&d.socket), script(&d.socket));
+	b.close(down.block).expect("the close");
+	let error = a
+		.split(down.block, Axis::Row, &launch)
+		.expect_err("the block is gone");
+	assert!(
+		error
+			.to_string()
+			.contains(&format!("block {} is in no tab", down.block)),
+		"{error}"
+	);
+	want.retain(|&id| id != down.block);
+	assert_eq!(placed(&d.socket), (want.clone(), Vec::new()));
+	let inspect = json_of(&d.socket, &["inspect", "--json"]);
+	let mut running: Vec<u64> = inspect["panes"]
+		.as_array()
+		.expect("panes")
+		.iter()
+		.filter_map(|p| p["pane"].as_u64())
+		.collect();
+	running.sort_unstable();
+	assert_eq!(running, want, "{inspect:#}");
+
+	// Commands run at once, as separate processes: every tab and split
+	// they report lands, round after round.
+	let (one, two) = (one.block.to_string(), two.block.to_string());
+	let new_tab = ["new", "tab", "--json", "--", "sleep", "60"];
+	let split_right = ["split", one.as_str(), "right", "--json", "--", "sleep", "60"];
+	let split_down = ["split", two.as_str(), "down", "--json", "--", "sleep", "60"];
+	let commands: [&[&str]; 6] = [&new_tab, &new_tab, &new_tab, &new_tab, &split_right, &split_down];
+	for round in 0..3 {
+		let children: Vec<Child> = commands
+			.iter()
+			.map(|args| {
+				command(&d.socket, args)
+					.stdout(Stdio::piped())
+					.stderr(Stdio::piped())
+					.spawn()
+					.expect("aiden runs")
+			})
+			.collect();
+		for (child, args) in children.into_iter().zip(&commands) {
+			let output = child.wait_with_output().expect("aiden ends");
+			assert!(
+				output.status.success(),
+				"round {round}: aiden {args:?} failed ({}): {}",
+				output.status,
+				String::from_utf8_lossy(&output.stderr)
+			);
+			let created: Value = serde_json::from_slice(&output.stdout).expect("JSON");
+			want.push(created["block"].as_u64().expect("the block made"));
+		}
+		want.sort_unstable();
+		assert_eq!(placed(&d.socket), (want.clone(), Vec::new()), "round {round}");
+	}
+}
+
+/// Waits until `window` hears that Aiden restarts.
+fn hears_relaunch(window: &Client) {
+	eventually("the window hears the restart", || {
+		window
+			.updates()
+			.into_iter()
+			.any(|u| matches!(u, Update::Relaunch))
+			.then_some(())
+	});
+}
+
+/// `aiden restart --json` against the daemon on `socket` while `window`
+/// (this process: one that stays would be ended) leaves when it hears the
+/// restart, as a window starting Aiden again does; what it printed.
+fn restart_leaving(socket: &Path, window: Client) -> Value {
+	window.offer_relaunch();
+	// Complete the offer on this connection before the CLI asks on another.
+	window
+		.inspect()
+		.expect("the daemon knows the window relaunches");
+	let restart = command(socket, &["restart", "--json"])
+		.stdout(Stdio::piped())
+		.spawn()
+		.expect("aiden runs");
+	hears_relaunch(&window);
+	window.detach();
+	let output = restart.wait_with_output().expect("aiden restart ends");
+	assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+	serde_json::from_slice(&output.stdout).expect("JSON")
+}
+
+#[test]
+fn restart_tells_the_windows_and_hands_the_daemon_a_build_installed_over_its_own() {
+	let dir = tempfile::tempdir().expect("temp dir");
+	let installed = dir.path().join("aiden");
+	std::fs::copy(checkout::aiden(), &installed).expect("installs");
+	let socket = dir.path().join("daemon.sock");
+	let child = Command::new(&installed)
+		.args(["daemon", "--socket"])
+		.arg(&socket)
+		.env("SHELL", "/bin/sh")
+		.spawn()
+		.expect("the daemon starts");
+	let mut d = Daemon { child, socket };
+	let (window, _) = connect(&d.socket);
+	let echo = r#"while IFS= read -r line; do echo "reply: $line"; done"#;
+	let block = ok(&d.socket, &["new", "session", "work", "--", "/bin/sh", "-c", echo]);
+	let block = block.trim();
+	let program = || json_of(&d.socket, &["process", block, "--json"])["child"]["pid"].as_u64();
+	let exchange = |word: &str| {
+		ok(&d.socket, &["run", block, word]);
+		let reply = format!("reply: {word}");
+		eventually("the program to answer on its PTY", || {
+			let screen = ok(&d.socket, &["capture", block]);
+			screen.contains(&reply).then_some(screen)
+		})
+	};
+	exchange("before");
+	let running = program().expect("the running program's pid");
+
+	// Nothing installed since: the window restarts, the daemon keeps its build.
+	let kept = restart_leaving(&d.socket, window);
+	assert_eq!(kept["windows"], 1, "{kept}");
+	assert_eq!(kept["relaunched"], 1, "{kept}");
+	assert_eq!(kept["failed"], 0, "{kept}");
+	assert!(kept["kept"].is_string(), "{kept}");
+
+	// Another build renamed into place, as an update or a reinstall does: the
+	// daemon waits for the window to leave, then hands its state to that build.
+	let (window, welcome) = connect(&d.socket);
+	let layout = welcome.layout.expect("the window sees the work session");
+	let staged = dir.path().join("aiden.new");
+	std::fs::copy(checkout::aiden(), &staged).expect("stages");
+	std::fs::rename(&staged, &installed).expect("installs over it");
+	let restarted = restart_leaving(&d.socket, window);
+	assert_eq!(restarted["relaunched"], 1, "{restarted}");
+	assert_eq!(restarted["failed"], 0, "{restarted}");
+	assert_eq!(restarted["kept"], Value::Null, "{restarted}");
+	// `aiden restart` has reconnected to the installed image. macOS starts
+	// a successor for its code identity, the original daemon holding
+	// nothing but reaping the program it started; other Unix daemons exec
+	// in place.
+	#[cfg(target_os = "macos")]
+	{
+		let old = d.child.id();
+		eventually("the original daemon to let go of everything", || {
+			descriptors_above_stdio(old).is_empty().then_some(())
+		});
+		assert!(d.child.try_wait().expect("waits").is_none(), "it reaps its program");
+	}
+	#[cfg(not(target_os = "macos"))]
+	assert!(d.child.try_wait().expect("waits").is_none(), "the same process runs on");
+
+	let (window, welcome) = connect(&d.socket);
+	assert_eq!(welcome.layout.as_ref(), Some(&layout), "the window gets its session back");
+	window.detach();
+	assert_eq!(program(), Some(running), "the program kept running");
+	assert!(exchange("after").contains("reply: before"), "the PTY kept its previous output");
+
+	// The new image runs what is installed: nothing to become again.
+	let again = json_of(&d.socket, &["restart", "--json"]);
+	assert_eq!(again["windows"], 0, "{again}");
+	assert_eq!(again["kept"], kept["kept"], "the installed executable is unchanged: {again}");
+}
+
+/// One frame of a window: apply what its daemon sent, then publish its
+/// structure (`Aiden::poll`, then `Aiden::render`); the blocks its tab shows.
+fn frame(session: &mut Session) -> Vec<u64> {
+	let _ = session.poll();
+	session.publish();
+	session.tab().map_or_default(Tab::visible)
+}
+
+/// Frames `session` until its tab shows `blocks`.
+fn frames_until(session: &mut Session, blocks: &[u64]) {
+	let deadline = Instant::now() + Duration::from_secs(10);
+	loop {
+		let shown = frame(session);
+		if shown == blocks {
+			return;
+		}
+		assert!(Instant::now() < deadline, "the window shows {shown:?}, not {blocks:?}");
+		thread::sleep(Duration::from_millis(20));
+	}
+}
+
+/// The ids of the blocks `aiden ls` lists in the first tab.
+fn listed(socket: &Path) -> Vec<u64> {
+	json_of(socket, &["ls", "--json"])["sessions"][0]["tabs"][0]["blocks"]
+		.as_array()
+		.map_or_default(|blocks| blocks.iter().filter_map(|b| b["id"].as_u64()).collect())
+}
+
+#[test]
+fn a_window_edit_and_a_command_made_at_once_both_land() {
+	let d = daemon("window-race");
+	let (mut session, shell) = window(&d.socket);
+	let mut script = script(&d.socket);
+	let work = script.shown_session().expect("the window's session");
+	// The window splits its block, and before it publishes that, a command
+	// opens a tab.
+	session.split(Axis::Row);
+	let split = session
+		.tab()
+		.map_or_default(Tab::visible)
+		.into_iter()
+		.find(|&id| id != shell)
+		.expect("the split's block");
+	let launch = Launch { command: Some(String::from("sleep 60")), ..Launch::default() };
+	let tab = script.new_tab(work, &launch).expect("the command's tab");
+	// The window's structure, made before it heard of that tab, does not go
+	// in over it: the window takes the tab, makes its split again over it
+	// and publishes both.
+	session.publish();
+	let mut want = vec![shell, split, tab.block];
+	want.sort_unstable();
+	let deadline = Instant::now() + Duration::from_secs(10);
+	loop {
+		frame(&mut session);
+		let (tabbed, detached) = placed(&d.socket);
+		if tabbed == want && detached.is_empty() {
+			break;
+		}
+		assert!(Instant::now() < deadline, "the daemon holds {tabbed:?}, and {detached:?} in no tab");
+		thread::sleep(Duration::from_millis(20));
+	}
+	// The window shows both as well.
+	assert_eq!(session.tabs.len(), 2);
+	assert!(session.pane(split).is_some() && session.pane(tab.block).is_some());
+	let shown: Vec<u64> = session.tabs.iter().flat_map(|t| t.root.leaves()).collect();
+	assert!(shown.contains(&split) && shown.contains(&tab.block), "{shown:?}");
+}
+
+/// A window session attached to the daemon on `socket`, showing its first
+/// block (returned).
+fn window(socket: &Path) -> (Session, u64) {
+	let (client, welcome) = connect(socket);
+	let settings = Settings { shell: String::from("/bin/sh"), ..Settings::default() };
+	let mut session = Session::new(settings, std::env::temp_dir(), true);
+	session.attach(client, welcome);
+	session.set_wake(aiden_thread::Wake::Noop);
+	let shell = session.focus_id().expect("the window's first block");
+	frames_until(&mut session, &[shell]);
+	eventually("the window's structure in the daemon", || (listed(socket) == [shell]).then_some(()));
+	(session, shell)
+}
+
+/// `aiden ARGS…` against the daemon on `socket` while stand-in window
+/// `window` answers the control line it relays with `answer`: the line,
+/// and what the command did.
+fn relayed(socket: &Path, window: &Client, args: &[&str], answer: &str) -> (String, Output) {
+	let child = command(socket, args)
+		.stdout(Stdio::piped())
+		.stderr(Stdio::piped())
+		.spawn()
+		.expect("aiden runs");
+	let (call, line) = eventually("the relayed control line", || {
+		window.updates().into_iter().find_map(|u| match u {
+			Update::ControlCall { call, line, .. } => Some((call, line)),
+			_ => None,
+		})
+	});
+	window.answer_control(call, answer.to_owned());
+	(line, child.wait_with_output().expect("aiden ends"))
+}
+
+#[test]
+fn park_and_unpark_ask_the_window_showing_the_sessions() {
+	let d = daemon("park");
+	let (window, welcome) = connect(&d.socket);
+	let ids = welcome.ids;
+	let (work, other, tab, shell, parked) = (ids, ids + 1, ids + 2, ids + 3, ids + 4);
+	let tmp = std::env::temp_dir().to_string_lossy().into_owned();
+	// The parked block runs a program: the daemon lists it as a pane too.
+	window.start(Spawn {
+		pane:      parked,
+		cwd:       tmp.clone(),
+		program:   String::from("/bin/sh"),
+		args:      vec![String::from("-c"), String::from("sleep 600")],
+		cols:      80,
+		rows:      24,
+		theme:     None,
+		keep_open: false,
+		prompt:    None,
+		plugin:    None,
+		limits:    None,
+		reopens:   None,
+	});
+	window.publish(
+		json!({
+			"spaces": [
+				{ "id": work, "name": "work", "park": { "quiet": [parked] } },
+				{ "id": other, "name": "other" },
+			],
+			"space": work,
+			"tabs": [{
+				"id": tab, "space": work, "name": null, "root": { "Leaf": shell },
+				"focus": shell, "zoomed": false,
+			}],
+			"active": tab,
+			"panes": [
+				{ "id": shell, "cwd": tmp, "command": null },
+				{ "id": parked, "cwd": tmp, "command": null },
+			],
+			"recent": [],
+		})
+		.to_string(),
+	);
+	window.take_controls();
+	// An answer on the same connection: the structure and the offer are in.
+	window.inspect().expect("the daemon answers");
+	let (shell_id, parked_id) = (shell.to_string(), parked.to_string());
+
+	let (line, done) =
+		relayed(&d.socket, &window, &["park", &format!("work/{shell}"), "--json"], r#"{"ok":true}"#);
+	assert_eq!(line, format!("park block {shell}"));
+	assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+	let printed: Value = serde_json::from_slice(&done.stdout).expect("JSON");
+	assert_eq!(printed, json!({ "block": shell }));
+
+	// A parked block is found by id and as session/block, the session it
+	// is parked in; it comes back there unless another is named.
+	let (line, done) = relayed(&d.socket, &window, &["unpark", &parked_id], r#"{"ok":true}"#);
+	assert_eq!(line, format!("park unpark {parked}"));
+	assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+	let (line, done) = relayed(
+		&d.socket,
+		&window,
+		&["unpark", &format!("work/{parked}"), "other", "--no-focus"],
+		r#"{"ok":true}"#,
+	);
+	assert_eq!(line, format!("park unpark {parked} in {other} quiet"));
+	assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+	// Named by its program, once, though it is both parked and running.
+	let (line, done) = relayed(&d.socket, &window, &["unpark", "sh"], r#"{"ok":true}"#);
+	assert_eq!(line, format!("park unpark {parked}"));
+	assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+	// Neither is relayed: no window answers, so each ends only by failing.
+	let missing = aiden(&d.socket, &["unpark", &format!("other/{parked}")]);
+	assert_eq!(missing.status.code(), Some(1), "parked in work, not other");
+	let missing = aiden(&d.socket, &["unpark", &parked_id, "elsewhere"]);
+	assert_eq!(missing.status.code(), Some(1), "no session elsewhere");
+
+	// What the window refuses fails with its reason.
+	let refusal = r#"{"ok":false,"error":"block 9 is not parked"}"#;
+	let (_, refused) = relayed(&d.socket, &window, &["unpark", &shell_id], refusal);
+	assert_eq!(refused.status.code(), Some(1));
+	let why = String::from_utf8_lossy(&refused.stderr);
+	assert!(why.contains("block 9 is not parked"), "{why}");
+	let usage = aiden(&d.socket, &["unpark", &shell_id, "other", "more"]);
+	assert_eq!(usage.status.code(), Some(2));
+
+	// With no window showing the sessions, it fails at once.
+	window.detach();
+	let alone = aiden(&d.socket, &["park", &shell_id]);
+	assert_eq!(alone.status.code(), Some(1));
+}
+
+/// `aiden plugin ARGS…` with Aiden's config (and so its plugins directory)
+/// in `config`, run there, and no daemon.
+fn plugin(config: &Path, args: &[&str]) -> Output {
+	let socket = config.join("no-daemon.sock");
+	command(&socket, &[&["plugin"], args].concat())
+		.env("AIDEN_CONFIG_DIR", config)
+		.current_dir(config)
+		.output()
+		.expect("aiden plugin runs")
+}
+
+/// What `aiden plugin ARGS…` printed, asserting it succeeded.
+fn plugin_ok(config: &Path, args: &[&str]) -> String {
+	let output = plugin(config, args);
+	assert!(
+		output.status.success(),
+		"aiden plugin {args:?} failed ({}): {}",
+		output.status,
+		String::from_utf8_lossy(&output.stderr)
+	);
+	String::from_utf8(output.stdout).expect("UTF-8 output")
+}
+
+/// What failed `aiden plugin ARGS…` said.
+fn plugin_err(config: &Path, args: &[&str]) -> String {
+	let output = plugin(config, args);
+	assert_eq!(output.status.code(), Some(1), "aiden plugin {args:?} fails");
+	String::from_utf8(output.stderr).expect("UTF-8 output")
+}
+
+#[test]
+fn plugin_commands_install_list_link_and_remove_packages() {
+	let config = tempfile::tempdir().expect("tmp");
+	let config = std::fs::canonicalize(config.path()).expect("canonical");
+	let plugins = config.join("plugins");
+	let fixture = checkout::crate_dir().join("../aiden-extensions/fixtures/hello");
+	let fixture = std::fs::canonicalize(fixture).expect("the fixture");
+	let source = fixture.to_str().expect("UTF-8");
+	let line = "hello 0.1.0 Hello — 4 blocks, 1 lenses, window  ready";
+
+	assert_eq!(plugin_ok(&config, &["dir"]).trim(), plugins.to_str().expect("UTF-8"));
+	assert_eq!(plugin_ok(&config, &["list"]).trim(), "no plugins");
+	assert!(plugin_err(&config, &["reload"]).contains("no daemon running"));
+
+	// Installed: a copy, listed from the directory with no daemon to ask.
+	let installed = plugin_ok(&config, &["install", source]);
+	let copy = plugins.join("hello");
+	assert_eq!(
+		installed,
+		format!(
+			"installed hello 0.1.0 → {}\nno daemon running; changes apply at next start\n",
+			copy.display()
+		)
+	);
+	assert!(copy.join("plugin.toml").is_file());
+	assert_eq!(plugin_ok(&config, &["list"]).trim(), line);
+	let listed = json_of_plugin(&config);
+	assert_eq!(listed["plugins"][0]["id"], "hello");
+	assert_eq!(listed["plugins"][0]["status"], "ready");
+
+	// Again only with --force, which replaces the copy.
+	let _ = plugin_err(&config, &["install", source]);
+	std::fs::write(copy.join("stale"), "").expect("write");
+	plugin_ok(&config, &["install", "--force", source]);
+	assert!(copy.join("plugin.toml").is_file());
+	assert!(!copy.join("stale").exists(), "--force replaces the copy");
+
+	let removed = plugin_ok(&config, &["remove", "hello"]);
+	assert!(removed.starts_with("removed hello"), "{removed}");
+	assert!(!copy.exists());
+	assert_eq!(plugin_ok(&config, &["list"]).trim(), "no plugins");
+	assert!(plugin_err(&config, &["remove", "hello"]).contains("no plugin hello"));
+
+	// Linked: a .path file naming the package where it is.
+	let linked = plugin_ok(&config, &["link", source]);
+	assert!(linked.starts_with(&format!("linked hello 0.1.0 → {source}\n")), "{linked}");
+	let link = plugins.join("hello.path");
+	assert_eq!(std::fs::read_to_string(&link).expect("the link").trim(), source);
+	assert_eq!(plugin_ok(&config, &["list"]).trim(), line);
+	assert!(plugin_err(&config, &["remove", "hello"]).contains("linked; use unlink"));
+	let _ = plugin_err(&config, &["install", source]);
+	let unlinked = plugin_ok(&config, &["unlink", "hello"]);
+	assert!(unlinked.starts_with("unlinked hello"), "{unlinked}");
+	assert!(!link.exists());
+	assert!(fixture.join("plugin.toml").is_file(), "unlink leaves the package");
+	assert!(plugin_err(&config, &["unlink", "hello"]).contains("no plugin hello"));
+
+	// Not a plugin.
+	let empty = config.join("empty");
+	std::fs::create_dir(&empty).expect("mkdir");
+	assert!(plugin_err(&config, &["install", "empty"]).contains("is not a plugin"));
+
+	let types = plugin_ok(&config, &["types", "types"]);
+	let file = config.join("types/aiden.d.luau");
+	assert_eq!(types.trim(), format!("wrote {}", file.display()));
+	assert_eq!(std::fs::read_to_string(file).expect("the types"), aiden_extensions::TYPES);
+}
+
+/// `aiden plugin list --json` in `config`, parsed.
+fn json_of_plugin(config: &Path) -> Value {
+	let text = plugin_ok(config, &["list", "--json"]);
+	serde_json::from_str(&text).unwrap_or_else(|e| panic!("no JSON ({e}): {text}"))
+}
+
+/// Runs `aiden ARGS…` while each of `windows` answers the control lines the
+/// daemon relays to it with what `answer` says for its index and the line
+/// (`None`: stays connected without answering). Returns the command's
+/// output and the lines the windows were asked.
+fn aiden_answered(
+	socket: &Path,
+	windows: &[&Client],
+	args: &[&str],
+	mut answer: impl FnMut(usize, &str) -> Option<Value>,
+) -> (Output, Vec<String>) {
+	let mut child = command(socket, args)
+		.stdout(Stdio::piped())
+		.stderr(Stdio::piped())
+		.spawn()
+		.expect("aiden starts");
+	let deadline = Instant::now() + Duration::from_secs(5);
+	let mut asked = Vec::new();
+	while child.try_wait().expect("aiden's status").is_none() {
+		for (index, window) in windows.iter().enumerate() {
+			for update in window.updates() {
+				if let Update::ControlCall { call, line, .. } = update {
+					if let Some(reply) = answer(index, &line) {
+						window.answer_control(call, reply.to_string());
+					}
+					asked.push(line);
+				}
+			}
+		}
+		if Instant::now() >= deadline {
+			let _ = child.kill();
+			let _ = child.wait();
+			panic!("aiden {args:?} did not end; the windows were asked {asked:?}");
+		}
+		thread::sleep(Duration::from_millis(5));
+	}
+	(child.wait_with_output().expect("aiden's output"), asked)
+}
+
+/// What `output` printed, asserting the command succeeded.
+fn printed(output: &Output) -> &str {
+	assert!(
+		output.status.success(),
+		"aiden failed ({}): {}",
+		output.status,
+		String::from_utf8_lossy(&output.stderr)
+	);
+	std::str::from_utf8(&output.stdout).expect("UTF-8 output")
+}
+
+/// An agent's row as a window answers it.
+fn agent_row(pane: u64, state: &str, last_message: Option<&str>) -> Value {
+	json!({
+		"pane": pane, "kind": "agent", "title": "fix the build", "command": "omp",
+		"model": "opus", "state": state, "delivery_error": null,
+		"last_message": last_message,
+	})
+}
+
+/// A window's answer to `agents get`, with its queued-turn facts.
+fn agent_answer(row: Value, pending: bool, reply: Option<&str>) -> Value {
+	json!({
+		"ok": true, "agent": row,
+		"wait": { "pending": pending, "expects_reply": true, "reply": reply },
+	})
+}
+
+#[test]
+fn agents_asks_the_windows_for_their_agents_and_waits_until_one_is_idle() {
+	let d = daemon("agents");
+	let (first, _) = connect(&d.socket);
+	let (second, _) =
+		Client::connect_as(&d.socket, ClientKind::Window, "2").expect("a second window");
+	let (_web, _) =
+		Client::connect_as(&d.socket, ClientKind::Window, "web").expect("a window without controls");
+	for window in [&first, &second] {
+		window.take_controls();
+		window.inspect().expect("the daemon answers");
+	}
+	let windows = [&first, &second];
+	let list = |index: usize, _: &str| {
+		Some(json!({
+			"ok": true, "agents": [agent_row(7 + index as u64, "working", None)],
+		}))
+	};
+
+	// The window of the command's key answers; each row names it.
+	let (output, asked) = aiden_answered(&d.socket, &windows, &["agents"], list);
+	assert_eq!(printed(&output), "7\tworking\topus\tfix the build\n");
+	assert_eq!(asked, ["agents list"]);
+	let (output, _) =
+		aiden_answered(&d.socket, &windows, &["agents", "--json", "--window", "2"], list);
+	let mut row = agent_row(8, "working", None);
+	row["window"] = json!("2");
+	let rows: Value = serde_json::from_str(printed(&output)).expect("JSON rows");
+	assert_eq!(rows, json!([row]));
+
+	// Both native windows answer, but the connected web window is skipped.
+	let (output, asked) = aiden_answered(&d.socket, &windows, &["agents", "--all-windows"], list);
+	assert_eq!(
+		printed(&output),
+		"\"\"\t7\tworking\topus\tfix the build\n2\t8\tworking\topus\tfix the build\n"
+	);
+	assert_eq!(asked, ["agents list", "agents list"]);
+
+	// A transcript asks for the agent as one word, with the count.
+	let (output, asked) = aiden_answered(
+		&d.socket,
+		&windows,
+		&["agents", "transcript", "fix\t\"the\" build", "--last", "2"],
+		|_, line| {
+			let words = aiden_window::grammar::tokenize(line).expect("a control line");
+			assert_eq!(words[2].text, "fix\t\"the\" build");
+			let last: usize = words
+				.get(3)
+				.map_or(50, |word| word.text.parse().expect("a transcript count"));
+			let conversation = [
+				("user", "check formatting"),
+				("assistant", "formatted"),
+				("user", "read the tests"),
+				("assistant", "read"),
+				("user", "go"),
+				("assistant", "done"),
+			];
+			let messages: Vec<_> = conversation[conversation.len().saturating_sub(last)..]
+				.iter()
+				.map(|(role, text)| json!({ "role": role, "text": text, "tools": [] }))
+				.collect();
+			Some(json!({ "ok": true, "messages": messages }))
+		},
+	);
+	assert_eq!(printed(&output), "user: go\n\nassistant: done\n");
+	assert_eq!(asked, ["agents transcript \"fix\\t\\\"the\\\" build\" 2"]);
+
+	// Waiting finds the agent once, asks for its block until it is idle,
+	// and prints what it said last.
+	let mut polls = 0;
+	let (output, asked) = aiden_answered(
+		&d.socket,
+		&windows,
+		&["agents", "wait", "fix the build", "--timeout", "30"],
+		|_, _| {
+			polls += 1;
+			let row = if polls < 3 {
+				agent_row(7, "working", None)
+			} else {
+				agent_row(7, "idle", Some("all green"))
+			};
+			Some(agent_answer(row, false, (polls >= 3).then_some("reply")))
+		},
+	);
+	assert_eq!(printed(&output), "all green\n");
+	assert_eq!(asked, ["agents get \"fix the build\"", "agents get \"7\"", "agents get \"7\""]);
+
+	// An agent still working when the time is up exits 124, as `aiden wait`.
+	let (output, _) =
+		aiden_answered(&d.socket, &windows, &["agents", "wait", "7", "--timeout", "0.3"], |_, _| {
+			Some(agent_answer(agent_row(7, "working", None), false, None))
+		});
+	assert_eq!(output.status.code(), Some(124), "{}", String::from_utf8_lossy(&output.stderr));
+
+	// An agent that exits can no longer become idle.
+	let (output, _) = aiden_answered(&d.socket, &windows, &["agents", "wait", "7"], |_, _| {
+		Some(agent_answer(agent_row(7, "exited", None), false, None))
+	});
+	assert_eq!(output.status.code(), Some(1), "{}", String::from_utf8_lossy(&output.stderr));
+
+	// What the window refuses, the command fails with.
+	let (output, _) =
+		aiden_answered(&d.socket, &windows, &["agents", "transcript", "nobody"], |_, _| {
+			Some(json!({ "ok": false, "error": "no agent is named nobody" }))
+		});
+	assert_eq!(output.status.code(), Some(1));
+	let stderr = String::from_utf8_lossy(&output.stderr);
+	assert!(stderr.contains("no agent is named nobody"), "{stderr}");
+}
+
+#[test]
+fn agents_wait_times_out_when_a_connected_window_does_not_answer_in_time() {
+	let d = daemon("agents-timeout");
+	let (window, _) = connect(&d.socket);
+	window.take_controls();
+	window.inspect().expect("the daemon answers");
+
+	for answers_first in [false, true] {
+		let mut first = true;
+		let (output, asked) = aiden_answered(
+			&d.socket,
+			&[&window],
+			&["agents", "wait", "7", "--timeout", "1"],
+			|_, _| {
+				if !answers_first {
+					return None;
+				}
+				if std::mem::take(&mut first) {
+					return Some(agent_answer(agent_row(7, "working", None), false, None));
+				}
+				// Polling starts after 250 ms: this answer misses the whole
+				// wait's deadline but not a new one-second deadline.
+				thread::sleep(Duration::from_millis(850));
+				Some(agent_answer(agent_row(7, "idle", Some("too late")), false, Some("reply")))
+			},
+		);
+		assert_eq!(output.status.code(), Some(124), "{}", String::from_utf8_lossy(&output.stderr));
+		assert!(output.stdout.is_empty());
+		assert_eq!(asked.len(), if answers_first { 2 } else { 1 });
+	}
+}
+
+#[test]
+fn agents_wait_does_not_switch_to_a_pane_named_after_the_closed_pane() {
+	let d = daemon("agents-closed");
+	let (window, _) = connect(&d.socket);
+	window.take_controls();
+	window.inspect().expect("the daemon answers");
+
+	let (output, _) = aiden_answered(
+		&d.socket,
+		&[&window],
+		&["agents", "wait", "fix the build", "--timeout", "3"],
+		|_, line| {
+			let row = if line == "agents get \"fix the build\"" {
+				agent_row(7, "working", None)
+			} else {
+				let mut replacement = agent_row(8, "idle", Some("different agent"));
+				replacement["title"] = json!("7");
+				replacement
+			};
+			Some(agent_answer(row, false, None))
+		},
+	);
+	assert_eq!(output.status.code(), Some(1), "{}", String::from_utf8_lossy(&output.stderr));
+	assert!(output.stdout.is_empty(), "the replacement agent must not answer");
+}
+
+#[test]
+fn agents_wait_does_not_print_the_previous_reply_while_a_prompt_is_queued() {
+	let d = daemon("agents-queued");
+	let (window, _) = connect(&d.socket);
+	window.take_controls();
+	window.inspect().expect("the daemon answers");
+
+	let mut replies = [
+		agent_answer(agent_row(7, "working", Some("old reply")), true, Some("old")),
+		agent_answer(agent_row(7, "idle", Some("old reply")), false, Some("old")),
+		agent_answer(agent_row(7, "idle", Some("new reply")), false, Some("new")),
+	]
+	.into_iter();
+	let (output, _) =
+		aiden_answered(&d.socket, &[&window], &["agents", "wait", "7", "--timeout", "3"], |_, _| {
+			replies.next()
+		});
+	assert_eq!(printed(&output), "new reply\n");
+}

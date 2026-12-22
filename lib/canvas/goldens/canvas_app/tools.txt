@@ -1,0 +1,33 @@
+# The tool bar with Lasso beside Select and the laser pointer after the
+# eraser: wide, then narrow (the laser moves into the "…" menu, which is
+# marked while the laser is active) and tiny (Hand and the highlighter
+# join it), down to a 320 px phone.
+size 1440 900
+run tool_lasso
+hover "[aria-label='Lasso']"
+wait 700
+shot tools-wide
+size 1080 800
+wait 300
+shot tools-1080
+size 1000 800
+wait 300
+shot tools-1000
+size 860 700
+run tool_laser
+wait 300
+shot tools-narrow
+click "[aria-label='More']"
+wait 300
+shot tools-narrow-more
+key Escape
+size 460 800
+wait 300
+shot tools-tiny
+click "[aria-label='More']"
+wait 300
+shot tools-tiny-more
+key Escape
+size 320 640
+wait 300
+shot tools-320

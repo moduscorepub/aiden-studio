@@ -1,0 +1,327 @@
+/* nav: a navigation bar (kinds/nav.rs). `pills` (default): a well of pills, the active one
+   raised (the segmented tabs' thumb), sub-items in a compact menu. `links`: text links over a
+   hairline with an accent underline that slides to the active one, sub-items in a two-column
+   panel of rich entries. The fit sets --ink-x/--ink-w on the bar and --pop-x on the menu. */
+@scope (.sf-region, .sf-nav) {
+	.sf-nav {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.006em;
+		user-select: none;
+		-webkit-user-select: none;
+
+		.sf-nav-bar {
+			position: relative;
+			display: flex;
+			align-items: center;
+			max-width: 100%;
+			min-width: 0;
+		}
+		.sf-nav-item {
+			position: relative;
+			flex: none;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			color: var(--t3);
+			white-space: pre;
+			cursor: default;
+			/* the tint lands with the pointer and eases out behind it; a press lets go slowly */
+			transition:
+				color 0.15s var(--ease),
+				background-color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease),
+				transform 0.3s var(--out);
+			&:hover {
+				color: var(--t1);
+				transition:
+					color 0s,
+					background-color 0s,
+					box-shadow 0s,
+					transform 0.3s var(--out);
+			}
+			&.on,
+			&.open {
+				color: var(--t1);
+			}
+		}
+		.sf-nav-ico {
+			display: flex;
+			color: var(--t3);
+			transition: color 0.15s var(--ease);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.sf-nav-item:hover .sf-nav-ico,
+		.sf-nav-item.on .sf-nav-ico {
+			color: var(--t2);
+		}
+		.sf-nav-item:hover .sf-nav-ico {
+			transition: color 0s;
+		}
+		.sf-nav-count {
+			min-width: 18px;
+			height: 17px;
+			padding: 0 5px;
+			border-radius: 999px;
+			background: var(--fill-2);
+			color: var(--t2);
+			font: 500 11px/17px var(--sans);
+			font-variant-numeric: tabular-nums;
+			text-align: center;
+		}
+		.sf-nav-item.on .sf-nav-count {
+			background: var(--accent-tint);
+			color: var(--accent-ink);
+		}
+		.sf-nav-chev {
+			display: flex;
+			margin-right: -2px;
+			color: var(--t4);
+			transition:
+				transform 0.22s var(--ease),
+				color 0.18s var(--ease);
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+		.sf-nav-item:hover .sf-nav-chev {
+			color: var(--t2);
+		}
+		.sf-nav-item.open .sf-nav-chev {
+			transform: rotate(180deg);
+			color: var(--t2);
+		}
+		.sf-nav-ink {
+			display: none;
+		}
+
+		/* ---------- the open menu / panel: a glass card under its item (the shell's .pop) */
+		.sf-nav-pop {
+			position: absolute;
+			top: 100%;
+			left: var(--pop-x, 0px);
+			z-index: 20;
+			margin-top: 6px;
+			padding: 5px;
+			border-radius: var(--r-card);
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow: var(--pop-shadow);
+			-aiden-backdrop-sense: auto;
+			animation: sf-nav-pop 0.2s var(--out);
+			transform-origin: 24px 0;
+			/* its rows fade in over the first part of the glass forming (sf-face, input.css) */
+			> * {
+				animation: sf-face 0.1s var(--out) backwards;
+			}
+		}
+		.sf-nav-entry {
+			display: flex;
+			align-items: center;
+			min-width: 0;
+			border-radius: var(--ctl-r);
+			color: var(--t1);
+			cursor: default;
+			/* a menu's rows: the highlight lands and leaves with the pointer */
+			&:hover {
+				background: var(--fill-2);
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+			&.on {
+				background: var(--fill-3);
+			}
+		}
+		.sf-nav-title {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: pre;
+		}
+		.sf-nav-detail {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: pre;
+			color: var(--t3);
+		}
+
+		/* the compact menu (pills) is the menu kind's, hung under its pill: the pill's type and
+		   color stay out of it */
+		.sf-nav-item .sf-menu-pop {
+			font-weight: 400;
+			letter-spacing: 0;
+			white-space: normal;
+			color: var(--t1);
+			cursor: default;
+			min-width: 184px;
+			.sf-nav-note {
+				margin-left: auto;
+				padding-left: 16px;
+				color: var(--t3);
+				font: 400 12px/1 var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+
+		/* rich two-column panel (links) */
+		.sf-nav-pop {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 236px));
+			gap: 2px;
+			padding: 6px;
+			.sf-nav-entry {
+				align-items: flex-start;
+				gap: 11px;
+				padding: 9px 10px;
+			}
+			.sf-nav-tile {
+				flex: none;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 32px;
+				height: 32px;
+				border-radius: var(--ctl-r);
+				background: var(--bg-4);
+				box-shadow:
+					0 0 0 1px var(--l2),
+					0 1px 2px rgba(0, 0, 0, 0.06);
+				color: var(--t2);
+				transition:
+					color 0.14s var(--ease),
+					box-shadow 0.14s var(--ease);
+				.ico {
+					width: 16px;
+					height: 16px;
+				}
+			}
+			.sf-nav-entry:hover .sf-nav-tile,
+			.sf-nav-entry.on .sf-nav-tile {
+				color: var(--accent-ink);
+				box-shadow:
+					0 0 0 1px var(--accent-border),
+					0 1px 2px rgba(0, 0, 0, 0.06);
+			}
+			.sf-nav-text {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				min-width: 0;
+				padding-top: 1px;
+			}
+			.sf-nav-title {
+				font: 500 13px/16px var(--sans);
+			}
+			.sf-nav-detail {
+				font: 400 12px/15px var(--sans);
+			}
+		}
+	}
+
+	/* ---------- pills (default): a joined track, the active item on a flat --l2 plate */
+	.sf-nav[data-variant='pills'] {
+		.sf-nav-bar {
+			gap: 0;
+			padding: 2px;
+			border-radius: var(--ctl-r);
+			background: var(--fill-2);
+		}
+		.sf-nav-item {
+			height: 26px;
+			padding: 0 11px;
+			border-radius: var(--ctl-r-sm);
+			color: var(--t2);
+			&:hover {
+				color: var(--t1);
+			}
+			&.on {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			&.open:not(.on) {
+				color: var(--t1);
+			}
+		}
+	}
+
+	/* ---------- links: text over a hairline, an accent underline sliding to the active link */
+	.sf-nav[data-variant='links'] {
+		align-self: stretch;
+		.sf-nav-bar {
+			align-self: stretch;
+			gap: 4px;
+			box-shadow: inset 0 -1px 0 var(--l2);
+		}
+		.sf-nav-item {
+			height: 36px;
+			padding: 0 10px;
+			&:hover::after {
+				content: '';
+				position: absolute;
+				left: 10px;
+				right: 10px;
+				bottom: 0;
+				height: 2px;
+				border-radius: 2px;
+				background: var(--l3);
+			}
+			&.on:hover::after {
+				content: none;
+			}
+		}
+		.sf-nav-ink {
+			display: block;
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: var(--ink-w, 0px);
+			height: 2px;
+			border-radius: 2px;
+			background: var(--accent);
+			transform: translateX(var(--ink-x, 0px));
+			opacity: 0;
+			transition:
+				transform 0.28s var(--ease),
+				width 0.28s var(--ease),
+				opacity 0.18s var(--ease);
+		}
+		.sf-nav-bar.inked .sf-nav-ink {
+			opacity: 1;
+		}
+	}
+}
+
+/* the glass forms (from `none`) and its shadow builds as the card grows */
+@keyframes sf-nav-pop {
+	from {
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+		transform: scale(0.97) translateY(-4px);
+	}
+}
+
+/* ---------- a hidden pane: nothing eases or arrives */
+@scope (.sf-region, .sf-nav) {
+	.sf-paused .sf-nav {
+		.sf-nav-item,
+		.sf-nav-chev,
+		.sf-nav-ink,
+		.sf-nav-entry,
+		.sf-nav-tile {
+			transition: none;
+		}
+		.sf-nav-pop,
+		.sf-nav-pop > * {
+			animation: none;
+		}
+	}
+}

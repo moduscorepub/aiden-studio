@@ -1,0 +1,1 @@
+Copied unchanged from libfreeform's `fixtures/` (license MIT OR Apache-2.0): `ink-pen.drawing` (a PKDrawing with two pen strokes), `pk-masked.drawing` (a pen stroke erased through its middle and a marker stroke with a mask), `real-board.*` (a real Freeform board copy: text boxes, shapes, a connector, a sticky note, a table holding a shape and an image).

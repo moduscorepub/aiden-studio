@@ -1,0 +1,4233 @@
+# Git views and commands.
+
+[git.changes.discard]
+en = "Discard"
+fr = "Abandonner les modifications"
+
+[git.changes.discard_changes_to_value]
+en = "Discard changes to {value}?"
+fr = "Abandonner les modifications de {value} ?"
+
+[git.changes.discard_changes_to_count]
+en = "Discard changes to {count, plural, one {{count} file} other {{count} files}}?"
+fr = "Abandonner les modifications de {count, plural, one {{count} fichier} other {{count} fichiers}} ?"
+
+[git.changes.discard_warning]
+en = "The files return to their staged state; untracked files are deleted. This cannot be undone."
+fr = "Les fichiers reviennent à leur dernier état indexé ou committé ; les fichiers non suivis sont supprimés. Cette opération est irréversible."
+
+[git.changes_composer.committing]
+en = "Committing…"
+fr = "Création du commit…"
+
+[git.changes_composer.writing_message]
+en = "Writing message…"
+fr = "Rédaction du message…"
+
+[git.changes_composer.nothing_to_commit]
+en = "Nothing to commit"
+fr = "Rien à committer"
+
+[git.changes_composer.dismiss]
+en = "Dismiss"
+fr = "Fermer"
+
+[git.changes_composer.nothing_staged]
+en = "Nothing staged"
+fr = "Aucune modification indexée"
+
+[git.changes_composer.amend_off]
+en = "Amend off"
+fr = "Amendement désactivé"
+
+[git.changes_composer.commit_summary]
+en = "Commit summary…"
+fr = "Résumé du commit…"
+
+[git.changes_composer.writing]
+en = "Writing…"
+fr = "Rédaction…"
+
+[git.changes_composer.amend]
+en = "Amend"
+fr = "Amender"
+
+[git.changes_composer.summary_length_72_is_the_convention]
+en = "Summary length (72 is the convention)"
+fr = "Longueur du résumé (72 caractères par convention)"
+
+[git.changes_composer.write_the_message_from_the_staged]
+en = "Write the message from the staged changes"
+fr = "Rédiger le message à partir des modifications indexées"
+
+[git.changes_composer.write_it]
+en = "Write it"
+fr = "Rédiger le message"
+
+[git.changes_composer.amend_the_last_commit_its_message]
+en = "Amend the last commit (its message is loaded)"
+fr = "Amender le dernier commit (son message est chargé)"
+
+[git.changes_composer.commit]
+en = "Commit"
+fr = "Committer"
+
+[git.changes_composer.commit_options]
+en = "Commit options"
+fr = "Options du commit"
+
+[git.changes_composer.summary]
+en = "Summary"
+fr = "Résumé"
+
+[git.changes_composer.commit_summary_2]
+en = "Commit summary"
+fr = "Résumé du commit"
+
+[git.changes_composer.why_this_change]
+en = "Why this change…"
+fr = "Pourquoi cette modification…"
+
+[git.changes_composer.commit_description]
+en = "Commit description"
+fr = "Description du commit"
+
+[git.changes_composer.write_the_commit_message]
+en = "Write the commit message"
+fr = "Rédiger le message du commit"
+
+[git.changes_composer.write_the_message_with_ai]
+en = "Write the message with AI"
+fr = "Rédiger le message avec l’IA"
+
+[git.changes_composer.fold_the_draft_stays]
+en = "Fold (the draft stays)"
+fr = "Replier (le brouillon est conservé)"
+
+[git.changes_composer.fold_the_composer]
+en = "Fold the composer"
+fr = "Replier le volet de rédaction"
+
+[git.changes_composer.commit_and_push]
+en = "Commit and push"
+fr = "Committer et pousser"
+
+[git.changes_composer.verb_and_pushed_to_branch]
+en = "{verb} and pushed to {branch}"
+fr = "{verb} et poussé vers {branch}"
+
+[git.changes_composer.verb_to_branch]
+en = "{verb} to {branch}"
+fr = "{verb} sur {branch}"
+
+[git.changes_composer.commit_value]
+en = "Commit {value}"
+fr = "Committer {value}"
+
+[git.changes_composer.commit_count]
+en = "Commit {count, plural, one {{count} file} other {{count} files}}"
+fr = "Committer {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[git.changes_composer.summary_is_value_characters_over_limit]
+en = "Summary is {value} characters over {limit}."
+fr = "Le résumé dépasse la limite de {limit} caractères de {value} caractères."
+
+[git.changes_composer.value_staged_value2_value3]
+en = "● {value} staged · +{value2} −{value3}"
+fr = "● {value} dans l’index Git · +{value2} −{value3}"
+
+[git.changes_composer.amending_sha_pushed_needs_a_force]
+en = "Amending {sha} · pushed, needs a force push"
+fr = "Amendement de {sha} · déjà poussé, envoi forcé nécessaire"
+
+[git.changes_composer.amending_sha_not_pushed_yet]
+en = "Amending {sha} · not pushed yet"
+fr = "Amendement de {sha} · pas encore poussé"
+
+[git.changes_composer.commit_commit_commit_and_push_push]
+en = "Commit  {commit} · Commit and push  {push}"
+fr = "Committer  {commit} · Committer et pousser  {push}"
+
+[git.changes_composer.amended]
+en = "Amended"
+fr = "Amendé"
+
+[git.changes_composer.committed]
+en = "Committed"
+fr = "Committé"
+
+[git.changes_composer.push]
+en = "Push"
+fr = "Pousser"
+
+[git.changes_composer.rewrite]
+en = "Rewrite"
+fr = "Réécrire"
+
+[git.changes_composer.amend_commit]
+en = "Amend commit"
+fr = "Amender le commit"
+
+[git.changes_composer.stage_changes_to_commit_them]
+en = "Stage changes to commit them."
+fr = "Indexer les modifications pour les committer."
+
+[git.changes_composer.add_a_summary_to_commit]
+en = "Add a summary to commit."
+fr = "Ajouter un résumé pour créer le commit."
+
+[git.changes_files.select_file]
+en = "Select file"
+fr = "Sélectionner le fichier"
+
+[git.changes_files.select_file_space]
+en = "Select file  space"
+fr = "Sélectionner le fichier  espace"
+
+[git.changes_files.reviewed]
+en = "Reviewed"
+fr = "Relu"
+
+[git.changes_files.reviewed_v]
+en = "Reviewed  V"
+fr = "Relu  V"
+
+[git.changes_files.bin]
+en = "bin"
+fr = "bin"
+
+[git.changes_files.unstage_u]
+en = "Unstage  U"
+fr = "Retirer de l’index  U"
+
+[git.changes_files.unstage]
+en = "Unstage"
+fr = "Retirer de l’index"
+
+[git.changes_files.discard_changes]
+en = "Discard changes…  ⌫"
+fr = "Annuler les modifications…  ⌫"
+
+[git.changes_files.discard_changes_2]
+en = "Discard changes"
+fr = "Annuler les modifications"
+
+[git.changes_files.file_list_layout]
+en = "File list layout"
+fr = "Présentation de la liste des fichiers"
+
+[git.changes_files.path]
+en = "Path"
+fr = "Chemin"
+
+[git.changes_files.tree]
+en = "Tree"
+fr = "Arborescence"
+
+[git.changes_files.no_changes]
+en = "No changes"
+fr = "Aucune modification"
+
+[git.changes_files.show_all_files]
+en = "Show all files"
+fr = "Afficher tous les fichiers"
+
+[git.changes_files.unstage_name]
+en = "Unstage {name}"
+fr = "Retirer {name} de l’index"
+
+[git.changes_files.mark_name_resolved]
+en = "Mark {name} resolved"
+fr = "Marquer {name} comme résolu"
+
+[git.changes_files.stage_name]
+en = "Stage {name}"
+fr = "Indexer {name}"
+
+[git.changes_files.show_only_label_files]
+en = "Show only {label} files"
+fr = "Afficher uniquement les fichiers {label}"
+
+[git.changes_files.unstaged_files]
+en = "Unstaged files"
+fr = "Fichiers non indexés"
+
+[git.changes_files.staged_files]
+en = "Staged files"
+fr = "Fichiers indexés"
+
+[git.changes_files.changed_files]
+en = "Changed files"
+fr = "Fichiers modifiés"
+
+[git.changes_files.resolve]
+en = "Resolve"
+fr = "Résoudre"
+
+[git.changes_files.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.changes_files.mark_resolved_stage_s]
+en = "Mark resolved (stage)  S"
+fr = "Marquer comme résolu (indexer)  S"
+
+[git.changes_files.stage_s]
+en = "Stage  S"
+fr = "Indexer  S"
+
+[git.changes_files.paths]
+en = "Paths"
+fr = "Chemins"
+
+[git.changes_files.folder_tree]
+en = "Folder tree"
+fr = "Arborescence des dossiers"
+
+[git.changes_files.count_plural_one_comment_other_comments]
+en = "{count, plural, one {{count} comment} other {{count} comments}}"
+fr = "{count, plural, one {{count} commentaire} other {{count} commentaires}}"
+
+[git.changes_files.count_plural_one_file_other_files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[git.changes_mod.working_tree]
+en = "Working tree"
+fr = "Arbre de travail"
+
+[git.changes_mod.reading_the_repository]
+en = "Reading the repository…"
+fr = "Lecture du dépôt…"
+
+[git.changes_phone.filter_changes]
+en = "Filter changes"
+fr = "Filtrer les modifications"
+
+[git.changes_phone.stash_changes]
+en = "Stash changes…"
+fr = "Mettre les modifications de côté…"
+
+[git.changes_phone.stash_changes_2]
+en = "Stash changes"
+fr = "Mettre les modifications de côté"
+
+[git.changes_phone.nothing_to_commit_and_the_branch]
+en = "Nothing to commit, and the branch is even with its upstream."
+fr = "Aucun commit à créer. La branche est synchronisée avec sa branche amont."
+
+[git.changes_phone.nothing_to_commit_edits_new_files]
+en = "Nothing to commit. Edits, new files and deletions show up here."
+fr = "Aucun commit à créer. Les modifications, les nouveaux fichiers et les suppressions s’affichent ici."
+
+[git.changes_phone.working_tree_clean]
+en = "Working tree clean"
+fr = "Arbre de travail propre"
+
+[git.changes_phone.pushing]
+en = "Pushing…"
+fr = "Envoi en cours…"
+
+[git.changes_phone.back]
+en = "Back"
+fr = "Retour"
+
+[git.changes_phone.filter_count]
+en = "Filter {count, plural, one {{count} change} other {{count} changes}}"
+fr = "Filtrer {count, plural, one {{count} modification} other {{count} modifications}}"
+
+[git.changes_phone.nothing_to_commit_count_not_pushed]
+en = "Nothing to commit. {count, plural, one {{count} commit is} other {{count} commits are}} not pushed yet."
+fr = "Aucun commit à créer. {count, plural, one {{count} commit n’a pas encore été envoyé.} other {{count} commits n’ont pas encore été envoyés.}}"
+
+[git.changes_phone.push_n]
+en = "Push ↑{n}"
+fr = "Envoyer ↑{n}"
+
+[git.changes_phone.fetching]
+en = "Fetching…"
+fr = "Récupération en cours…"
+
+[git.changes_phone.fetch]
+en = "Fetch"
+fr = "Récupérer"
+
+[git.changes_sheets.reading_the_change]
+en = "Reading the change…"
+fr = "Lecture de la modification…"
+
+[git.changes_sheets.no_text_preview_for_this_file]
+en = "No text preview for this file."
+fr = "Aucun aperçu textuel pour ce fichier."
+
+[git.changes_sheets.no_line_changes]
+en = "No line changes."
+fr = "Aucune modification de ligne."
+
+[git.changes_sheets.describe_what_to_stage_the_readme]
+en = "Describe what to stage: the README typo fix, the new graph lanes…"
+fr = "Décrivez ce qu’il faut indexer : la correction de la coquille dans le README, les nouvelles lignes du graphe…"
+
+[git.changes_sheets.what_to_stage]
+en = "What to stage"
+fr = "Éléments à indexer"
+
+[git.changes_sheets.each_hunk_and_new_file_is]
+en = "Each hunk and new file is judged against your words; only clear matches are staged. Nothing is committed."
+fr = "Chaque bloc de modifications et chaque nouveau fichier est comparé à votre description. Seuls les éléments qui y correspondent clairement sont indexés. Aucun commit n’est créé."
+
+[git.changes_sheets.discard_changes_to_one]
+en = "Discard changes to {one}?"
+fr = "Annuler les modifications apportées à {one} ?"
+
+[git.changes_sheets.discard_changes_to_count]
+en = "Discard changes to {count, plural, one {{count} file} other {{count} files}}?"
+fr = "Annuler les modifications apportées à {count, plural, one {{count} fichier} other {{count} fichiers}} ?"
+
+[git.changes_sheets.discard_count_in_name]
+en = "Discard {count, plural, one {{count} line} other {{count} lines}} in {name}?"
+fr = "Annuler les modifications sur {count, plural, one {{count} ligne} other {{count} lignes}} dans {name} ?"
+
+[git.changes_sheets.discard_count]
+en = "Discard {count, plural, one {{count} line} other {{count} lines}}"
+fr = "Annuler les modifications sur {count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[git.changes_sheets.ignore_all_ext_files]
+en = "Ignore all .{ext} files"
+fr = "Ignorer tous les fichiers .{ext}"
+
+[git.changes_sheets.delete_n]
+en = "Delete {n}?"
+fr = "Supprimer {n} ?"
+
+[git.changes_sheets.discard]
+en = "Discard"
+fr = "Annuler les modifications"
+
+[git.changes_sheets.staged]
+en = "Staged"
+fr = "Indexé"
+
+[git.changes_sheets.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[git.changes_sheets.file]
+en = "File"
+fr = "Fichier"
+
+[git.changes_sheets.mark_resolved]
+en = "Mark resolved"
+fr = "Marquer comme résolu"
+
+[git.changes_sheets.discard_changes]
+en = "Discard changes…"
+fr = "Annuler les modifications…"
+
+[git.changes_sheets.more]
+en = "More"
+fr = "Plus"
+
+[git.changes_sheets.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[git.changes_sheets.the_file_is_removed_from_disk]
+en = "The file is removed from disk."
+fr = "Le fichier sera supprimé du disque."
+
+[git.changes_sheets.stage_with_ai]
+en = "Stage with AI"
+fr = "Indexer avec l’IA"
+
+[git.changes_sheets.stage_matching]
+en = "Stage matching"
+fr = "Indexer les éléments correspondants"
+
+[git.changes_sheets.count_plural_one_unstaged_file_other]
+en = "{count, plural, one {{count} unstaged file} other {{count} unstaged files}}"
+fr = "{count, plural, one {{count} fichier non indexé} other {{count} fichiers non indexés}}"
+
+[git.changes_sheets.count_plural_one_more_line_other]
+en = "{count, plural, one {{count} more line} other {{count} more lines}} in this hunk"
+fr = "{count, plural, one {{count} ligne supplémentaire} other {{count} lignes supplémentaires}} dans ce bloc"
+
+[git.changes_sheets.discard_files_warning]
+en = "The files go back to their staged state, and untracked files are deleted. Discarded changes can't be recovered."
+fr = "Les fichiers sont rétablis dans leur état dans l’index Git, et les fichiers non suivis sont supprimés. Les modifications annulées ne peuvent pas être récupérées."
+
+[git.changes_sheets.discard_lines_warning]
+en = "The picked lines go back to their staged version in the working tree. Discarded lines can't be recovered."
+fr = "Dans l’arbre de travail, les lignes sélectionnées sont rétablies telles qu’elles figurent dans l’index Git. Les modifications annulées ne peuvent pas être récupérées."
+
+[git.changes_sheets.changed]
+en = "changed"
+fr = "modifié"
+
+[git.changes_sheets.added]
+en = "added"
+fr = "ajouté"
+
+[git.changes_sheets.modified]
+en = "modified"
+fr = "modifié"
+
+[git.changes_sheets.deleted]
+en = "deleted"
+fr = "supprimé"
+
+[git.changes_sheets.renamed]
+en = "renamed"
+fr = "renommé"
+
+[git.changes_sheets.copied]
+en = "copied"
+fr = "copié"
+
+[git.changes_sheets.typechange]
+en = "typechange"
+fr = "type modifié"
+
+[git.changes_sheets.conflicted]
+en = "conflicted"
+fr = "en conflit"
+
+[git.changes_sheets.untracked]
+en = "untracked"
+fr = "non suivi"
+
+[git.changes_swipe.stash]
+en = "Stash"
+fr = "Remiser"
+
+[git.changes_swipe.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[git.changes_swipe.unstage]
+en = "Unstage"
+fr = "Retirer de l’index"
+
+[git.changes_swipe.resolved]
+en = "Resolved"
+fr = "Résolu"
+
+[git.changes_swipe.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.changes_wip.stash_changes]
+en = "Stash changes…"
+fr = "Remiser les modifications…"
+
+[git.changes_wip.stash_changes_2]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.changes_wip.working_tree_clean]
+en = "Working tree clean"
+fr = "Arbre de travail propre"
+
+[git.changes_wip.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[git.changes_wip.no_unstaged_changes]
+en = "No unstaged changes"
+fr = "Aucune modification non indexée"
+
+[git.changes_wip.stage_only_the_changes_a_description]
+en = "Stage only the changes a description matches"
+fr = "Indexer uniquement les modifications correspondant à une description"
+
+[git.changes_wip.ai_stage]
+en = "AI stage"
+fr = "Indexer avec l’IA"
+
+[git.changes_wip.ai_stage_stage_only_the_changes]
+en = "AI stage… (stage only the changes a description matches)"
+fr = "Indexer avec l’IA… (uniquement les modifications correspondant à une description)"
+
+[git.changes_wip.stage_all]
+en = "Stage all"
+fr = "Tout indexer"
+
+[git.changes_wip.stage_every_change]
+en = "Stage every change"
+fr = "Indexer toutes les modifications"
+
+[git.changes_wip.staged]
+en = "Staged"
+fr = "Indexé"
+
+[git.changes_wip.stage_files_to_include_them_in]
+en = "Stage files to include them in the next commit"
+fr = "Indexer les fichiers pour les inclure dans le prochain commit"
+
+[git.changes_wip.unstage_all]
+en = "Unstage all"
+fr = "Tout retirer de l’index"
+
+[git.changes_wip.unstage_everything]
+en = "Unstage everything"
+fr = "Retirer toutes les modifications de l’index"
+
+[git.changes_wip.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[git.changes_wip.cancel_ai_staging]
+en = "Cancel AI staging"
+fr = "Annuler l’indexation par l’IA"
+
+[git.changes_wip.undo]
+en = "Undo"
+fr = "Annuler la dernière action"
+
+[git.changes_wip.dismiss]
+en = "Dismiss"
+fr = "Fermer"
+
+[git.changes_wip.ai_staging_failed]
+en = "AI staging failed"
+fr = "Échec de l’indexation par l’IA"
+
+[git.changes_wip.all_conflicts_resolved_commit_to_finish]
+en = "All conflicts resolved — commit to finish."
+fr = "Tous les conflits sont résolus — créer un commit pour terminer."
+
+[git.changes_wip.stage_selected_k]
+en = "Stage selected ({k})"
+fr = "Indexer la sélection ({k})"
+
+[git.changes_wip.stage_count_label]
+en = "Stage {count} {label}"
+fr = "Indexer {count} {label}"
+
+[git.changes_wip.stage_every_label_file]
+en = "Stage every {label} file"
+fr = "Indexer tous les fichiers {label}"
+
+[git.changes_wip.unstage_count_label]
+en = "Unstage {count} {label}"
+fr = "Retirer de l’index {count} {label}"
+
+[git.changes_wip.unstage_every_label_file]
+en = "Unstage every {label} file"
+fr = "Retirer de l’index tous les fichiers {label}"
+
+[git.changes_wip.staging_with_ai_quoted]
+en = "Staging with AI · {quoted}"
+fr = "Indexation par l’IA · {quoted}"
+
+[git.changes_wip.value_in_progress]
+en = "{value} in progress"
+fr = "{value} en cours"
+
+[git.changes_wip.count_to_resolve_stage_a_file]
+en = "{count, plural, one {{count} conflicted file} other {{count} conflicted files}} to resolve: stage a file to mark it resolved."
+fr = "{count, plural, one {{count} fichier en conflit} other {{count} fichiers en conflit}} à traiter : indexer un fichier pour le marquer comme résolu."
+
+[git.changes_wip.nothing_to_commit_edits_new_files]
+en = "Nothing to commit. Edits, new files and deletions show up here as you make them."
+fr = "Rien à commiter. Les modifications, les nouveaux fichiers et les suppressions s’affichent ici au fur et à mesure."
+
+[git.dialog.explain_the_why_here]
+en = "Explain the why here."
+fr = "Expliquer ici la raison."
+
+[git.dialog.delete_branch]
+en = "Delete branch"
+fr = "Supprimer la branche"
+
+[git.dialog.checked_out_right_after_it_is]
+en = "Checked out right after it is created."
+fr = "La branche est activée dès sa création."
+
+[git.dialog.signed_with_your_gpg_key_preferences]
+en = "Signed with your GPG key (Preferences › Git)."
+fr = "Signé avec votre clé GPG (Préférences › Git)."
+
+[git.dialog.rewrites_head_pushed_history_needs_a]
+en = "Rewrites HEAD; pushed history needs a force push."
+fr = "Réécrit HEAD ; si l’historique a déjà été poussé, il faudra forcer l’envoi."
+
+[git.dialog.missing_folders_are_created]
+en = "Missing folders are created."
+fr = "Les dossiers manquants sont créés."
+
+[git.dialog.https_or_ssh]
+en = "HTTPS or SSH"
+fr = "HTTPS ou SSH"
+
+[git.dialog.untracked_files_are_included]
+en = "Untracked files are included."
+fr = "Les fichiers non suivis sont inclus."
+
+[git.dialog.the_picked_lines_are_reverted_in]
+en = "The picked lines are reverted in the working tree."
+fr = "Les modifications des lignes sélectionnées sont annulées dans l’arbre de travail."
+
+[git.dialog.starts_at]
+en = "Starts at"
+fr = "Point de départ"
+
+[git.dialog.check_out_after_creating]
+en = "Check out after creating"
+fr = "Activer la branche après sa création"
+
+[git.dialog.clear]
+en = "Clear"
+fr = "Effacer"
+
+[git.dialog.clone_into]
+en = "Clone into"
+fr = "Cloner dans"
+
+[git.dialog.change]
+en = "Change"
+fr = "Modifier"
+
+[git.dialog.provider]
+en = "Provider"
+fr = "Fournisseur"
+
+[git.dialog.optional]
+en = "optional"
+fr = "facultatif"
+
+[git.dialog.the_resolved_url_shows_here]
+en = "The resolved URL shows here"
+fr = "L’URL finale s’affiche ici"
+
+[git.dialog.delete_branch_2]
+en = "Delete {branch}?"
+fr = "Supprimer {branch} ?"
+
+[git.dialog.from_head_value]
+en = "From HEAD · {value}"
+fr = "Depuis HEAD · {value}"
+
+[git.dialog.at_value]
+en = "At {value}"
+fr = "À {value}"
+
+[git.dialog.head_value]
+en = "HEAD · {value}"
+fr = "HEAD · {value}"
+
+[git.dialog.discard_count]
+en = "Discard {count, plural, one {{count} line} other {{count} lines}}?"
+fr = "Abandonner {count, plural, one {{count} ligne} other {{count} lignes}} ?"
+
+[git.dialog.wip_on_head]
+en = "WIP on {head}"
+fr = "Travail en cours sur {head}"
+
+[git.dialog.a_branch_named_name_already_exists]
+en = "A branch named {name} already exists"
+fr = "Une branche nommée {name} existe déjà"
+
+[git.dialog.a_branch_named_to_already_exists]
+en = "A branch named {to} already exists"
+fr = "Une branche nommée {to} existe déjà"
+
+[git.dialog.a_tag_named_name_already_exists]
+en = "A tag named {name} already exists"
+fr = "Un tag nommé {name} existe déjà"
+
+[git.dialog.a_remote_named_name_already_exists]
+en = "A remote named {name} already exists"
+fr = "Un dépôt distant nommé {name} existe déjà"
+
+[git.dialog.value_exists_and_is_not_empty]
+en = "{value} exists and is not empty"
+fr = "{value} existe et n’est pas vide"
+
+[git.dialog.the_branch_is_removed_locally_its]
+en = "The branch is removed locally; its commits stay reachable from other refs."
+fr = "La branche est supprimée localement ; ses commits restent accessibles depuis d’autres références."
+
+[git.dialog.new_branch]
+en = "New branch"
+fr = "Nouvelle branche"
+
+[git.dialog.create_branch]
+en = "Create branch"
+fr = "Créer une branche"
+
+[git.dialog.create]
+en = "Create"
+fr = "Créer"
+
+[git.dialog.rename_branch]
+en = "Rename branch"
+fr = "Renommer la branche"
+
+[git.dialog.rename]
+en = "Rename"
+fr = "Renommer"
+
+[git.dialog.new_tag]
+en = "New tag"
+fr = "Nouveau tag"
+
+[git.dialog.create_tag]
+en = "Create tag"
+fr = "Créer un tag"
+
+[git.dialog.edit_commit_message]
+en = "Edit commit message"
+fr = "Modifier le message de commit"
+
+[git.dialog.save_message]
+en = "Save message"
+fr = "Enregistrer le message"
+
+[git.dialog.save]
+en = "Save"
+fr = "Enregistrer"
+
+[git.dialog.add_remote]
+en = "Add remote"
+fr = "Ajouter un dépôt distant"
+
+[git.dialog.add]
+en = "Add"
+fr = "Ajouter"
+
+[git.dialog.create_repository]
+en = "Create repository"
+fr = "Créer un dépôt"
+
+[git.dialog.clone_repository]
+en = "Clone repository"
+fr = "Cloner un dépôt"
+
+[git.dialog.clone]
+en = "Clone"
+fr = "Cloner"
+
+[git.dialog.save_patch]
+en = "Save patch"
+fr = "Enregistrer le patch"
+
+[git.dialog.stash_changes]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.dialog.stash]
+en = "Stash"
+fr = "Remiser"
+
+[git.dialog.stage_with_ai]
+en = "Stage with AI"
+fr = "Indexer avec l’IA"
+
+[git.dialog.stage_matches]
+en = "Stage matches"
+fr = "Indexer les correspondances"
+
+[git.dialog.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.dialog.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[git.dialog.branch_name]
+en = "Branch name"
+fr = "Nom de la branche"
+
+[git.dialog.feature_my_change]
+en = "feature/my-change"
+fr = "feature/my-change"
+
+[git.dialog.new_name]
+en = "New name"
+fr = "Nouveau nom"
+
+[git.dialog.tag_name]
+en = "Tag name"
+fr = "Nom du tag"
+
+[git.dialog.message]
+en = "Message"
+fr = "Message"
+
+[git.dialog.optional_makes_an_annotated_tag]
+en = "Optional: makes an annotated tag"
+fr = "Facultatif : crée un tag annoté"
+
+[git.dialog.summary]
+en = "Summary"
+fr = "Résumé"
+
+[git.dialog.describe_the_change]
+en = "Describe the change"
+fr = "Décrire la modification"
+
+[git.dialog.description]
+en = "Description"
+fr = "Description"
+
+[git.dialog.why_and_anything_reviewers_should_know]
+en = "Why, and anything reviewers should know"
+fr = "Indiquer pourquoi et ce qu’il faut savoir pour la revue"
+
+[git.dialog.folder]
+en = "Folder"
+fr = "Dossier"
+
+[git.dialog.repository_url]
+en = "Repository URL"
+fr = "URL du dépôt"
+
+[git.dialog.save_to]
+en = "Save to"
+fr = "Enregistrer dans"
+
+[git.dialog.what_should_be_staged]
+en = "What should be staged?"
+fr = "Que faut-il indexer ?"
+
+[git.dialog.e_g_the_login_redirect_fix]
+en = "e.g. the login redirect fix and its tests"
+fr = "p. ex. le correctif de redirection à la connexion et ses tests"
+
+[git.dialog.name]
+en = "Name"
+fr = "Nom"
+
+[git.dialog.fetch_url]
+en = "Fetch URL"
+fr = "URL de récupération"
+
+[git.dialog.push_url]
+en = "Push URL"
+fr = "URL d’envoi"
+
+[git.dialog.optional_same_as_fetch]
+en = "Optional: same as fetch"
+fr = "Facultatif : identique à l’URL de récupération"
+
+[git.dialog.repository]
+en = "Repository"
+fr = "Dépôt"
+
+[git.dialog.host]
+en = "Host"
+fr = "Hôte"
+
+[git.dialog.enter_owner_repo]
+en = "Enter owner/repo"
+fr = "Saisir owner/repo"
+
+[git.dialog.use_the_owner_repo_form]
+en = "Use the owner/repo form"
+fr = "Utiliser le format owner/repo"
+
+[git.dialog.enter_the_gitea_host]
+en = "Enter the Gitea host"
+fr = "Saisir l’hôte Gitea"
+
+[git.dialog.name_the_branch]
+en = "Name the branch"
+fr = "Donner un nom à la branche"
+
+[git.dialog.enter_the_new_name]
+en = "Enter the new name"
+fr = "Saisir le nouveau nom"
+
+[git.dialog.enter_a_different_name]
+en = "Enter a different name"
+fr = "Saisir un autre nom"
+
+[git.dialog.name_the_tag]
+en = "Name the tag"
+fr = "Donner un nom au tag"
+
+[git.dialog.write_a_summary]
+en = "Write a summary"
+fr = "Rédiger un résumé"
+
+[git.dialog.enter_the_fetch_url]
+en = "Enter the fetch URL"
+fr = "Saisir l’URL de récupération"
+
+[git.dialog.urls_can_t_contain_spaces]
+en = "URLs can't contain spaces"
+fr = "Les URL ne peuvent pas contenir d’espaces"
+
+[git.dialog.choose_a_folder]
+en = "Choose a folder"
+fr = "Choisir un dossier"
+
+[git.dialog.that_is_a_file]
+en = "That is a file"
+fr = "Il s’agit d’un fichier"
+
+[git.dialog.already_a_git_repository_open_it]
+en = "Already a git repository: open it instead"
+fr = "C’est déjà un dépôt Git : l’ouvrir plutôt que le recréer"
+
+[git.dialog.enter_the_repository_url]
+en = "Enter the repository URL"
+fr = "Saisir l’URL du dépôt"
+
+[git.dialog.choose_where_to_clone]
+en = "Choose where to clone"
+fr = "Choisir le dossier de destination du clone"
+
+[git.dialog.name_the_patch_file]
+en = "Name the patch file"
+fr = "Nommer le fichier de patch"
+
+[git.dialog.that_is_a_folder_name_a]
+en = "That is a folder: name a file inside it"
+fr = "Il s’agit d’un dossier : indiquer le nom d’un fichier dans ce dossier"
+
+[git.dialog.the_folder_does_not_exist]
+en = "The folder does not exist"
+fr = "Le dossier n’existe pas"
+
+[git.dialog.describe_the_changes_to_stage]
+en = "Describe the changes to stage"
+fr = "Décrire les changements à indexer"
+
+[git.dialog.enter_a_name]
+en = "Enter a name"
+fr = "Saisir un nom"
+
+[git.dialog.names_can_t_contain_spaces]
+en = "Names can't contain spaces"
+fr = "Les noms ne peuvent pas contenir d’espaces"
+
+[git.dialog.names_can_t_contain_or]
+en = "Names can't contain ~ ^ : ? * [ or \\"
+fr = "Les noms ne peuvent pas contenir les caractères ~ ^ : ? * [ ou \\"
+
+[git.dialog.names_can_t_start_with]
+en = "Names can't start with -"
+fr = "Les noms ne peuvent pas commencer par -"
+
+[git.dialog.slashes_only_go_between_words]
+en = "Slashes only go between words"
+fr = "Les barres obliques ne sont autorisées qu’entre les mots"
+
+[git.dialog.names_can_t_contain]
+en = "Names can't contain .."
+fr = "Les noms ne peuvent pas contenir .."
+
+[git.dialog.names_can_t_contain_2]
+en = "Names can't contain {token}"
+fr = "Les noms ne peuvent pas contenir {token}"
+
+[git.dialog.names_can_t_end_with]
+en = "Names can't end with ."
+fr = "Les noms ne peuvent pas se terminer par ."
+
+[git.dialog.parts_can_t_start_with]
+en = "Parts can't start with ."
+fr = "Aucune partie du nom ne peut commencer par ."
+
+[git.dialog.parts_can_t_end_with_lock]
+en = "Parts can't end with .lock"
+fr = "Aucune partie du nom ne peut se terminer par .lock"
+
+[git.dialog.git_init_first_branch]
+en = "git init · first branch {branch}"
+fr = "git init · première branche {branch}"
+
+[git.dialog.ai_stage_hint]
+en = "Each hunk and new file is judged against your words; only clear matches are staged."
+fr = "Chaque bloc de modifications et chaque nouveau fichier sont comparés à votre description. Seuls les éléments qui y correspondent clairement sont indexés."
+
+[git.dialog.count_plural_one_changed_file_other]
+en = "{count, plural, one {{count} changed file} other {{count} changed files}}"
+fr = "{count, plural, one {{count} fichier modifié} other {{count} fichiers modifiés}}"
+
+[git.dialog.count_plural_one_unstaged_file_other]
+en = "{count, plural, one {{count} unstaged file} other {{count} unstaged files}}"
+fr = "{count, plural, one {{count} fichier non indexé} other {{count} fichiers non indexés}}"
+
+[git.diff.history]
+en = "History"
+fr = "Historique"
+
+[git.diff.diff]
+en = "Diff"
+fr = "Diff"
+
+[git.diff.find_in_diff]
+en = "Find in diff"
+fr = "Rechercher dans le diff"
+
+[git.diff_body.loading]
+en = "Loading"
+fr = "Chargement"
+
+[git.diff_body.couldn_t_load_this_file]
+en = "Couldn’t load this file"
+fr = "Impossible de charger ce fichier"
+
+[git.diff_body.binary_file]
+en = "Binary file"
+fr = "Fichier binaire"
+
+[git.diff_body.there_is_no_text_to_compare]
+en = "There is no text to compare. Open it with its default app to inspect it."
+fr = "Il n’y a aucun texte à comparer. Ouvrez le fichier dans son application par défaut pour l’examiner."
+
+[git.diff_body.open_file]
+en = "Open file"
+fr = "Ouvrir le fichier"
+
+[git.diff_body.working_tree]
+en = "Working tree"
+fr = "Arbre de travail"
+
+[git.diff_body.index]
+en = "Index"
+fr = "Index Git"
+
+[git.diff_body.loading_changes]
+en = "Loading changes…"
+fr = "Chargement des changements…"
+
+[git.diff_body.nothing]
+en = "Nothing"
+fr = "Rien"
+
+[git.diff_body.the_line_reads_otherwise_now]
+en = "The line reads otherwise now"
+fr = "Le contenu de la ligne a changé"
+
+[git.diff_body.outdated]
+en = "Outdated"
+fr = "Obsolète"
+
+[git.diff_body.ask_an_agent_in_this_repository]
+en = "Ask an agent in this repository about it"
+fr = "Interroger un agent de ce dépôt à ce sujet"
+
+[git.diff_body.ask_an_agent_about_it]
+en = "Ask an agent about it"
+fr = "Interroger un agent à ce sujet"
+
+[git.diff_body.edit_comment]
+en = "Edit comment"
+fr = "Modifier le commentaire"
+
+[git.diff_body.delete_comment]
+en = "Delete comment"
+fr = "Supprimer le commentaire"
+
+[git.diff_body.comment_on_this_line]
+en = "Comment on this line"
+fr = "Commenter cette ligne"
+
+[git.diff_body.discard_this_hunk_from_the_working]
+en = "Discard this hunk from the working tree…"
+fr = "Annuler les modifications de ce bloc dans l’arbre de travail…"
+
+[git.diff_body.at_value]
+en = "At {value}"
+fr = "À {value}"
+
+[git.diff_body.lines_new_value]
+en = "Lines {new}–{value}"
+fr = "Lignes {new}–{value}"
+
+[git.diff_body.old_lines_old_value_new_lines]
+en = "Old lines {old}–{value} · new lines {new}–{value4}"
+fr = "Anciennes lignes {old}–{value} · nouvelles lignes {new}–{value4}"
+
+[git.diff_body.expand_count]
+en = "Expand {count, plural, one {{count} line} other {{count} lines}}"
+fr = "Afficher {count, plural, one {{count} ligne} many {{count} lignes} other {{count} lignes}} de plus"
+
+[git.diff_body.expand_down_step_lines]
+en = "Expand down {step} lines"
+fr = "Afficher {step} lignes de plus en dessous"
+
+[git.diff_body.expand_up_step_lines]
+en = "Expand up {step} lines"
+fr = "Afficher {step} lignes de plus au-dessus"
+
+[git.diff_body.expand_all_len_lines]
+en = "Expand all {len} lines"
+fr = "Afficher les {len} lignes"
+
+[git.diff_body.label_lines_value_value3]
+en = "{label} (lines {value}–{value3})"
+fr = "{label} (lignes {value}–{value3})"
+
+[git.diff_body.no_textual_changes]
+en = "No textual changes"
+fr = "Aucune modification du texte"
+
+[git.diff_body.only_the_file_mode_or_metadata]
+en = "Only the file mode or metadata changed."
+fr = "Seuls le mode du fichier ou ses métadonnées ont changé."
+
+[git.diff_body.empty_file]
+en = "Empty file"
+fr = "Fichier vide"
+
+[git.diff_body.this_revision_of_the_file_has]
+en = "This revision of the file has no content."
+fr = "Cette version du fichier est vide."
+
+[git.diff_body.no_history]
+en = "No history"
+fr = "Aucun historique"
+
+[git.diff_body.no_commit_touches_this_file_yet]
+en = "No commit touches this file yet."
+fr = "Aucun commit ne concerne encore ce fichier."
+
+[git.diff_body.unstage_hunk]
+en = "Unstage hunk"
+fr = "Retirer le bloc de l’index"
+
+[git.diff_body.stage_hunk]
+en = "Stage hunk"
+fr = "Indexer le bloc"
+
+[git.diff_body.discard]
+en = "Discard"
+fr = "Annuler les modifications"
+
+[git.diff_body.count_plural_one_deletion_other_deletions]
+en = "{count, plural, one {{count} deletion} other {{count} deletions}}"
+fr = "{count, plural, one {{count} suppression} many {{count} suppressions} other {{count} suppressions}}"
+
+[git.diff_body.count_plural_one_addition_other_additions]
+en = "{count, plural, one {{count} addition} other {{count} additions}}"
+fr = "{count, plural, one {{count} ajout} many {{count} ajouts} other {{count} ajouts}}"
+
+[git.diff_body.count_plural_one_change_other_changes]
+en = "{count, plural, one {{count} change} other {{count} changes}}"
+fr = "{count, plural, one {{count} modification} many {{count} modifications} other {{count} modifications}}"
+
+[git.diff_body.count_plural_one_row_other_rows]
+en = "{count, plural, one {{count} row} other {{count} rows}}"
+fr = "{count, plural, one {{count} ligne} many {{count} lignes} other {{count} lignes}}"
+
+[git.diff_body.count_plural_one_line_other_lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[git.diff_body.count_plural_one_unchanged_line_other]
+en = "{count, plural, one {{count} unchanged line} other {{count} unchanged lines}}"
+fr = "{count, plural, one {{count} ligne inchangée} many {{count} lignes inchangées} other {{count} lignes inchangées}}"
+
+[git.diff_comments.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[git.diff_comments.send_the_lines_and_what_you]
+en = "Send the lines and what you wrote to an agent in this repository"
+fr = "Envoyer les lignes et votre texte à un agent de ce dépôt"
+
+[git.diff_comments.ask_agent]
+en = "Ask agent"
+fr = "Interroger un agent"
+
+[git.diff_comments.leave_a_comment_or_ask_an]
+en = "Leave a comment, or ask an agent about these lines…"
+fr = "Laisser un commentaire ou interroger un agent sur ces lignes…"
+
+[git.diff_comments.comment]
+en = "Comment"
+fr = "Commenter"
+
+[git.diff_comments.edit_comment_lines]
+en = "Edit comment · {lines}"
+fr = "Modifier le commentaire · {lines}"
+
+[git.diff_comments.comment_lines]
+en = "Comment · {lines}"
+fr = "Commenter · {lines}"
+
+[git.diff_comments.value_to_value2]
+en = "{value} to {value2}"
+fr = "{value} pour {value2}"
+
+[git.diff_comments.side_line_value]
+en = "{side} line {value}"
+fr = "{side}, ligne {value}"
+
+[git.diff_comments.side_lines_value_value3]
+en = "{side} lines {value}-{value3}"
+fr = "{side}, lignes {value}-{value3}"
+
+[git.diff_comments.save]
+en = "Save"
+fr = "Enregistrer"
+
+[git.diff_head.view]
+en = "View"
+fr = "Affichage"
+
+[git.diff_head.side]
+en = "Side"
+fr = "Côté"
+
+[git.diff_head.rendered_markdown]
+en = "Rendered Markdown"
+fr = "Rendu Markdown"
+
+[git.diff_head.wrap_long_lines_w]
+en = "Wrap long lines  W"
+fr = "Renvoyer les lignes longues à la ligne  W"
+
+[git.diff_head.wrap_long_lines]
+en = "Wrap long lines"
+fr = "Renvoyer les lignes longues à la ligne"
+
+[git.diff_head.cycle_whitespace_handling]
+en = "Cycle whitespace handling"
+fr = "Passer au mode de gestion des espaces suivant"
+
+[git.diff_head.unified]
+en = "Unified"
+fr = "Unifié"
+
+[git.diff_head.unified_view]
+en = "Unified view"
+fr = "Vue unifiée"
+
+[git.diff_head.side_by_side]
+en = "Side by side"
+fr = "Côte à côte"
+
+[git.diff_head.slider]
+en = "Slider"
+fr = "Curseur"
+
+[git.diff_head.before_and_after_slider]
+en = "Before and after slider"
+fr = "Curseur avant/après"
+
+[git.diff_head.split_view]
+en = "Split view"
+fr = "Vue scindée"
+
+[git.diff_head.previous_change]
+en = "Previous change"
+fr = "Modification précédente"
+
+[git.diff_head.current_change]
+en = "Current change"
+fr = "Modification actuelle"
+
+[git.diff_head.next_change]
+en = "Next change"
+fr = "Modification suivante"
+
+[git.diff_head.edit_the_file_in_a_file]
+en = "Edit the file in a file block  E"
+fr = "Modifier le fichier dans un bloc de fichier  E"
+
+[git.diff_head.edit]
+en = "Edit"
+fr = "Modifier"
+
+[git.diff_head.stage_the_whole_file]
+en = "Stage the whole file"
+fr = "Indexer le fichier entier"
+
+[git.diff_head.stage_file]
+en = "Stage file"
+fr = "Indexer le fichier"
+
+[git.diff_head.unstage_the_whole_file]
+en = "Unstage the whole file"
+fr = "Retirer le fichier entier de l’index"
+
+[git.diff_head.unstage_file]
+en = "Unstage file"
+fr = "Retirer le fichier de l’index"
+
+[git.diff_head.open_in_editor]
+en = "Open in editor"
+fr = "Ouvrir dans l’éditeur"
+
+[git.diff_head.close_esc]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[git.diff_head.close]
+en = "Close"
+fr = "Fermer"
+
+[git.diff_head.no_matches]
+en = "No matches"
+fr = "Aucun résultat"
+
+[git.diff_head.unstage_lines]
+en = "Unstage lines"
+fr = "Retirer les lignes de l’index"
+
+[git.diff_head.stage_lines]
+en = "Stage lines"
+fr = "Indexer les lignes"
+
+[git.diff_head.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[git.diff_head.comment_on_the_picked_lines_c]
+en = "Comment on the picked lines  C"
+fr = "Commenter les lignes sélectionnées  C"
+
+[git.fast_forward.moved]
+en = "Fast-forwarded {branch} by {count, plural, one {{count} commit} other {{count} commits}}"
+
+[git.fast_forward.diverged]
+en = "{branch} has diverged from its upstream"
+
+[git.fast_forward.diverged_sub]
+en = "{name}: not fast-forwarded, merge or rebase it yourself"
+
+[git.diff_head.comment_file]
+en = "Comment on the whole file"
+
+[git.diff_head.comment]
+en = "Comment"
+fr = "Commenter"
+
+[git.diff_head.copy_the_picked_lines]
+en = "Copy the picked lines"
+fr = "Copier les lignes sélectionnées"
+
+[git.diff_head.copy]
+en = "Copy"
+fr = "Copier"
+
+[git.diff_head.clear_the_pick]
+en = "Clear the pick"
+fr = "Effacer la sélection"
+
+[git.diff_head.renamed_from_from]
+en = "Renamed from {from}"
+fr = "Ancien nom : {from}"
+
+[git.diff_head.whitespace_value_b]
+en = "Whitespace: {value}  B"
+fr = "Espaces : {value}  B"
+
+[git.diff_head.unstage_lines_2]
+en = "Unstage {lines}"
+fr = "Retirer {lines} de l’index"
+
+[git.diff_head.stage_lines_2]
+en = "Stage {lines}"
+fr = "Indexer {lines}"
+
+[git.diff_head.discard_lines_from_the_working_tree]
+en = "Discard {lines} from the working tree"
+fr = "Abandonner {lines} dans l’arbre de travail"
+
+[git.diff_head.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[git.diff_head.staged]
+en = "Staged"
+fr = "Indexé"
+
+[git.diff_head.switch_between_the_staged_and_unstaged]
+en = "Switch between the staged and unstaged change"
+fr = "Basculer entre les modifications indexées et non indexées"
+
+[git.diff_head.this_file_has_no_change_on]
+en = "This file has no change on the other side"
+fr = "Ce fichier n’a pas été modifié de l’autre côté"
+
+[git.diff_head.previous_change_rolls_into_the_previous]
+en = "Previous change (rolls into the previous file)"
+fr = "Modification précédente (passer au fichier précédent si nécessaire)"
+
+[git.diff_head.next_change_rolls_into_the_next]
+en = "Next change (rolls into the next file)"
+fr = "Modification suivante (passer au fichier suivant si nécessaire)"
+
+[git.diff_head.find_in_file]
+en = "Find in file"
+fr = "Rechercher dans le fichier"
+
+[git.diff_head.find_in_diff]
+en = "Find in diff"
+fr = "Rechercher dans les différences"
+
+[git.diff_head.diff]
+en = "Diff"
+fr = "Différences"
+
+[git.diff_head.file]
+en = "File"
+fr = "Fichier"
+
+[git.diff_head.history]
+en = "History"
+fr = "Historique"
+
+[git.diff_head.line_picked]
+en = "{count, plural, one { line picked} other { lines picked}}"
+fr = "{count, plural, one { ligne sélectionnée} other { lignes sélectionnées}}"
+
+[git.diff_head.count_plural_one_line_other_lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[git.diff_media.text]
+en = "Text"
+fr = "Texte"
+
+[git.diff_media.text_content]
+en = "Text content"
+fr = "Contenu textuel"
+
+[git.diff_media.binary]
+en = "Binary"
+fr = "Binaire"
+
+[git.diff_media.binary_file]
+en = "Binary file"
+fr = "Fichier binaire"
+
+[git.diff_media.too_large_to_show]
+en = "Too large to show"
+fr = "Trop volumineux pour être affiché"
+
+[git.diff_media.lfs_object_not_fetched]
+en = "LFS object not fetched"
+fr = "Objet LFS non téléchargé"
+
+[git.diff_media.pull_lfs_objects]
+en = "Pull LFS objects"
+fr = "Télécharger les objets LFS"
+
+[git.diff_media.not_in_this_revision]
+en = "not in this revision"
+fr = "absent de cette révision"
+
+[git.diff_media.copy_image]
+en = "Copy image"
+fr = "Copier l’image"
+
+[git.diff_media.copy_color]
+en = "Copy color"
+fr = "Copier la couleur"
+
+[git.diff_media.fit]
+en = "Fit"
+fr = "Ajuster à la fenêtre"
+
+[git.diff_media.actual_size]
+en = "Actual size"
+fr = "Taille réelle"
+
+[git.diff_media.value_is_over_the_value2_limit]
+en = "{value} is over the {value2} limit."
+fr = "{value} dépasse la limite de {value2}."
+
+[git.diff_media.value_is_over_the_value2_limit_2]
+en = "{value} is over the {value2} limit"
+fr = "{value} dépasse la limite de {value2}"
+
+[git.diff_media.lfs_object_value_not_fetched]
+en = "LFS object {value} not fetched"
+fr = "Objet LFS {value} non téléchargé"
+
+[git.diff_media.media]
+en = "Media"
+fr = "Média"
+
+[git.diff_media.deleted]
+en = "Deleted"
+fr = "Supprimé"
+
+[git.diff_media.did_not_exist]
+en = "Did not exist"
+fr = "N’existait pas"
+
+[git.diff_media.the_file_is_gone_on_this]
+en = "The file is gone on this side."
+fr = "Le fichier a été supprimé de ce côté."
+
+[git.diff_media.the_file_is_new_on_this]
+en = "The file is new on this side."
+fr = "Le fichier a été ajouté de ce côté."
+
+[git.diff_media.not_comparable_with_the_other_side]
+en = "Not comparable with the other side."
+fr = "Impossible de comparer avec l’autre côté."
+
+[git.diff_media.no_preview_for_this_format]
+en = "No preview for this format."
+fr = "Aucun aperçu pour ce format."
+
+[git.diff_media.divider_between_old_and_new]
+en = "Divider between old and new"
+fr = "Séparateur entre l’ancien et le nouveau"
+
+[git.diff_media.can_t_show_this_image]
+en = "Can’t show this image"
+fr = "Impossible d’afficher cette image"
+
+[git.diff_media.outside_the_repository]
+en = "outside the repository"
+fr = "hors du dépôt"
+
+[git.diff_media.the_repository_is_not_open]
+en = "the repository is not open"
+fr = "le dépôt n’est pas ouvert"
+
+[git.diff_minimap.change_k_of_n]
+en = "Change {k} of {n}"
+fr = "Modification {k} sur {n}"
+
+[git.diff_minimap.changes_click_to_jump]
+en = "Changes — click to jump"
+fr = "Modifications — cliquer pour y accéder"
+
+[git.diff_phone.view_options]
+en = "View options"
+fr = "Options d’affichage"
+
+[git.diff_phone.side]
+en = "Side"
+fr = "Côté"
+
+[git.diff_phone.this_file_has_no_change_on]
+en = "This file has no change on the other side"
+fr = "Ce fichier ne présente aucune modification de l’autre côté"
+
+[git.diff_phone.back_to_the_diff]
+en = "Back to the diff"
+fr = "Revenir aux différences"
+
+[git.diff_phone.diff_actions]
+en = "Diff actions"
+fr = "Actions sur les différences"
+
+[git.diff_phone.previous_change]
+en = "Previous change"
+fr = "Modification précédente"
+
+[git.diff_phone.current_change]
+en = "Current change"
+fr = "Modification actuelle"
+
+[git.diff_phone.next_change_rolls_into_the_next]
+en = "Next change (rolls into the next file)"
+fr = "Modification suivante (passe au fichier suivant)"
+
+[git.diff_phone.next_change]
+en = "Next change"
+fr = "Modification suivante"
+
+[git.diff_phone.unstage_the_whole_file_and_open]
+en = "Unstage the whole file and open the next staged one"
+fr = "Retirer le fichier entier de l’index et ouvrir le fichier indexé suivant"
+
+[git.diff_phone.unstage_file]
+en = "Unstage file"
+fr = "Retirer le fichier de l’index"
+
+[git.diff_phone.stage_the_whole_file_and_open]
+en = "Stage the whole file and open the next unstaged one"
+fr = "Indexer le fichier entier et ouvrir le fichier non indexé suivant"
+
+[git.diff_phone.stage_file]
+en = "Stage file"
+fr = "Indexer le fichier"
+
+[git.diff_phone.clear_the_pick]
+en = "Clear the pick"
+fr = "Effacer la sélection"
+
+[git.diff_phone.discard]
+en = "Discard…"
+fr = "Abandonner…"
+
+[git.diff_phone.discard_this_hunk_from_the_working]
+en = "Discard this hunk from the working tree…"
+fr = "Abandonner ce bloc de modifications dans l’arbre de travail…"
+
+[git.diff_phone.discard_2]
+en = "Discard"
+fr = "Abandonner"
+
+[git.diff_phone.stage_this_hunk]
+en = "Stage this hunk"
+fr = "Indexer ce bloc"
+
+[git.diff_phone.stage_hunk]
+en = "Stage hunk"
+fr = "Indexer le bloc"
+
+[git.diff_phone.unstage_this_hunk]
+en = "Unstage this hunk"
+fr = "Retirer ce bloc de l’index"
+
+[git.diff_phone.unstage_hunk]
+en = "Unstage hunk"
+fr = "Retirer le bloc de l’index"
+
+[git.diff_phone.mode_back_to_the_diff]
+en = "{mode}: back to the diff"
+fr = "{mode} : revenir aux différences"
+
+[git.diff_phone.discard_count_from_the_working_tree]
+en = "Discard {count} from the working tree"
+fr = "Abandonner {count} dans l’arbre de travail"
+
+[git.diff_phone.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[git.diff_phone.staged]
+en = "Staged"
+fr = "Indexé"
+
+[git.diff_phone.whole_file]
+en = "Whole file"
+fr = "Fichier entier"
+
+[git.diff_phone.history]
+en = "History"
+fr = "Historique"
+
+[git.diff_phone.unstage]
+en = "Unstage"
+fr = "Retirer de l’index"
+
+[git.diff_phone.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.diff_phone.count_plural_one_line_other_lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[git.diff_sheets.filter_changed_files]
+en = "Filter changed files"
+fr = "Filtrer les fichiers modifiés"
+
+[git.diff_sheets.side]
+en = "Side"
+fr = "Côté"
+
+[git.diff_sheets.no_files]
+en = "No files"
+fr = "Aucun fichier"
+
+[git.diff_sheets.view]
+en = "View"
+fr = "Affichage"
+
+[git.diff_sheets.show]
+en = "Show"
+fr = "Afficher"
+
+[git.diff_sheets.diff]
+en = "Diff"
+fr = "Différences"
+
+[git.diff_sheets.whole_file]
+en = "Whole file"
+fr = "Fichier entier"
+
+[git.diff_sheets.history]
+en = "History"
+fr = "Historique"
+
+[git.diff_sheets.whitespace]
+en = "Whitespace"
+fr = "Espaces"
+
+[git.diff_sheets.exact]
+en = "Exact"
+fr = "Comparaison exacte"
+
+[git.diff_sheets.ignore_space]
+en = "Ignore space"
+fr = "Ignorer les espaces"
+
+[git.diff_sheets.ignore_format]
+en = "Ignore format"
+fr = "Ignorer la mise en forme"
+
+[git.diff_sheets.layout]
+en = "Layout"
+fr = "Disposition"
+
+[git.diff_sheets.rendered_markdown]
+en = "Rendered Markdown"
+fr = "Rendu Markdown"
+
+[git.diff_sheets.wrap_long_lines]
+en = "Wrap long lines"
+fr = "Renvoyer les lignes longues à la ligne"
+
+[git.diff_sheets.side_by_side]
+en = "Side by side"
+fr = "Côte à côte"
+
+[git.diff_sheets.file]
+en = "File"
+fr = "Fichier"
+
+[git.diff_sheets.find_in_diff]
+en = "Find in diff"
+fr = "Rechercher dans les différences"
+
+[git.diff_sheets.edit_file]
+en = "Edit file"
+fr = "Modifier le fichier"
+
+[git.diff_sheets.stash_file]
+en = "Stash file"
+fr = "Remiser le fichier"
+
+[git.diff_sheets.copy_file_path]
+en = "Copy file path"
+fr = "Copier le chemin du fichier"
+
+[git.diff_sheets.changed_files]
+en = "Changed files"
+fr = "Fichiers modifiés"
+
+[git.diff_sheets.unstaged]
+en = "Unstaged"
+fr = "Non indexés"
+
+[git.diff_sheets.staged]
+en = "Staged"
+fr = "Indexés"
+
+[git.diff_sheets.files]
+en = "Files"
+fr = "Fichiers"
+
+[git.diff_sheets.count_plural_one_file_other_files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[git.diff_snippet.unstaged_changes]
+en = "unstaged changes"
+fr = "modifications non indexées"
+
+[git.diff_snippet.staged_changes]
+en = "staged changes"
+fr = "modifications indexées"
+
+[git.diff_snippet.commit_value_subject]
+en = "commit {value} {subject}"
+fr = "commit {value} {subject}"
+
+[git.diff_snippet.commit_value]
+en = "commit {value}"
+fr = "commit {value}"
+
+[git.diff_snippet.range_value_value2]
+en = "range {value}^..{value2}"
+fr = "plage {value}^..{value2}"
+
+[git.diff_snippet.range_value_value2_2]
+en = "range {value}..{value2}"
+fr = "plage {value}..{value2}"
+
+[git.editor.read_only_here_edit_e_to]
+en = "Read-only here: Edit (E) to change it"
+fr = "En lecture seule ici : choisir Modifier (E) pour apporter des changements"
+
+[git.editor.the_staged_version_is_read_only]
+en = "The staged version is read-only"
+fr = "La version indexée est en lecture seule"
+
+[git.editor.copy]
+en = "Copy"
+fr = "Copier"
+
+[git.editor.select_all]
+en = "Select all"
+fr = "Tout sélectionner"
+
+[git.editor.find_selection]
+en = "Find selection"
+fr = "Rechercher la sélection"
+
+[git.editor.read_only_view]
+en = "Read-only view"
+fr = "Vue en lecture seule"
+
+[git.editor.press_e_to_edit_the_file]
+en = "Press E to edit the file"
+fr = "Appuyer sur E pour modifier le fichier"
+
+[git.editor.this_version_is_read_only]
+en = "This version is read-only"
+fr = "Cette version est en lecture seule"
+
+[git.editor.value_read_only]
+en = "{value}, read-only"
+fr = "{value}, en lecture seule"
+
+[git.editor.read_only_the_file_at_value]
+en = "Read-only: the file at {value}"
+fr = "Lecture seule : fichier à la révision {value}"
+
+[git.folders.listing]
+en = "Listing…"
+fr = "Chargement de la liste…"
+
+[git.folders.no_folders_here]
+en = "No folders here"
+fr = "Aucun dossier ici"
+
+[git.folders.value_does_not_exist]
+en = "{value} does not exist"
+fr = "{value} n’existe pas"
+
+[git.folders.clone_into]
+en = "Clone into"
+fr = "Cloner dans"
+
+[git.folders.clone_here]
+en = "Clone here"
+fr = "Cloner ici"
+
+[git.folders.folders]
+en = "Folders"
+fr = "Dossiers"
+
+[git.folders.enclosing_folder]
+en = "Enclosing folder"
+fr = "Dossier parent"
+
+[git.graph.detached_head]
+en = "Detached HEAD"
+fr = "HEAD détachée"
+
+[git.graph.search_commits_by_message_author_or]
+en = "Search commits by message, author or SHA"
+fr = "Rechercher des commits par message, auteur ou SHA"
+
+[git.graph.find_commits]
+en = "Find commits"
+fr = "Rechercher des commits"
+
+[git.graph.previous_match]
+en = "Previous match"
+fr = "Résultat précédent"
+
+[git.graph.next_match]
+en = "Next match"
+fr = "Résultat suivant"
+
+[git.graph.close_esc]
+en = "Close  esc"
+fr = "Fermer  esc"
+
+[git.graph.close_search]
+en = "Close search"
+fr = "Fermer la recherche"
+
+[git.graph.branch_tag]
+en = "Branch / Tag"
+fr = "Branche / Étiquette"
+
+[git.graph.graph]
+en = "Graph"
+fr = "Graphe"
+
+[git.graph.commit_message]
+en = "Commit message"
+fr = "Message de commit"
+
+[git.graph.author]
+en = "Author"
+fr = "Auteur"
+
+[git.graph.date]
+en = "Date"
+fr = "Date"
+
+[git.graph.sha]
+en = "SHA"
+fr = "SHA"
+
+[git.graph.commit_history]
+en = "Commit history"
+fr = "Historique des commits"
+
+[git.graph.no_matches]
+en = "No matches"
+fr = "Aucun résultat"
+
+[git.graph.no_commits_yet]
+en = "No commits yet"
+fr = "Aucun commit pour le moment"
+
+[git.graph.review_changes]
+en = "Review changes"
+fr = "Examiner les modifications"
+
+[git.graph.the_working_tree_is_clean]
+en = "The working tree is clean"
+fr = "L’arbre de travail est propre"
+
+[git.graph.loading_older_commits]
+en = "Loading older commits…"
+fr = "Chargement des commits plus anciens…"
+
+[git.graph.load_more_commits]
+en = "Load more commits"
+fr = "Charger plus de commits"
+
+[git.graph.working_tree]
+en = "Working tree"
+fr = "Arbre de travail"
+
+[git.graph.working_tree_click_to_review_and]
+en = "Working tree — click to review and commit"
+fr = "Arbre de travail — cliquer pour examiner les modifications et créer un commit"
+
+[git.graph.not_pushed_to_any_remote]
+en = "Not pushed to any remote"
+fr = "Non envoyé vers un dépôt distant"
+
+[git.graph.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[git.graph.commit_actions]
+en = "Commit actions…"
+fr = "Actions sur le commit…"
+
+[git.graph.value_double_click_to_check_out]
+en = "{value} — double-click to check out"
+fr = "{value} — double-cliquer pour extraire"
+
+[git.graph.value_value2_double_click_to_check]
+en = "{value} · {value2} — double-click to check out"
+fr = "{value} · {value2} — double-cliquer pour extraire"
+
+[git.graph.tag_value_double_click_to_check]
+en = "Tag {value} — double-click to check out"
+fr = "Étiquette {value} — double-cliquer pour extraire"
+
+[git.graph.worktree_value_double_click_to_open]
+en = "Worktree {value} — double-click to open"
+fr = "Arbre de travail {value} — double-cliquer pour ouvrir"
+
+[git.graph.ovnfs_checkout_value_double_click_to]
+en = "ovnfs checkout {value} — double-click to open"
+fr = "ovnfs checkout {value} — double-cliquer pour ouvrir"
+
+[git.graph.value_of_count]
+en = "{value} of {count}"
+fr = "{value} sur {count}"
+
+[git.graph.beginning_of_history_count]
+en = "Beginning of history · {count, plural, one {{count} commit} other {{count} commits}}"
+fr = "Début de l’historique · {count, plural, one {{count} commit} other {{count} commits}}"
+
+[git.graph.value_staged]
+en = "{value} staged"
+fr = "{value} indexés"
+
+[git.graph.value_unstaged]
+en = "{value} unstaged"
+fr = "{value} non indexés"
+
+[git.graph.uncommitted_changes_in_value]
+en = "Uncommitted changes in {value}"
+fr = "Modifications non validées dans {value}"
+
+[git.graph.value_click_to_review_and_commit]
+en = "{value} — click to review and commit, double-click to open this {what}"
+fr = "{value} — cliquer pour vérifier et créer un commit, double-cliquer pour ouvrir : {what}"
+
+[git.graph.open_value]
+en = "Open {value}"
+fr = "Ouvrir {value}"
+
+[git.graph.stage_files_and_write_a_message]
+en = "Stage files and write a message to make the first commit."
+fr = "Indexer les fichiers et rédiger un message pour créer le premier commit."
+
+[git.graph.count_plural_one_conflict_other_conflicts]
+en = "{count, plural, one {{count} conflict} other {{count} conflicts}}"
+fr = "{count, plural, one {{count} conflit} other {{count} conflits}}"
+
+[git.graph.count_plural_one_change_other_changes]
+en = "{count, plural, one {{count} change} other {{count} changes}}"
+fr = "{count, plural, one {{count} modification} many {{count} modifications} other {{count} modifications}}"
+
+[git.graph.worktree]
+en = "worktree"
+fr = "arbre de travail"
+
+[git.graph.checkout]
+en = "checkout"
+fr = "extraction"
+
+[git.graph.value_and_count_more]
+en = "{value} and {count} more"
+fr = "{value} et {count} autres"
+
+[git.inspector.close_esc]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[git.inspector.close_inspector]
+en = "Close inspector"
+fr = "Fermer l’inspecteur"
+
+[git.inspector_detail.not_pushed_yet]
+en = "Not pushed yet"
+fr = "Pas encore poussé"
+
+[git.inspector_detail.not_pushed]
+en = "Not pushed"
+fr = "Non poussé"
+
+[git.inspector_detail.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[git.inspector_detail.pop]
+en = "Pop"
+fr = "Appliquer et supprimer"
+
+[git.inspector_detail.drop]
+en = "Drop…"
+fr = "Supprimer…"
+
+[git.inspector_detail.more_actions]
+en = "More actions"
+fr = "Autres actions"
+
+[git.inspector_detail.copy_sha]
+en = "Copy SHA"
+fr = "Copier le SHA"
+
+[git.inspector_detail.sha]
+en = "SHA"
+fr = "SHA"
+
+[git.inspector_detail.show_in_graph]
+en = "Show in graph"
+fr = "Afficher dans le graphe"
+
+[git.inspector_detail.copy_commit_sha]
+en = "Copy commit SHA"
+fr = "Copier le SHA du commit"
+
+[git.inspector_detail.apply_the_stash_keeping_it]
+en = "Apply the stash, keeping it"
+fr = "Appliquer la remise et la conserver"
+
+[git.inspector_detail.apply_the_stash_and_drop_it]
+en = "Apply the stash and drop it"
+fr = "Appliquer la remise et la supprimer"
+
+[git.inspector_detail.delete_the_stash]
+en = "Delete the stash"
+fr = "Supprimer la remise"
+
+[git.inspector_detail.the_stashed_changes_are_deleted]
+en = "The stashed changes are deleted."
+fr = "Les modifications mises de côté seront supprimées."
+
+[git.inspector_detail.drop_2]
+en = "Drop"
+fr = "Supprimer"
+
+[git.inspector_detail.show_more]
+en = "Show more"
+fr = "Afficher plus"
+
+[git.inspector_detail.drag_to_resize_double_click_to]
+en = "Drag to resize · double-click to reset"
+fr = "Faire glisser pour redimensionner · double-cliquer pour réinitialiser"
+
+[git.inspector_detail.committed_by]
+en = "Committed by"
+fr = "Commit effectué par"
+
+[git.inspector_detail.committed]
+en = "Committed"
+fr = "Date du commit"
+
+[git.inspector_detail.none_root_commit]
+en = "None — root commit"
+fr = "Aucun — commit racine"
+
+[git.inspector_detail.copy_explanation_as_markdown]
+en = "Copy explanation as Markdown"
+fr = "Copier l’explication au format Markdown"
+
+[git.inspector_detail.copy_explanation]
+en = "Copy explanation"
+fr = "Copier l’explication"
+
+[git.inspector_detail.dismiss]
+en = "Dismiss"
+fr = "Ignorer"
+
+[git.inspector_detail.reading_the_change]
+en = "Reading the change…"
+fr = "Analyse de la modification…"
+
+[git.inspector_detail.reword_head_with_this_message]
+en = "Reword HEAD with this message"
+fr = "Remplacer le message de HEAD par celui-ci"
+
+[git.inspector_detail.copy]
+en = "Copy"
+fr = "Copier"
+
+[git.inspector_detail.only_head_can_be_reworded_here]
+en = "Only HEAD can be reworded here"
+fr = "Seul le message de HEAD peut être modifié ici"
+
+[git.inspector_detail.files]
+en = "Files"
+fr = "Fichiers"
+
+[git.inspector_detail.show_every_file_of_the_commit]
+en = "Show every file of the commit (unchanged dimmed)"
+fr = "Afficher tous les fichiers du commit (griser les fichiers inchangés)"
+
+[git.inspector_detail.all_files]
+en = "All files"
+fr = "Tous les fichiers"
+
+[git.inspector_detail.value_actions]
+en = "{value} actions"
+fr = "Actions pour {value}"
+
+[git.inspector_detail.open_p]
+en = "Open {p}"
+fr = "Ouvrir {p}"
+
+[git.inspector_detail.value_value2_ago]
+en = "{value} · {value2} ago"
+fr = "{value} · il y a {value2}"
+
+[git.inspector_detail.jump_to_p]
+en = "Jump to {p}"
+fr = "Aller à {p}"
+
+[git.inspector_detail.n_commits]
+en = "{n, plural, one {{n} commits} other {{n} commits}}"
+fr = "{n, plural, one {{n} commit} other {{n} commits}}"
+
+[git.inspector_detail.n_commits_selected]
+en = "{n} commits selected"
+fr = "Commits sélectionnés : {n}"
+
+[git.inspector_detail.stash]
+en = "Stash"
+fr = "Remise"
+
+[git.inspector_detail.commit]
+en = "Commit"
+fr = "Commit"
+
+[git.inspector_detail.newer_commit]
+en = "Newer commit"
+fr = "Commit plus récent"
+
+[git.inspector_detail.older_commit]
+en = "Older commit"
+fr = "Commit plus ancien"
+
+[git.inspector_detail.explaining]
+en = "Explaining…"
+fr = "Génération de l’explication…"
+
+[git.inspector_detail.explain_with_ai]
+en = "Explain with AI"
+fr = "Expliquer avec l’IA"
+
+[git.inspector_detail.branch]
+en = "Branch"
+fr = "Branche"
+
+[git.inspector_detail.tag]
+en = "Tag"
+fr = "Étiquette"
+
+[git.inspector_detail.reword]
+en = "Reword"
+fr = "Modifier le message"
+
+[git.inspector_detail.checkout]
+en = "Checkout"
+fr = "Basculer vers ce commit"
+
+[git.inspector_detail.cherry_pick]
+en = "Cherry-pick"
+fr = "Appliquer ce commit"
+
+[git.inspector_detail.base]
+en = "Base"
+fr = "Base"
+
+[git.inspector_detail.parent]
+en = "Parent"
+fr = "Parent"
+
+[git.inspector_detail.improve_this_message_with_ai]
+en = "Improve this message with AI"
+fr = "Améliorer ce message avec l’IA"
+
+[git.inspector_detail.explain_this_commit_with_ai]
+en = "Explain this commit with AI"
+fr = "Expliquer ce commit avec l’IA"
+
+[git.inspector_detail.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[git.inspector_detail.parents]
+en = "Parents"
+fr = "Parents"
+
+[git.inspector_detail.explanation]
+en = "Explanation"
+fr = "Explication"
+
+[git.inspector_detail.suggested_message]
+en = "Suggested message"
+fr = "Message suggéré"
+
+[git.inspector_detail.conflicts_resolved_in_merge]
+en = "{count, plural, one {{count} conflict} other {{count} conflicts}} resolved in this merge"
+fr = "Résolution dans cette fusion : {count, plural, one {{count} conflit} other {{count} conflits}}"
+
+[git.inspector_detail.count_plural_one_author_other_authors]
+en = "{count, plural, one {{count} author} other {{count} authors}}"
+fr = "{count, plural, one {{count} auteur} other {{count} auteurs}}"
+
+[git.inspector_detail.drop_stash]
+en = "Drop {stash}?"
+fr = "Supprimer la remise {stash} ?"
+
+[git.inspector_mod.working_tree]
+en = "Working tree"
+fr = "Arbre de travail"
+
+[git.menus.review_selected_commits]
+en = "Review selected commits"
+fr = "Passer en revue les commits sélectionnés"
+
+[git.menus.create_branch_here]
+en = "Create branch here…"
+fr = "Créer une branche ici…"
+
+[git.menus.create_tag_here]
+en = "Create tag here…"
+fr = "Créer une étiquette ici…"
+
+[git.menus.reset_hard]
+en = "Reset hard?"
+fr = "Forcer la réinitialisation ?"
+
+[git.menus.reset_hard_2]
+en = "Reset hard"
+fr = "Forcer la réinitialisation"
+
+[git.menus.save_as_patch]
+en = "Save as patch…"
+fr = "Enregistrer comme fichier patch…"
+
+[git.menus.explain_with_ai]
+en = "Explain with AI"
+fr = "Expliquer avec l’IA"
+
+[git.menus.checkout]
+en = "Checkout"
+fr = "Basculer"
+
+[git.menus.the_branch_reference_is_removed_undo]
+en = "The branch reference is removed; undo restores it."
+fr = "La référence de la branche est supprimée. Annuler l’opération la restaure."
+
+[git.menus.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[git.menus.delete_on_remote]
+en = "Delete on remote…"
+fr = "Supprimer sur le dépôt distant…"
+
+[git.menus.copy_prefix]
+en = "Copy prefix"
+fr = "Copier le préfixe"
+
+[git.menus.merge_into_current_branch]
+en = "Merge into current branch"
+fr = "Fusionner dans la branche actuelle"
+
+[git.menus.only_the_local_tag_is_removed]
+en = "Only the local tag is removed."
+fr = "Seule l’étiquette locale est supprimée."
+
+[git.menus.the_stashed_changes_are_deleted]
+en = "The stashed changes are deleted."
+fr = "Les modifications mises de côté sont supprimées."
+
+[git.menus.drop]
+en = "Drop"
+fr = "Supprimer"
+
+[git.menus.discard_changes]
+en = "Discard changes…"
+fr = "Abandonner les modifications…"
+
+[git.menus.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[git.menus.the_file_is_removed_from_disk]
+en = "The file is removed from disk."
+fr = "Le fichier est supprimé du disque."
+
+[git.menus.open_with_default_app]
+en = "Open with default app"
+fr = "Ouvrir avec l’application par défaut"
+
+[git.menus.show]
+en = "Show"
+fr = "Afficher"
+
+[git.menus.copy_lines]
+en = "Copy lines"
+fr = "Copier les lignes"
+
+[git.menus.fast_forward_cur_to_full]
+en = "Fast-forward {cur} to {full}"
+fr = "Avancer {cur} jusqu’à {full} (fast-forward)"
+
+[git.menus.merge_full_into_cur]
+en = "Merge {full} into {cur}"
+fr = "Fusionner {full} dans {cur}"
+
+[git.menus.rebase_cur_onto_full]
+en = "Rebase {cur} onto {full}"
+fr = "Rebaser {cur} sur {full}"
+
+[git.menus.delete_n]
+en = "Delete {n}?"
+fr = "Supprimer {n} ?"
+
+[git.menus.delete_r_n]
+en = "Delete {r}/{n}?"
+fr = "Supprimer {r}/{n} ?"
+
+[git.menus.runs_git_push_r_delete_n]
+en = "Runs git push {r} --delete {n}."
+fr = "Exécute git push {r} --delete {n}."
+
+[git.menus.delete_count]
+en = "Delete {count, plural, one {{count} branch} other {{count} branches}}…"
+fr = "Supprimer {count, plural, one {{count} branche} other {{count} branches}}…"
+
+[git.menus.delete_one]
+en = "Delete {one}?"
+fr = "Supprimer {one} ?"
+
+[git.menus.delete_count_what_under_prefix]
+en = "Delete {count} {what} under {prefix}?"
+fr = "Supprimer {count} {what} sous le préfixe {prefix} ?"
+
+[git.menus.value_are_removed_undo_restores_them]
+en = "{value} are removed; undo restores them."
+fr = "{value} ont été supprimées. Annuler pour les rétablir."
+
+[git.menus.one_stays_it_is_checked_out]
+en = " {one} stays: it is checked out."
+fr = " La branche {one} reste en place, car elle est active."
+
+[git.menus.value_stay_they_are_checked_out]
+en = " {value} stay: they are checked out."
+fr = " Les branches {value} restent en place, car elles sont actives."
+
+[git.menus.value_and_last]
+en = "{value} and {last}"
+fr = "{value} et {last}"
+
+[git.menus.value_and_count_more]
+en = "{value} and {count} more"
+fr = "{value} et {count} autres"
+
+[git.menus.push_to_remote]
+en = "Push to {remote}"
+fr = "Pousser vers {remote}"
+
+[git.menus.delete_tag_n]
+en = "Delete tag {n}?"
+fr = "Supprimer le tag {n} ?"
+
+[git.menus.discard_changes_to_value]
+en = "Discard changes to {value}?"
+fr = "Abandonner les modifications apportées à {value} ?"
+
+[git.menus.ignore_all_ext_files]
+en = "Ignore all .{ext} files"
+fr = "Ignorer tous les fichiers .{ext}"
+
+[git.menus.stage_count_files]
+en = "{count, plural, one {Stage {count} file} other {Stage {count} files}}"
+fr = "{count, plural, one {Indexer {count} fichier} many {Indexer {count} fichiers} other {Indexer {count} fichiers}}"
+
+[git.menus.unstage_count_files]
+en = "{count, plural, one {Unstage {count} file} other {Unstage {count} files}}"
+fr = "{count, plural, one {Désindexer {count} fichier} many {Désindexer {count} fichiers} other {Désindexer {count} fichiers}}"
+
+[git.menus.open_terminal_here]
+en = "Open terminal here"
+fr = "Ouvrir un terminal ici"
+
+[git.menus.open]
+en = "Open"
+fr = "Ouvrir"
+
+[git.menus.delete_value]
+en = "Delete {value}?"
+fr = "Supprimer {value} ?"
+
+[git.menus.open_in_label]
+en = "Open in {label}"
+fr = "Ouvrir dans {label}"
+
+[git.menus.merge_s_into_t]
+en = "Merge {s} into {t}"
+fr = "Fusionner {s} dans {t}"
+
+[git.menus.rebase_s_onto_t]
+en = "Rebase {s} onto {t}"
+fr = "Rebaser {s} sur {t}"
+
+[git.menus.fast_forward_t_to_s]
+en = "Fast-forward {t} to {s}"
+fr = "Avancer {t} jusqu’à {s} sans commit de fusion"
+
+[git.menus.stage_lines]
+en = "Stage {lines}"
+fr = "Indexer {lines}"
+
+[git.menus.discard_lines]
+en = "Discard {lines}…"
+fr = "Abandonner {lines}…"
+
+[git.menus.unstage_lines]
+en = "Unstage {lines}"
+fr = "Retirer {lines} de l’index"
+
+[git.menus.no_what_configured]
+en = "No {what} configured"
+fr = "Aucun {what} configuré"
+
+[git.menus.could_not_open_the_what]
+en = "Could not open the {what}"
+fr = "Impossible d’ouvrir : {what}"
+
+[git.menus.every_uncommitted_change_in_the_working]
+en = "Every uncommitted change in the working tree and index is discarded."
+fr = "Toutes les modifications non commitées dans l’arbre de travail et l’index Git sont abandonnées."
+
+[git.menus.gone_branches]
+en = "gone branches"
+fr = "branches sans correspondant distant"
+
+[git.menus.branches]
+en = "branches"
+fr = "branches"
+
+[git.menus.the_file_returns_to_its_staged]
+en = "The file returns to its staged state; untracked files are deleted."
+fr = "Le fichier revient à son état indexé ; les fichiers non suivis sont supprimés."
+
+[git.menus.nothing_to_do]
+en = "Nothing to do"
+fr = "Rien à faire"
+
+[git.menus.copied]
+en = "Copied"
+fr = "Copié"
+
+[git.menus.set_one_in_preferences_git]
+en = "set one in Preferences › Git"
+fr = "En configurer dans Préférences › Git"
+
+[git.menus.one_removed_undo]
+en = "{name} is removed; undo restores it."
+fr = "{name} a été supprimé. Annuler pour rétablir."
+
+[git.menus.delete_gone_count]
+en = "Delete {count, plural, one {{count} gone branch} other {{count} gone branches}}…"
+fr = "Supprimer {count, plural, one {{count} branche sans correspondant distant} other {{count} branches sans correspondant distant}}…"
+
+[git.menus.count_plural_one_line_other_lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[git.menus.drop_stash_2]
+en = "Drop {stash}?"
+fr = "Supprimer la remise {stash} ?"
+
+[git.menus.editor]
+en = "editor"
+fr = "éditeur"
+
+[git.mod.drag_to_resize]
+en = "Drag to resize"
+fr = "Faire glisser pour redimensionner"
+
+[git.mod.the_git_block_shows_no_repository]
+en = "the git block shows no repository"
+fr = "Le bloc Git n’affiche aucun dépôt"
+
+[git.mod.no_pane_has_focus]
+en = "no pane has focus"
+fr = "Aucun volet n’est actif"
+
+[git.mod.changes]
+en = "Changes"
+fr = "Modifications"
+
+[git.mod.value_is_not_inside_a_git]
+en = "{value} is not inside a git repository"
+fr = "{value} ne se trouve pas dans un dépôt Git"
+
+[git.mod.count_commits]
+en = "{count} commits"
+fr = "{count} commits"
+
+[git.mod.dir_value_of_of]
+en = "{value} of {of} · {dir}"
+fr = "{value} sur {of} · {dir}"
+
+[git.mod.cannot_open_the_repository]
+en = "Cannot open the repository"
+fr = "Impossible d’ouvrir le dépôt"
+
+[git.mod.detached]
+en = "detached"
+fr = "détaché"
+
+[git.mod.still_loading_the_repository]
+en = "Still loading the repository"
+fr = "Le dépôt est toujours en cours de chargement"
+
+[git.mod.try_again_in_a_moment]
+en = "try again in a moment"
+fr = "Réessayer dans un instant"
+
+[git.mod.unattached_host]
+en = "{path} is on {host}, which is not attached to Aiden: attach it as a host to open its repositories"
+fr = "{path} se trouve sur {host}, qui n’est pas connecté à Aiden. Connecter cet hôte pour ouvrir ses dépôts."
+
+[git.pages.repository]
+en = "Repository"
+fr = "Dépôt"
+
+[git.pages.history]
+en = "History"
+fr = "Historique"
+
+[git.pages.select_a_range_of_commits]
+en = "Select a range of commits"
+fr = "Sélectionner une plage de commits"
+
+[git.pages.select]
+en = "Select"
+fr = "Sélectionner"
+
+[git.pages.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[git.pages.sync]
+en = "Sync"
+fr = "Synchroniser"
+
+[git.pages.switch_branch]
+en = "Switch branch"
+fr = "Changer de branche"
+
+[git.pages.pull_hold_for_its_mode]
+en = "Pull (hold for its mode)"
+fr = "Tirer (maintenir pour choisir le mode)"
+
+[git.pages.push]
+en = "Push"
+fr = "Pousser"
+
+[git.pages.repository_actions]
+en = "Repository actions"
+fr = "Actions du dépôt"
+
+[git.pages.range]
+en = "Range"
+fr = "Plage"
+
+[git.pages.copy_range]
+en = "Copy range"
+fr = "Copier la plage"
+
+[git.pages.refs]
+en = "Refs"
+fr = "Références"
+
+[git.pages.filter_branches_tags_stashes]
+en = "Filter branches, tags, stashes…"
+fr = "Filtrer les branches, tags et remises…"
+
+[git.pages.filter_refs]
+en = "Filter refs"
+fr = "Filtrer les références"
+
+[git.pages.branch]
+en = "Branch"
+fr = "Branche"
+
+[git.pages.tap_the_first_commit]
+en = "Tap the first commit"
+fr = "Toucher le premier commit"
+
+[git.pages.tap_the_last_commit]
+en = "Tap the last commit"
+fr = "Toucher le dernier commit"
+
+[git.pages.view_commits]
+en = "View commits"
+fr = "Afficher les commits"
+
+[git.pages.pull]
+en = "Pull"
+fr = "Tirer"
+
+[git.pages.upstream_gone]
+en = "upstream gone"
+fr = "branche amont supprimée"
+
+[git.pages.local]
+en = "local"
+fr = "local"
+
+[git.pages.apply_and_drop_this_stash]
+en = "Apply and drop this stash"
+fr = "Appliquer et supprimer cette remise"
+
+[git.pages.pop]
+en = "Pop"
+fr = "Appliquer et supprimer la remise"
+
+[git.pages.remote]
+en = "remote"
+fr = "distant"
+
+[git.pages.checked_out]
+en = "checked out"
+fr = "active"
+
+[git.pages.local_only]
+en = "local only"
+fr = "uniquement en local"
+
+[git.pages.branched_from]
+en = "Branched from "
+fr = "Branche créée à partir de "
+
+[git.pages.shared_history]
+en = "Shared history"
+fr = "Historique commun"
+
+[git.pages.show_in_history]
+en = "Show in History"
+fr = "Afficher dans l’historique"
+
+[git.pages.checkout]
+en = "Checkout"
+fr = "Basculer"
+
+[git.pages.more]
+en = "More"
+fr = "Plus"
+
+[git.pages.nothing]
+en = "Nothing"
+fr = "Rien"
+
+[git.pages.reset_keep_my_changes]
+en = "Reset, keep my changes"
+fr = "Réinitialiser en conservant mes modifications"
+
+[git.pages.apply_then_drop_pop]
+en = "Apply, then drop (Pop)"
+fr = "Appliquer, puis supprimer la remise (Pop)"
+
+[git.pages.find_or_create_a_branch]
+en = "Find or create a branch"
+fr = "Rechercher ou créer une branche"
+
+[git.pages.branches]
+en = "Branches"
+fr = "Branches"
+
+[git.pages.new_branch]
+en = "New branch"
+fr = "Nouvelle branche"
+
+[git.pages.synced]
+en = "synced"
+fr = "synchronisé"
+
+[git.pages.local_2]
+en = "Local"
+fr = "Local"
+
+[git.pages.nothing_to_undo]
+en = "Nothing to undo"
+fr = "Rien à annuler"
+
+[git.pages.pull_integration_strategy]
+en = "Pull integration strategy"
+fr = "Stratégie d’intégration lors d’un pull"
+
+[git.pages.push_normally]
+en = "Push normally"
+fr = "Pousser sans forcer"
+
+[git.pages.isn_t_tracked_by_git_yet]
+en = " isn’t tracked by git yet. Start tracking it, or clone a project."
+fr = " n’est pas encore suivi par Git. Commencez à le suivre ou clonez un projet."
+
+[git.pages.clone_repository]
+en = "Clone repository…"
+fr = "Cloner un dépôt…"
+
+[git.pages.count_commits]
+en = "{count} commits"
+fr = "{count} commits"
+
+[git.pages.n_selected]
+en = "{n} selected"
+fr = "{n} sélectionnés"
+
+[git.pages.view_count_commits]
+en = "View {count} commits"
+fr = "Afficher {count} commits"
+
+[git.pages.branch_name_switch_branch]
+en = "Branch {name}: switch branch"
+fr = "Branche {name} : basculer vers cette branche"
+
+[git.pages.push_value_commits]
+en = "Push {value, plural, one {{value} commits} other {{value} commits}}"
+fr = "Pousser {value, plural, one {{value} commit} other {{value} commits}}"
+
+[git.pages.no_value]
+en = "No {value}"
+fr = "Pas de {value}"
+
+[git.pages.tracks_u]
+en = "tracks {u}"
+fr = "suit {u}"
+
+[git.pages.sep_last_commit_value]
+en = "{sep}last commit {value}"
+fr = "{sep}dernier commit {value}"
+
+[git.pages.only_on_full]
+en = "Only on {full}"
+fr = "Uniquement sur {full}"
+
+[git.pages.only_on_value]
+en = "Only on {value}"
+fr = "Uniquement sur {value}"
+
+[git.pages.tip_value]
+en = "tip {value}"
+fr = "commit de tête {value}"
+
+[git.pages.full_actions]
+en = "{full} actions"
+fr = "Actions pour {full}"
+
+[git.pages.merged_value_into_into]
+en = "Merged {value} into {into}"
+fr = "{value} a été fusionné dans {into}"
+
+[git.pages.merge_into_value]
+en = "Merge into {value}"
+fr = "Fusionner dans {value}"
+
+[git.pages.more_for_full]
+en = "More for {full}"
+fr = "Plus d’options pour {full}"
+
+[git.pages.merge_into_head]
+en = "Merge into {head}"
+fr = "Fusionner dans {head}"
+
+[git.pages.rebase_head_onto_it]
+en = "Rebase {head} onto it"
+fr = "Rebaser {head} sur cette branche"
+
+[git.pages.fast_forward_head_to_it]
+en = "Fast-forward {head} to it"
+fr = "Avancer {head} jusqu’à cette branche (fast-forward)"
+
+[git.pages.deleted_n]
+en = "Deleted {n}"
+fr = "{n} a été supprimé"
+
+[git.pages.delete_on_r]
+en = "Delete on {r}…"
+fr = "Supprimer sur {r}…"
+
+[git.pages.delete_r_n]
+en = "Delete {r}/{n}?"
+fr = "Supprimer {r}/{n} ?"
+
+[git.pages.runs_git_push_r_delete_n]
+en = "Runs git push {r} --delete {n}: the branch is removed from {r} for everyone."
+fr = "Exécute git push {r} --delete {n} : la branche est supprimée de {r} pour tout le monde."
+
+[git.pages.delete_r_n_2]
+en = "Delete {r}/{n}"
+fr = "Supprimer {r}/{n}"
+
+[git.pages.merged_rev_into_head]
+en = "Merged {rev} into {head}"
+fr = "{rev} a été fusionné dans {head}"
+
+[git.pages.push_to_r]
+en = "Push to {r}"
+fr = "Pousser vers {r}"
+
+[git.pages.reset_branch_here]
+en = "Reset {branch} here"
+fr = "Réinitialiser {branch} ici"
+
+[git.pages.branch_moves_to_value]
+en = "{branch} moves to {value}."
+fr = "{branch} pointe désormais sur {value}."
+
+[git.pages.branch_moves_back_count_undo_can]
+en = "{branch} moves back {count, plural, one {{count} commit} other {{count} commits}} (Undo can move it forward again)."
+fr = "{branch} recule de {count, plural, one {{count} commit} other {{count} commits}} (l’action Annuler permet de rétablir sa position précédente)."
+
+[git.pages.reset_branch_to_value]
+en = "Reset {branch} to {value}?"
+fr = "Réinitialiser {branch} sur {value} ?"
+
+[git.pages.reset_branch_to_value_2]
+en = "Reset {branch} to {value}"
+fr = "Réinitialiser {branch} sur {value}"
+
+[git.pages.reset_branch_to_value_and_discard]
+en = "Reset {branch} to {value} and discard changes?"
+fr = "Réinitialiser {branch} sur {value} et abandonner les modifications ?"
+
+[git.pages.moves_these_uncommitted_changes_are_deleted]
+en = "{moves} These uncommitted changes are deleted and can’t be undone:"
+fr = "{moves} Ces modifications non commitées seront définitivement supprimées :"
+
+[git.pages.discard_count_and_reset]
+en = "Discard {count, plural, one {{count} file} other {{count} files}} and reset"
+fr = "Abandonner les modifications de {count, plural, one {{count} fichier} other {{count} fichiers}} et réinitialiser"
+
+[git.pages.stashed_on_on]
+en = ", stashed on {on}"
+fr = ", mise de côté sur {on}"
+
+[git.pages.message_on_dropping_deletes_it_for]
+en = "“{message}”{on}. Dropping deletes it for good; undo can’t bring it back."
+fr = "« {message} »{on}. La suppression de cette remise est définitive : impossible de la récupérer avec Annuler."
+
+[git.pages.value_on_head]
+en = "{value} · on {head}"
+fr = "{value} · sur {head}"
+
+[git.pages.create_create_from_head]
+en = "Create {create} from {head}"
+fr = "Créer {create} à partir de {head}"
+
+[git.pages.checkout_leaf]
+en = "Checkout {leaf}"
+fr = "Basculer vers {leaf}"
+
+[git.pages.value_head_value3_ahead_value4_behind]
+en = "{value} · ⎇ {head} · ↑{value3} ahead, ↓{value4} behind"
+fr = "{value} · ⎇ {head} · ↑{value3} d’avance, ↓{value4} de retard"
+
+[git.pages.from_head]
+en = "from {head}"
+fr = "à partir de {head}"
+
+[git.pages.force_push_to_target]
+en = "Force push to {target}?"
+fr = "Forcer la poussée vers {target} ?"
+
+[git.pages.force_push_to_target_2]
+en = "Force push to {target}"
+fr = "Forcer la poussée vers {target}"
+
+[git.pages.stashes]
+en = "Stashes"
+fr = "Remises"
+
+[git.pages.tags]
+en = "Tags"
+fr = "Tags"
+
+[git.pages.remotes]
+en = "Remotes"
+fr = "Dépôts distants"
+
+[git.pages.worktrees]
+en = "Worktrees"
+fr = "Arbres de travail"
+
+[git.pages.stash_changes]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.pages.new_tag_at_head]
+en = "New tag at HEAD"
+fr = "Nouveau tag sur HEAD"
+
+[git.pages.add_remote]
+en = "Add remote"
+fr = "Ajouter un dépôt distant"
+
+[git.pages.latest]
+en = " · latest"
+fr = " · le plus récent"
+
+[git.pages.create_branch_here]
+en = "Create branch here…"
+fr = "Créer une branche ici…"
+
+[git.pages.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[git.pages.copy_name]
+en = "Copy name"
+fr = "Copier le nom"
+
+[git.pages.merge_into_current_branch]
+en = "Merge into current branch"
+fr = "Fusionner dans la branche actuelle"
+
+[git.pages.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[git.pages.drop]
+en = "Drop…"
+fr = "Supprimer la remise…"
+
+[git.pages.create_tag_here]
+en = "Create tag here…"
+fr = "Créer un tag ici…"
+
+[git.pages.edit_message]
+en = "Edit message…"
+fr = "Modifier le message…"
+
+[git.pages.cherry_pick]
+en = "Cherry-pick"
+fr = "Appliquer le commit (cherry-pick)"
+
+[git.pages.keep_all_changes]
+en = "Keep all changes"
+fr = "Conserver toutes les modifications"
+
+[git.pages.keep_working_copy]
+en = "Keep working copy"
+fr = "Conserver la copie de travail"
+
+[git.pages.discard_all_changes]
+en = "Discard all changes"
+fr = "Abandonner toutes les modifications"
+
+[git.pages.select_range_from_here]
+en = "Select range from here"
+fr = "Sélectionner une plage à partir d’ici"
+
+[git.pages.copy_sha]
+en = "Copy SHA"
+fr = "Copier le SHA"
+
+[git.pages.save_as_patch]
+en = "Save as patch…"
+fr = "Enregistrer sous forme de patch…"
+
+[git.pages.explain_with_ai]
+en = "Explain with AI"
+fr = "Expliquer avec l’IA"
+
+[git.pages.fetch_all]
+en = "Fetch all"
+fr = "Tout récupérer"
+
+[git.pages.new_branch_2]
+en = "New branch…"
+fr = "Nouvelle branche…"
+
+[git.pages.stash]
+en = "Stash…"
+fr = "Remiser…"
+
+[git.pages.undo]
+en = "Undo"
+fr = "Annuler"
+
+[git.pages.fetch_only]
+en = "Fetch only"
+fr = "Récupérer sans intégrer"
+
+[git.pages.fast_fwd]
+en = "Fast-fwd"
+fr = "Avance rapide"
+
+[git.pages.ff_only]
+en = "FF only"
+fr = "Avance rapide uniquement"
+
+[git.pages.rebase]
+en = "Rebase"
+fr = "Rebaser"
+
+[git.pages.create_tag_at_head]
+en = "Create tag at HEAD…"
+fr = "Créer un tag sur HEAD…"
+
+[git.pages.add_remote_2]
+en = "Add remote…"
+fr = "Ajouter un dépôt distant…"
+
+[git.pages.github_url]
+en = "GitHub · URL"
+fr = "GitHub · URL"
+
+[git.pages.git_lfs]
+en = "Git LFS"
+fr = "Git LFS"
+
+[git.pages.pull_push_prune]
+en = "Pull · Push · Prune"
+fr = "Intégrer · Envoyer · Nettoyer"
+
+[git.pages.open_terminal_here]
+en = "Open terminal here"
+fr = "Ouvrir un terminal ici"
+
+[git.pages.clone_or_create_repository]
+en = "Clone or create repository…"
+fr = "Cloner ou créer un dépôt…"
+
+[git.pages.force_push_with_lease]
+en = "Force push with lease…"
+fr = "Forcer l’envoi avec vérification (force-with-lease)…"
+
+[git.pages.no_repository_here]
+en = "No repository here"
+fr = "Aucun dépôt ici"
+
+[git.pages.create_repository]
+en = "Create repository"
+fr = "Créer un dépôt"
+
+[git.pages.stash_on_branch]
+en = "{stash} · on {branch}"
+fr = "{stash} · sur {branch}"
+
+[git.pages.drop_stash]
+en = "Drop {stash}"
+fr = "Supprimer {stash}"
+
+[git.pages.count_plural_one_branch_other_branches]
+en = "{count, plural, one {{count} branch} other {{count} branches}}"
+fr = "{count, plural, one {{count} branche} other {{count} branches}}"
+
+[git.pages.count_plural_one_remote_other_remotes]
+en = "{count, plural, one {{count} remote} other {{count} remotes}}"
+fr = "{count, plural, one {{count} dépôt distant} other {{count} dépôts distants}}"
+
+[git.pages.count_plural_one_changed_file_other]
+en = "{count, plural, one {{count} changed file} other {{count} changed files}}"
+fr = "{count, plural, one {{count} fichier modifié} other {{count} fichiers modifiés}}"
+
+[git.pages.drop_stash_2]
+en = "Drop {stash}?"
+fr = "Supprimer {stash} ?"
+
+[git.pages.force_push_warning]
+en = "{target} is overwritten with your {head}, unless someone pushed to it since you last fetched."
+fr = "{target} sera remplacé par votre {head}, sauf si quelqu’un y a envoyé des modifications depuis votre dernière récupération."
+
+[git.pages.empty_branches]
+en = "branches"
+fr = "branches"
+
+[git.pages.empty_stashes]
+en = "stashes"
+fr = "remises"
+
+[git.pages.empty_tags]
+en = "tags"
+fr = "tags"
+
+[git.pages.empty_remotes]
+en = "remotes"
+fr = "dépôts distants"
+
+[git.pages.empty_worktrees]
+en = "worktrees"
+fr = "arbres de travail"
+
+[git.pages.empty_submodules]
+en = "submodules"
+fr = "sous-modules"
+
+[git.pages.untracked]
+en = "untracked"
+fr = "non suivi"
+
+[git.pages.staged]
+en = "staged"
+fr = "indexé"
+
+[git.palette.force_push]
+en = "Force push?"
+fr = "Forcer l’envoi ?"
+
+[git.palette.force_push_2]
+en = "Force push"
+fr = "Forcer l’envoi"
+
+[git.palette.reset_hard]
+en = "Reset hard?"
+fr = "Réinitialiser en supprimant les modifications ?"
+
+[git.palette.reset_hard_2]
+en = "Reset hard"
+fr = "Réinitialiser en mode hard"
+
+[git.palette.staged_staged]
+en = "{staged} staged"
+fr = "{staged} dans l’index"
+
+[git.palette.unstaged_unstaged]
+en = "{unstaged} unstaged"
+fr = "{unstaged} hors de l’index"
+
+[git.palette.undo_label]
+en = "Undo {label}"
+fr = "Annuler {label}"
+
+[git.palette.redo_label]
+en = "Redo {label}"
+fr = "Rétablir {label}"
+
+[git.palette.continue_op]
+en = "Continue {op}"
+fr = "Poursuivre {op}"
+
+[git.palette.abort_op]
+en = "Abort {op}"
+fr = "Abandonner {op}"
+
+[git.palette.pull_value]
+en = "Pull: {value}"
+fr = "Pull : {value}"
+
+[git.palette.lfs_value]
+en = "LFS: {value}"
+fr = "LFS : {value}"
+
+[git.palette.reset_branch_here_what]
+en = "Reset {branch} here — {what}"
+fr = "Réinitialiser {branch} ici — {what}"
+
+[git.palette.then_run_commit_again_or_press]
+en = "then run Commit again, or press {value} in the composer"
+fr = "puis relancer « Créer un commit » ou appuyer sur {value} dans l’éditeur de commit"
+
+[git.palette.diff]
+en = "Diff"
+fr = "Diff"
+
+[git.palette.branches]
+en = "Branches"
+fr = "Branches"
+
+[git.palette.commits]
+en = "Commits"
+fr = "Commits"
+
+[git.palette.next_change]
+en = "Next change"
+fr = "Modification suivante"
+
+[git.palette.previous_change]
+en = "Previous change"
+fr = "Modification précédente"
+
+[git.palette.next_file]
+en = "Next file"
+fr = "Fichier suivant"
+
+[git.palette.previous_file]
+en = "Previous file"
+fr = "Fichier précédent"
+
+[git.palette.toggle_line_wrap]
+en = "Toggle line wrap"
+fr = "Activer ou désactiver le retour à la ligne automatique"
+
+[git.palette.cycle_whitespace_handling]
+en = "Cycle whitespace handling"
+fr = "Faire défiler les modes de prise en compte des espaces"
+
+[git.palette.toggle_rendered_markdown]
+en = "Toggle rendered Markdown"
+fr = "Activer ou désactiver le rendu Markdown"
+
+[git.palette.expand_context]
+en = "Expand context"
+fr = "Afficher plus de contexte"
+
+[git.palette.toggle_all_unchanged_lines]
+en = "Toggle all unchanged lines"
+fr = "Afficher ou masquer toutes les lignes inchangées"
+
+[git.palette.unified_view]
+en = "Unified view"
+fr = "Vue unifiée"
+
+[git.palette.split_view]
+en = "Split view"
+fr = "Vue côte à côte"
+
+[git.palette.view_diff]
+en = "View diff"
+fr = "Afficher le diff"
+
+[git.palette.view_file]
+en = "View file"
+fr = "Afficher le fichier"
+
+[git.palette.hide_file_history]
+en = "Hide file history"
+fr = "Masquer l’historique du fichier"
+
+[git.palette.file_history]
+en = "File history"
+fr = "Historique du fichier"
+
+[git.palette.find_in_file]
+en = "Find in file"
+fr = "Rechercher dans le fichier"
+
+[git.palette.find_in_diff]
+en = "Find in diff"
+fr = "Rechercher dans le diff"
+
+[git.palette.edit_file]
+en = "Edit file"
+fr = "Modifier le fichier"
+
+[git.palette.larger_text]
+en = "Larger text"
+fr = "Agrandir le texte"
+
+[git.palette.smaller_text]
+en = "Smaller text"
+fr = "Réduire le texte"
+
+[git.palette.default_text_size]
+en = "Default text size"
+fr = "Rétablir la taille du texte par défaut"
+
+[git.palette.stage_selected_lines]
+en = "Stage selected lines"
+fr = "Indexer les lignes sélectionnées"
+
+[git.palette.discard_selected_lines]
+en = "Discard selected lines…"
+fr = "Annuler les modifications des lignes sélectionnées…"
+
+[git.palette.stage_file]
+en = "Stage file"
+fr = "Indexer le fichier"
+
+[git.palette.unstage_selected_lines]
+en = "Unstage selected lines"
+fr = "Retirer les lignes sélectionnées de l’index"
+
+[git.palette.unstage_file]
+en = "Unstage file"
+fr = "Retirer le fichier de l’index"
+
+[git.palette.open_file_in_external_editor]
+en = "Open file in external editor"
+fr = "Ouvrir le fichier dans un éditeur externe"
+
+[git.palette.close_diff]
+en = "Close diff"
+fr = "Fermer le diff"
+
+[git.palette.clone_repository]
+en = "Clone repository…"
+fr = "Cloner un dépôt…"
+
+[git.palette.create_repository]
+en = "Create repository…"
+fr = "Créer un dépôt…"
+
+[git.palette.fetch_all]
+en = "Fetch all"
+fr = "Tout récupérer"
+
+[git.palette.pull]
+en = "Pull"
+fr = "Récupérer et intégrer"
+
+[git.palette.push]
+en = "Push"
+fr = "Pousser"
+
+[git.palette.amend_last_commit]
+en = "Amend last commit"
+fr = "Amender le dernier commit"
+
+[git.palette.commit]
+en = "Commit"
+fr = "Créer un commit"
+
+[git.palette.commit_and_push]
+en = "Commit and push"
+fr = "Créer un commit et le pousser"
+
+[git.palette.stage_all_changes]
+en = "Stage all changes"
+fr = "Indexer toutes les modifications"
+
+[git.palette.unstage_all_changes]
+en = "Unstage all changes"
+fr = "Retirer toutes les modifications de l’index"
+
+[git.palette.stash_changes]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.palette.stash_changes_with_message]
+en = "Stash changes with message…"
+fr = "Remiser les modifications avec un message…"
+
+[git.palette.pop_stash]
+en = "Pop stash"
+fr = "Appliquer et supprimer la remise"
+
+[git.palette.apply_stash]
+en = "Apply stash"
+fr = "Appliquer la remise"
+
+[git.palette.create_branch]
+en = "Create branch…"
+fr = "Créer une branche…"
+
+[git.palette.switch_branch]
+en = "Switch branch…"
+fr = "Changer de branche…"
+
+[git.palette.view_working_directory_changes]
+en = "View working directory changes"
+fr = "Afficher les modifications de l’arbre de travail"
+
+[git.palette.stop_amending]
+en = "Stop amending"
+fr = "Quitter le mode d’amendement"
+
+[git.palette.amend_last_commit_2]
+en = "Amend last commit…"
+fr = "Amender le dernier commit…"
+
+[git.palette.show_files_as_list]
+en = "Show files as list"
+fr = "Afficher les fichiers en liste"
+
+[git.palette.show_files_as_tree]
+en = "Show files as tree"
+fr = "Afficher les fichiers en arborescence"
+
+[git.palette.go_back]
+en = "Go back"
+fr = "Revenir en arrière"
+
+[git.palette.go_forward]
+en = "Go forward"
+fr = "Avancer"
+
+[git.palette.open_terminal_here]
+en = "Open terminal here"
+fr = "Ouvrir un terminal ici"
+
+[git.palette.search_commits]
+en = "Search commits"
+fr = "Rechercher des commits"
+
+[git.palette.compose_commit_message_with_ai]
+en = "Compose commit message with AI"
+fr = "Rédiger un message de commit avec l’IA"
+
+[git.palette.stage_with_ai]
+en = "Stage with AI…"
+fr = "Indexer avec l’IA…"
+
+[git.palette.force_push_with_lease]
+en = "Force push with lease…"
+fr = "Forcer l’envoi avec vérification…"
+
+[git.palette.add_remote]
+en = "Add remote…"
+fr = "Ajouter un dépôt distant…"
+
+[git.palette.open_in_external_editor]
+en = "Open in external editor"
+fr = "Ouvrir dans un éditeur externe"
+
+[git.palette.lfs_track_or_untrack_patterns]
+en = "LFS: track or untrack patterns…"
+fr = "LFS : suivre ou cesser de suivre des motifs…"
+
+[git.palette.sparse_checkout]
+en = "Sparse checkout…"
+fr = "Extraire une partie de l’arbre de travail…"
+
+[git.palette.jump_to_head]
+en = "Jump to HEAD"
+fr = "Aller à HEAD"
+
+[git.palette.copy_branch_name]
+en = "Copy branch name"
+fr = "Copier le nom de la branche"
+
+[git.palette.refresh_repository]
+en = "Refresh repository"
+fr = "Actualiser le dépôt"
+
+[git.palette.git_preferences]
+en = "Git preferences"
+fr = "Préférences Git"
+
+[git.palette.explain_commit_with_ai]
+en = "Explain commit with AI"
+fr = "Expliquer le commit avec l’IA"
+
+[git.palette.checkout_this_commit]
+en = "Checkout this commit"
+fr = "Basculer sur ce commit"
+
+[git.palette.create_branch_here]
+en = "Create branch here…"
+fr = "Créer une branche ici…"
+
+[git.palette.create_tag_here]
+en = "Create tag here…"
+fr = "Créer un tag ici…"
+
+[git.palette.cherry_pick_commit]
+en = "Cherry-pick commit"
+fr = "Appliquer ce commit (cherry-pick)"
+
+[git.palette.revert_commit]
+en = "Revert commit"
+fr = "Annuler les effets du commit"
+
+[git.palette.keep_all_changes]
+en = "keep all changes"
+fr = "conserver toutes les modifications"
+
+[git.palette.keep_working_copy]
+en = "keep working copy"
+fr = "conserver la copie de travail"
+
+[git.palette.discard_all_changes]
+en = "discard all changes"
+fr = "abandonner toutes les modifications"
+
+[git.palette.edit_commit_message]
+en = "Edit commit message…"
+fr = "Modifier le message du commit…"
+
+[git.palette.copy_commit_sha]
+en = "Copy commit SHA"
+fr = "Copier le SHA du commit"
+
+[git.palette.save_commit_as_patch]
+en = "Save commit as patch…"
+fr = "Enregistrer le commit sous forme de patch…"
+
+[git.palette.every_uncommitted_change_in_the_working]
+en = "Every uncommitted change in the working tree and index is discarded."
+fr = "Toutes les modifications non validées dans l’arbre de travail et l’index Git sont perdues."
+
+[git.palette.write_a_commit_summary_first]
+en = "Write a commit summary first"
+fr = "Rédiger d’abord un résumé du commit"
+
+[git.palette.current]
+en = "current"
+fr = "actuel"
+
+[git.palette.remote]
+en = "remote"
+fr = "distant"
+
+[git.palette.force_push_warning]
+en = "Overwrites the remote branch, unless someone pushed to it since your last fetch (--force-with-lease)."
+fr = "Écrase la branche distante, sauf si quelqu’un y a envoyé des modifications depuis votre dernière récupération (--force-with-lease)."
+
+[git.pathpick.a_git_repository]
+en = "A git repository"
+fr = "Un dépôt Git"
+
+[git.pathpick.git]
+en = "git"
+fr = "git"
+
+[git.pathpick.empty_folder]
+en = "Empty folder"
+fr = "Dossier vide"
+
+[git.pathpick.listing]
+en = "Listing…"
+fr = "Lecture du contenu…"
+
+[git.pathpick.prefix_is_a_new_file]
+en = "“{prefix}” is a new file"
+fr = "« {prefix} » est un nouveau fichier"
+
+[git.pathpick.nothing_named_prefix_here_yet]
+en = "Nothing named “{prefix}…” here yet"
+fr = "Aucun élément nommé « {prefix}… » ici pour l’instant"
+
+[git.pathpick.value_does_not_exist]
+en = "{value} does not exist"
+fr = "{value} n’existe pas"
+
+[git.pathpick.paths]
+en = "Paths"
+fr = "Chemins"
+
+[git.pathpick.repository]
+en = "repository"
+fr = "dépôt"
+
+[git.peek.not_pushed]
+en = "Not pushed"
+fr = "Non poussé"
+
+[git.peek.copy_sha]
+en = "Copy SHA"
+fr = "Copier le SHA"
+
+[git.peek.commit_value]
+en = "Commit {value}"
+fr = "Commit {value}"
+
+[git.peek.open_commit_value]
+en = "Open commit {value}"
+fr = "Ouvrir le commit {value}"
+
+[git.refs.filter_refs]
+en = "Filter refs"
+fr = "Filtrer les références"
+
+[git.refs.clear_filter]
+en = "Clear filter"
+fr = "Effacer le filtre"
+
+[git.refs.clear_filter_esc]
+en = "Clear filter  esc"
+fr = "Effacer le filtre  esc"
+
+[git.refs.refs]
+en = "Refs"
+fr = "Références"
+
+[git.refs.detached]
+en = "detached"
+fr = "HEAD détachée"
+
+[git.refs.gone]
+en = "gone"
+fr = "disparu"
+
+[git.refs.open_on_the_web]
+en = "Open on the web"
+fr = "Ouvrir sur le Web"
+
+[git.refs.copy_url]
+en = "Copy URL"
+fr = "Copier l’URL"
+
+[git.refs.its_remote_tracking_branches_are_deleted]
+en = "Its remote-tracking branches are deleted too."
+fr = "Les branches de suivi associées sont également supprimées."
+
+[git.refs.remove]
+en = "Remove"
+fr = "Supprimer"
+
+[git.refs.abort]
+en = "Abort"
+fr = "Abandonner"
+
+[git.refs.continue]
+en = "Continue"
+fr = "Continuer"
+
+[git.refs.detached_n]
+en = "detached · {n}"
+fr = "HEAD détachée · {n}"
+
+[git.refs.no_one]
+en = "No {one}"
+fr = "Aucun élément de type {one}"
+
+[git.refs.no_value_or_last]
+en = "No {value} or {last}"
+fr = "Aucun élément de type {value} ou {last}"
+
+[git.refs.no_refs_match_value]
+en = "No refs match “{value}”"
+fr = "Aucune référence ne correspond à « {value} »"
+
+[git.refs.ovnfs_checkout_value_value2]
+en = "ovnfs checkout {value} — {value2}"
+fr = "ovnfs checkout {value} — {value2}"
+
+[git.refs.remove_remote_remote]
+en = "Remove remote {remote}?"
+fr = "Supprimer le dépôt distant {remote} ?"
+
+[git.refs.value_in_progress]
+en = "{value} in progress"
+fr = "{value} en cours"
+
+[git.refs.count_more]
+en = "+{count} more"
+fr = "+{count} de plus"
+
+[git.refs.n_commits]
+en = "{n}+ commits"
+fr = "{n}+ commits"
+
+[git.refs.fetched_value]
+en = " · fetched {value}"
+fr = " · récupéré {value}"
+
+[git.refs.value_ahead_value2_behind_fetched]
+en = "{value} ahead, {value2} behind{fetched}"
+fr = "{value} d’avance, {value2} de retard{fetched}"
+
+[git.refs.branches]
+en = "Branches"
+fr = "Branches"
+
+[git.refs.remotes]
+en = "Remotes"
+fr = "Dépôts distants"
+
+[git.refs.tags]
+en = "Tags"
+fr = "Étiquettes"
+
+[git.refs.stashes]
+en = "Stashes"
+fr = "Remises"
+
+[git.refs.worktrees]
+en = "Worktrees"
+fr = "Arbres de travail"
+
+[git.refs.submodules]
+en = "Submodules"
+fr = "Sous-modules"
+
+[git.refs.new_branch]
+en = "New branch"
+fr = "Créer une branche"
+
+[git.refs.add_remote]
+en = "Add remote"
+fr = "Ajouter un dépôt distant"
+
+[git.refs.new_tag]
+en = "New tag"
+fr = "Créer une étiquette"
+
+[git.refs.new_tag_at_head]
+en = "New tag at HEAD"
+fr = "Créer une étiquette sur HEAD"
+
+[git.refs.stash_changes]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.refs.not_initialized]
+en = "not initialized"
+fr = "non initialisé"
+
+[git.refs.modified]
+en = "modified"
+fr = "modifié"
+
+[git.refs.conflicted]
+en = "conflicted"
+fr = "en conflit"
+
+[git.refs.detached_head]
+en = "Detached HEAD"
+fr = "HEAD détachée"
+
+[git.refs.no_upstream]
+en = "No upstream"
+fr = "Aucune branche en amont"
+
+[git.refs.loading]
+en = "Loading"
+fr = "Chargement"
+
+[git.refs.count_plural_one_branch_other_branches]
+en = "{count, plural, one {{count} branch} other {{count} branches}}"
+fr = "{count, plural, one {{count} branche} other {{count} branches}}"
+
+[git.refs.count_plural_one_commit_other_commits]
+en = "{count, plural, one {{count} commit} other {{count} commits}}"
+fr = "{count, plural, one {{count} commit} other {{count} commits}}"
+
+[git.review.files_to_review]
+en = "Files to review"
+fr = "Fichiers à examiner"
+
+[git.review.my_uncommitted_changes]
+en = "my uncommitted changes"
+fr = "mes modifications non commitées"
+
+[git.review.working_tree]
+en = "Working tree"
+fr = "Arbre de travail"
+
+[git.review.unstaged_and_staged_changes]
+en = "Unstaged and staged changes"
+fr = "Modifications non indexées et indexées"
+
+[git.review.since_it_left_its_base_branch]
+en = "Since it left its base branch"
+fr = "Depuis la divergence avec sa branche de base"
+
+[git.review.what_to_review]
+en = "What to review"
+fr = "Éléments à examiner"
+
+[git.review.files]
+en = "Files"
+fr = "Fichiers"
+
+[git.review.ask_an_agent_in_this_repository]
+en = "Ask an agent in this repository to address every comment"
+fr = "Demander à un agent de ce dépôt de traiter tous les commentaires"
+
+[git.review.side]
+en = "Side"
+fr = "Côté"
+
+[git.review.no_unstaged_changes]
+en = "No unstaged changes"
+fr = "Aucune modification non indexée"
+
+[git.review.the_working_tree_is_clean]
+en = "The working tree is clean."
+fr = "L’arbre de travail ne contient aucune modification."
+
+[git.review.nothing_staged]
+en = "Nothing staged"
+fr = "Aucun fichier indexé"
+
+[git.review.files_you_stage_show_here]
+en = "Files you stage show here."
+fr = "Les fichiers que vous indexez s’affichent ici."
+
+[git.review.no_changes]
+en = "No changes"
+fr = "Aucune modification"
+
+[git.review.branch_name]
+en = "branch {name}"
+fr = "branche {name}"
+
+[git.review.commit_value]
+en = "commit {value}"
+fr = "commit {value}"
+
+[git.review.commits_value_value2]
+en = "commits {value}..{value2}"
+fr = "commits {value}..{value2}"
+
+[git.review.side_line_value]
+en = "{side} line {value}"
+fr = "{side} : ligne {value}"
+
+[git.review.side_lines_value_value3]
+en = "{side} lines {value}-{value3}"
+fr = "{side} : lignes {value}-{value3}"
+
+[git.review.branch_branch]
+en = "Branch {branch}"
+fr = "Branche {branch}"
+
+[git.review.pull_request_number]
+en = "Pull request #{number}"
+fr = "Demande de fusion nº {number}"
+
+[git.review.commits_since_base]
+en = "{commits} since {base}"
+fr = "{commits} depuis {base}"
+
+[git.review.branch_tip]
+en = "Branch {tip}"
+fr = "Branche {tip}"
+
+[git.review.commit_value_2]
+en = "Commit {value}"
+fr = "Commit {value}"
+
+[git.review.commits_value_value2_2]
+en = "Commits {value}…{value2}"
+fr = "Commits {value}…{value2}"
+
+[git.review.value_of_value2_reviewed]
+en = "{value} of {value2} reviewed"
+fr = "{value} sur {value2} examinés"
+
+[git.review.send_count_to_agent]
+en = "Send {count, plural, one {{count} comment} other {{count} comments}} to agent"
+fr = "Envoyer {count, plural, one {{count} commentaire} other {{count} commentaires}} à l’agent"
+
+[git.review.count_staged]
+en = "{count, plural, one {{count} file is} other {{count} files are}} staged."
+fr = "{count, plural, one {{count} fichier est indexé} other {{count} fichiers sont indexés}}."
+
+[git.review.can_t_review_label]
+en = "Can't review {label}"
+fr = "Impossible d’examiner {label}"
+
+[git.review.reading_label]
+en = "Reading {label}…"
+fr = "Lecture de {label}…"
+
+[git.review.label_changes_no_files]
+en = "{label} changes no files."
+fr = "{label} ne modifie aucun fichier."
+
+[git.review.couldn_t_ask_the_agent]
+en = "Couldn't ask the agent"
+fr = "Impossible d’interroger l’agent"
+
+[git.review.since_it_left_the_default_branch]
+en = "Since it left the default branch"
+fr = "Depuis la divergence avec la branche par défaut"
+
+[git.review.commits]
+en = "Commits"
+fr = "Commits"
+
+[git.review.unstaged]
+en = "Unstaged"
+fr = "Non indexé"
+
+[git.review.staged]
+en = "Staged"
+fr = "Indexé"
+
+[git.review.count_plural_one_commit_other_commits]
+en = "{count, plural, one {{count} commit} other {{count} commits}}"
+fr = "{count, plural, one {{count} commit} other {{count} commits}}"
+
+[git.review.count_plural_one_file_other_files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[git.toolbar.back]
+en = "Back"
+fr = "Retour"
+
+[git.toolbar.switch_branch]
+en = "Switch branch"
+fr = "Changer de branche"
+
+[git.toolbar.sync]
+en = "Sync"
+fr = "Synchroniser"
+
+[git.toolbar.fetch_all_remotes]
+en = "Fetch all remotes"
+fr = "Récupérer depuis tous les dépôts distants"
+
+[git.toolbar.pull]
+en = "Pull"
+fr = "Tirer"
+
+[git.toolbar.pull_options]
+en = "Pull options"
+fr = "Options de tirage"
+
+[git.toolbar.push]
+en = "Push"
+fr = "Pousser"
+
+[git.toolbar.history]
+en = "History"
+fr = "Historique"
+
+[git.toolbar.undo]
+en = "Undo"
+fr = "Annuler"
+
+[git.toolbar.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[git.toolbar.actions]
+en = "Actions"
+fr = "Actions"
+
+[git.toolbar.new_branch]
+en = "New branch"
+fr = "Nouvelle branche"
+
+[git.toolbar.stash_changes]
+en = "Stash changes"
+fr = "Remiser les modifications"
+
+[git.toolbar.pop_stash]
+en = "Pop stash"
+fr = "Appliquer et supprimer la remise"
+
+[git.toolbar.more_actions]
+en = "More actions"
+fr = "Autres actions"
+
+[git.toolbar.create_branch]
+en = "Create branch…"
+fr = "Créer une branche…"
+
+[git.toolbar.add_remote]
+en = "Add remote…"
+fr = "Ajouter un dépôt distant…"
+
+[git.toolbar.open_terminal_here]
+en = "Open terminal here"
+fr = "Ouvrir un terminal ici"
+
+[git.toolbar.open_in_external_editor]
+en = "Open in external editor"
+fr = "Ouvrir dans un éditeur externe"
+
+[git.toolbar.view_staged_changes]
+en = "View staged changes"
+fr = "Voir les modifications indexées"
+
+[git.toolbar.back_to_name]
+en = "Back to {name}"
+fr = "Revenir à {name}"
+
+[git.menus.review]
+en = "Review"
+fr = "Examiner"
+
+[git.menus.edit_message]
+en = "Edit message…"
+fr = "Modifier le message…"
+
+[git.menus.cherry_pick]
+en = "Cherry-pick"
+fr = "Cherry-pick"
+
+[git.menus.revert]
+en = "Revert"
+fr = "Annuler (revert)"
+
+[git.menus.reset_branch_here]
+en = "Reset {branch} here"
+fr = "Réinitialiser {branch} ici"
+
+[git.menus.reset_keep_all]
+en = "Keep all changes"
+fr = "Conserver toutes les modifications"
+
+[git.menus.reset_keep_working_copy]
+en = "Keep working copy, reset index"
+fr = "Conserver la copie de travail, réinitialiser l’index"
+
+[git.menus.reset_discard_all]
+en = "Discard all changes…"
+fr = "Abandonner toutes les modifications…"
+
+[git.menus.copy]
+en = "Copy"
+fr = "Copier"
+
+[git.menus.copy_sha]
+en = "SHA"
+fr = "SHA"
+
+[git.menus.copy_message]
+en = "Message"
+fr = "Message"
+
+[git.menus.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[git.menus.copy_name]
+en = "Copy name"
+fr = "Copier le nom"
+
+[git.menus.delete_ellipsis]
+en = "Delete…"
+fr = "Supprimer…"
+
+[git.menus.push_to]
+en = "Push to"
+fr = "Pousser vers"
+
+[git.menus.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[git.menus.pop]
+en = "Pop"
+fr = "Appliquer et supprimer"
+
+[git.menus.drop_ellipsis]
+en = "Drop…"
+fr = "Supprimer…"
+
+[git.menus.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.menus.unstage]
+en = "Unstage"
+fr = "Désindexer"
+
+[git.menus.stash]
+en = "Stash"
+fr = "Mettre de côté"
+
+[git.menus.ignore]
+en = "Ignore"
+fr = "Ignorer"
+
+[git.menus.ignore_ext_files]
+en = "All .{ext} files"
+fr = "Tous les fichiers .{ext}"
+
+[git.menus.history]
+en = "History"
+fr = "Historique"
+
+[git.menus.edit]
+en = "Edit"
+fr = "Édition"
+
+[git.menus.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[git.menus.copy_paths]
+en = "Copy paths"
+fr = "Copier les chemins"
+
+[git.menus.new_file]
+en = "New file…"
+fr = "Nouveau fichier…"
+
+[git.refs.fetch]
+en = "Fetch"
+fr = "Récupérer"
+
+[git.refs.remove_ellipsis]
+en = "Remove…"
+fr = "Retirer…"
+
+[git.diff_media.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[git.pages.revert]
+en = "Revert"
+fr = "Annuler (revert)"
+
+[git.pages.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[git.pages.push_to]
+en = "Push to"
+fr = "Pousser vers"
+
+[git.changes_sheets.stage]
+en = "Stage"
+fr = "Indexer"
+
+[git.changes_sheets.unstage]
+en = "Unstage"
+fr = "Désindexer"
+
+[git.changes_sheets.stash]
+en = "Stash"
+fr = "Mettre de côté"
+
+[git.changes_sheets.ignore]
+en = "Ignore"
+fr = "Ignorer"
+
+[git.changes_sheets.history]
+en = "History"
+fr = "Historique"
+
+[git.changes_sheets.edit]
+en = "Edit"
+fr = "Édition"
+
+[git.changes_sheets.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[git.changes_sheets.delete_ellipsis]
+en = "Delete…"
+fr = "Supprimer…"

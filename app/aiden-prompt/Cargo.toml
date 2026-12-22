@@ -1,0 +1,49 @@
+[package]
+name = "aiden-prompt"
+description = "Aiden's native prompt segments: every element of the prompt bar computed off the UI thread by an engine of background workers, each on its own cadence."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+jiff.workspace = true
+flume.workspace = true
+parking_lot.workspace = true
+# Cloud segments: azureProfile.json, Google credentials.
+serde_json.workspace = true
+# The host and user names; programs on `PATH`; interface addresses for the
+# network segments; on native targets repository discovery for `vcs` and
+# `dir` and file watches for `Watch::files`.
+aiden-os.workspace = true
+# The types segments produce and the shell state they read.
+aiden-term.workspace = true
+aiden-thread.workspace = true
+# The time segment: the clock a headless run pins.
+aiden-time.workspace = true
+tracing.workspace = true
+# Cloud segments: kubeconfig.
+yaml-rust.workspace = true
+
+# Repository discovery for `vcs` and `dir`.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+aiden-vcs.workspace = true
+
+# System segments: host name, user, load, memory, disks, network.
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+# System segments: power, memory and disk status.
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

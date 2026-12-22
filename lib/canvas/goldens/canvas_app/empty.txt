@@ -1,0 +1,3 @@
+# The empty canvas: chrome and the quiet hint. Run with --theme both.
+wait 300
+shot empty

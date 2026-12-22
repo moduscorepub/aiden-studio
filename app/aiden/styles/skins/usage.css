@@ -1,0 +1,189 @@
+/* The AI usage widget in the bar (view/widgets/skins/usage.rs), over
+   widgets.css: `.wg[data-widget^='usage:']`, classes `.wg-usage-*`.
+
+   stack  .wg-usage-stack > .wg-usage-win (label · share · reset, a
+          hairline meter .wg-usage-m > .wg-usage-f under them)
+   bar    .wg-usage-pool (.wg-usage-pf fill + a .wg-usage-tick per account),
+          then .wg-usage-fig > .wg-usage-row > .wg-usage-v · .wg-usage-k ·
+          .wg-usage-r, over an unseen .wg-usage-room of the same
+   ring   svg.wg-usage-rings (.wg-usage-rt tracks, .wg-usage-ra arcs), then
+          the same .wg-usage-fig
+   `data-level` (ok, warn, bad) on a window, tick or share sets `--u` (its
+   gauge) and `--uv` (its figure). The share (.wg-usage-v) and the reset
+   (.wg-usage-r) hold the room of `100%` and of the window's longest reset
+   (`0h00m`, `00h00m`): in the stack as readings, in bar and ring as the
+   room row the figure's row sits over, so the slack trails the widget
+   instead of opening a hole after the gauge or the label. */
+
+.wg[data-widget^='usage:'] {
+	--u: var(--t3);
+	--uv: var(--t2);
+	[data-level='ok'] {
+		--u: var(--t3);
+		--uv: var(--t2);
+	}
+	&[data-level='warn'],
+	[data-level='warn'] {
+		--u: var(--warn);
+		--uv: var(--warn);
+	}
+	&[data-level='bad'],
+	[data-level='bad'] {
+		--u: var(--bad);
+		--uv: var(--bad);
+	}
+
+	.wg-usage-v {
+		font-variant-numeric: tabular-nums;
+		color: var(--uv);
+	}
+	.wg-usage-k {
+		font-size: 10.5px;
+		color: var(--t4);
+	}
+	.wg-usage-r {
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+		&.none {
+			display: none;
+		}
+	}
+	/* bar, ring: share, label and reset on one baseline (their sizes
+	   differ: centred apart, the label rides high), left-aligned over the
+	   room row of the widest ones, drawn unseen in a line of no height */
+	.wg-usage-fig {
+		display: inline-flex;
+		flex: none;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.wg-usage-row,
+	.wg-usage-room {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+		white-space: nowrap;
+	}
+	.wg-usage-room {
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+	}
+
+	/* ---------- stack: every window over its own hairline meter */
+	.wg-usage-stack {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		height: 18px;
+	}
+	.wg-usage-win {
+		position: relative;
+		display: inline-flex;
+		align-items: baseline;
+		gap: 4px;
+		height: 18px;
+		padding-bottom: 1px;
+		box-sizing: border-box;
+		line-height: 14px;
+		white-space: nowrap;
+		.wg-usage-k {
+			color: var(--t4);
+		}
+	}
+	.wg-usage-m {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 2px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--l2);
+	}
+	.wg-usage-f {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--u);
+		width: 100%;
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+
+	/* ---------- bar: the pooled window with a tick per account */
+	.wg-usage-pool {
+		position: relative;
+		flex: none;
+		width: 46px;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--fill-3);
+	}
+	.wg-usage-pf {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: 999px;
+		background: rgb(from var(--u) r g b / 45%);
+		width: 100%;
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+	/* an account's mark, riding the bar by transform (no layout): a
+	   pool-wide box whose right end draws the mark, slid left by the unspent
+	   share (--v, 0–1) */
+	.wg-usage-tick {
+		position: absolute;
+		top: -3px;
+		left: 0;
+		width: 100%;
+		height: 10px;
+		pointer-events: none;
+		--tick: var(--t2);
+		translate: calc((var(--v, 0) - 1) * 100%) 0;
+		transition: translate 0.4s spring(400ms, 0);
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			right: -1px;
+			width: 2px;
+			height: 100%;
+			border-radius: 1px;
+			background: var(--tick);
+		}
+		&[data-level='warn'] {
+			--tick: var(--warn);
+		}
+		&[data-level='bad'] {
+			--tick: var(--bad);
+		}
+	}
+
+	/* ---------- ring: one ring per window, the shortest outside */
+	.wg-usage-rings {
+		flex: none;
+		width: 15px;
+		height: 15px;
+		fill: none;
+		stroke-width: 1.4;
+	}
+	.wg-usage-rt {
+		stroke: var(--l2);
+	}
+	.wg-usage-ra {
+		stroke: var(--u);
+		stroke-linecap: round;
+		&[data-level='ok'] {
+			stroke: var(--t2);
+		}
+		&.empty {
+			display: none;
+		}
+	}
+}

@@ -1,0 +1,714 @@
+[cloud.aws_elastic_beanstalk]
+en = "AWS Elastic Beanstalk"
+fr = "AWS Elastic Beanstalk"
+
+[cloud.aws_profile]
+en = "AWS profile"
+fr = "Profil AWS"
+
+[cloud.azure_subscription]
+en = "Azure subscription"
+fr = "Abonnement Azure"
+
+[cloud.docker_context]
+en = "Docker context"
+fr = "Contexte Docker"
+
+[cloud.google_cloud]
+en = "Google Cloud"
+fr = "Google Cloud"
+
+[cloud.google_credentials]
+en = "Google credentials"
+fr = "Identifiants Google"
+
+[cloud.kubernetes_context]
+en = "Kubernetes context"
+fr = "Contexte Kubernetes"
+
+[cloud.terraform_version]
+en = "Terraform version"
+fr = "Version de Terraform"
+
+[cloud.terraform_workspace]
+en = "Terraform workspace"
+fr = "Espace de travail Terraform"
+
+[cloud.the_active_aws_profile_and_its_region_hidden_when_no_profile]
+en = "The active AWS profile and its region; hidden when no profile is selected."
+fr = "Profil AWS actif et sa région ; masqués si aucun profil n’est sélectionné."
+
+[cloud.the_active_gcloud_configuration_s_account_and_project_hidden]
+en = "The active gcloud configuration's account and project; hidden without gcloud or a configured account."
+fr = "Compte et projet de la configuration gcloud active ; masqués si gcloud ou un compte configuré fait défaut."
+
+[cloud.the_current_kubectl_context_and_namespace_hidden_without_kub]
+en = "The current kubectl context and namespace; hidden without kubectl or a current context."
+fr = "Contexte et espace de noms kubectl actuels ; masqués en l’absence de kubectl ou de contexte actif."
+
+[cloud.the_default_azure_subscription_hidden_without_the_az_cli_or_]
+en = "The default Azure subscription; hidden without the az CLI or a signed-in account."
+fr = "Abonnement Azure par défaut ; masqué si la CLI az est absente ou si aucun compte n’est connecté."
+
+[cloud.the_docker_context_or_host_in_directories_with_a_dockerfile_]
+en = "The Docker context or host in directories with a Dockerfile or compose file; hidden for the default context."
+fr = "Contexte ou hôte Docker dans les répertoires contenant un Dockerfile ou un fichier Compose ; masqué pour le contexte par défaut."
+
+[cloud.the_project_s_selected_elastic_beanstalk_environment_hidden_]
+en = "The project's selected Elastic Beanstalk environment; hidden outside `eb` projects."
+fr = "Environnement Elastic Beanstalk sélectionné pour le projet ; masqué en dehors des projets `eb`."
+
+[cloud.the_selected_terraform_workspace_hidden_for_default_and_outs]
+en = "The selected Terraform workspace; hidden for `default` and outside Terraform directories."
+fr = "Espace de travail Terraform sélectionné ; masqué pour `default` et en dehors des répertoires Terraform."
+
+[cloud.the_terraform_version_honoring_terraform_version_hidden_with]
+en = "The Terraform version, honoring `.terraform-version`; hidden without terraform."
+fr = "Version de Terraform, en tenant compte de `.terraform-version` ; masquée si terraform est absent."
+
+[cloud.the_type_project_and_client_email_of_google_application_cred]
+en = "The type, project and client email of $GOOGLE_APPLICATION_CREDENTIALS; hidden when it is not set."
+fr = "Type, projet et adresse e-mail du client associés à $GOOGLE_APPLICATION_CREDENTIALS ; masqués si la variable n’est pas définie."
+
+[cloud_preview.1_9_5]
+en = "1.9.5"
+fr = "1.9.5"
+
+[cloud_preview.dev_us_east_1]
+en = "dev us-east-1"
+fr = "dev us-east-1"
+
+[cloud_preview.me_example_com_my_project]
+en = "me@example.com:my-project"
+fr = "me@example.com:my-project"
+
+[cloud_preview.orbstack]
+en = "orbstack"
+fr = "orbstack"
+
+[cloud_preview.pay_as_you_go]
+en = "Pay-As-You-Go"
+fr = "Paiement à l’usage"
+
+[cloud_preview.prod_default]
+en = "prod/default"
+fr = "prod/default"
+
+[cloud_preview.staging]
+en = "staging"
+fr = "staging"
+
+[cloud_preview.web_prod]
+en = "web-prod"
+fr = "web-prod"
+
+[core.background_jobs]
+en = "Background jobs"
+fr = "Tâches en arrière-plan"
+
+[core.command_duration]
+en = "Command duration"
+fr = "Durée de la commande"
+
+[core.conda_environment]
+en = "Conda environment"
+fr = "Environnement Conda"
+
+[core.directory]
+en = "Directory"
+fr = "Répertoire"
+
+[core.direnv]
+en = "direnv"
+fr = "direnv"
+
+[core.exit_status]
+en = "Exit status"
+fr = "Code de sortie"
+
+[core.git_status]
+en = "Git status"
+fr = "État Git"
+
+[core.go_version]
+en = "Go version"
+fr = "Version de Go"
+
+[core.how_long_the_last_command_took_shown_when_it_took_a_few_seco]
+en = "How long the last command took; shown when it took a few seconds or more."
+fr = "Durée de la dernière commande ; affichée à partir de quelques secondes."
+
+[core.jobs_running_in_the_background_of_the_shell_hidden_when_ther]
+en = "Jobs running in the background of the shell; hidden when there are none."
+fr = "Tâches en cours d’exécution en arrière-plan dans le shell ; masquées s’il n’y en a aucune."
+
+[core.node_js_version]
+en = "Node.js version"
+fr = "Version de Node.js"
+
+[core.os_icon]
+en = "OS icon"
+fr = "Icône du système d’exploitation"
+
+[core.python_virtualenv]
+en = "Python virtualenv"
+fr = "Environnement virtuel Python"
+
+[core.rust_version]
+en = "Rust version"
+fr = "Version de Rust"
+
+[core.shown_while_direnv_has_loaded_an_environment]
+en = "Shown while direnv has loaded an environment."
+fr = "Affiché tant qu’un environnement chargé par direnv est actif."
+
+[core.the_active_conda_environment_hidden_when_none_is_active]
+en = "The active conda environment; hidden when none is active."
+fr = "Environnement conda actif ; masqué si aucun n’est actif."
+
+[core.the_active_python_virtual_environment_hidden_when_none_is_ac]
+en = "The active Python virtual environment; hidden when none is active."
+fr = "Environnement virtuel Python actif ; masqué si aucun n’est actif."
+
+[core.the_branch_or_tag_or_commit_its_distance_from_the_upstream_a]
+en = "The branch (or tag, or commit), its distance from the upstream and the changes in the work tree; hidden outside git."
+fr = "Branche (ou tag, ou commit), son écart avec la référence amont et les modifications dans l’arbre de travail ; masqués hors des dépôts Git."
+
+[core.the_last_command_s_exit_status_and_a_pipeline_s_hidden_after]
+en = "The last command's exit status (and a pipeline's); hidden after success in most styles."
+fr = "Code de sortie de la dernière commande (et d’un pipeline) ; masqué en cas de réussite dans la plupart des styles."
+
+[core.the_logo_of_the_operating_system_linux_of_its_distribution]
+en = "The logo of the operating system (Linux: of its distribution)."
+fr = "Logo du système d’exploitation (pour Linux, celui de la distribution)."
+
+[core.the_time_of_day_updated_every_second]
+en = "The time of day, updated every second."
+fr = "Heure actuelle, actualisée chaque seconde."
+
+[core.the_version_of_go_inside_a_go_module_or_under_gopath]
+en = "The version of go, inside a Go module or under GOPATH."
+fr = "Version de go, dans un module Go ou sous GOPATH."
+
+[core.the_version_of_node_inside_a_project_with_a_package_json]
+en = "The version of node, inside a project with a package.json."
+fr = "Version de node, dans un projet contenant un fichier package.json."
+
+[core.the_version_of_rustc_inside_a_cargo_project]
+en = "The version of rustc, inside a Cargo project."
+fr = "Version de rustc, dans un projet Cargo."
+
+[core.the_working_directory_shortened_around_project_roots_when_lo]
+en = "The working directory, shortened around project roots when long."
+fr = "Répertoire de travail ; si le chemin est long, il est abrégé en tenant compte des racines des projets."
+
+[core.time]
+en = "Time"
+fr = "Heure"
+
+[core.user_and_host]
+en = "User and host"
+fr = "Utilisateur et hôte"
+
+[core.user_host_most_styles_show_it_only_for_root_over_ssh_or_unde]
+en = "user@host; most styles show it only for root, over SSH or under sudo."
+fr = "user@host ; la plupart des styles ne l’affichent que pour root, via SSH ou sous sudo."
+
+[core.vi_mode]
+en = "Vi mode"
+fr = "Mode vi"
+
+[core.zsh_s_vi_keymap_insert_normal_visual_hidden_in_other_shells]
+en = "zsh's vi keymap (insert, normal, visual); hidden in other shells."
+fr = "Raccourcis vi de zsh (modes insertion, normal et visuel) ; masqués dans les autres shells."
+
+[environment.global]
+en = "global"
+fr = "global"
+
+[environment.local]
+en = "local"
+fr = "local"
+
+[environment.pure]
+en = "pure"
+fr = "pur"
+
+[environment.chezmoi_shell]
+en = "chezmoi shell"
+fr = "Shell chezmoi"
+
+[environment.how_many_todo_txt_tasks_there_are_shown_total_when_filtered_]
+en = "How many todo.txt tasks there are (shown/total when filtered); hidden without todo.sh and its todo file."
+fr = "Nombre de tâches todo.txt (affichées/total en cas de filtrage) ; masqué si todo.sh ou son fichier de tâches est absent."
+
+[environment.impure]
+en = "impure"
+fr = "impur"
+
+[environment.lf]
+en = "lf"
+fr = "lf"
+
+[environment.marks_a_shell_started_by_chezmoi_cd_hidden_otherwise]
+en = "Marks a shell started by `chezmoi cd`; hidden otherwise."
+fr = "Signale un shell lancé par `chezmoi cd` ; masqué sinon."
+
+[environment.marks_a_shell_started_from_midnight_commander_hidden_otherwi]
+en = "Marks a shell started from Midnight Commander; hidden otherwise."
+fr = "Signale un shell lancé depuis Midnight Commander ; masqué sinon."
+
+[environment.marks_a_shell_started_from_the_xplr_file_manager_hidden_othe]
+en = "Marks a shell started from the xplr file manager; hidden otherwise."
+fr = "Signale un shell lancé depuis le gestionnaire de fichiers xplr ; masqué sinon."
+
+[environment.marks_a_shell_started_from_vim_shell_or_terminal_hidden_othe]
+en = "Marks a shell started from vim (:shell or :terminal); hidden otherwise."
+fr = "Signale un shell lancé depuis vim (:shell ou :terminal) ; masqué sinon."
+
+[environment.midnight_commander]
+en = "Midnight Commander"
+fr = "Midnight Commander"
+
+[environment.nix_shell]
+en = "Nix shell"
+fr = "Shell Nix"
+
+[environment.nnn]
+en = "nnn"
+fr = "nnn"
+
+[environment.nordvpn]
+en = "NordVPN"
+fr = "NordVPN"
+
+[environment.per_directory_history]
+en = "Per-directory history"
+fr = "Historique par répertoire"
+
+[environment.ranger]
+en = "Ranger"
+fr = "Ranger"
+
+[environment.taskwarrior]
+en = "Taskwarrior"
+fr = "Taskwarrior"
+
+[environment.taskwarrior_s_overdue_and_pending_task_counts_overdue_pendin]
+en = "Taskwarrior's overdue and pending task counts (!overdue/pending); hidden with no tasks."
+fr = "Nombre de tâches en retard et en attente dans Taskwarrior (!overdue/pending) ; masqué en l’absence de tâches."
+
+[environment.the_lf_nesting_level_hidden_unless_the_shell_was_started_fro]
+en = "The lf nesting level; hidden unless the shell was started from lf."
+fr = "Niveau d’imbrication de lf ; masqué sauf si le shell a été lancé depuis lf."
+
+[environment.the_nnn_nesting_level_hidden_unless_the_shell_was_started_fr]
+en = "The nnn nesting level; hidden unless the shell was started from nnn."
+fr = "Niveau d’imbrication de nnn ; masqué sauf si le shell a été lancé depuis nnn."
+
+[environment.the_nordvpn_server_while_connected_never_shown_as_powerlevel]
+en = "The NordVPN server while connected; never shown, as powerlevel10k disabled it."
+fr = "Serveur NordVPN utilisé pendant la connexion ; jamais affiché, car powerlevel10k l’a désactivé."
+
+[environment.the_ranger_nesting_level_hidden_unless_the_shell_was_started]
+en = "The ranger nesting level; hidden unless the shell was started from ranger."
+fr = "Niveau d’imbrication de ranger ; masqué sauf si le shell a été lancé depuis ranger."
+
+[environment.the_tags_of_the_interval_timewarrior_is_tracking_hidden_whil]
+en = "The tags of the interval timewarrior is tracking; hidden while nothing is tracked."
+fr = "Étiquettes de l’intervalle suivi par timewarrior ; masquées si aucun suivi n’est en cours."
+
+[environment.the_toolbox_or_distrobox_container_the_shell_runs_in_hidden_]
+en = "The toolbox or distrobox container the shell runs in; hidden outside one."
+fr = "Conteneur toolbox ou distrobox dans lequel s’exécute le shell ; masqué hors de ces conteneurs."
+
+[environment.the_yazi_nesting_level_hidden_unless_the_shell_was_started_f]
+en = "The yazi nesting level; hidden unless the shell was started from yazi."
+fr = "Niveau d’imbrication de yazi ; masqué sauf si le shell a été lancé depuis yazi."
+
+[environment.timewarrior]
+en = "Timewarrior"
+fr = "Timewarrior"
+
+[environment.todo_txt]
+en = "todo.txt"
+fr = "todo.txt"
+
+[environment.toolbox]
+en = "Toolbox"
+fr = "Toolbox"
+
+[environment.vim_shell]
+en = "Vim shell"
+fr = "Shell Vim"
+
+[environment.whether_oh_my_zsh_s_per_directory_history_uses_the_global_or]
+en = "Whether oh-my-zsh's per-directory-history uses the global or local history; hidden without the plugin."
+fr = "Type d’historique utilisé par le plugin per-directory-history d’oh-my-zsh (global ou local) ; masqué si le plugin est absent."
+
+[environment.whether_the_nix_shell_is_pure_or_impure_hidden_outside_a_nix]
+en = "Whether the nix shell is pure or impure; hidden outside a nix shell."
+fr = "Indique si le shell Nix est pur ou impur ; masqué en dehors d’un shell Nix."
+
+[environment.xplr]
+en = "xplr"
+fr = "xplr"
+
+[environment.yazi]
+en = "Yazi"
+fr = "Yazi"
+
+[environment_preview.fedora_toolbox_40]
+en = "fedora-toolbox-40"
+fr = "fedora-toolbox-40"
+
+[environment_preview.us8731_nordvpn_com]
+en = "us8731.nordvpn.com"
+fr = "us8731.nordvpn.com"
+
+[family.cloud]
+en = "Cloud"
+fr = "Cloud"
+
+[family.core]
+en = "Core"
+fr = "Général"
+
+[family.environment]
+en = "Environment"
+fr = "Environnement"
+
+[family.languages]
+en = "Languages"
+fr = "Langages"
+
+[family.system]
+en = "System"
+fr = "Système"
+
+[languages.asdf_tools]
+en = "asdf tools"
+fr = "Outils asdf"
+
+[languages.bun_version]
+en = "Bun version"
+fr = "Version de Bun"
+
+[languages.each_tool_version_asdf_pins_here_tool_versions_global_versio]
+en = "Each tool version asdf pins here (.tool-versions); global versions are hidden."
+fr = "Versions des outils fixées localement par asdf (.tool-versions) ; les versions globales sont masquées."
+
+[languages.flutter_fvm]
+en = "Flutter (fvm)"
+fr = "Flutter (fvm)"
+
+[languages.go_goenv]
+en = "Go (goenv)"
+fr = "Go (goenv)"
+
+[languages.haskell_stack]
+en = "Haskell (stack)"
+fr = "Haskell (stack)"
+
+[languages.java_jenv]
+en = "Java (jenv)"
+fr = "Java (jenv)"
+
+[languages.java_version]
+en = "Java version"
+fr = "Version de Java"
+
+[languages.laravel_version]
+en = "Laravel version"
+fr = "Version de Laravel"
+
+[languages.lua_luaenv]
+en = "Lua (luaenv)"
+fr = "Lua (luaenv)"
+
+[languages.name_version_from_the_nearest_package_json_hidden_when_it_ha]
+en = "name@version from the nearest package.json; hidden when it has no name or version."
+fr = "name@version issu du fichier package.json le plus proche. Masqué si le nom ou la version manque."
+
+[languages.net_version]
+en = ".NET version"
+fr = "Version de .NET"
+
+[languages.node_js_environment_nodeenv]
+en = "Node.js environment (nodeenv)"
+fr = "Environnement Node.js (nodeenv)"
+
+[languages.node_js_nodenv]
+en = "Node.js (nodenv)"
+fr = "Node.js (nodenv)"
+
+[languages.node_js_nvm]
+en = "Node.js (nvm)"
+fr = "Node.js (nvm)"
+
+[languages.package]
+en = "Package"
+fr = "Paquet"
+
+[languages.perl_perlbrew]
+en = "Perl (perlbrew)"
+fr = "Perl (perlbrew)"
+
+[languages.perl_plenv]
+en = "Perl (plenv)"
+fr = "Perl (plenv)"
+
+[languages.php_phpenv]
+en = "PHP (phpenv)"
+fr = "PHP (phpenv)"
+
+[languages.php_version]
+en = "PHP version"
+fr = "Version de PHP"
+
+[languages.python_pyenv]
+en = "Python (pyenv)"
+fr = "Python (pyenv)"
+
+[languages.ruby_chruby]
+en = "Ruby (chruby)"
+fr = "Ruby (chruby)"
+
+[languages.ruby_rbenv]
+en = "Ruby (rbenv)"
+fr = "Ruby (rbenv)"
+
+[languages.ruby_rvm]
+en = "Ruby (rvm)"
+fr = "Ruby (rvm)"
+
+[languages.scala_scalaenv]
+en = "Scala (scalaenv)"
+fr = "Scala (scalaenv)"
+
+[languages.swift_version]
+en = "Swift version"
+fr = "Version de Swift"
+
+[languages.the_active_nodeenv_environment_and_its_node_js_version_hidde]
+en = "The active nodeenv environment and its Node.js version; hidden outside one."
+fr = "Affiche l’environnement nodeenv actif et sa version de Node.js. Masqué si aucun environnement nodeenv n’est actif."
+
+[languages.the_flutter_version_fvm_pinned_for_this_project_hidden_elsew]
+en = "The Flutter version fvm pinned for this project; hidden elsewhere."
+fr = "Version de Flutter fixée par fvm pour ce projet ; masquée ailleurs."
+
+[languages.the_ghc_version_of_the_stack_project_here_or_stack_yaml_s_hi]
+en = "The GHC version of the stack project here (or STACK_YAML's); hidden outside one."
+fr = "Version de GHC du projet stack courant (ou de celui désigné par STACK_YAML) ; masquée hors d’un projet stack."
+
+[languages.the_go_version_goenv_selects_here_hidden_when_it_is_the_glob]
+en = "The Go version goenv selects here; hidden when it is the global one."
+fr = "Version de Go sélectionnée ici par goenv ; masquée si c’est la version globale."
+
+[languages.the_java_version_jenv_selects_here_hidden_when_it_is_the_glo]
+en = "The Java version jenv selects here; hidden when it is the global one."
+fr = "Version de Java sélectionnée ici par jenv ; masquée si c’est la version globale."
+
+[languages.the_laravel_framework_version_of_the_app_around_this_directo]
+en = "The Laravel framework version of the app around this directory; hidden elsewhere."
+fr = "Version du framework Laravel de l’application à laquelle appartient ce répertoire ; masquée ailleurs."
+
+[languages.the_lua_version_luaenv_selects_here_hidden_when_it_is_the_gl]
+en = "The Lua version luaenv selects here; hidden when it is the global one."
+fr = "Version de Lua sélectionnée ici par luaenv ; masquée si c’est la version globale."
+
+[languages.the_net_sdk_version_dotnet_selects_here_global_json_shown_in]
+en = "The .NET SDK version `dotnet` selects here (global.json); shown in .NET projects."
+fr = "Version du SDK .NET sélectionnée ici par `dotnet` (global.json) ; affichée dans les projets .NET."
+
+[languages.the_node_js_version_nodenv_selects_here_hidden_when_it_is_th]
+en = "The Node.js version nodenv selects here; hidden when it is the global one."
+fr = "Version de Node.js sélectionnée ici par nodenv ; masquée si c’est la version globale."
+
+[languages.the_node_js_version_nvm_put_on_path_hidden_when_it_is_nvm_s_]
+en = "The Node.js version nvm put on PATH; hidden when it is nvm's default."
+fr = "Version de Node.js ajoutée au PATH par nvm ; masquée si c’est la version par défaut de nvm."
+
+[languages.the_perl_version_perlbrew_selected_shown_in_perl_projects]
+en = "The Perl version perlbrew selected; shown in Perl projects."
+fr = "Version de Perl sélectionnée par perlbrew ; affichée dans les projets Perl."
+
+[languages.the_perl_version_plenv_selects_here_hidden_when_it_is_the_gl]
+en = "The Perl version plenv selects here; hidden when it is the global one."
+fr = "Version de Perl sélectionnée ici par plenv ; masquée si c’est la version globale."
+
+[languages.the_php_version_phpenv_selects_here_hidden_when_it_is_the_gl]
+en = "The PHP version phpenv selects here; hidden when it is the global one."
+fr = "Version de PHP sélectionnée ici par phpenv ; masquée si c’est la version globale."
+
+[languages.the_python_version_pyenv_selects_here_hidden_when_it_is_the_]
+en = "The Python version pyenv selects here; hidden when it is the global one."
+fr = "Version de Python sélectionnée ici par pyenv ; masquée si c’est la version globale."
+
+[languages.the_ruby_engine_and_version_chruby_selected_hidden_without_o]
+en = "The Ruby engine and version chruby selected; hidden without one."
+fr = "Moteur et version de Ruby sélectionnés par chruby ; masqués en l’absence de sélection."
+
+[languages.the_ruby_version_rbenv_selects_here_hidden_when_it_is_the_gl]
+en = "The Ruby version rbenv selects here; hidden when it is the global one."
+fr = "Version de Ruby sélectionnée ici par rbenv ; masquée si c’est la version globale."
+
+[languages.the_ruby_version_rvm_selected_hidden_outside_rvm_rubies]
+en = "The Ruby version rvm selected; hidden outside rvm rubies."
+fr = "Version de Ruby sélectionnée par rvm ; masquée si la version active n’est pas gérée par rvm."
+
+[languages.the_scala_version_scalaenv_selects_here_hidden_when_it_is_th]
+en = "The Scala version scalaenv selects here; hidden when it is the global one."
+fr = "Version de Scala sélectionnée ici par scalaenv ; masquée si c’est la version globale."
+
+[languages.the_version_of_bun_in_projects_with_a_bun_lock_or_bun_lockb]
+en = "The version of Bun in projects with a bun.lock or bun.lockb file."
+fr = "Version de Bun dans les projets contenant un fichier bun.lock ou bun.lockb."
+
+[languages.the_version_of_the_java_on_path_shown_in_java_gradle_sbt_and]
+en = "The version of the java on PATH; shown in Java, Gradle, sbt and Clojure projects."
+fr = "Version de l’exécutable java trouvé dans le PATH ; affichée dans les projets Java, Gradle, sbt et Clojure."
+
+[languages.the_version_of_the_php_on_path_shown_in_php_projects]
+en = "The version of the php on PATH; shown in PHP projects."
+fr = "Version de l’exécutable php trouvé dans le PATH ; affichée dans les projets PHP."
+
+[languages.the_version_of_the_swift_on_path_hidden_without_swift]
+en = "The version of the swift on PATH; hidden without swift."
+fr = "Version de l’exécutable swift trouvé dans le PATH ; masquée si swift est introuvable."
+
+[languages_preview.11_15_0]
+en = "11.15.0"
+fr = "11.15.0"
+
+[languages_preview.1_2_3]
+en = "1.2.3"
+fr = "1.2.3"
+[languages_preview.21_0_4_7]
+en = "21.0.4+7"
+fr = "21.0.4+7"
+
+[languages_preview.22_4_1]
+en = "22.4.1"
+fr = "22.4.1"
+
+[languages_preview.3_22_2]
+en = "3.22.2"
+fr = "3.22.2"
+
+[languages_preview.3_3_4]
+en = "3.3.4"
+fr = "3.3.4"
+
+[languages_preview.5_10_1]
+en = "5.10.1"
+fr = "5.10.1"
+
+[languages_preview.5_40_0]
+en = "5.40.0"
+fr = "5.40.0"
+
+[languages_preview.8_0_303]
+en = "8.0.303"
+fr = "8.0.303"
+
+[languages_preview.8_3_9]
+en = "8.3.9"
+fr = "8.3.9"
+
+[languages_preview.ghc_9_6_6]
+en = "ghc-9.6.6"
+fr = "ghc-9.6.6"
+
+[languages_preview.my_app_1_4_2]
+en = "my-app@1.4.2"
+fr = "my-app@1.4.2"
+
+[languages_preview.ruby_3_3_4]
+en = "ruby 3.3.4"
+fr = "ruby 3.3.4"
+
+[languages_preview.v20_15_1_env]
+en = "v20.15.1 [env]"
+fr = "v20.15.1 [env]"
+
+[system.battery]
+en = "Battery"
+fr = "Batterie"
+
+[system.battery_charge_and_time_left_colored_by_charging_state_hidde]
+en = "Battery charge and time left, colored by charging state; hidden without a battery."
+fr = "Niveau de charge et autonomie restante, avec une couleur selon l’état de charge ; masqués en l’absence de batterie."
+
+[system.disk_usage]
+en = "Disk usage"
+fr = "Utilisation du disque"
+
+[system.free_memory]
+en = "Free memory"
+fr = "Mémoire libre"
+
+[system.how_full_the_current_directory_s_disk_is_yellow_from_90_red_]
+en = "How full the current directory's disk is; yellow from 90 %, red from 95 %."
+fr = "Taux d’occupation du disque contenant le répertoire courant ; jaune à partir de 90 %, rouge à partir de 95 %."
+
+[system.ip_address]
+en = "IP address"
+fr = "Adresse IP"
+
+[system.load_average]
+en = "Load average"
+fr = "Charge moyenne"
+
+[system.memory_available_to_programs_free_plus_reclaimable]
+en = "Memory available to programs (free plus reclaimable)."
+fr = "Mémoire disponible pour les programmes (libre et récupérable)."
+
+[system.proxy]
+en = "Proxy"
+fr = "Proxy"
+
+[system.public_ip]
+en = "Public IP"
+fr = "Adresse IP publique"
+
+[system.swap_space_in_use_hidden_where_the_system_reports_none]
+en = "Swap space in use; hidden where the system reports none."
+fr = "Espace d’échange utilisé ; masqué si le système n’en signale aucun."
+
+[system.the_5_minute_load_average_yellow_above_half_the_cpus_red_abo]
+en = "The 5-minute load average, yellow above half the CPUs, red above 70 %; hidden on Windows."
+fr = "Charge moyenne sur 5 minutes : jaune au-delà de 50 % du nombre de processeurs, rouge au-delà de 70 % ; masquée sous Windows."
+
+[system.the_address_the_internet_sees_dig_curl_or_wget_refreshed_eve]
+en = "The address the internet sees (dig, curl or wget), refreshed every 5 minutes; hidden offline."
+fr = "Adresse visible sur Internet (dig, curl ou wget), actualisée toutes les 5 minutes ; masquée hors ligne."
+
+[system.the_ipv4_address_of_an_up_vpn_interface_wireguard_tun_tailsc]
+en = "The IPv4 address of an up VPN interface (WireGuard, tun, Tailscale, ZeroTier); hidden without one."
+fr = "Adresse IPv4 d’une interface VPN active (WireGuard, tun, Tailscale, ZeroTier) ; masquée en l’absence d’une telle interface."
+
+[system.the_ipv4_address_of_the_first_connected_ethernet_or_wi_fi_in]
+en = "The IPv4 address of the first connected Ethernet or Wi-Fi interface."
+fr = "Adresse IPv4 de la première interface Ethernet ou Wi-Fi connectée."
+
+[system.the_proxy_host_from_http_proxy_https_proxy_all_proxy_hidden_]
+en = "The proxy host from http_proxy, https_proxy, all_proxy…; hidden when none is set."
+fr = "Hôte du proxy défini par http_proxy, https_proxy, all_proxy… ; masqué si aucun proxy n’est configuré."
+
+[system.the_wi_fi_transmit_rate_while_connected_linux_with_iw_macos_]
+en = "The Wi-Fi transmit rate while connected (Linux with iw; macOS before 14.4)."
+fr = "Débit d’émission Wi-Fi lorsque la connexion est active (Linux avec iw ; macOS avant la version 14.4)."
+
+[system.used_swap]
+en = "Used swap"
+fr = "Espace d’échange utilisé"
+
+[system.vpn_address]
+en = "VPN address"
+fr = "Adresse VPN"
+
+[system.wi_fi]
+en = "Wi-Fi"
+fr = "Wi-Fi"

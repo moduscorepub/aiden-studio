@@ -1,0 +1,6 @@
+/* product skins: the review count badge (.badge.rv-count: a tree item's attention pill, the Review row's count) in the pen's ink */
+.badge.rv-count {
+	color: var(--ink-pen);
+	background: rgb(from var(--ink-pen) r g b/10%);
+	box-shadow: inset 0 0 0 1px rgb(from var(--ink-pen) r g b/22%);
+}

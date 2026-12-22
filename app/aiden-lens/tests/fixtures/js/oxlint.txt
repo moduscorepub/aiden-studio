@@ -1,0 +1,30 @@
+
+  ⚠ ]8;;https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html\eslint(no-unused-vars)]8;;\: Variable 'z' is declared but never used. Unused variables should start with a '_'.
+   ╭─[src/util.js:3:6]
+ 2 │ export const y = x;
+ 3 │ var  z   = [1,2 ,3];
+   ·      ┬
+   ·      ╰── 'z' is declared here
+   ╰────
+  help: Consider removing this declaration.
+
+  ⚠ ]8;;https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-unused-vars.html\eslint(no-unused-vars)]8;;\: Variable 'unused' is declared but never used. Unused variables should start with a '_'.
+   ╭─[src/app.js:1:7]
+ 1 │ const unused = 1;
+   ·       ───┬──
+   ·          ╰── 'unused' is declared here
+ 2 │ function greet(name) {
+   ╰────
+  help: Consider removing this declaration.
+
+  × ]8;;https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-debugger.html\eslint(no-debugger)]8;;\: `debugger` statement is not allowed
+   ╭─[src/app.js:4:5]
+ 3 │   if (name == null) {
+ 4 │     debugger;
+   ·     ─────────
+ 5 │   }
+   ╰────
+  help: Remove the debugger statement
+
+Found 2 warnings and 1 error.
+Finished in 7ms on 2 files with 96 rules using 16 threads.

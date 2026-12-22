@@ -1,0 +1,14 @@
+/* Status bars and segments (`.kit-statusbar`, `.sb-it`): the retained
+   `StatusBar`/`StatusSegment` component sheet. The segment and bar skins stay
+   in chrome-controls.css/base.css for every caller; this host exports the
+   bar's groups and a segment's icon, content and text slots (a slot-owner
+   segment's styling hooks). */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(content),
+:host::part(text) {
+	min-width: 0;
+}

@@ -1,0 +1,23 @@
+<meta name="width" content="640">
+<sf-row gap="md" align="start">
+<sf-card head="Build (streaming)" :grow="1" :basis="0.6">
+<sf-scroll id="build" stick="end" variant="fade" :max='{"h":"7lines"}'>
+<sf-text>Compiling aiden-css v0.9.0</sf-text>
+<sf-text>Compiling aiden-ui v0.9.0</sf-text>
+<sf-text>Compiling aiden-kit v0.9.0</sf-text>
+<sf-text>Compiling aiden-term v0.9.0</sf-text>
+<sf-text>Compiling aiden-surface v0.9.0</sf-text>
+<sf-text>Compiling aiden v0.9.0</sf-text>
+<sf-text id="tail">Finished `dev` profile in 41.2s</sf-text>
+</sf-scroll>
+</sf-card>
+<sf-card head="Short content" :grow="1" :basis="0.4">
+<sf-scroll stick="end" variant="fade" :max='{"h":"7lines"}'>
+<sf-text>Running `aiden`</sf-text>
+<sf-text>listening on :7878</sf-text>
+</sf-scroll>
+</sf-card>
+</sf-row>
+<script type="text/tsp">
+f;{"sf":"s1","s":2,"ops":[["text","tail","append","\nRunning `target/debug/aiden`\nlistening on 127.0.0.1:7878"],["add","l1","build",null,{"id":"l1","k":"text","p":{"text":"GET /health 200 0.4ms"}}],["add","l2","build",null,{"id":"l2","k":"text","p":{"text":"GET /api/runs 200 3.1ms"}}],["add","l3","build",null,{"id":"l3","k":"text","p":{"text":"POST /api/runs 201 12.8ms"}}]]}
+</script>

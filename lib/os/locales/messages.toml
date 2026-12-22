@@ -1,0 +1,107 @@
+[descriptor.receive_limit]
+en = "more descriptors came than {limit}"
+fr = "plus de {limit} descripteurs reçus"
+
+[descriptor.send_invalid]
+en = "descriptors go with 1 byte at least, at most {limit} of them"
+fr = "l’envoi de descripteurs nécessite au moins 1 octet et ne peut dépasser {limit} descripteurs"
+
+[fs.junction_absolute]
+en = "a junction's target is absolute"
+fr = "la cible de la jonction est un chemin absolu"
+
+[fs.junction_long]
+en = "a junction's target is too long"
+fr = "le chemin cible de la jonction est trop long"
+
+[fs.link_not_followed]
+en = "a link, not followed"
+fr = "lien non suivi"
+
+[permissions.group]
+en = "writable by group {gid}, which has members besides the user"
+fr = "modifiable par le groupe {gid}, qui compte d’autres membres que l’utilisateur"
+
+[permissions.others]
+en = "writable by others"
+fr = "modifiable par les autres utilisateurs"
+
+[permissions.owner]
+en = "owned by uid {uid}, neither the user nor root"
+fr = "appartient à l’UID {uid}, qui n’est ni celui de l’utilisateur ni celui de root"
+
+[process.not_found]
+en = "no such process"
+fr = "processus introuvable"
+
+[process.permission]
+en = "not permitted"
+fr = "opération non autorisée"
+
+[process.pid_range]
+en = "pid out of range"
+fr = "pid hors limites"
+
+[process.windows_signal]
+en = "signal unsupported on Windows"
+fr = "signal non pris en charge sous Windows"
+
+[trash.android_unsupported]
+en = "Android has no trash"
+fr = "Android ne dispose pas de corbeille"
+
+[trash.canceled]
+en = "{path}: canceled"
+fr = "{path} : opération annulée"
+
+[trash.cannot_trash]
+en = "cannot trash {path}"
+fr = "impossible de mettre {path} à la corbeille"
+
+[trash.foreign_directory]
+en = "{path} is not this user's trash directory"
+fr = "{path} n’est pas le dossier de corbeille de cet utilisateur"
+
+[trash.name_exhausted]
+en = "no free name in {path}"
+fr = "aucun nom disponible dans {path}"
+
+[trash.no_trash]
+en = "no trash for {path}"
+fr = "aucune corbeille pour {path}"
+
+[trash.not_file_path]
+en = "not a file path: {path}"
+fr = "ce n’est pas un chemin de fichier : {path}"
+
+[trash.not_run]
+en = "not run"
+fr = "non exécuté"
+
+[trash.nul]
+en = "path contains a NUL byte"
+fr = "le chemin contient un octet NUL"
+
+[trash.occupied]
+en = "{path} already exists"
+fr = "{path} existe déjà"
+
+[trash.permanent]
+en = "deleted permanently: the Recycle Bin could not hold it, so it cannot be put back"
+fr = "suppression définitive : la corbeille n’a pas pu accueillir l’élément, qui ne peut donc pas être restauré"
+
+[trash.unknown_location]
+en = "{path}: the Trash did not say where it went"
+fr = "{path} : la corbeille n’a pas indiqué où l’élément a été placé"
+
+[watch.nul]
+en = "path contains a NUL byte"
+fr = "le chemin contient un octet NUL"
+
+[watch.operation]
+en = "{operation} failed"
+fr = "échec de l’opération {operation}"
+
+[watch.root_encoding]
+en = "root is not {encoding}"
+fr = "la racine n’est pas encodée en {encoding}"

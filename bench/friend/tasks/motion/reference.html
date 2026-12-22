@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- The reference render of DESIGN.md: CSS animations only, so the Electron starter's `--at` shot
+     seeks them to exact frames. bench.ts shoots it at each of task.json's frames; it never enters a
+     trial workspace. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url("fonts/GeistVariable.ttf"); font-weight: 100 900; }
+@property --p { syntax: "<integer>"; inherits: false; initial-value: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; background: #fff; }
+body { font-family: Geist; color: #171717; }
+
+.card { position: absolute; left: 380px; top: 264px; width: 520px; height: 272px; padding: 32px; border: 1px solid #eaeaea; border-radius: 16px; background: #fff; }
+.header { height: 28px; display: flex; align-items: center; gap: 12px; }
+.mark { position: relative; width: 20px; height: 20px; flex: none; }
+.spinner { position: absolute; inset: 0; border: 2px solid #eaeaea; border-top-color: #171717; border-radius: 50%; animation: spin 800ms linear infinite, hide 0s linear 2000ms forwards; }
+.done { position: absolute; inset: 0; border-radius: 50%; background: #29a383; opacity: 0; animation: show 0s linear 2000ms forwards; }
+.title { display: grid; font-size: 18px; line-height: 28px; font-weight: 600; }
+.title > * { grid-area: 1 / 1; }
+.title .before { animation: hide 0s linear 2000ms forwards; }
+.title .after { opacity: 0; animation: show 0s linear 2000ms forwards; }
+.counter { margin-left: auto; font-size: 14px; line-height: 20px; font-weight: 500; color: #666; counter-reset: p var(--p); animation: count 2000ms linear forwards; }
+.counter::after { content: counter(p) "%"; }
+.bar { margin-top: 20px; height: 6px; border-radius: 3px; background: #ededed; }
+.fill { width: 0; height: 6px; border-radius: 3px; background: #0070f3; animation: fill 2000ms linear forwards, tint 300ms linear 2000ms forwards; }
+.steps { margin-top: 24px; }
+.step { height: 32px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; animation: enter 300ms ease-out both; }
+.circle { width: 16px; height: 16px; flex: none; border: 2px solid #d4d4d4; border-radius: 50%; animation: done 0s linear forwards; }
+.step:nth-child(1) { animation-delay: 0ms; }
+.step:nth-child(2) { animation-delay: 150ms; }
+.step:nth-child(3) { animation-delay: 300ms; }
+.step:nth-child(4) { animation-delay: 450ms; }
+.step:nth-child(1) .circle { animation-delay: 500ms; }
+.step:nth-child(2) .circle { animation-delay: 1000ms; }
+.step:nth-child(3) .circle { animation-delay: 1500ms; }
+.step:nth-child(4) .circle { animation-delay: 2000ms; }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes hide { to { opacity: 0; } }
+@keyframes show { to { opacity: 1; } }
+@keyframes count { from { --p: 0; } to { --p: 100; } }
+@keyframes fill { from { width: 0; } to { width: 456px; } }
+@keyframes tint { from { background-color: #0070f3; } to { background-color: #29a383; } }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes done { to { background-color: #29a383; border-color: #29a383; } }
+</style>
+</head>
+<body>
+<div class="card">
+	<div class="header">
+		<div class="mark"><div class="spinner"></div><div class="done"></div></div>
+		<div class="title"><span class="before">Deploying web</span><span class="after">Deployed web</span></div>
+		<div class="counter"></div>
+	</div>
+	<div class="bar"><div class="fill"></div></div>
+	<div class="steps">
+		<div class="step"><div class="circle"></div>Cloning repository</div>
+		<div class="step"><div class="circle"></div>Installing dependencies</div>
+		<div class="step"><div class="circle"></div>Building</div>
+		<div class="step"><div class="circle"></div>Deploying to edge</div>
+	</div>
+</div>
+</body>
+</html>

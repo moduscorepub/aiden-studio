@@ -1,0 +1,20 @@
+[33m2d8aedcd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat(daemon): implemented client-side error reporting and network retries
+[33mc64b5344[m feat(aiden-web): updated demo page scenes and refine daemon networking
+[33m31ae9f96[m fix(daemon): updated client registration and access documentation
+[33mb3626182[m feat(aiden-web): added aiden demo page
+[33m0cb22764[m feat(ui): upgraded UI layout engine and geometry primitives
+[33m9b20eaa4[m refactor(text): introduced RunGlyphs for cached glyph lookup parameters
+[33m48337700[m refactor(termview): improved tail-locking and layout for dock composers
+[33m67524b1a[m refactor(termview): removed unused swipe visibility check
+[33m99cd418e[m refactor(files): improved code readability and consistency
+[33m69288b4b[m feat(aiden): implemented iroh connectivity and dynamic keybinding system
+[33m18ccf7f8[m build(deps): bumped dependencies and lockfile
+[33mb0c29f0f[m feat: implemented incremental accessibility and performance optimizations
+[33mdd681a96[m feat: added aiden
+[33m40bb7858[m feat: updated layout engine to compute containing block for absolute elements
+[33m50d5bd87[m feat(view): integrated layout switching and commands
+[33m2f608580[m feat(ui): implemented flexible layout system
+[33m30b97617[m feat(platform): implemented dynamic titlebar height adjustments
+[33m5ebc2e00[m feat(settings): added runtime window chrome configurations
+[33ma0b73962[m feat: added glass translucency support for windows
+[33mce6bcb56[m feat: added Fill tracking and replace highlight loops with conditional calls

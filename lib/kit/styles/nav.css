@@ -1,0 +1,17 @@
+/* sidebar navigation (NavGroup, NavRow): the retained components' sheet. The
+   .nav-group/.nav-head/.nav-row skins stay in base.css for every caller of the
+   classes; this host exports the group's head, count, action and items, and a
+   row's icon, label and meta as ::part() points. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(label) {
+	flex: 1;
+	min-width: 0;
+}
+
+:host::part(meta) {
+	flex: none;
+}

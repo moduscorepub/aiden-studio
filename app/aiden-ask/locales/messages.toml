@@ -1,0 +1,123 @@
+[view.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[view.use]
+en = "Use"
+fr = "Utiliser"
+
+[view.send_ask]
+en = "Ask"
+fr = "Poser une question"
+
+[view.send_answer]
+en = "Answer"
+fr = "Répondre"
+
+[view.revise]
+en = "Revise"
+fr = "Réviser"
+
+[view.clear]
+en = "Clear"
+fr = "Effacer"
+
+[view.dismiss]
+en = "Dismiss"
+fr = "Écarter"
+
+[view.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[view.used]
+en = "Used"
+fr = "Utilisé"
+
+[view.revised]
+en = "Revised"
+fr = "Révisé"
+
+[view.dismissed]
+en = "Dismissed"
+fr = "Écarté"
+
+[view.prompt]
+en = "Ask omp anything"
+fr = "Posez n’importe quelle question à omp"
+
+[view.answer]
+en = "Your answer"
+fr = "Votre réponse"
+
+[view.thinking]
+en = "Thinking"
+fr = "Réflexion en cours"
+
+[view.writing]
+en = "Writing"
+fr = "Rédaction en cours"
+
+[view.looking]
+en = "Looking around"
+fr = "Exploration en cours"
+
+[view.reading]
+en = "Reading"
+fr = "Lecture en cours"
+
+[view.searching]
+en = "Searching"
+fr = "Recherche en cours"
+
+[view.finding]
+en = "Finding"
+fr = "Localisation en cours"
+
+[view.reading_docs]
+en = "Reading Aiden's docs"
+fr = "Lecture de la documentation de Aiden"
+
+[view.working]
+en = "Working"
+fr = "Travail en cours"
+
+[view.use_plain]
+en = "Enter uses it; or say what to change"
+fr = "Appuyez sur Entrée pour utiliser la réponse ou indiquez quoi modifier"
+
+[error.missing]
+en = "omp not found: ? asks omp, install it from omp.sh"
+fr = "omp introuvable : la touche ? interroge omp. Installez-le depuis omp.sh"
+
+[error.stopped]
+en = "omp stopped"
+fr = "omp s’est arrêté"
+
+[error.missing_pipes]
+en = "omp's pipes are missing"
+fr = "Les canaux de communication d’omp sont manquants"
+
+[error.ran_command]
+en = "omp ran this as one of its own commands"
+fr = "omp a traité la demande comme une commande interne"
+
+[error.no_answer]
+en = "omp ended without an answer"
+fr = "omp s’est terminé sans fournir de réponse"
+
+[error.start]
+en = "cannot run omp: {error}"
+fr = "Impossible d’exécuter omp : {error}"
+
+[error.stop_detail]
+en = "omp stopped: {error}"
+fr = "omp s’est arrêté : {error}"
+
+[error.refused]
+en = "omp refused the question"
+fr = "omp a refusé de répondre à la question"
+
+[error.failed]
+en = "omp failed"
+fr = "omp a échoué"

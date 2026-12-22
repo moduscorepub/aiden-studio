@@ -1,0 +1,937 @@
+/* markdown beyond the prototype (MarkdownView): math, h5/h6, breaks, loose items, swatches, images, raw html */
+.md {
+	h4 {
+		&.h5 {
+			font-size: 13px;
+			letter-spacing: -0.005em;
+			margin: 22px 0 4px;
+		}
+		&.h6 {
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0.01em;
+			margin: 20px 0 4px;
+			color: var(--t3);
+		}
+	}
+	.br {
+		display: block;
+	}
+	li > .li-t {
+		display: block;
+	}
+	/* an empty item keeps a line, whatever its line-height: skins drawing their
+	   bullets as an absolute ::before would otherwise lay them over what follows
+	   (an empty inline-block makes the line box and adds nothing to a copy) */
+	li > .li-t:empty::before {
+		content: '';
+		display: inline-block;
+	}
+	.li-t {
+		> p {
+			margin: 0 0 8px;
+		}
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+	li > .li-t > ul,
+	li > .li-t > ol {
+		margin: 5px 0 0;
+	}
+	ul.tasks li ul {
+		list-style-type: disc;
+		padding-left: 22px;
+		li {
+			display: list-item;
+			padding-left: 3px;
+		}
+		&.tasks {
+			list-style-type: none;
+			padding-left: 0;
+			li {
+				display: flex;
+				padding-left: 0;
+			}
+		}
+	}
+	pre code {
+		font: inherit;
+		background: none;
+		padding: 0;
+		border-radius: 0;
+	}
+	/* a long code block's lazy line groups (content-visibility inline) */
+	.md-lines {
+		display: block;
+	}
+	.chip {
+		display: inline-block;
+		width: 0.78em;
+		height: 0.78em;
+		margin: 0 0.32em -0.06em 0;
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px light-dark(rgba(24, 26, 44, 0.16), rgba(255, 255, 255, 0.2));
+	}
+	code .chip {
+		width: 0.82em;
+		height: 0.82em;
+		margin-right: 0.36em;
+		border-radius: 2.5px;
+	}
+	.swatch {
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	.md-img {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		max-width: 100%;
+		padding: 0 7px 0 6px;
+		border-radius: 6px;
+		font-size: 0.9em;
+		line-height: 1.6;
+		color: var(--t3);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		vertical-align: bottom;
+		.ico {
+			flex: none;
+			width: 13px;
+			height: 13px;
+			color: var(--t3);
+		}
+	}
+	.md-img-alt {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.md-img.framed {
+		display: inline-block;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		line-height: 0;
+	}
+	.md-img-frame {
+		display: block;
+		max-width: 100%;
+		border-radius: 6px;
+		box-shadow: 0 0 0 1px var(--l1);
+	}
+	.md-img {
+		&.loading .md-img-frame {
+			background: var(--bg-1);
+		}
+		&.loading {
+			animation: mdImgWait 1.6s ease-in-out 0.4s infinite;
+		}
+	}
+	/* a transparent SVG drawn for one appearance (lib.rs `plate`): once measured, on the ground it
+	   was drawn for where the theme's would hide it, as the image viewer shows it */
+	.md-img-frame {
+		&.md-plate-light,
+		&.md-plate-dark {
+			transition:
+				background-color 0.15s var(--ease),
+				filter 0.15s var(--ease);
+		}
+		&.md-plate-light {
+			background: light-dark(transparent, var(--plate-light));
+		}
+		&.md-plate-dark {
+			background: light-dark(var(--plate-dark), transparent);
+		}
+	}
+}
+/* an image on white dims a little in dark */
+@media (prefers-color-scheme: dark) {
+	.md .md-img-frame.md-plate-light {
+		filter: brightness(0.9);
+	}
+}
+/* GitHub's theme variants of an image (`#gh-dark-mode-only`): the other
+   appearance's is not drawn */
+@media (prefers-color-scheme: dark) {
+	.md .md-gh-light {
+		display: none;
+	}
+}
+@media (prefers-color-scheme: light) {
+	.md .md-gh-dark {
+		display: none;
+	}
+}
+@keyframes mdCodeCopied {
+	0% {
+		background: var(--accent-tint-strong);
+	}
+}
+@keyframes mdCopiedIn {
+	0% {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+@keyframes mdImgWait {
+	50% {
+		opacity: 0.55;
+	}
+}
+.md {
+	.cb {
+		&.toggle {
+			transition:
+				box-shadow 0.15s var(--ease),
+				background 0.15s var(--ease);
+			&:hover {
+				box-shadow: inset 0 0 0 1.25px var(--t3);
+				transition:
+					box-shadow 0s,
+					background 0s;
+			}
+		}
+		&.on.toggle:hover {
+			background: var(--accent-fill);
+			box-shadow: inset 0 0 0 20px rgba(255, 255, 255, 0.12);
+		}
+		&.toggle:focus-visible {
+			outline: none;
+			box-shadow:
+				0 0 0 1px var(--accent),
+				0 0 0 4px var(--accent-border);
+		}
+	}
+	/* raw HTML: its source in the flow, markup colored (.tk-*) as a source view colors it; a
+	   block is markup lines on the prose rhythm, not a code card */
+	.md-html {
+		margin: 0 0 14px;
+		white-space: pre-wrap;
+		font: 0.86em/2 var(--mono);
+		overflow-wrap: anywhere;
+	}
+	.md-ihtml {
+		font: 0.86em var(--mono);
+	}
+	/* README HTML drawn as GitHub draws it (div.md-markup): aligned boxes and the
+	   blocks between an aligned element's tags, collapsible details */
+	.md-markup:empty {
+		display: none;
+	}
+	.md-center {
+		text-align: center;
+	}
+	.md-right {
+		text-align: right;
+	}
+	.md-left {
+		text-align: left;
+	}
+	.md-details {
+		margin: 0 0 14px;
+	}
+	.md-summary {
+		margin: 0 0 8px;
+		font-weight: 600;
+	}
+	:is(.md-summary, .md-sum) .md-chev {
+		width: 12px;
+		height: 12px;
+		color: var(--t3);
+		transition: transform 0.15s var(--ease);
+	}
+	.md-summary .md-chev {
+		display: inline-block;
+		margin-right: 6px;
+		vertical-align: -1px;
+	}
+	.md-details.toggle > .md-summary {
+		cursor: pointer;
+	}
+	:is(.md-details.open > .md-summary, .md-rec.open > .md-sum) .md-chev {
+		transform: rotate(90deg);
+	}
+	/* a table whose prose columns moved under each row (Builder::table): a record per row, one
+	   rule under it, its first cell folding the details. The chevron stands before the title;
+	   the titles' head, a title's wrapped lines and the details under it share one edge */
+	.md-recs {
+		--md-rec-in: 20px;
+	}
+	.md-rec-t {
+		margin-left: var(--md-rec-in);
+	}
+	.md-rec {
+		> .md-sum > td:first-child {
+			cursor: pointer;
+			.md-chev {
+				float: left;
+				/* centered on the title's first line */
+				margin-top: calc((1lh - 12px) / 2);
+			}
+		}
+		.md-rec-t {
+			font-weight: 600;
+		}
+		&:not(.open) > .md-det {
+			display: none;
+		}
+		&.open > .md-sum > td,
+		&:last-child:not(.open) > .md-sum > td {
+			border-bottom: 0;
+		}
+		&:not(:last-child) > .md-det > td {
+			border-bottom: 1px solid var(--l1);
+		}
+		> .md-det > td {
+			padding-top: 0;
+		}
+		dl {
+			margin: 0 0 0 var(--md-rec-in);
+		}
+		/* each column's head over its text: the details keep the title's edge */
+		dt {
+			margin-top: 8px;
+			font-size: 12px;
+			font-weight: 500;
+			color: var(--t3);
+		}
+		dt:first-child {
+			margin-top: 0;
+		}
+		dd {
+			margin: 2px 0 0;
+		}
+	}
+	.md-details:not(.open) > .md-details-body {
+		display: none;
+	}
+	/* callouts (`:::KIND Title`, `> [!KIND] Title`): no box, only the glyph in the kind's tone;
+	   important and insight take the violet and teal of the highlight hues */
+	.callout {
+		--co-tone: var(--accent);
+		.co-ic {
+			color: var(--co-tone);
+		}
+		&.tip {
+			--co-tone: var(--ok);
+		}
+		&.important {
+			--co-tone: var(--tk-keyword);
+		}
+		&.warning {
+			--co-tone: var(--warn);
+		}
+		&.caution {
+			--co-tone: var(--bad);
+		}
+		&.insight {
+			--co-tone: var(--tk-type);
+		}
+	}
+	/* the title in bold ink; ahead of a paragraph it runs into its first line, closed by a period
+	   unless it ends in its own punctuation (`.punct`) */
+	.co-title {
+		margin: 0 0 4px;
+		font-weight: 600;
+		&:has(+ p) {
+			float: left;
+			margin: 0 0.3em 0 0;
+			&:not(.punct)::after {
+				content: '.';
+			}
+		}
+	}
+	/* `[INFERENCE]`: a thinking face and the label on a tint of the tag's tone, then the note of
+	   `[INFERENCE: note]`, which wraps with the prose around it */
+	.md-pill {
+		padding: 2px 7px;
+		/* controls-lint: allow severity data pill, not a control */
+		border-radius: 999px;
+		font-size: 0.86em;
+		&.warning {
+			color: var(--warn-ink);
+			background: var(--warn-tint);
+		}
+		b {
+			font-weight: 600;
+			white-space: nowrap;
+		}
+		/* the face, drawn and turned by `thinking.rs` */
+		i {
+			display: inline-block;
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+	}
+	/* tab groups (`:::tabs`): kit's underlined tab strip over the chosen panel */
+	.md-tabs {
+		margin: 0 0 14px;
+	}
+	.md-tab-strip {
+		gap: 2px;
+		margin: 0 0 10px;
+		overflow-x: auto;
+		box-shadow: inset 0 -1px 0 var(--l2);
+	}
+	.md-tab {
+		flex: none;
+		padding: 6px 10px;
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.md-tab-panel:not(.on) {
+		display: none;
+	}
+	/* column groups (`:::columns`): equal columns side by side, wrapping to a stack where
+	   two no longer fit */
+	.md-columns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 24px;
+		margin: 0 0 14px;
+	}
+	.md-column {
+		flex: 1 1 0;
+		min-width: 16em;
+	}
+	.md-column-title {
+		margin: 0 0 6px;
+		font-weight: 600;
+	}
+	/* card groups (`:::cards`): a wrapping grid of card surfaces, each at least ~240px wide */
+	.md-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 12px;
+		margin: 0 0 14px;
+	}
+	.md-card {
+		padding: 12px 14px;
+		border-radius: 10px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+	.md-card-head {
+		margin: 0 0 6px;
+		font-weight: 600;
+	}
+	/* steppers (`:::steps`): numbered nodes in the status tone joined by a connector, the
+	   content beside them */
+	.md-steps {
+		margin: 0 0 14px;
+	}
+	.md-stepper {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.md-step {
+		--step-tone: var(--t4);
+		position: relative;
+		display: flex;
+		gap: 10px;
+		padding: 0 0 10px;
+		&.done {
+			--step-tone: var(--ok);
+		}
+		&.failed {
+			--step-tone: var(--bad);
+		}
+		/* the connector to the next step */
+		&:not(:last-child)::before {
+			content: '';
+			position: absolute;
+			left: 10px;
+			top: 22px;
+			bottom: 0;
+			width: 1px;
+			background: var(--l3);
+		}
+	}
+	.md-step-n {
+		flex: none;
+		width: 21px;
+		height: 21px;
+		border-radius: 50%;
+		align-content: center;
+		text-align: center;
+		font-size: 11px;
+		font-weight: 600;
+		color: var(--step-tone);
+		box-shadow: inset 0 0 0 1.5px var(--step-tone);
+		background: rgb(from var(--step-tone) r g b/10%);
+	}
+	.md-step-body {
+		flex: 1;
+		min-width: 0;
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+	/* tile sets (`:::stats`): a wrapping grid; the value large, the before struck through and
+	   small, the delta a neutral chip, the label under the value */
+	.md-stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+		gap: 10px;
+		margin: 0 0 14px;
+	}
+	.md-stat {
+		padding: 10px 12px;
+		border-radius: 10px;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.md-stat-value {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px;
+	}
+	.md-stat-to {
+		font-size: 1.6em;
+		font-weight: 600;
+		color: var(--t1);
+		font-variant-numeric: tabular-nums;
+	}
+	.md-stat-from {
+		font-size: 0.86em;
+		color: var(--t3);
+	}
+	.md-stat-delta {
+		padding: 0 6px;
+		border-radius: 999px;
+		font-size: 0.8em;
+		color: var(--t2);
+		background: var(--fill-2);
+		font-variant-numeric: tabular-nums;
+	}
+	.md-stat-label {
+		font-size: 0.86em;
+		color: var(--t3);
+	}
+	/* trees (`:::tree`): directories fold on their row */
+	.md-tree-block {
+		margin: 0 0 14px;
+	}
+	.md-tree {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		.md-tree {
+			padding-left: 18px;
+		}
+	}
+	.md-node-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	.md-node.dir > .md-node-row {
+		cursor: pointer;
+	}
+	.md-node-ic {
+		width: 14px;
+		height: 14px;
+		flex: none;
+		color: var(--t3);
+	}
+	.md-node-row .md-chev {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		color: var(--t3);
+		transition: transform 0.15s var(--ease);
+	}
+	.md-node.dir.open > .md-node-row .md-chev {
+		transform: rotate(90deg);
+	}
+	.md-node:not(.dir) > .md-node-row {
+		padding-left: 18px;
+	}
+	.md-node.dir:not(.open) > :is(.md-tree, .md-node-body) {
+		display: none;
+	}
+	.md-node-body {
+		padding-left: 38px;
+	}
+	/* file location chips (`src/foo.ts:42`): a code pill with a file glyph, opening the file; commit
+	   chips (`f474651040`): a link, in the links' color and underline, its hash in mono after a
+	   commit glyph in the same color, opening the commit. A flex box sits on its first
+	   baseline-aligned item's baseline, else on its first item's, and a glyph has none (its bottom
+	   edge stands in): the text aligns by baseline, so the chip sits on the line's baseline, and the
+	   glyph is centered beside it */
+	:is(code.md-loc, a.md-commit) {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 4px;
+		cursor: pointer;
+	}
+	:is(.md-loc-ic, .md-commit-ic) {
+		align-self: center;
+		width: 12px;
+		height: 12px;
+		flex: none;
+	}
+	.md-loc-ic {
+		color: var(--t3);
+	}
+	a.md-commit {
+		font-family: var(--mono);
+		font-size: 0.86em;
+	}
+	/* click-to-copy code spans (MarkdownView::copy_code): a hand over them; once copied the span
+	   flashes like a copied selection and a small glass "Copied" chip rests 6px above its trailing
+	   end, gone after COPIED_MS. The flash is an animation so hosts' own code fills stay put */
+	code.copyable {
+		cursor: pointer;
+	}
+	code.copyable.copied {
+		position: relative;
+		animation: mdCodeCopied 0.7s var(--out);
+		&::after {
+			content: attr(data-copied);
+			position: absolute;
+			right: 0;
+			bottom: calc(100% + 6px);
+			z-index: 5;
+			height: 22px;
+			padding: 0 9px;
+			border-radius: 999px;
+			font: 500 12px/22px var(--sans);
+			letter-spacing: -0.003em;
+			white-space: nowrap;
+			color: var(--glass-t1);
+			background: var(--pop-fill);
+			backdrop-filter: var(--pop-filter);
+			box-shadow: var(--pop-shadow);
+			pointer-events: none;
+			user-select: none;
+			animation: mdCopiedIn 0.22s var(--out);
+		}
+	}
+	/* diff fences: a section per file, side by side when wide, unified when narrow */
+	.md-diff {
+		margin: 4px 0 22px;
+		border-radius: 12px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+		font: 12px/1.6 var(--mono);
+		/* what a file's rows are measured in (--md-diff-cells): a cell of the face above (its 0.6em
+		   advance) and a tab's cells; a host drawing fences in another face sets its cell */
+		--md-cw: 7.2px;
+		--md-tab: 4;
+		tab-size: var(--md-tab);
+	}
+	.md-diff-file {
+		container: md-diff / inline-size;
+	}
+	.md-diff-file + .md-diff-file {
+		border-top: 1px solid var(--l2);
+	}
+	.md-diff-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 12px;
+		font-family: var(--sans);
+		color: var(--t2);
+		border-bottom: 1px solid var(--l1);
+	}
+	/* the file's path, opening it at the first hunk */
+	.md-diff-path {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		&.md-loc {
+			cursor: pointer;
+			&:hover {
+				color: var(--t1);
+			}
+		}
+	}
+	/* side by side once the file is wider than --md-split-at and each half holds its widest row unwrapped
+	   (--md-diff-cells: its number, sign and text; 12px: the sign's inset without numbers, else room past
+	   the text), unless this file shows unified (switched to it, only adding or only removing lines, or its fence
+	   still arriving) */
+	.md-diff-split,
+	.md-lay {
+		display: none;
+	}
+	@container md-diff (width > max(var(--md-split-at, 760px), calc(2 * (var(--md-diff-cells, 0) * var(--md-cw) + 12px)))) {
+		.md-diff-file:not(.unified) {
+			.md-diff-split {
+				display: block;
+			}
+			.md-diff-unified {
+				display: none;
+			}
+		}
+		.md-lay {
+			display: flex;
+		}
+	}
+	/* unified | side by side, as in the git block: the two halves of one outlined
+	   group, a hairline around and between them, the shown layout on a flat plate */
+	.md-diff-head .md-lay {
+		flex: none;
+		margin-left: auto;
+		.icon-btn {
+			width: 26px;
+			height: 22px;
+			color: var(--t3);
+			.ico {
+				width: 13px;
+				height: 13px;
+			}
+			&:hover {
+				color: var(--t2);
+			}
+			&:active {
+				background: var(--fill-2);
+				transform: none;
+			}
+			&.on {
+				color: var(--t1);
+				background: var(--fill-2);
+				background-clip: content-box;
+			}
+			&:focus-visible {
+				z-index: 1;
+				box-shadow: inset 0 0 0 1px var(--accent-ring);
+			}
+		}
+		.md-lay-u {
+			border-radius: var(--ctl-r-sm) 0 0 var(--ctl-r-sm);
+			padding: 1px 0 1px 1px;
+			box-shadow:
+				inset 1px 0 0 var(--l2),
+				inset 0 1px 0 var(--l2),
+				inset 0 -1px 0 var(--l2);
+		}
+		.md-lay-s {
+			border-radius: 0 var(--ctl-r-sm) var(--ctl-r-sm) 0;
+			padding: 1px 1px 1px 0;
+			box-shadow: inset 0 0 0 1px var(--l2);
+			margin-left: -1px;
+		}
+	}
+	/* split halves, as a git block's: a hairline between them, the missing side hatched */
+	.md-dr {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		> .md-dl:first-child {
+			box-shadow: inset -1px 0 0 var(--l1);
+		}
+	}
+	.md-dsep {
+		padding: 2px 12px;
+		color: var(--t3);
+		background: var(--fill-2);
+	}
+	.md-dl {
+		display: flex;
+		min-width: 0;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		&.add {
+			background: var(--ok-tint);
+		}
+		&.del {
+			background: var(--bad-tint);
+		}
+		&.nil {
+			background: repeating-linear-gradient(
+				135deg,
+				var(--l2) 0px,
+				var(--l2) 1px,
+				transparent 1px,
+				transparent 7px
+			);
+		}
+	}
+	/* the number and sign are gutter: a copied selection holds only the code */
+	.md-dn {
+		flex: none;
+		width: calc((var(--md-dn, 3) + 1) * 1ch);
+		padding-right: 1ch;
+		white-space: nowrap;
+		text-align: right;
+		color: var(--t4);
+		user-select: none;
+	}
+	.md-dm {
+		flex: none;
+		width: 2ch;
+		color: var(--t3);
+		user-select: none;
+	}
+	/* no line numbers (no @@ header): no empty gutter, the sign under the head's path */
+	.md-diff-file.nonum {
+		.md-dn {
+			display: none;
+		}
+		.md-dm {
+			margin-left: 12px;
+		}
+	}
+	/* a line's indentation stands apart: its wrapped text continues under the text, not at the margin */
+	.md-di {
+		flex: none;
+		white-space: pre;
+	}
+	.md-dt {
+		flex: 1;
+		min-width: 0;
+	}
+	/* a changed line's number on a deeper tint, its number and sign in the status color */
+	.md-dl.add {
+		.md-dn {
+			background: var(--ok-tint);
+		}
+		:is(.md-dn, .md-dm) {
+			color: var(--ok-ink);
+		}
+	}
+	.md-dl.del {
+		.md-dn {
+			background: var(--bad-tint);
+		}
+		:is(.md-dn, .md-dm) {
+			color: var(--bad-ink);
+		}
+	}
+	.md-dw {
+		border-radius: 3px;
+	}
+	.md-dl.add .md-dw {
+		background: var(--ok-tint-strong);
+	}
+	.md-dl.del .md-dw {
+		background: var(--bad-tint-strong);
+	}
+	/* a block folded into a closed <details> whose summary came blocks before it */
+	.md-shut {
+		display: none;
+	}
+	/* A formula draws at its laid-out size; its box snaps to whole px and
+	   would clip up to a px of ink at its edges as it moves. */
+	.math {
+		svg {
+			display: inline-block;
+			font-size: 1.18em;
+			overflow: visible;
+		}
+		&.display svg {
+			margin-left: 0.15em;
+			margin-right: 0.15em;
+		}
+	}
+	.math-display {
+		margin: 6px 0 20px;
+		padding: 4px 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		color: var(--t1);
+		scrollbar-width: thin;
+		svg {
+			display: block;
+			margin: 0 auto;
+			font-size: 1.18em;
+			overflow: visible;
+		}
+	}
+	code.math-err {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+	}
+	.math-display code.math-err {
+		display: inline-block;
+		white-space: pre-wrap;
+	}
+	/* SVG figures (aiden_diagram_view::figure): the mermaid figure's card; the drawing paints its own
+	   marks on a transparent canvas in the --fig-* palette (aiden_diagram_view::SHEET), at its
+	   intrinsic size shrunk to the column and the viewport, aspect kept */
+	.sfig-body {
+		min-height: 0;
+		background: none;
+		svg {
+			max-width: 100%;
+			max-height: 80vh;
+			height: auto;
+		}
+	}
+	/* 3D model figures (aiden-model's fence embeds): the mermaid figure's card; the stage fills the column
+	   at a fixed height (model::fence::HEIGHT) from the first streamed byte to the end. Unlit
+	   materials take --m3d-base: a light clay on dark pages, a mid gray on light ones */
+	.m3d-facts {
+		font: 11px var(--sans);
+		color: var(--t3);
+		opacity: 0.8;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.m3d-reset {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		border-radius: 6px;
+		color: var(--t3);
+	}
+	.m3d-body {
+		display: block;
+		min-height: 0;
+		padding: 0;
+		background: none;
+		overflow: hidden;
+	}
+	.m3d-stage {
+		--m3d-base: light-dark(var(--t3), var(--t2));
+		display: block;
+		width: 100%;
+		height: 320px;
+		cursor: grab;
+		touch-action: none;
+		outline: none;
+		&.dragging {
+			cursor: grabbing;
+		}
+		&:focus-visible {
+			box-shadow: inset 0 0 0 2px var(--accent);
+		}
+	}
+	/* A figure's Source toggle (.mfig-source, pressed: .source on the figure) shows the fence's
+	   code (.mfig-src) in place of its drawing */
+	.mfig-src {
+		display: none;
+		margin: 0;
+		padding: 14px 16px 16px;
+		overflow: auto;
+		font: 12.5px/1.7 var(--mono);
+		color: var(--t1);
+		tab-size: 2;
+	}
+	.mfig.source > .mfig-body {
+		display: none;
+	}
+	.mfig.source > .mfig-src {
+		display: block;
+	}
+	/* a drawing or picture the host shows large on a click (Hooks::on_open,
+	   Hooks::on_zoom, Hooks::on_image_zoom) */
+	.mfig-zoom,
+	.md-img-zoom.framed {
+		cursor: zoom-in;
+	}
+}

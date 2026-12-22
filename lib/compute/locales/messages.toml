@@ -1,0 +1,51 @@
+[error.unauthorized]
+en = "unauthorized"
+fr = "non autorisé"
+
+[error.not-found]
+en = "not found"
+fr = "introuvable"
+
+[error.conflict]
+en = "conflict: {message}"
+fr = "conflit : {message}"
+
+[error.limit]
+en = "limit reached: {message}"
+fr = "limite atteinte : {message}"
+
+[error.api]
+en = "E2B HTTP {status} ({code}): {message}"
+fr = "E2B HTTP {status} ({code}) : {message}"
+
+[error.unreachable]
+en = "unreachable: {message}"
+fr = "injoignable : {message}"
+
+[error.malformed]
+en = "malformed response: {message}"
+fr = "réponse mal formée : {message}"
+
+[error.unknown-http-status]
+en = "Unknown HTTP status"
+fr = "Code d’état HTTP inconnu"
+
+[error.read-answer]
+en = "could not read the answer: {error}"
+fr = "impossible de lire la réponse : {error}"
+
+[error.expected-http]
+en = "expected HTTP {expected}, got {status}"
+fr = "HTTP {expected} attendu, {status} reçu"
+
+[error.expected-connect-http]
+en = "expected connect HTTP 200 or 201, got {status}"
+fr = "connexion : HTTP 200 ou 201 attendu, {status} reçu"
+
+[error.unexpected-envd-status]
+en = "unexpected envd status"
+fr = "état envd inattendu"
+
+[error.read-file]
+en = "could not read the file: {error}"
+fr = "impossible de lire le fichier : {error}"

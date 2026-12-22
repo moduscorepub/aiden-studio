@@ -1,0 +1,5 @@
+README.md:   ASCII text
+big.bin:     data
+run.sh:      POSIX shell script text executable, ASCII text
+docs:        directory
+readme-link: ASCII text

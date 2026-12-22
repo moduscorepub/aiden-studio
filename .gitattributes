@@ -1,0 +1,4 @@
+# Normalize text files by default.
+* text=auto eol=lf
+
+Cargo.lock linguist-generated

@@ -1,0 +1,28 @@
+[package]
+name = "aiden-data"
+description = "Structured data files as lossless trees: JSON, JSONC, JSON5, JSON Lines, TOML, YAML, INI, properties and dotenv parsed with every byte kept and edited by minimal splices; BSON, MessagePack and CBOR decoded; JSON Schema validation and description."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+ureq.workspace = true
+# ureq agents whose name lookups start their threads there (`aiden_thread::ureq`).
+aiden-thread = { workspace = true, features = ["ureq"] }
+
+[lints]
+workspace = true

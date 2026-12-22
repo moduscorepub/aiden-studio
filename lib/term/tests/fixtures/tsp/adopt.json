@@ -1,0 +1,205 @@
+{
+	"about": "x keep drops dock and layer; adopt reopens the same document in place; adopting an unknown id answers gone",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor"
+						}
+					],
+					[
+						"focus",
+						"e1"
+					]
+				]
+			}
+		},
+		{
+			"close": {
+				"id": "s1",
+				"keep": true
+			}
+		},
+		{
+			"bytes": "$ omp --resume\r\n"
+		},
+		{
+			"adopt": "s9"
+		},
+		{
+			"adopt": "s1"
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col",
+							"c": [
+								{
+									"id": "e2",
+									"k": "editor"
+								}
+							]
+						}
+					],
+					[
+						"set",
+						"c1",
+						{
+							"status": "done"
+						}
+					],
+					[
+						"text",
+						"a1",
+						"append",
+						"more\n"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": "live",
+		"anchor": "grid",
+		"events": [
+			{
+				"ev": "gone",
+				"ids": [
+					"s9"
+				]
+			}
+		],
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "done"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\nmore\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col",
+					"c": [
+						{
+							"id": "e2",
+							"k": "editor"
+						}
+					]
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

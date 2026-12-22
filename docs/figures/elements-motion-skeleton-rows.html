@@ -1,0 +1,16 @@
+<meta name="width" content="760">
+<style>.sf-skeleton[data-variant][data-shape] .sk-b.sk-b::after { animation-delay: -1.5s; }</style>
+<sf-row gap="lg" align="start">
+<sf-col gap="sm" :grow="1" :basis="0">
+<sf-text :spans='[{"t":"shimmer","s":"muted"}]'></sf-text>
+<sf-skeleton shape="rows" :rows="4"></sf-skeleton>
+</sf-col>
+<sf-col gap="sm" :grow="1" :basis="0">
+<sf-text :spans='[{"t":"pulse","s":"muted"}]'></sf-text>
+<sf-skeleton shape="rows" :rows="4" variant="pulse"></sf-skeleton>
+</sf-col>
+<sf-col gap="sm" :grow="1" :basis="0">
+<sf-text :spans='[{"t":"wire","s":"muted"}]'></sf-text>
+<sf-skeleton shape="rows" :rows="4" variant="wire"></sf-skeleton>
+</sf-col>
+</sf-row>

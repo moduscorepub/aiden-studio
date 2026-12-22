@@ -1,0 +1,29 @@
+Stencil's patch on x11rb 0.14.0 (crates.io), vendored as vendor/x11rb.
+
+`XCBConnection::wait_for_reply_or_raw_error` turns a reply libxcb returned
+neither as a reply nor as an error into the connection's error, and
+`connection_error_from_c_error` asserted that the connection had one. libxcb
+also returns nothing on a healthy connection when the reply is gone (consumed
+or discarded elsewhere on a connection other code, such as the GPU's window
+system integration, shares), which crashed Tern reading a window property on
+X11. Code 0 now maps to `ConnectionError::UnknownError` like other unknown
+codes.
+
+Reapply on a fresh copy of a newer x11rb:
+`patch -p1 -d vendor/x11rb < vendor/x11rb.patch`.
+
+--- a/src/xcb_ffi/mod.rs
++++ b/src/xcb_ffi/mod.rs
+@@ -137,7 +137,11 @@
+     fn connection_error_from_c_error(error: c_int) -> ConnectionError {
+         use crate::xcb_ffi::raw_ffi::connection_errors::*;
+ 
+-        assert_ne!(error, 0);
++        // stencil patch: libxcb also hands back neither a reply nor an error
++        // with the connection healthy (`error` 0) when the reply is gone, such
++        // as one consumed or discarded elsewhere on a connection the GPU's
++        // window system code shares. That asserted here and crashed the app; it
++        // is an unknown error now (the `_` arm).
+         match error {
+             ERROR => IOError::new(ErrorKind::Other, ConnectionError::UnknownError).into(),
+             EXT_NOTSUPPORTED => ConnectionError::UnsupportedExtension,

@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Issued: POST /login
+  Issued --> Active: first request
+  Active --> Active: requireSession ok
+  Active --> Refreshed: POST /token/refresh
+  Refreshed --> Active
+  Active --> Expired: 30 days
+  Active --> Revoked: logout or admin revoke
+  Expired --> [*]
+  Revoked --> [*]

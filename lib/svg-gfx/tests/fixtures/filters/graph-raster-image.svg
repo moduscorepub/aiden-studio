@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="22">
+	<defs>
+		<filter id="ink" filterUnits="userSpaceOnUse" x="0" y="0" width="8" height="8">
+			<feFlood flood-color="#ea8024" result="under"/>
+			<feComposite in="under" in2="SourceAlpha" operator="in"/>
+		</filter>
+		<g id="drawing" filter="url(#ink)"><rect x="1" y="1" width="5" height="6"/></g>
+		<filter id="graph" filterUnits="userSpaceOnUse" x="2" y="1" width="24" height="20">
+			<feImage href='texture.png' x='6' y='6' width='12' height='8' preserveAspectRatio='none'/>
+		</filter>
+	</defs>
+	<g filter="url(#graph)">
+		<rect x="5" y="5" width="12" height="9" fill="#d53e84" opacity=".8"/>
+		<rect x="13" y="10" width="9" height="7" fill="#40c387" opacity=".72"/>
+	</g>
+</svg>

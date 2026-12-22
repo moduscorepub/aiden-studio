@@ -1,0 +1,64 @@
+Available recipes:
+    default                                  [34m#[0m [34mList available recipes.[0m
+
+    [1;33m[build & check][0m
+    build-windows [35m*[0m[36margs[0m                      [34m#[0m [34mBuild the Windows app (cargo-xwin fetches the MSVC CRT and SDK) into target/xwin.[0m
+    check                                    [34m#[0m [34mTypecheck the whole workspace.[0m
+    check-linux                              [34m#[0m [34mTypecheck Aiden's Linux (Wayland) client from any host (C deps need a Linux C toolchain: see tools/linux).[0m
+    check-pkg [36mpkg[0m                            [34m#[0m [34mTypecheck a single crate, e.g. [0m[36m`just check-pkg aiden-app`[0m[34m.[0m
+    check-windows                            [34m#[0m [34mLint the workspace for Windows (x86_64-pc-windows-msvc) without a Windows toolchain.[0m
+    linux-verify [35m*[0m[36margs[0m                       [34m#[0m [34mBuild Aiden in a Linux container, shoot goldens headless and two tab windows on a headless Weston into target/linux-verify.[0m
+    run [35m*[0m[36margs[0m                                [34m#[0m [34mBuild and launch the app, forwarding any arguments.[0m
+
+    [1;33m[fidelity][0m
+    ctl [35m*[0m[36margs[0m                                [34m#[0m [34mSend one command line to [0m[36m`just serve`[0m[34m and print the JSON reply.[0m
+    golden [36mscenario[0m                          [34m#[0m [34mCapture the Chrome reference and our render of one scenario and diff them, e.g. [0m[36m`just golden 01-empty`[0m[34m.[0m
+    live [35m*[0m[36margs[0m                               [34m#[0m [36m`css NAME PATH [LINE]`[0m[34m swaps a stylesheet from disk ([0m[36m`css NAME`[0m[34m drops it, [0m[36m`css`[0m[34m lists); iterate styles without a rebuild.[0m
+    live-ctl [35m*[0m[36margs[0m                           [34m#[0m [34mSend one command line to [0m[36m`just live`[0m[34m and print the JSON reply.[0m
+    live-run [36mscenario[0m                        [34m#[0m [34mReplay a scenario file against [0m[36m`just live`[0m[34m in real time, e.g. [0m[36m`just live-run goldens/06-*.txt`[0m[34m.[0m
+    ref [35m*[0m[36margs[0m                                [34m#[0m [36m`just ref goldens/01-empty.txt`[0m[34m (no args: every goldens/*.txt).[0m
+    serve [35m*[0m[36margs[0m                              [34m#[0m [34mKeep a warm headless session on a Unix socket (default /tmp/aiden-app.sock) for [0m[36m`just ctl`[0m[34m.[0m
+    shot [35m*[0m[36margs[0m                               [34m#[0m [34mRender scenarios offscreen into target/shots/aiden-app/, e.g. [0m[36m`just shot goldens/01-empty.txt [--size 1440x900@2]`[0m[34m.[0m
+
+    [1;33m[format & lint][0m
+    clippy                                   [34m#[0m [34mLint with clippy.[0m
+    fmt                                      [34m#[0m [34mFormat every Rust source in place (hard tabs, see rustfmt.toml).[0m
+    fmt-check                                [34m#[0m [34mCheck formatting without writing (CI gate).[0m
+    lint                                     [34m#[0m [34mRun every formatter-check and linter this repo defines.[0m
+
+    [1;33m[housekeeping][0m
+    ci                                       [34m#[0m [34mReproduce CI locally before pushing.[0m
+    clean
+
+    [1;33m[ios][0m
+    aiden-ios [35m*[0m[36margs[0m                           [34m#[0m [34mBuild Aiden Studio.app for an iOS device into target/ios/device (signed with AIDEN_IOS_IDENTITY + AIDEN_IOS_PROFILE).[0m
+    aiden-ios-sim [35m*[0m[36margs[0m                       [34m#[0m [34mBuild Aiden Studio.app for the simulator, install, launch it (args after [0m[36m`--`[0m[34m go to Aiden) and screenshot.[0m
+
+    [1;33m[review][0m
+    review [36mdir[0m=[32minvocation_directory()[0m [35m*[0m[36mflags[0m [34m#[0m [34mOpen the review pane, a git client, on the repository containing [0m[36m`dir`[0m[34m (default: the cwd).[0m
+    review-shots [35m*[0m[36mviews[0m                      [34m#[0m [34mRender the review pane's offscreen captures ([0m[36m`<view>/<view>.png`[0m[34m + [0m[36m`<view>-dark.png`[0m[34m with layout JSON).[0m
+
+    [1;33m[demo][0m
+    demo [36mdir[0m=[32minvocation_directory()[0m          [34m#[0m [36m`DEMO_TTY=0`[0m[34m disables the live session (default endpoint http://localhost:4000).[0m
+    demo-oracle                              [34m#[0m [34m([0m[36m`DEMO_SRC`[0m[34m, default crates/aiden/examples/demo).[0m
+    [34m#[0m [34mlight and -dark) into `out`, e.g. `DEMO_TTY=0 just demo-shots /tmp/demo-empty`.[0m
+    demo-shots [36mdir[0m=[32minvocation_directory()[0m [36mout[0m=[32m"target/shots/demo"[0m
+
+    [1;33m[release][0m
+    license-check                            [34m#[0m [34mVerify locked dependency licenses and sources.[0m
+
+    [1;33m[aiden][0m
+    aiden [36mdir[0m=[32minvocation_directory()[0m [35m*[0m[36mflags[0m   [34m#[0m [34mOpen Aiden, the multiplexing terminal, with one tab in [0m[36m`dir`[0m[34m (default: the cwd).[0m
+    aiden-omp-themes                          [34m#[0m [34m([0m[36m`OMP_SRC`[0m[34m, default /work/pi).[0m
+    aiden-prompt-previews                     [34m#[0m [34m(a fixed set of facts: directory, git state, a failed 2.3s command, …).[0m
+    aiden-shots [35m*[0m[36mscenarios[0m                    [34m#[0m [36m`just aiden-shots split find --theme dark`[0m[34m.[0m
+
+    [1;33m[test][0m
+    test                                     [34m#[0m [34mRun every workspace test (nextest + doctests).[0m
+    test-pkg [36mpkg[0m                             [34m#[0m [34mRun tests for a single crate, e.g. [0m[36m`just test-pkg aiden-app`[0m[34m.[0m
+
+    [1;33m[web][0m
+    check-aiden-web                           [34m#[0m [34mTypecheck Aiden's web client for wasm32 (the aiden library and its web entry).[0m
+    aiden-web                                 [34m#[0m [36m`aiden web serve`[0m[34m serves (open the address it prints; needs a WebGPU browser).[0m
+    web                                      [34m#[0m [34mBuild the app as a WebAssembly module + JS bindings into target/web/pkg ([0m[36m`aiden-web`[0m[34m).[0m
+    web-serve [36mport[0m=[32m"8080"[0m                    [34m#[0m [34mServe target/web (the demo page embedding the app) on localhost; needs a WebGPU browser.[0m

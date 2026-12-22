@@ -1,0 +1,187 @@
+/* The Plugin segments widget's card (view/widgets/cards/status.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-status-*`.
+
+   .wgc-status-m        a quieter word in the head's line (program, directory)
+   .wgc-status-group    one plugin's section: .wgc-status-who heading, rows
+   .wgc-status-seg      a segment: tone tile · text · (.run) command, keys, ›
+   .wgc-status-quiet    the plugins that said nothing, folded into one line */
+
+.wgc[data-widget='status'] {
+	width: 304px;
+
+	.wgc-name .wgc-sub {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-status-m {
+		color: var(--t2);
+	}
+
+	.wgc-status-group {
+		padding: 6px 6px 6px;
+		.wgc-sh {
+			justify-content: flex-start;
+			margin: 0 6px 2px;
+			line-height: 20px;
+		}
+	}
+	.wgc-status-who {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+	.wgc-status-pico {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		color: var(--t3);
+		svg {
+			width: 12px;
+			height: 12px;
+		}
+	}
+	.wgc-status-name {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-status-paused {
+		height: 16px;
+		padding: 0 6px;
+		border-radius: 999px;
+		font: 500 10.5px/16px var(--sans);
+		color: var(--warn-ink);
+		background: var(--warn-tint);
+	}
+	.wgc-status-note {
+		margin: 0 6px 2px;
+		font-size: 11.5px;
+		line-height: 16px;
+		color: var(--t3);
+	}
+
+	.wgc-status-seg {
+		--tc: var(--t2);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		height: 26px;
+		padding: 0 6px;
+		border: 0;
+		border-radius: 6px;
+		font: 12px/16px var(--sans);
+		text-align: left;
+		color: var(--t1);
+		background: transparent;
+		&[data-tone='accent'] {
+			--tc: var(--accent);
+		}
+		&[data-tone='ok'] {
+			--tc: var(--ok);
+		}
+		&[data-tone='warn'] {
+			--tc: var(--warn);
+		}
+		&[data-tone='error'],
+		&[data-tone='bad'] {
+			--tc: var(--bad);
+		}
+		&[data-tone='muted'] {
+			--tc: var(--t4);
+			.wgc-status-text {
+				color: var(--t3);
+			}
+		}
+		&.run {
+			transition: background 0.15s var(--ease);
+			&:hover {
+				background: var(--fill-2);
+				transition: none;
+				.wgc-status-label,
+				.wgc-status-chev {
+					color: var(--t1);
+				}
+			}
+			&:active {
+				background: var(--fill-3);
+				transition: none;
+			}
+		}
+	}
+	.wgc-status-tile {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 18px;
+		height: 18px;
+		border-radius: 5px;
+		color: var(--tc);
+		background: rgb(from var(--tc) r g b / 13%);
+		svg {
+			width: 12px;
+			height: 12px;
+		}
+	}
+	.wgc-status-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--tc);
+	}
+	.wgc-status-text {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-status-cmd {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 6px;
+		max-width: 60%;
+		.kbds::part(key) {
+			min-width: 16px;
+			height: 16px;
+			padding: 0 4px;
+			border-radius: 4px;
+			font-size: 10.5px;
+		}
+		.kbds {
+			gap: 2px;
+		}
+	}
+	.wgc-status-label {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: 11.5px;
+		color: var(--t3);
+		transition: color 0.15s var(--ease);
+	}
+	.wgc-status-chev {
+		display: inline-grid;
+		place-items: center;
+		width: 10px;
+		margin-right: -2px;
+		color: var(--t4);
+		transition: color 0.15s var(--ease);
+		svg {
+			width: 10px;
+			height: 10px;
+		}
+	}
+
+	.wgc-status-quiet {
+		font-size: 11.5px;
+		line-height: 16px;
+		color: var(--t4);
+	}
+}

@@ -1,0 +1,1271 @@
+[chrome.align_center]
+en = "Align center"
+fr = "Centrer"
+
+[chrome.align_left]
+en = "Align left"
+fr = "Aligner à gauche"
+
+[chrome.align_right]
+en = "Align right"
+fr = "Aligner à droite"
+
+[chrome.arrow]
+en = "Arrow"
+fr = "Flèche"
+
+[chrome.back_to_content]
+en = "Back to content"
+fr = "Revenir au contenu"
+
+[chrome.bar]
+en = "Bar"
+fr = "Barre"
+
+[chrome.blank]
+en = "Blank"
+fr = "Vide"
+
+[chrome.bold]
+en = "Bold"
+fr = "Gras"
+
+[chrome.brace]
+en = "Brace"
+fr = "Accolade"
+
+[chrome.bracket]
+en = "Bracket"
+fr = "Crochet"
+
+[chrome.canvas]
+en = "Canvas"
+fr = "Zone de dessin"
+
+[chrome.canvas_role]
+en = "canvas"
+fr = "canevas"
+
+[chrome.clean]
+en = "Clean"
+fr = "Nettoyer"
+
+[chrome.color]
+en = "Color"
+fr = "Couleur"
+
+[chrome.color_of]
+en = "Color of"
+fr = "Couleur de"
+
+[chrome.colors]
+en = "Colors"
+fr = "Couleurs"
+
+[chrome.cubic]
+en = "Cubic"
+fr = "Cubique"
+
+[chrome.curve]
+en = "Curve"
+fr = "Courbe"
+
+[chrome.curved]
+en = "Curved"
+fr = "Incurvé"
+
+[chrome.custom_color]
+en = "Custom {color}"
+fr = "{color} personnalisé"
+
+[chrome.cylinder]
+en = "Cylinder"
+fr = "Cylindre"
+
+[chrome.dash]
+en = "Dash"
+fr = "Tiret"
+
+[chrome.dashed]
+en = "Dashed"
+fr = "En tirets"
+
+[chrome.diamond]
+en = "Diamond"
+fr = "Losange"
+
+[chrome.dot]
+en = "Dot"
+fr = "Point"
+
+[chrome.dot_size]
+en = "{label} {size}"
+fr = "{label} {size}"
+
+[chrome.dots]
+en = "Dots"
+fr = "Points"
+
+[chrome.dotted]
+en = "Dotted"
+fr = "En pointillés"
+
+[chrome.draw]
+en = "Draw"
+fr = "Dessiner"
+
+[chrome.draw_with_your_finger_or_apple_pencil]
+en = "Draw with your finger or Apple Pencil"
+fr = "Dessinez avec le doigt ou l’Apple Pencil"
+
+[chrome.elbow]
+en = "Elbow"
+fr = "Coude"
+
+[chrome.ellipse]
+en = "Ellipse"
+fr = "Ellipse"
+
+[chrome.end_head]
+en = "End head"
+fr = "Pointe finale"
+
+[chrome.erase]
+en = "Erase"
+fr = "Effacer"
+
+[chrome.eraser]
+en = "Eraser"
+fr = "Gomme"
+
+[chrome.eraser_mode]
+en = "{label} eraser"
+fr = "Gomme {label}"
+
+[chrome.erases]
+en = "Erases"
+fr = "Efface"
+
+[chrome.export_as_png]
+en = "Export as PNG…"
+fr = "Exporter en PNG…"
+
+[chrome.export_as_svg]
+en = "Export as SVG…"
+fr = "Exporter en SVG…"
+
+[chrome.export_canvas_file]
+en = "Export canvas file…"
+fr = "Exporter le fichier du canevas…"
+
+[chrome.fill]
+en = "Fill"
+fr = "Remplissage"
+
+[chrome.filled]
+en = "Filled"
+fr = "Plein"
+
+[chrome.font]
+en = "Font"
+fr = "Police"
+
+[chrome.font_size_value]
+en = "Font size {size}"
+fr = "Taille de police : {size}"
+
+[chrome.fountain_pen]
+en = "Fountain pen"
+fr = "Stylo plume"
+
+[chrome.grid]
+en = "Grid"
+fr = "Grille"
+
+[chrome.hand]
+en = "Hand"
+fr = "Main"
+
+[chrome.heads]
+en = "Heads"
+fr = "Pointes"
+
+[chrome.hexagon]
+en = "Hexagon"
+fr = "Hexagone"
+
+[chrome.hide_minimap]
+en = "Hide minimap"
+fr = "Masquer la minicarte"
+
+[chrome.highlighter]
+en = "Highlighter"
+fr = "Surligneur"
+
+[chrome.initial_zoom]
+en = "100%"
+fr = "100 %"
+
+[chrome.insert_image]
+en = "Insert image"
+fr = "Insérer une image"
+
+[chrome.insert_image_menu]
+en = "Insert image…"
+fr = "Insérer une image…"
+
+[chrome.italic]
+en = "Italic"
+fr = "Italique"
+
+[chrome.keep_the_tool_after_drawing]
+en = "Keep the tool after drawing"
+fr = "Conserver l’outil après le tracé"
+
+[chrome.keep_tool]
+en = "Keep tool"
+fr = "Conserver l’outil"
+
+[chrome.keep_tool_after_drawing]
+en = "Keep tool after drawing"
+fr = "Conserver l’outil après le tracé"
+
+[chrome.label]
+en = "Label"
+fr = "Libellé"
+
+[chrome.label_at_the_bottom]
+en = "Label at the bottom"
+fr = "Libellé en bas"
+
+[chrome.label_at_the_top]
+en = "Label at the top"
+fr = "Libellé en haut"
+
+[chrome.label_in_the_middle]
+en = "Label in the middle"
+fr = "Libellé au milieu"
+
+[chrome.laser_pointer]
+en = "Laser pointer"
+fr = "Pointeur laser"
+
+[chrome.lasso]
+en = "Lasso"
+fr = "Lasso"
+
+[chrome.line]
+en = "Line"
+fr = "Ligne"
+
+[chrome.lines]
+en = "Lines"
+fr = "Lignes"
+
+[chrome.look]
+en = "Look"
+fr = "Aspect"
+
+[chrome.minimap]
+en = "Minimap"
+fr = "Minicarte"
+
+[chrome.mixed]
+en = "Mixed"
+fr = "Mixte"
+
+[chrome.mono]
+en = "Mono"
+fr = "Chasse fixe"
+
+[chrome.monoline]
+en = "Monoline"
+fr = "Trait uniforme"
+
+[chrome.more]
+en = "More"
+fr = "Plus"
+
+[chrome.no_fill]
+en = "No fill"
+fr = "Sans remplissage"
+
+[chrome.none]
+en = "None"
+fr = "Aucun"
+
+[chrome.note]
+en = "Note"
+fr = "Note"
+
+[chrome.object]
+en = "Object"
+fr = "Objet"
+
+[chrome.object_eraser_erases_whole_shapes]
+en = "Object eraser · erases whole shapes"
+fr = "Gomme d’objets · efface les formes entières"
+
+[chrome.opacity]
+en = "Opacity"
+fr = "Opacité"
+
+[chrome.opacity_value]
+en = "Opacity {percent}%"
+fr = "Opacité : {percent} %"
+
+[chrome.open]
+en = "Open"
+fr = "Ouvrir"
+
+[chrome.options]
+en = "Options"
+fr = "Options"
+
+[chrome.paper]
+en = "Paper"
+fr = "Papier"
+
+[chrome.parallelogram]
+en = "Parallelogram"
+fr = "Parallélogramme"
+
+[chrome.partial]
+en = "Partial"
+fr = "Partiel"
+
+[chrome.partial_eraser_erases_only_the_ink_under_it]
+en = "Partial eraser · erases only the ink under it"
+fr = "Gomme partielle · n’efface que l’encre qu’elle recouvre"
+
+[chrome.pattern_fill]
+en = "Pattern fill"
+fr = "Remplissage à motifs"
+
+[chrome.pen]
+en = "Pen"
+fr = "Stylo"
+
+[chrome.pen_type]
+en = "Pen type"
+fr = "Type de stylo"
+
+[chrome.pencil_palette]
+en = "Pencil palette"
+fr = "Palette de crayons"
+
+[chrome.pencil_tools]
+en = "Pencil tools"
+fr = "Outils de dessin au crayon"
+
+[chrome.pill]
+en = "Pill"
+fr = "Capsule"
+
+[chrome.polygon]
+en = "Polygon"
+fr = "Polygone"
+
+[chrome.rectangle]
+en = "Rectangle"
+fr = "Rectangle"
+
+[chrome.rectangle_hint]
+en = "Draw, or press {key} for a rectangle"
+fr = "Dessinez ou appuyez sur {key} pour tracer un rectangle"
+
+[chrome.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[chrome.route]
+en = "Route"
+fr = "Tracé"
+
+[chrome.select]
+en = "Select"
+fr = "Sélectionner"
+
+[chrome.semi_fill]
+en = "Semi fill"
+fr = "Remplissage partiel"
+
+[chrome.shape]
+en = "Shape"
+fr = "Forme"
+
+[chrome.shape_heading]
+en = "Shape · {name}"
+fr = "Forme · {name}"
+
+[chrome.shapes]
+en = "Shapes"
+fr = "Formes"
+
+[chrome.shapes_heading]
+en = "Shapes · {name}"
+fr = "Formes · {name}"
+
+[chrome.shortcut_title]
+en = "{label}  {keys}"
+fr = "{label}  {keys}"
+
+[chrome.show_minimap]
+en = "Show minimap"
+fr = "Afficher la minicarte"
+
+[chrome.size]
+en = "Size"
+fr = "Taille"
+
+[chrome.sketch]
+en = "Sketch"
+fr = "Croquis"
+
+[chrome.solid]
+en = "Solid"
+fr = "Plein"
+
+[chrome.solid_fill]
+en = "Solid fill"
+fr = "Remplissage uni"
+
+[chrome.spline]
+en = "Spline"
+fr = "Spline"
+
+[chrome.star]
+en = "Star"
+fr = "Étoile"
+
+[chrome.start_head]
+en = "Start head"
+fr = "Pointe de départ"
+
+[chrome.straight]
+en = "Straight"
+fr = "Droit"
+
+[chrome.stroke]
+en = "Stroke"
+fr = "Trait"
+
+[chrome.style]
+en = "Style"
+fr = "Style"
+
+[chrome.text]
+en = "Text"
+fr = "Texte"
+
+[chrome.tool_options]
+en = "{name} options"
+fr = "Options de {name}"
+
+[chrome.tools]
+en = "Tools"
+fr = "Outils"
+
+[chrome.triangle]
+en = "Triangle"
+fr = "Triangle"
+
+[chrome.underline]
+en = "Underline"
+fr = "Souligner"
+
+[chrome.undo]
+en = "Undo"
+fr = "Annuler"
+
+[chrome.view]
+en = "View"
+fr = "Affichage"
+
+[chrome.width]
+en = "Width"
+fr = "Largeur"
+
+[chrome.width_value]
+en = "Width {width}"
+fr = "Largeur : {width}"
+
+[chrome.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[chrome.zoom_in]
+en = "Zoom in"
+fr = "Zoom avant"
+
+[chrome.zoom_out]
+en = "Zoom out"
+fr = "Zoom arrière"
+
+[chrome.zoom_percent]
+en = "{percent}%"
+fr = "{percent} %"
+
+[chrome.zoom_to_100]
+en = "Zoom to 100%"
+fr = "Zoom à 100 %"
+
+[chrome.zoom_to_fit]
+en = "Zoom to fit"
+fr = "Ajuster à la fenêtre"
+
+[chrome.zoom_to_selection]
+en = "Zoom to selection"
+fr = "Zoom sur la sélection"
+
+[command.align_bottom]
+en = "Align bottom"
+fr = "Aligner en bas"
+
+[command.align_centers]
+en = "Align centers"
+fr = "Centrer horizontalement"
+
+[command.align_left]
+en = "Align left"
+fr = "Aligner à gauche"
+
+[command.align_middles]
+en = "Align middles"
+fr = "Centrer verticalement"
+
+[command.align_right]
+en = "Align right"
+fr = "Aligner à droite"
+
+[command.align_top]
+en = "Align top"
+fr = "Aligner en haut"
+
+[command.arrow]
+en = "Arrow"
+fr = "Flèche"
+
+[command.brace]
+en = "Brace"
+fr = "Accolade"
+
+[command.bracket]
+en = "Bracket"
+fr = "Crochet"
+
+[command.bring_forward]
+en = "Bring forward"
+fr = "Avancer d’un plan"
+
+[command.bring_to_front]
+en = "Bring to front"
+fr = "Mettre au premier plan"
+
+[command.clean]
+en = "Clean"
+fr = "Nettoyer"
+
+[command.copy_style]
+en = "Copy style"
+fr = "Copier le style"
+
+[command.crop]
+en = "Crop"
+fr = "Rogner"
+
+[command.curve]
+en = "Curve"
+fr = "Courbe"
+
+[command.cylinder]
+en = "Cylinder"
+fr = "Cylindre"
+
+[command.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[command.deselect]
+en = "Deselect"
+fr = "Désélectionner"
+
+[command.diamond]
+en = "Diamond"
+fr = "Losange"
+
+[command.distribute_horizontally]
+en = "Distribute horizontally"
+fr = "Répartir horizontalement"
+
+[command.distribute_vertically]
+en = "Distribute vertically"
+fr = "Répartir verticalement"
+
+[command.dots]
+en = "Dots"
+fr = "Points"
+
+[command.draw]
+en = "Draw"
+fr = "Dessiner"
+
+[command.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[command.edit_text]
+en = "Edit text"
+fr = "Modifier le texte"
+
+[command.ellipse]
+en = "Ellipse"
+fr = "Ellipse"
+
+[command.eraser]
+en = "Eraser"
+fr = "Gomme"
+
+[command.flip_horizontally]
+en = "Flip horizontally"
+fr = "Retourner horizontalement"
+
+[command.flip_vertically]
+en = "Flip vertically"
+fr = "Retourner verticalement"
+
+[command.grid]
+en = "Grid"
+fr = "Grille"
+
+[command.group]
+en = "Group"
+fr = "Grouper"
+
+[command.hand]
+en = "Hand"
+fr = "Main"
+
+[command.hexagon]
+en = "Hexagon"
+fr = "Hexagone"
+
+[command.highlight]
+en = "Highlight"
+fr = "Surligner"
+
+[command.insert_image]
+en = "Insert image…"
+fr = "Insérer une image…"
+
+[command.keep_tool_selected]
+en = "Keep tool selected"
+fr = "Garder l’outil sélectionné"
+
+[command.laser_pointer]
+en = "Laser pointer"
+fr = "Pointeur laser"
+
+[command.lasso]
+en = "Lasso"
+fr = "Lasso"
+
+[command.line]
+en = "Line"
+fr = "Ligne"
+
+[command.lines]
+en = "Lines"
+fr = "Lignes"
+
+[command.lock]
+en = "Lock"
+fr = "Verrouiller"
+
+[command.mono]
+en = "Mono"
+fr = "Chasse fixe"
+
+[command.no_fill]
+en = "No fill"
+fr = "Sans remplissage"
+
+[command.none]
+en = "None"
+fr = "Aucun"
+
+[command.note]
+en = "Note"
+fr = "Note"
+
+[command.pack]
+en = "Pack"
+fr = "Resserrer"
+
+[command.parallelogram]
+en = "Parallelogram"
+fr = "Parallélogramme"
+
+[command.paste_style]
+en = "Paste style"
+fr = "Coller le style"
+
+[command.pattern_fill]
+en = "Pattern fill"
+fr = "Remplissage à motif"
+
+[command.pill]
+en = "Pill"
+fr = "Capsule"
+
+[command.polygon]
+en = "Polygon"
+fr = "Polygone"
+
+[command.rectangle]
+en = "Rectangle"
+fr = "Rectangle"
+
+[command.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[command.reset_crop]
+en = "Reset crop"
+fr = "Réinitialiser le rognage"
+
+[command.rotate_clockwise]
+en = "Rotate clockwise"
+fr = "Pivoter dans le sens horaire"
+
+[command.rotate_counterclockwise]
+en = "Rotate counterclockwise"
+fr = "Pivoter dans le sens antihoraire"
+
+[command.select]
+en = "Select"
+fr = "Sélectionner"
+
+[command.select_all]
+en = "Select all"
+fr = "Tout sélectionner"
+
+[command.semi_fill]
+en = "Semi fill"
+fr = "Remplissage partiel"
+
+[command.send_backward]
+en = "Send backward"
+fr = "Reculer d’un plan"
+
+[command.send_to_back]
+en = "Send to back"
+fr = "Mettre à l’arrière-plan"
+
+[command.sketch]
+en = "Sketch"
+fr = "Croquis"
+
+[command.solid_fill]
+en = "Solid fill"
+fr = "Remplissage uni"
+
+[command.stack_horizontally]
+en = "Stack horizontally"
+fr = "Empiler horizontalement"
+
+[command.stack_vertically]
+en = "Stack vertically"
+fr = "Empiler verticalement"
+
+[command.star]
+en = "Star"
+fr = "Étoile"
+
+[command.stretch_horizontally]
+en = "Stretch horizontally"
+fr = "Étirer horizontalement"
+
+[command.stretch_vertically]
+en = "Stretch vertically"
+fr = "Étirer verticalement"
+
+[command.text]
+en = "Text"
+fr = "Texte"
+
+[command.triangle]
+en = "Triangle"
+fr = "Triangle"
+
+[command.undo]
+en = "Undo"
+fr = "Annuler"
+
+[command.ungroup]
+en = "Ungroup"
+fr = "Dissocier"
+
+[command.unlock_all]
+en = "Unlock all"
+fr = "Tout déverrouiller"
+
+[command.zoom_in]
+en = "Zoom in"
+fr = "Zoom avant"
+
+[command.zoom_out]
+en = "Zoom out"
+fr = "Zoom arrière"
+
+[command.zoom_to_100]
+en = "Zoom to 100%"
+fr = "Zoom à 100 %"
+
+[command.zoom_to_fit]
+en = "Zoom to fit"
+fr = "Ajuster le zoom à la vue"
+
+[command.zoom_to_selection]
+en = "Zoom to selection"
+fr = "Zoomer sur la sélection"
+
+[error.asset_id]
+en = "bad asset id {text}"
+fr = "Identifiant de ressource non valide : {text}"
+
+[error.ink_points]
+en = "ink points must come in x, y, pressure triples"
+fr = "Les points d’encre doivent être fournis sous forme de triplets x, y, pression"
+
+[error.paint_order]
+en = "bad paint-order key {text}"
+fr = "Clé d’ordre de rendu non valide : {text}"
+
+[error.empty_text]
+en = "a text box needs text"
+fr = "Une zone de texte doit contenir du texte"
+
+[error.same_arrow_end]
+en = "an arrow's ends need two different shapes"
+fr = "Les extrémités d’une flèche doivent être reliées à deux formes différentes"
+
+[error.not_image]
+en = "only an image takes new pixels"
+fr = "Seule une image peut recevoir de nouveaux pixels"
+
+[error.pixel_size]
+en = "new pixels must keep the picture's size"
+fr = "Les nouveaux pixels doivent conserver les dimensions de l’image"
+
+[error.polygon_points]
+en = "a polygon takes three or more points"
+fr = "Un polygone doit comporter au moins trois points"
+
+[error.closed_curve_points]
+en = "a closed curve takes three or more points"
+fr = "Une courbe fermée doit comporter au moins trois points"
+
+[error.curve_points]
+en = "a curve takes two or more points"
+fr = "Une courbe doit comporter au moins deux points"
+
+[error.stroke_points]
+en = "a stroke takes one or more points"
+fr = "Un trait doit comporter au moins un point"
+
+[error.codec]
+en = "malformed canvas data: {error}"
+fr = "Données du canevas mal formées : {error}"
+
+[error.codec_version]
+en = "canvas format {version} is newer than this version reads ({format})"
+fr = "Le format de canevas {version} est trop récent pour cette version (format pris en charge : {format})"
+
+[error.empty]
+en = "nothing to export"
+fr = "Rien à exporter"
+
+[error.encode]
+en = "cannot encode the PNG: {error}"
+fr = "Impossible d’encoder le PNG : {error}"
+
+[error.export_version]
+en = "canvas file format {version} is newer than this version reads ({format})"
+fr = "Le format de fichier de canevas {version} est trop récent pour cette version (format pris en charge : {format})"
+
+[error.image]
+en = "not an image the canvas reads"
+fr = "Format d’image non pris en charge par le canevas"
+
+[error.inapplicable]
+en = "`{command}` does not apply to these shapes"
+fr = "`{command}` ne s’applique pas à ces formes"
+
+[error.locked]
+en = "shape {id} is locked"
+fr = "La forme {id} est verrouillée"
+
+[error.missing]
+en = "no shape {id}"
+fr = "Forme {id} introuvable"
+
+[error.no_text]
+en = "shape {id} has no text"
+fr = "La forme {id} ne contient pas de texte"
+
+[error.not_stx]
+en = "not a Aiden canvas file"
+fr = "Ce fichier n’est pas un fichier de dessin Aiden"
+
+[error.raster]
+en = "cannot rasterize the canvas at {width}×{height} px"
+fr = "Impossible de pixelliser le dessin en {width}×{height} px"
+
+[error.stx]
+en = "malformed canvas file: {error}"
+fr = "Fichier de dessin mal formé : {error}"
+
+[error.stx_version]
+en = "canvas file version {version} is newer than this version reads"
+fr = "La version {version} du fichier de dessin est trop récente pour être lue"
+
+[error.svg]
+en = "cannot draw the canvas: {error}"
+fr = "Impossible d’afficher le dessin : {error}"
+
+[error.unbindable]
+en = "arrows can't attach to shape {id}"
+fr = "Impossible d’attacher des flèches à la forme {id}"
+
+[menu.arrange]
+en = "Arrange"
+fr = "Organiser"
+
+[menu.copy_as]
+en = "Copy As"
+fr = "Copier au format"
+
+[menu.export_as]
+en = "Export As"
+fr = "Exporter au format"
+
+[menu.reorder]
+en = "Reorder"
+fr = "Réorganiser"
+
+[menu.unlock]
+en = "Unlock"
+fr = "Déverrouiller"
+
+[menu.align_bottom]
+en = "Align Bottom"
+fr = "Aligner en bas"
+
+[menu.align_center]
+en = "Align Center"
+fr = "Centrer horizontalement"
+
+[menu.align_left]
+en = "Align Left"
+fr = "Aligner à gauche"
+
+[menu.align_middle]
+en = "Align Middle"
+fr = "Centrer verticalement"
+
+[menu.align_right]
+en = "Align Right"
+fr = "Aligner à droite"
+
+[menu.align_top]
+en = "Align Top"
+fr = "Aligner en haut"
+
+[menu.bring_forward]
+en = "Bring Forward"
+fr = "Avancer d’un plan"
+
+[menu.bring_to_front]
+en = "Bring to Front"
+fr = "Mettre au premier plan"
+
+[menu.copy]
+en = "Copy"
+fr = "Copier"
+
+[menu.copy_style]
+en = "Copy Style"
+fr = "Copier le style"
+
+[menu.crop]
+en = "Crop"
+fr = "Recadrer"
+
+[menu.cut]
+en = "Cut"
+fr = "Couper"
+
+[menu.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[menu.distribute_horizontally]
+en = "Distribute Horizontally"
+fr = "Répartir horizontalement"
+
+[menu.distribute_vertically]
+en = "Distribute Vertically"
+fr = "Répartir verticalement"
+
+[menu.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[menu.flip_horizontal]
+en = "Flip Horizontal"
+fr = "Retourner horizontalement"
+
+[menu.flip_vertical]
+en = "Flip Vertical"
+fr = "Retourner verticalement"
+
+[menu.group]
+en = "Group"
+fr = "Grouper"
+
+[menu.lock]
+en = "Lock"
+fr = "Verrouiller"
+
+[menu.pack]
+en = "Pack"
+fr = "Compacter"
+
+[menu.paste]
+en = "Paste"
+fr = "Coller"
+
+[menu.paste_style]
+en = "Paste Style"
+fr = "Coller le style"
+
+[menu.png]
+en = "PNG"
+fr = "PNG"
+
+[menu.png_alt]
+en = "PNG…"
+fr = "PNG…"
+
+[menu.reset_crop]
+en = "Reset Crop"
+fr = "Réinitialiser le recadrage"
+
+[menu.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[menu.send_backward]
+en = "Send Backward"
+fr = "Reculer d’un plan"
+
+[menu.send_to_back]
+en = "Send to Back"
+fr = "Mettre à l’arrière-plan"
+
+[menu.stack_horizontally]
+en = "Stack Horizontally"
+fr = "Juxtaposer horizontalement"
+
+[menu.stack_vertically]
+en = "Stack Vertically"
+fr = "Juxtaposer verticalement"
+
+[menu.stretch_horizontally]
+en = "Stretch Horizontally"
+fr = "Étirer horizontalement"
+
+[menu.stretch_vertically]
+en = "Stretch Vertically"
+fr = "Étirer verticalement"
+
+[menu.svg]
+en = "SVG"
+fr = "SVG"
+
+[menu.svg_alt]
+en = "SVG…"
+fr = "SVG…"
+
+[menu.ungroup]
+en = "Ungroup"
+fr = "Dissocier"
+
+[menu.unlock_all]
+en = "Unlock All"
+fr = "Tout déverrouiller"
+
+[selection.1_arrow]
+en = "1 arrow"
+fr = "1 flèche"
+
+[selection.1_curve]
+en = "1 curve"
+fr = "1 courbe"
+
+[selection.1_cylinder]
+en = "1 cylinder"
+fr = "1 cylindre"
+
+[selection.1_diamond]
+en = "1 diamond"
+fr = "1 losange"
+
+[selection.1_drawing]
+en = "1 drawing"
+fr = "1 dessin"
+
+[selection.1_ellipse]
+en = "1 ellipse"
+fr = "1 ellipse"
+
+[selection.1_group]
+en = "1 group"
+fr = "1 groupe"
+
+[selection.1_hexagon]
+en = "1 hexagon"
+fr = "1 hexagone"
+
+[selection.1_image]
+en = "1 image"
+fr = "1 image"
+
+[selection.1_line]
+en = "1 line"
+fr = "1 ligne"
+
+[selection.1_note]
+en = "1 note"
+fr = "1 note"
+
+[selection.1_parallelogram]
+en = "1 parallelogram"
+fr = "1 parallélogramme"
+
+[selection.1_pill]
+en = "1 pill"
+fr = "1 capsule"
+
+[selection.1_polygon]
+en = "1 polygon"
+fr = "1 polygone"
+
+[selection.1_rectangle]
+en = "1 rectangle"
+fr = "1 rectangle"
+
+[selection.1_shape]
+en = "1 shape"
+fr = "1 forme"
+
+[selection.1_star]
+en = "1 star"
+fr = "1 étoile"
+
+[selection.1_text]
+en = "1 text"
+fr = "1 texte"
+
+[selection.1_triangle]
+en = "1 triangle"
+fr = "1 triangle"
+
+[selection.shapes]
+en = "{count, plural, one {{digits} shape} other {{digits} shapes}}"
+fr = "{count, plural, one {{digits} forme} other {{digits} formes}}"
+
+[shortcut.alt]
+en = "Alt"
+fr = "Alt"
+
+[shortcut.control]
+en = "Ctrl"
+fr = "Ctrl"
+
+[shortcut.control_key]
+en = "{control}+{key}"
+fr = "{control}+{key}"
+
+[shortcut.control_shift_key]
+en = "{control}+{shift}+{key}"
+fr = "{control}+{shift}+{key}"
+
+[shortcut.shift]
+en = "Shift"
+fr = "Maj"
+
+[swatch.blue]
+en = "Blue"
+fr = "Bleu"
+
+[swatch.cyan]
+en = "Cyan"
+fr = "Cyan"
+
+[swatch.emerald]
+en = "Emerald"
+fr = "Émeraude"
+
+[swatch.green]
+en = "Green"
+fr = "Vert"
+
+[swatch.indigo]
+en = "Indigo"
+fr = "Indigo"
+
+[swatch.ink]
+en = "Ink"
+fr = "Encre"
+
+[swatch.light_slate]
+en = "Light slate"
+fr = "Ardoise claire"
+
+[swatch.orange]
+en = "Orange"
+fr = "Orange"
+
+[swatch.pale_slate]
+en = "Pale slate"
+fr = "Ardoise pâle"
+
+[swatch.paper]
+en = "Paper"
+fr = "Papier"
+
+[swatch.pink]
+en = "Pink"
+fr = "Rose"
+
+[swatch.red]
+en = "Red"
+fr = "Rouge"
+
+[swatch.sky]
+en = "Sky"
+fr = "Bleu ciel"
+
+[swatch.slate]
+en = "Slate"
+fr = "Ardoise"
+
+[swatch.violet]
+en = "Violet"
+fr = "Violet"
+
+[swatch.yellow]
+en = "Yellow"
+fr = "Jaune"

@@ -1,0 +1,17 @@
+{
+	"state": "waiting",
+	"working": 3,
+	"waiting": 2,
+	"age_s": 4020,
+	"host_label": "build-farm-eu-west-1.internal",
+	"text": {
+		"host": "build-farm-eu-west-1",
+		"label": "claude · aiden-monorepo (feature/live-activity)",
+		"message": "Allow running `cargo nextest run --workspace --no-fail-fast` in /work/aiden/crates/aiden, which may take several minutes?",
+		"ask": {
+			"id": "preview-ask-long",
+			"scopes": true,
+			"expires_in_s": 600
+		}
+	}
+}

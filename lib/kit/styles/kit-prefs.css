@@ -1,0 +1,20 @@
+/* Preferences (`.pf`): the retained `Prefs` component sheet. The skin stays in
+   prefs.css for every caller of the classes; this host exports its nav,
+   scroll container and document as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(nav) {
+	flex: none;
+}
+
+:host::part(scroll) {
+	flex: 1;
+	min-height: 0;
+}
+
+:host::part(doc) {
+	min-width: 0;
+}

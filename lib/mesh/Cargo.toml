@@ -1,0 +1,29 @@
+[package]
+name = "aiden-mesh"
+description = "UI-free 3D models: lenient, streaming-friendly OBJ/MTL, PLY, VRML97/X3D Classic, STL, glTF 2.0/GLB, FBX, USD/USDZ and 3DS parsing (gzip-wrapped files too) into triangles, lines and points with their materials, plus the orbit camera maths that frames them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+aiden-hash.workspace = true
+draco-core.workspace = true
+lz4_flex.workspace = true
+miniz_oxide.workspace = true
+aiden-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+skrifa.workspace = true
+aiden-archive.workspace = true
+aiden-color.workspace = true
+aiden-encoding.workspace = true
+aiden-math = { workspace = true, features = ["serde"] }
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

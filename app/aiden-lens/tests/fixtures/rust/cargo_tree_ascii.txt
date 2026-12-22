@@ -1,0 +1,86 @@
+aiden-acp v0.1.0 (/work/aiden/crates/acp)
+|-- agent-client-protocol-schema v1.13.0
+|   |-- anyhow v1.0.104
+|   |-- derive_more v2.1.1
+|   |-- serde v1.0.229
+|   |-- serde_json v1.0.154
+|   |-- serde_with v3.24.0
+|   `-- strum v0.28.0
+|-- flume v0.12.0
+|   |-- futures-core v0.3.34
+|   |-- futures-sink v0.3.34
+|   `-- spin v0.9.9
+|-- jiff v0.2.38
+|   |-- jiff-core v0.1.1
+|   `-- serde_core v1.0.229
+|-- libc v0.2.191
+|-- parking_lot v0.12.5
+|   |-- lock_api v0.4.14
+|   `-- parking_lot_core v0.9.12
+|-- serde v1.0.229 (*)
+|-- serde_json v1.0.154 (*)
+|-- sha2 v0.11.1
+|   |-- cfg-if v1.0.5
+|   |-- cpufeatures v0.3.1
+|   `-- digest v0.11.3
+|-- aiden-platform v0.1.0 (/work/aiden/crates/platform)
+|   |-- accesskit v0.25.2
+|   |-- accesskit_macos v0.27.2
+|   |-- aes-gcm v0.11.1
+|   |-- block2 v0.6.2
+|   |-- bytemuck v1.25.2
+|   |-- dispatch2 v0.3.1
+|   |-- flume v0.12.0 (*)
+|   |-- libc v0.2.191
+|   |-- objc2 v0.6.5
+|   |-- objc2-app-kit v0.3.2
+|   |-- objc2-avf-audio v0.3.2
+|   |-- objc2-core-foundation v0.3.2
+|   |-- objc2-core-graphics v0.3.2
+|   |-- objc2-foundation v0.3.2
+|   |-- objc2-quartz-core v0.3.2
+|   |-- objc2-security v0.3.2
+|   |-- objc2-service-management v0.3.2
+|   |-- objc2-system-configuration v0.3.2
+|   |-- objc2-uniform-type-identifiers v0.3.2
+|   |-- objc2-user-notifications v0.3.2
+|   |-- objc2-web-kit v0.3.2
+|   |-- parking_lot v0.12.5 (*)
+|   |-- rustc-demangle v0.1.28
+|   |-- serde v1.0.229 (*)
+|   |-- aiden-color v0.1.0 (/work/aiden/crates/color)
+|   |-- aiden-encoding v0.1.0 (/work/aiden/crates/encoding)
+|   |-- aiden-image v0.1.0 (/work/aiden/crates/image)
+|   |   [dev-dependencies]
+|   |-- aiden-thread v0.1.0 (/work/aiden/crates/thread)
+|   |-- thiserror v2.0.21
+|   `-- tracing v0.1.44
+|   [dev-dependencies]
+|   |-- quick-xml v0.42.0
+|   |-- serde_json v1.0.154 (*)
+|   |-- aiden-gfx v0.1.0 (/work/aiden/crates/gfx)
+|   |   [dev-dependencies]
+|   `-- tempfile v3.27.0
+|-- aiden-thread v0.1.0 (/work/aiden/crates/thread) (*)
+|-- thiserror v2.0.21 (*)
+|-- tokio v1.54.1
+|   |-- bytes v1.12.1
+|   |-- libc v0.2.191
+|   |-- mio v1.2.4
+|   |-- pin-project-lite v0.2.17
+|   |-- signal-hook-registry v1.4.8
+|   |-- socket2 v0.6.5
+|   `-- tokio-macros v2.7.2 (proc-macro)
+|-- tracing v0.1.44 (*)
+`-- ureq v3.5.0
+    |-- base64 v0.23.1
+    |-- log v0.4.34
+    |-- percent-encoding v2.3.2
+    |-- rustls v0.23.46
+    |-- rustls-pki-types v1.15.1
+    |-- rustls-platform-verifier v0.7.1
+    |-- ureq-proto v0.6.5
+    |-- utf8-zero v0.8.1
+    `-- webpki-roots v1.0.11
+[dev-dependencies]
+`-- tempfile v3.27.0 (*)

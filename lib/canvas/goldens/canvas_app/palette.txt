@@ -1,0 +1,96 @@
+# The Apple Pencil palette (`view/palette.rs`): a squeeze opens the dark arc
+# band around the Pencil's tip (Undo, Redo, eraser, pen, highlighter, lasso,
+# laser pointer, the color ring, "…"), the active instrument raised. The
+# color ring and "…" open flyouts against the band; choosing an instrument
+# keeps the palette open; near an edge it turns to stay inside.
+size 1440 900
+run tool_draw
+# Some ink for the palette to sit over.
+pen down 560 330 pressure 0.25
+pen move 820 352 pressure 0.4 steps 24
+pen up
+pen down 580 410 pressure 0.3
+pen move 880 392 pressure 0.35 steps 24
+pen up
+pen hover 720 640
+pencil squeeze
+wait 400
+shot palette
+# The color ring: the slots, the spectrum and (after a pick) recent colors.
+click ".cv-pal-color"
+wait 400
+click ".cv-pal-field"
+click ".cv-pal-colors .cv-sw[aria-label=Blue]"
+wait 300
+shot palette-colors
+# A tap on the active pen opens its sizes beside it, as on iPadOS (so does
+# "…"; opening them closes the colors).
+click ".cv-pal-tool[aria-label=Pen]"
+wait 400
+shot palette-options
+# Choosing the highlighter raises it (and closes the pen's options).
+click ".cv-pal-tool[aria-label=Highlighter]"
+wait 600
+shot palette-highlighter
+key Escape
+wait 300
+# The eraser's options: erase mode and sizes.
+run tool_eraser
+pencil squeeze
+wait 400
+click ".cv-pal-btn[aria-label=Options]"
+wait 400
+shot palette-eraser
+key Escape
+key Escape
+wait 300
+run tool_draw
+# Near the left edge the arc turns to the pen's right; near the top it hangs
+# below the pen.
+pen hover 60 300
+pencil squeeze
+wait 400
+shot palette-edge
+key Escape
+wait 300
+pen hover 720 50
+pencil squeeze
+wait 400
+shot palette-top
+key Escape
+wait 300
+# A narrow view (a phone, a small canvas block).
+size 390 844
+pen hover 200 600
+pencil squeeze
+wait 400
+shot palette-narrow
+click ".cv-pal-color"
+wait 400
+shot palette-narrow-colors
+key Escape
+# "…" in a narrow view: its flyout keeps off the Pencil's tip.
+click ".cv-pal-btn[aria-label=Options]"
+wait 400
+shot palette-narrow-options
+key Escape
+key Escape
+wait 300
+# Hanging below a pen near the top: the options keep off the tip and the
+# view pill.
+pen hover 200 150
+pencil squeeze
+wait 400
+click ".cv-pal-tool[aria-label=Pen]"
+wait 400
+shot palette-narrow-top-options
+key Escape
+key Escape
+wait 300
+# Mid-opening: growing from the pen point, buttons popping in order.
+size 1440 900
+pen hover 720 640
+freeze-anims
+pencil squeeze
+motion-at 80
+shot palette-opening

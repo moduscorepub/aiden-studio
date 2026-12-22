@@ -1,0 +1,236 @@
+/* User-agent stylesheet: the subset of Chrome's html.css for the tags aiden-ui supports. */
+html,
+body,
+div,
+section,
+header,
+footer,
+nav,
+aside,
+main,
+article,
+figure,
+p,
+ul,
+ol,
+h1,
+h2,
+h3,
+h4,
+pre,
+dl,
+dt,
+dd,
+hr,
+blockquote {
+	display: block;
+}
+li {
+	display: list-item;
+}
+table {
+	display: table;
+	border-collapse: separate;
+	box-sizing: border-box;
+}
+thead {
+	display: table-header-group;
+	vertical-align: middle;
+}
+tbody {
+	display: table-row-group;
+	vertical-align: middle;
+}
+tr {
+	display: table-row;
+	vertical-align: inherit;
+}
+td,
+th {
+	display: table-cell;
+	vertical-align: inherit;
+	padding: 1px;
+}
+th {
+	font-weight: bold;
+	text-align: center;
+}
+[hidden] {
+	display: none;
+}
+
+body {
+	margin: 8px;
+}
+p {
+	margin: 1em 0;
+}
+ul,
+ol {
+	margin: 1em 0;
+	padding-left: 40px;
+}
+ul {
+	list-style-type: disc;
+}
+ol {
+	list-style-type: decimal;
+}
+ul ul,
+ol ul {
+	list-style-type: circle;
+}
+ul ul ul,
+ul ol ul,
+ol ul ul,
+ol ol ul {
+	list-style-type: square;
+}
+ul ul,
+ul ol,
+ol ul,
+ol ol {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+dl {
+	margin: 1em 0;
+}
+dd {
+	margin-left: 40px;
+}
+figure {
+	margin: 1em 40px;
+}
+blockquote {
+	margin: 1em 40px;
+}
+hr {
+	margin: 0.5em auto;
+	border-style: inset;
+	border-width: 1px;
+	color: gray;
+	overflow: hidden;
+}
+a {
+	color: #0000ee;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+h1 {
+	font-size: 2em;
+	margin: 0.67em 0;
+	font-weight: bold;
+}
+h2 {
+	font-size: 1.5em;
+	margin: 0.83em 0;
+	font-weight: bold;
+}
+h3 {
+	font-size: 1.17em;
+	margin: 1em 0;
+	font-weight: bold;
+}
+h4 {
+	margin: 1.33em 0;
+	font-weight: bold;
+}
+
+pre {
+	white-space: pre;
+	margin: 1em 0;
+	font-family: monospace;
+}
+code,
+kbd {
+	font-family: monospace;
+}
+strong,
+b {
+	font-weight: bolder;
+}
+em,
+i {
+	font-style: italic;
+}
+del {
+	text-decoration: line-through;
+}
+mark {
+	background-color: yellow;
+	color: black;
+}
+
+button {
+	display: inline-block;
+	box-sizing: border-box;
+	font: 400 13.333333px system-ui;
+	letter-spacing: normal;
+	color: black;
+	text-align: center;
+	padding: 1px 6px;
+	border: 2px outset #767676;
+	background-color: #efefef;
+	cursor: default;
+}
+input {
+	display: inline-block;
+	font: 400 13.333333px system-ui;
+	letter-spacing: normal;
+	color: black;
+	padding: 1px 2px;
+	border: 2px inset #767676;
+	background-color: white;
+	cursor: text;
+}
+textarea {
+	display: inline-block;
+	font: 400 13.333333px monospace;
+	letter-spacing: normal;
+	color: black;
+	padding: 2px;
+	border: 1px solid #767676;
+	background-color: white;
+	cursor: text;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	overflow: auto;
+}
+input::placeholder,
+textarea::placeholder {
+	color: #757575;
+}
+svg:not(:root),
+symbol,
+marker {
+	overflow: hidden;
+}
+g,
+defs,
+linearGradient,
+radialGradient,
+stop,
+path,
+circle,
+ellipse,
+line,
+polyline,
+polygon,
+rect,
+clipPath,
+mask,
+pattern,
+use,
+symbol,
+text,
+tspan,
+marker {
+	transform-origin: 0 0;
+}
+
+::marker {
+	font-variant-numeric: tabular-nums;
+	white-space: pre;
+}

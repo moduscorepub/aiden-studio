@@ -1,0 +1,610 @@
+// The file messages of the daemon protocol: what a window asks the file
+// hub of a host (`Request`) and what the hub tells it (`Reply`). They
+// travel inside the daemon's frames as `aiden.daemon.Request.file` and
+// `aiden.daemon.Reply.file`; `app/aiden/src/files/wire.rs` is the Rust
+// side and documents the conversation. The compatibility rules of
+// `daemon.proto` apply.
+syntax = "proto3";
+
+package aiden.files;
+
+// A file's state on disk, as the hub last read or wrote it.
+message Disk {
+  // Modification time, nanoseconds since the Unix epoch.
+  sint64 mtime = 1;
+  // Size in bytes.
+  uint64 size = 2;
+  // The file's inode (0 where the platform has none).
+  uint64 inode = 3;
+  // Content identity: `FxHash` over the bytes in 1 MiB blocks.
+  fixed64 hash = 4;
+}
+
+// Line endings.
+enum Eol {
+  EOL_UNSPECIFIED = 0;
+  EOL_LF = 1;
+  EOL_CRLF = 2;
+  EOL_CR = 3;
+  EOL_MIXED = 4;
+}
+
+// What the hub tells a window about a file it opened.
+message Meta {
+  // The file's canonical path on the hub's host (its identity there).
+  string path = 1;
+  // The text encoding's name (`encoding_rs`).
+  string encoding = 2;
+  // The file starts with a byte order mark.
+  bool bom = 3;
+  // The line endings found.
+  Eol eol = 4;
+  // The line ending new lines get.
+  Eol newline = 5;
+  // The file ends with a newline.
+  bool final_newline = 6;
+  // Decoding replaced invalid bytes (a fallback encoding).
+  bool lossy = 7;
+  // The window may not save it: no write permission there, or the host
+  // lets this client only view.
+  bool read_only = 8;
+  // The buffer matches the disk.
+  bool clean = 9;
+  // The buffer's unsaved text came from a hot-exit journal.
+  bool restored = 10;
+  // The file on disk; unset for a new file not saved yet (or removed).
+  Disk disk = 11;
+}
+
+// One replaced range of a change set.
+message Edit {
+  // The range replaced, in the base's byte offsets.
+  uint64 start = 1;
+  uint64 end = 2;
+  // The text put in its place.
+  string text = 3;
+}
+
+// A change against a text of `base_len` bytes: sorted, non-overlapping
+// edits within it.
+message ChangeSet {
+  uint64 base_len = 1;
+  repeated Edit edits = 2;
+}
+
+// Why a request failed.
+message Error {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    // No such file (and the open did not ask to create it).
+    KIND_NOT_FOUND = 1;
+    // No permission to read it.
+    KIND_DENIED = 2;
+    // It is a directory.
+    KIND_DIRECTORY = 3;
+    // It is neither a file nor a directory.
+    KIND_NOT_FILE = 4;
+    // Too large to hold as text (`size`).
+    KIND_TOO_LARGE = 5;
+    // Binary content: read it by range (`Request.Bytes`); `size`.
+    KIND_BINARY = 6;
+    // The directory to save into does not exist.
+    KIND_MISSING_PARENT = 7;
+    // Any other failure, as the OS said it (`message`).
+    KIND_IO = 8;
+  }
+  Kind kind = 1;
+  // With `KIND_TOO_LARGE` and `KIND_BINARY`: the file's size in bytes.
+  uint64 size = 2;
+  // With `KIND_IO`: the OS's words.
+  string message = 3;
+}
+
+// A file's stored versions in its repository, decoded like its buffer.
+message GitBases {
+  // As staged in the index (unset: untracked).
+  optional string index = 1;
+  // As committed at `HEAD` (unset: not committed).
+  optional string head = 2;
+  // A hunk can be staged (`Request.Stage`).
+  bool stage = 3;
+}
+
+// A non-matching context line adjacent to a search match.
+message ContextLine {
+  uint32 number = 1;
+  string text = 2;
+}
+
+// A line a project search found.
+message FoundLine {
+  // Its number (1-based).
+  uint32 number = 1;
+  // The first match's column (1-based, in characters).
+  uint32 column = 2;
+  // Its text without leading whitespace, cut around the first match when
+  // long.
+  string text = 3;
+  // The matches in `text`: start and end byte offsets, in pairs.
+  repeated uint32 ranges = 4;
+  // Optional context lines before this line.
+  repeated ContextLine before = 5;
+  // Optional context lines after this line.
+  repeated ContextLine after = 6;
+}
+
+// A file with lines a project search found.
+message FoundFile {
+  // Its path below the searched folder, `/`-separated.
+  string path = 1;
+  repeated FoundLine lines = 2;
+}
+
+// Options controlling project search and replace.
+message SearchOptions {
+  bool regex = 1;
+  // 0 = smart-case, 1 = case-sensitive, 2 = case-insensitive.
+  uint32 case_mode = 2;
+  bool whole_word = 3;
+  repeated string include_globs = 4;
+  repeated string exclude_globs = 5;
+  bool include_hidden = 6;
+  bool include_ignored = 7;
+  uint32 max_lines = 8;
+  uint32 max_file_lines = 9;
+  uint32 context_before = 10;
+  uint32 context_after = 11;
+  // Search the folder asked for alone, not the project holding it.
+  bool folder_only = 12;
+}
+
+// Target selection for project replace within one file.
+message ReplaceTarget {
+  // Relative `/`-separated path under the project root.
+  string path = 1;
+  // When empty and `single_match` is false, replace all matches in the file.
+  repeated uint32 lines = 2;
+  // Replace only one match (`line` + `match_index`).
+  bool single_match = 3;
+  uint32 line = 4;
+  uint32 match_index = 5;
+}
+
+// One file that failed during a project replace.
+message ReplaceError {
+  string path = 1;
+  string message = 2;
+}
+
+// A workspace symbol returned by `Request.WorkspaceSymbols`.
+message WorkspaceSymbol {
+  string path = 1;
+  uint32 kind = 2;
+  string name = 3;
+  optional string container = 4;
+  uint32 line = 5;
+  uint32 column = 6;
+  sint32 score = 7;
+}
+
+// What a window asks a file hub.
+message Request {
+  // Open `path` as text: `Reply.Meta` then `Reply.Chunk`s, or
+  // `Reply.Failed` with the window's `id`.
+  message Open {
+    // The window's id for the answer.
+    uint64 id = 1;
+    // Absolute, or `~`/`~/…` for the hub user's home.
+    string path = 2;
+    // A missing file opens as a new, empty buffer (saving creates it).
+    bool create = 3;
+  }
+  // Pick up a file again after the link dropped, from the last version the
+  // window saw.
+  message Resume {
+    uint64 id = 1;
+    // The file's canonical path.
+    string path = 2;
+    // The handle the window had.
+    uint64 handle = 3;
+    // The replica id the window had.
+    uint64 replica = 4;
+    // The hub version the window last saw.
+    uint64 version = 5;
+  }
+  // Bytes `offset..offset + len` of a file (clamped to it), as
+  // `Reply.Bytes` pieces.
+  message Bytes {
+    uint64 id = 1;
+    string path = 2;
+    uint64 offset = 3;
+    uint64 len = 4;
+  }
+  // A bounded PNG preview of the media at `path`, generated by its host.
+  // Answered in `Reply.Bytes` pieces, or `Reply.Failed`. No source bytes.
+  message Thumbnail {
+    uint64 id = 1;
+    string path = 2;
+  }
+  // A change to a file made against hub version `base`.
+  message Edit {
+    uint64 handle = 1;
+    uint64 base = 2;
+    // The window's sequence number for it (echoed in the acknowledgement;
+    // a re-sent `seq` is acknowledged once).
+    uint64 seq = 3;
+    ChangeSet changes = 4;
+  }
+  // Save a file (at least `version`) to its path or to `to`.
+  message Save {
+    uint64 handle = 1;
+    uint64 version = 2;
+    // Save As: the new path.
+    optional string to = 3;
+    // Overwrite even though the disk changed, when the disk now has this
+    // content hash.
+    optional fixed64 over = 4;
+    // Create missing parent directories.
+    bool create_dirs = 5;
+  }
+  // Drop a file's unsaved changes: back to the disk's content.
+  message Revert {
+    uint64 handle = 1;
+  }
+  // Read a file again in another encoding, dropping unsaved changes.
+  message Reopen {
+    uint64 handle = 1;
+    // The encoding's label (`encoding_rs`).
+    string encoding = 2;
+  }
+  // The window no longer shows a file.
+  message Close {
+    uint64 handle = 1;
+  }
+  // What a path is: `Reply.Stat`.
+  message Stat {
+    uint64 id = 1;
+    string path = 2;
+  }
+  // Delete a note (`note:<id>`) for good: its buffer and its file.
+  message DeleteNote {
+    string path = 1;
+  }
+  // Stage one hunk of a file's text into its repository's index.
+  message Stage {
+    uint64 handle = 1;
+    // The unified-diff hunk against the index (`@@ … @@` and its lines).
+    string hunk = 2;
+  }
+  // Follow a file on disk that has no buffer (a binary shown from disk or
+  // read by range): `Reply.Stat` now and after every change, until
+  // `Unwatch`.
+  message Watch {
+    uint64 id = 1;
+    string path = 2;
+  }
+  // Stop following the file `Watch` `id` named.
+  message Unwatch {
+    uint64 id = 1;
+  }
+  // Find `query` in the files of the project holding `dir` (its
+  // repository's root, else `dir`): `Reply.Found` pieces, the last with
+  // `done`, or `Reply.Failed`. A window searches one thing at a time: a
+  // newer search of its connection ends the one before.
+  message Search {
+    uint64 id = 1;
+    // Absolute, or `~`/`~/…` for the hub user's home.
+    string dir = 2;
+    string query = 3;
+    SearchOptions options = 4;
+  }
+  // Stop search `id`; nothing more is heard of it.
+  message EndSearch {
+    uint64 id = 1;
+  }
+  // Configure daemon-side language servers (JSON-encoded `aiden_lsp::LspConfig`).
+  message LspConfig {
+    string config_json = 1;
+  }
+  // Forward a code-intelligence request to the host's language server.
+  message LspRequest {
+    uint64 id = 1;
+    uint64 handle = 2;
+    string method = 3;
+    string params_json = 4;
+    // Read-only query by absolute path when handle is zero.
+    optional string path = 5;
+  }
+  // Cancel an in-flight `LspRequest` (`$/cancelRequest`).
+  message LspCancel {
+    uint64 id = 1;
+  }
+  // Replace matches of `query` with `replacement` in `dir`'s project.
+  // Updates open hub buffers via OT edits and writes unopened files
+  // atomically with disk safety checks.
+  message Replace {
+    uint64 id = 1;
+    string dir = 2;
+    string query = 3;
+    string replacement = 4;
+    SearchOptions options = 5;
+    repeated ReplaceTarget targets = 6;
+  }
+  // Format `text` (or its selected byte range) on the host holding `path`.
+  message Format {
+    uint64 id = 1;
+    string path = 2;
+    string text = 3;
+    optional uint64 sel_start = 4;
+    optional uint64 sel_end = 5;
+    optional string command = 6;
+  }
+  // Index and fuzzy-search workspace symbols under `dir`'s project.
+  message WorkspaceSymbols {
+    uint64 id = 1;
+    string dir = 2;
+    string query = 3;
+    uint32 limit = 4;
+  }
+  // Stop workspace symbol query `id`.
+  message EndWorkspaceSymbols {
+    uint64 id = 1;
+  }
+
+
+  oneof kind {
+    Open open = 1;
+    Resume resume = 2;
+    Bytes bytes = 3;
+    Edit edit = 4;
+    Save save = 5;
+    Revert revert = 6;
+    Reopen reopen = 7;
+    Close close = 8;
+    Stat stat = 9;
+    DeleteNote delete_note = 10;
+    Stage stage = 11;
+    Watch watch = 12;
+    Unwatch unwatch = 13;
+    Search search = 14;
+    EndSearch end_search = 15;
+    LspConfig lsp_config = 16;
+    LspRequest lsp_request = 17;
+    LspCancel lsp_cancel = 18;
+    Replace replace = 19;
+    Format format = 20;
+    WorkspaceSymbols workspace_symbols = 21;
+    EndWorkspaceSymbols end_workspace_symbols = 22;
+    Thumbnail thumbnail = 23;
+  }
+}
+
+// A path's metadata.
+message Stat {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FILE = 1;
+    KIND_DIR = 2;
+    // Something else (a device, a socket, a pipe).
+    KIND_OTHER = 3;
+  }
+  Kind kind = 1;
+  uint64 size = 2;
+  // Modification time, nanoseconds since the Unix epoch.
+  sint64 mtime = 3;
+  // This user may not write it.
+  bool read_only = 4;
+}
+
+// What a file hub tells a window.
+message Reply {
+  // A file opened (`id` is the request's), or its metadata changed (`id`
+  // 0: loading finished, Save As moved it, reopened in another encoding,
+  // its permissions changed).
+  message Meta {
+    uint64 id = 1;
+    // The hub's handle for the file (shared by every window).
+    uint64 handle = 2;
+    // The window's replica id: the origin of its edits.
+    uint64 replica = 3;
+    aiden.files.Meta meta = 4;
+    // The buffer's version.
+    uint64 version = 5;
+    // The text's size in bytes (the file's size while it loads), for
+    // progress.
+    uint64 size = 6;
+  }
+  // A piece of a file's text: it replaces the text from `offset` on.
+  message Chunk {
+    uint64 handle = 1;
+    // Where it goes in the text.
+    uint64 offset = 2;
+    // The text (UTF-8).
+    bytes text = 3;
+    // How much of `size` (`Meta`) is loaded.
+    uint64 done = 4;
+    // The last piece: the text is complete.
+    bool last = 5;
+  }
+  // A piece of the file (`Request.Bytes`) or the preview PNG (`Request.Thumbnail`).
+  message Bytes {
+    uint64 id = 1;
+    // Where they sit in the file or PNG.
+    uint64 offset = 2;
+    bytes bytes = 3;
+    // The file's or PNG's whole size.
+    uint64 size = 4;
+    bool last = 5;
+  }
+  // A file changed to `version`: `changes` against the previous version,
+  // from replica `origin` (its acknowledgement of `seq`) or the disk
+  // (origin 0).
+  message Edited {
+    uint64 handle = 1;
+    uint64 version = 2;
+    uint64 origin = 3;
+    // The origin's sequence number (0 from the disk).
+    uint64 seq = 4;
+    ChangeSet changes = 5;
+  }
+  // A file was written at `version`.
+  message Saved {
+    uint64 handle = 1;
+    uint64 version = 2;
+    // The file as written.
+    Disk disk = 3;
+  }
+  // Saving a file failed.
+  message SaveFailed {
+    uint64 handle = 1;
+    oneof failure {
+      // The file changed on disk since the buffer last matched it; it now
+      // holds this. Save again with `over` its hash to overwrite it.
+      Disk changed = 2;
+      // Writing failed.
+      Error error = 3;
+    }
+  }
+  // How a file on disk changed.
+  enum DiskChange {
+    DISK_CHANGE_UNSPECIFIED = 0;
+    // It changed under a dirty buffer (the conflict bar).
+    DISK_CHANGE_MODIFIED = 1;
+    // It was removed or renamed away.
+    DISK_CHANGE_DELETED = 2;
+    // The buffer was clean and now matches the disk again.
+    DISK_CHANGE_RELOADED = 3;
+    // A reload found binary content: the hub let go of the buffer.
+    DISK_CHANGE_BINARY = 4;
+  }
+  // A file changed outside the hub.
+  message Changed {
+    uint64 handle = 1;
+    // The buffer's version when it happened.
+    uint64 version = 2;
+    // The file now (unset when deleted or binary).
+    Disk disk = 3;
+    DiskChange kind = 4;
+  }
+  // What `Request.Stat` asked.
+  message Stat {
+    uint64 id = 1;
+    // The path, canonical when it exists.
+    string path = 2;
+    oneof result {
+      aiden.files.Stat stat = 3;
+      Error error = 4;
+    }
+  }
+  // The hub will not take this window's changes to a file (the host lets
+  // it only view): the block goes read-only.
+  message Refused {
+    uint64 handle = 1;
+    string reason = 2;
+  }
+  // A request (such as `Open`, `Resume`, `Bytes`, `Thumbnail`, `Search`) failed.
+  message Failed {
+    uint64 id = 1;
+    Error error = 2;
+  }
+  // The changes since the version `Request.Resume` named came: the window
+  // is in sync at `version`.
+  message Resumed {
+    uint64 id = 1;
+    uint64 handle = 2;
+    uint64 version = 3;
+  }
+  // Whether this window's `Request.Stage` ran.
+  enum Staged {
+    // No staging was asked.
+    STAGED_NONE = 0;
+    STAGED_OK = 1;
+    // It failed (`why`).
+    STAGED_FAILED = 2;
+  }
+  // A file's stored versions in its repository (first read, or the index
+  // or `HEAD` changed them); `bases` unset: it is in no repository, is
+  // untracked or too large.
+  message Git {
+    uint64 handle = 1;
+    GitBases bases = 2;
+    Staged staged = 3;
+    // With `STAGED_FAILED`: why.
+    string why = 4;
+  }
+  // Files `Request.Search` found since its last piece.
+  message Found {
+    uint64 id = 1;
+    // The folder searched (`files`' paths are below it).
+    string root = 2;
+    repeated FoundFile files = 3;
+    // The search ended.
+    bool done = 4;
+    // It ended at a bound: the files are the first ones found.
+    bool capped = 5;
+  }
+  // Response to `Request.LspRequest`.
+  message LspResponse {
+    uint64 id = 1;
+    bool ok = 2;
+    string payload_json = 3;
+  }
+  // Diagnostics published by a language server for an open buffer.
+  message LspDiagnostics {
+    uint64 handle = 1;
+    string diagnostics_json = 2;
+  }
+  // Lifecycle status update from a language server on this host.
+  message LspStatus {
+    uint64 handle = 1;
+    string server = 2;
+    string language = 3;
+    string workspace = 4;
+    string status_json = 5;
+    string capabilities_json = 6;
+  }
+  // Summary of `Request.Replace`.
+  message Replaced {
+    uint64 id = 1;
+    uint32 files_changed = 2;
+    uint32 replacements = 3;
+    uint32 open_buffers_updated = 4;
+    repeated ReplaceError errors = 5;
+  }
+  // Answer to `Request.Format`.
+  message Formatted {
+    uint64 id = 1;
+    optional string text = 2;
+    string formatter = 3;
+    optional string error = 4;
+  }
+  // Answer to `Request.WorkspaceSymbols`.
+  message WorkspaceSymbols {
+    uint64 id = 1;
+    string root = 2;
+    repeated WorkspaceSymbol symbols = 3;
+    bool done = 4;
+  }
+
+  oneof kind {
+    Meta meta = 1;
+    Chunk chunk = 2;
+    Bytes bytes = 3;
+    Edited edited = 4;
+    Saved saved = 5;
+    SaveFailed save_failed = 6;
+    Changed changed = 7;
+    Stat stat = 8;
+    Refused refused = 9;
+    Failed failed = 10;
+    Resumed resumed = 11;
+    Git git = 12;
+    Found found = 13;
+    LspResponse lsp_response = 14;
+    LspDiagnostics lsp_diagnostics = 15;
+    LspStatus lsp_status = 16;
+    Replaced replaced = 17;
+    Formatted formatted = 18;
+    WorkspaceSymbols workspace_symbols = 19;
+  }
+}

@@ -1,0 +1,155 @@
+/* The Load average widget in the bar (view/widgets/skins/load.rs), over
+   widgets.css: `.wg[data-widget='load']`, classes `.wg-load-*`.
+
+   .wg-load-v       the last minute's figure (or the share busy, `cores`),
+                    a reading in the room of `9.99` (`999%`), as the 5 and
+                    15-minute .wg-load-o are
+   .wg-load-bars    `bars`: three tracks (15, 5, 1 minutes), each full at
+                    the core count, `.wg-load-bf` the load in it
+   .wg-load-grid    `cores`: columns (.wg-load-col) of cells, one per core,
+                    `.wg-load-cf` the work in each; `.one` a single row
+   .wg-load-graph   `graph`: the 1-minute load, `.wg-load-full` the dashed
+                    all-cores line once it is in view
+   .wg-load-nums    `text`: the figures, `.wg-load-arrow` turned by
+                    `data-trend` (up, flat, down)
+
+   Neutral parts take --t3 over the bar's --l2 tracks; `data-level` (warn
+   from 70% of the cores busy, bad past 100%) tints them with --wg-fill. */
+
+.wg[data-widget='load'] {
+	gap: 5px;
+	font-variant-numeric: tabular-nums;
+
+	.wg-load-v {
+		color: var(--t3);
+		transition: color 0.2s var(--ease);
+	}
+	&[data-level] .wg-load-v {
+		color: var(--wg-fill);
+	}
+
+	/* ---------- bars: a staircase toward now */
+	.wg-load-bars {
+		display: inline-flex;
+		flex: none;
+		align-items: flex-end;
+		gap: 2px;
+		height: 11px;
+	}
+	.wg-load-b {
+		position: relative;
+		width: 3px;
+		height: 11px;
+		overflow: hidden;
+		border-radius: 1px;
+		background: var(--fill-3);
+		&[data-level='warn'] > .wg-load-bf {
+			background: var(--warn-mark, var(--warn));
+		}
+		&[data-level='bad'] > .wg-load-bf {
+			background: var(--bad);
+		}
+	}
+	.wg-load-bf {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		border-radius: 1px;
+		background: var(--t3);
+		transition:
+			height 0.4s var(--out),
+			background 0.2s var(--ease);
+	}
+
+	/* ---------- cores: a cell per core, filled with the work */
+	.wg-load-grid {
+		display: inline-flex;
+		flex: none;
+		gap: 1px;
+	}
+	.wg-load-col {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+	}
+	.wg-load-cell {
+		position: relative;
+		width: 4px;
+		height: 4px;
+		overflow: hidden;
+		border-radius: 1px;
+		background: var(--fill-3);
+		&.void {
+			visibility: hidden;
+		}
+	}
+	.wg-load-grid.one .wg-load-cell {
+		height: 9px;
+	}
+	.wg-load-cf {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: var(--t3);
+		transition:
+			height 0.4s var(--out),
+			background 0.2s var(--ease);
+	}
+	&[data-level] .wg-load-cf {
+		background: var(--wg-fill);
+	}
+
+	/* ---------- graph: the last minute's load, the all-cores line near it */
+	.wg-load-graph {
+		flex: none;
+		width: 36px;
+		height: 12px;
+		color: var(--t3);
+	}
+	&[data-level] .wg-load-graph {
+		color: var(--wg-fill);
+	}
+	.wg-load-full {
+		color: var(--t4);
+		&.off {
+			display: none;
+		}
+	}
+
+	/* ---------- text: the figures, the last minute's arrow turning */
+	.wg-load-nums {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+	}
+	.wg-load-o {
+		color: var(--t4);
+	}
+	.wg-load-arrow {
+		display: inline-flex;
+		flex: none;
+		margin-left: -3px;
+		color: var(--t4);
+		transition:
+			transform 0.4s var(--out),
+			color 0.2s var(--ease);
+		svg {
+			width: 9px;
+			height: 9px;
+		}
+		&[data-trend='up'] {
+			color: var(--t3);
+		}
+		&[data-trend='flat'] {
+			transform: rotate(45deg);
+		}
+		&[data-trend='down'] {
+			transform: rotate(90deg);
+		}
+	}
+	&[data-level] .wg-load-arrow[data-trend='up'] {
+		color: var(--wg-fill);
+	}
+}

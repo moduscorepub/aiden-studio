@@ -1,0 +1,18 @@
+/* Composer: the retained `Composer` component sheet. This host exports its
+   input, top and bottom regions as `::part()` points. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(input) {
+	min-width: 0;
+}
+
+:host::part(top) {
+	flex: none;
+}
+
+:host::part(bottom) {
+	flex: none;
+}

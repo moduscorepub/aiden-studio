@@ -1,0 +1,9 @@
+npm warn Unknown user config "tokenHelper" (//registry.example.com/:tokenHelper). This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+has-flag@4.0.0
+node_modules/has-flag
+  has-flag@"4.0.0" from the root project
+  has-flag@"^4.0.0" from supports-color@7.2.0
+  node_modules/supports-color
+    supports-color@"^7.1.0" from chalk@4.1.2
+    node_modules/chalk
+      chalk@"4.1.2" from the root project

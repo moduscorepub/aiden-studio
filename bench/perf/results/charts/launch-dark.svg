@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="298" viewBox="0 0 960 298" font-family="Geist, ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" style="font-variant-numeric: tabular-nums">
+<text x="24.0" y="42.0" font-size="20" font-weight="600" fill="#e8eaed">Launch and size · lower is better</text>
+<text x="24.0" y="64.0" font-size="13" fill="#8f96a1">Median of 3 runs · vsync off · Electron 45, GPUI 0.3, Rune fd7aa09 · warm start of a settings page</text>
+<rect x="24" y="78" width="14" height="10" rx="2" fill="#3d9bff"/>
+<rect x="40" y="78" width="14" height="10" rx="2" fill="#5b626d"/>
+<text x="62.0" y="87.0" font-size="13" fill="#e8eaed">Linux · RTX 5070</text>
+<rect x="205.2" y="78" width="14" height="10" rx="2" fill="#22568f"/>
+<rect x="221.2" y="78" width="14" height="10" rx="2" fill="#363b43"/>
+<text x="243.2" y="87.0" font-size="13" fill="#e8eaed">macOS · Apple M4 Max</text>
+<line x1="24" y1="98" x2="936" y2="98" stroke="#2a2e35" stroke-width="1"/>
+<text x="24.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">Launch to first frame</text>
+<text x="24.0" y="143.0" font-size="12" fill="#8f96a1">ms, spawn to presented frame</text>
+<text x="24.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="104" y="152" width="75.3" height="10" rx="2" fill="#5b626d"/>
+<text x="185.3" y="161.0" font-size="12" font-weight="400" fill="#8f96a1">273</text>
+<rect x="104" y="165" width="72.9" height="10" rx="2" fill="#363b43"/>
+<text x="182.9" y="174.0" font-size="12" font-weight="400" fill="#8f96a1">264</text>
+<text x="24.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="104" y="185" width="117.1" height="10" rx="2" fill="#5b626d"/>
+<text x="227.1" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">424</text>
+<rect x="104" y="198" width="124.0" height="10" rx="2" fill="#363b43"/>
+<text x="234.0" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">449</text>
+<text x="24.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="104" y="218" width="104.9" height="10" rx="2" fill="#5b626d"/>
+<text x="214.9" y="227.0" font-size="12" font-weight="400" fill="#8f96a1">380</text>
+<rect x="104" y="231" width="85.7" height="10" rx="2" fill="#363b43"/>
+<text x="195.7" y="240.0" font-size="12" font-weight="400" fill="#8f96a1">310</text>
+<text x="24.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="104" y="251" width="55.5" height="10" rx="2" fill="#3d9bff"/>
+<text x="165.5" y="260.0" font-size="12" font-weight="600" fill="#e8eaed">201</text>
+<rect x="104" y="264" width="59.8" height="10" rx="2" fill="#22568f"/>
+<text x="169.8" y="273.0" font-size="12" font-weight="600" fill="#e8eaed">216</text>
+<text x="340.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">CPU until first frame</text>
+<text x="340.0" y="143.0" font-size="12" fill="#8f96a1">ms, all threads and processes</text>
+<text x="340.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="420" y="152" width="74.9" height="10" rx="2" fill="#5b626d"/>
+<text x="500.9" y="161.0" font-size="12" font-weight="400" fill="#8f96a1">320</text>
+<rect x="420" y="165" width="55.8" height="10" rx="2" fill="#363b43"/>
+<text x="481.8" y="174.0" font-size="12" font-weight="400" fill="#8f96a1">238</text>
+<text x="340.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<rect x="420" y="185" width="124.0" height="10" rx="2" fill="#5b626d"/>
+<text x="550.0" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">530</text>
+<rect x="420" y="198" width="118.9" height="10" rx="2" fill="#363b43"/>
+<text x="544.9" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">508</text>
+<text x="340.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="420" y="218" width="81.9" height="10" rx="2" fill="#5b626d"/>
+<text x="507.9" y="227.0" font-size="12" font-weight="400" fill="#8f96a1">350</text>
+<rect x="420" y="231" width="39.0" height="10" rx="2" fill="#363b43"/>
+<text x="465.0" y="240.0" font-size="12" font-weight="400" fill="#8f96a1">167</text>
+<text x="340.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="420" y="251" width="51.5" height="10" rx="2" fill="#3d9bff"/>
+<text x="477.5" y="260.0" font-size="12" font-weight="600" fill="#e8eaed">220</text>
+<rect x="420" y="264" width="30.4" height="10" rx="2" fill="#22568f"/>
+<text x="456.4" y="273.0" font-size="12" font-weight="600" fill="#e8eaed">130</text>
+<text x="656.0" y="126.0" font-size="14" font-weight="600" fill="#e8eaed">Size on disk</text>
+<text x="656.0" y="143.0" font-size="12" fill="#8f96a1">MiB, binary and runtime files</text>
+<text x="656.0" y="167.5" font-size="12" fill="#e8eaed">AidenKit</text>
+<rect x="736" y="152" width="86.3" height="10" rx="2" fill="#5b626d"/>
+<text x="828.3" y="161.0" font-size="12" font-weight="400" fill="#8f96a1">44.3</text>
+<rect x="736" y="165" width="59.0" height="10" rx="2" fill="#363b43"/>
+<text x="801.0" y="174.0" font-size="12" font-weight="400" fill="#8f96a1">30.3</text>
+<text x="656.0" y="200.5" font-size="12" fill="#e8eaed">Electron</text>
+<polygon points="736,185 850,185 846,195 736,195" fill="#5b626d"/>
+<polygon points="854,185 860,185 860,195 850,195" fill="#5b626d"/>
+<text x="866.0" y="194.0" font-size="12" font-weight="400" fill="#8f96a1">274</text>
+<polygon points="736,198 850,198 846,208 736,208" fill="#363b43"/>
+<polygon points="854,198 860,198 860,208 850,208" fill="#363b43"/>
+<text x="866.0" y="207.0" font-size="12" font-weight="400" fill="#8f96a1">253</text>
+<text x="656.0" y="233.5" font-size="12" fill="#e8eaed">GPUI</text>
+<rect x="736" y="218" width="72.5" height="10" rx="2" fill="#3d9bff"/>
+<text x="814.5" y="227.0" font-size="12" font-weight="600" fill="#e8eaed">37.2</text>
+<rect x="736" y="231" width="21.8" height="10" rx="2" fill="#22568f"/>
+<text x="763.8" y="240.0" font-size="12" font-weight="600" fill="#e8eaed">11.2</text>
+<text x="656.0" y="266.5" font-size="12" fill="#e8eaed">Rune</text>
+<rect x="736" y="251" width="91.9" height="10" rx="2" fill="#5b626d"/>
+<text x="833.9" y="260.0" font-size="12" font-weight="400" fill="#8f96a1">47.1</text>
+<rect x="736" y="264" width="68.3" height="10" rx="2" fill="#363b43"/>
+<text x="810.3" y="273.0" font-size="12" font-weight="400" fill="#8f96a1">35.0</text>
+</svg>

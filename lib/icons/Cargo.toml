@@ -1,0 +1,27 @@
+[package]
+name = "aiden-icons"
+description = "Aiden's generic icon set (16px stroke icons, most of them Lucide's, a few fill marks and Material Icon Theme's file and folder glyphs, picked by name), the `IconSet` trait apps generate their own sets against, and the icon aiden-ui component painted from the element's computed stroke or color."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+# Names `svg/` to dependents' build scripts (`DEP_AIDEN_ICONS_SVG`, see build.rs).
+links = "aiden-icons"
+
+[dependencies]
+parking_lot.workspace = true
+aiden-icons-build.workspace = true
+aiden-cache.workspace = true
+aiden-color.workspace = true
+aiden-hash.workspace = true
+aiden-math.workspace = true
+aiden-media.workspace = true
+aiden-svg.workspace = true
+aiden-ui.workspace = true
+
+[build-dependencies]
+aiden-icons-build.workspace = true
+
+[lints]
+workspace = true

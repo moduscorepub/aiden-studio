@@ -1,0 +1,11 @@
+{
+	"state": "failed",
+	"working": 1,
+	"waiting": 0,
+	"age_s": 5,
+	"text": {
+		"host": "studio",
+		"label": "omp · api",
+		"message": "The build stopped: linker error in aiden-aiden"
+	}
+}

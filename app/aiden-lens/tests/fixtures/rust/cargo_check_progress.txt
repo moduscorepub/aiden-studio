@@ -1,0 +1,18 @@
+[1m[92m     Locking[0m 11 packages to highest Rust 1.100.0-nightly compatible versions
+]9;4;0;\]9;4;0;\[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m serde_json v1.0.151
+[1m[92m    Checking[0m itoa v1.0.18
+[1m[92m    Checking[0m memchr v2.8.3
+[1m[96m    Building[0m [                            ] 0/12: serde_core(build.rs), itoa, zmij(build.rs), mem…]9;4;1;0\[1m[96m    Building[0m [=>                          ] 1/12: serde_core(build.rs), zmij(build.rs), memchr, s…]9;4;1;8\[1m[96m    Building[0m [===>                        ] 2/12: serde_core(build.rs), zmij(build.rs), serde_jso…]9;4;1;16\[1m[96m    Building[0m [======>                     ] 3/12: serde_core(build.rs), zmij(build), serde_json(b…]9;4;1;25\[1m[96m    Building[0m [==========>                 ] 5/12: serde_core(build), zmij(build), serde_json(buil…]9;4;1;41\[1m[96m    Building[0m [=============>              ] 6/12: serde_core(build), zmij(build)                  ]9;4;1;50\[1m[96m    Building[0m [=================>          ] 8/12: zmij, serde_core                                ]9;4;1;66\[1m[96m    Building[0m [====================>       ] 9/12: serde_core                                      ]9;4;1;75\[1m[96m    Building[0m [=====================>     ] 10/12: serde_json                                      ]9;4;1;83\[K[1m[92m    Checking[0m lensok v0.1.0 (/private/tmp/lensok)
+[1m[96m    Building[0m [=======================>   ] 11/12: lensok(bin)                                     ]9;4;1;91\[K]9;4;0;\[1m[33mwarning[0m[1m: unused dependency `serde_json`[0m
+ [1m[94m--> [0mCargo.toml:7:1
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m serde_json = "1"
+  [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `cargo::unused_dependencies` is set to `warn` by default
+[1m[96mhelp[0m: consider removing the dependency on `serde_json`
+[1m[33mwarning[0m: `lensok` (manifest) generated 1 warning
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`dev` profile [unoptimized + debuginfo]]8;;\ target(s) in 1.80s
+]9;4;0;\]9;4;0;\

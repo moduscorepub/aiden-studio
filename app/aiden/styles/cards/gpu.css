@@ -1,0 +1,118 @@
+/* The GPU widget's card (view/widgets/cards/gpu.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-gpu-*`.
+
+   .wgc-name .wgc-sub  the adapter, its cores and API, on one line
+   .wgc-gpu-stats   the hero's average and peak
+   .wgc-gpu-chart   the load's last samples, gridded, with its time axis
+   .wgc-gpu-facts   memory, renderer, driver rows (.wgc-gpu-cpu warns)
+   .wgc-gpu-apps    the apps using it: name, a share bar, tabular percent
+   .wgc-gpu-off     a part with nothing to show */
+
+.wgc[data-widget='gpu'] {
+	.wgc-gpu-off {
+		display: none;
+	}
+
+	.wgc-name {
+		.wgc-sub {
+			overflow: hidden;
+			line-height: 15px;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+
+	.wgc-hero {
+		padding-bottom: 6px;
+		.wgc-unit {
+			margin-left: -4px;
+		}
+		&[data-level] .wgc-num {
+			color: var(--wgc-fill);
+		}
+	}
+	.wgc-gpu-stats {
+		display: flex;
+		align-items: baseline;
+		gap: 4px;
+	}
+	.wgc-gpu-sk {
+		font-family: var(--sans);
+		color: var(--t4);
+	}
+	.wgc-gpu-sv {
+		color: var(--t2);
+		&:not(:last-child) {
+			margin-right: 6px;
+		}
+	}
+
+	.wgc-gpu-chart {
+		flex: none;
+		padding: 0 12px 10px;
+	}
+	.wgc-gpu-spark {
+		height: 44px;
+	}
+	.wgc-gpu-grid,
+	.wgc-gpu-base {
+		color: var(--l2);
+	}
+	.wgc-gpu-axis {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 4px;
+		font-size: 11px;
+		line-height: 12px;
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+
+	.wgc-gpu-none {
+		padding-top: 0;
+	}
+
+	.wgc-gpu-cpu .wgc-v {
+		color: var(--warn-ink);
+	}
+
+	.wgc-gpu-shr {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	.wgc-gpu-app {
+		.wgc-k {
+			color: var(--t2);
+		}
+		.wgc-v {
+			width: 42px;
+			text-align: right;
+		}
+		&.wgc-gpu-mine .wgc-k {
+			color: var(--t1);
+		}
+	}
+	.wgc-gpu-bar {
+		position: relative;
+		flex: none;
+		align-self: center;
+		width: 44px;
+		height: 3px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--fill-2);
+		.wgc-fill {
+			min-width: 2px;
+			background: var(--t3);
+		}
+	}
+	.wgc-gpu-me {
+		margin-left: 6px;
+		font-size: 11px;
+		color: var(--t4);
+	}
+	.wgc-gpu-quiet {
+		line-height: 22px;
+		color: var(--t3);
+	}
+}

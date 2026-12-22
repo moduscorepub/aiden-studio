@@ -1,0 +1,13 @@
+<meta name="width" content="600">
+<meta name="font" content="sans">
+<style>.room { height: 164px }</style>
+<sf-row gap="lg" align="start">
+<sf-col>
+<sf-select id="model" search open query="son" :cursor="3" :total="24" value="sonnet-4" active="sonnet-4.5" :options='[{"value":"sonnet-4.5","label":"Sonnet 4.5","detail":"200k","group":"Anthropic"},{"value":"sonnet-4","label":"Sonnet 4","detail":"200k","group":"Anthropic"},{"value":"sonar-pro","label":"Sonar Pro","detail":"128k","group":"Perplexity"}]'></sf-select>
+<div class="room"></div>
+</sf-col>
+<sf-col>
+<sf-select id="repo" variant="quiet" search open label="Repo" value="aiden" query="" placeholder="Find a repository…" :options='[{"value":"aiden","label":"aiden","detail":"main","icon":"folder"},{"value":"omp","label":"omp","detail":"dev","icon":"folder"},{"value":"aiden-sdk","label":"aiden-sdk","detail":"main","icon":"folder"}]'></sf-select>
+<div class="room"></div>
+</sf-col>
+</sf-row>

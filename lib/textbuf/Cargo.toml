@@ -1,0 +1,20 @@
+[package]
+name = "aiden-textbuf"
+description = "Text model without UI: a persistent B-tree rope with summaries, change sets, selections, undo history, search, encodings, segmentation and OT sequencing."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+encoding_rs.workspace = true
+memchr.workspace = true
+regex.workspace = true
+smallvec.workspace = true
+aiden-i18n.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[lints]
+workspace = true

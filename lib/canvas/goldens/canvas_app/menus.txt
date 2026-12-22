@@ -1,0 +1,31 @@
+# The object menu (house popover) over a selection, its Copy As submenu
+# (reached from the keyboard), Export As ▸ SVG… answered with a save path
+# (the selection lands in /tmp/canvas-menus-export.svg), then the "…" menu,
+# and the zoom menu still open after a Zoom in (tldraw's noClose).
+seed demo
+select 1
+object-menu 700 520
+wait 300
+shot object-menu
+key End
+key Up
+key Up
+key ArrowRight
+wait 300
+shot object-menu-copy-as
+key Escape
+key Down
+key ArrowRight
+key Enter
+dialog save /tmp/canvas-menus-export.svg
+wait 200
+click "[aria-label='More']"
+wait 300
+shot more-menu
+key Escape
+wait 200
+click ".cv-zoom"
+wait 300
+click ".cv-menu .mi"
+wait 600
+shot zoom-menu-zoomed-in

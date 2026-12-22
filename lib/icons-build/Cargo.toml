@@ -1,0 +1,15 @@
+[package]
+name = "aiden-icons-build"
+description = "Build-script helper generating icon set enums (`aiden_icons::IconSet`) from directories of SVG files, for aiden-icons and apps owning their glyphs."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-math.workspace = true
+aiden-xml.workspace = true
+
+[lints]
+workspace = true

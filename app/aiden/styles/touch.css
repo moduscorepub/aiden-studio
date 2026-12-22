@@ -1,0 +1,299 @@
+/* Touch (html.tn-phone, view/touch.rs): what a finger needs on the phone
+   shell. The tokens size rows, controls and type for a finger; views on the
+   phone use them instead of their desktop sizes. `.tp-press` is the press
+   feel: the tint lands the frame a finger does and fades out over .3s once
+   it lifts. It overlays whatever the element's own background is (a
+   selected row keeps its plate under the tint), so give a pressable
+   element no background transition of its own. `.tp-btn` adds the .97 dip
+   for compact buttons; rows, cards and anything wider than ~240px only
+   tint. Whatever a touch-and-hold opens something on declares
+   `-aiden-hold: var(--tp-hold)` (or `--tp-hold-wide`): the engine presses
+   it in over the long press and pops it back to its own `scale` as the
+   menu opens (aiden-ui `input/hold.rs`). */
+
+@layer defaults;
+
+@scope (:root:is(.tn-phone, .tn-touch)) {
+	:scope:is(html) {
+		/* a row, a two-line row, a control's least side (Apple's 44pt) */
+		--tp-row: 44px;
+		--tp-row-lg: 56px;
+		--tp-ctl: 44px;
+		/* iOS's type ladder: the bar's title, body (a row's label), a row's
+	   value or second line, footnote, caption; nothing under 11 */
+		--tp-title: 17px;
+		--tp-title-lh: 22px;
+		--tp-text: 17px;
+		--tp-text-lh: 22px;
+		--tp-sub: 15px;
+		--tp-sub-lh: 20px;
+		--tp-meta: 13px;
+		--tp-meta-lh: 18px;
+		--tp-cap: 12px;
+		--tp-cap-lh: 16px;
+		/* the one primary action per view: the accent fill (white ink) */
+		--tp-primary-bg: var(--accent-fill);
+		/* between neighbouring touch targets, and a row's parts */
+		--tp-gap: 12px;
+		/* the press tint */
+		--tp-tint: var(--l1);
+		/* how far a hold presses in by the time its menu opens: compact controls
+	   (with the .97 dip of `.tp-btn` on top), then rows, cards and turns */
+		--tp-hold: 0.96;
+		--tp-hold-wide: 0.97;
+
+		.tp-press {
+			background-image: linear-gradient(transparent, transparent);
+			transition:
+				background-image 0.3s var(--out),
+				transform 0.3s var(--out);
+			&:active {
+				background-image: linear-gradient(var(--tp-tint), var(--tp-tint));
+				transition:
+					background-image 0s,
+					transform 0.1s var(--out);
+			}
+			&.tp-btn:active {
+				transform: scale(0.97);
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.tn-phone .tp-press.tp-btn:active {
+		transform: none;
+	}
+}
+
+/* The keyboard and panel are sibling hosts on a tablet and card children on
+   the phone. Both use the same keyboard clearance. */
+@scope (:root.tn-touch) {
+	:scope:is(html) {
+		--ek-bar: 48px;
+		&.ek-two {
+			--ek-bar: 96px;
+		}
+		#panel.ph-keys {
+			bottom: var(--ek-bar);
+		}
+	}
+}
+
+/* ---------- the kit's desktop components on a touch screen (html.tn-touch:
+   phone and tablet): rows a finger takes at iOS sizes, no keycaps, no
+   scrollbars. One layer here rather than per surface. Android on a large
+   screen (html.tn-desk, view/phone.rs) keeps the desktop's sizes. */
+@scope (:root.tn-touch:not(.tn-desk)) {
+	:scope:is(html) {
+		/* shortcuts mean nothing without a keyboard */
+		.kbd,
+		.kbds {
+			display: none;
+		}
+		* {
+			scrollbar-width: none;
+		}
+		/* buttons: flat 32pt chips, 8px corners */
+		.btn {
+			min-height: 32px;
+			padding-inline: 14px;
+			border-radius: var(--ctl-r-touch);
+			font-size: 14px;
+		}
+		/* menus and popovers: iOS context menu rows. They keep the interface
+	   zoom (--tn-zoom) like the panes around them; only the phone shell,
+	   which draws at 1, resets it (below). */
+		body > .pop {
+			.mi {
+				min-height: 44px;
+				gap: 12px;
+				padding-inline: 16px;
+				font-size: var(--tp-text);
+				line-height: var(--tp-text-lh);
+				letter-spacing: -0.02em;
+				.ico {
+					width: 20px;
+					height: 20px;
+				}
+			}
+			.mi-detail {
+				font-size: 13px;
+				line-height: 18px;
+			}
+			.mi-sec {
+				min-height: 28px;
+				font-size: 13px;
+			}
+		}
+		/* the palette: list rows */
+		.cmdk {
+			/* the row's icon slot: a 20pt glyph, or a tab's 28pt Deck icon */
+			.ck-ic {
+				width: 28px;
+				height: 28px;
+				&.deck .tn-dk {
+					--dk: 28px;
+				}
+			}
+			.ck-item {
+				min-height: 44px;
+				gap: 12px;
+				.ico {
+					width: 20px;
+					height: 20px;
+				}
+			}
+			.ck-label {
+				font-size: var(--tp-text);
+				line-height: var(--tp-text-lh);
+				letter-spacing: -0.02em;
+			}
+			.ck-group {
+				font-size: 13px;
+			}
+			.ck-foot {
+				display: none;
+			}
+			.icon-btn {
+				width: 44px;
+				height: 44px;
+			}
+		}
+		/* switches a thumb flips: the whole iOS 51×31 switch, track, knob and
+	   travel together (a taller track alone stretched it out of shape) */
+		.pf-sw {
+			width: 51px;
+			height: 31px;
+			.knob {
+				width: 27px;
+				height: 27px;
+			}
+			&.on .knob {
+				transform: translateX(20px);
+			}
+			&.on:active .knob {
+				transform: translateX(20px) scaleX(1.15);
+			}
+			&:active .knob {
+				transform: scaleX(1.15);
+			}
+		}
+	}
+}
+/* Key row editor: always show the list's actions, including on a tablet
+   with no pointer to reveal them. */
+@scope (:root.tn-touch) {
+	.pf-item.pf-row-key {
+		height: 48px;
+		gap: 0;
+		font-size: 15px;
+		> span {
+			flex: 1;
+			min-width: 0;
+		}
+		.icon-btn {
+			width: 44px;
+			height: 44px;
+			opacity: 1;
+			.ico {
+				width: 18px;
+				height: 18px;
+			}
+		}
+	}
+}
+/* the iPad's tab bar (no phone shell; html.tn-desk keeps the desktop's):
+   44pt hit areas, drawn a little smaller */
+@scope (:root.tn-touch:not(.tn-phone, .tn-desk)) {
+	:scope:is(html) {
+		/* The query takes the whole height of its row, not just the text.
+	   Snug pickers draw at 92%, so a 48px row gives a 44pt target. */
+		.sf-picker:not(.sq-bar) {
+			:is(.pk-head, .pk-colhead) > .pk-search {
+				height: 100%;
+			}
+			&.snug:not(.no-query) {
+				.pk-head,
+				&.sq-list .pk-colhead,
+				&.sq-list.sc-rail .pk-hacts {
+					height: 48px;
+				}
+				&.sq-list.sc-rail .pk-scopes {
+					padding-top: 54px;
+				}
+			}
+		}
+		#tabbar .tb-in {
+			height: auto;
+			min-height: 48px;
+		}
+		#tabbar :is(.tb-row, .tb-tools .icon-btn) {
+			width: 44px;
+			height: 44px;
+			.ico {
+				width: 18px;
+				height: 18px;
+			}
+		}
+		/* rail's column draws them as labeled rows: as wide as the column, 44pt tall */
+		&.lay-rail.tabs-h #tabbar .tb-row {
+			width: auto;
+			height: auto;
+			min-height: 44px;
+		}
+		/* tabs: 36pt chips in the 48pt bar (a finger takes the bar's height),
+	   a 28pt close */
+		#tabbar :is(.tt.kit-tab, .tn-session-tab) {
+			height: 36px;
+			min-height: 36px;
+		}
+		/* the close: 36pt drawn, a 44pt hit box */
+		#tabbar .tt .tn-tx {
+			position: relative;
+			width: 36px;
+			height: 36px;
+			margin-right: -10px;
+			&::before {
+				content: '';
+				position: absolute;
+				inset: -4px;
+			}
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+	}
+}
+/* the phone's floor: no text under 11 */
+@scope (:root.tn-phone) {
+	:scope:is(html) body > .pop {
+		zoom: 1;
+	}
+	:scope:is(html) :is(.sf-mt-lbl, .sf-mt-total, .pk-mark, .sf-text.sf-act) {
+		font-size: 11px;
+	}
+	/* settings rows on the phone: iOS subtitle rows (a regular 17/22 title,
+	   a 13/18 subtitle under it) */
+	:scope:is(html) .pf.sheet.stack .pf-nav .nav-row {
+		.lbl {
+			font-size: var(--tp-text);
+			line-height: var(--tp-text-lh);
+			font-weight: 400;
+			letter-spacing: -0.02em;
+		}
+		.pf-sub {
+			font-size: var(--tp-meta);
+			line-height: var(--tp-meta-lh);
+		}
+	}
+}
+/* names, paths and values in chrome are sans (code and terminal output
+   keep mono) */
+@scope (:root.tn-touch:not(.tn-desk)) {
+	:scope:is(html) :is(.pf-val, .pf-crumb, .pf-in, .nm, .tn-ct-last, .dlg-in, .toast > span).mono {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar">
+			<div class="workspace">
+				<div class="logo">A</div>
+				<div class="two-line">
+					<div class="ws-name">Acme Inc</div>
+					<div class="ws-plan">Pro plan</div>
+				</div>
+			</div>
+
+			<nav class="nav">
+				<div class="nav-item selected">Overview</div>
+				<div class="nav-item">Deployments</div>
+				<div class="nav-item">Analytics</div>
+				<div class="nav-item">Logs</div>
+				<div class="nav-item">Storage</div>
+				<div class="nav-item">Settings</div>
+			</nav>
+
+			<div class="projects">
+				<div class="projects-label">Projects</div>
+				<div class="project"><span class="dot blue"></span>web</div>
+				<div class="project"><span class="dot purple"></span>api</div>
+				<div class="project"><span class="dot amber"></span>docs</div>
+			</div>
+
+			<div class="account">
+				<div class="avatar">MK</div>
+				<div class="two-line">
+					<div class="acct-name">Mira Kowalski</div>
+					<div class="acct-mail">mira@acme.dev</div>
+				</div>
+			</div>
+		</aside>
+
+		<main class="main">
+			<header class="header">
+				<div>
+					<h1 class="title">Overview</h1>
+					<p class="subtitle">Production traffic for the last 7 days</p>
+				</div>
+				<div class="actions">
+					<div class="search">Search projects…</div>
+					<div class="button">New Project</div>
+				</div>
+			</header>
+
+			<section class="stats">
+				<div class="card stat">
+					<div class="stat-label">Requests</div>
+					<div class="stat-value">1.28M</div>
+					<span class="pill good">+12.4%</span>
+				</div>
+				<div class="card stat">
+					<div class="stat-label">Error rate</div>
+					<div class="stat-value">0.42%</div>
+					<span class="pill good">-0.08%</span>
+				</div>
+				<div class="card stat">
+					<div class="stat-label">P95 latency</div>
+					<div class="stat-value">184 ms</div>
+					<span class="pill bad">+6 ms</span>
+				</div>
+				<div class="card stat">
+					<div class="stat-label">Bandwidth</div>
+					<div class="stat-value">3.6 TB</div>
+					<span class="pill good">+4.1%</span>
+				</div>
+			</section>
+
+			<section class="bottom">
+				<div class="card deployments">
+					<div class="card-header">
+						<div class="card-title">Recent deployments</div>
+						<div class="view-all">View all</div>
+					</div>
+					<div class="row head">
+						<div class="c-project">Project</div>
+						<div class="c-status">Status</div>
+						<div class="c-branch">Branch</div>
+						<div class="c-age">Age</div>
+					</div>
+					<div class="row">
+						<div class="c-project"><div class="p-name">web</div><div class="p-msg">Bump edge runtime to 4.2</div></div>
+						<div class="c-status"><span class="dot green"></span>Ready</div>
+						<div class="c-branch">main</div>
+						<div class="c-age">2m ago</div>
+					</div>
+					<div class="row">
+						<div class="c-project"><div class="p-name">api</div><div class="p-msg">Add per-key rate limits</div></div>
+						<div class="c-status"><span class="dot amber"></span>Building</div>
+						<div class="c-branch">feat/rate-limits</div>
+						<div class="c-age">9m ago</div>
+					</div>
+					<div class="row">
+						<div class="c-project"><div class="p-name">docs</div><div class="p-msg">Document webhooks v2</div></div>
+						<div class="c-status"><span class="dot green"></span>Ready</div>
+						<div class="c-branch">main</div>
+						<div class="c-age">1h ago</div>
+					</div>
+					<div class="row">
+						<div class="c-project"><div class="p-name">web</div><div class="p-msg">Fix hydration mismatch on /pricing</div></div>
+						<div class="c-status"><span class="dot red"></span>Error</div>
+						<div class="c-branch">fix/hydration</div>
+						<div class="c-age">3h ago</div>
+					</div>
+					<div class="row">
+						<div class="c-project"><div class="p-name">api</div><div class="p-msg">Cache JWKS for 10 minutes</div></div>
+						<div class="c-status"><span class="dot green"></span>Ready</div>
+						<div class="c-branch">main</div>
+						<div class="c-age">5h ago</div>
+					</div>
+				</div>
+
+				<div class="card usage">
+					<div class="usage-header">
+						<div class="card-title">Usage</div>
+						<div class="usage-range">Dec 1 – Dec 18</div>
+					</div>
+					<div class="meters">
+						<div class="meter">
+							<div class="meter-line"><span>Edge requests</span><span class="meter-amount">1.28M / 2M</span></div>
+							<div class="track"><div class="fill blue" style="width: 64%"></div></div>
+						</div>
+						<div class="meter">
+							<div class="meter-line"><span>Function duration</span><span class="meter-amount">412 / 1,000 GB-h</span></div>
+							<div class="track"><div class="fill purple" style="width: 41%"></div></div>
+						</div>
+						<div class="meter">
+							<div class="meter-line"><span>Image optimizations</span><span class="meter-amount">4,710 / 5,000</span></div>
+							<div class="track"><div class="fill red" style="width: 94%"></div></div>
+						</div>
+					</div>
+					<div class="divider"></div>
+					<div class="spend">
+						<div class="spend-title">Spend management</div>
+						<div class="switch"><div class="knob"></div></div>
+					</div>
+					<div class="spend-note">Alerts at 80% of limits</div>
+				</div>
+			</section>
+		</main>
+	</div>
+</body>
+</html>

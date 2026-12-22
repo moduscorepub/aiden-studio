@@ -1,0 +1,291 @@
+//! Companion's conversation as omp keeps it, read back for the window to show:
+//! omp's `get_messages` messages grouped into [`Exchange`]s, each a request
+//! ([`prompt::parse`]) and what she did and said back.
+
+use jiff::Timestamp;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::{event::ToolState, prompt};
+
+/// One exchange of Companion's conversation as omp keeps it: a request and what
+/// she did and said back.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Exchange {
+	/// What was asked, split back into what the host wrapped around it.
+	pub asked: prompt::Request,
+	/// Her tool calls, in order.
+	pub steps: Vec<Step>,
+	/// Her visible reply: the assistant messages' text, each trimmed, a blank
+	/// line apart (as the turn showed it).
+	pub reply: String,
+	/// The last assistant message's error, if it failed.
+	pub error: Option<String>,
+	/// When it was asked.
+	pub at:    Option<Timestamp>,
+}
+
+/// A tool call of an exchange.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Step {
+	/// The call's id.
+	pub id:    String,
+	/// omp's intent for it, else the tool's label.
+	pub label: String,
+	/// [`ToolState::Done`], or [`ToolState::Failed`] when its result is an
+	/// error; [`ToolState::Running`] when no result followed (an interrupted
+	/// turn).
+	pub state: ToolState,
+}
+
+/// The exchanges in omp's `get_messages` `messages`, oldest first; `label`
+/// names a tool for a call without an intent.
+///
+/// Each user message starts an exchange; assistant messages and tool
+/// results before the first are ignored, and other roles (shell runs,
+/// summaries, custom entries) are skipped.
+pub fn exchanges(messages: &[Value], label: impl Fn(&str) -> String) -> Vec<Exchange> {
+	let mut exchanges = Vec::new();
+	// The current exchange's assistant texts, joined into its reply when it
+	// ends.
+	let mut texts: Vec<String> = Vec::new();
+	for message in messages {
+		match message.get("role").and_then(Value::as_str) {
+			Some("user") => {
+				finish(&mut exchanges, &mut texts);
+				let text = match message.get("content") {
+					Some(Value::String(text)) => text.clone(),
+					_ => visible_text(message),
+				};
+				let at = message
+					.get("timestamp")
+					.and_then(Value::as_i64)
+					.and_then(|ms| Timestamp::from_millisecond(ms).ok());
+				exchanges.push(Exchange {
+					asked: prompt::parse(&text),
+					steps: Vec::new(),
+					reply: String::new(),
+					error: None,
+					at,
+				});
+			},
+			Some("assistant") => {
+				let Some(exchange) = exchanges.last_mut() else {
+					continue;
+				};
+				texts.push(visible_text(message));
+				let calls = message
+					.get("content")
+					.and_then(Value::as_array)
+					.into_iter()
+					.flatten()
+					.filter(|block| block.get("type").and_then(Value::as_str) == Some("toolCall"));
+				for call in calls {
+					let label = call
+						.get("intent")
+						.and_then(Value::as_str)
+						.filter(|intent| !intent.trim().is_empty())
+						.map_or_else(|| label(&str_of(call, "name")), str::to_owned);
+					exchange.steps.push(Step {
+						id: str_of(call, "id"),
+						label,
+						state: ToolState::Running,
+					});
+				}
+				exchange.error = (message.get("stopReason").and_then(Value::as_str) == Some("error"))
+					.then(|| str_of(message, "errorMessage"));
+			},
+			Some("toolResult") => {
+				let Some(exchange) = exchanges.last_mut() else {
+					continue;
+				};
+				let id = message
+					.get("toolCallId")
+					.and_then(Value::as_str)
+					.unwrap_or_default();
+				if let Some(step) = exchange.steps.iter_mut().find(|step| step.id == id) {
+					let failed = message
+						.get("isError")
+						.and_then(Value::as_bool)
+						.unwrap_or(false);
+					step.state = if failed {
+						ToolState::Failed
+					} else {
+						ToolState::Done
+					};
+				}
+			},
+			_ => {},
+		}
+	}
+	finish(&mut exchanges, &mut texts);
+	exchanges
+}
+
+/// Gives the last exchange its reply from `texts`, emptying them.
+fn finish(exchanges: &mut [Exchange], texts: &mut Vec<String>) {
+	if let Some(exchange) = exchanges.last_mut() {
+		exchange.reply = reply(texts.iter().map(String::as_str));
+	}
+	texts.clear();
+}
+
+/// A reply from its assistant messages' `texts`: each trimmed, the empty
+/// ones dropped, a blank line apart (a turn's, and a history exchange's).
+pub(crate) fn reply<'a>(texts: impl IntoIterator<Item = &'a str>) -> String {
+	texts
+		.into_iter()
+		.map(str::trim)
+		.filter(|text| !text.is_empty())
+		.collect::<Vec<_>>()
+		.join("\n\n")
+}
+
+/// A message's visible text: its text blocks, joined.
+pub(crate) fn visible_text(message: &Value) -> String {
+	message
+		.get("content")
+		.and_then(Value::as_array)
+		.map_or_default(|blocks| {
+			blocks
+				.iter()
+				.filter(|b| b.get("type").and_then(Value::as_str) == Some("text"))
+				.filter_map(|b| b.get("text").and_then(Value::as_str))
+				.collect::<Vec<_>>()
+				.join("")
+		})
+}
+
+/// String field `key` of `value` (empty when missing).
+pub(crate) fn str_of(value: &Value, key: &str) -> String {
+	value
+		.get(key)
+		.and_then(Value::as_str)
+		.unwrap_or_default()
+		.to_owned()
+}
+
+#[cfg(test)]
+mod tests {
+	use serde_json::json;
+
+	use super::*;
+	use crate::{
+		heartbeat,
+		prompt::{Asked, Mention, MentionKind, Request},
+		schedule::TaskId,
+	};
+
+	fn label(name: &str) -> String {
+		format!("label of {name}")
+	}
+
+	#[test]
+	fn messages_group_into_exchanges_with_steps_replies_and_errors() {
+		let question = prompt::request(
+			"Focused: block 3",
+			"why did #1 fail?\n\n<attachment id=\"#1\" kind=\"image\"/>",
+		);
+		let asked = |text: &str| json!({"role": "user", "content": [{"type": "text", "text": text}]});
+		let said = |text: &str| {
+			json!({"role": "assistant", "content": [{"type": "text", "text": text}],
+				"stopReason": "stop"})
+		};
+		let result = |id: &str, error: bool| {
+			json!({"role": "toolResult", "toolCallId": id, "toolName": "x", "content": [],
+				"isError": error})
+		};
+		let messages = [
+			// Before the first question: ignored.
+			said("stray"),
+			json!({"role": "user", "content": [
+				{"type": "text", "text": question},
+				{"type": "image", "data": "iVBO", "mimeType": "image/png"},
+			], "timestamp": 1_791_260_640_378_i64, "attribution": "user"}),
+			json!({"role": "assistant", "content": [
+				{"type": "thinking", "thinking": "Let me look."},
+				{"type": "text", "text": "Checking. "},
+				{"type": "toolCall", "id": "call_1", "name": "read_block",
+					"intent": "Read focused pane", "arguments": {}},
+				{"type": "toolCall", "id": "call_2", "name": "inspect", "intent": "  ",
+					"arguments": {}},
+			], "stopReason": "toolUse"}),
+			result("call_1", false),
+			result("call_2", true),
+			json!({"role": "bashExecution", "command": "ls"}),
+			said("The build ran out of disk."),
+			// A turn that failed, its call never answered.
+			json!({"role": "user", "content": "and now?", "timestamp": 1_791_260_700_000_i64}),
+			json!({"role": "assistant", "content": [
+				{"type": "toolCall", "id": "call_3", "name": "read_block", "arguments": {}},
+			], "stopReason": "toolUse"}),
+			json!({"role": "assistant", "content": [], "stopReason": "error",
+				"errorMessage": "overloaded"}),
+			asked(&prompt::task(TaskId(0), "Heartbeat", "check", "")),
+			said(heartbeat::ACK),
+			json!({"role": "custom", "customType": "note"}),
+			asked(prompt::FLUSH),
+			said(heartbeat::NO_REPLY),
+		];
+		let exchanges = exchanges(&messages, label);
+		let step =
+			|id: &str, label: &str, state| Step { id: id.to_owned(), label: label.to_owned(), state };
+		assert_eq!(exchanges, [
+			Exchange {
+				asked: Request {
+					kind:        Asked::User,
+					context:     String::from("Focused: block 3"),
+					text:        String::from("why did #1 fail?"),
+					attachments: vec![Mention {
+						n:    1,
+						kind: MentionKind::Image,
+						body: String::new(),
+					}],
+				},
+				steps: vec![
+					step("call_1", "Read focused pane", ToolState::Done),
+					step("call_2", "label of inspect", ToolState::Failed),
+				],
+				reply: String::from("Checking.\n\nThe build ran out of disk."),
+				error: None,
+				at:    Some(Timestamp::from_millisecond(1_791_260_640_378).unwrap()),
+			},
+			Exchange {
+				asked: Request {
+					kind:        Asked::User,
+					context:     String::new(),
+					text:        String::from("and now?"),
+					attachments: Vec::new(),
+				},
+				steps: vec![step("call_3", "label of read_block", ToolState::Running)],
+				reply: String::new(),
+				error: Some(String::from("overloaded")),
+				at:    Some(Timestamp::from_millisecond(1_791_260_700_000).unwrap()),
+			},
+			Exchange {
+				asked: Request {
+					kind:        Asked::Task { id: TaskId(0), title: String::from("Heartbeat") },
+					context:     String::new(),
+					text:        String::from("check"),
+					attachments: Vec::new(),
+				},
+				steps: Vec::new(),
+				reply: String::from(heartbeat::ACK),
+				error: None,
+				at:    None,
+			},
+			Exchange {
+				asked: Request {
+					kind:        Asked::Flush,
+					context:     String::new(),
+					text:        String::from(prompt::FLUSH),
+					attachments: Vec::new(),
+				},
+				steps: Vec::new(),
+				reply: String::from(heartbeat::NO_REPLY),
+				error: None,
+				at:    None,
+			},
+		]);
+	}
+}

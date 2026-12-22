@@ -1,0 +1,9 @@
+## [32mmain[m
+[31mUU[m README.md
+[32mM[m[31mM[m docs/notes.md
+[32mD[m  gone.txt
+[32mR[m  old.txt -> renamed.txt
+[32mA[m  src/lib.rs
+ [31mM[m src/main.rs
+[31m??[m build/
+[31m??[m scratch.log

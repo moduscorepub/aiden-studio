@@ -1,0 +1,168 @@
+# A line that starts with `?` asks omp instead of running (`aiden ask`, see
+# app/aiden/src/ask.rs). Sourced by kitty-integration when the pane names
+# Aiden's executable (AIDEN_EXE).
+#
+# Enter on such a line keeps it on screen as typed, in PREDISPLAY, and hands
+# zsh an empty line: nothing parses, globs or runs, and it goes to history as
+# typed. The next precmd (_ksi_precmd) then asks omp as the command the line
+# stands for, between the marks of a command's start and end, so the
+# exchange is that command's output and the prompt after it comes as after
+# any command. A command the user takes from the answer comes back on fd 3
+# and becomes the next prompt's line (`print -z`). The line keeps the status
+# the last command left, as an empty one would; omp hears that command and
+# its status.
+#
+# A `?` line reads as a question, not as shell code, both while it is typed
+# and once it is kept: the `?` bold in the palette's magenta, the question in
+# italics (zsh 5.9 has no italic and shows it upright), and no syntax
+# highlighter's colors. A zle-line-pre-redraw hook puts that look in place of
+# region_highlight before each redraw, keeping only what styles the
+# autosuggestion after the line; Enter gives the kept copy, in PREDISPLAY, the
+# same look, and a zle-line-finish hook puts it back after a highlighter that
+# clears region_highlight as the line ends (fast-syntax-highlighting does).
+#
+# Enter and the hooks are taken over at the first prompt, once the user's
+# startup files have bound them (zsh-autosuggestions, zsh-syntax-highlighting,
+# fast-syntax-highlighting), so that ours come after theirs: every other line
+# goes to the accept-line it had and keeps the highlighting it had.
+#
+# What ran there before is called as its function, or by the built-in's dot
+# name, never through a widget of ours: a highlighter loaded later (zinit's
+# `wait`) wraps every widget it finds, and a copy of a built-in it calls by
+# that copy's dot name, which zsh has not got (`No such widget`).
+
+[[ -o interactive && -n ${AIDEN_EXE-} ]] || 'builtin' 'return' 0
+
+# Aliases are off until the end of this file, so that none of the user's
+# rewrites it as zsh reads it, and then as they were.
+'builtin' 'typeset' -g _aiden_ask_aliases=${options[aliases]}
+'builtin' 'setopt' no_aliases
+
+# The last command that ran, which a question may be about.
+'builtin' 'typeset' -g _aiden_ask_last=''
+
+# The look of a `?` line: the marker, and the question after it. Palette
+# colors, so that the theme applies; `italic` comes last, as zsh 5.9 stops
+# reading a style at a word it does not know.
+'builtin' 'typeset' -g _aiden_ask_mark='fg=magenta,bold' _aiden_ask_text='fg=default,italic'
+
+# The region_highlight entries, in reply, that style the `?` line $1 shown
+# from offset $2 on; $3 is `P` when the offsets count PREDISPLAY.
+_aiden_ask_regions() {
+	'builtin' 'integer' at=$(( $2 + ${#${1%%\?*}} ))
+	reply=("$3$at $(( at + 1 )) $_aiden_ask_mark" "$3$(( at + 1 )) $(( $2 + $#1 )) $_aiden_ask_text")
+}
+
+# Before each redraw: a `?` line drops every highlighter's colors for ours,
+# but what styles the autosuggestion after it (zsh-autosuggestions) and the
+# kept lines before it (PREDISPLAY).
+_aiden_ask_redraw() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	[[ -z $PREBUFFER && $BUFFER == [[:space:]]#'?'* ]] || 'builtin' 'return' 0
+	'builtin' 'local' -a reply kept
+	'builtin' 'local' entry
+	for entry in $region_highlight; do
+		[[ $entry == P* || ( $entry == <->' '* && ${entry%% *} -ge $#BUFFER ) ]] && kept+=("$entry")
+	done
+	_aiden_ask_regions "$BUFFER" 0
+	region_highlight=("${kept[@]}" "${reply[@]}")
+	'builtin' 'return' 0
+}
+
+# As the line ends: the kept `?` line gets its look back.
+_aiden_ask_finish() {
+	(( ${+_aiden_ask_shown} )) || 'builtin' 'return' 0
+	region_highlight=("${_aiden_ask_shown[@]}")
+	'builtin' 'unset' _aiden_ask_shown
+	'builtin' 'return' 0
+}
+
+# Enter: a `?` line is held for the next precmd; any other goes on.
+_aiden_ask_accept() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	# A continuation line (a heredoc's, a quote's) is part of a command.
+	if [[ -n $PREBUFFER || $BUFFER != [[:space:]]#'?'* ]]; then
+		_aiden_ask_orig "$@"
+		'builtin' 'return'
+	fi
+	'builtin' 'typeset' -g _aiden_ask_line=$BUFFER
+	'builtin' 'print' -rs -- "$BUFFER"
+	'builtin' 'local' -a reply
+	_aiden_ask_regions "$BUFFER" $#PREDISPLAY P
+	'builtin' 'typeset' -ga _aiden_ask_shown
+	_aiden_ask_shown=("${reply[@]}")
+	PREDISPLAY+=$BUFFER
+	BUFFER=''
+	POSTDISPLAY=''
+	region_highlight=("${reply[@]}")
+	'builtin' 'zle' .accept-line
+}
+
+# Asks omp the held line as the command it stands for; $1 is the status the
+# last command left. Returns aiden ask's status, the command's.
+_aiden_ask() {
+	'builtin' 'local' line=$_aiden_ask_line cmd
+	'builtin' 'unset' _aiden_ask_line
+	_ksi_preexec "$line"
+	'builtin' 'local' -a args
+	args=(ask --shell zsh --status "$1" --out /dev/fd/3)
+	[[ -z $_aiden_ask_last ]] || args+=(--last "$_aiden_ask_last")
+	cmd=$(command "$AIDEN_EXE" "${args[@]}" -- "${line#*\?}" 3>&1 1>/dev/tty 2>&1)
+	'builtin' 'local' -i ret=$?
+	[[ -z $cmd ]] || 'builtin' 'print' -rz -- "$cmd"
+	'builtin' 'return' ret
+}
+
+_aiden_ask_preexec() {
+	'builtin' 'typeset' -g _aiden_ask_last=$1
+}
+
+# Runs function $2 after the ZLE hook $1 (`line-finish`), after whatever runs
+# there now. Through add-zle-hook-widget where its dispatcher runs the hook,
+# or none does; around the widget a plugin put there in its place
+# (fast-syntax-highlighting wraps zle-line-finish), as add-zle-hook-widget
+# would keep that widget as a hook of its own, which calls the dispatcher
+# again, until FUNCNEST.
+_aiden_ask_hook() {
+	case ${widgets[zle-$1]-} in
+		''|user:azhw:zle-$1)
+			'builtin' 'zle' -N $2
+			add-zle-hook-widget $1 $2 2>/dev/null;;
+		*)
+			'builtin' 'eval' "_aiden_ask_wrap_$1() { ${(q)${widgets[zle-$1]#user:}} \"\$@\"; $2 }"
+			'builtin' 'zle' -N zle-$1 _aiden_ask_wrap_$1;;
+	esac
+}
+
+# Takes over Enter and the hooks at the first prompt, once the startup files
+# have bound them.
+_aiden_ask_install() {
+	'builtin' 'emulate' -L zsh -o no_aliases
+	precmd_functions=(${precmd_functions:#_aiden_ask_install})
+	'builtin' 'unfunction' _aiden_ask_install
+	if [[ ${widgets[accept-line]-} == user:* ]]; then
+		functions[_aiden_ask_orig]="${(q)${widgets[accept-line]#user:}} \"\$@\""
+	else
+		_aiden_ask_orig() { 'builtin' 'zle' .accept-line -- "$@" }
+	fi
+	'builtin' 'zle' -N accept-line _aiden_ask_accept
+	'builtin' 'autoload' -Uz add-zle-hook-widget
+	_aiden_ask_hook line-pre-redraw _aiden_ask_redraw
+	_aiden_ask_hook line-finish _aiden_ask_finish
+	# zsh-autosuggestions redraws at the end of every widget, before the hook
+	# runs: there a highlighter that runs in the widget (fast-syntax-highlighting)
+	# would show its colors for a moment, so a `?` line gets its look there too.
+	if [[ ${functions[_zsh_autosuggest_highlight_apply]-autoload -X} != *'autoload -X'* ]]; then
+		functions[_aiden_ask_suggestion]=$functions[_zsh_autosuggest_highlight_apply]
+		_zsh_autosuggest_highlight_apply() {
+			_aiden_ask_suggestion "$@"
+			_aiden_ask_redraw
+		}
+	fi
+}
+
+'builtin' 'typeset' -ga precmd_functions preexec_functions
+precmd_functions=(${precmd_functions:#_aiden_ask_install} _aiden_ask_install)
+preexec_functions=(${preexec_functions:#_aiden_ask_preexec} _aiden_ask_preexec)
+options[aliases]=$_aiden_ask_aliases
+'builtin' 'unset' _aiden_ask_aliases

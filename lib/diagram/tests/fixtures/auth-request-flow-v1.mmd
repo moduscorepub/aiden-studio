@@ -1,0 +1,28 @@
+flowchart LR
+  client(["Client"])
+  subgraph server["src/server.ts"]
+    json["express.json()"]
+    router["routes/index.ts"]
+  end
+  subgraph auth["src/auth"]
+    login["login.controller.ts"]
+    pw["password.ts"]
+    session["session.ts"]
+    tokens["tokens.ts"]
+    guard["requireSession"]
+  end
+  redis[("Redis · sess:*")]
+  pg[("Postgres")]
+  handlers["route handlers"]
+  client --> json
+  json --> router
+  router -->|"POST /login"| login
+  login --> pw
+  login --> pg
+  login --> session
+  session --> redis
+  router -->|"POST /token/refresh"| tokens
+  tokens --> pg
+  router -->|"/api/*"| guard
+  guard --> redis
+  guard --> handlers

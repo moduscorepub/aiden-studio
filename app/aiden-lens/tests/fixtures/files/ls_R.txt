@@ -1,0 +1,12 @@
+.:
+Cargo.toml  big.bin  my notes.txt  photo.png    [0m[01;32mrun.sh[0m
+README.md   [01;34mdocs[0m     package.json  [01;36mreadme-link[0m  [01;34msrc[0m
+
+./docs:
+guide.md
+
+./src:
+main.rs  [01;34mnested[0m
+
+./src/nested:
+lib.rs

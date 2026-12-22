@@ -1,0 +1,343 @@
+[capture.disconnected]
+en = "The shared display was disconnected"
+fr = "L’écran partagé a été déconnecté"
+
+[capture.thread_start]
+en = "Cannot start a thread: {error}"
+fr = "Impossible de démarrer un thread : {error}"
+
+[linux.no_desktop]
+en = "No graphical session to share: nobody is signed in to a desktop on this host"
+fr = "Aucune session graphique à partager : personne n’a ouvert de session sur cet hôte"
+
+[mac.accessibility_permission]
+en = "This Mac does not allow Aiden to control it. Open System Settings › Privacy & Security › Accessibility and allow Aiden."
+fr = "Ce Mac n’autorise pas Aiden à le contrôler. Ouvrez Réglages Système › Confidentialité et sécurité › Accessibilité, puis autorisez Aiden."
+
+[mac.clipboard_refused]
+en = "The host's clipboard refused the text"
+fr = "Le presse-papiers de l’hôte a refusé le texte"
+
+[mac.did_not_start]
+en = "The screen capture did not start"
+fr = "La capture d’écran n’a pas démarré"
+
+[mac.disconnected]
+en = "The display is no longer connected"
+fr = "L’écran n’est plus connecté"
+
+[mac.display_name]
+en = "Display {number}"
+fr = "Écran {number}"
+
+[mac.display_stopped]
+en = "The display stopped (disconnected, asleep or locked)"
+fr = "L’affichage s’est interrompu (écran déconnecté, en veille ou verrouillé)"
+
+[mac.follow_pointer]
+en = "Cannot follow the pointer: {error}"
+fr = "Impossible de suivre le pointeur : {error}"
+
+[mac.no_display]
+en = "This Mac has no display to share"
+fr = "Ce Mac n’a aucun écran à partager"
+
+[mac.recording_permission]
+en = "This Mac does not allow Aiden to record its screen. Open System Settings › Privacy & Security › Screen & System Audio Recording, allow Aiden, then try again."
+fr = "Ce Mac n’autorise pas Aiden à enregistrer son écran. Ouvrez Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio système, autorisez Aiden, puis réessayez."
+
+[mac.sck_empty]
+en = "ScreenCaptureKit listed nothing"
+fr = "ScreenCaptureKit n’a répertorié aucun élément"
+
+[mac.sck_no_answer]
+en = "ScreenCaptureKit did not answer"
+fr = "ScreenCaptureKit n’a pas répondu"
+
+[mac.sharing_stopped]
+en = "Sharing was stopped on the host"
+fr = "Le partage a été arrêté sur l’hôte"
+
+[pipewire.bad_format]
+en = "The host's screen stream sent a format Aiden cannot read"
+fr = "Le flux d’écran de l’hôte utilise un format que Aiden ne peut pas lire"
+
+[pipewire.connect_stream]
+en = "Cannot connect to the screen's stream ({error})"
+fr = "Impossible de se connecter au flux d’écran ({error})"
+
+[pipewire.context]
+en = "Cannot create a PipeWire context"
+fr = "Impossible de créer un contexte PipeWire"
+
+[pipewire.create_stream]
+en = "Cannot create a PipeWire stream"
+fr = "Impossible de créer un flux PipeWire"
+
+[pipewire.ended]
+en = "The host's screen stream ended"
+fr = "Le flux d’écran de l’hôte s’est arrêté"
+
+[pipewire.missing]
+en = "Sharing a Wayland screen needs PipeWire, which this host lacks ({error})"
+fr = "Le partage d’écran sous Wayland nécessite PipeWire, qui est absent de cet hôte ({error})"
+
+[pipewire.no_format]
+en = "The host's screen stream has no pixel format Aiden can read"
+fr = "Aucun format de pixels du flux d’écran de l’hôte n’est lisible par Aiden"
+
+[pipewire.remote]
+en = "Cannot connect to the screen's PipeWire remote"
+fr = "Impossible de se connecter à l’instance PipeWire distante de l’écran"
+
+[pipewire.stream_failed]
+en = "The host's screen stream failed: {error}"
+fr = "Erreur dans le flux d’écran de l’hôte : {error}"
+
+[pipewire.stream_name]
+en = "Aiden screen sharing"
+fr = "Partage d’écran Aiden"
+
+[pipewire.thread]
+en = "Cannot start PipeWire's thread"
+fr = "Impossible de démarrer le thread de PipeWire"
+
+[pipewire.thread_loop]
+en = "Cannot create PipeWire's thread loop"
+fr = "Impossible de créer la boucle d’exécution du thread PipeWire"
+
+[pipewire.unknown_error]
+en = "unknown error"
+fr = "erreur inconnue"
+
+[portal.closed]
+en = "The connection to the desktop portal closed"
+fr = "La connexion au portail du bureau a été fermée"
+
+[portal.dbus_unreachable]
+en = "Cannot reach the desktop session's D-Bus: {error}"
+fr = "Impossible de joindre le bus D-Bus de la session de bureau : {error}"
+
+[portal.declined]
+en = "Screen sharing was declined on the host"
+fr = "Le partage d’écran a été refusé sur l’hôte"
+
+[portal.display_name]
+en = "Screen chosen on the host"
+fr = "Écran sélectionné sur l’hôte"
+
+[portal.ended]
+en = "Screen sharing ended on the host"
+fr = "Le partage d’écran a pris fin sur l’hôte"
+
+[portal.keyboard_denied]
+en = "The host did not allow controlling its keyboard"
+fr = "L’hôte n’a pas autorisé le contrôle de son clavier"
+
+[portal.no_clipboard]
+en = "This host's desktop portal does not share its clipboard"
+fr = "Le portail du bureau de cet hôte ne partage pas son presse-papiers"
+
+[portal.no_screen]
+en = "The desktop portal shared no screen"
+fr = "Le portail du bureau n’a partagé aucun écran"
+
+[portal.no_screencast]
+en = "This host's desktop portal cannot share its screen (no ScreenCast portal)"
+fr = "Le portail du bureau de cet hôte ne peut pas partager l’écran (portail ScreenCast absent)"
+
+[portal.no_session]
+en = "The desktop portal created no session"
+fr = "Le portail du bureau n’a créé aucune session"
+
+[portal.no_virtual_display]
+en = "This host's desktop shared a real screen instead of making a virtual display"
+fr = "Le bureau de cet hôte a partagé un écran réel au lieu de créer un écran virtuel"
+
+[portal.open_stream]
+en = "Cannot open the screen's PipeWire stream: {error}"
+fr = "Impossible d’ouvrir le flux PipeWire de l’écran : {error}"
+
+[portal.pointer_denied]
+en = "The host did not allow controlling its pointer"
+fr = "L’hôte n’a pas autorisé le contrôle de son pointeur"
+
+[portal.request_ended]
+en = "The desktop portal ended the screen sharing request ({method})"
+fr = "Le portail de bureau a mis fin à la demande de partage d’écran ({method})"
+
+[portal.request_failed]
+en = "{method} failed: {error}"
+fr = "Échec de {method} : {error}"
+
+[portal.send_input]
+en = "Cannot send input to the desktop portal: {error}"
+fr = "Impossible d’envoyer les entrées au portail de bureau : {error}"
+
+[portal.set_clipboard]
+en = "Cannot set the host's clipboard: {error}"
+fr = "Impossible de modifier le presse-papiers de l’hôte : {error}"
+
+[portal.timeout]
+en = "Nobody answered the screen sharing dialog on the host"
+fr = "Personne n’a répondu à la demande de partage d’écran sur l’hôte"
+
+[portal.view_only]
+en = "This host's desktop portal offers no remote input: the session is view only"
+fr = "Le portail de bureau de cet hôte ne permet pas le contrôle à distance : la session est en consultation seule"
+
+[portal.watch]
+en = "Cannot watch the desktop portal: {error}"
+fr = "Impossible de surveiller le portail de bureau : {error}"
+
+[protocol.malformed]
+en = "malformed screen message"
+fr = "message de partage d’écran mal formé"
+
+[protocol.newer]
+en = "screen message of a newer protocol"
+fr = "message de partage d’écran issu d’une version plus récente du protocole"
+
+[session.display_gone]
+en = "The shared display is gone"
+fr = "L’écran partagé n’est plus disponible"
+
+[session.no_display]
+en = "The host has no display to share"
+fr = "L’hôte n’a aucun écran à partager"
+
+[session.unsupported]
+en = "Screen sharing is not available on this host"
+fr = "Le partage d’écran n’est pas disponible sur cet hôte"
+
+[synthetic.display_name]
+en = "Synthetic Display"
+fr = "Écran synthétique"
+
+[virtual.display_name]
+en = "Virtual display"
+fr = "Écran virtuel"
+
+[windows.bad_format]
+en = "Windows hands this display's image in a format screen sharing cannot read"
+fr = "Windows fournit l’image de cet écran dans un format incompatible avec le partage d’écran"
+
+[windows.capture_failed]
+en = "Cannot capture the display: {error}"
+fr = "Impossible de capturer l’écran : {error}"
+
+[windows.clipboard_held]
+en = "Another app is holding the clipboard"
+fr = "Une autre application utilise le presse-papiers"
+
+[windows.clipboard_write]
+en = "Cannot write to the clipboard"
+fr = "Impossible d’écrire dans le presse-papiers"
+
+[windows.clipboard_write_error]
+en = "Cannot write to the clipboard: {error}"
+fr = "Impossible d’écrire dans le presse-papiers : {error}"
+
+[windows.input_blocked]
+en = "Windows blocked the input: a window running as administrator (or a UAC prompt, or the lock screen) has focus, and Aiden is not running as administrator"
+fr = "Windows a bloqué la saisie : une fenêtre exécutée en tant qu’administrateur (ou une invite UAC, ou l’écran de verrouillage) est active et Aiden n’est pas exécuté en tant qu’administrateur"
+
+[windows.input_partial]
+en = "Windows took {sent} of {total} input events (error {code})"
+fr = "Windows a accepté {sent} événements d’entrée sur {total} (erreur {code})"
+
+[windows.list_failed]
+en = "Cannot list the displays: {error}"
+fr = "Impossible de lister les écrans : {error}"
+
+[windows.no_d3d_device]
+en = "Direct3D created no device"
+fr = "Direct3D n’a créé aucun périphérique"
+
+[windows.no_display]
+en = "No display to share: nothing is attached to this desktop (a service, or a disconnected remote session)"
+fr = "Aucun écran à partager : aucun écran n’est associé à ce bureau (service ou session distante déconnectée)"
+
+[windows.start_failed]
+en = "Cannot start screen capture: {error}"
+fr = "Impossible de démarrer la capture d’écran : {error}"
+
+[windows.stopped_while_starting]
+en = "Screen capture stopped while starting"
+fr = "La capture d’écran s’est arrêtée au démarrage"
+
+[windows.too_many_apps]
+en = "Too many apps are capturing this display; close one and share again"
+fr = "Trop d’applications capturent cet écran. Fermez-en une, puis relancez le partage"
+
+[windows.unsupported_mode]
+en = "Windows cannot capture this display in its current mode or with this graphics driver: {error}"
+fr = "Windows ne peut pas capturer cet écran dans son mode actuel ou avec ce pilote graphique : {error}"
+
+[x11.clipboard_held]
+en = "Another program holds on to the clipboard"
+fr = "Un autre programme garde la main sur le presse-papiers"
+
+[x11.clipboard_unavailable]
+en = "The X server did not hand over the clipboard"
+fr = "Le serveur X n’a pas donné accès au presse-papiers"
+
+[x11.connection_failed]
+en = "Cannot reach the X server {target}: {error}"
+fr = "Impossible de joindre le serveur X {target} : {error}"
+
+[x11.connection_lost]
+en = "Lost the connection to the X server: {error}"
+fr = "Connexion au serveur X perdue : {error}"
+
+[x11.display_gone]
+en = "The display {id} is no longer connected"
+fr = "L’écran {id} n’est plus connecté"
+
+[x11.display_name]
+en = "screen"
+fr = "écran"
+
+[x11.eventfd_failed]
+en = "Cannot create an eventfd: {error}"
+fr = "Impossible de créer un eventfd : {error}"
+
+[x11.no_ids]
+en = "The X server has no more ids for this connection"
+fr = "Le serveur X n’a plus d’identifiants disponibles pour cette connexion"
+
+[x11.no_screen]
+en = "no such screen"
+fr = "écran introuvable"
+
+[x11.no_server]
+en = "No X server is reachable"
+fr = "Aucun serveur X n’est joignable"
+
+[x11.no_spare_key]
+en = "The keyboard mapping has no spare key to type this character"
+fr = "La configuration du clavier ne comporte aucune touche libre pour saisir ce caractère"
+
+[x11.no_xtest]
+en = "The X server does not accept injected input (no XTEST extension)"
+fr = "Le serveur X n’accepte pas les entrées injectées (extension XTEST absente)"
+
+[x11.pixel_depth]
+en = "depth {depth}, {bpp} bits per pixel"
+fr = "profondeur {depth}, {bpp} bits par pixel"
+
+[x11.pixels_unsupported]
+en = "The X screen's pixels cannot be shared: {detail}"
+fr = "Impossible de partager les pixels de l’écran X : {detail}"
+
+[x11.request_refused]
+en = "The X server refused a request: {error}"
+fr = "Le serveur X a refusé une requête : {error}"
+
+[x11.start_failed]
+en = "Cannot start capturing: {error}"
+fr = "Impossible de démarrer la capture : {error}"
+
+[x11.stopped]
+en = "Screen capture stopped"
+fr = "Capture d’écran arrêtée"

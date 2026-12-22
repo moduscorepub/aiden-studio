@@ -1,0 +1,871 @@
+[agents.all_agents]
+en = "All {count, plural, other {{count} agents}}…"
+fr = "Voir {count, plural, one {{count} agent} many {les {count} agents} other {les {count} agents}}…"
+
+[agents.all_agents_unspecified]
+en = "All agents…"
+fr = "Tous les agents…"
+
+[agents.already_killed]
+en = "Already killed"
+fr = "Déjà arrêté"
+
+[agents.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[agents.confirm_kill]
+en = "Kill {name}?"
+fr = "Arrêter {name} ?"
+
+[agents.customize_override]
+en = "Customize override…"
+fr = "Personnaliser le réglage prioritaire…"
+
+[agents.enabled]
+en = "Enabled"
+fr = "Activé"
+
+[agents.hide_details]
+en = "Hide details"
+fr = "Masquer les détails"
+
+[agents.its_turn_stops_now_its_transcript]
+en = "Its turn stops now. Its transcript stays with this session."
+fr = "Son tour s’arrête maintenant. Sa transcription reste dans cette session."
+
+[agents.jump_to]
+en = "Jump to"
+fr = "Aller à"
+
+[agents.kill]
+en = "Kill {name}"
+fr = "Arrêter {name}"
+
+[agents.kill_2]
+en = "Kill…"
+fr = "Arrêter…"
+
+[agents.main]
+en = "Main"
+fr = "Principal"
+
+[agents.model]
+en = "Model…"
+fr = "Modèle…"
+
+[agents.only_parked_or_killed_agents_can]
+en = "Only parked or killed agents can be revived"
+fr = "Seuls les agents en veille ou arrêtés peuvent être réactivés"
+
+[agents.open_agent]
+en = "Open {id}"
+fr = "Ouvrir {id}"
+
+[agents.open_chat]
+en = "Open chat"
+fr = "Ouvrir la conversation"
+
+[agents.progress]
+en = "{label} of {total}"
+fr = "{label} sur {total}"
+
+[agents.reload]
+en = "Reload"
+fr = "Recharger"
+
+[agents.revive]
+en = "Revive"
+fr = "Réactiver"
+
+[agents.show_details]
+en = "Show details"
+fr = "Afficher les détails"
+
+[agents.stop_running_agents]
+en = "Stop running agents"
+fr = "Arrêter les agents en cours d’exécution"
+
+[agents.stops_this_turn_and_the_agents]
+en = "Stops this turn and the agents it started"
+fr = "Arrête ce tour et les agents qu’il a lancés"
+
+[bar.thinking_effort]
+en = "Thinking effort"
+fr = "Effort de raisonnement"
+
+[clock.days]
+en = "{value}d"
+fr = "{value}j"
+
+[clock.duration_days]
+en = "{days}d{hours}h"
+fr = "{days}j{hours}h"
+
+[clock.duration_hours]
+en = "{hours}h{minutes}m"
+fr = "{hours}h{minutes}min"
+
+[clock.duration_minutes]
+en = "{minutes}m{seconds}s"
+fr = "{minutes}min{seconds}s"
+
+[clock.hours]
+en = "{value}h"
+fr = "{value}h"
+
+[clock.minutes]
+en = "{value}m"
+fr = "{value}min"
+
+[clock.seconds]
+en = "{value}s"
+fr = "{value} s"
+
+[clock.short_hours]
+en = "{hours}h {minutes}m"
+fr = "{hours}h {minutes}min"
+
+[clock.short_minutes]
+en = "{minutes}m {seconds}s"
+fr = "{minutes} min {seconds} s"
+
+[clock.tenths]
+en = "{seconds}s"
+fr = "{seconds}s"
+
+[dino.game_over_space_or_click_to]
+en = "Game over · Space, ↑ or click to try again"
+fr = "Partie terminée · Appuyez sur Espace ou ↑, ou cliquez pour réessayer"
+
+[dino.game_over_tap_to_try_again]
+en = "Game over · Tap to try again"
+fr = "Partie terminée · Touchez l’écran pour réessayer"
+
+[dino.jump_the_cacti_duck_under_the]
+en = "Jump the cacti. Duck under the pterodactyls."
+fr = "Sautez par-dessus les cactus. Baissez-vous pour passer sous les ptérodactyles."
+
+[dino.space_jump_hold_duck_click_to]
+en = "Space / ↑ jump · Hold ↓ duck · Click to start, jump or restart"
+fr = "Espace / ↑ pour sauter · Maintenez ↓ pour vous baisser · Cliquez pour démarrer, sauter ou recommencer"
+
+[dino.t_rex_runner]
+en = "T-rex runner"
+fr = "La course du T-rex"
+
+[dino.take_a_breather_press_space_or]
+en = "Take a breather. Press Space or ↑ to run."
+fr = "Faites une pause. Appuyez sur Espace ou ↑ pour courir."
+
+[dino.take_a_breather_tap_the_track]
+en = "Take a breather. Tap the track to run."
+fr = "Faites une pause. Touchez la piste pour courir."
+
+[dino.tap_to_jump_hold_to_duck]
+en = "Tap to jump · hold to duck"
+fr = "Touchez pour sauter · Maintenez l’appui pour vous baisser"
+
+[fleet.done]
+en = "done"
+fr = "terminé"
+
+[fleet.failed]
+en = "failed"
+fr = "échec"
+
+[fleet.queued]
+en = "queued"
+fr = "en attente"
+
+[fleet.running]
+en = "running"
+fr = "en cours"
+
+[fleet.stopped]
+en = "stopped"
+fr = "arrêté"
+
+[fold.fold_the_work]
+en = "Fold the work  ⏎"
+fr = "Replier le travail  ⏎"
+
+[fold.ran_programs]
+en = "Ran outside programs"
+fr = "A exécuté des programmes externes"
+
+[fold.read_files]
+en = "Read files"
+fr = "A lu des fichiers"
+
+[fold.more_files]
+en = "{count, plural, one {{count} more file} other {{count} more files}}"
+fr = "{count, plural, one {{count} fichier de plus} many {{count} fichiers de plus} other {{count} fichiers de plus}}"
+
+[fold.show_the_work]
+en = "Show the work  ⏎"
+fr = "Afficher le travail  ⏎"
+
+[fold.tool]
+en = "Tool"
+fr = "Outil"
+
+[fold.worked]
+en = "Worked"
+fr = "Travail terminé"
+
+[fold.worked_for]
+en = "Worked for {duration}"
+fr = "A travaillé pendant {duration}"
+
+[fold.working]
+en = "Working"
+fr = "Traitement en cours"
+
+[fold.wrote_files]
+en = "Wrote files"
+fr = "A écrit des fichiers"
+
+[hold.actions]
+en = "Actions"
+fr = "Actions"
+
+[hold.copy_code]
+en = "Copy code"
+fr = "Copier le code"
+
+[hold.copy_command]
+en = "Copy command"
+fr = "Copier la commande"
+
+[hold.copy_message]
+en = "Copy message"
+fr = "Copier le message"
+
+[hold.copy_output]
+en = "Copy output"
+fr = "Copier la sortie"
+
+[hold.copy_reply]
+en = "Copy reply"
+fr = "Copier la réponse"
+
+[hold.open_file]
+en = "Open file"
+fr = "Ouvrir le fichier"
+
+[hold.open_full_screen]
+en = "Open full screen"
+fr = "Ouvrir en plein écran"
+
+[hold.rewind]
+en = "Rewind…"
+fr = "Revenir en arrière…"
+
+[hold.select_text]
+en = "Select text…"
+fr = "Sélectionner du texte…"
+
+[hold.show_in_files]
+en = "Show in Files"
+fr = "Afficher dans Fichiers"
+
+[hold.turn_of]
+en = "Turn {turn} of {total}"
+fr = "Tour {turn} sur {total}"
+
+[hovercard.commit_files]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} many {{count} fichiers} other {{count} fichiers}}"
+
+[page.copied]
+en = "Copied"
+fr = "Copié"
+
+[page.copy]
+en = "Copy"
+fr = "Copier"
+
+[page.diff_gap]
+en = "⋯ {count, plural, one {{count} unchanged line} other {{count} unchanged lines}}"
+fr = "⋯ {count, plural, one {{count} ligne inchangée} other {{count} lignes inchangées}}"
+
+[page.done]
+en = "Done"
+fr = "Terminé"
+
+[page.expand]
+en = "Expand"
+fr = "Développer"
+
+[page.file_changed]
+en = "the file changed since"
+fr = "le fichier a changé depuis"
+
+[page.find]
+en = "Find"
+fr = "Rechercher"
+
+[page.find_counter]
+en = "{number} of {total}"
+fr = "{number} sur {total}"
+
+[page.find_first]
+en = "1 of {total}"
+fr = "1 sur {total}"
+
+[page.find_in_page]
+en = "Find in page"
+fr = "Rechercher dans la page"
+
+[page.lines]
+en = "{count, plural, one {{count} line} other {{count} lines}}"
+fr = "{count, plural, one {{count} ligne} other {{count} lignes}}"
+
+[page.next_match]
+en = "Next match"
+fr = "Occurrence suivante"
+
+[page.no_matches]
+en = "No matches"
+fr = "Aucune occurrence"
+
+[page.open_file]
+en = "Open file"
+fr = "Ouvrir le fichier"
+
+[page.output_lines]
+en = "output · {lines}"
+fr = "sortie · {lines}"
+
+[page.previous_match]
+en = "Previous match"
+fr = "Occurrence précédente"
+
+[page.reading]
+en = "Reading…"
+fr = "Lecture…"
+
+[page.run]
+en = "Run"
+fr = "Exécution"
+
+[page.unified_diff]
+en = " · unified diff"
+fr = " · diff unifié"
+
+[page.wrap]
+en = "Wrap ✓"
+fr = "Retour à la ligne ✓"
+
+[page.wrap_off]
+en = "Wrap"
+fr = "Retour à la ligne"
+
+[rewind.branches]
+en = "Branches"
+fr = "Branches"
+
+[rewind.earlier]
+en = "Earlier"
+fr = "Plus tôt"
+
+[rewind.every_step]
+en = "Every step"
+fr = "Chaque étape"
+
+[rewind.later]
+en = "Later"
+fr = "Plus tard"
+
+[rewind.prompts]
+en = "Prompts"
+fr = "Invites"
+
+[rewind.rewind_turn]
+en = "turn {number}"
+fr = "tour {number}"
+
+[rewind.step]
+en = "Step"
+fr = "Étape"
+
+[rewind.step_by]
+en = "Step by"
+fr = "Avancer par"
+
+[tape.axis]
+en = "Thread / job"
+fr = "Fil / tâche"
+
+[tape.back]
+en = "Back to Glance"
+fr = "Retour à l’aperçu"
+
+[tape.back_key]
+en = "Back to Glance  Esc"
+fr = "Retour à l’aperçu  Échap"
+
+[tape.cursor]
+en = "Time cursor · {time}"
+fr = "Curseur temporel · {time}"
+
+[tape.cursor_label]
+en = "Time cursor"
+fr = "Curseur temporel"
+
+[tape.door_agent]
+en = "Agent thread"
+fr = "Fil de l’agent"
+
+[tape.door_file]
+en = "File"
+fr = "Fichier"
+
+[tape.door_file_line]
+en = "File · line {line}"
+fr = "Fichier · ligne {line}"
+
+[tape.door_job]
+en = "Job output"
+fr = "Sortie de la tâche"
+
+[tape.door_url]
+en = "Link"
+fr = "Lien"
+
+[tape.elapsed]
+en = "{time} elapsed"
+fr = "{time} écoulé"
+
+[tape.failed_count]
+en = "{count} failed"
+fr = "{count} en échec"
+
+[tape.empty]
+en = "Nothing has run yet"
+fr = "Rien n’a encore été exécuté"
+
+[tape.follow]
+en = "Follow live"
+fr = "Suivre en direct"
+
+[tape.follow_key]
+en = "Follow live  End"
+fr = "Suivre en direct  Fin"
+
+[tape.following]
+en = "Following live edge"
+fr = "Suivi du direct en cours"
+
+[tape.key_glance]
+en = "glance"
+fr = "aperçu"
+
+[tape.key_lane]
+en = "lane"
+fr = "piste"
+
+
+[tape.key_open]
+en = "open"
+fr = "ouvrir"
+
+[tape.lane_label]
+en = "{name}, {status}"
+fr = "{name}, {status}"
+
+[tape.lanes]
+en = "{count, plural, one {{count} lane} other {{count} lanes}}"
+fr = "{count, plural, one {{count} piste} many {{count} pistes} other {{count} pistes}}"
+
+[tape.lanes_label]
+en = "Lanes"
+fr = "Pistes"
+
+[tape.live]
+en = "LIVE"
+fr = "DIRECT"
+
+[tape.moment]
+en = "Moment"
+fr = "Instant"
+
+[tape.nothing]
+en = "Nothing at {time}"
+fr = "Rien à {time}"
+
+[tape.now]
+en = "{time} now"
+fr = "{time} maintenant"
+
+[tape.now_word]
+en = "now"
+fr = "maintenant"
+
+
+[tape.open_agent]
+en = "Open agent thread"
+fr = "Ouvrir le fil de l’agent"
+
+[tape.open_job]
+en = "Open job output"
+fr = "Ouvrir la sortie de la tâche"
+
+[tape.rerun]
+en = "Re-run {name}"
+fr = "Relancer {name}"
+
+[tape.retry]
+en = "Retry {name}"
+fr = "Réessayer {name}"
+
+[tape.scrubbed]
+en = "Scrubbed into history"
+fr = "Retour dans l’historique"
+
+[tape.title]
+en = "Work Tape"
+fr = "Ruban d’activité"
+
+[tape.all]
+en = "All"
+fr = "Tout"
+
+[tape.cat_agent]
+en = "Agents"
+fr = "Agents"
+
+[tape.cat_edit]
+en = "Edit"
+fr = "Édition"
+
+[tape.cat_explore]
+en = "Explore"
+fr = "Exploration"
+
+[tape.cat_other]
+en = "Other"
+fr = "Autre"
+
+[tape.cat_run]
+en = "Run"
+fr = "Exécution"
+
+[tape.cat_think]
+en = "Thinking"
+fr = "Réflexion"
+
+[tape.fit]
+en = "Fit"
+fr = "Ajuster"
+
+[tape.fit_key]
+en = "Show the whole tape  0"
+fr = "Afficher tout le ruban  0"
+
+[tape.key_fit]
+en = "fit"
+fr = "ajuster"
+
+[tape.key_focus]
+en = "focus"
+fr = "focaliser"
+
+[tape.key_hop]
+en = "step to step"
+fr = "d’étape en étape"
+
+[tape.key_pan]
+en = "pan"
+fr = "défiler"
+
+[tape.key_step]
+en = "scrub"
+fr = "parcourir"
+
+[tape.key_zoom]
+en = "zoom"
+fr = "zoom"
+
+[tape.legend]
+en = "Kinds of work"
+fr = "Types de travail"
+
+[tape.overview]
+en = "Timeline overview"
+fr = "Aperçu de la chronologie"
+
+[tape.share]
+en = "{kind} {pct}%"
+fr = "{kind} {pct} %"
+
+[tape.steps]
+en = "{count, plural, one {{count} step} other {{count} steps}}"
+fr = "{count, plural, one {{count} étape} many {{count} d’étapes} other {{count} étapes}}"
+
+[tape.steps_of]
+en = "Steps · {name}"
+fr = "Étapes · {name}"
+
+[tape.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[tape.zoom_in]
+en = "Zoom in  W"
+fr = "Zoom avant  W"
+
+[tape.zoom_out]
+en = "Zoom out  S"
+fr = "Zoom arrière  S"
+
+[text.open_link]
+en = "{url}  {key}-click to open"
+fr = "{url}  {key} + clic pour ouvrir"
+
+[text.source_named]
+en = "Source {number}: {name}"
+fr = "Source {number} : {name}"
+
+[text.source_site]
+en = "Source: {site}"
+fr = "Source : {site}"
+
+[text.sources]
+en = "Sources"
+fr = "Sources"
+
+[thoughts.copy_thought]
+en = "Copy thought"
+fr = "Copier la réflexion"
+
+[thoughts.thought]
+en = "Thought"
+fr = "Réflexion"
+
+[thoughts.thought_for]
+en = "Thought for {duration}"
+fr = "Réflexion pendant {duration}"
+
+[thoughts.thought_seconds]
+en = "Thought for {seconds}s"
+fr = "Réflexion pendant {seconds} s"
+
+[tray.agent_recipient]
+en = "Viewing {name}: what you send goes to it · Esc goes back to Main"
+fr = "Vous consultez {name} : vos envois lui sont destinés · Échap pour revenir à la session principale"
+
+[tray.agents_and_jobs]
+en = "Agents and jobs"
+fr = "Agents et tâches"
+
+[tray.back_to_main_esc]
+en = "Back to Main · Esc"
+fr = "Revenir à la session principale · Échap"
+
+[tray.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[tray.card_status]
+en = "{name}, {status}"
+fr = "{name}, {status}"
+
+[tray.dismiss_all]
+en = "Dismiss All Finished"
+fr = "Masquer tous les terminés"
+
+[tray.dismiss]
+en = "Dismiss"
+fr = "Fermer"
+
+[tray.kill]
+en = "Kill"
+fr = "Tuer"
+
+[tray.switch_model]
+en = "Switch model"
+
+[tray.stop_hold_kill]
+en = "Stop turn · hold to kill"
+
+[tray.kill_again]
+en = "Kill? Press again"
+fr = "Tuer ? Appuyez à nouveau"
+
+[tray.main]
+en = "Main"
+fr = "Principal"
+
+[tray.main_session]
+en = "Main session"
+fr = "Session principale"
+
+[tray.more_cards]
+en = "{count, plural, other {{count} more}}"
+fr = "{count, plural, other {{count} de plus}}"
+
+[tray.next_cards]
+en = "Next cards"
+fr = "Cartes suivantes"
+
+[tray.open_esc_back]
+en = "⏎ unfold · esc back"
+fr = "⏎ ouvrir · Échap retour"
+
+[tray.previous_cards]
+en = "Previous cards"
+fr = "Cartes précédentes"
+
+[tray.show_more_cards]
+en = "{count, plural, other {{count} more: show the cards}}"
+fr = "{count, plural, other {{count} de plus : afficher les cartes}}"
+
+[tray.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[tray.tape]
+en = "Tape"
+fr = "Bande"
+
+[tray.tape_title]
+en = "Tape: the fleet over time"
+fr = "Bande : la flotte au fil du temps"
+
+[view.ahead]
+en = " · {ahead} ahead of {refname}"
+fr = " · {ahead} d’avance sur {refname}"
+
+[view.behind]
+en = " · {behind} behind {refname}"
+fr = " · {behind} de retard sur {refname}"
+
+[view.clean]
+en = " · clean"
+fr = " · aucune modification"
+
+[view.conflicted]
+en = "{count, plural, other {{count} conflicted}}"
+fr = "{count, plural, other {{count} en conflit}}"
+
+[view.console]
+en = "Console"
+fr = "Console"
+
+[view.detached_commit]
+en = "Detached at {commit}"
+fr = "HEAD détachée sur {commit}"
+
+[view.diverged]
+en = " · {ahead} ahead, {behind} behind {refname}"
+fr = " · {ahead} en avance, {behind} en retard sur {refname}"
+
+[view.full_width]
+en = "Full width"
+fr = "Pleine largeur"
+
+[view.modified]
+en = "{count, plural, other {{count} modified}}"
+fr = "{count, plural, other {{count} avec modifications}}"
+
+[view.no_commits]
+en = "No commits yet"
+fr = "Aucun commit pour le moment"
+
+[view.no_upstream]
+en = " · no upstream"
+fr = " · aucune branche amont"
+
+[view.reader]
+en = "Reader"
+fr = "Lecteur"
+
+[view.spine]
+en = "Spine"
+fr = "Colonne centrale"
+
+[view.staged]
+en = "{count, plural, other {{count} staged}}"
+fr = "{count, plural, other {{count} dans l’index}}"
+
+[view.standard]
+en = "Standard"
+fr = "Standard"
+
+[view.untracked]
+en = "{count, plural, other {{count} untracked}}"
+fr = "{count, plural, other {{count} non suivis}}"
+
+[view.up_to_date]
+en = " · up to date with {refname}"
+fr = " · à jour avec {refname}"
+
+[view.wide]
+en = "Wide"
+fr = "Large"
+
+[view_acts.copy]
+en = "Copy"
+fr = "Copier"
+
+[view_composer.attach]
+en = "Attach"
+fr = "Joindre"
+
+[view_composer.draft_text]
+en = "Draft: {draft}"
+fr = "Brouillon : {draft}"
+
+[view_composer.main_session]
+en = "Main"
+fr = "Session principale"
+
+[view_composer.message_recipient]
+en = "Message {name}"
+fr = "Écrire à {name}"
+
+[view_composer.model_and_thinking_effort_change_them]
+en = "Model and thinking effort; change them once the question is answered"
+fr = "Modèle et effort de raisonnement ; modifiez ces paramètres une fois la réponse obtenue"
+
+[view_composer.notices]
+en = "{count, plural, one {{count} notice from omp} other {{count} notices from omp}}"
+fr = "{count, plural, one {{count} notification d’omp} many {{count} notifications d’omp} other {{count} notifications d’omp}}"
+
+[view_composer.open_in_editor]
+en = "Open in editor"
+fr = "Ouvrir dans l’éditeur"
+
+[view_composer.open_pull_request]
+en = "Pull request #{number}: open it"
+fr = "Ouvrir la pull request #{number}"
+
+[view_composer.profile_named]
+en = "omp profile {name}"
+fr = "Profil omp {name}"
+
+[view_composer.pull_request]
+en = "Pull request #{number}"
+fr = "Pull request #{number}"
+
+[view_lifecycle.aw_snap]
+en = "Aw, Snap!"
+fr = "Oups !"
+
+[view_lifecycle.reload]
+en = "Reload"
+fr = "Recharger"
+
+[view_lifecycle.reload_this_pane]
+en = "Reload this pane"
+fr = "Recharger ce volet"
+
+[view_lifecycle.the_shell_s_session_and_scrollback]
+en = "; the shell's session and scrollback are kept"
+fr = "; la session et l’historique d’affichage du shell sont conservés"
+
+[view_lifecycle.this_pane_crashed_reload_it_to]
+en = "This pane crashed. Reload it to try again"
+fr = "Ce volet a planté. Rechargez-le pour réessayer"

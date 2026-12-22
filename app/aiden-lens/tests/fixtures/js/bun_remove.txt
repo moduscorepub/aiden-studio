@@ -1,0 +1,4 @@
+bun remove v1.4.2 (744846f84)
+Saving lockfile... [19D[0K
+- left-pad
+1 package removed [2.00ms]

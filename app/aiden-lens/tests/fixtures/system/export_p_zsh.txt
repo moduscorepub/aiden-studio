@@ -1,0 +1,6 @@
+export EDITOR=nvim
+export HOME=/Users/alice
+export LESS='-R --mouse'
+export PATH=/opt/homebrew/bin:/usr/bin:/bin
+export QUOTE='it'\''s'
+export NPM_TOKEN=npm_example0000

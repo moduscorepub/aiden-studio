@@ -1,0 +1,3074 @@
+# Aiden catalog — CLI main, daemon, remoting, web server, cloud, completion.
+
+[daemon.cli.window_note]
+en = "Every command works on one window's sessions: --window KEY's, else the\nwindow of the pane it runs in (the window whose sessions hold $AIDEN_PANE\nnow, else $AIDEN_WINDOW_KEY's), else the first window. `aiden inspect`\nshows each window's key after its kind (window 2); the first window's key\nis empty: --window \"\"."
+fr = "Chaque commande agit sur les sessions d’une seule fenêtre : celle désignée par --window KEY, sinon\ncelle du volet où elle s’exécute (la fenêtre dont les sessions contiennent actuellement $AIDEN_PANE,\nou celle désignée par $AIDEN_WINDOW_KEY), sinon la première fenêtre. `aiden inspect`\naffiche la clé de chaque fenêtre après son type (window 2). La clé de la première fenêtre\nest vide : --window \"\"."
+
+[daemon.cli.launch_note]
+en = "LAUNCH is [--cwd DIR] [--keep-open] [--end-on-success] [-- COMMAND...]; as\nin a window, a block whose program succeeds closes unless kept open. With\n--end-on-success its program exiting with status 0 ends its whole session,\nand windows showing it go back to the session they showed before; another\nstatus leaves the block to read."
+fr = "LAUNCH s’écrit [--cwd DIR] [--keep-open] [--end-on-success] [-- COMMAND...] ; comme\ndans une fenêtre, un bloc se ferme si son programme réussit, sauf si on le garde ouvert. Avec\n--end-on-success, un code de sortie 0 met fin à toute la session du bloc.\nLes fenêtres qui l’affichaient reviennent alors à leur session précédente ; avec un autre\ncode, le bloc reste ouvert pour permettre de lire sa sortie."
+
+[daemon.cli.block_note]
+en = "BLOCK is an id, @focused, a title or a program name, as SESSION/BLOCK to\nlook in one session. --json prints what a command found or did as JSON."
+fr = "BLOCK est un identifiant, @focused, un titre ou un nom de programme. Utilisez SESSION/BLOCK pour\nlimiter la recherche à une session. --json affiche ce que la commande a trouvé ou fait, au format JSON."
+
+[daemon.cli.record_details]
+en = "`aiden record` has the Aiden window showing this terminal record what it\ntakes in until `aiden record stop`: everything each daemon sends it and it\nsends them, for every tab, pane and host, each pane as it was when the\nrecording started (its whole scrollback, from a daemon that can say), your\ninput (pointer, clicks, scrolls, keys) and window\nresizes, and the widgets' meters, usage and git facts it measures itself.\nDIR defaults to recordings/<time> in Aiden's state directory. The recording\nholds whatever the panes showed and every key typed, passwords included:\nshare it only with whom you would show your screen."
+fr = "`aiden record` demande à la fenêtre Aiden qui affiche ce terminal de tout enregistrer\njusqu’à `aiden record stop` : ses échanges avec chaque démon, pour tous les onglets,\nvolets et hôtes, ainsi que l’état initial de chaque volet (tout son historique de\ndéfilement si le démon le fournit), vos actions (déplacements du pointeur, clics,\ndéfilements, frappes), les redimensionnements de la fenêtre et les données qu’elle\nrelève elle-même pour les widgets : jauges, utilisation et informations Git.\nPar défaut, DIR vaut recordings/<time> dans le répertoire d’état de Aiden.\nL’enregistrement contient tout ce que les volets ont affiché et tout ce que vous avez\ntapé, mots de passe compris. Ne le partagez qu’avec les personnes à qui vous montreriez votre écran."
+
+[daemon.cli.move_details]
+en = "`aiden move BLOCK window KEY` moves the block (with its pictures in\npicture) into a new tab of the window with that key (\"\" is the first),\nin the session it shows, and shows it there; --whole-tab moves its whole\ntab. Its programs keep running."
+fr = "`aiden move BLOCK window KEY` déplace le bloc et ses incrustations\ndans un nouvel onglet de la fenêtre désignée par cette clé (\"\" pour la\npremière), au sein de la session qu’elle affiche, puis l’y affiche.\n--whole-tab déplace l’onglet entier. Les programmes continuent de tourner."
+
+[daemon.cli.download_details]
+en = "`aiden download` copies the files and folders at PATH (relative to this\ndirectory) to the Downloads folder of the machine whose Aiden window shows\nthis terminal: in a block on a remote host, the machine you sit at. Taken\nnames get a number, nothing is overwritten. It prints where each went."
+fr = "`aiden download` copie les fichiers et dossiers désignés par PATH (relatif à ce répertoire)\ndans le dossier Téléchargements de la machine dont la fenêtre Aiden affiche ce terminal :\ndepuis un bloc sur un hôte distant, c’est votre machine locale. Un numéro est ajouté si le nom\nest déjà pris, sans rien écraser. La commande affiche la destination de chaque élément."
+
+[daemon.cli.upload_details]
+en = "`aiden upload` asks, in the Aiden window showing this terminal, for files\nand folders of that window's machine and copies them into DIR on this host\n(default: this directory), under free names. It prints where each went;\nexit 1 when nothing was picked or a file failed."
+fr = "`aiden upload` ouvre, dans la fenêtre Aiden qui affiche ce terminal, un sélecteur de fichiers\net de dossiers sur la machine de cette fenêtre. Les éléments choisis sont copiés dans DIR sur cet hôte\n(par défaut, le répertoire courant), sous des noms disponibles. La commande affiche leur destination\net renvoie le code 1 si rien n’a été sélectionné ou si la copie d’un fichier a échoué."
+
+[daemon.cli.copy_details]
+en = "`aiden copy` puts TEXT, else what it reads from standard input, on the\nclipboard of the machine whose Aiden window shows this terminal: in a\nblock on a remote host, or over ssh, that is the machine you sit at, not\nthe host. In blocks a remote connection opens on a macOS or Linux host,\npbcopy does the same."
+fr = "`aiden copy` place TEXT, ou à défaut le contenu de l’entrée standard, dans\nle presse-papiers de la machine dont la fenêtre Aiden affiche ce terminal.\nDans un bloc sur un hôte distant ou via ssh, c’est votre machine locale,\nnon l’hôte. Dans les blocs ouverts par une connexion distante sur un hôte\nmacOS ou Linux, pbcopy fait de même."
+
+[daemon.cli.capture_details]
+en = "--surfaces includes surface main-region text in text and HTML; ANSI stays raw."
+fr = "--surfaces inclut le texte de la zone principale des surfaces dans les sorties texte et HTML ; l’ANSI reste brut."
+
+[daemon.cli.quick_details]
+en = "`aiden quick` shows the quick terminal, or hides it while it has focus, as\nits shortcut (Settings › Keyboard) does; with no Aiden running it starts\none. Bind it to a key where that shortcut can't reach (Linux)."
+fr = "`aiden quick` affiche le terminal rapide, ou le masque s’il a le focus, comme le fait\nson raccourci (Paramètres › Clavier). La commande lance Aiden s’il n’est pas déjà ouvert.\nAssociez-la à une touche si le raccourci n’est pas utilisable (Linux)."
+
+[daemon.cli.wait_details]
+en = "`aiden wait` exits with the program's status (124: out of time)."
+fr = "`aiden wait` renvoie le code de sortie du programme (124 : délai dépassé)."
+
+[daemon.cli.pip_details]
+en = "`aiden pip` floats a block of a split as a picture in picture over another\n(by default the one taking its place, in its corner nearest it), or places\none again."
+fr = "`aiden pip` détache un bloc d’une disposition scindée pour l’afficher en incrustation sur un autre\n(par défaut, sur le bloc qui prend sa place, dans le coin le plus proche de son emplacement d’origine),\nou remet en place un bloc détaché."
+
+[daemon.cli.dock_details]
+en = "`aiden dock` with no side puts it back where it floated from."
+fr = "`aiden dock` sans indication de côté remet le bloc à son emplacement d’origine."
+
+[daemon.cli.park_details]
+en = "`aiden park` takes the block out of its tab as Park pane does: its program keeps running, its card waits among its session's parked panes. A tab's only block takes the tab with it; a block that has its tab to itself, such as a Workplane, cannot be parked. The window showing the block's session parks it, so one must be open on this machine."
+
+[daemon.cli.unpark_details]
+en = "`aiden unpark` brings a parked block back in a new last tab of SESSION (its id or name), else of the session it was parked from, and the window shows it there. With --no-focus the window goes on showing the tab it showed."
+
+[daemon.cli.open_details]
+en = "`aiden open` shows files in file blocks beside the block it runs in (else\nthe focused one), the caret at LINE and COL; a file already open is\nfocused instead, unless --split or --tab asks for a new block. --preview\nputs one file in the tab's preview block and keeps the focus. With no\nAiden running it starts one. --wait returns once every block it opened\ncloses (or the last window does): 0 when each was saved or clean, 1 when\nunsaved changes were discarded; so EDITOR='aiden open --wait' edits a git\ncommit message beside the shell."
+fr = "`aiden open` affiche les fichiers dans des blocs d’édition à côté du bloc d’où la commande\nest lancée (ou, à défaut, du bloc actif), avec le curseur à la ligne LINE, colonne COL. Si un fichier\nest déjà ouvert, son bloc reçoit le focus, sauf si --split ou --tab demande un nouveau bloc.\n--preview affiche un fichier dans le bloc d’aperçu de l’onglet sans déplacer le focus. Si Aiden\nn’est pas lancé, la commande le lance. --wait attend la fermeture de tous les blocs ainsi ouverts\n(ou de la dernière fenêtre) : code 0 si tout a été enregistré ou n’avait pas été modifié, code 1 si\ndes modifications non enregistrées ont été abandonnées. Ainsi, EDITOR='aiden open --wait' permet\nde rédiger un message de commit Git à côté du shell."
+
+[daemon.cli.db_details]
+en = "`aiden db` opens a SQLite database (or a .sqbpro project) in a database\nblock: read-only with --read-only; then each --sql file runs against it\nin order, --table shows that table in Browse, and --import-csv opens\nImport CSV with the files. --split right|down or --tab place it; a block\nalready showing the database the same way takes the request instead."
+fr = "`aiden db` ouvre une base SQLite (ou un projet .sqbpro) dans un bloc de base de données,\nen lecture seule avec --read-only. Les fichiers indiqués par --sql sont ensuite exécutés dans l’ordre\nsur la base ; --table affiche la table indiquée dans Parcourir et --import-csv ouvre\nImporter un CSV avec les fichiers fournis. --split right|down ou --tab place le bloc ; si un bloc\naffiche déjà la même base dans le même mode, il traite la demande à la place."
+
+[daemon.cli.browser_details]
+en = "`aiden browser` hands an op to a Aiden window's browser automation and\nprints its answer: {{\"ok\": …}}, or {{\"error\": {{\"kind\", \"message\"}}}} and exit\n1; 124 when --timeout runs out. '{{\"op\":\"open\",\"owner\":BLOCK,\"url\":URL}}'\nopens a browser picture in picture over BLOCK and answers its block\n(\"show\":false opens it parked: never on screen, live at its page size;\n\"how\":\"beside\"|\"below\" docks it in a split by BLOCK and \"over\" in\nBLOCK's place until it closes, focused);\n{{\"op\":\"blocks\"}} lists every browser block of the window, the user's\ntoo ({{block,url,title,owner,shown,driven}}). state, goto, nav, events,\nclose, eval, capture, input … take any of them; release hands one back\n(its settings reset, the block stays). A driven page out of sight stays\nlive at its page size. snapshot reads its DOM without enabling Aiden's\ndialog policy:\n{{op:\"snapshot\",block,root?:REF_OR_CSS,depth?,nodes?:400,mode?:\"outline\",\nformat?:\"tree\"}}; mode also accepts \"text\", format also accepts \"text\".\nIt returns URL/title, tree or text, omitted-node count and iframe addresses;\npassword values are masked, element refs stay stable until navigation.\nact uses a snapshot ref: {{op:\"act\",block,action,ref,text?,keys?,dx?,dy?}}.\nActions: click, fill (text), press (keys: a chord or array, e.g. \"Meta+a\"),\nselect (text: option value), check, uncheck, hover, scroll (dy defaults 600).\nIt returns {{done:true,url,title}}; a stale ref answers not_found.\npick waits for the user to click an element of the page ({{op:\"pick\",block}};\nEscape cancels) and answers {{picked:{{ref,selector,tag,role,name?,text?,value?,\nbox}},url,title}} or {{cancelled:true,url,title}}; act takes the picked ref.\nBoth snapshot and act use native page calls: headless returns failed, other\nunsupported platforms return unsupported. Native calls install the platform\nbrowser driver even for a snapshot. In a block on a remote host with no Aiden\nwindow there, ops run in the window of the Aiden attached from another machine\nthat shows the block's session (the one showing the block, else the one used\nlast): on that host's blocks alone, loading http, https and about:blank\nthrough the host; files, downloads, a clipboard read and an edit paste answer\nunsupported."
+fr = "`aiden browser` transmet une opération au système de pilotage du navigateur d’une fenêtre Aiden et\naffiche sa réponse : {{\"ok\": …}}, ou {{\"error\": {{\"kind\", \"message\"}}}} avec le code de sortie\n1 ; 124 si le délai --timeout est dépassé. '{{\"op\":\"open\",\"owner\":BLOCK,\"url\":URL}}'\nouvre un navigateur en incrustation sur BLOCK et renvoie son bloc\n(\"show\":false l’ouvre hors écran et le laisse actif aux dimensions de sa page ;\n\"how\":\"beside\"|\"below\" l’ancre dans une division à côté ou en dessous de BLOCK, et \"over\" le place\nà la place de BLOCK, avec le focus, jusqu’à sa fermeture) ;\n{{\"op\":\"blocks\"}} liste tous les blocs de navigateur de la fenêtre, y compris ceux de\nl’utilisateur ({{block,url,title,owner,shown,driven}}). state, goto, nav, events,\nclose, eval, capture, input … acceptent n’importe lequel de ces blocs ; release rend la main\nà l’utilisateur (les paramètres sont réinitialisés, le bloc reste ouvert). Une page pilotée hors écran\nreste active aux dimensions de sa page. snapshot lit son DOM sans activer la gestion\ndes boîtes de dialogue de Aiden :\n{{op:\"snapshot\",block,root?:REF_OR_CSS,depth?,nodes?:400,mode?:\"outline\",\nformat?:\"tree\"}} ; mode et format acceptent aussi \"text\".\nLa réponse contient l’URL et le titre, l’arbre ou le texte, le nombre de nœuds omis et les adresses des iframes ;\nles valeurs des mots de passe sont masquées et les références d’éléments restent stables jusqu’à la prochaine navigation.\nact utilise une référence issue de snapshot : {{op:\"act\",block,action,ref,text?,keys?,dx?,dy?}}.\nActions : click, fill (text), press (keys : combinaison de touches ou tableau, p. ex. \"Meta+a\"),\nselect (text : valeur de l’option), check, uncheck, hover, scroll (dy vaut 600 par défaut).\nLa réponse est {{done:true,url,title}} ; une référence périmée renvoie not_found.\npick attend que l’utilisateur clique sur un élément de la page ({{op:\"pick\",block}} ;\nÉchap annule) et renvoie {{picked:{{ref,selector,tag,role,name?,text?,value?,\nbox}},url,title}} ou {{cancelled:true,url,title}} ; act accepte la référence ainsi choisie.\nsnapshot et act utilisent des appels natifs à la page : sans interface, ils renvoient failed ; sur les autres\nplateformes non prises en charge, ils renvoient unsupported. Les appels natifs installent le pilote de\nnavigateur de la plateforme, même pour un simple snapshot. Dans un bloc situé sur un hôte distant sans\nfenêtre Aiden, les opérations s’exécutent dans la fenêtre du Aiden connecté depuis une autre machine qui\naffiche la session de ce bloc (celle qui affiche le bloc, sinon la dernière utilisée) : uniquement sur les blocs de cet hôte,\navec chargement de http, https et about:blank via l’hôte ; les fichiers, les téléchargements, la lecture du presse-papiers\net le collage de modification renvoient unsupported."
+
+[daemon.cli.plugin_details]
+en = "`aiden plugin` manages the plugins in the plugins directory (`aiden plugin\ndir`). list shows the running daemon's plugins, else the directory's.\ninstall copies a package there: SRC is an https://, http://, git@ or\nssh:// URL or github.com/OWNER/REPO[/PATH] (cloned with git; the package\nis directory PATH of the clone, and the commit installed is printed and\nrecorded in the copy; plain http:// warns), else a directory (a leading\n~ is the home directory); --force replaces an installed copy,\nnever a linked one. link uses a package where it is (a <id>.path file\nnames it). Each change reloads the daemon's plugins; reload does so alone\nand exits 1 when a plugin fails or the directory has problems. --window\nKEY picks the window whose daemon list and reload ask; --json prints\nwhat a verb found or did as JSON."
+fr = "`aiden plugin` gère les extensions dans leur répertoire (`aiden plugin\ndir`). list affiche les extensions du démon actif ou, à défaut, celles du répertoire.\ninstall y copie un paquet : SRC est une URL https://, http://, git@ ou\nssh://, ou un chemin github.com/OWNER/REPO[/PATH] (le dépôt est cloné avec git ; le paquet\nest le répertoire PATH du clone et le commit installé est affiché et consigné dans\nla copie ; http:// non chiffré déclenche un avertissement), ou bien un répertoire\n(~ en tête désigne le dossier personnel). --force remplace une copie installée,\njamais un paquet lié. link utilise le paquet à son emplacement actuel (un fichier <id>.path\nindique son chemin). Chaque modification recharge les extensions du démon ; reload les recharge\nsans rien modifier et renvoie 1 si une extension échoue ou si le répertoire pose problème. --window\nKEY désigne la fenêtre dont list et reload interrogent le démon ; --json affiche\nce que la sous-commande a trouvé ou fait, au format JSON."
+
+[daemon.cli.reopen_details]
+en = "`aiden reopen KEY` opens the window of key KEY (\"\" is the first window's)\nagain, in place: its sessions, tabs and programs as the session daemon\nkeeps them while no window shows them, as the tray's Reopen Window does.\nWithout KEY it reopens every window kept so; a window that shows KEY\nalready comes to the front. `aiden inspect --window KEY` shows what a key\nholds. With no Aiden window open it starts Aiden first.\n--json: reopened (the keys), started."
+fr = "`aiden reopen KEY` rouvre à son emplacement la fenêtre de clé KEY (\"\" pour la première),\navec les sessions, les onglets et les programmes que le démon de session conserve tant\nqu’aucune fenêtre ne les affiche. C’est l’équivalent de Rouvrir la fenêtre dans la zone de notification.\nSans KEY, la commande rouvre toutes les fenêtres ainsi conservées. Si la fenêtre de clé KEY\nest déjà ouverte, elle passe au premier plan. `aiden inspect --window KEY` affiche le contenu\nassocié à une clé. Si aucune fenêtre Aiden n’est ouverte, la commande lance d’abord Aiden.\n--json : reopened (les clés), started."
+
+[daemon.cli.restart_details]
+en = "`aiden restart` restarts Aiden as it is installed now, leaving programs\nrunning in the session daemon. If more than eight windows would reopen,\nonly the first opens; use `aiden reopen KEY` for the others.\nA window that hangs, still open 10\nseconds later, is closed and counted apart (--json: relaunched, failed);\nstart Aiden to open it again. When a build was installed over the one the\ndaemon started from (an update, a reinstall), the daemon then becomes it\nin place and every program keeps running (on Windows it keeps its build).\nWith no Aiden running it does nothing."
+fr = "`aiden restart` relance la version actuellement installée de Aiden sans interrompre les programmes\ndans le démon de session. Si plus de huit fenêtres doivent être rouvertes,\nseule la première l’est ; utilisez `aiden reopen KEY` pour les autres.\nUne fenêtre qui ne répond pas et reste ouverte au bout de 10\nsecondes est fermée et comptée à part (--json : relaunched, failed) ;\nlancez Aiden pour la rouvrir. Si la version avec laquelle le démon a démarré a été\nremplacée (mise à jour ou réinstallation), le démon adopte la nouvelle version\nsans interrompre les programmes (sous Windows, il conserve sa version).\nSi Aiden n’est pas en cours d’exécution, la commande ne fait rien."
+
+[daemon.cli.ls_summary]
+en = "sessions, tabs and blocks"
+fr = "Sessions, onglets et blocs"
+
+[daemon.cli.inspect_summary]
+en = "that, every pane and every client"
+fr = "Idem, avec tous les volets et clients"
+
+[daemon.cli.new_summary]
+en = "a session with one tab"
+fr = "Créer une session avec un onglet"
+
+[daemon.cli.new_summary_2]
+en = "a tab (default: in the session shown)"
+fr = "Créer un onglet (par défaut, dans la session affichée)"
+
+[daemon.cli.split_summary]
+en = "a block beside BLOCK"
+fr = "Créer un bloc à côté de BLOCK"
+
+[daemon.cli.run_summary]
+en = "types COMMAND and Enter"
+fr = "Saisir COMMAND puis appuyer sur Entrée"
+
+[daemon.cli.dock_summary]
+en = "a picture in picture back into the split"
+fr = "Réintégrer un bloc en incrustation dans la disposition scindée"
+
+[daemon.cli.park_summary]
+en = "a block out of its tab, its program running"
+
+[daemon.cli.unpark_summary]
+en = "a parked block back in a tab of its own"
+
+[daemon.cli.rename_summary]
+en = "a session, or a block's tab"
+fr = "Renommer une session ou l’onglet d’un bloc"
+
+[daemon.cli.focus_summary]
+en = "its window shows it"
+fr = "Afficher l’élément dans sa fenêtre"
+
+[daemon.cli.events_summary]
+en = "JSON lines until interrupted"
+fr = "Émettre des lignes JSON jusqu’à l’interruption"
+
+[daemon.cli.browser_summary]
+en = "a browser automation op, its JSON answer"
+fr = "Exécuter une opération du navigateur automatisé et afficher sa réponse JSON"
+
+[daemon.cli.plugin_summary]
+en = "plugins, how they loaded, problems"
+fr = "Lister les extensions, leur état de chargement et les problèmes"
+
+[daemon.cli.plugin_summary_2]
+en = "load every plugin again, or only ID"
+fr = "Recharger toutes les extensions ou seulement ID"
+
+[daemon.cli.plugin_summary_3]
+en = "where plugins are installed"
+fr = "Afficher le répertoire d’installation des extensions"
+
+[daemon.cli.plugin_summary_4]
+en = "from a git URL or a directory"
+fr = "Installer depuis une URL Git ou un répertoire"
+
+[daemon.cli.plugin_summary_5]
+en = "use a plugin where it is"
+fr = "Utiliser une extension à son emplacement actuel"
+
+[daemon.cli.plugin_summary_6]
+en = "writes DIR/aiden.d.luau for luau-lsp"
+fr = "Écrire DIR/aiden.d.luau pour luau-lsp"
+
+[daemon.cli.plugin_summary_7]
+en = "every verb also takes [--json] [--window KEY]"
+fr = "Toutes les sous-commandes acceptent aussi [--json] [--window KEY]"
+
+[daemon.cli.agents_summary]
+en = "a window's agents, as its plugins see them"
+
+[daemon.cli.agents_details]
+en = "`aiden agents` prints a line for each agent of the window: its block, its state (working, waiting_input, idle or exited), its model and its title. --json prints all of each agent, as `cx.agents:list()` gives it to a plugin, with its last message; --all-windows asks every native window that accepts control commands. `transcript` prints the last N messages of AGENT's conversation (50, at most 1000). `wait` returns once AGENT is idle and prints its last message; if a chat prompt was queued, it waits for the new reply. It fails when the agent closes, exits or could not take its prompt. The SECONDS limit (30) includes time spent waiting for the window to reply; expiry exits with 124. AGENT is a block id, @focused, a title or a program name. List and transcript give each window 10 seconds to answer."
+
+[daemon.cli.last_takes_a_count]
+en = "--last takes a count of messages, not {n}"
+
+[daemon.cli.agents_window_failed]
+en = "window {window}: {error}"
+
+[daemon.cli.agents_wait_timed_out]
+en = "timed out waiting for {agent} to become idle"
+
+[daemon.cli.agents_invalid_reply]
+en = "the window sent an invalid agents reply"
+[daemon.cli.plugin_test_summary]
+en = "runs scenarios with DIR's package loaded"
+
+[daemon.cli.restart_summary]
+en = "Aiden again, as installed now"
+fr = "Relancer la version actuellement installée de Aiden"
+
+[daemon.cli.reopen_summary]
+en = "windows whose sessions Aiden keeps"
+fr = "Rouvrir les fenêtres dont Aiden conserve les sessions"
+
+[daemon.cli.quick_summary]
+en = "shows the quick terminal, or hides it"
+fr = "Afficher ou masquer le terminal rapide"
+
+[daemon.cli.copy_summary]
+en = "TEXT, else standard input, to the clipboard"
+fr = "Copier TEXT ou, à défaut, l’entrée standard dans le presse-papiers"
+
+[daemon.cli.download_summary]
+en = "into Downloads where you sit"
+fr = "Copier dans le dossier Téléchargements de votre machine"
+
+[daemon.cli.upload_summary]
+en = "files you pick there into DIR here"
+fr = "Copier dans DIR les fichiers sélectionnés sur votre machine"
+
+[daemon.cli.record_summary]
+en = "records this window's session into DIR"
+fr = "Enregistrer la session de cette fenêtre dans DIR"
+
+[daemon.cli.record_summary_2]
+en = "ends the recording, says where it is"
+fr = "Arrêter l’enregistrement et afficher son emplacement"
+
+[daemon.cli.help_footer]
+en = "\n\n`aiden help` lists every command; `aiden COMMAND --help` shows one."
+fr = "\n\n`aiden help` liste toutes les commandes ; `aiden COMMAND --help` affiche l’aide de la commande indiquée."
+
+[daemon.cli.no_window_restart]
+en = "no window to restart"
+fr = "Aucune fenêtre à redémarrer"
+
+[daemon.cli.restart_pending]
+en = "restarting {count, plural, one {1 window} other {{count} windows}}"
+fr = "Redémarrage de {count, plural, one {1 fenêtre} other {{count} fenêtres}}"
+
+[daemon.cli.restart_done]
+en = "restarted {count, plural, one {1 window} other {{count} windows}}"
+fr = "{count, plural, one {1 fenêtre redémarrée} other {{count} fenêtres redémarrées}}"
+
+[daemon.cli.restart_unresponsive]
+en = "{count, plural, one {1 window didn't respond and was closed: start Aiden to open it again} other {{count} windows didn't respond and were closed: start Aiden to open them again}}"
+fr = "{count, plural, one {1 fenêtre n’a pas répondu et a été fermée : lancez Aiden pour la rouvrir} other {{count} fenêtres n’ont pas répondu et ont été fermées : lancez Aiden pour les rouvrir}}"
+
+[daemon.cli.stops_session_no_program_running]
+en = "Stops the session daemon; no program is running."
+fr = "Arrêter le démon de session ; aucun programme n’est en cours d’exécution."
+
+[daemon.cli.stop_programs]
+en = "Stops {running, plural, one {1 program} other {{running} programs}}."
+fr = "Arrêter {running, plural, one {1 programme} other {{running} programmes}}."
+
+[daemon.cli.stop_programs_and_agents]
+en = "Stops {running, plural, one {1 program} other {{running} programs}}, {working, plural, one {1 agent} other {{working} agents}} mid-turn."
+fr = "Arrêter {running, plural, one {1 programme} other {{running} programmes}} et interrompre {working, plural, one {1 agent} other {{working} agents}} en pleine exécution."
+
+[daemon.cli.shown]
+en = " (shown)"
+fr = " (affiché)"
+
+[daemon.cli.zoomed]
+en = " (zoomed)"
+fr = " (agrandi)"
+
+[daemon.cli.window]
+en = "window"
+fr = "fenêtre"
+
+[daemon.cli.script]
+en = "script"
+fr = "script"
+
+[daemon.cli.message]
+en = "remote"
+fr = "distant"
+
+[daemon.cli.tray]
+en = "tray"
+fr = "zone de notification"
+
+[daemon.cli.program]
+en = "program"
+fr = "programme"
+
+[daemon.cli.front]
+en = "front  "
+fr = "premier plan  "
+
+[daemon.cli.debug_crash_pane_crashes_pane_s]
+en = "aiden debug crash-pane\n\nCrashes this pane's surface view through its normal panic boundary. Panes without a screen surface mount a full-pane view first. Reload restores the view; the crashed page also offers a dino runner.\n\nDeveloper scenario: crash-pane [PANE] (focused pane by default)."
+fr = "aiden debug crash-pane\n\nFaire planter la vue de surface de ce volet via son mécanisme habituel de gestion des paniques. Un volet sans surface d’écran affiche d’abord une vue qui occupe tout le volet. Recharger pour rétablir la vue ; la page d’erreur propose aussi un jeu de course avec un dinosaure.\n\nScénario de développement : crash-pane [PANE] (volet actif par défaut)."
+
+[daemon.cli.command_command]
+en = "aiden COMMAND, a COMMAND of {value_1}"
+fr = "aiden COMMAND, une commande de {value_1}"
+
+[daemon.cli.message_2]
+en = "aiden {name}: {why}\n\n{usage}"
+fr = "aiden {name}: {why}\n\n{usage}"
+
+[daemon.cli.message_3]
+en = "aiden {name}: {error}"
+fr = "aiden {name}: {error}"
+
+[daemon.cli.takes_value]
+en = "{arg} takes a value"
+fr = "{arg} attend une valeur"
+
+[daemon.cli.unknown_flag]
+en = "unknown flag {name}"
+fr = "option inconnue : {name}"
+
+[daemon.cli.timeout_takes_seconds]
+en = "--timeout takes seconds, not {s}"
+fr = "--timeout attend une durée en secondes, pas {s}"
+
+[daemon.cli.crash_pane_takes_no_flags_arguments]
+en = "crash-pane takes no flags or arguments"
+fr = "crash-pane n’accepte ni option ni argument"
+
+[daemon.cli.split_goes_right_down]
+en = "split goes right or down, not {dir}"
+fr = "split accepte right ou down, pas {dir}"
+
+[daemon.cli.run_takes_command]
+en = "run takes a command"
+fr = "run attend une commande"
+
+[daemon.cli.no_tab_number]
+en = "no tab number {n}"
+fr = "aucun onglet numéro {n}"
+
+[daemon.cli.block_goes_below_above_left_right]
+en = "a block goes below, above, left-of or right-of, not {side}"
+fr = "un bloc se place avec below, above, left-of ou right-of, pas {side}"
+
+[daemon.cli.move_takes_where_block_goes]
+en = "move takes where the block goes"
+fr = "move attend la destination du bloc"
+
+[daemon.cli.corner_tl_tr_bl_br]
+en = "a corner is tl, tr, bl or br, not {c}"
+fr = "un coin se désigne par tl, tr, bl ou br, pas {c}"
+
+[daemon.cli.block_docks_left_right_up_down]
+en = "a block docks left, right, up or down, not {side}"
+fr = "un bloc s’ancre avec left, right, up ou down, pas {side}"
+
+[daemon.cli.keep_awake_off]
+en = "keep-awake is on or off, not {on}"
+fr = "keep-awake vaut on ou off, pas {on}"
+
+[daemon.cli.keep_open_off]
+en = "keep-open is on or off, not {on}"
+fr = "keep-open accepte on ou off, pas {on}"
+
+[daemon.cli.pick_one_split_tab_preview]
+en = "pick one of --split, --tab and --preview"
+fr = "choisir une seule option parmi --split, --tab et --preview"
+
+[daemon.cli.open_takes_file]
+en = "open takes a file"
+fr = "open attend un fichier"
+
+[daemon.cli.pick_one_split_tab]
+en = "pick one of --split and --tab"
+fr = "choisir --split ou --tab"
+
+[daemon.cli.db_takes_database_file]
+en = "db takes a database file"
+fr = "db attend un fichier de base de données"
+
+[daemon.cli.db_takes_one_database_file_project]
+en = "db takes one database file, or --project FILE"
+fr = "db attend un seul fichier de base de données ou --project FILE"
+
+[daemon.cli.pick_html_ansi]
+en = "pick --html or --ansi"
+fr = "choisir --html ou --ansi"
+
+[daemon.cli.no_event_called]
+en = "no event is called {name}"
+fr = "aucun événement nommé {name}"
+
+[daemon.cli.session_stopped]
+en = "the session daemon stopped"
+fr = "le démon de session s’est arrêté"
+
+[daemon.cli.download_takes_file_folder]
+en = "download takes a file or folder"
+fr = "download attend un fichier ou un dossier"
+
+[daemon.cli.folder]
+en = "{dir} is not a folder"
+fr = "{dir} n’est pas un dossier"
+
+[daemon.cli.warning]
+en = "aiden {name}: warning: {warning}"
+fr = "aiden {name}: avertissement : {warning}"
+
+[daemon.cli.installed]
+en = "installed {id} {version}{commit} → {dir}"
+fr = "{id} {version}{commit} installé → {dir}"
+
+[daemon.cli.removed]
+en = "removed {id} ({dir})"
+fr = "{id} supprimé ({dir})"
+
+[daemon.cli.linked]
+en = "linked {id} {version} → {dir}"
+fr = "{id} {version} lié → {dir}"
+
+[daemon.cli.unlinked]
+en = "unlinked {id} ({file})"
+fr = "lien vers {id} supprimé ({file})"
+
+[daemon.cli.wrote]
+en = "wrote {file}"
+fr = "{file} écrit"
+
+[daemon.cli.takes_other_arguments]
+en = "{name} takes other arguments"
+fr = "{name} attend d’autres arguments"
+
+[daemon.cli.no_command]
+en = "no command {name}"
+fr = "aucune commande nommée {name}"
+
+[daemon.cli.until_exit_prompt_idle_ms]
+en = "--until is exit, prompt or idle=MS, not {word}"
+fr = "--until accepte exit, prompt ou idle=MS, pas {word}"
+
+[daemon.cli.mouse_press_release_move]
+en = "a mouse can press, release or move, not {action}"
+fr = "les actions de la souris sont press, release et move, pas {action}"
+
+[daemon.cli.no_mouse_button]
+en = "no mouse button {name}"
+fr = "aucun bouton de souris nommé {name}"
+
+[daemon.cli.no_modifiers]
+en = "no modifiers {mods}"
+fr = "aucun modificateur correspondant à {mods}"
+
+[daemon.cli.no_cell]
+en = "no cell {s}"
+fr = "aucune cellule {s}"
+
+[daemon.cli.no_directory_s_socket]
+en = "no directory for the daemon's socket"
+fr = "aucun dossier pour le socket du démon"
+
+[daemon.cli.isn_running]
+en = "Aiden isn't running"
+fr = "Aiden n’est pas en cours d’exécution"
+
+[daemon.cli.session_predates_restart_run_restart_session]
+en = "the session daemon predates `aiden restart`: run Restart session daemon from Aiden's palette first"
+fr = "le démon de session est antérieur à `aiden restart` : exécuter d’abord « Redémarrer le démon de session » dans la palette de Aiden"
+
+[daemon.cli.session_runs_build_installed_now_every]
+en = "the session daemon runs the build installed now, every program kept running"
+fr = "le démon de session utilise désormais la version installée ; tous les programmes sont restés actifs"
+
+[daemon.cli.session_kept_build]
+en = "the session daemon kept its build: {why}"
+fr = "le démon de session a conservé sa version : {why}"
+
+[daemon.cli.session_predates_record_run_restart_session]
+en = "the session daemon predates `aiden record`: run Restart session daemon from Aiden's palette first"
+fr = "le démon de session est antérieur à `aiden record` : exécuter d’abord « Redémarrer le démon de session » dans la palette de Aiden"
+
+[daemon.cli.session_predates_control_relay]
+en = "the session daemon is too old for this control command: run Restart session daemon from Aiden's palette first"
+
+[daemon.cli.recorded_into]
+en = "recorded into {dir}"
+fr = "enregistrement effectué dans {dir}"
+
+[daemon.cli.recording_into_record_stop_ends]
+en = "recording into {dir}; `aiden record stop` ends it"
+fr = "enregistrement en cours dans {dir} ; `aiden record stop` y met fin"
+
+[daemon.cli.isn_running_session_keeps_no_window]
+en = "Aiden isn't running: the session daemon keeps no window's sessions"
+fr = "Aiden n’est pas en cours d’exécution : le démon de session ne conserve les sessions d’aucune fenêtre"
+
+[daemon.cli.session_predates_reopen_run_restart_session]
+en = "the session daemon predates `aiden reopen`: run Restart session daemon from Aiden's palette first"
+fr = "le démon de session est antérieur à `aiden reopen` : exécuter d’abord « Redémarrer le démon de session » dans la palette de Aiden"
+
+[daemon.cli.session_did_say_which_windows_keeps]
+en = "the session daemon did not say which windows it keeps"
+fr = "le démon de session n’a pas indiqué quelles fenêtres il conserve"
+
+[daemon.cli.no_window_key_session_keeps_windows]
+en = "no window of key {unknown}: the session daemon keeps windows {known}"
+fr = "aucune fenêtre d’identifiant {unknown} : le démon de session conserve les fenêtres {known}"
+
+[daemon.cli.window_closed_before_reopen_requested_windows]
+en = "the Aiden window closed before it could reopen the requested windows"
+fr = "la fenêtre de Aiden s’est fermée avant de pouvoir rouvrir les fenêtres demandées"
+
+[daemon.cli.window_1]
+en = "window 1"
+fr = "fenêtre 1"
+
+[daemon.cli.window_2]
+en = "window {key}"
+fr = "fenêtre {key}"
+
+[daemon.cli.every_window_whose_sessions_keeps_open]
+en = "every window whose sessions Aiden keeps is open"
+fr = "toutes les fenêtres dont Aiden conserve les sessions sont ouvertes"
+
+[daemon.cli.started_which_reopens]
+en = "started Aiden, which reopens {names}"
+fr = "Aiden a démarré et rouvre {names}"
+
+[daemon.cli.reopening]
+en = "reopening {names}"
+fr = "réouverture de {names}"
+
+[daemon.cli.session_predates_quick_run_restart_session]
+en = "the session daemon predates `aiden quick`: run Restart session daemon from Aiden's palette first"
+fr = "le démon de session est antérieur à `aiden quick` : exécuter d’abord « Redémarrer le démon de session » dans la palette de Aiden"
+
+[daemon.cli.no_window_attached_time]
+en = "no Aiden window attached in time"
+fr = "aucune fenêtre de Aiden ne s’est connectée dans le délai imparti"
+
+[daemon.cli.no_session_running]
+en = "No session daemon is running"
+fr = "Aucun démon de session n’est en cours d’exécution"
+
+[daemon.cli.session_asked_again_whether_stop]
+en = "the session daemon asked again whether to stop"
+fr = "le démon de session a de nouveau demandé s’il devait s’arrêter"
+
+[daemon.cli.session_did_come_back]
+en = "the session daemon did not come back: {error}"
+fr = "le démon de session n’a pas redémarré : {error}"
+
+[daemon.cli.pip]
+en = "  pip {corner} over {owner}"
+fr = "  pip {corner} par-dessus {owner}"
+
+[daemon.cli.stashed]
+en = "  stashed {side}"
+fr = "  rangé du côté {side}"
+
+[daemon.cli.focused]
+en = "  focused"
+fr = "  actif"
+
+[daemon.cli.exited]
+en = "  exited {status}"
+fr = "  terminé ({status})"
+
+[daemon.cli.keep_open]
+en = "  keep-open"
+fr = "  keep-open"
+
+[daemon.cli.hibernated]
+en = "  hibernated"
+fr = "  en hibernation"
+
+[daemon.cli.keep_awake]
+en = "  keep-awake"
+fr = "  keep-awake"
+
+[daemon.cli.end_success]
+en = "  end-on-success"
+fr = "  end-on-success"
+
+[daemon.cli.gone]
+en = "  gone"
+fr = "  disparu"
+
+[daemon.cli.tab]
+en = "  tab {number}{name}{shown}{zoomed}"
+fr = "  onglet {number}{name}{shown}{zoomed}"
+
+[daemon.cli.no_tab]
+en = "in no tab"
+fr = "dans aucun onglet"
+
+[daemon.cli.parked]
+en = "  parked"
+
+[daemon.cli.no_sessions]
+en = "no sessions"
+fr = "Aucune session"
+
+[daemon.cli.clients]
+en = "\nclients"
+fr = "\nClients"
+
+[daemon.cli.s]
+en = "{secs}s"
+fr = "{secs}s"
+
+[daemon.cli.ms]
+en = "{value_1}m{value_2}s"
+fr = "{value_1}m{value_2}s"
+
+[daemon.cli.hm]
+en = "{value_1}h{value_2}m"
+fr = "{value_1}h{value_2}m"
+
+[daemon.cli.message_4]
+en = "\n    {conn}  {kind}{key}  {identity}  for {age}"
+fr = "\n    {conn}  {kind}{key}  {identity}  depuis {age}"
+
+[daemon.cli.none]
+en = "{label}  none"
+fr = "{label}  aucun"
+
+[daemon.client.start]
+en = "could not start the daemon: {e}"
+fr = "Impossible de démarrer le démon : {e}"
+
+[daemon.client.session_answered_upgrade]
+en = "the session daemon answered the upgrade"
+fr = "Le démon de session a répondu à la demande de mise à niveau"
+
+[daemon.client.session_did_answer]
+en = "the session daemon did not answer: {error}"
+fr = "Le démon de session n’a pas répondu : {error}"
+
+[daemon.client.did_say_hello]
+en = "the daemon did not say hello"
+fr = "Le démon n’a pas envoyé de message d’accueil"
+
+[daemon.client.session_too_old_record_panes_restart]
+en = "the session daemon is too old to record panes: restart it"
+fr = "Le démon de session est trop ancien pour enregistrer les volets : redémarrez-le"
+
+[daemon.client.unknown_key]
+en = "unknown key `{combo}`"
+fr = "Raccourci inconnu : `{combo}`"
+
+[daemon.client.session_did_restart]
+en = "the session daemon did not restart"
+fr = "Le démon de session n’a pas redémarré"
+
+[daemon.client.session_did_answer_2]
+en = "the session daemon did not answer"
+fr = "Le démon de session n’a pas répondu"
+
+[daemon.client.session_went_away]
+en = "the session daemon went away"
+fr = "Le démon de session s’est arrêté"
+
+[daemon.client.replayed_recording_answers_nothing]
+en = "a replayed recording answers nothing"
+fr = "La lecture d’un enregistrement ne renvoie aucune réponse"
+
+[daemon.client.session_answered_another_question]
+en = "the session daemon answered another question"
+fr = "Le démon de session a répondu à une autre requête"
+
+[daemon.client_git_link.omp_found_ai_help_runs_through]
+en = "omp not found on {host}: AI help runs through omp there, install it from omp.sh"
+fr = "omp est introuvable sur {host} : l’assistance IA y passe par omp. Installez-le depuis omp.sh"
+
+[daemon.client_launch.stop_old_session_pid]
+en = "could not stop the old session daemon (pid {pid}): {error}"
+fr = "Impossible d’arrêter l’ancien démon de session (PID {pid}) : {error}"
+
+[daemon.client_launch.old_session_pid_did_stop]
+en = "the old session daemon (pid {pid}) did not stop"
+fr = "L’ancien démon de session (PID {pid}) ne s’est pas arrêté"
+
+[daemon.cloud.usage_apply_pack_dir]
+en = "usage: aiden cloud <apply|pack> DIR"
+fr = "Utilisation : aiden cloud <apply|pack> DIR"
+
+[daemon.cloud_apply.checkout_needs_full_history]
+en = "the cloud checkout needs the full history"
+fr = "L’arbre de travail dans le cloud nécessite l’historique complet"
+
+[daemon.cloud_apply.resolve]
+en = "aiden cloud: cannot resolve {job}: {error}"
+fr = "aiden cloud : impossible de résoudre {job} : {error}"
+
+[daemon.cloud_apply.remove]
+en = "cannot remove {value_1}: {error}"
+fr = "Impossible de supprimer {value_1} : {error}"
+
+[daemon.cloud_apply.read]
+en = "cannot read {path}: {why}"
+fr = "Impossible de lire {path} : {why}"
+
+[daemon.cloud_apply.remove_2]
+en = "cannot remove {file}: {error}"
+fr = "Impossible de supprimer {file} : {error}"
+
+[daemon.cloud_apply.manifest_names_no_checkout]
+en = "the manifest names no checkout"
+fr = "Le manifeste ne désigne aucun arbre de travail"
+
+[daemon.cloud_apply.two_checkouts_would_share]
+en = "two checkouts would share {other} and {dest}"
+fr = "Deux arbres de travail partageraient {other} et {dest}"
+
+[daemon.cloud_apply.read_prepared_checkout_s_remotes]
+en = "cannot read the prepared checkout's remotes"
+fr = "Impossible de lire les dépôts distants de l’arbre de travail préparé"
+
+[daemon.cloud_apply.cloning]
+en = "cloning {url}"
+fr = "Clonage de {url}"
+
+[daemon.cloud_apply.unpacking]
+en = "unpacking {name}"
+fr = "Décompression de {name}"
+
+[daemon.cloud_apply.rebuilding]
+en = "rebuilding {name}"
+fr = "Reconstruction de {name}"
+
+[daemon.cloud_apply.clear_branch]
+en = "cannot clear branch.{branch}.{key}"
+fr = "Impossible d’effacer branch.{branch}.{key}"
+
+[daemon.cloud_apply.message]
+en = "{name} for {name_2}"
+fr = "{name} pour {name_2}"
+
+[daemon.cloud_apply.job_has_no_name]
+en = "job has no name"
+fr = "La tâche n’a pas de nom"
+
+[daemon.cloud_apply.manifest_primary_checkout_missing]
+en = "manifest primary checkout is missing"
+fr = "L’arbre de travail principal du manifeste est manquant"
+
+[daemon.cloud_apply.invalid_environment_destination]
+en = "invalid environment destination {dir}"
+fr = "Destination d’environnement non valide : {dir}"
+
+[daemon.cloud_apply.prepared_repository]
+en = "{path} is not a prepared repository"
+fr = "{path} n’est pas un dépôt préparé"
+
+[daemon.cloud_apply.exists_already]
+en = "{path} exists already"
+fr = "{path} existe déjà"
+
+[daemon.cloud_apply.destination_has_no_parent]
+en = "destination has no parent"
+fr = "La destination n’a pas de répertoire parent"
+
+[daemon.cloud_apply.no_folder_install_omp]
+en = "no folder to install omp in"
+fr = "Aucun dossier où installer omp"
+
+[daemon.cloud_apply.install_omp]
+en = "cannot install omp {version}: {why}"
+fr = "Impossible d’installer omp {version} : {why}"
+
+[daemon.cloud_apply.installing_omp]
+en = "installing omp {version}"
+fr = "Installation de omp {version}"
+
+[daemon.cloud_apply.model_sign_ins_were_imported]
+en = "the model sign-ins were not imported: {why}"
+fr = "Les identifiants de connexion aux modèles n’ont pas été importés : {why}"
+
+[daemon.cloud_apply.conversation_names_no_pane_tab]
+en = "the conversation {archive} names no pane of the tab"
+fr = "La conversation {archive} ne désigne aucun volet de l’onglet"
+
+[daemon.cloud_apply.quote_omp_resume_machine_s_shell]
+en = "cannot quote {file} for omp --resume in the machine's shell {shell}"
+fr = "Impossible de protéger {file} par des guillemets pour omp --resume dans le shell {shell} de la machine"
+
+[daemon.cloud_apply.write]
+en = "cannot write {path}: {e}"
+fr = "Impossible d’écrire dans {path} : {e}"
+
+[daemon.cloud_apply.discovery_has_no_pane]
+en = "the discovery has no pane"
+fr = "Aucun volet n’a été détecté"
+
+[daemon.cloud_apply.run_omp_session_unpack]
+en = "cannot run omp session unpack: {e}"
+fr = "Impossible d’exécuter omp session unpack : {e}"
+
+[daemon.cloud_apply.omp_session_unpack_failed]
+en = "omp session unpack failed ({status})"
+fr = "Échec de omp session unpack ({status})"
+
+[daemon.cloud_apply.omp_session_unpack_printed_no_session]
+en = "omp session unpack printed no session file"
+fr = "omp session unpack n’a indiqué aucun fichier de session"
+
+[daemon.cloud_apply.omp_session_unpack_printed_which_no]
+en = "omp session unpack printed {file}, which is no session file"
+fr = "omp session unpack a indiqué {file}, qui n’est pas un fichier de session"
+
+[daemon.cloud_apply.pane_directory_under_home_starting_home]
+en = "pane directory {dir} is not under home; starting at home"
+fr = "Le répertoire du volet {dir} est en dehors du dossier personnel ; démarrage dans le dossier personnel"
+
+[daemon.cloud_apply.pane_directory_unsafe_starting_home]
+en = "pane directory {dir} is unsafe; starting at home"
+fr = "Le répertoire du volet {dir} n’est pas sûr ; démarrage dans le dossier personnel"
+
+[daemon.cloud_apply.create_starting_home]
+en = "cannot create {path}: {error}; starting at home"
+fr = "Impossible de créer {path} : {error} ; démarrage dans le dossier personnel"
+
+[daemon.cloud_apply.invalid_destination_expected_project]
+en = "invalid cloud destination {dir}: expected ~/project"
+fr = "Destination cloud non valide : {dir} (format attendu : ~/project)"
+
+[daemon.cloud_apply.invalid_destination_unsafe_path_component]
+en = "invalid cloud destination {dir}: unsafe path component"
+fr = "Destination cloud non valide : {dir} (composant du chemin non sûr)"
+
+[daemon.cloud_apply.resolve_home]
+en = "cannot resolve home {home}: {e}"
+fr = "Impossible de résoudre le chemin du dossier personnel {home} : {e}"
+
+[daemon.cloud_apply.exists_already_move_aside_send_again]
+en = "{dest} exists already; move it aside and send to cloud again"
+fr = "{dest} existe déjà ; déplacez-le, puis relancez l’envoi vers le cloud"
+
+[daemon.cloud_apply.create]
+en = "cannot create {parent}: {e}"
+fr = "Impossible de créer {parent} : {e}"
+
+[daemon.cloud_apply.resolve_2]
+en = "cannot resolve {parent}: {e}"
+fr = "Impossible de résoudre {parent} : {e}"
+
+[daemon.cloud_apply.unsafe_destination_parent]
+en = "unsafe cloud destination parent {parent}"
+fr = "Le répertoire parent de la destination cloud n’est pas sûr : {parent}"
+
+[daemon.cloud_apply.read_2]
+en = "cannot read {token}: {e}"
+fr = "Impossible de lire {token} : {e}"
+
+[daemon.cloud_apply.github_sign_failed]
+en = "GitHub sign-in failed: {why}"
+fr = "Échec de la connexion à GitHub : {why}"
+
+[daemon.cloud_apply.remove_3]
+en = "cannot remove {token}: {error}"
+fr = "Impossible de supprimer {token} : {error}"
+
+[daemon.cloud_apply.failed]
+en = "{what} failed ({status})"
+fr = "Échec de {what} ({status})"
+
+[daemon.cloud_apply.run]
+en = "cannot run {what}: {error}"
+fr = "Impossible d’exécuter {what} : {error}"
+
+[daemon.cloud_back.returned_tab_has_different_number_checkouts]
+en = "The returned tab has a different number of checkouts"
+fr = "L’onglet rapatrié contient un nombre différent d’arbres de travail"
+
+[daemon.cloud_back.returned_checkout_does_match]
+en = "The returned checkout does not match {dir}"
+fr = "L’arbre de travail rapatrié ne correspond pas à {dir}"
+
+[daemon.cloud_back.checkout_has_no_parent_folder]
+en = "The checkout has no parent folder"
+fr = "L’arbre de travail n’a pas de dossier parent"
+
+[daemon.cloud_back.checkout_has_no_folder_name]
+en = "The checkout has no folder name"
+fr = "L’arbre de travail n’a pas de nom de dossier"
+
+[daemon.cloud_back.inspect]
+en = "Cannot inspect {root}: {error}"
+fr = "Impossible d’inspecter {root} : {error}"
+
+[daemon.cloud_back.no_unused_branch_worktree_name]
+en = "No unused cloud branch or worktree name"
+fr = "Aucun nom de branche ou d’arbre de travail disponible dans le cloud"
+
+[daemon.cloud_back.create]
+en = "cannot create {local}: {e}"
+fr = "Impossible de créer {local} : {e}"
+
+[daemon.cloud_back.bring_back_cancelled]
+en = "bring back cancelled"
+fr = "Rapatriement annulé"
+
+[daemon.cloud_back.timed_out_downloading]
+en = "timed out downloading {remote}"
+fr = "Délai de téléchargement dépassé pour {remote}"
+
+[daemon.cloud_back.connection_lost_downloading]
+en = "connection lost downloading {remote}"
+fr = "Connexion perdue pendant le téléchargement de {remote}"
+
+[daemon.cloud_back.download]
+en = "cannot download {remote}: {error}"
+fr = "Impossible de télécharger {remote} : {error}"
+
+[daemon.cloud_back.inconsistent_byte_range_downloading]
+en = "inconsistent byte range downloading {remote}"
+fr = "Plage d’octets incohérente pendant le téléchargement de {remote}"
+
+[daemon.cloud_back.write]
+en = "cannot write {local}: {e}"
+fr = "Impossible d’écrire dans {local} : {e}"
+
+[daemon.cloud_back.no_bytes_received_downloading]
+en = "no bytes received downloading {remote}"
+fr = "Aucun octet reçu pendant le téléchargement de {remote}"
+
+[daemon.cloud_back.bring_back_canceled]
+en = "Bring back canceled"
+fr = "Rapatriement annulé"
+
+[daemon.cloud_back.resuming_machine]
+en = "Resuming cloud machine…"
+fr = "Reprise de la machine cloud…"
+
+[daemon.cloud_back.invalid_host]
+en = "Invalid cloud host: {e}"
+fr = "Hôte cloud non valide : {e}"
+
+[daemon.cloud_back.didn_answer]
+en = "Cloud daemon didn't answer: {e}"
+fr = "Le service cloud n’a pas répondu : {e}"
+
+[daemon.cloud_back.bring_back_question_closed]
+en = "Bring back question closed"
+fr = "La demande de confirmation du rapatriement a été fermée"
+
+[daemon.cloud_back.waiting_omp_finish]
+en = "Waiting for omp to finish…"
+fr = "En attente de la fin de omp…"
+
+[daemon.cloud_back.omp_didn_end_time_try_bring]
+en = "omp didn't end in time; try bring back after it exits"
+fr = "omp ne s’est pas arrêté à temps ; réessayez le rapatriement après sa fermeture"
+
+[daemon.cloud_back.packing_checkouts_conversations]
+en = "Packing cloud checkouts and conversations…"
+fr = "Mise en archive des arbres de travail et des conversations du cloud…"
+
+[daemon.cloud_back.packing_failed]
+en = "Cloud packing failed ({status}): {trim}"
+fr = "Échec de la mise en archive dans le cloud ({status}) : {trim}"
+
+[daemon.cloud_back.connection_lost]
+en = "Cloud connection was lost"
+fr = "Connexion au cloud perdue"
+
+[daemon.cloud_back.invalid_artifact_name]
+en = "Invalid cloud artifact name: {name}"
+fr = "Nom d’artefact cloud non valide : {name}"
+
+[daemon.cloud_back.downloading_mb]
+en = "Downloading {name} · {value_1}/{value_2} MB…"
+fr = "Téléchargement de {name} · {value_1}/{value_2} Mo…"
+
+[daemon.cloud_back.invalid_return_manifest]
+en = "Invalid cloud return manifest: {e}"
+fr = "Manifeste de rapatriement non valide : {e}"
+
+[daemon.cloud_back.restoring_checkouts_locally]
+en = "Restoring checkouts locally…"
+fr = "Restauration locale des arbres de travail…"
+
+[daemon.cloud_back.conversation_names_unknown_pane]
+en = "Cloud conversation names an unknown pane"
+fr = "La conversation du cloud fait référence à un volet inconnu"
+
+[daemon.cloud_back.omp_isn_installed_computer]
+en = "omp isn't installed on this computer"
+fr = "omp n’est pas installé sur cet ordinateur"
+
+[daemon.cloud_back.unpack_omp_conversation]
+en = "Couldn't unpack omp conversation: {e}"
+fr = "Impossible d’extraire la conversation omp : {e}"
+
+[daemon.cloud_back.omp_session_unpack_failed]
+en = "omp session unpack failed: {value_1}"
+fr = "Échec de l’extraction de la session omp : {value_1}"
+
+[daemon.cloud_back.omp_session_unpack_returned_no_session]
+en = "omp session unpack returned no session file"
+fr = "L’extraction de la session omp n’a produit aucun fichier de session"
+
+[daemon.cloud_back.doesn_know_how_shell_quotes_resume]
+en = "Aiden doesn't know how your shell quotes {file}. Resume it with omp yourself."
+fr = "Aiden ne sait pas comment votre shell gère les guillemets autour de {file}. Reprenez la session manuellement avec omp."
+
+[daemon.cloud_back.local_tab_opened]
+en = "Local tab was not opened"
+fr = "L’onglet local n’a pas été ouvert"
+
+[daemon.cloud_capture.create]
+en = "cannot create {dir}: {e}"
+fr = "Impossible de créer {dir} : {e}"
+
+[daemon.cloud_capture.finish_abort_merge_first]
+en = "Finish or abort the merge in {root} first"
+fr = "Terminez ou annulez d’abord la fusion dans {root}"
+
+[daemon.cloud_capture.write]
+en = "cannot write {index}: {e}"
+fr = "Impossible d’écrire dans {index} : {e}"
+
+[daemon.cloud_capture.copy_index]
+en = "cannot copy the index to {index}: {error}"
+fr = "Impossible de copier l’index Git vers {index} : {error}"
+
+[daemon.cloud_discover.has_no_commit]
+en = "{branch} has no commit: {error}"
+fr = "La branche {branch} ne contient aucun commit : {error}"
+
+[daemon.cloud_env_store.no_state_directory]
+en = "No Aiden state directory"
+fr = "Aucun dossier d’état de Aiden"
+
+[daemon.cloud_environment.environment_setup_must_empty]
+en = "environment setup must not be empty"
+fr = "La configuration de l’environnement ne doit pas être vide"
+
+[daemon.cloud_environment.environment_notes_exceed_16_kib_bytes]
+en = "environment notes exceed 16 KiB ({value_1} bytes)"
+fr = "Les notes de l’environnement dépassent 16 Kio ({value_1} octets)"
+
+[daemon.cloud_environment.environment_directory_must_absolute_home_relative]
+en = "environment directory must be absolute or home-relative"
+fr = "Le chemin du dossier de l’environnement doit être absolu ou relatif au dossier personnel"
+
+[daemon.cloud_environment.environment_variable_key_must_match_za]
+en = "environment variable key {value_1} must match [A-Za-z_][A-Za-z0-9_]*"
+fr = "Le nom de la variable d’environnement {value_1} doit respecter le motif [A-Za-z_][A-Za-z0-9_]*"
+
+[daemon.cloud_environment.determine_project_upstream]
+en = "cannot determine project upstream: {value_1}"
+fr = "Impossible de déterminer le dépôt distant amont du projet : {value_1}"
+
+[daemon.cloud_environment.project_has_no_root_commit]
+en = "project has no root commit"
+fr = "Le projet ne contient aucun commit racine"
+
+[daemon.cloud_environments.sign_aiden_again]
+en = "Sign in to Aiden again"
+fr = "Reconnectez-vous à Aiden"
+
+[daemon.cloud_environments.project_needs_upstream_local_default_branch]
+en = "The project needs an upstream remote and a local default branch"
+fr = "Le projet doit avoir un dépôt distant amont et une branche locale par défaut"
+
+[daemon.cloud_environments.environment_conflict]
+en = "Environment conflict: {value_1}"
+fr = "Conflit d’environnement : {value_1}"
+
+[daemon.cloud_environments.invalid_aiden_origin]
+en = "Invalid Aiden Cloud origin"
+fr = "Origine Aiden Cloud non valide"
+
+[daemon.cloud_environments.ready_build_has_no_completion_time]
+en = "Ready build has no completion time"
+fr = "La compilation est prête, mais son heure de fin est inconnue"
+
+[daemon.cloud_environments.missing_log_redirect]
+en = "Missing log redirect"
+fr = "Redirection vers le journal manquante"
+
+[daemon.cloud_environments.invalid_log_url]
+en = "Invalid log URL"
+fr = "URL du journal non valide"
+
+[daemon.cloud_job.send_canceled]
+en = "The cloud send was canceled"
+fr = "L’envoi vers le cloud a été annulé"
+
+[daemon.cloud_job.send_stopped]
+en = "the cloud send stopped"
+fr = "L’envoi vers le cloud s’est arrêté"
+
+[daemon.cloud_job.checkout_has_no_project_identity]
+en = "This checkout has no cloud project identity: {error}"
+fr = "Cet arbre de travail n’est associé à aucun identifiant de projet cloud : {error}"
+
+[daemon.cloud_job.machine_runs_protocol_send_needs_later]
+en = "This machine runs Aiden protocol {version}; cloud send needs {value_2} or later"
+fr = "Cette machine utilise la version {version} du protocole Aiden ; l’envoi vers le cloud nécessite la version {value_2} ou une version ultérieure"
+
+[daemon.cloud_job.machine_said_nothing_about_where_tab]
+en = "The machine said nothing about where the tab landed"
+fr = "La machine n’a pas indiqué où l’onglet a été ouvert"
+
+[daemon.cloud_job.machine_s_unusable]
+en = "The machine's {SENT} is unusable: {error}"
+fr = "La valeur {SENT} de la machine est inutilisable : {error}"
+
+[daemon.cloud_job.has_no_environment_fix]
+en = "{project} has no cloud environment to fix"
+fr = "{project} n’a aucun environnement cloud à réparer"
+
+[daemon.cloud_job.machine_s_session_didn_answer]
+en = "This machine's session daemon didn't answer: {error}"
+fr = "Le démon de session de cette machine n’a pas répondu : {error}"
+
+[daemon.cloud_job.omp_didn_end_time_send_again]
+en = "omp didn't end in time; send to cloud again once it has"
+fr = "omp ne s’est pas arrêté à temps ; relancer l’envoi vers le cloud une fois omp arrêté"
+
+[daemon.cloud_job.omp_version_said_which_names_no]
+en = "omp --version said {value_1}, which names no version"
+fr = "omp --version a renvoyé {value_1}, sans indiquer de version"
+
+[daemon.cloud_job.omp_pane_left_tab]
+en = "An omp pane left the tab"
+fr = "Un volet omp a quitté l’onglet"
+
+[daemon.cloud_job.write]
+en = "Cannot write {path}: {error}"
+fr = "Impossible d’écrire dans {path} : {error}"
+
+[daemon.cloud_job.omp_isn_installed_computer]
+en = "omp isn't installed on this computer"
+fr = "omp n’est pas installé sur cet ordinateur"
+
+[daemon.cloud_job.run_omp]
+en = "Couldn't run omp {what}: {error}"
+fr = "Impossible d’exécuter omp {what} : {error}"
+
+[daemon.cloud_job.omp_failed]
+en = "omp {what} failed ({status}): {value_2}"
+fr = "Échec de omp {what} ({status}) : {value_2}"
+
+[daemon.cloud_job.sandbox_has_no_envd_access_token]
+en = "The sandbox has no envd access token"
+fr = "Le bac à sable n’a pas de jeton d’accès à envd"
+
+[daemon.cloud_job.encode_boot_request]
+en = "Cannot encode the boot request: {error}"
+fr = "Impossible d’encoder la requête de démarrage : {error}"
+
+[daemon.cloud_job.sandbox_did_boot]
+en = "The sandbox did not boot"
+fr = "Le bac à sable n’a pas démarré"
+
+[daemon.cloud_job.sandbox_s_host_key_unusable]
+en = "The sandbox's host key is unusable: {error}"
+fr = "La clé d’hôte du bac à sable est inutilisable : {error}"
+
+[daemon.cloud_job.sandbox_s_endpoint_id_unusable]
+en = "The sandbox's endpoint id is unusable: {error}"
+fr = "L’identifiant du point de terminaison du bac à sable est inutilisable : {error}"
+
+[daemon.cloud_job.sandbox_s_host_key_has_no]
+en = "The sandbox's host key has no endpoint id"
+fr = "La clé d’hôte du bac à sable ne contient pas d’identifiant de point de terminaison"
+
+[daemon.cloud_job.sandbox_s_host_key_fingerprint_differs]
+en = "The sandbox's host key fingerprint differs"
+fr = "L’empreinte de la clé d’hôte du bac à sable ne correspond pas"
+
+[daemon.cloud_job.generate_boot_seed]
+en = "Cannot generate boot seed: {error}"
+fr = "Impossible de générer la graine de démarrage : {error}"
+
+[daemon.cloud_job.generate_sandbox_idempotency_key]
+en = "Cannot generate sandbox idempotency key: {error}"
+fr = "Impossible de générer la clé d’idempotence du bac à sable : {error}"
+
+[daemon.cloud_job.read]
+en = "Cannot read {name}: {error}"
+fr = "Impossible de lire {name} : {error}"
+
+[daemon.cloud_job.read_model_sign_ins]
+en = "Cannot read the model sign-ins: {error}"
+fr = "Impossible de lire les informations de connexion aux modèles : {error}"
+
+[daemon.cloud_job.encode_manifest]
+en = "Cannot encode the manifest: {error}"
+fr = "Impossible d’encoder le manifeste : {error}"
+
+[daemon.cloud_job.uploading_machine_failed]
+en = "Uploading {file} to the machine failed: {error}"
+fr = "Échec de l’envoi de {file} vers la machine : {error}"
+
+[daemon.cloud_job.machine_run]
+en = "The machine could not run {MACHINE_AIDEN}: {error}"
+fr = "La machine n’a pas pu exécuter {MACHINE_AIDEN} : {error}"
+
+[daemon.cloud_job.connection_machine_lost]
+en = "The connection to the machine was lost"
+fr = "La connexion à la machine a été perdue"
+
+[daemon.cloud_machines.no_state_directory]
+en = "No Aiden state directory"
+fr = "Aucun répertoire d’état de Aiden"
+
+[daemon.cloud_pack.omp_isn_installed_machine]
+en = "omp isn't installed on this machine"
+fr = "omp n’est pas installé sur cette machine"
+
+[daemon.cloud_pack.resolve]
+en = "cannot resolve {dir}: {e}"
+fr = "Impossible de résoudre {dir} : {e}"
+
+[daemon.cloud_pack.remove]
+en = "cannot remove {marker}: {e}"
+fr = "Impossible de supprimer {marker} : {e}"
+
+[daemon.cloud_pack.read]
+en = "cannot read {path}: {e}"
+fr = "Impossible de lire {path} : {e}"
+
+[daemon.cloud_pack.has_no_committed_head]
+en = "{root} has no committed HEAD"
+fr = "Dans {root}, HEAD ne pointe vers aucun commit"
+
+[daemon.cloud_pack.pack]
+en = "cannot pack {root}: {e}"
+fr = "Impossible d’empaqueter {root} : {e}"
+
+[daemon.cloud_pack.run_omp_session_pack]
+en = "cannot run omp session pack for {file}: {e}"
+fr = "Impossible d’exécuter omp session pack pour {file} : {e}"
+
+[daemon.cloud_pack.omp_session_pack_failed]
+en = "omp session pack for {file} failed ({status}): {value_3}"
+fr = "Échec de omp session pack pour {file} ({status}) : {value_3}"
+
+[daemon.cloud_pack.omp_session_pack_did_create]
+en = "omp session pack did not create {archive}"
+fr = "omp session pack n’a pas créé {archive}"
+
+[daemon.cloud_pack.encode_back_json]
+en = "cannot encode back.json: {e}"
+fr = "Impossible d’encoder back.json : {e}"
+
+[daemon.cloud_pack.write]
+en = "cannot write {marker}: {e}"
+fr = "Impossible d’écrire dans {marker} : {e}"
+
+[daemon.cloud_pack.git]
+en = "git {value_1} in {root}: {e}"
+fr = "git {value_1} dans {root} : {e}"
+
+[daemon.cloud_provider.sign_aiden_again]
+en = "Sign in to Aiden again"
+fr = "Reconnectez-vous à Aiden"
+
+[daemon.cloud_provider.set_self_hosted_e2b_api_url]
+en = "Set your self-hosted E2B API URL or domain"
+fr = "Indiquer l’URL ou le domaine de l’API E2B auto-hébergée"
+
+[daemon.cloud_provider.set_self_hosted_e2b_api_key]
+en = "Set your self-hosted E2B API key"
+fr = "Indiquer la clé de l’API E2B auto-hébergée"
+
+[daemon.cloud_provider.read_self_hosted_e2b_api_key]
+en = "Could not read your self-hosted E2B API key: {value_1}"
+fr = "Impossible de lire la clé de l’API E2B auto-hébergée : {value_1}"
+
+[daemon.cloud_provider.build_s_machine_template_server_see]
+en = "Build Aiden's machine template on your server (see Aiden docs: cloud/self-hosted)"
+fr = "Construire le modèle de machine Aiden sur votre serveur (voir la documentation de Aiden : cloud/self-hosted)"
+
+[daemon.main.serve_headless_dev_session_accept_connections]
+en = "aiden serve is the headless dev session; to accept remote connections run: aiden remote serve"
+fr = "aiden serve lance une session de développement sans interface graphique ; pour accepter les connexions distantes, exécuter : aiden remote serve"
+
+[daemon.mod.unknown_argument_usage_socket_path_login]
+en = "aiden daemon: unknown argument {other}\nusage: aiden daemon [--socket PATH] [--login]\n       aiden daemon stop [--socket PATH]"
+fr = "aiden daemon : argument inconnu {other}\nUtilisation : aiden daemon [--socket PATH] [--login]\n              aiden daemon stop [--socket PATH]"
+
+[daemon.mod.no_directory_socket]
+en = "aiden daemon: no directory for the socket"
+fr = "aiden daemon : aucun répertoire pour le socket"
+
+[daemon.omp.omp_found_ai_help_runs_through]
+en = "omp not found: AI help runs through omp, install it from omp.sh"
+fr = "omp introuvable : l’assistance IA utilise omp ; l’installer depuis omp.sh"
+
+[daemon.omp.run_omp]
+en = "cannot run omp: {value_1}"
+fr = "Impossible d’exécuter omp : {value_1}"
+
+[daemon.omp.omp_did_answer_within_s]
+en = "omp did not answer within {value_1} s"
+fr = "omp n’a pas répondu dans les {value_1} s"
+
+[daemon.omp.omp]
+en = "omp: {message}"
+fr = "omp : {message}"
+
+[daemon.omp.connection_host_dropped_before_omp_answered]
+en = "the connection to the host dropped before omp answered"
+fr = "La connexion à l’hôte a été interrompue avant la réponse de omp"
+
+[daemon.open.window_s_socket_taken]
+en = "the window's socket is taken"
+fr = "Le socket de la fenêtre est déjà utilisé"
+
+[daemon.open.no_directory_s_socket]
+en = "no directory for the daemon's socket"
+fr = "Aucun répertoire pour le socket du démon"
+
+[daemon.open.crash_pane_must_run_inside_pane]
+en = "crash-pane must run inside a Aiden pane"
+fr = "crash-pane doit être exécuté dans un volet Aiden"
+
+[daemon.open.developer_triggered_pane_crash]
+en = "Developer-triggered pane crash"
+fr = "Plantage du volet déclenché par le développeur"
+
+[daemon.open.no_pane_connection]
+en = "no pane daemon connection"
+fr = "Aucune connexion au démon du volet"
+
+[daemon.open.no_window_takes_pane_crash_requests]
+en = "no window takes pane crash requests"
+fr = "Aucune fenêtre n’accepte les demandes de plantage de volet"
+
+[daemon.open.window_did_crash_invoking_pane]
+en = "the window did not crash the invoking pane"
+fr = "La fenêtre n’a pas fait planter le volet à l’origine de la demande"
+
+[daemon.open.runs_pane_only]
+en = "this runs in a pane of Aiden only"
+fr = "Cette commande ne peut être exécutée que dans un volet Aiden"
+
+[daemon.open.no_window_shows_pane]
+en = "no Aiden window shows this pane"
+fr = "Aucune fenêtre Aiden n’affiche ce volet"
+
+[daemon.open.window_showing_pane_too_old_transfer]
+en = "the Aiden window showing this pane is too old to transfer files; update Aiden on its machine"
+fr = "La fenêtre Aiden qui affiche ce volet est trop ancienne pour transférer des fichiers ; mettre à jour Aiden sur la machine qui l’affiche"
+
+[daemon.open.window_left_before_transfer_finished]
+en = "the Aiden window left before the transfer finished"
+fr = "La fenêtre Aiden s’est déconnectée avant la fin du transfert"
+
+[daemon.open.window_answered_no_blocks]
+en = "the window answered no blocks"
+fr = "La fenêtre n’a renvoyé aucun bloc"
+
+[daemon.outbox.client_output_backlog_exceeded]
+en = "client output backlog exceeded"
+fr = "La file d’attente de sortie du client a dépassé sa limite"
+
+[daemon.outbox.client_output_stream_closed]
+en = "client output stream closed"
+fr = "Le flux de sortie du client est fermé"
+
+[daemon.push_store.push_gateway_https_address]
+en = "the push gateway is not an https:// address"
+fr = "L’adresse de la passerelle push n’est pas une adresse https://"
+
+[daemon.push_store.grant_s_id_one_push_gateway]
+en = "the grant's id is not one a push gateway gives"
+fr = "L’identifiant de l’autorisation n’a pas le format attendu d’une passerelle push"
+
+[daemon.push_store.grant_s_secret_one_push_gateway]
+en = "the grant's secret is not one a push gateway gives"
+fr = "Le secret de l’autorisation n’a pas le format attendu d’une passerelle push"
+
+[daemon.push_store.another_client_gave_host_grant]
+en = "another client gave this host that grant"
+fr = "Un autre client a transmis cette autorisation à cet hôte"
+
+[daemon.push_store.host_save_grant]
+en = "this host cannot save the grant ({value_1})"
+fr = "Cet hôte ne peut pas enregistrer l’autorisation ({value_1})"
+
+[daemon.remote.usage_serve_user_listen_addr_port]
+en = "usage: aiden remote serve [--user] [--listen ADDR:PORT] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--relay URL|none] [--relay-ca FILE] [--no-stun] [--no-portmap]\n       aiden remote host-key [--user | --state-dir DIR]\n       aiden remote install [--user] [--state-dir DIR]\n       aiden remote update [HOST]\n       aiden remote trust HOST[:PORT] SHA256:…\n       aiden remote setup [user@]HOST[:SSH-PORT]\n       aiden remote pair\n       aiden remote doctor [user@]HOST | --host [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…]\n       aiden remote hosts | discover\n       aiden remote forget ADDRESS\n       aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+fr = "Utilisation : aiden remote serve [--user] [--listen ADDR:PORT] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--relay URL|none] [--relay-ca FILE] [--no-stun] [--no-portmap]\n       aiden remote host-key [--user | --state-dir DIR]\n       aiden remote install [--user] [--state-dir DIR]\n       aiden remote update [HOST]\n       aiden remote trust HOST[:PORT] SHA256:…\n       aiden remote setup [user@]HOST[:SSH-PORT]\n       aiden remote pair\n       aiden remote doctor [user@]HOST | --host [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…]\n       aiden remote hosts | discover\n       aiden remote forget ADDRESS\n       aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+
+[daemon.remote.usage_serve_user_listen_addr_port_2]
+en = "usage: aiden remote serve [--user] [--listen ADDR:PORT] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--relay URL|none] [--relay-ca FILE] [--no-stun] [--no-portmap]\n       aiden remote host-key [--user | --state-dir DIR]\n       aiden remote install [--user] {start} [--prefix DIR] [--state-dir DIR] [--allow USER]...\n       aiden remote update [HOST]\n       aiden remote trust HOST[:PORT] SHA256:…\n       aiden remote setup [user@]HOST[:SSH-PORT]\n       aiden remote pair\n       aiden remote doctor [user@]HOST | --host [--mode system|user] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…] [--user NAME]\n       aiden remote hosts | discover\n       aiden remote forget ADDRESS\n       aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+fr = "Utilisation : aiden remote serve [--user] [--listen ADDR:PORT] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--relay URL|none] [--relay-ca FILE] [--no-stun] [--no-portmap]\n       aiden remote host-key [--user | --state-dir DIR]\n       aiden remote install [--user] {start} [--prefix DIR] [--state-dir DIR] [--allow USER]...\n       aiden remote update [HOST]\n       aiden remote trust HOST[:PORT] SHA256:…\n       aiden remote setup [user@]HOST[:SSH-PORT]\n       aiden remote pair\n       aiden remote doctor [user@]HOST | --host [--mode system|user] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…] [--user NAME]\n       aiden remote hosts | discover\n       aiden remote forget ADDRESS\n       aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+
+[daemon.remote.tailscale_whois]
+en = "tailscale whois: {e}"
+fr = "tailscale whois: {e}"
+
+[daemon.remote.tailscale_identity_may_act]
+en = "tailscale identity {principal} may not act as {name}"
+fr = "L’identité Tailscale {principal} n’est pas autorisée à agir en tant que {name}"
+
+[daemon.remote.usage_forget_address]
+en = "usage: aiden remote forget ADDRESS"
+fr = "Utilisation : aiden remote forget ADDRESS"
+
+[daemon.remote.forget]
+en = "aiden remote forget: {error}"
+fr = "aiden remote forget: {error}"
+
+[daemon.remote.usage_trust_host_port_sha256_run]
+en = "usage: aiden remote trust HOST[:PORT] SHA256:…\nRun on the device that connects: pins the host's key, the SHA256: fingerprint `aiden remote host-key` prints on the host (`sudo aiden remote host-key` for the system service)."
+fr = "Utilisation : aiden remote trust HOST[:PORT] SHA256:…\nÀ exécuter sur l’appareil qui se connecte : cette commande épingle la clé de l’hôte à partir de l’empreinte SHA256: affichée sur l’hôte par `aiden remote host-key` (`sudo aiden remote host-key` pour le service système)."
+
+[daemon.remote.trust]
+en = "aiden remote trust: {error}"
+fr = "aiden remote trust: {error}"
+
+[daemon.remote_attach.usage]
+en = "usage: aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+fr = "Utilisation : aiden remote windows HOST\n       aiden remote attach HOST [WINDOW]"
+
+[daemon.remote_attach.windows]
+en = "aiden remote windows: {error}"
+fr = "aiden remote windows : {error}"
+
+[daemon.remote_attach.attach]
+en = "aiden remote attach: {error}"
+fr = "aiden remote attach : {error}"
+
+[daemon.remote_attach.pane_count]
+en = "{count, plural, one {1 pane} other {{count} panes}}"
+fr = "{count, plural, one {1 volet} many {{count} volets} other {{count} volets}}"
+
+[daemon.remote_attach.window_open]
+en = "open"
+fr = "ouvrir"
+
+[daemon.remote_attach.no_window_open]
+en = "no window open"
+fr = "aucune fenêtre ouverte"
+
+[daemon.remote_attach.no_answer]
+en = "{host} didn't say what its windows show"
+fr = "{host} n’a pas indiqué ce que montrent ses fenêtres"
+
+[daemon.remote_attach.too_old]
+en = "{host} runs an older Aiden: update it (aiden remote update {host}) to list its windows"
+fr = "{host} exécute une version plus ancienne de Aiden : mettez-le à jour (aiden remote update {host}) pour lister ses fenêtres"
+
+[daemon.remote_attach.no_such_window]
+en = "{host} has no window {window}; its windows: {windows}"
+fr = "{host} n’a pas de fenêtre {window} ; ses fenêtres : {windows}"
+
+[daemon.remote_attach.nothing_running]
+en = "{host} runs no sessions to attach to"
+fr = "{host} n’exécute aucune session à laquelle se rattacher"
+
+[daemon.remote_attach.name_one]
+en = "{host} runs sessions in several windows; name one: aiden remote attach {host} WINDOW"
+fr = "{host} exécute des sessions dans plusieurs fenêtres ; précisez-en une : aiden remote attach {host} WINDOW"
+
+[daemon.remote_attach.which]
+en = "Window to attach to ({windows}):"
+fr = "Fenêtre à laquelle se rattacher ({windows}) :"
+
+[daemon.remote_attach.showing]
+en = "Opening window {window} of {host} in Aiden"
+fr = "Ouverture de la fenêtre {window} de {host} dans Aiden"
+
+[daemon.remote_attach.cannot_start_aiden]
+en = "couldn't start Aiden: {error}"
+fr = "impossible de démarrer Aiden : {error}"
+
+[daemon.remote_boot.read_boot_file]
+en = "cannot read boot file: {value_1}"
+fr = "Impossible de lire le fichier d’amorçage : {value_1}"
+
+[daemon.remote_boot.malformed_boot_file]
+en = "malformed boot file: {value_1}"
+fr = "Fichier d’amorçage mal formé : {value_1}"
+
+[daemon.remote_boot.bad_boot_seed]
+en = "bad boot seed"
+fr = "Graine d’amorçage non valide"
+
+[daemon.remote_boot.source_sha_256_mismatch]
+en = "source SHA-256 mismatch"
+fr = "L’empreinte SHA-256 de la source ne correspond pas"
+
+[daemon.remote_boot.source_download_failed]
+en = "source download failed: {value_1}"
+fr = "Échec du téléchargement de la source : {value_1}"
+
+[daemon.remote_boot.git_failed]
+en = "git failed: {value_1}"
+fr = "Échec de Git : {value_1}"
+
+[daemon.remote_boot.boot_i_o]
+en = "boot I/O: {value_1}"
+fr = "Entrées/sorties à l’amorçage : {value_1}"
+
+[daemon.remote_boot.authorized_key_must_one_nonempty_line]
+en = "authorized key must be one nonempty line"
+fr = "La clé autorisée doit tenir sur une seule ligne non vide"
+
+[daemon.remote_boot.setup_timed_out]
+en = "setup timed out"
+fr = "Délai de configuration dépassé"
+
+[daemon.remote_boot.usage_boot_file]
+en = "usage: aiden remote boot FILE"
+fr = "Utilisation : aiden remote boot FILE"
+
+[daemon.remote_boot.home_set]
+en = "HOME is not set"
+fr = "HOME n’est pas défini"
+
+[daemon.remote_boot.boot]
+en = "aiden remote boot: {error}"
+fr = "aiden remote boot: {error}"
+
+[daemon.remote_client.no_config_directory]
+en = "no config directory"
+fr = "Aucun répertoire de configuration"
+
+[daemon.remote_client.host_answered_update_unexpectedly]
+en = "The host answered the update unexpectedly: {other}"
+fr = "Réponse inattendue de l’hôte à la mise à jour : {other}"
+
+[daemon.remote_control.no_user_name_service_s_pipe]
+en = "no user name for the service's pipe"
+fr = "Aucun nom d’utilisateur pour le canal nommé du service"
+
+[daemon.remote_control.s_service]
+en = "Aiden's remote service: {e}"
+fr = "Service distant de Aiden : {e}"
+
+[daemon.remote_control.ask_s_service_stop]
+en = "Couldn't ask Aiden's remote service to stop: {e}"
+fr = "Impossible de demander l’arrêt du service distant de Aiden : {e}"
+
+[daemon.remote_control.s_service_pid_didn_stop]
+en = "Aiden's remote service (pid {pid}) didn't stop"
+fr = "Le service distant de Aiden (PID {pid}) ne s’est pas arrêté"
+
+[daemon.remote_doctor.reached_endpoint_id_through_relay_udp]
+en = "reached by endpoint id: through the relay, not UDP"
+fr = "Connexion par identifiant de point de terminaison : via le relais, et non en UDP"
+
+[daemon.remote_doctor.no_address_try]
+en = "no address to try"
+fr = "Aucune adresse à tester"
+
+[daemon.remote_doctor.tried_host_key_must_pinned_vouched]
+en = "not tried: the host key must be pinned (or vouched for) first"
+fr = "Aucun essai : il faut d’abord épingler la clé de l’hôte ou la faire valider"
+
+[daemon.remote_doctor.name_user_host_port_user_endpoint]
+en = "name it [user@]host[:port] or [user@]<endpoint id>"
+fr = "Indiquer la cible sous la forme [user@]host[:port] ou [user@]<endpoint id>"
+
+[daemon.remote_doctor.looks_names_up_dns_ssh_config]
+en = "Aiden looks names up in DNS, not in ~/.ssh/config (HostName, ProxyCommand); use the address, or reach a host behind a jump host by its endpoint id (`aiden remote host-key` on it prints it, with sudo for the system service)"
+fr = "Aiden résout les noms via le DNS, sans consulter ~/.ssh/config (HostName, ProxyCommand). Utiliser l’adresse ou, si l’hôte est derrière un bastion, son identifiant de point de terminaison (lancer `aiden remote host-key` sur l’hôte pour l’afficher, avec sudo pour le service système)"
+
+[daemon.remote_doctor.no_ssh_agent_ssh_auth_sock]
+en = "no ssh-agent (SSH_AUTH_SOCK unset, or IdentityAgent none)"
+fr = "Aucun ssh-agent (SSH_AUTH_SOCK non défini ou IdentityAgent none)"
+
+[daemon.remote_doctor.socket_stale_tmux_after_reattaching_eval]
+en = "the socket is stale (in tmux after reattaching: `eval \"$(tmux show-environment -s SSH_AUTH_SOCK)\"`) or the agent is not running"
+fr = "Le socket n’est plus valide (dans tmux, après avoir repris la session : `eval \"$(tmux show-environment -s SSH_AUTH_SOCK)\"`) ou l’agent n’est pas lancé"
+
+[daemon.remote_doctor.use_ed25519_ecdsa_rsa_2048_bits]
+en = "use an ed25519, ecdsa or rsa (2048 bits or more) key; encrypted ones via ssh-agent"
+fr = "Utiliser une clé ed25519, ecdsa ou rsa (2 048 bits ou plus) ; passer par ssh-agent pour les clés chiffrées"
+
+[daemon.remote_doctor.nothing_log]
+en = "nothing to log in with"
+fr = "Aucun moyen de s’authentifier"
+
+[daemon.remote_doctor.run_doctor_host_there_relay_check]
+en = "run `aiden remote doctor --host` there: its relay check says whether it reaches the relay"
+fr = "Exécuter `aiden remote doctor --host` sur cet hôte : le test indique si le relais est joignable"
+
+[daemon.remote_doctor.direct_path_start]
+en = "on a direct path from the start"
+fr = "Connexion directe dès le départ"
+
+[daemon.remote_doctor.ssh_add_key_host_authorizes]
+en = "`ssh-add` a key the host authorizes"
+fr = "Ajouter avec `ssh-add` une clé autorisée par l’hôte"
+
+[daemon.remote_doctor.see_failing_warning_checks_above]
+en = "see the failing and warning checks above"
+fr = "Voir les vérifications en échec et les avertissements ci-dessus"
+
+[daemon.remote_doctor.system_service_logins_through_pam]
+en = "the system service (logins through PAM)"
+fr = "Service système (authentification via PAM)"
+
+[daemon.remote_doctor.system_service_checked_without_root_some]
+en = "the system service, checked without root: some files are unreadable"
+fr = "Service système vérifié sans les droits root : certains fichiers sont illisibles"
+
+[daemon.remote_doctor.run_root_sudo_doctor_host]
+en = "run it as root: sudo aiden remote doctor --host"
+fr = "Exécuter en tant que root : sudo aiden remote doctor --host"
+
+[daemon.remote_doctor.turn_settings_hosts_share_sessions]
+en = "turn on Settings › Hosts › Share sessions"
+fr = "Activer Paramètres › Hôtes › Partager les sessions"
+
+[daemon.remote_doctor.chown_root_chmod_go_w_every]
+en = "chown root and chmod go-w it and every directory above it, and name it by a way through root's symbolic links only (or pick another --state-dir)"
+fr = "Appliquer chown root et chmod go-w au répertoire et à tous ses parents, puis indiquer un chemin dont tous les liens symboliques appartiennent à root (ou choisir un autre --state-dir)"
+
+[daemon.remote_doctor.pass_key_sha256_follow_one_key]
+en = "pass --key SHA256:… to follow one key through"
+fr = "Indiquer --key SHA256:… pour suivre une clé de bout en bout"
+
+[daemon.remote_doctor.pass_key_sha256_user_name_follow]
+en = "pass --key SHA256:… [--user NAME] to follow one key through"
+fr = "Indiquer --key SHA256:… [--user NAME] pour suivre une clé de bout en bout"
+
+[daemon.remote_doctor.name_existing_account_spelled_system_does]
+en = "name an existing account, spelled as the system does"
+fr = "Indiquer un compte existant en reprenant exactement son nom dans le système"
+
+[daemon.remote_doctor.name_user_user_name_one_key]
+en = "name the user with --user, or name one in the key's [[allow]] rule"
+fr = "Indiquer l’utilisateur avec --user ou dans la règle [[allow]] de la clé"
+
+[daemon.remote_doctor.pass_sha256_fingerprint_openssh_public_key]
+en = "pass a SHA256:… fingerprint or an OpenSSH public key"
+fr = "Indiquer une empreinte SHA256:… ou une clé publique OpenSSH"
+
+[daemon.remote_doctor.restart_service_rewrites_certificate_same_key]
+en = "restart the service: it rewrites the certificate over the same key"
+fr = "Redémarrer le service : il réécrit le certificat sans changer la clé"
+
+[daemon.remote_doctor.start_service_once_make_one_if]
+en = "start the service once to make one; if there was one, this directory did not survive (keep it on a disk that does, --state-dir) and clients will see a changed key"
+fr = "Démarrer le service une première fois pour créer une clé. S’il y en avait déjà une, le répertoire n’a pas été conservé et les clients verront que la clé a changé. Utiliser --state-dir pour choisir un disque persistant"
+
+[daemon.remote_doctor.running_administrator_out_terminal_s_reach]
+en = "running as administrator, out of this terminal's reach"
+fr = "En cours d’exécution avec les droits administrateur, hors de portée de ce terminal"
+
+[daemon.remote_doctor.run_administrator_s_terminal_stop_service]
+en = "run it from an administrator's terminal, or stop that service and run `aiden remote install --user` from this one"
+fr = "Exécuter la commande depuis un terminal administrateur, ou arrêter ce service et lancer `aiden remote install --user` depuis ce terminal"
+
+[daemon.remote_doctor.install_user_keeps_files_exist_starts]
+en = "aiden remote install --user (it keeps the files that exist and starts it)"
+fr = "aiden remote install --user (conserve les fichiers existants et démarre le service)"
+
+[daemon.remote_doctor.start_service_see_above]
+en = "start the service (see above)"
+fr = "Démarrer le service (voir ci-dessus)"
+
+[daemon.remote_doctor.service_runs_but_did_bind_see]
+en = "the service runs but did not bind it: see its log (--listen elsewhere?)"
+fr = "Le service tourne, mais n’écoute pas à cette adresse : consulter son journal (--listen pointe-t-il ailleurs ?)"
+
+[daemon.remote_doctor.installed]
+en = "not installed"
+fr = "Non installé"
+
+[daemon.remote_doctor.sudo_install]
+en = "sudo aiden remote install"
+fr = "sudo aiden remote install"
+
+[daemon.remote_doctor.sudo_install_keeps_files_exist]
+en = "sudo aiden remote install (it keeps the files that exist)"
+fr = "sudo aiden remote install (conserve les fichiers existants)"
+
+[daemon.remote_doctor.start_runtime]
+en = "cannot start a runtime"
+fr = "Impossible de démarrer un environnement d’exécution"
+
+[daemon.remote_doctor.status_ok]
+en = "ok  "
+fr = "OK  "
+
+[daemon.remote_doctor.status_warn]
+en = "warn"
+fr = "Attention"
+
+[daemon.remote_doctor.status_fail]
+en = "FAIL"
+fr = "ÉCHEC"
+
+[daemon.remote_doctor.status_skip]
+en = "skip"
+fr = "Ignoré"
+
+[daemon.remote_doctor.usage_1_1]
+en = "usage: aiden remote doctor [--punch] [user@]HOST\n       aiden remote doctor --host [--mode system|user] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…] [--user NAME]"
+fr = "Utilisation : aiden remote doctor [--punch] [user@]HOST\n              aiden remote doctor --host [--mode system|user] [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…] [--user NAME]"
+
+[daemon.remote_doctor.usage_2_1]
+en = "usage: aiden remote doctor [--punch] [user@]HOST\n       aiden remote doctor --host [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…]"
+fr = "Utilisation : aiden remote doctor [--punch] [user@]HOST\n              aiden remote doctor --host [--state-dir DIR] [--access FILE] [--authorized-keys FILE] [--port PORT] [--key SHA256:…]"
+
+[daemon.remote_doctor.fix]
+en = " — fix: {fix}"
+fr = " — solution : {fix}"
+
+[daemon.remote_doctor.doctor]
+en = "aiden remote doctor: {error}"
+fr = "aiden remote doctor : {error}"
+
+[daemon.remote_doctor.saved_host]
+en = " (saved host {target})"
+fr = " (hôte enregistré : {target})"
+
+[daemon.remote_doctor.endpoint_id_reached_through_relay]
+en = "{spec}{via}: endpoint id, reached through the relay"
+fr = "{spec}{via} : identifiant de point de terminaison, joignable via le relais"
+
+[daemon.remote_doctor.no_address]
+en = "no address"
+fr = "aucune adresse"
+
+[daemon.remote_doctor.message]
+en = " on {network}"
+fr = " sur {network}"
+
+[daemon.remote_doctor.reached_udp]
+en = "{spec}{via} is {addr}{over}, reached over UDP"
+fr = "{spec}{via} correspond à {addr}{over}, joignable en UDP"
+
+[daemon.remote_doctor.resolve]
+en = "cannot resolve {host}: {why}"
+fr = "impossible de résoudre {host} : {why}"
+
+[daemon.remote_doctor.answers_keys]
+en = "{path} answers, {keys} keys"
+fr = "{path} répond : {keys} clé(s)"
+
+[daemon.remote_doctor.offered]
+en = "{key} not offered: {reason}"
+fr = "{key} non proposée : {reason}"
+
+[daemon.remote_doctor.if_host_s_policy_takes_ssh]
+en = "if the host's policy takes SSH keys only: {fix}"
+fr = "si la politique de l’hôte n’accepte que les clés SSH : {fix}"
+
+[daemon.remote_doctor.host_presented_no_key]
+en = "the host presented no key"
+fr = "l’hôte n’a présenté aucune clé"
+
+[daemon.remote_doctor.reach_endpoint_id_through_relay_instead]
+en = "reach it by endpoint id through the relay instead (`aiden remote doctor {value_1}{id}`)"
+fr = "joignez plutôt l’hôte via le relais en utilisant l’identifiant du point de terminaison (`aiden remote doctor {value_1}{id}`)"
+
+[daemon.remote_doctor.reach_endpoint_id_through_relay_instead_2]
+en = "reach it by endpoint id through the relay instead (`aiden remote host-key` on the host prints it, with sudo for the system service)"
+fr = "joignez plutôt l’hôte via le relais en utilisant l’identifiant du point de terminaison (`aiden remote host-key` l’affiche sur l’hôte ; utilisez sudo pour le service système)"
+
+[daemon.remote_doctor.answers_udp_quic]
+en = "{addr} answers over UDP {port} (QUIC)"
+fr = "{addr} répond sur le port UDP {port} (QUIC)"
+
+[daemon.remote_doctor.no_answer_udp_cloudflare_mesh_s]
+en = "no answer over UDP {port} from {addr} over Cloudflare Mesh in {as_secs}s: the account's Gateway, the host's firewall, or the service is not running"
+fr = "aucune réponse de {addr} sur le port UDP {port} via Cloudflare Mesh au bout de {as_secs} s : blocage par le Gateway du compte ou le pare-feu de l’hôte, ou service à l’arrêt"
+
+[daemon.remote_doctor.let_udp_through_turn_gateway_s]
+en = "{instead}, or let UDP {port} through: turn on Gateway's UDP proxy, allow UDP {port} to the host in the Gateway network policies, and on a Windows host allow it in from the Mesh range (Windows Firewall blocks 100.96.0.0/12 by default)"
+fr = "{instead}, ou autorisez le trafic sur le port UDP {port} : activez le proxy UDP de Gateway, autorisez ce trafic vers l’hôte dans les règles réseau de Gateway et, si l’hôte est sous Windows, autorisez le trafic entrant depuis la plage Mesh (le pare-feu Windows bloque 100.96.0.0/12 par défaut)"
+
+[daemon.remote_doctor.no_answer_udp_s_firewall_nat]
+en = "no answer over UDP {port} from {addr} in {as_secs}s: firewall/NAT, or the service is not running"
+fr = "aucune réponse de {addr} sur le port UDP {port} au bout de {as_secs} s : blocage par le pare-feu ou le NAT, ou service à l’arrêt"
+
+[daemon.remote_doctor.let_udp_through]
+en = "{instead}, or let UDP {port} through to it"
+fr = "{instead}, ou autorisez le trafic vers l’hôte sur le port UDP {port}"
+
+[daemon.remote_doctor.udp]
+en = "UDP {port} to {addr}: {why}"
+fr = "port UDP {port} vers {addr} : {why}"
+
+[daemon.remote_doctor.no_relay_client]
+en = "no relay client: {error}"
+fr = "aucun client de relais : {error}"
+
+[daemon.remote_doctor.no_relay]
+en = "no relay"
+fr = "aucun relais"
+
+[daemon.remote_doctor.through_proxy]
+en = "through proxy {proxy}"
+fr = "via le proxy {proxy}"
+
+[daemon.remote_doctor.reachable_https]
+en = "{name} reachable over HTTPS ({way})"
+fr = "{name} est joignable en HTTPS ({way})"
+
+[daemon.remote_doctor.endpoint_id_linked]
+en = "endpoint id {id} is linked to {url}"
+fr = "l’identifiant de point de terminaison {id} est associé à {url}"
+
+[daemon.remote_doctor.host_linked_serve_running_there_relay]
+en = "the host is not linked to {url} (is `aiden remote serve` running there with a relay?)"
+fr = "l’hôte n’est pas associé à {url} (`aiden remote serve` y tourne-t-il avec un relais ?)"
+
+[daemon.remote_doctor.one_pinned]
+en = "{seen} is the one pinned in {value_1}"
+fr = "{seen} correspond à la clé épinglée dans {value_1}"
+
+[daemon.remote_doctor.host_presented_but_pinned_someone_may]
+en = "the host presented {seen}, but {pinned} is pinned: someone may be in between"
+fr = "l’hôte a présenté {seen}, mais la clé épinglée est {pinned} : un tiers pourrait intercepter la connexion"
+
+[daemon.remote_doctor.if_host_s_key_replaced_purpose]
+en = "if the host's key was replaced on purpose (rebuilt, or its state did not survive a reboot), check that {seen} is what `aiden remote host-key` prints on the host (`sudo aiden remote host-key` for the system service), then run on this device: aiden remote trust {authority} {seen}"
+fr = "si le changement de clé de l’hôte est attendu (hôte réinstallé ou état perdu au redémarrage), vérifiez que `aiden remote host-key` affiche bien {seen} sur l’hôte (`sudo aiden remote host-key` pour le service système), puis exécutez sur cet appareil : aiden remote trust {authority} {seen}"
+
+[daemon.remote_doctor.endpoint_id_key]
+en = "{seen}: the endpoint id is the key"
+fr = "{seen} : l’identifiant du point de terminaison sert de clé"
+
+[daemon.remote_doctor.vouched_pinned_endpoint_id]
+en = "{seen}, vouched for by pinned endpoint id {id}"
+fr = "{seen}, authentifiée par l’identifiant de point de terminaison épinglé {id}"
+
+[daemon.remote_doctor.pinned_yet]
+en = "{seen} is not pinned yet"
+fr = "{seen} n’est pas encore épinglée"
+
+[daemon.remote_doctor.check_what_host_key_prints_host]
+en = "check that it is what `aiden remote host-key` prints on the host (`sudo aiden remote host-key` for the system service), then run on this device: aiden remote trust {authority} {seen}"
+fr = "vérifiez que `aiden remote host-key` affiche bien cette clé sur l’hôte (`sudo aiden remote host-key` pour le service système), puis exécutez sur cet appareil : aiden remote trust {authority} {seen}"
+
+[daemon.remote_doctor.moved_relay_direct_path_ms_after]
+en = "moved from the relay to a direct path {as_millis} ms after the login"
+fr = "passage du relais à une connexion directe {as_millis} ms après l’authentification"
+
+[daemon.remote_doctor.still_relay_s_after_login]
+en = "still on the relay {as_secs} s after the login"
+fr = "la connexion passe toujours par le relais {as_secs} s après l’authentification"
+
+[daemon.remote_doctor.accepted]
+en = "accepted: {acting}"
+fr = "accepté : {acting}"
+
+[daemon.remote_doctor.agent_declined_sign_confirmation_hardware_key]
+en = "an agent that declined to sign (a confirmation, a hardware key) shows here too"
+fr = "un agent qui a refusé de signer (confirmation requise ou clé matérielle, par exemple) apparaît aussi ici"
+
+[daemon.remote_doctor.host_sudo_doctor_host_checks_pam]
+en = "on the host, `sudo aiden remote doctor --host{value_1}` checks the PAM profile and the service"
+fr = "sur l’hôte, `sudo aiden remote doctor --host{value_1}` vérifie le profil PAM et le service"
+
+[daemon.remote_doctor.needs_value]
+en = "{arg} needs a value"
+fr = "{arg} exige une valeur"
+
+[daemon.remote_doctor.mode_neither_system_nor_user]
+en = "--mode: {other} is neither system nor user"
+fr = "--mode : {other} n’est ni system ni user"
+
+[daemon.remote_doctor.port]
+en = "--port: {e}"
+fr = "--port : {e}"
+
+[daemon.remote_doctor.unknown_argument]
+en = "unknown argument {other}"
+fr = "argument inconnu : {other}"
+
+[daemon.remote_doctor.doctor_2]
+en = "aiden remote doctor: {error}\n{usage}"
+fr = "aiden remote doctor : {error}\n{usage}"
+
+[daemon.remote_doctor.doctor_user_has_no_password_database]
+en = "aiden remote doctor: this user has no password database entry"
+fr = "aiden remote doctor : cet utilisateur n’a pas d’entrée dans la base des mots de passe"
+
+[daemon.remote_doctor.doctor_username_userprofile_set]
+en = "aiden remote doctor: USERNAME or USERPROFILE is not set"
+fr = "aiden remote doctor : USERNAME ou USERPROFILE n’est pas défini"
+
+[daemon.remote_doctor.user_service_serve_user]
+en = "the user service (`aiden remote serve --user`) of {name}"
+fr = "le service utilisateur de {name} (`aiden remote serve --user`)"
+
+[daemon.remote_doctor.user_service]
+en = "the user service of {name}: {why}"
+fr = "le service utilisateur de {name} : {why}"
+
+[daemon.remote_doctor.only_root_change]
+en = "{dir} (only root can change it)"
+fr = "{dir} (seul root peut le modifier)"
+
+[daemon.remote_doctor.service_refuses_start]
+en = "the service refuses to start: {why}"
+fr = "le service refuse de démarrer : {why}"
+
+[daemon.remote_doctor.add_allow_rule_e_g_method]
+en = "add an [[allow]] rule to {path}, e.g. method = \"ssh-key\", identity = \"*\", users = [\"{me}\"] (any key in that user's authorized_keys), or identity = \"SHA256:…\" for one key"
+fr = "Ajoutez une règle [[allow]] à {path}, par exemple method = \"ssh-key\", identity = \"*\", users = [\"{me}\"] (toute clé du fichier authorized_keys de cet utilisateur), ou utilisez identity = \"SHA256:…\" pour n’autoriser qu’une seule clé"
+
+[daemon.remote_doctor.key_fingerprint]
+en = "{key}: not a key or fingerprint"
+fr = "{key} : ni une clé ni une empreinte"
+
+[daemon.remote_doctor.add_allow_rule_identity_any_listed]
+en = "add an [[allow]] rule with identity = \"{fingerprint}\" (or \"*\" for any listed key, never root) and users = [\"{user}\"]"
+fr = "Ajoutez une règle [[allow]] avec identity = \"{fingerprint}\" (ou \"*\" pour toute clé répertoriée, sans jamais autoriser l’accès en tant que root) et users = [\"{user}\"]"
+
+[daemon.remote_doctor.append_key_s_public_half]
+en = "append the key's public half to {path}"
+fr = "Ajoutez la partie publique de la clé à la fin de {path}"
+
+[daemon.remote_doctor.make_ssh_authorized_keys_owned_root]
+en = "make ~{user}, ~{user}/.ssh and authorized_keys owned by {user} (or root) and writable by nobody else (chmod o-w, and g-w unless the group is {user}'s alone)"
+fr = "Attribuez ~{user}, ~{user}/.ssh et authorized_keys à {user} (ou à root) et réservez l’écriture à leur propriétaire (chmod o-w, et g-w sauf si {user} est le seul membre du groupe)"
+
+[daemon.remote_doctor.message_2]
+en = "{listing}, and {rule}"
+fr = "{listing} et {rule}"
+
+[daemon.remote_doctor.user_service_serves_only]
+en = "the user service serves {name} only"
+fr = "le service utilisateur ne prend en charge que {name}"
+
+[daemon.remote_doctor.no_rule_lets_act]
+en = "no rule lets {fingerprint} act as {name}"
+fr = "aucune règle n’autorise {fingerprint} à agir en tant que {name}"
+
+[daemon.remote_doctor.allow_rule_user]
+en = "an [[allow]] rule for {fingerprint} and user {name}"
+fr = "une règle [[allow]] pour {fingerprint} et l’utilisateur {name}"
+
+[daemon.remote_doctor.may_act]
+en = "{fingerprint} may act as {name}"
+fr = "{fingerprint} peut agir en tant que {name}"
+
+[daemon.remote_doctor.message_3]
+en = "{fingerprint} is not in {authorized}"
+fr = "{fingerprint} ne figure pas dans {authorized}"
+
+[daemon.remote_doctor.append_public_key]
+en = "append its public key to {authorized}"
+fr = "ajouter sa clé publique à la fin de {authorized}"
+
+[daemon.remote_doctor.missing]
+en = "{cert} is missing"
+fr = "{cert} est manquant"
+
+[daemon.remote_doctor.no_host_key]
+en = "no host key in {dir}"
+fr = "aucune clé d’hôte dans {dir}"
+
+[daemon.remote_doctor.legacy_key_only]
+en = "legacy key {fingerprint}, endpoint id {id} (in {dir}): the service has not started since Aiden moved to post-quantum host keys"
+fr = "ancienne clé {fingerprint}, identifiant du point de terminaison : {id} (dans {dir}) : le service n’a pas démarré depuis que Aiden est passé aux clés d’hôte post-quantiques"
+
+[daemon.remote_doctor.restart_service_makes_hybrid_key]
+en = "restart the service: it makes its post-quantum key, and its legacy key vouches for it so its clients move to it on their own"
+fr = "redémarrez le service : il génère sa clé post-quantique, et son ancienne clé s’en porte garante afin que ses clients basculent d’eux-mêmes vers la nouvelle"
+
+[daemon.remote_doctor.endpoint_id]
+en = "{fingerprint}, endpoint id {id} (in {dir})"
+fr = "{fingerprint}, identifiant du point de terminaison : {id} (dans {dir})"
+
+[daemon.remote_doctor.running_pid_starts_sign]
+en = "running (pid {pid}; starts at sign-in: {entry})"
+fr = "en cours d’exécution (PID {pid} ; démarrage à l’ouverture de session : {entry})"
+
+[daemon.remote_doctor.running_pid_installed_does_start_when]
+en = "running (pid {pid}), not installed: it does not start when you sign in"
+fr = "en cours d’exécution (PID {pid}), mais non installé : ne démarre pas à l’ouverture de session"
+
+[daemon.remote_doctor.installed_but_running]
+en = "installed ({entry}) but not running"
+fr = "installé ({entry}), mais à l’arrêt"
+
+[daemon.remote_doctor.nothing_listens_udp]
+en = "nothing listens on UDP {port}"
+fr = "aucun processus n’écoute sur le port UDP {port}"
+
+[daemon.remote_doctor.udp_use_service_runs_pid]
+en = "UDP {port} is in use (the service runs, pid {pid})"
+fr = "le port UDP {port} est utilisé (service en cours d’exécution, PID {pid})"
+
+[daemon.remote_doctor.udp_use_service_runs_administrator]
+en = "UDP {port} is in use (the service runs as administrator)"
+fr = "le port UDP {port} est utilisé (le service s’exécute en tant qu’administrateur)"
+
+[daemon.remote_doctor.udp_use_while_service_running]
+en = "UDP {port} is in use while the service is not running"
+fr = "le port UDP {port} est utilisé alors que le service est à l’arrêt"
+
+[daemon.remote_doctor.service_bind_while_another_program_holds]
+en = "the service cannot bind it while another program holds it: find it with `Get-Process -Id (Get-NetUDPEndpoint -LocalPort {port}).OwningProcess` in PowerShell"
+fr = "le service ne peut pas utiliser ce port tant qu’un autre programme l’occupe : identifier ce programme avec `Get-Process -Id (Get-NetUDPEndpoint -LocalPort {port}).OwningProcess` dans PowerShell"
+
+[daemon.remote_doctor.others_change]
+en = "others can change it: {why}"
+fr = "d’autres utilisateurs peuvent le modifier : {why}"
+
+[daemon.remote_doctor.pid]
+en = ", pid {pid}"
+fr = ", PID {pid}"
+
+[daemon.remote_doctor.running]
+en = "running ({unit}{pid})"
+fr = "en cours d’exécution ({unit}{pid})"
+
+[daemon.remote_doctor.installed_but]
+en = "installed ({unit}) but {state}"
+fr = "installé ({unit}), mais {state}"
+
+[daemon.remote_doctor.pid_2]
+en = "pid {pid} ({command})"
+fr = "PID {pid} ({command})"
+
+[daemon.remote_doctor.udp_held_service_pid]
+en = "UDP {port} is held by {named}, not by the service (pid {main})"
+fr = "le port UDP {port} est occupé par {named}, et non par le service (PID {main})"
+
+[daemon.remote_doctor.stale_server_kill_then_restart_service]
+en = "a stale server: kill {pids}, then restart the service"
+fr = "une ancienne instance du serveur tourne encore : arrêter {pids}, puis redémarrer le service"
+
+[daemon.remote_doctor.udp_held_while_service_running]
+en = "UDP {port} is held by {named} while the service is not running"
+fr = "le port UDP {port} est occupé par {named} alors que le service est à l’arrêt"
+
+[daemon.remote_doctor.service_bind_kill_then_start_service]
+en = "the service cannot bind it: kill {pids}, then start the service"
+fr = "le service ne peut pas utiliser ce port : arrêter {pids}, puis démarrer le service"
+
+[daemon.remote_doctor.udp_use_whom_hidden_user_root]
+en = "UDP {port} is in use (by whom is hidden from this user; root sees it)"
+fr = "le port UDP {port} est utilisé (seul root peut voir par quel processus)"
+
+[daemon.remote_doctor.udp_held]
+en = "UDP {port} is held by {named}"
+fr = "le port UDP {port} est occupé par {named}"
+
+[daemon.remote_doctor.iudp]
+en = "-iUDP:{port}"
+fr = "-iUDP:{port}"
+
+[daemon.remote_doctor.socket]
+en = "socket:[{inode}]"
+fr = "socket:[{inode}]"
+
+[daemon.remote_doctor.present]
+en = "{path} present"
+fr = "{path} est présent"
+
+[daemon.remote_doctor.missing_logins_fail_session_stage]
+en = "{path} is missing: logins fail at the session stage"
+fr = "{path} est manquant : les connexions échouent à l’ouverture de la session"
+
+[daemon.remote_install.usage_1_3]
+en = "usage: aiden remote install [--user [--start]] [--prefix DIR] [--state-dir DIR] [--allow USER]..."
+fr = "utilisation : aiden remote install [--user [--start]] [--prefix DIR] [--state-dir DIR] [--allow USER]..."
+
+[daemon.remote_install.usage_1_2]
+en = "usage: aiden remote install [--user [--start | --at-boot]] [--prefix DIR] [--state-dir DIR] [--allow USER]..."
+fr = "utilisation : aiden remote install [--user [--start | --at-boot]] [--prefix DIR] [--state-dir DIR] [--allow USER]..."
+
+[daemon.remote_install.usage_1_1]
+en = "usage: aiden remote install [--user] [--state-dir DIR]"
+fr = "utilisation : aiden remote install [--user] [--state-dir DIR]"
+
+[daemon.remote_install.copied_service_runs_root_root_s]
+en = "copied Aiden to {copy} for the service: it runs as root, and {exe} is not root's alone"
+fr = "Aiden a été copié vers {copy} pour le service : celui-ci s’exécute en tant que root, mais root n’a pas le contrôle exclusif de {exe}"
+
+[daemon.remote_install.s_executable_has_no_name]
+en = "Aiden's executable has no name"
+fr = "l’exécutable de Aiden n’a pas de nom"
+
+[daemon.remote_install.keys_user_s_own_ssh_authorized]
+en = "Keys in a user's own ~/.ssh/authorized_keys log in as that user (not root)."
+fr = "Les clés figurant dans le fichier ~/.ssh/authorized_keys d’un utilisateur permettent de se connecter à son compte et non à celui de root."
+
+[daemon.remote_install.needs_value]
+en = "{arg} needs a value"
+fr = "{arg} nécessite une valeur"
+
+[daemon.remote_install.state_dir_give_absolute_path]
+en = "--state-dir {dir}: give an absolute path"
+fr = "--state-dir {dir} : indiquer un chemin absolu"
+
+[daemon.remote_install.allow_user_name]
+en = "--allow {user}: not a user name"
+fr = "--allow {user} : ce n’est pas un nom d’utilisateur"
+
+[daemon.remote_install.unknown_argument]
+en = "unknown argument {other}"
+fr = "argument inconnu : {other}"
+
+[daemon.remote_install.needs_user_start_staged_prefix_service]
+en = "{flag} needs --user and cannot start a staged (--prefix) service"
+fr = "{flag} nécessite --user et ne permet pas de démarrer un service préparé avec --prefix"
+
+[daemon.remote_install.host_key]
+en = "host key: {e}"
+fr = "clé d’hôte : {e}"
+
+[daemon.remote_install.host_key_2]
+en = "host key {fingerprint} ({value_2})"
+fr = "clé d’hôte {fingerprint} ({value_2})"
+
+[daemon.remote_install.endpoint_id_clients_reach_user_endpoint]
+en = "endpoint id {id} (clients reach [user@]<endpoint id> through the relay from anywhere, no inbound UDP needed)"
+fr = "identifiant du point de terminaison : {id} (les clients peuvent joindre [user@]<endpoint id> de n’importe où via le relais, sans trafic UDP entrant)"
+
+[daemon.remote_install.install]
+en = "aiden remote install: {message}"
+fr = "aiden remote install: {message}"
+
+[daemon.remote_install.install_2]
+en = "aiden remote install: {error}\n{USAGE}"
+fr = "aiden remote install: {error}\n{USAGE}"
+
+[daemon.remote_install.state_directory_give_absolute_path]
+en = "state directory {state}: give an absolute path"
+fr = "répertoire d’état {state} : indiquer un chemin absolu"
+
+[daemon.remote_install.rewrote]
+en = "rewrote {path}"
+fr = "{path} réécrit"
+
+[daemon.remote_install.wrote]
+en = "wrote {path}"
+fr = "{path} écrit"
+
+[daemon.remote_install.kept]
+en = "kept  {path}"
+fr = "conservé  {path}"
+
+[daemon.remote_install.service_gets_shell_s_relay]
+en = "The service gets this shell's {names} (for the relay)."
+fr = "Le service récupère {names} de ce shell pour le relais."
+
+[daemon.remote_install.started_service]
+en = "Started the service as {name}."
+fr = "Le service a été démarré sous le compte {name}."
+
+[daemon.remote_install.service_started_but_unattended_startup_confirmed]
+en = "the service started, but unattended startup could not be confirmed: {error}"
+fr = "le service a démarré, mais le démarrage sans intervention n’a pas pu être confirmé : {error}"
+
+[daemon.remote_install.installed_boot_job_crontab_no_desktop]
+en = "Installed a boot job in your crontab; no desktop login is needed."
+fr = "Une tâche de démarrage a été ajoutée à votre crontab. Il n’est pas nécessaire d’ouvrir une session graphique."
+
+[daemon.remote_install.restart_running_service_change_apply]
+en = "Restart a running service for the change to apply:"
+fr = "Redémarrer le service s’il est en cours d’exécution pour appliquer la modification :"
+
+[daemon.remote_install.wrote_2]
+en = "wrote {RUN_KEY}\\{RUN_VALUE}"
+fr = "entrée {RUN_KEY}\\{RUN_VALUE} écrite"
+
+[daemon.remote_install.kept_2]
+en = "kept  {RUN_KEY}\\{RUN_VALUE}"
+fr = "conservé  {RUN_KEY}\\{RUN_VALUE}"
+
+[daemon.remote_install.warning_service_will_refuse_start]
+en = "\nWARNING: the service will refuse to start: {why}."
+fr = "\nAVERTISSEMENT : le service refusera de démarrer : {why}."
+
+[daemon.remote_install.service_did_start]
+en = "the service did not start: {why}"
+fr = "le service n’a pas démarré : {why}"
+
+[daemon.remote_install.service_runs]
+en = "The service runs."
+fr = "Le service est en cours d’exécution."
+
+[daemon.remote_install.runs_now_shell_s_started_sign]
+en = "It runs now with this shell's {names}; started at sign-in, it gets your account's environment variables (set them there for the relay)."
+fr = "Il s’exécute actuellement avec {names} de ce shell. Lorsqu’il démarre à l’ouverture de session, il reçoit les variables d’environnement de votre compte : définissez-les à cet endroit pour le relais."
+
+[daemon.remote_install.state_directory_unicode]
+en = "state directory {state}: not Unicode"
+fr = "répertoire d’état {state} : le chemin n’est pas en Unicode"
+
+[daemon.remote_install.note_kept_does_let_s_keys]
+en = "\nNOTE: kept your {access}; it does not let {user}'s keys in. Add\n\n{value_2}"
+fr = "\nREMARQUE : votre fichier {access} a été conservé ; il n’autorise pas les clés de {user}. Ajouter\n\n{value_2}"
+
+[daemon.remote_install.warning_kept_policy_does_load]
+en = "\nWARNING: the kept policy does not load: {error}"
+fr = "\nAVERTISSEMENT : impossible de charger la politique d’accès conservée : {error}"
+
+[daemon.remote_install.note_there_no_user_host_rule]
+en = "note: there is no user {user} on this host (the rule names them anyway)"
+fr = "remarque : l’utilisateur {user} n’existe pas sur cet hôte, mais la règle le mentionne quand même"
+
+[daemon.remote_install.who_may_log_login_needs_client]
+en = "\nWho may log in: {access} (a login needs the client's key in the user's ~/.ssh/authorized_keys and a rule there)."
+fr = "\nUtilisateurs autorisés à se connecter : {access} (la clé du client doit figurer dans le fichier ~/.ssh/authorized_keys de l’utilisateur et une règle doit l’autoriser dans {access})."
+
+[daemon.remote_install.start_service]
+en = "Start the service:"
+fr = "Démarrer le service :"
+
+[daemon.remote_install.later_update_connected_s_settings_hosts]
+en = "Later, Update in a connected Aiden's Settings › Hosts (or `sudo aiden remote update`) brings it to the newest build."
+fr = "Par la suite, utiliser « Mettre à jour » dans Paramètres › Hôtes d’une instance Aiden connectée (ou `sudo aiden remote update`) pour installer la dernière version."
+
+[daemon.remote_install.s_own_program]
+en = "Aiden's own program: {e}"
+fr = "Programme de Aiden lui-même : {e}"
+
+[daemon.remote_install.user_has_no_password_database_entry]
+en = "this user has no password database entry"
+fr = "Cet utilisateur n’a pas d’entrée dans la base de données des mots de passe"
+
+[daemon.remote_install.no_config_directory_host_key]
+en = "no config directory for the host key"
+fr = "Aucun répertoire de configuration pour la clé d’hôte"
+
+[daemon.remote_install.names_no_program]
+en = "{unit} names no program"
+fr = "{unit} ne spécifie aucun programme"
+
+[daemon.remote_install.missing_run_install]
+en = "{RUN_KEY}\\{RUN_VALUE} is missing: run aiden remote install"
+fr = "{RUN_KEY}\\{RUN_VALUE} est manquant : exécuter aiden remote install"
+
+[daemon.remote_install.names_no_program_2]
+en = "{RUN_KEY}\\{RUN_VALUE} names no program"
+fr = "{RUN_KEY}\\{RUN_VALUE} ne spécifie aucun programme"
+
+[daemon.remote_install.no_state_directory_service_s_log]
+en = "no state directory for the service's log"
+fr = "Aucun répertoire d’état pour le journal du service"
+
+[daemon.remote_install.s_service_runs_but]
+en = "Aiden's remote service runs, but: {e}"
+fr = "Le service distant de Aiden est en cours d’exécution, mais : {e}"
+
+[daemon.remote_install.who_may_log_keys_only]
+en = "\nWho may log in: the keys in {value_1} (as {name} only)."
+fr = "\nConnexion autorisée avec les clés de {value_1} (uniquement en tant que {name})."
+
+[daemon.remote_install.starts_each_time_you_sign_windows]
+en = "It starts each time you sign in to Windows (Task Manager lists it among the Startup apps); `aiden remote doctor --host` checks it."
+fr = "Le service démarre à chaque ouverture de session Windows (il figure parmi les applications de démarrage du Gestionnaire des tâches) ; `aiden remote doctor --host` permet de le vérifier."
+
+[daemon.remote_install.windows_firewall_may_block_inbound_udp]
+en = "Windows Firewall may block inbound UDP {port}: clients then reach it through the relay by its endpoint id. To let them in directly, allow the port from an administrator's terminal:\n  netsh advfirewall firewall add rule name=\"Aiden remote\" dir=in action=allow protocol=UDP localport={port}"
+fr = "Le Pare-feu Windows peut bloquer le trafic UDP entrant sur le port {port} : les clients passent alors par le relais en utilisant l’identifiant du point de terminaison. Pour autoriser les connexions directes, ouvrir le port depuis un terminal avec les droits d’administrateur :\n  netsh advfirewall firewall add rule name=\"Aiden remote\" dir=in action=allow protocol=UDP localport={port}"
+
+[daemon.remote_install.later_update_brings_newest_build]
+en = "Later, `aiden remote update` brings it to the newest build."
+fr = "Par la suite, `aiden remote update` permet d’installer la dernière version."
+
+[daemon.remote_install.start]
+en = "Start it:"
+fr = "Démarrer le service :"
+
+[daemon.remote_install.start_now_boot_without_sudo_install]
+en = "Or start it now and at boot, without sudo:\n  aiden remote install --user --at-boot"
+fr = "Ou démarrer le service maintenant et à chaque démarrage du système, sans sudo :\n  aiden remote install --user --at-boot"
+
+[daemon.remote_install.have_start_boot_without_logging_loginctl]
+en = "and to have it start at boot, without logging in:\n  loginctl enable-linger {name}"
+fr = "Et pour démarrer le service au démarrage du système sans ouvrir de session :\n  loginctl enable-linger {name}"
+
+[daemon.remote_login.nul_user_name]
+en = "NUL in a user name"
+fr = "Caractère NUL dans un nom d’utilisateur"
+
+[daemon.remote_login.too_many_groups]
+en = "too many groups"
+fr = "Trop de groupes"
+
+[daemon.remote_login.drop_root]
+en = "could not drop root"
+fr = "Impossible d’abandonner les privilèges root"
+
+[daemon.remote_login.needs_value]
+en = "{arg} needs a value"
+fr = "{arg} nécessite une valeur"
+
+[daemon.remote_login.identity]
+en = "--identity: {e}"
+fr = "--identity : {e}"
+
+[daemon.remote_login.pam_neither_required_nor_optional]
+en = "--pam: {other} is neither required nor optional"
+fr = "--pam : {other} n’est ni required ni optional"
+
+[daemon.remote_login.unknown_argument]
+en = "unknown argument {other}"
+fr = "Argument inconnu : {other}"
+
+[daemon.remote_login.start_session]
+en = "could not start the session daemon: {error}"
+fr = "Impossible de démarrer le démon de session : {error}"
+
+[daemon.remote_pages.link_running]
+en = "the link is not running"
+fr = "La liaison n’est pas active"
+
+[daemon.remote_pages.connected_host_yet]
+en = "not connected to the host yet"
+fr = "Pas encore de connexion à l’hôte"
+
+[daemon.remote_pages.request_head_too_large]
+en = "request head too large"
+fr = "En-tête de requête trop volumineux"
+
+[daemon.remote_pair.pairing_link]
+en = "not a Aiden pairing link"
+fr = "Ce n’est pas un lien d’appairage Aiden"
+
+[daemon.remote_pair.link_too_long]
+en = "the link is too long"
+fr = "Le lien est trop long"
+
+[daemon.remote_pair.link_newer]
+en = "the link is from a newer Aiden"
+fr = "Le lien provient d’une version plus récente de Aiden"
+
+[daemon.remote_pair.link_has_no]
+en = "the link has no {value_1}"
+fr = "Le lien ne contient pas {value_1}"
+
+[daemon.remote_pair.link_gives_twice]
+en = "the link gives {value_1} twice"
+fr = "Le lien contient deux fois {value_1}"
+
+[daemon.remote_pair.link_s_host_id_valid]
+en = "the link's host id is not valid"
+fr = "L’identifiant d’hôte du lien n’est pas valide"
+
+[daemon.remote_pair.link_s_fingerprint_does_match_host]
+en = "the link's fingerprint does not match its host"
+fr = "L’empreinte du lien ne correspond pas à celle de l’hôte"
+
+[daemon.remote_pair.link_s_host_name_valid]
+en = "the link's host name is not valid"
+fr = "Le nom d’hôte du lien n’est pas valide"
+
+[daemon.remote_pair.link_s_user_valid]
+en = "the link's user is not valid"
+fr = "L’utilisateur indiqué dans le lien n’est pas valide"
+
+[daemon.remote_pair.link_s_code_valid]
+en = "the link's code is not valid"
+fr = "Le code du lien n’est pas valide"
+
+[daemon.remote_pair.link_s_address_valid]
+en = "the link's address is not valid"
+fr = "L’adresse du lien n’est pas valide"
+
+[daemon.remote_pair.no_key_offered]
+en = "no key offered"
+fr = "Aucune clé présentée"
+
+[daemon.remote_pair.offered_key_unreadable]
+en = "the offered key is unreadable"
+fr = "La clé présentée est illisible"
+
+[daemon.remote_pair.offered_key_ssh_ed25519]
+en = "the offered key is {value_1}, not ssh-ed25519"
+fr = "La clé présentée est de type {value_1}, et non ssh-ed25519"
+
+[daemon.remote_pair.no_live_pairing_offer_has_code]
+en = "no live pairing offer has that code (expired or used)"
+fr = "Aucune offre d’appairage active ne correspond à ce code (expiré ou déjà utilisé)"
+
+[daemon.remote_pair.usage]
+en = "usage: aiden remote pair"
+fr = "usage : aiden remote pair"
+
+[daemon.remote_pair.sharing_off]
+en = "sharing sessions is off: turn on Settings › Hosts › Share sessions"
+fr = "le partage de sessions est désactivé : activez Réglages › Hôtes › Partager les sessions"
+
+[daemon.remote_pair.no_service]
+en = "your own remote service isn't running, and it is what admits the phone: run `aiden remote serve --user`, or install it with `aiden remote install --user`"
+fr = "votre propre service distant n’est pas en cours d’exécution, alors que c’est lui qui admet le téléphone : lancez `aiden remote serve --user`, ou installez-le avec `aiden remote install --user`"
+
+[daemon.remote_pair.scan]
+en = "Scan the code with Aiden on your phone, or open the link there. It pairs a phone with {name} once, within {minutes} minutes."
+fr = "Scannez le code avec Aiden sur votre téléphone, ou ouvrez-y le lien. Il associe un téléphone à {name} une seule fois, dans un délai de {minutes} minutes."
+
+[daemon.remote_pam.login_pam]
+en = "aiden remote login: pam: {value_1}"
+fr = "aiden remote login: pam: {value_1}"
+
+[daemon.remote_pam.pam_start_failed]
+en = "pam_start failed ({rc})"
+fr = "Échec de pam_start ({rc})"
+
+[daemon.remote_pam.pam]
+en = "PAM {what}: {strerror}"
+fr = "PAM {what}: {strerror}"
+
+[daemon.remote_proto.compressed_stream_does_decode]
+en = "the compressed stream does not decode"
+fr = "Impossible de décoder le flux compressé"
+
+[daemon.remote_relay.through_relay]
+en = "through the relay: {value_1}"
+fr = "Via le relais : {value_1}"
+
+[daemon.remote_relay.start_connection]
+en = "cannot start the connection"
+fr = "Impossible de démarrer la connexion"
+
+[daemon.remote_relay.connection_through_relay_failed]
+en = "the connection through the relay failed: {value_1}"
+fr = "Échec de la connexion via le relais : {value_1}"
+
+[daemon.remote_relay.relay_s_runtime_stopped]
+en = "the relay's runtime stopped"
+fr = "L’environnement d’exécution du relais s’est arrêté"
+
+[daemon.remote_serve.below_which_does_exist]
+en = "{path}: `..` below {real}, which does not exist"
+fr = "{path} : `..` sous {real}, qui n’existe pas"
+
+[daemon.remote_serve.too_many_levels_symbolic_links]
+en = "{path}: too many levels of symbolic links"
+fr = "{path} : trop de niveaux de liens symboliques"
+
+[daemon.remote_serve.needs_value]
+en = "{arg} needs a value"
+fr = "{arg} nécessite une valeur"
+
+[daemon.remote_serve.listen]
+en = "--listen: {e}"
+fr = "--listen : {e}"
+
+[daemon.remote_serve.unknown_argument]
+en = "unknown argument {other}"
+fr = "Argument inconnu : {other}"
+
+[daemon.remote_serve.host_key]
+en = "aiden remote host-key: {message}"
+fr = "aiden remote host-key: {message}"
+
+[daemon.remote_serve.host_key_2]
+en = "host key in {dir}: {error}"
+fr = "Clé d’hôte dans {dir} : {error}"
+
+[daemon.remote_serve.serve]
+en = "aiden remote serve: {message}"
+fr = "aiden remote serve: {message}"
+
+[daemon.remote_serve.serve_2]
+en = "aiden remote serve: {error}"
+fr = "aiden remote serve: {error}"
+
+[daemon.remote_serve.service_s_control_pipe]
+en = "the service's control pipe: {error}"
+fr = "Canal de commande du service : {error}"
+
+[daemon.remote_serve.host_key_3]
+en = "host key in {key_dir}: {error}"
+fr = "Clé d’hôte dans {key_dir} : {error}"
+
+[daemon.remote_serve.signals]
+en = "signals: {error}"
+fr = "Signaux : {error}"
+
+[daemon.remote_serve.relay]
+en = "relay {url}: {why}"
+fr = "Relais {url} : {why}"
+
+[daemon.remote_serve.serve_listening_host_key_endpoint_id]
+en = "aiden remote serve: listening on {local}, host key {fingerprint}, endpoint id {id} ({via})"
+fr = "aiden remote serve: en écoute sur {local}, clé d’hôte {fingerprint}, identifiant du point de terminaison {id} ({via})"
+
+[daemon.remote_serve.serve_clients_connect_udp_here_lan]
+en = "aiden remote serve: clients connect to UDP {port} here (the LAN, a public address, a tailnet; SSH and TCP tunnels don't carry it) or, with no inbound UDP, to [user@]{id} through the relay {url}"
+fr = "aiden remote serve: les clients se connectent ici au port UDP {port} (sur le réseau local, via une adresse publique ou un tailnet ; SSH et les tunnels TCP ne transportent pas l’UDP) ou, si le trafic UDP entrant est bloqué, à [user@]{id} via le relais {url}"
+
+[daemon.remote_serve.serve_clients_need_udp_reachable_here]
+en = "aiden remote serve: clients need UDP {port} reachable here (e.g. over a tailnet); SSH and TCP tunnels don't carry it"
+fr = "aiden remote serve: le port UDP {port} doit être accessible aux clients (par exemple via un tailnet) ; SSH et les tunnels TCP ne transportent pas l’UDP"
+
+[daemon.remote_serve.serve_stopping]
+en = "aiden remote serve: stopping"
+fr = "aiden remote serve: arrêt en cours"
+
+[daemon.remote_serve.serve_relay_link_up]
+en = "aiden remote serve: relay link up ({url})"
+fr = "aiden remote serve: connexion au relais établie ({url})"
+
+[daemon.remote_serve.serve_relay_clients_endpoint_id_reach]
+en = "aiden remote serve: relay {url}: {error}; {hint} (clients by endpoint id cannot reach this host until the link is up)"
+fr = "aiden remote serve: relais {url} : {error} ; {hint} (les clients qui utilisent l’identifiant du point de terminaison ne peuvent pas joindre cet hôte tant que la connexion au relais n’est pas établie)"
+
+[daemon.remote_serve.serve_3]
+en = "aiden remote serve: {peer}: {message}"
+fr = "aiden remote serve: {peer}: {message}"
+
+[daemon.remote_serve_attach.no_directory_s_socket]
+en = "no directory for the daemon's socket"
+fr = "Aucun dossier pour le socket du démon"
+
+[daemon.remote_serve_proxy.request_before_hello]
+en = "a request before the hello"
+fr = "Requête reçue avant le message de salutation"
+
+[daemon.remote_serve_update.serve_starting_again_updated_build]
+en = "aiden remote serve: starting again as the updated build"
+fr = "aiden remote serve: redémarrage avec la version mise à jour"
+
+[daemon.remote_serve_update.serve_start_updated_build]
+en = "aiden remote serve: cannot start the updated build: {error}"
+fr = "aiden remote serve: impossible de démarrer la version mise à jour : {error}"
+
+[daemon.remote_serve_update.sent_something_but_update]
+en = "sent something but an update"
+fr = "Le message envoyé n’était pas une mise à jour"
+
+[daemon.remote_serve_update.no_update_time]
+en = "no update in time"
+fr = "Aucune mise à jour reçue dans le délai imparti"
+
+[daemon.remote_serve_update.update_stopped]
+en = "The update stopped: {e}"
+fr = "La mise à jour s’est arrêtée : {e}"
+
+[daemon.remote_setup.there_s_no_ssh_machine_log]
+en = "There's no `ssh` on this machine to log in with"
+fr = "`ssh` n’est pas disponible sur cette machine pour établir la connexion"
+
+[daemon.remote_setup.logging_ssh]
+en = "Logging in over SSH"
+fr = "Connexion via SSH"
+
+[daemon.remote_setup.looking_around]
+en = "Looking around"
+fr = "Vérification de l’environnement"
+
+[daemon.remote_setup.installing]
+en = "Installing Aiden"
+fr = "Installation de Aiden"
+
+[daemon.remote_setup.starting_s_service]
+en = "Starting Aiden's service"
+fr = "Démarrage du service Aiden"
+
+[daemon.remote_setup.finding_way_there]
+en = "Finding the way there"
+fr = "Recherche d’un moyen de joindre l’hôte"
+
+[daemon.remote_setup.usage]
+en = "usage: aiden remote setup [user@]HOST[:SSH-PORT]"
+fr = "Utilisation : aiden remote setup [user@]HOST[:SSH-PORT]"
+
+[daemon.remote_setup.make_temporary_folder]
+en = "Couldn't make a temporary folder: {e}"
+fr = "Impossible de créer un dossier temporaire : {e}"
+
+[daemon.remote_setup.name_host_set_up]
+en = "Name a host to set up"
+fr = "Indiquer l’hôte à configurer"
+
+[daemon.remote_setup.isn_port]
+en = "{p} isn't a port"
+fr = "{p} n’est pas un numéro de port"
+
+[daemon.remote_setup.has_no_build]
+en = "Aiden has no build for {os} on {arch}"
+fr = "Aucune version de Aiden n’est disponible pour {os} sur {arch}"
+
+[daemon.remote_setup.no_free_temporary_folder_name]
+en = "no free temporary folder name"
+fr = "Aucun nom de dossier temporaire disponible"
+
+[daemon.remote_setup.ssh]
+en = "ssh: {error}"
+fr = "ssh: {error}"
+
+[daemon.remote_setup.ssh_didn_log_within_s]
+en = "ssh didn't log in to {host} within {as_secs} s"
+fr = "ssh n’a pas pu se connecter à {host} en {as_secs} s"
+
+[daemon.remote_setup.ssh_2]
+en = "ssh: {e}"
+fr = "ssh: {e}"
+
+[daemon.remote_setup.command_failed]
+en = "A command on {host} failed ({status})"
+fr = "Une commande a échoué sur {host} ({status})"
+
+[daemon.remote_setup.message]
+en = "{host}: {system}, Aiden {version} at {path}"
+fr = "{host} : {system}, Aiden {version} dans {path}"
+
+[daemon.remote_setup.too_old_set_up_current_one]
+en = "{host}: {system}; the aiden at {stale} is too old to set up with (a current one goes into %LOCALAPPDATA%\\Programs\\Aiden)"
+fr = "{host} : {system} ; la version de Aiden dans {stale} est trop ancienne pour la configuration (une version récente sera installée dans %LOCALAPPDATA%\\Programs\\Aiden)"
+
+[daemon.remote_setup.too_old_set_up_current_one_2]
+en = "{host}: {system}; the aiden at {stale} is too old to set up with (a current one goes into ~/Applications/Aiden Studio.app, linked from ~/.local/bin/aiden)"
+fr = "{host} : {system} ; la version de Aiden dans {stale} est trop ancienne pour la configuration (une version récente sera installée dans ~/Applications/Aiden Studio.app, avec un lien depuis ~/.local/bin/aiden)"
+
+[daemon.remote_setup.too_old_set_up_stays_current]
+en = "{host}: {system}; the aiden at {stale} is too old to set up with (it stays as it is; a current one goes into ~/.local)"
+fr = "{host} : {system} ; la version de Aiden dans {stale} est trop ancienne pour la configuration (elle reste en place ; une version récente sera installée dans ~/.local)"
+
+[daemon.remote_setup.no_yet]
+en = "{host}: {system}, no Aiden yet"
+fr = "{host} : {system}, Aiden n’est pas encore installé"
+
+[daemon.remote_setup.has_already]
+en = "{host} has Aiden {version} already"
+fr = "Aiden {version} est déjà installé sur {host}"
+
+[daemon.remote_setup.downloading]
+en = "Downloading {label} on {host}…"
+fr = "Téléchargement de {label} sur {host}…"
+
+[daemon.remote_setup.download_sending_here]
+en = "{host} couldn't download it ({why}); sending it from here"
+fr = "Le téléchargement sur {host} a échoué ({why}) ; envoi depuis cette machine"
+
+[daemon.remote_setup.downloading_2]
+en = "Downloading {label}…"
+fr = "Téléchargement de {label}…"
+
+[daemon.remote_setup.sending]
+en = "Sending it to {host}…"
+fr = "Envoi vers {host}…"
+
+[daemon.remote_setup.development_build]
+en = "the development build of Aiden"
+fr = "la version de développement de Aiden"
+
+[daemon.remote_setup.get_s_build]
+en = "Couldn't get Aiden's {target} build for {host} ({e})"
+fr = "Impossible d’obtenir la version de Aiden pour {target} à installer sur {host} ({e})"
+
+[daemon.remote_setup.let_device_s_key_into]
+en = "Let this device's key into {host}"
+fr = "Autoriser la clé de cet appareil sur {host}"
+
+[daemon.remote_setup.add_device_s_key_writable_add]
+en = "Couldn't add this device's key to {value} on {host} (not writable): add `{line}` there yourself"
+fr = "Impossible d’ajouter la clé de cet appareil à {value} sur {host} (écriture impossible) : ajouter `{line}` manuellement à cet emplacement"
+
+[daemon.remote_setup.stops_s_service_when_you_log]
+en = "{host} stops Aiden's service when you log out there: `loginctl enable-linger` was refused (an administrator can run it for you)"
+fr = "{host} arrête le service Aiden à la déconnexion : `loginctl enable-linger` a été refusé (un administrateur peut exécuter la commande à votre place)"
+
+[daemon.remote_setup.s_service_runs_already]
+en = "Aiden's service runs on {host} already"
+fr = "Le service Aiden est déjà en cours d’exécution sur {host}"
+
+[daemon.remote_setup.host_key_answered_something_else]
+en = "`aiden remote host-key` on {host} answered something else"
+fr = "Réponse inattendue de `aiden remote host-key` sur {host}"
+
+[daemon.remote_setup.s_host_key_isn_yours_read]
+en = "Aiden's host key on {host} isn't yours to read ({why}); you'll confirm its fingerprint when you first connect"
+fr = "Vous n’avez pas accès en lecture à la clé d’hôte de Aiden sur {host} ({why}) ; vous confirmerez son empreinte à la première connexion"
+
+[daemon.remote_setup.s_service_doesn_answer_udp_tried]
+en = "Aiden's service on {host} doesn't answer on UDP {DEFAULT_PORT} (tried {tried}); `sudo aiden remote host-key` there shows the endpoint id that reaches it through the relay"
+fr = "Le service Aiden sur {host} ne répond pas sur le port UDP {DEFAULT_PORT} (essai : {tried}) ; exécuter `sudo aiden remote host-key` sur cet hôte pour afficher l’identifiant du point de terminaison à utiliser via le relais"
+
+[daemon.remote_setup.pin_s_key]
+en = "Couldn't pin {host}'s key in {value_1}: {e}"
+fr = "Impossible d’enregistrer la clé de {host} comme clé de confiance dans {value_1} : {e}"
+
+[daemon.remote_setup.reported_host_key_doesn_add_up]
+en = "{host} reported a host key that doesn't add up"
+fr = "{host} a renvoyé une clé d’hôte incohérente"
+
+[daemon.remote_setup.udp_reaches]
+en = "UDP {DEFAULT_PORT} reaches {host} at {host_2}{over}"
+fr = "Le port UDP {DEFAULT_PORT} de {host} est accessible à l’adresse {host_2}{over}"
+
+[daemon.remote_setup.probe_udp]
+en = "Couldn't probe UDP: {error}"
+fr = "Impossible de tester la connectivité UDP : {error}"
+
+[daemon.remote_setup.download]
+en = "Couldn't download Aiden: {e}"
+fr = "Impossible de télécharger Aiden : {e}"
+
+[daemon.remote_setup.s_download_answered]
+en = "Aiden's download answered {status}"
+fr = "Le serveur de téléchargement de Aiden a renvoyé {status}"
+
+[daemon.remote_setup.s_download_broke_off]
+en = "Aiden's download broke off: {e}"
+fr = "Le téléchargement de Aiden a été interrompu : {e}"
+
+[daemon.remote_setup.downloaded_doesn_match_checksum]
+en = "The downloaded Aiden doesn't match its checksum"
+fr = "La somme de contrôle de Aiden ne correspond pas à celle du fichier téléchargé"
+
+[daemon.remote_setup.run_ssh]
+en = "Couldn't run ssh: {error}"
+fr = "Impossible d’exécuter ssh : {error}"
+
+[daemon.remote_setup.setup_no_config_directory_pin_host]
+en = "aiden remote setup: no config directory to pin the host's key in"
+fr = "aiden remote setup: aucun dossier de configuration où enregistrer la clé d’hôte comme clé de confiance"
+
+[daemon.remote_setup.setup]
+en = "aiden remote setup: {error}"
+fr = "aiden remote setup: {error}"
+
+[daemon.remote_setup.run_setup_terminal_where_ssh_ask]
+en = "Run `aiden remote setup {destination}` in a terminal, where ssh can ask."
+fr = "Exécuter `aiden remote setup {destination}` dans un terminal pour que ssh puisse demander les informations nécessaires."
+
+[daemon.remote_setup.setup_stopped]
+en = "aiden remote setup: stopped"
+fr = "aiden remote setup: arrêté"
+
+[daemon.remote_setup.setup_save]
+en = "aiden remote setup: couldn't save {spec}: {error}"
+fr = "aiden remote setup: impossible d’enregistrer {spec} : {error}"
+
+[daemon.remote_setup.added_hosts_open_window_check_doctor]
+en = "Added {name} ({spec}) to your hosts: open it from a Aiden window, or check it with `aiden remote doctor {spec}`."
+fr = "{name} ({spec}) a été ajouté à vos hôtes : l’ouvrir depuis une fenêtre Aiden ou le vérifier avec `aiden remote doctor {spec}`."
+
+[daemon.remote_spec.no_config_directory]
+en = "no config directory"
+fr = "Aucun répertoire de configuration"
+
+[daemon.remote_spec.windows_hosts_s_windows_show_instead]
+en = "# Windows of remote hosts Aiden's windows show instead of their own: host, this machine's\n# window key, the host's window key, separated by tabs (empty: the first window).\n"
+fr = "# Fenêtres des hôtes distants que Aiden affiche à la place de ses fenêtres locales : hôte, clé de la\n# fenêtre locale, clé de la fenêtre distante. Séparer les champs par des tabulations (clé vide : première fenêtre).\n"
+
+[daemon.remote_spec.hosts_connects_user_host_port_user]
+en = "# Remote hosts Aiden connects to: [user@]host[:port] or [user@]<endpoint id>, one per line,\n# optionally followed by a tab and the name Aiden shows for it.\n"
+fr = "# Hôtes distants auxquels Aiden se connecte : [user@]host[:port] ou [user@]<endpoint id>, un par ligne,\n# éventuellement suivi d’une tabulation et du nom affiché par Aiden.\n"
+
+[daemon.remote_tunnel.does_resolve_host]
+en = "{host} does not resolve on this host: {e}"
+fr = "Impossible de résoudre {host} depuis cet hôte : {e}"
+
+[daemon.remote_tunnel.connect_host]
+en = "cannot connect to {host}:{port} from this host: {last}"
+fr = "Impossible de se connecter à {host}:{port} depuis cet hôte : {last}"
+
+[daemon.remote_update.restarted_1_2]
+en = "Restarted the service: connected windows reconnect at once, and each user's session daemon becomes the new build as they do, its programs running on."
+fr = "Service redémarré : les fenêtres connectées se reconnectent immédiatement. À la reconnexion, le démon de session de chaque utilisateur passe à la nouvelle version sans interrompre ses programmes."
+
+[daemon.remote_update.restarted_1_1]
+en = "Restarted the service: connected windows reconnect at once."
+fr = "Service redémarré : les fenêtres connectées se reconnectent immédiatement."
+
+[daemon.remote_update.stopped_1_2]
+en = "The service isn't running; it runs the new build once started."
+fr = "Le service est arrêté. Il utilisera la nouvelle version à son prochain démarrage."
+
+[daemon.remote_update.stopped_1_1]
+en = "The service isn't running; it runs the new build once started (at your next sign-in, or now with aiden remote install)."
+fr = "Le service est arrêté. Il utilisera la nouvelle version à son prochain démarrage (à votre prochaine connexion ou dès maintenant avec aiden remote install)."
+
+[daemon.remote_update.usage_update]
+en = "usage: aiden remote update"
+fr = "Utilisation : aiden remote update"
+
+[daemon.remote_update.update]
+en = "aiden remote update: {message}"
+fr = "aiden remote update : {message}"
+
+[daemon.remote_update.find_itself]
+en = "Aiden can't find itself: {e}"
+fr = "Aiden ne parvient pas à localiser son propre exécutable : {e}"
+
+[daemon.remote_update.downloading_mb]
+en = "Downloading Aiden {label}, {mb} MB…"
+fr = "Téléchargement de Aiden {label}, {mb} Mo…"
+
+[daemon.remote_update.installed]
+en = "Installed Aiden {label} over {current}."
+fr = "Aiden {label} a remplacé la version {current}."
+
+[daemon.remote_update.newest_build]
+en = "Aiden {current} is the newest build."
+fr = "Aiden {current} est la version la plus récente."
+
+[daemon.remote_update.restart_service]
+en = "cannot restart the service: {why}"
+fr = "Impossible de redémarrer le service : {why}"
+
+[daemon.remote_update.restart_service_run_new_build]
+en = "restart the service to run the new build ({why})"
+fr = "Redémarrer le service pour utiliser la nouvelle version ({why})"
+
+[daemon.remote_update.failed]
+en = "{value_1} failed"
+fr = "Échec de {value_1}"
+
+[daemon.remote_upgrade.update]
+en = "aiden remote update: {message}"
+fr = "aiden remote update : {message}"
+
+[daemon.remote_upgrade.usage_update_host]
+en = "usage: aiden remote update [HOST]"
+fr = "Utilisation : aiden remote update [HOST]"
+
+[daemon.remote_upgrade.update_2]
+en = "aiden remote update: {why}"
+fr = "aiden remote update : {why}"
+
+[daemon.remote_upgrade.runs_which_takes_no_update_link]
+en = "{host} runs {describe}, which takes no update over the link: run {run} there"
+fr = "{host} exécute {describe}, qui ne peut pas être mis à jour via cette liaison : y exécuter {run}"
+
+[daemon.remote_upgrade.runs_newest_build]
+en = "{host} runs Aiden {label}, the newest build."
+fr = "{host} utilise Aiden {label}, la version la plus récente."
+
+[daemon.remote_upgrade.downloads_mb]
+en = "{host} downloads Aiden {label}, {mb} MB, over {describe}…"
+fr = "{host} télécharge Aiden {label} ({mb} Mo) via {describe}…"
+
+[daemon.remote_upgrade.installed_service_starts_again_windows_reconnect]
+en = "{host} installed Aiden {label}; its service starts again as it, its windows reconnect and its sessions carry on."
+fr = "{host} a installé Aiden {label}. Son service redémarre avec cette version, ses fenêtres se reconnectent et ses sessions se poursuivent."
+
+[daemon.script.no_directory_s_socket]
+en = "no directory for the daemon's socket"
+fr = "Aucun répertoire pour le socket du démon"
+
+[daemon.script.no_window_shows_sessions]
+en = "no Aiden window on this machine shows the sessions of window key {window}"
+
+[daemon.script.there_no_session]
+en = "there is no session"
+fr = "Aucune session"
+
+[daemon.script.other_clients_kept_changing_sessions_so]
+en = "other clients kept changing the sessions, so this change was not made"
+fr = "D’autres clients n’ont cessé de modifier les sessions. Cette modification n’a donc pas été appliquée."
+
+[daemon.script.session_predates_moving_blocks_between_windows]
+en = "the session daemon predates moving blocks between windows: restart it (Restart session daemon) first"
+fr = "Le démon de session ne prend pas en charge le déplacement de blocs entre fenêtres. Le redémarrer d’abord (Redémarrer le démon de session)."
+
+[daemon.script.session_went_away]
+en = "the session daemon went away"
+fr = "Le démon de session s’est arrêté"
+
+[daemon.script.block_no_tab]
+en = "block {pane} is in no tab"
+fr = "Le bloc {pane} ne se trouve dans aucun onglet"
+
+[daemon.script.session_has_no_tab]
+en = "its session has no tab {number}"
+fr = "Sa session ne contient pas d’onglet {number}"
+
+[daemon.script.block_no_tab_2]
+en = "block {pip} is in no tab"
+fr = "Le bloc {pip} ne se trouve dans aucun onglet"
+
+[daemon.server_companion.start_companion]
+en = "Cannot start Companion: {error}"
+fr = "Impossible de démarrer Companion : {error}"
+
+[daemon.server_cast.recording_reached_clip_s_limits]
+en = "the recording reached the clip's limits"
+fr = "L’enregistrement a atteint les limites du clip"
+
+[daemon.server_handoff.save_canvases]
+en = "cannot save the canvases: {error}"
+fr = "Impossible d’enregistrer les canevas : {error}"
+
+[daemon.server_host_settings.malformed_settings]
+en = "Malformed settings: {error}"
+fr = "Paramètres mal formés : {error}"
+
+[daemon.server_notebooks.isn_utf_8]
+en = "{python} isn't UTF-8"
+fr = "{python} n’est pas encodé en UTF-8"
+
+[daemon.server_notebooks.isn_utf_8_2]
+en = "{path} isn't UTF-8"
+fr = "{path} n’est pas encodé en UTF-8"
+
+[daemon.server_paste.no_cache_folder]
+en = "no cache folder"
+fr = "Aucun dossier de cache"
+
+[daemon.server_persist.waiting_for_folder]
+en = "{folder} isn't available. This pane's program starts there again once it's back; run a command to keep this shell instead."
+fr = "{folder} n’est pas disponible. Le programme de ce volet y redémarrera dès le retour du dossier ; lancez une commande pour garder plutôt ce shell."
+
+[daemon.server_restart.tell_where_installed]
+en = "the daemon cannot tell where it is installed: {e}"
+fr = "Le démon ne parvient pas à déterminer son emplacement d’installation : {e}"
+
+[daemon.server_restart.read]
+en = "cannot read {path}: {e}"
+fr = "Impossible de lire {path} : {e}"
+
+[daemon.server_restart.nothing_run]
+en = "nothing to run at {path}: {error}"
+fr = "Rien à exécuter à l’emplacement {path} : {error}"
+
+[daemon.server_sqlite_stage.host_read_upload]
+en = "The host can't read the upload: {error}"
+fr = "L’hôte ne peut pas lire le fichier envoyé : {error}"
+
+[daemon.server_successor.start]
+en = "cannot start {exe}: {error}"
+fr = "Impossible de démarrer {exe} : {error}"
+
+[daemon.server_successor.next_did_take]
+en = "the next daemon did not take over: {error}"
+fr = "Le nouveau démon n’a pas pris le relais : {error}"
+
+[daemon.server_successor.talk_next]
+en = "cannot talk to the next daemon: {error}"
+fr = "Impossible de communiquer avec le nouveau démon : {error}"
+
+[daemon.server_successor.wait_next]
+en = "cannot wait for the next daemon: {error}"
+fr = "Impossible d’attendre le nouveau démon : {error}"
+
+[daemon.server_successor.another_user_s]
+en = "another user's daemon"
+fr = "Démon d’un autre utilisateur"
+
+[daemon.server_successor.handing_itself]
+en = "not a daemon handing itself on"
+fr = "Ce démon n’est pas en train de passer le relais"
+
+[daemon.ssh.ssh]
+en = "aiden ssh: {error}"
+fr = "aiden ssh : {error}"
+
+[daemon.tmux_control.tmux_control_client_without_pipes]
+en = "tmux control client without pipes"
+fr = "Client tmux en mode contrôle sans tubes"
+
+[daemon.transport.handed_socket_listens_elsewhere]
+en = "the handed-over socket listens elsewhere"
+fr = "Le socket transmis écoute à une autre adresse"
+
+[daemon.transport_pipe.register_shared_pipe]
+en = "cannot register a shared pipe"
+fr = "Impossible d’enregistrer un tube partagé"
+
+[daemon.transport_pipe.connection_shut_down]
+en = "the connection was shut down"
+fr = "La connexion a été fermée"
+
+[daemon.transport_pipe.zero_timeout_allowed]
+en = "a zero timeout is not allowed"
+fr = "Le délai d’attente ne peut pas être nul"
+
+[daemon.web.usage]
+en = "usage: aiden web serve [--listen ADDR:PORT] [--token FILE] [--assets DIR] [--allow-origin ORIGIN]... [--access FILE]"
+fr = "Utilisation : aiden web serve [--listen ADDR:PORT] [--token FILE] [--assets DIR] [--allow-origin ORIGIN]... [--access FILE]"
+
+[daemon.web.needs_value]
+en = "{arg} needs a value"
+fr = "{arg} nécessite une valeur"
+
+[daemon.web.listen]
+en = "--listen: {e}"
+fr = "--listen : {e}"
+
+[daemon.web.unknown_argument]
+en = "unknown argument {other}"
+fr = "Argument inconnu : {other}"
+
+[daemon.web.web_serve]
+en = "aiden web serve: {message}"
+fr = "aiden web serve : {message}"
+
+[daemon.web.web_serve_2]
+en = "aiden web serve: {error}\n{USAGE}"
+fr = "aiden web serve : {error}\n{USAGE}"
+
+[daemon.web.token]
+en = "token {token_path}: {error}"
+fr = "Jeton {token_path} : {error}"
+
+[daemon.web.listen_2]
+en = "listen on {listen}: {error}"
+fr = "Écoute sur {listen} : {error}"
+
+[daemon.web.web_serve_open_web_client]
+en = "aiden web serve: open {url} (web client from {source})"
+fr = "aiden web serve : ouvrir {url} (client web provenant de {source})"
+
+[daemon.web.web_serve_3]
+en = "aiden web serve: {peer}: {message}"
+fr = "aiden web serve : {peer} : {message}"
+
+[daemon.web.others_may_read_chmod_600]
+en = "others may read it (chmod 600 it)"
+fr = "D’autres utilisateurs peuvent le lire (appliquer chmod 600)"
+
+[daemon.web.token_has_least_16_characters]
+en = "a token has at least 16 characters"
+fr = "Un jeton doit comporter au moins 16 caractères"
+
+[daemon.web.token_letters_digits_only]
+en = "a token is letters, digits and -._~ only"
+fr = "Un jeton ne peut contenir que des lettres, des chiffres et les caractères -._~"
+
+[daemon.web.wrong_token]
+en = "a wrong token"
+fr = "Jeton incorrect"
+
+[daemon.web.no_token]
+en = "no token"
+fr = "Jeton manquant"
+
+[daemon.web.no_token_host_no_address_tailnet]
+en = "no token, and a Host that is no address or tailnet name"
+fr = "Jeton manquant et en-tête Host ne contenant ni adresse ni nom de tailnet"
+
+[daemon.web_api.did_say_hello]
+en = "the daemon did not say hello"
+fr = "Le démon n’a pas envoyé de message de salutation"
+
+[daemon.web_api.session_went_away]
+en = "the session daemon went away"
+fr = "Le démon de session s’est arrêté"
+
+[daemon.web_ws.websocket_closed]
+en = "the WebSocket is closed"
+fr = "La connexion WebSocket est fermée"
+
+[daemon.web_ws.frame_too_large]
+en = "frame too large"
+fr = "Trame trop volumineuse"
+
+[daemon.websocket.session_still_sending_session_after_s]
+en = "the session daemon was still sending the session after {as_secs} s"
+fr = "Le démon de session était toujours en train d’envoyer la session après {as_secs} s"
+
+[daemon.whoami.whoami_unknown_argument_usage_whoami_json]
+en = "aiden whoami: unknown argument {other}\nusage: aiden whoami [--json]"
+fr = "aiden whoami : argument inconnu {other}\nUtilisation : aiden whoami [--json]"
+
+[daemon.whoami.whoami_inside_pane_are_unset]
+en = "aiden whoami: not inside a Aiden pane ({PANE_SOCKET_ENV} and {PANE_ENV} are unset)"
+fr = "aiden whoami : hors d’un volet Aiden ({PANE_SOCKET_ENV} et {PANE_ENV} ne sont pas définies)"
+
+[daemon.whoami.whoami]
+en = "aiden whoami: {error}"
+fr = "aiden whoami : {error}"
+
+[daemon.whoami.whoami_session_answered_something_else]
+en = "aiden whoami: the session daemon answered something else"
+fr = "aiden whoami : réponse inattendue du démon de session"
+
+[daemon.whoami.whoami_2]
+en = "aiden whoami: {socket}: {error}"
+fr = "aiden whoami : {socket} : {error}"
+
+[daemon.cli.browser_extension_add_summary]
+en = "add an unpacked browser extension, or a .zip of one (macOS)"
+fr = "ajouter une extension de navigateur non empaquetée, ou un .zip d’extension (macOS)"
+
+[daemon.cli.browser_extension_list_summary]
+en = "the browser extensions added, or remove one"
+fr = "les extensions de navigateur ajoutées, ou en supprimer une"
+
+[daemon.cli.extension_added]
+en = "added {name} {version} as {id}; browser blocks run it now"
+fr = "{name} {version} ajoutée sous l’identifiant {id} ; les blocs navigateur l’exécutent désormais"
+
+[daemon.cli.extension_removed]
+en = "removed {id}"
+fr = "{id} supprimée"
+
+[daemon.cli.no_extensions]
+en = "no browser extensions"
+fr = "aucune extension de navigateur"
+
+[daemon.cli.extensions_macos_only]
+en = "Browser extensions need macOS 15.4 or later"
+fr = "Les extensions de navigateur nécessitent macOS 15.4 ou version ultérieure"

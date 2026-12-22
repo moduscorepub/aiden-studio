@@ -1,0 +1,84 @@
+[package]
+name = "aiden-editor"
+description = "File views on aiden-ui around aiden-code's code view: the hex view, image and 3D model views, editorial Markdown editor, Word document view, compare view and the file view that hosts them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+brotli.workspace = true
+bytemuck.workspace = true
+# The data views' background results (lockfile reads, registry answers).
+flume.workspace = true
+# A workflow's cron picker shows the next runs in local time.
+jiff.workspace = true
+memchr.workspace = true
+miniz_oxide.workspace = true
+plist.workspace = true
+# The document view reads `.docx` parts (XML in a ZIP package via
+# `aiden-archive`).
+quick-xml.workspace = true
+skrifa.workspace = true
+# The outline copies and pastes values as JSON (schema instances too).
+serde_json.workspace = true
+smallvec.workspace = true
+aiden-archive.workspace = true
+aiden-ast.workspace = true
+aiden-av.workspace = true
+aiden-cache.workspace = true
+aiden-code.workspace = true
+aiden-color.workspace = true
+aiden-data.workspace = true
+aiden-deps.workspace = true
+aiden-diff.workspace = true
+aiden-encoding.workspace = true
+aiden-filetype.workspace = true
+aiden-gfx.workspace = true
+aiden-icons.workspace = true
+aiden-image.workspace = true
+# The clipboard image a still copies (`ClipboardData.image`).
+aiden-input.workspace = true
+aiden-diagram.workspace = true
+aiden-diagram-view.workspace = true
+aiden-highlight.workspace = true
+aiden-i18n.workspace = true
+aiden-kit.workspace = true
+aiden-macros.workspace = true
+aiden-math.workspace = true
+aiden-markdown-view.workspace = true
+aiden-markdown = { workspace = true, features = ["editor"] }
+aiden-media.workspace = true
+aiden-mesh.workspace = true
+aiden-model.workspace = true
+aiden-pdf.workspace = true
+aiden-pdf-gfx.workspace = true
+# `Keymap`: the host's keyboard conventions (shortcut labels, ⌃-click, drop
+# copy) and the file manager's label (`reveal_label`); `path::file_url` for the
+# external view's page.
+aiden-platform.workspace = true
+aiden-os.workspace = true
+aiden-sshkey.workspace = true
+aiden-tex.workspace = true
+aiden-text.workspace = true
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+aiden-ui.workspace = true
+aiden-webview.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+x509-parser.workspace = true
+xutf.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+gif.workspace = true
+aiden-theme-rbc.workspace = true
+
+[lints]
+workspace = true

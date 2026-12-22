@@ -1,0 +1,78 @@
+[package]
+name = "aiden-screen"
+description = "UI-free screen sharing: display capture and input injection (macOS ScreenCaptureKit and Quartz events, Windows DXGI desktop duplication and SendInput, Linux X11 and the Wayland desktop portal over PipeWire), the host-side session engine streaming changed tiles under credit-based flow control, and the viewer-side mirror that decodes them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# The protocol and the viewer's mirror build everywhere (browser tabs and iOS
+# show screens too): frames are LZ4 or JPEG tiles.
+[dependencies]
+lz4_flex.workspace = true
+# A shared screen's sound travels as Opus (hosts encode, viewers decode).
+opus-rs.workspace = true
+parking_lot.workspace = true
+prost.workspace = true
+aiden-color.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+# Viewers name keys by W3C `KeyboardEvent.code` (`keys::Code::from_key`).
+aiden-input.workspace = true
+tracing.workspace = true
+
+# Hosting a screen: the session engine's thread, its queues and the pool that
+# encodes big frames.
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+flume.workspace = true
+# Accessibility permission for input posting and system sound capture.
+aiden-platform = { workspace = true, features = ["audio"] }
+aiden-thread.workspace = true
+
+# macOS hosts.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2.workspace = true
+dispatch2.workspace = true
+objc2.workspace = true
+objc2-app-kit.workspace = true
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-core-media.workspace = true
+objc2-core-video.workspace = true
+objc2-foundation.workspace = true
+objc2-screen-capture-kit.workspace = true
+# Display names: `CoreDisplay`'s private info dictionary, looked up at run
+# time (`dlopen`).
+libc.workspace = true
+
+# Windows hosts.
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+# Linux hosts: X11, and Wayland through the desktop portal over PipeWire.
+[target.'cfg(target_os = "linux")'.dependencies]
+aiden-filetype.workspace = true
+futures-core.workspace = true
+libc.workspace = true
+libloading.workspace = true
+pollster.workspace = true
+# The user's runtime directory, where the Wayland socket and session bus
+# live, the portal's private token file and nonblocking pipes; the async I/O
+# runtime the Wayland portal's D-Bus calls run on.
+aiden-os.workspace = true
+x11rb.workspace = true
+zbus.workspace = true
+
+# The tests' stand-in for the session bus serves the portal peer to peer.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { workspace = true, features = ["p2p"] }
+
+[build-dependencies]
+prost-build.workspace = true
+protox.workspace = true
+aiden-cfg.workspace = true
+
+[lints]
+workspace = true

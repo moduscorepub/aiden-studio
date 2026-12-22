@@ -1,0 +1,3633 @@
+# Widget bar, cards, process monitor, profiler, screen sharing.
+
+[widgets.builtin_descriptions.agents]
+en = "Agents working, and those waiting on you"
+fr = "Agents au travail et agents qui attendent votre intervention"
+
+[widgets.builtin_descriptions.clock]
+en = "The time"
+fr = "L’heure"
+
+[widgets.builtin_descriptions.cpu]
+en = "Processor load across every core"
+fr = "Charge du processeur sur tous les cœurs"
+
+[widgets.builtin_descriptions.cwd]
+en = "The focused pane's directory"
+fr = "Répertoire du volet actif"
+
+[widgets.builtin_descriptions.disk]
+en = "Space used on the home volume"
+fr = "Espace utilisé sur le volume du dossier personnel"
+
+[widgets.builtin_descriptions.lsp]
+en = "The focused file’s language server and its status"
+fr = "Le serveur de langage du fichier actif et son état"
+
+[widgets.builtin_descriptions.git]
+en = "Its branch and changes"
+fr = "Branche et modifications du dépôt"
+
+[widgets.builtin_descriptions.gpu]
+en = "Graphics processor load"
+fr = "Charge du processeur graphique"
+
+[widgets.builtin_descriptions.lines]
+en = "Lines of scrollback"
+fr = "Nombre de lignes dans l’historique de défilement"
+
+[widgets.builtin_descriptions.load]
+en = "Runnable processes, 1, 5 and 15 minutes"
+fr = "Charge moyenne du système sur 1, 5 et 15 minutes"
+
+[widgets.builtin_descriptions.memory]
+en = "Memory in use"
+fr = "Mémoire utilisée"
+
+[widgets.builtin_descriptions.network]
+en = "Download and upload speed"
+fr = "Débits descendant et montant"
+
+[widgets.builtin_descriptions.run]
+en = "What it runs, or how the last command ended"
+fr = "Commande en cours ou résultat de la dernière commande"
+
+[widgets.builtin_descriptions.size]
+en = "Columns × rows"
+fr = "Colonnes × lignes"
+
+[widgets.builtin_descriptions.spacer]
+en = "Pushes the widgets after it to the far end"
+fr = "Repousse les widgets suivants à l’autre extrémité"
+
+[widgets.builtin_descriptions.status]
+en = "What plugins add for the focused pane"
+fr = "Éléments ajoutés par les extensions pour le volet actif"
+
+[widgets.builtin_descriptions.version]
+en = "Aiden's version, and an update ready to install"
+fr = "Version de Aiden et mise à jour prête à être installée"
+
+[widgets.builtin_names.agents]
+en = "Agents"
+fr = "Agents"
+
+[widgets.builtin_names.clock]
+en = "Clock"
+fr = "Horloge"
+
+[widgets.builtin_names.cpu]
+en = "CPU"
+fr = "CPU"
+
+[widgets.builtin_names.cwd]
+en = "Directory"
+fr = "Répertoire"
+
+[widgets.builtin_names.disk]
+en = "Disk"
+fr = "Disque"
+
+[widgets.builtin_names.lsp]
+en = "Language Server"
+fr = "Serveur de langage"
+
+[widgets.builtin_names.git]
+en = "Branch"
+fr = "Branche"
+
+[widgets.builtin_names.gpu]
+en = "GPU"
+fr = "GPU"
+
+[widgets.builtin_names.lines]
+en = "Scrollback"
+fr = "Historique de défilement"
+
+[widgets.builtin_names.load]
+en = "Load average"
+fr = "Charge moyenne"
+
+[widgets.builtin_names.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.builtin_names.network]
+en = "Network"
+fr = "Réseau"
+
+[widgets.builtin_names.run]
+en = "Last command"
+fr = "Dernière commande"
+
+[widgets.builtin_names.size]
+en = "Grid size"
+fr = "Taille de la grille"
+
+[widgets.builtin_names.spacer]
+en = "Flexible space"
+fr = "Espace extensible"
+
+[widgets.builtin_names.status]
+en = "Plugin segments"
+fr = "Segments d’extension"
+
+[widgets.builtin_names.version]
+en = "Version"
+fr = "Version"
+
+[widgets.cards.update_aiden_on_this_widget_s_host_to_use_its_buttons]
+en = "Update Aiden on this widget's host to use its buttons"
+fr = "Mettre à jour Aiden sur l’hôte de ce widget pour utiliser ses boutons"
+
+[widgets.cards.update_aiden_on_this_widget_s_host_to_use_its_sliders]
+en = "Update Aiden on this widget's host to use its sliders"
+fr = "Mettre à jour Aiden sur l’hôte de ce widget pour utiliser ses curseurs"
+
+[widgets.cards_agents.agent_blocks_and_omp_or_claude_started_in_a_shell_show]
+en = "Agent blocks, and omp or Claude started in a shell, show here with what they do and wait on."
+fr = "Les blocs d’agent ainsi qu’omp et Claude lancés dans un shell s’affichent ici, avec leur activité et ce qu’ils attendent."
+
+[widgets.cards_agents.agents]
+en = "Agents"
+fr = "Agents"
+
+[widgets.cards_agents.approval]
+en = "Approval"
+fr = "Approbation"
+
+[widgets.cards_agents.click_an_agent_to_go_to_it]
+en = "Click an agent to go to it"
+fr = "Cliquer sur un agent pour y accéder"
+
+[widgets.cards_agents.exited_with]
+en = "Exited with {status}"
+fr = "Terminé avec le statut {status}"
+
+[widgets.cards_agents.finished]
+en = "Finished"
+fr = "Terminé"
+
+[widgets.cards_agents.new_agent]
+en = "New agent"
+fr = "Nouvel agent"
+
+[widgets.cards_agents.no_agents_in_any_tab]
+en = "No agents in any tab"
+fr = "Aucun agent dans les onglets"
+
+[widgets.cards_agents.question]
+en = "Question"
+fr = "Question"
+
+[widgets.cards_agents.sign_in]
+en = "Sign-in"
+fr = "Connexion"
+
+[widgets.cards_agents.tab]
+en = "Tab {n}"
+fr = "Onglet {n}"
+
+[widgets.cards_agents.waiting_for_you]
+en = "Waiting for you"
+fr = "Attend votre intervention"
+
+[widgets.cards_clock.coordinated_universal_time]
+en = "Coordinated Universal Time"
+fr = "Temps universel coordonné"
+
+[widgets.cards_clock.copied]
+en = "Copied"
+fr = "Copié"
+
+[widgets.cards_clock.copy_iso_8601]
+en = "Copy ISO 8601"
+fr = "Copier au format ISO 8601"
+
+[widgets.cards_clock.copy_unix_seconds]
+en = "Copy Unix seconds"
+fr = "Copier le temps Unix en secondes"
+
+[widgets.cards_clock.copy_utc_as_iso_8601]
+en = "Copy UTC as ISO 8601"
+fr = "Copier l’heure UTC au format ISO 8601"
+
+[widgets.cards_clock.d]
+en = "{time} −{value}d"
+fr = "{time} −{value} j"
+
+[widgets.cards_clock.d_2]
+en = "{time} +{d}d"
+fr = "{time} +{d} j"
+
+[widgets.cards_clock.day_of_left_plural_one_day_other_days_left_this_year]
+en = "Day {day} of {of} · {left, plural, one {# day} other {# days}} left this year"
+fr = "Jour {day} sur {of} · Encore {left, plural, one {# jour} other {# jours}} avant la fin de l’année"
+
+[widgets.cards_clock.fr]
+en = "Fr"
+fr = "Ve"
+
+[widgets.cards_clock.iso_8601]
+en = "ISO 8601"
+fr = "ISO 8601"
+
+[widgets.cards_clock.local_time]
+en = "Local time"
+fr = "Heure locale"
+
+[widgets.cards_clock.mo]
+en = "Mo"
+fr = "Lu"
+
+[widgets.cards_clock.next_month]
+en = "Next month"
+fr = "Mois suivant"
+
+[widgets.cards_clock.previous_month]
+en = "Previous month"
+fr = "Mois précédent"
+
+[widgets.cards_clock.sa]
+en = "Sa"
+fr = "Sa"
+
+[widgets.cards_clock.su]
+en = "Su"
+fr = "Di"
+
+[widgets.cards_clock.th]
+en = "Th"
+fr = "Je"
+
+[widgets.cards_clock.this_month]
+en = "This month"
+fr = "Ce mois-ci"
+
+[widgets.cards_clock.tu]
+en = "Tu"
+fr = "Ma"
+
+[widgets.cards_clock.unix]
+en = "Unix"
+fr = "Unix"
+
+[widgets.cards_clock.utc]
+en = "UTC"
+fr = "UTC"
+
+[widgets.cards_clock.we]
+en = "We"
+fr = "Me"
+
+[widgets.cards_clock.week]
+en = "Week {value}"
+fr = "Semaine {value}"
+
+[widgets.cards_cpu.apple_m3_pro]
+en = "Apple M3 Pro"
+fr = "Apple M3 Pro"
+
+[widgets.cards_cpu.avg]
+en = "avg"
+fr = "moy."
+
+[widgets.cards_cpu.cores]
+en = "{n} cores"
+fr = "{n} cœurs"
+
+[widgets.cards_cpu.cpu]
+en = "CPU"
+fr = "CPU"
+
+[widgets.cards_cpu.cpu_2]
+en = "% CPU"
+fr = "% CPU"
+
+[widgets.cards_cpu.d_h]
+en = "{d}d {h}h"
+fr = "{d} j {h} h"
+
+[widgets.cards_cpu.h_m]
+en = "{h}h {m}m"
+fr = "{h} h {m} min"
+
+[widgets.cards_cpu.hw_perflevel_logicalcpu]
+en = "hw.perflevel{i}.logicalcpu"
+fr = "hw.perflevel{i}.logicalcpu"
+
+[widgets.cards_cpu.hw_perflevel_name]
+en = "hw.perflevel{i}.name"
+fr = "hw.perflevel{i}.name"
+
+[widgets.cards_cpu.label_1_core]
+en = "1 core"
+fr = "1 cœur"
+
+[widgets.cards_cpu.label_6_performance_6_efficiency]
+en = "6 performance · 6 efficiency"
+fr = "6 cœurs de performance · 6 cœurs d’efficacité"
+
+[widgets.cards_cpu.last_s]
+en = "Last {value} s"
+fr = "{value} dernières secondes"
+
+[widgets.cards_cpu.load]
+en = "Load"
+fr = "Charge"
+
+[widgets.cards_cpu.load_average_over_1_5_and_15_minutes]
+en = "Load average over 1, 5 and 15 minutes"
+fr = "Charge moyenne sur 1, 5 et 15 minutes"
+
+[widgets.cards_cpu.m]
+en = "{m}m"
+fr = "{m} min"
+
+[widgets.cards_cpu.measuring]
+en = "Measuring…"
+fr = "Mesure en cours…"
+
+[widgets.cards_cpu.new_task_manager_block]
+en = "New task-manager block"
+fr = "Nouveau bloc de gestion des tâches"
+
+[widgets.cards_cpu.nothing_is_busy]
+en = "Nothing is busy."
+fr = "Aucune activité notable."
+
+[widgets.cards_cpu.peak]
+en = "peak"
+fr = "pic"
+
+[widgets.cards_cpu.reading_processes]
+en = "Reading processes…"
+fr = "Lecture des processus…"
+
+[widgets.cards_cpu.task_manager]
+en = "Task manager"
+fr = "Gestionnaire de tâches"
+
+[widgets.cards_cpu.top_processes]
+en = "Top processes"
+fr = "Processus les plus actifs"
+
+[widgets.cards_cpu.up]
+en = "up {up}"
+fr = "Actif depuis {up}"
+
+[widgets.cards_cwd.and_1_hidden_item]
+en = "{count}, and 1 hidden item"
+fr = "{count}, ainsi qu’un élément masqué"
+
+[widgets.cards_cwd.and_hidden_items]
+en = "{count}, and {n} hidden items"
+fr = "{count}, ainsi que {n} éléments masqués"
+
+[widgets.cards_cwd.branch]
+en = "Branch"
+fr = "Branche"
+
+[widgets.cards_cwd.contents]
+en = "Contents"
+fr = "Contenu"
+
+[widgets.cards_cwd.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[widgets.cards_cwd.count_plural_one_file_other_files]
+en = "{count, plural, one {# file} other {# files}}"
+fr = "{count, plural, one {# fichier} other {# fichiers}}"
+
+[widgets.cards_cwd.count_plural_one_folder_other_folders]
+en = "{count, plural, one {# folder} other {# folders}}"
+fr = "{count, plural, one {# dossier} other {# dossiers}}"
+
+[widgets.cards_cwd.d]
+en = "{days}d"
+fr = "{days} j"
+
+[widgets.cards_cwd.empty_folder]
+en = "Empty folder"
+fr = "Dossier vide"
+
+[widgets.cards_cwd.h]
+en = "{hours}h"
+fr = "{hours} h"
+
+[widgets.cards_cwd.items]
+en = "{MOST}+ items"
+fr = "{MOST}+ éléments"
+
+[widgets.cards_cwd.m]
+en = "{mins}m"
+fr = "{mins} min"
+
+[widgets.cards_cwd.mo]
+en = "{value}mo"
+fr = "{value} mois"
+
+[widgets.cards_cwd.only_1_hidden_item]
+en = "Only 1 hidden item"
+fr = "Un seul élément masqué"
+
+[widgets.cards_cwd.only_hidden_items]
+en = "Only {n} hidden items"
+fr = "Seulement {n} éléments masqués"
+
+[widgets.cards_cwd.open]
+en = "Open"
+fr = "Ouvrir"
+
+[widgets.cards_cwd.open_2]
+en = "Open {value}"
+fr = "Ouvrir {value}"
+
+[widgets.cards_cwd.path]
+en = "Path"
+fr = "Chemin"
+
+[widgets.cards_cwd.path_in_repository]
+en = "Path in repository"
+fr = "Chemin dans le dépôt"
+
+[widgets.cards_cwd.repository]
+en = "Repository"
+fr = "Dépôt"
+
+[widgets.cards_cwd.root]
+en = "Root"
+fr = "Root"
+
+[widgets.cards_cwd.show_in_files]
+en = "Show in Files"
+fr = "Afficher dans Fichiers"
+
+[widgets.cards_cwd.show_in_files_2]
+en = "Show {value} in Files"
+fr = "Afficher {value} dans Fichiers"
+
+[widgets.cards_cwd.show_this_folder_in_the_files_pane]
+en = "Show this folder in the Files pane"
+fr = "Afficher ce dossier dans le volet Fichiers"
+
+[widgets.cards_cwd.aiden_may_not_list_this_folder]
+en = "Aiden may not list this folder"
+fr = "Aiden pourrait ne pas afficher ce dossier"
+
+[widgets.cards_cwd.this_folder_couldn_t_be_read]
+en = "This folder couldn't be read"
+fr = "Impossible de lire ce dossier"
+
+[widgets.cards_cwd.this_folder_no_longer_exists]
+en = "This folder no longer exists"
+fr = "Ce dossier n’existe plus"
+
+[widgets.cards_cwd.w]
+en = "{value}w"
+fr = "{value} sem."
+
+[widgets.cards_cwd.worktree]
+en = "Worktree"
+fr = "Arbre de travail"
+
+[widgets.cards_cwd.y]
+en = "{value}y"
+fr = "{value} a"
+
+[widgets.cards_git.ago]
+en = "{value} · {ago} ago"
+fr = "{value} · il y a {ago}"
+
+[widgets.cards_git.changes]
+en = "Changes"
+fr = "Modifications"
+
+[widgets.cards_git.clean]
+en = "Clean"
+fr = "Aucune modification"
+
+[widgets.cards_git.conflicts_to_resolve]
+en = "{n} conflicts to resolve"
+fr = "{n} conflits à résoudre"
+
+[widgets.cards_git.copy_branch_name]
+en = "Copy branch name"
+fr = "Copier le nom de la branche"
+
+[widgets.cards_git.d]
+en = "{value}d"
+fr = "{value} j"
+
+[widgets.cards_git.fetched_ago]
+en = "Fetched {ago} ago"
+fr = "Récupéré il y a {ago}"
+
+[widgets.cards_git.fetched_just_now]
+en = "Fetched just now"
+fr = "Récupéré à l’instant"
+
+[widgets.cards_git.git_continue]
+en = "git {value} --continue"
+fr = "git {value} --continue"
+
+[widgets.cards_git.h]
+en = "{value}h"
+fr = "{value} h"
+
+[widgets.cards_git.history_reads_on_the_machine_it_is_on]
+en = "History reads on the machine it is on"
+fr = "L’historique est lu sur la machine où se trouve le dépôt"
+
+[widgets.cards_git.just_now]
+en = "{value} · just now"
+fr = "{value} · à l’instant"
+
+[widgets.cards_git.label_1_conflict_to_resolve]
+en = "1 conflict to resolve"
+fr = "1 conflit à résoudre"
+
+[widgets.cards_git.label_1_path]
+en = "1 path"
+fr = "1 chemin"
+
+[widgets.cards_git.label_1_stash]
+en = "1 stash"
+fr = "1 remise"
+
+[widgets.cards_git.m]
+en = "{value}m"
+fr = "{value} min"
+
+[widgets.cards_git.mo]
+en = "{value}mo"
+fr = "{value} mois"
+
+[widgets.cards_git.no_commits_yet]
+en = "No commits yet"
+fr = "Aucun commit pour le moment"
+
+[widgets.cards_git.no_conflicts_left]
+en = "No conflicts left"
+fr = "Plus aucun conflit"
+
+[widgets.cards_git.not_published_no_upstream_branch]
+en = "Not published · no upstream branch"
+fr = "Non publiée · aucune branche amont"
+
+[widgets.cards_git.nothing_to_commit]
+en = "Nothing to commit"
+fr = "Rien à valider"
+
+[widgets.cards_git.open_in_git]
+en = "Open in git"
+fr = "Ouvrir dans Git"
+
+[widgets.cards_git.paths]
+en = "{t} paths"
+fr = "{t} chemins"
+
+[widgets.cards_git.recent_commits]
+en = "Recent commits"
+fr = "Commits récents"
+
+[widgets.cards_git.stashes]
+en = "{s} stashes"
+fr = "{s} remises"
+
+[widgets.cards_git.then_git_continue]
+en = "then git {value} --continue"
+fr = "puis git {value} --continue"
+
+[widgets.cards_git.to_pull]
+en = "to pull"
+fr = "à rapatrier"
+
+[widgets.cards_git.to_push]
+en = "to push"
+fr = "à pousser"
+
+[widgets.cards_git.up_to_date_with_its_upstream]
+en = "Up to date with its upstream"
+fr = "À jour par rapport à la branche amont"
+
+[widgets.cards_git.w]
+en = "{value}w"
+fr = "{value} sem."
+
+[widgets.cards_git.y]
+en = "{value}y"
+fr = "{value} a"
+
+[widgets.cards_gpu.avg]
+en = "avg"
+fr = "moy."
+
+[widgets.cards_gpu.cpu]
+en = "CPU · {value}"
+fr = "CPU · {value}"
+
+[widgets.cards_gpu.driver]
+en = "Driver"
+fr = "Pilote"
+
+[widgets.cards_gpu.gpu]
+en = "GPU"
+fr = "GPU"
+
+[widgets.cards_gpu.gpu_unavailable]
+en = "This system doesn't report how busy its GPU is."
+fr = "Ce système ne fournit pas le taux d’utilisation du GPU."
+
+[widgets.cards_gpu.measuring]
+en = "Measuring…"
+fr = "Mesure en cours…"
+
+[widgets.cards_gpu.memory_in_use]
+en = "Memory in use"
+fr = "Mémoire utilisée"
+
+[widgets.cards_gpu.no_app_is_drawing_on_it_right_now]
+en = "No app is drawing on it right now."
+fr = "Aucune application n’utilise le GPU pour l’affichage en ce moment."
+
+[widgets.cards_gpu.now]
+en = "now"
+fr = "maintenant"
+
+[widgets.cards_gpu.open_a_task_manager_sorted_by_gpu]
+en = "Open a task manager sorted by GPU"
+fr = "Ouvrir un gestionnaire des tâches avec un tri par utilisation du GPU"
+
+[widgets.cards_gpu.peak]
+en = "peak"
+fr = "pic"
+
+[widgets.cards_gpu.rendering_settings]
+en = "Rendering settings"
+fr = "Paramètres de rendu"
+
+[widgets.cards_gpu.s_ago]
+en = "{value} s ago"
+fr = "il y a {value} s"
+
+[widgets.cards_gpu.share_of_time]
+en = "share of time"
+fr = "part du temps"
+
+[widgets.cards_gpu.task_manager]
+en = "Task manager"
+fr = "Gestionnaire de tâches"
+
+[widgets.cards_gpu.aiden_renders_with]
+en = "Aiden renders with"
+fr = "Aiden utilise pour le rendu"
+
+[widgets.cards_gpu.this_app]
+en = "this app"
+fr = "cette application"
+
+[widgets.cards_gpu.updated_every_s]
+en = "Updated every {value} s"
+fr = "Actualisation toutes les {value} s"
+
+[widgets.cards_gpu.using_the_gpu]
+en = "Using the GPU"
+fr = "Utilise le GPU"
+
+[widgets.cards_gpu.waiting_for_the_first_reading]
+en = "Waiting for the first reading…"
+fr = "En attente de la première mesure…"
+
+[widgets.cards_lines.a_full_screen_program_has_the_screen_the_scrollback_wai]
+en = "A full-screen program has the screen; the scrollback waits behind it."
+fr = "Un programme occupe tout l’écran ; l’historique de défilement reste en arrière-plan."
+
+[widgets.cards_lines.at_the_end]
+en = "At the end"
+fr = "À la fin"
+
+[widgets.cards_lines.at_the_top]
+en = "At the top"
+fr = "En haut"
+
+[widgets.cards_lines.change_the_scrollback_limit_in_settings]
+en = "Change the scrollback limit in Settings"
+fr = "Modifier la limite de l’historique de défilement dans les paramètres"
+
+[widgets.cards_lines.clear_screen_and_scrollback]
+en = "Clear screen and scrollback  {value}"
+fr = "Effacer l’écran et l’historique de défilement  {value}"
+
+[widgets.cards_lines.clear_scrollback]
+en = "Clear scrollback"
+fr = "Effacer l’historique de défilement"
+
+[widgets.cards_lines.commands]
+en = "Commands"
+fr = "Commandes"
+
+[widgets.cards_lines.dropped]
+en = "Dropped"
+fr = "Supprimées"
+
+[widgets.cards_lines.end]
+en = "End"
+fr = "Fin"
+
+[widgets.cards_lines.failed]
+en = "{value} failed"
+fr = "{value} en échec"
+
+[widgets.cards_lines.find]
+en = "Find"
+fr = "Rechercher"
+
+[widgets.cards_lines.find_in_scrollback]
+en = "Find in scrollback  {value}"
+fr = "Rechercher dans l’historique de défilement  {value}"
+
+[widgets.cards_lines.full]
+en = "Full · {value}"
+fr = "Plein · {value}"
+
+[widgets.cards_lines.full_screen_program]
+en = "Full-screen program"
+fr = "Programme en plein écran"
+
+[widgets.cards_lines.go_to_the_last_failed_command]
+en = "Go to the last failed command"
+fr = "Accéder à la dernière commande en échec"
+
+[widgets.cards_lines.label_1_line_up]
+en = "1 line up"
+fr = "1 ligne plus haut"
+
+[widgets.cards_lines.label_1_running]
+en = "1 running"
+fr = "1 en cours"
+
+[widgets.cards_lines.lines]
+en = "{value} lines"
+fr = "{value} lignes"
+
+[widgets.cards_lines.lines_up]
+en = "{value} lines up"
+fr = "{value} lignes plus haut"
+
+[widgets.cards_lines.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.cards_lines.newest]
+en = "Newest"
+fr = "Les plus récentes"
+
+[widgets.cards_lines.not_marked]
+en = "Not marked"
+fr = "Sans repère"
+
+[widgets.cards_lines.of]
+en = "{value1} of {value2}"
+fr = "{value1} sur {value2}"
+
+[widgets.cards_lines.oldest]
+en = "Oldest"
+fr = "Les plus anciennes"
+
+[widgets.cards_lines.press_or_drag_to_scroll_there]
+en = "Press or drag to scroll there"
+fr = "Appuyer ou faire glisser pour défiler jusqu’ici"
+
+[widgets.cards_lines.scrollback]
+en = "Scrollback"
+fr = "Historique de défilement"
+
+[widgets.cards_lines.scrollback_map]
+en = "Scrollback map"
+fr = "Carte de l’historique de défilement"
+
+[widgets.cards_lines.the_focused_pane_keeps_no_scrollback]
+en = "The focused pane keeps no scrollback."
+fr = "Le volet actif ne conserve aucun historique de défilement."
+
+[widgets.cards_lines.the_oldest_lines_the_scrollback_limit_let_go]
+en = "The oldest lines the scrollback limit let go"
+fr = "Les lignes les plus anciennes supprimées lorsque la limite de l’historique a été atteinte"
+
+[widgets.cards_lines.the_scrollback_in_this_window_s_memory_compressed_past]
+en = "The scrollback in this window's memory, compressed past its newest lines; the session daemon keeps its own copy"
+fr = "L’historique de défilement conservé en mémoire dans cette fenêtre est compressé, sauf pour les lignes les plus récentes ; le démon de session en garde sa propre copie"
+
+[widgets.cards_lines.top]
+en = "Top"
+fr = "Haut"
+
+[widgets.cards_lines.view]
+en = "View"
+fr = "Vue"
+
+[widgets.cards_load.above]
+en = "above"
+fr = "au-dessus de"
+
+[widgets.cards_load.all_cores_busy]
+en = "all cores busy"
+fr = "tous les cœurs sont occupés"
+
+[widgets.cards_load.averages]
+en = "Averages"
+fr = "Moyennes"
+
+[widgets.cards_load.below]
+en = "below"
+fr = "en dessous de"
+
+[widgets.cards_load.busy]
+en = "Busy."
+fr = "Forte."
+
+[widgets.cards_load.close_to]
+en = "close to"
+fr = "proche de"
+
+[widgets.cards_load.comfortable]
+en = "Comfortable."
+fr = "Modérée."
+
+[widgets.cards_load.cores]
+en = "{value} cores"
+fr = "{value} cœurs"
+
+[widgets.cards_load.falling]
+en = "Falling"
+fr = "En baisse"
+
+[widgets.cards_load.full_at]
+en = "full at {value}"
+fr = "saturation à {value}"
+
+[widgets.cards_load.label_1_core]
+en = "1 core"
+fr = "1 cœur"
+
+[widgets.cards_load.last_minute_s_load]
+en = "Last minute’s load"
+fr = "Charge de la dernière minute"
+
+[widgets.cards_load.light]
+en = "Light."
+fr = "Faible."
+
+[widgets.cards_load.load_average]
+en = "Load average"
+fr = "Charge moyenne"
+
+[widgets.cards_load.more_work_than_cores_some_of_it_waits_its_turn]
+en = "More work than cores: some of it waits its turn."
+fr = "La charge dépasse le nombre de cœurs : une partie des tâches doit attendre."
+
+[widgets.cards_load.most_of_the_cores_sit_idle]
+en = "Most of the {cores} cores sit idle."
+fr = "La plupart des {cores} cœurs sont au repos."
+
+[widgets.cards_load.of_capacity]
+en = "{value}% of capacity"
+fr = "{value} % de la capacité"
+
+[widgets.cards_load.open_a_task_manager_sorted_by_cpu]
+en = "Open a task manager sorted by CPU"
+fr = "Ouvrir un gestionnaire des tâches avec un tri par utilisation du processeur"
+
+[widgets.cards_load.overloaded]
+en = "Overloaded."
+fr = "Excessive."
+
+[widgets.cards_load.processes]
+en = "Processes"
+fr = "Processus"
+
+[widgets.cards_load.processor_in_use]
+en = "Processor in use"
+fr = "Processeur utilisé"
+
+[widgets.cards_load.right_now]
+en = "Right now"
+fr = "En ce moment"
+
+[widgets.cards_load.rising]
+en = "Rising"
+fr = "En hausse"
+
+[widgets.cards_load.running_or_ready]
+en = "Running or ready"
+fr = "En cours d’exécution ou prêts"
+
+[widgets.cards_load.s]
+en = "{value} s"
+fr = "{value} s"
+
+[widgets.cards_load.sampled_every_s]
+en = "Sampled every {every} s"
+fr = "Mesure toutes les {every} s"
+
+[widgets.cards_load.saturated]
+en = "Saturated."
+fr = "Saturée."
+
+[widgets.cards_load.steady]
+en = "Steady"
+fr = "Stable"
+
+[widgets.cards_load.taking_the_first_sample]
+en = "Taking the first sample…"
+fr = "Première mesure en cours…"
+
+[widgets.cards_load.the_last_minute_averages_the_last_15_minutes]
+en = "The last minute averages {value1}, {relation} the last 15 minutes’ {value2}"
+fr = "La charge moyenne de la dernière minute est de {value1}, {relation} la moyenne sur 15 minutes ({value2})"
+
+[widgets.cards_load.the_work_the_cores_can_run_everything_slows_down]
+en = "{share}× the work the cores can run, everything slows down."
+fr = "La charge atteint {share}× la capacité des cœurs : tout ralentit."
+
+[widgets.cards_load.threads]
+en = "Threads"
+fr = "Threads"
+
+[widgets.cards_load.threads_on_a_core_or_ready_for_one_this_instant]
+en = "Threads on a core or ready for one this instant"
+fr = "Threads en cours d’exécution sur un cœur ou prêts à s’exécuter"
+
+[widgets.cards_load.work_for_about_of_cores_with_room_to_spare]
+en = "Work for about {busy} of {cores} cores, with room to spare."
+fr = "Charge équivalente à environ {busy} cœurs sur {cores}, avec de la marge."
+
+[widgets.cards_load.work_for_nearly_every_core_little_headroom_left]
+en = "Work for nearly every core, little headroom left."
+fr = "Presque tous les cœurs sont sollicités : il reste peu de marge."
+
+[widgets.cards_memory.app]
+en = "App"
+fr = "Application"
+
+[widgets.cards_memory.available]
+en = "{value} available"
+fr = "{value} disponibles"
+
+[widgets.cards_memory.cached_files]
+en = "Cached files"
+fr = "Fichiers en cache"
+
+[widgets.cards_memory.compressed]
+en = "Compressed"
+fr = "Compressée"
+
+[widgets.cards_memory.critical]
+en = "Critical"
+fr = "Critique"
+
+[widgets.cards_memory.elevated]
+en = "Elevated"
+fr = "Élevée"
+
+[widgets.cards_memory.in]
+en = "{value1}: {value2} in {value3} {procs}"
+fr = "{value1} : {value2} dans {value3} {procs}"
+
+[widgets.cards_memory.last_s]
+en = "Last {value} s"
+fr = "{value} dernières secondes"
+
+[widgets.cards_memory.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.cards_memory.memory_pressure]
+en = "Memory pressure: {value}"
+fr = "Pression mémoire : {value}"
+
+[widgets.cards_memory.normal]
+en = "Normal"
+fr = "Normale"
+
+[widgets.cards_memory.not_in_use]
+en = "Not in use"
+fr = "Inutilisée"
+
+[widgets.cards_memory.of]
+en = "{value1} of {value2}"
+fr = "{value1} sur {value2}"
+
+[widgets.cards_memory.of_2]
+en = "{unit} of {value}"
+fr = "{unit} sur {value}"
+
+[widgets.cards_memory.open_a_task_manager_sorted_by_memory]
+en = "Open a task manager sorted by memory"
+fr = "Ouvrir un gestionnaire des tâches avec un tri par utilisation de la mémoire"
+
+[widgets.cards_memory.peak]
+en = "Peak {value}"
+fr = "Pic : {value}"
+
+[widgets.cards_memory.processes]
+en = "{procs} processes"
+fr = "{procs} processus"
+
+[widgets.cards_memory.reading_processes]
+en = "Reading processes…"
+fr = "Lecture des processus…"
+
+[widgets.cards_memory.swap_used]
+en = "Swap used"
+fr = "Espace d’échange utilisé"
+
+[widgets.cards_memory.task_manager]
+en = "Task manager"
+fr = "Gestionnaire de tâches"
+
+[widgets.cards_memory.top_apps]
+en = "Top apps"
+fr = "Applications les plus gourmandes en mémoire"
+
+[widgets.cards_memory.updated_every_2_s]
+en = "Updated every 2 s"
+fr = "Actualisé toutes les 2 s"
+
+[widgets.cards_memory.waiting_for_the_first_reading]
+en = "Waiting for the first reading…"
+fr = "En attente de la première mesure…"
+
+[widgets.cards_memory.wired]
+en = "Wired"
+fr = "Mémoire câblée"
+
+[widgets.cards_network.also_on]
+en = "Also on "
+fr = "Également sur "
+
+[widgets.cards_network.average]
+en = "Average"
+fr = "Moyenne"
+
+[widgets.cards_network.connection]
+en = "Connection"
+fr = "Connexion"
+
+[widgets.cards_network.copied]
+en = "Copied"
+fr = "Copié"
+
+[widgets.cards_network.copy_ip_address]
+en = "Copy IP address"
+fr = "Copier l’adresse IP"
+
+[widgets.cards_network.down]
+en = "Down"
+fr = "Descendant"
+
+[widgets.cards_network.download]
+en = "Download"
+fr = "Téléchargement"
+
+[widgets.cards_network.ip_address]
+en = "IP address"
+fr = "Adresse IP"
+
+[widgets.cards_network.ipv6_address]
+en = "IPv6 address"
+fr = "Adresse IPv6"
+
+[widgets.cards_network.kind_cellular]
+en = "Cellular"
+fr = "Réseau mobile"
+
+[widgets.cards_network.kind_ethernet]
+en = "Ethernet"
+fr = "Ethernet"
+
+[widgets.cards_network.kind_other]
+en = "Network"
+fr = "Réseau"
+
+[widgets.cards_network.kind_vpn]
+en = "VPN"
+fr = "VPN"
+
+[widgets.cards_network.kind_wifi]
+en = "Wi-Fi"
+fr = "Wi-Fi"
+
+[widgets.cards_network.last]
+en = "Last {value}"
+fr = "Sur les {value} écoulées"
+
+[widgets.cards_network.measured_every_s]
+en = "Measured every {every} s"
+fr = "Mesuré toutes les {every} s"
+
+[widgets.cards_network.min]
+en = "{m} min"
+fr = "{m} min"
+
+[widgets.cards_network.min_s]
+en = "{m} min {s} s"
+fr = "{m} min {s} s"
+
+[widgets.cards_network.network]
+en = "Network"
+fr = "Réseau"
+
+[widgets.cards_network.network_settings]
+en = "Network settings"
+fr = "Réglages réseau"
+
+[widgets.cards_network.no_route_to_the_internet]
+en = "No route to the internet"
+fr = "Aucune route vers Internet"
+
+[widgets.cards_network.not_connected]
+en = "Not connected"
+fr = "Non connecté"
+
+[widgets.cards_network.offline]
+en = "Offline"
+fr = "Hors ligne"
+
+[widgets.cards_network.open_system_settings_network]
+en = "Open System Settings › Network"
+fr = "Ouvrir Réglages Système › Réseau"
+
+[widgets.cards_network.peak]
+en = "Peak"
+fr = "Pic"
+
+[widgets.cards_network.router]
+en = "Router"
+fr = "Routeur"
+
+[widgets.cards_network.s]
+en = "{s} s"
+fr = "{s} s"
+
+[widgets.cards_network.since_boot]
+en = "Since boot"
+fr = "Depuis le démarrage"
+
+[widgets.cards_network.traffic]
+en = "Traffic"
+fr = "Trafic"
+
+[widgets.cards_network.up]
+en = "Up"
+fr = "Montant"
+
+[widgets.cards_network.upload]
+en = "Upload"
+fr = "Envoi"
+
+[widgets.cards_network.waiting_for_the_first_reading]
+en = "Waiting for the first reading"
+fr = "En attente de la première mesure"
+
+[widgets.cards_run.aborted]
+en = "Aborted"
+fr = "Abandonné"
+
+[widgets.cards_run.ago]
+en = "{value} ago"
+fr = "Il y a {value}"
+
+[widgets.cards_run.broken_pipe]
+en = "Broken pipe"
+fr = "Tube brisé"
+
+[widgets.cards_run.command_not_found]
+en = "Command not found"
+fr = "Commande introuvable"
+
+[widgets.cards_run.copied]
+en = "Copied"
+fr = "Copié"
+
+[widgets.cards_run.copy_command]
+en = "Copy command"
+fr = "Copier la commande"
+
+[widgets.cards_run.copy_output]
+en = "Copy output"
+fr = "Copier la sortie"
+
+[widgets.cards_run.crashed]
+en = "Crashed"
+fr = "Arrêt brutal"
+
+[widgets.cards_run.d]
+en = "{value}d"
+fr = "{value} j"
+
+[widgets.cards_run.duration]
+en = "Duration"
+fr = "Durée"
+
+[widgets.cards_run.elapsed]
+en = "Elapsed"
+fr = "Temps écoulé"
+
+[widgets.cards_run.exit_status]
+en = "Exit status"
+fr = "Code de sortie"
+
+[widgets.cards_run.failed]
+en = "Failed"
+fr = "Échec"
+
+[widgets.cards_run.finished]
+en = "Finished"
+fr = "Terminé"
+
+[widgets.cards_run.h]
+en = "{value}h"
+fr = "{value} h"
+
+[widgets.cards_run.hung_up]
+en = "Hung up"
+fr = "Déconnecté"
+
+[widgets.cards_run.interrupted]
+en = "Interrupted"
+fr = "Interrompu"
+
+[widgets.cards_run.just_now]
+en = "just now"
+fr = "à l’instant"
+
+[widgets.cards_run.killed]
+en = "Killed"
+fr = "Arrêt forcé"
+
+[widgets.cards_run.lines_of_output]
+en = "{lines, plural, one {# line of output} other {# lines of output}}"
+fr = "{lines, plural, one {# ligne de sortie} other {# lignes de sortie}}"
+
+[widgets.cards_run.m]
+en = "{value}m"
+fr = "{value} min"
+
+[widgets.cards_run.no_output_to_copy]
+en = "No output to copy"
+fr = "Aucune sortie à copier"
+
+[widgets.cards_run.not_executable]
+en = "Not executable"
+fr = "Non exécutable"
+
+[widgets.cards_run.progress]
+en = "Progress"
+fr = "Progression"
+
+[widgets.cards_run.quit]
+en = "Quit"
+fr = "Quitter"
+
+[widgets.cards_run.run_again]
+en = "Run again"
+fr = "Relancer"
+
+[widgets.cards_run.running]
+en = "Running"
+fr = "En cours"
+
+[widgets.cards_run.scroll_the_pane_to_where_its_output_starts]
+en = "Scroll the pane to where its output starts"
+fr = "Faire défiler le volet jusqu’au début de la sortie"
+
+[widgets.cards_run.send_c_to_the_program]
+en = "Send ^C to the program"
+fr = "Envoyer ^C au programme"
+
+[widgets.cards_run.started]
+en = "Started"
+fr = "Démarré"
+
+[widgets.cards_run.state]
+en = "State"
+fr = "État"
+
+[widgets.cards_run.succeeded]
+en = "Succeeded"
+fr = "Réussie"
+
+[widgets.cards_run.terminated]
+en = "Terminated"
+fr = "Interrompue"
+
+[widgets.cards_run.the_command_printed_nothing]
+en = "The command printed nothing"
+fr = "La commande n’a rien affiché"
+
+[widgets.cards_run.the_shell_did_not_report_the_command_line]
+en = "The shell did not report the command line"
+fr = "Le shell n’a pas communiqué la ligne de commande"
+
+[widgets.cards_run.type_the_command_on_the_prompt_again_and_run_it]
+en = "Type the command on the prompt again and run it"
+fr = "Saisir à nouveau la commande à l’invite et l’exécuter"
+
+[widgets.cards_run.waiting]
+en = "Waiting"
+fr = "En attente"
+
+[widgets.cards_run.working]
+en = "Working"
+fr = "En cours"
+
+[widgets.cards_size.cell]
+en = "Cell"
+fr = "Cellule"
+
+[widgets.cards_size.cells]
+en = "{value} cells"
+fr = "{value} cellules"
+
+[widgets.cards_size.classic_80_24]
+en = "Classic 80 × 24"
+fr = "Format classique 80 × 24"
+
+[widgets.cards_size.cols_rows]
+en = "+{c} cols, +{r} rows"
+fr = "+{c} col., +{r} lignes"
+
+[widgets.cards_size.cols_rows_short]
+en = "{value1} cols, {value2} rows short"
+fr = "Il manque {value1} col. et {value2} lignes"
+
+[widgets.cards_size.cols_short]
+en = "{value} cols short"
+fr = "Il manque {value} col."
+
+[widgets.cards_size.columns_rows]
+en = "columns × rows"
+fr = "colonnes × lignes"
+
+[widgets.cards_size.decrease_font_size]
+en = "Decrease font size"
+fr = "Réduire la taille de la police"
+
+[widgets.cards_size.default]
+en = "default"
+fr = "par défaut"
+
+[widgets.cards_size.font]
+en = "Font"
+fr = "Police"
+
+[widgets.cards_size.increase_font_size]
+en = "Increase font size"
+fr = "Augmenter la taille de la police"
+
+[widgets.cards_size.no_terminal_in_focus_focus_a_shell_to_see_its_grid]
+en = "No terminal in focus. Focus a shell to see its grid."
+fr = "Aucun terminal actif. Sélectionner un shell pour afficher sa grille."
+
+[widgets.cards_size.other_panes_hidden]
+en = "Other panes hidden"
+fr = "Autres volets masqués"
+
+[widgets.cards_size.pane]
+en = "Pane"
+fr = "Volet"
+
+[widgets.cards_size.pane_of]
+en = "Pane {value1} of {value2}"
+fr = "Volet {value1} sur {value2}"
+
+[widgets.cards_size.panes_in_this_tab]
+en = "{value} panes in this tab"
+fr = "{value} volets dans cet onglet"
+
+[widgets.cards_size.px]
+en = "{w} × {h} px"
+fr = "{w} × {h} px"
+
+[widgets.cards_size.px_2]
+en = "{value1} × {value2} px"
+fr = "{value1} × {value2} px"
+
+[widgets.cards_size.px_3]
+en = "{value} px"
+fr = "{value} px"
+
+[widgets.cards_size.reset_font_size]
+en = "Reset font size"
+fr = "Rétablir la taille de police par défaut"
+
+[widgets.cards_size.rows_short]
+en = "{value} rows short"
+fr = "Il manque {value} lignes"
+
+[widgets.cards_size.show_all_panes]
+en = "Show all panes"
+fr = "Afficher tous les volets"
+
+[widgets.cards_size.text_size]
+en = "Text size"
+fr = "Taille du texte"
+
+[widgets.cards_size.zoom_pane]
+en = "Zoom pane"
+fr = "Agrandir le volet"
+
+[widgets.cards_status.and]
+en = "{a} and {b}"
+fr = "{a} et {b}"
+
+[widgets.cards_status.and_more]
+en = "{a}, {b} and {value} more"
+fr = "{a}, {b} et {value} autres"
+
+[widgets.cards_status.click_a_segment_to_run_it]
+en = "Click a segment to run it"
+fr = "Cliquer sur un segment pour l’exécuter"
+
+[widgets.cards_status.for]
+en = "For "
+fr = "Pour "
+
+[widgets.cards_status.for_focused_pane]
+en = "For the focused pane"
+fr = "Pour le volet actif"
+
+[widgets.cards_status.in_place]
+en = " in "
+fr = " dans "
+
+[widgets.cards_status.its_formatter_ran_over_its_4_ms_budget_it_resumes_short]
+en = "Its formatter ran over its 4 ms budget; it resumes shortly."
+fr = "La mise en forme a dépassé les 4 ms allouées ; elle reprendra sous peu."
+
+[widgets.cards_status.nothing_for_this_pane]
+en = "{value} {verb} nothing for this pane"
+fr = "{value} : rien pour ce volet ({verb})"
+
+[widgets.cards_status.paused]
+en = "Paused"
+fr = "En pause"
+
+[widgets.cards_status.plugin_segments]
+en = "Plugin segments"
+fr = "Segments des extensions"
+
+[widgets.cards_status.settings_plugins]
+en = "Settings › Plugins"
+fr = "Paramètres › Extensions"
+
+[widgets.cards_status.updates_as_the_pane_changes]
+en = "Updates as the pane changes"
+fr = "Se met à jour lorsque le volet change"
+
+[widgets.cards_usage.account]
+en = "Account {value}"
+fr = "Compte {value}"
+
+[widgets.cards_usage.accounts]
+en = "Accounts"
+fr = "Comptes"
+
+[widgets.cards_usage.accounts_2]
+en = "{value} accounts"
+fr = "{value} comptes"
+
+[widgets.cards_usage.an_account]
+en = "An account"
+fr = "Un compte"
+
+[widgets.cards_usage.api_key]
+en = "API key"
+fr = "Clé API"
+
+[widgets.cards_usage.ask_omp_for_usage_again]
+en = "Ask omp for usage again"
+fr = "Redemander les données d’utilisation à omp"
+
+[widgets.cards_usage.asking_omp_for_usage]
+en = "Asking omp for usage…"
+fr = "Demande des données d’utilisation à omp…"
+
+[widgets.cards_usage.extra]
+en = "Extra"
+fr = "Supplément"
+
+[widgets.cards_usage.extra_usage]
+en = "Extra usage"
+fr = "Utilisation supplémentaire"
+
+[widgets.cards_usage.last_refresh_failed]
+en = "Last refresh failed: {why}"
+fr = "Échec de la dernière actualisation : {why}"
+
+[widgets.cards_usage.no_account_reports_limits_to_omp]
+en = "No {title} account reports limits to omp."
+fr = "Aucun compte {title} ne communique ses limites à omp."
+
+[widgets.cards_usage.no_usage]
+en = "No usage"
+fr = "Aucune donnée d’utilisation"
+
+[widgets.cards_usage.of]
+en = "{value1} of {value2}"
+fr = "{value1} sur {value2}"
+
+[widgets.cards_usage.of_2]
+en = "{value1} of {value2} {unit}"
+fr = "{value1} sur {value2} {unit}"
+
+[widgets.cards_usage.of_3]
+en = "${value1} of ${value2}"
+fr = "${value1} sur ${value2}"
+
+[widgets.cards_usage.omp_didn_t_report_usage_refresh_to_ask_again]
+en = "omp didn't report usage. Refresh to ask again."
+fr = "omp n’a pas communiqué les données d’utilisation. Actualiser pour réessayer."
+
+[widgets.cards_usage.omp_has_no_usage_to_show_for_it]
+en = "{name}: omp has no usage to show for it"
+fr = "{name} : omp n’a aucune donnée d’utilisation à afficher"
+
+[widgets.cards_usage.omp_stopped_using_it_log_in_again_with_omp]
+en = "{name}: omp stopped using it ({why}); log in again with omp"
+fr = "{name} : omp n’utilise plus ce compte ({why}) ; se reconnecter avec omp"
+
+[widgets.cards_usage.other_accounts]
+en = "Other accounts"
+fr = "Autres comptes"
+
+[widgets.cards_usage.pooled_across_accounts]
+en = "Pooled across {value} accounts"
+fr = "Mutualisé entre {value} comptes"
+
+[widgets.cards_usage.provider]
+en = "provider:{id}"
+fr = "provider:{id}"
+
+[widgets.cards_usage.refresh_usage]
+en = "Refresh usage"
+fr = "Actualiser les données d’utilisation"
+
+[widgets.cards_usage.signed_out]
+en = "Signed out"
+fr = "Déconnecté"
+
+[widgets.cards_usage.this_account]
+en = "This account"
+fr = "Ce compte"
+
+[widgets.cards_usage.updated_d_ago]
+en = "Updated {value}d ago"
+fr = "Mis à jour il y a {value} j"
+
+[widgets.cards_usage.updated_h_ago]
+en = "Updated {value}h ago"
+fr = "Mis à jour il y a {value} h"
+
+[widgets.cards_usage.updated_just_now]
+en = "Updated just now"
+fr = "Mis à jour à l’instant"
+
+[widgets.cards_usage.updated_m_ago]
+en = "Updated {value}m ago"
+fr = "Mis à jour il y a {value} min"
+
+[widgets.cards_usage.updating]
+en = "Updating…"
+fr = "Mise à jour…"
+
+[widgets.cards_usage.usage_comes_from_omp_which_isn_t_installed_here]
+en = "Usage comes from omp, which isn't installed here."
+fr = "Les données d’utilisation proviennent d’omp, qui n’est pas installé ici."
+
+[widgets.cards_usage.used]
+en = "{name} ({value1}): {value2} used"
+fr = "{name} ({value1}) : {value2} utilisés"
+
+[widgets.cards_usage.used_2]
+en = "{name}: {value} used"
+fr = "{name} : {value} utilisés"
+
+[widgets.cards_version.check_for_updates]
+en = "Check for updates"
+fr = "Rechercher des mises à jour"
+
+[widgets.cards_version.development_build]
+en = "Development build"
+fr = "Version de développement"
+
+[widgets.cards_version.restart_to_update]
+en = "Restart to update"
+fr = "Redémarrer pour mettre à jour"
+
+[widgets.cards_version.aiden]
+en = "Aiden"
+fr = "Aiden"
+
+[widgets.cards_version.what_s_new_release_notes]
+en = "What's new: release notes"
+fr = "Nouveautés : notes de version"
+
+[widgets.disk.activity]
+en = "Activity"
+fr = "Activité"
+
+[widgets.disk.and]
+en = "{value} and {last}"
+fr = "{value} et {last}"
+
+[widgets.disk.external]
+en = "External"
+fr = "Externe"
+
+[widgets.disk.free]
+en = "Free"
+fr = "Libre"
+
+[widgets.disk.free_2]
+en = "{unit} free"
+fr = "{unit} libres"
+
+[widgets.disk.free_of]
+en = "{value1} · {value2} free of {value3} · {value4}"
+fr = "{value1} · {value2} libres sur {value3} · {value4}"
+
+[widgets.disk.hard_disk]
+en = "Hard disk"
+fr = "Disque dur"
+
+[widgets.disk.home_volume]
+en = "Home volume"
+fr = "Volume du dossier personnel"
+
+[widgets.disk.measuring]
+en = "Measuring…"
+fr = "Mesure en cours…"
+
+[widgets.disk.mounted_at]
+en = "Mounted at {value}"
+fr = "Monté sur {value}"
+
+[widgets.disk.no_volumes]
+en = "This device reports no volumes"
+fr = "Cet appareil ne signale aucun volume"
+
+[widgets.disk.open_2]
+en = "Open {value}"
+fr = "Ouvrir {value}"
+
+[widgets.disk.open_storage_in_system_settings]
+en = "Open Storage in System Settings"
+fr = "Ouvrir Stockage dans Réglages Système"
+
+[widgets.disk.other_volumes]
+en = "Other volumes"
+fr = "Autres volumes"
+
+[widgets.disk.peak_s]
+en = "Peak {value}/s"
+fr = "Pic : {value}/s"
+
+[widgets.disk.read]
+en = "Read"
+fr = "Lecture"
+
+[widgets.disk.read_only]
+en = "Read-only"
+fr = "Lecture seule"
+
+[widgets.disk.reading_volumes]
+en = "Reading volumes…"
+fr = "Lecture des volumes…"
+
+[widgets.disk.s]
+en = "{value}/s"
+fr = "{value}/s"
+
+[widgets.disk.shares_space_with]
+en = "Shares space with {value}"
+fr = "Partage l’espace avec {value}"
+
+[widgets.disk.show]
+en = "Show"
+fr = "Afficher"
+
+[widgets.disk.ssd]
+en = "SSD"
+fr = "SSD"
+
+[widgets.disk.storage_settings]
+en = "Storage settings…"
+fr = "Réglages de stockage…"
+
+[widgets.disk.total]
+en = " total"
+fr = " au total"
+
+[widgets.disk.used]
+en = " used"
+fr = " utilisés"
+
+[widgets.disk.used_2]
+en = "{value}% used"
+fr = "{value} % utilisés"
+
+[widgets.disk.write]
+en = "Write"
+fr = "Écriture"
+
+[widgets.draw.not_available]
+en = "{name}: not available"
+fr = "{name} : indisponible"
+
+[widgets.edit.add]
+en = "Add {value1}: {value2}"
+fr = "Ajouter {value1} : {value2}"
+
+[widgets.edit.done]
+en = "Done"
+fr = "Terminer"
+
+[widgets.edit.drag_a_widget_into_the_bar_along_it_to_move_it_or_out_o]
+en = "Drag a widget into the bar, along it to move it, or out of it to remove it."
+fr = "Faire glisser un widget dans la barre pour l’ajouter, le long de la barre pour le déplacer ou hors de la barre pour le retirer."
+
+[widgets.edit.drag_it_into_the_bar_or_click_to_add_it_at_its_end]
+en = "Drag it into the bar, or click to add it at its end"
+fr = "Faire glisser le widget dans la barre ou cliquer dessus pour l’ajouter en fin de barre"
+
+[widgets.edit.limits]
+en = "{value} limits"
+fr = "Limites : {value}"
+
+[widgets.edit.no_usage_from_omp]
+en = "No usage from omp: {why}"
+fr = "Aucune donnée d’utilisation fournie par omp : {why}"
+
+[widgets.edit.omp_reports_no_usage_limits_for_your_accounts]
+en = "omp reports no usage limits for your accounts."
+fr = "omp ne signale aucune limite d’utilisation pour vos comptes."
+
+[widgets.edit.reading_usage_from_omp]
+en = "Reading usage from omp…"
+fr = "Lecture des données d’utilisation depuis omp…"
+
+[widgets.edit.remove]
+en = "Remove"
+fr = "Retirer"
+
+[widgets.edit.remove_2]
+en = "Remove {name}"
+fr = "Retirer {name}"
+
+[widgets.edit.widget_bar_style]
+en = "Widget bar style"
+fr = "Style de la barre de widgets"
+
+[widgets.edit.widget_of]
+en = "{name}, widget {value} of {n}"
+fr = "{name}, widget {value} sur {n}"
+
+[widgets.edit.widgets]
+en = "Widgets"
+fr = "Widgets"
+
+[widgets.editor_groups.general]
+en = "General"
+fr = "Général"
+
+[widgets.editor_groups.pane]
+en = "Focused pane"
+fr = "Volet actif"
+
+[widgets.editor_groups.plugins]
+en = "Plugins"
+fr = "Extensions"
+
+[widgets.editor_groups.system]
+en = "This computer"
+fr = "Cet ordinateur"
+
+[widgets.editor_groups.usage]
+en = "AI usage"
+fr = "Utilisation de l’IA"
+
+[widgets.face.cpu_across_cores]
+en = "CPU {value1} across {value2} cores"
+fr = "CPU : {value1} sur {value2} cœurs"
+
+[widgets.face.gpu]
+en = "GPU {value}"
+fr = "GPU {value}"
+
+[widgets.face.home_volume_used_of_free]
+en = "Home volume {value1} used of {value2}, {value3} free"
+fr = "Volume personnel : {value1} utilisés sur {value2}, {value3} libres"
+
+[widgets.face.label_0_b_s]
+en = "0 B/s"
+fr = "0 o/s"
+
+[widgets.face.load_average_over_1_5_and_15_minutes_on_cores]
+en = "Load average over 1, 5 and 15 minutes, on {value} cores"
+fr = "Charge moyenne sur 1, 5 et 15 minutes pour {value} cœurs"
+
+[widgets.face.memory_in_use_of]
+en = "Memory {value1} in use of {value2} ({value3})"
+fr = "Mémoire : {value1} utilisés sur {value2} ({value3})"
+
+[widgets.face.network_down_up]
+en = "Network: {value1} down, {value2} up"
+fr = "Réseau : {value1} en réception, {value2} en envoi"
+
+[widgets.face.no_agent_is_working_or_waiting]
+en = "No agent is working or waiting"
+fr = "Aucun agent actif ni en attente"
+
+[widgets.face.no_agents_at_work]
+en = "No agents at work"
+fr = "Aucun agent actif"
+
+[widgets.face.provider]
+en = "provider:{id}"
+fr = "provider:{id}"
+
+[widgets.face.reading_usage_from_omp]
+en = "Reading usage from omp…"
+fr = "Lecture des données d’utilisation fournies par omp…"
+
+[widgets.face.aiden]
+en = "Aiden {value}"
+fr = "Aiden {value}"
+
+[widgets.face.aiden_is_ready_restart_to_update]
+en = "Aiden {value} is ready · Restart to update"
+fr = "Aiden {value} est prêt · Redémarrer pour mettre à jour"
+
+[widgets.face.usage]
+en = "{id} usage"
+fr = "Utilisation de {id}"
+
+[widgets.face.usage_as_omp_reports_it]
+en = "{value} usage, as omp reports it"
+fr = "Utilisation de {value} selon omp"
+
+[widgets.feeds.headless_sessions_don_t_run_omp]
+en = "headless sessions don't run omp"
+fr = "Les sessions sans interface n’exécutent pas omp"
+
+[widgets.looks.divided]
+en = "Divided"
+fr = "Avec séparateurs"
+
+[widgets.looks.outline]
+en = "Outline"
+fr = "Avec contour"
+
+[widgets.looks.pills]
+en = "Pills"
+fr = "Pastilles"
+
+[widgets.looks.plain]
+en = "Plain"
+fr = "Simple"
+
+[widgets.mod.a_widget_s_command_is_unknown]
+en = "A widget's command is unknown"
+fr = "La commande d’un widget est inconnue"
+
+[widgets.mod.brings_it_back]
+en = "{keys} brings it back"
+fr = "{keys} permet de la réafficher"
+
+[widgets.mod.drag_widgets_here]
+en = "Drag widgets here"
+fr = "Glisser les widgets ici"
+
+[widgets.mod.edit_widgets]
+en = "Edit widgets…"
+fr = "Modifier les widgets…"
+
+[widgets.mod.hide_widget_bar]
+en = "Hide widget bar"
+fr = "Masquer la barre de widgets"
+
+[widgets.mod.remove]
+en = "Remove"
+fr = "Supprimer"
+
+[widgets.mod.show_widget_bar_in_the_palette_brings_it_back]
+en = "Show widget bar in the palette brings it back"
+fr = "Pour réafficher la barre, choisir « Afficher la barre de widgets » dans la palette"
+
+[widgets.mod.usage]
+en = "{value} usage"
+fr = "Utilisation de {value}"
+
+[widgets.mod.usage_2]
+en = "{id} usage"
+fr = "Utilisation de {id}"
+
+[widgets.mod.widget_bar_hidden]
+en = "Widget bar hidden"
+fr = "Barre de widgets masquée"
+
+[widgets.mod.widgets]
+en = "Widgets"
+fr = "Widgets"
+
+[widgets.pane.frame]
+en = "Frame {at} / {of}"
+fr = "Image {at} / {of}"
+
+[widgets.pane.label_1_line]
+en = "1 line"
+fr = "1 ligne"
+
+[widgets.pane.last_command_failed_with_after]
+en = "Last command failed with {status} after {took}"
+fr = "La dernière commande a échoué après {took} (code de sortie : {status})"
+
+[widgets.pane.last_command_finished_in]
+en = "Last command finished in {took}"
+fr = "La dernière commande s’est terminée en {took}"
+
+[widgets.pane.lines]
+en = "{n} lines"
+fr = "{n} lignes"
+
+[widgets.procs.arrange]
+en = "Arrange"
+fr = "Organiser"
+
+[widgets.procs.can_t_be_reached]
+en = "{name} can't be reached."
+fr = "{name} est inaccessible."
+
+[widgets.procs.continue]
+en = "Continue"
+fr = "Reprendre"
+
+[widgets.procs.continue_the_stopped_processes_sigcont]
+en = "Continue the stopped processes (SIGCONT)"
+fr = "Reprendre les processus suspendus (SIGCONT)"
+
+[widgets.procs.continued]
+en = "Continued"
+fr = "Repris"
+
+[widgets.procs.copy_command_line]
+en = "Copy Command Line"
+fr = "Copier la ligne de commande"
+
+[widgets.procs.copy_pid]
+en = "Copy PID"
+fr = "Copier le PID"
+
+[widgets.procs.copy_row]
+en = "Copy Row"
+fr = "Copier la ligne"
+
+[widgets.procs.copy_rows]
+en = "Copy Rows"
+fr = "Copier les lignes"
+
+[widgets.procs.couldn_t_signal]
+en = "Couldn't signal “{name}” ({pid})"
+fr = "Impossible d’envoyer un signal à « {name} » ({pid})"
+
+[widgets.procs.couldn_t_signal_the_processes]
+en = "Couldn't signal the processes"
+fr = "Impossible d’envoyer un signal aux processus"
+
+[widgets.procs.count_plural_one_copied_process_other_copied_processes]
+en = "{count, plural, one {Copied # process} other {Copied # processes}}"
+fr = "{count, plural, one {# processus copié} other {# processus copiés}}"
+
+[widgets.procs.cpu]
+en = "{value1} % CPU · {value2}"
+fr = "{value1} % CPU · {value2}"
+
+[widgets.procs.cpu_2]
+en = "CPU"
+fr = "CPU"
+
+[widgets.procs.cpu_of_cores]
+en = "CPU: {value1}% of {value2} cores"
+fr = "CPU : {value1} % sur {value2} cœurs"
+
+[widgets.procs.disk_read_s_write_s]
+en = "disk read {value1}/s, write {value2}/s"
+fr = "Disque : lecture {value1}/s, écriture {value2}/s"
+
+[widgets.procs.every]
+en = "Every {value}"
+fr = "Intervalle : {value}"
+
+[widgets.procs.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[widgets.procs.filter_processes]
+en = "Filter processes"
+fr = "Filtrer les processus"
+
+[widgets.procs.filter_to]
+en = "Filter to “{name}”"
+fr = "Filtrer sur « {name} »"
+
+[widgets.procs.force_quit]
+en = "Force Quit  ⌘⌫"
+fr = "Forcer l’arrêt  ⌘⌫"
+
+[widgets.procs.force_quit_2]
+en = "Force Quit…"
+fr = "Forcer l’arrêt…"
+
+[widgets.procs.force_quit_3]
+en = "Force quit"
+fr = "Forcer l’arrêt"
+
+[widgets.procs.force_quit_processes]
+en = "Force Quit Processes…"
+fr = "Forcer l’arrêt des processus…"
+
+[widgets.procs.gpu]
+en = "GPU: {g}%"
+fr = "GPU : {g} %"
+
+[widgets.procs.gpu_2]
+en = "GPU"
+fr = "GPU"
+
+[widgets.procs.gpu_memory]
+en = "{value} GPU memory"
+fr = "{value} de mémoire GPU"
+
+[widgets.procs.hung_up]
+en = "Hung up"
+fr = "Déconnecté"
+
+[widgets.procs.interrupted]
+en = "Interrupted"
+fr = "Interrompu"
+
+[widgets.procs.it_already_exited]
+en = "It already exited."
+fr = "Le processus s’est déjà terminé."
+
+[widgets.procs.it_belongs_to_another_user_ending_it_needs_administrato]
+en = "It belongs to another user; ending it needs administrator rights."
+fr = "Ce processus appartient à un autre utilisateur ; son arrêt nécessite des droits d’administrateur."
+
+[widgets.procs.list]
+en = "List"
+fr = "Liste"
+
+[widgets.procs.memory]
+en = "Memory: {used}{swap}"
+fr = "Mémoire : {used}{swap}"
+
+[widgets.procs.memory_2]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.procs.no_interval_of_ms]
+en = "no interval of {ms} ms"
+fr = "aucun intervalle de {ms} ms"
+
+[widgets.procs.no_process_matches_the_filter]
+en = "No process matches the filter."
+fr = "Aucun processus ne correspond au filtre."
+
+[widgets.procs.no_row_is_this_process]
+en = "no row is this process"
+fr = "aucune ligne ne correspond à ce processus"
+
+[widgets.procs.no_sample_yet]
+en = "no sample yet"
+fr = "aucun échantillon pour l’instant"
+
+[widgets.procs.no_task_manager_block_has_focus]
+en = "no task-manager block has focus"
+fr = "aucun bloc du gestionnaire de tâches n’a le focus"
+
+[widgets.procs.not_connected]
+en = "not connected"
+fr = "non connecté"
+
+[widgets.procs.of]
+en = "{used} of {total}"
+fr = "{used} sur {total}"
+
+[widgets.procs.of_2]
+en = "of {total}"
+fr = "sur {total}"
+
+[widgets.procs.parent]
+en = "parent {parent}{name}"
+fr = "parent {parent}{name}"
+
+[widgets.procs.pause_the_processes_sigstop]
+en = "Pause the processes (SIGSTOP)"
+fr = "Suspendre les processus (SIGSTOP)"
+
+[widgets.procs.pause_updates]
+en = "Pause updates"
+fr = "Suspendre l’actualisation"
+
+[widgets.procs.pid]
+en = "PID {value}"
+fr = "PID {value}"
+
+[widgets.procs.process_sampling_is_unavailable_on_this_platform]
+en = "Process sampling is unavailable on this platform."
+fr = "L’échantillonnage des processus n’est pas disponible sur cette plateforme."
+
+[widgets.procs.processes]
+en = "Processes"
+fr = "Processus"
+
+[widgets.procs.processes_2]
+en = "{verb} {value} processes"
+fr = "{verb} {value} processus"
+
+[widgets.procs.processes_3]
+en = "{value} processes"
+fr = "{value} processus"
+
+[widgets.procs.profile]
+en = "Profile"
+fr = "Profiler"
+
+[widgets.procs.quit]
+en = "Quit  ⌫"
+fr = "Arrêter  ⌫"
+
+[widgets.procs.quit_2]
+en = "Quit…"
+fr = "Arrêter…"
+
+[widgets.procs.quit_3]
+en = "Quit"
+fr = "Arrêter"
+
+[widgets.procs.quit_processes]
+en = "Quit Processes…"
+fr = "Arrêter les processus…"
+
+[widgets.procs.reading_processes]
+en = "Reading processes…"
+fr = "Lecture des processus…"
+
+[widgets.procs.resume_updates]
+en = "Resume updates"
+fr = "Reprendre l’actualisation"
+
+[widgets.procs.s]
+en = "{value} s"
+fr = "{value} s"
+
+[widgets.procs.s_2]
+en = "{s} s"
+fr = "{s} s"
+
+[widgets.procs.sample_its_call_stacks_into_a_flame_graph]
+en = "Sample its call stacks into a flame graph"
+fr = "Échantillonner les piles d’appels du processus pour créer un graphe en flammes"
+
+[widgets.procs.see_its_processes_here]
+en = "see its processes here"
+fr = "voir ses processus ici"
+
+[widgets.procs.select_one_process_first]
+en = "select one process first"
+fr = "sélectionner d’abord un processus"
+
+[widgets.procs.show_as]
+en = "Show as"
+fr = "Afficher sous forme de"
+
+[widgets.procs.sort_by]
+en = "Sort by {value}"
+fr = "Trier par {value}"
+
+[widgets.procs.started]
+en = "started {ago}"
+fr = "démarré {ago}"
+
+[widgets.procs.state_idle]
+en = "idle"
+fr = "inactif"
+
+[widgets.procs.state_other]
+en = "other"
+fr = "autre"
+
+[widgets.procs.state_running]
+en = "running"
+fr = "en cours d’exécution"
+
+[widgets.procs.state_sleeping]
+en = "sleeping"
+fr = "en veille"
+
+[widgets.procs.state_stopped]
+en = "stopped"
+fr = "suspendu"
+
+[widgets.procs.state_zombie]
+en = "zombie"
+fr = "zombie"
+
+[widgets.procs.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[widgets.procs.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[widgets.procs.swap_of]
+en = " · swap {value1} of {value2}"
+fr = " · swap {value1} sur {value2}"
+
+[widgets.procs.the_host]
+en = "the host"
+fr = "l’hôte"
+
+[widgets.procs.the_host_2]
+en = "The host"
+fr = "L’hôte"
+
+[widgets.procs.the_host_s_processes_can_t_be_read]
+en = "The host's processes can't be read."
+fr = "Impossible de lire les processus de l’hôte."
+
+[widgets.procs.this_system_can_t_send_that_signal]
+en = "This system can't send that signal."
+fr = "Ce système ne peut pas envoyer ce signal."
+
+[widgets.procs.this_window_can_t_see_the_processes_of_the_machine_it_s]
+en = "This window can't see the processes of the machine it shows."
+fr = "Cette fenêtre n’a pas accès aux processus de la machine qu’elle affiche."
+
+[widgets.procs.threads]
+en = "{n} threads"
+fr = "{n} threads"
+
+[widgets.procs.tree]
+en = "Tree"
+fr = "Arborescence"
+
+[widgets.procs.unknown_row]
+en = "no row is called {name}"
+fr = "aucune ligne ne porte le nom {name}"
+
+[widgets.procs.up]
+en = "Up {value}"
+fr = "Actif depuis {value}"
+
+[widgets.procs.update_interval]
+en = "Update interval"
+fr = "Intervalle d’actualisation"
+
+[widgets.procs_phone.actions]
+en = "Actions"
+fr = "Actions"
+
+[widgets.procs_phone.asks_to_exit_sigterm_unsaved_work_in_may_be_lost]
+en = "Asks {scope} to exit (SIGTERM). Unsaved work in {name} may be lost."
+fr = "Demande l’arrêt de {scope} (SIGTERM). Le travail non enregistré dans {name} risque d’être perdu."
+
+[widgets.procs_phone.biggest_first]
+en = "biggest first"
+fr = "du plus grand au plus petit"
+
+[widgets.procs_phone.clear_the_filter]
+en = "Clear the filter"
+fr = "Effacer le filtre"
+
+[widgets.procs_phone.command_line]
+en = "Command line"
+fr = "Ligne de commande"
+
+[widgets.procs_phone.continue]
+en = "Continue"
+fr = "Continuer"
+
+[widgets.procs_phone.copied_the_command_line]
+en = "Copied the command line"
+fr = "Ligne de commande copiée"
+
+[widgets.procs_phone.copy]
+en = "Copy"
+fr = "Copier"
+
+[widgets.procs_phone.cpu_last_minute]
+en = "CPU · last minute"
+fr = "CPU · dernière minute"
+
+[widgets.procs_phone.cpu_last_minutes]
+en = "CPU · last {value} minutes"
+fr = "CPU · {value} dernières minutes"
+
+[widgets.procs_phone.cpu_last_s]
+en = "CPU · last {s} s"
+fr = "CPU · {s} dernières s"
+
+[widgets.procs_phone.ends_at_once_sigkill_without_saving_anything]
+en = "Ends {scope} at once (SIGKILL), without saving anything."
+fr = "Arrête immédiatement {scope} (SIGKILL), sans rien enregistrer."
+
+[widgets.procs_phone.every]
+en = "Every {value}"
+fr = "Toutes les {value}"
+
+[widgets.procs_phone.facts]
+en = "Facts"
+fr = "Informations"
+
+[widgets.procs_phone.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[widgets.procs_phone.filter_2]
+en = "Filter: {label}"
+fr = "Filtre : {label}"
+
+[widgets.procs_phone.force]
+en = "Force"
+fr = "Forcer"
+
+[widgets.procs_phone.force_quit]
+en = "Force Quit {name}?"
+fr = "Forcer l’arrêt de {name} ?"
+
+[widgets.procs_phone.force_quit_sigkill]
+en = "Force Quit (SIGKILL)"
+fr = "Forcer l’arrêt (SIGKILL)"
+
+[widgets.procs_phone.helpers]
+en = "Helpers"
+fr = "Processus auxiliaires"
+
+[widgets.procs_phone.idle]
+en = "Idle"
+fr = "Inactif"
+
+[widgets.procs_phone.list]
+en = "List"
+fr = "Liste"
+
+[widgets.procs_phone.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.procs_phone.more]
+en = "More"
+fr = "Plus"
+
+[widgets.procs_phone.other]
+en = "Other"
+fr = "Autre"
+
+[widgets.procs_phone.pause]
+en = "Pause"
+fr = "Mettre en pause"
+
+[widgets.procs_phone.paused]
+en = "Paused"
+fr = "En pause"
+
+[widgets.procs_phone.pid]
+en = "pid {pid}"
+fr = "pid {pid}"
+
+[widgets.procs_phone.pid_2]
+en = "pid {value}{state}"
+fr = "pid {value}{state}"
+
+[widgets.procs_phone.pid_and_its_helper]
+en = "pid {pid} and its helper"
+fr = "pid {pid} et son processus auxiliaire"
+
+[widgets.procs_phone.pid_and_its_helpers]
+en = "pid {pid} and its {n} helpers"
+fr = "pid {pid} et ses {n} processus auxiliaires"
+
+[widgets.procs_phone.pid_exited]
+en = "pid {value} · exited"
+fr = "pid {value} · terminé"
+
+[widgets.procs_phone.profile]
+en = "Profile"
+fr = "Profiler"
+
+[widgets.procs_phone.quit]
+en = "Quit"
+fr = "Quitter"
+
+[widgets.procs_phone.quit_2]
+en = "Quit {name}?"
+fr = "Quitter {name} ?"
+
+[widgets.procs_phone.quit_3]
+en = "Quit…"
+fr = "Quitter…"
+
+[widgets.procs_phone.resume]
+en = "Resume"
+fr = "Reprendre"
+
+[widgets.procs_phone.running]
+en = "Running"
+fr = "En cours d’exécution"
+
+[widgets.procs_phone.sleeping]
+en = "Sleeping"
+fr = "En veille"
+
+[widgets.procs_phone.smallest_first]
+en = "smallest first"
+fr = "du plus petit au plus grand"
+
+[widgets.procs_phone.sort_by]
+en = "Sort by {by}, {order}"
+fr = "Trier par {by}, {order}"
+
+[widgets.procs_phone.sort_by_2]
+en = "Sort by {label}"
+fr = "Trier par {label}"
+
+[widgets.procs_phone.started]
+en = "Started"
+fr = "Démarré"
+
+[widgets.procs_phone.state]
+en = "State"
+fr = "État"
+
+[widgets.procs_phone.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[widgets.procs_phone.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[widgets.procs_phone.this_is_aiden_itself_this_window_closes]
+en = "This is Aiden itself: this window closes."
+fr = "Il s’agit de Aiden lui-même : cette fenêtre va se fermer."
+
+[widgets.procs_phone.threads]
+en = "Threads"
+fr = "Threads"
+
+[widgets.procs_phone.tree]
+en = "Tree"
+fr = "Arborescence"
+
+[widgets.procs_phone.updated_live]
+en = "Updated live"
+fr = "Actualisé en temps réel"
+
+[widgets.procs_phone.user]
+en = "User"
+fr = "Utilisateur"
+
+[widgets.procs_phone.with_helpers]
+en = "{memory} · with helpers {value}"
+fr = "{memory} · {value} avec les processus auxiliaires"
+
+[widgets.procs_phone.zombie]
+en = "Zombie"
+fr = "Zombie"
+
+[widgets.procs_table.cpu]
+en = "% CPU"
+fr = "% CPU"
+
+[widgets.procs_table.disk]
+en = "Disk"
+fr = "Disque"
+
+[widgets.procs_table.gpu]
+en = "% GPU"
+fr = "% GPU"
+
+[widgets.procs_table.helpers]
+en = "{n} helpers"
+fr = "{n} processus auxiliaires"
+
+[widgets.procs_table.label_1_helper]
+en = "1 helper"
+fr = "1 processus auxiliaire"
+
+[widgets.procs_table.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[widgets.procs_table.name]
+en = "Name"
+fr = "Nom"
+
+[widgets.procs_table.pid]
+en = "PID"
+fr = "PID"
+
+[widgets.procs_table.threads]
+en = "Threads"
+fr = "Threads"
+
+[widgets.procs_table.user]
+en = "User"
+fr = "Utilisateur"
+
+[widgets.procs_units.b]
+en = "{bytes} B"
+fr = "{bytes} o"
+
+[widgets.procs_units.s]
+en = "{value}/s"
+fr = "{value}/s"
+
+[widgets.profiler.all_threads]
+en = "All threads"
+fr = "Tous les threads"
+
+[widgets.profiler.another_window_is_recording_it]
+en = "Another window is recording it"
+fr = "Un enregistrement est en cours dans une autre fenêtre"
+
+[widgets.profiler.bottom_up]
+en = "Bottom up"
+fr = "Vue ascendante"
+
+[widgets.profiler.call_tree]
+en = "Call tree"
+fr = "Arbre d’appels"
+
+[widgets.profiler.can_t_be_reached]
+en = "{name} can't be reached."
+fr = "Impossible de joindre {name}."
+
+[widgets.profiler.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[widgets.profiler.cancel_and_close_the_block_esc]
+en = "Cancel and close the block  esc"
+fr = "Annuler et fermer le bloc  esc"
+
+[widgets.profiler.click_a_box_to_select_it_double_click_to_zoom]
+en = "Click a box to select it · double-click to zoom"
+fr = "Cliquer sur un rectangle pour le sélectionner · double-cliquer pour zoomer"
+
+[widgets.profiler.copy]
+en = "Copy"
+fr = "Copier"
+
+[widgets.profiler.copy_its_name_c]
+en = "Copy its name  ⌘C"
+fr = "Copier son nom  ⌘C"
+
+[widgets.profiler.couldn_t_profile]
+en = "Couldn't profile"
+fr = "Impossible d’effectuer le profilage"
+
+[widgets.profiler.esc_zooms_out_0_shows_everything]
+en = "esc zooms out · 0 shows everything"
+fr = "esc pour dézoomer · 0 pour tout afficher"
+
+[widgets.profiler.every_ms]
+en = "every {ms} ms"
+fr = "toutes les {ms} ms"
+
+[widgets.profiler.every_ms_2]
+en = "every {value} ms"
+fr = "toutes les {value} ms"
+
+[widgets.profiler.flame_graph]
+en = "Flame graph"
+fr = "Graphique en flammes"
+
+[widgets.profiler.flame_graph_selected]
+en = "Flame graph; selected {value1} ({value2})"
+fr = "Graphique en flammes ; sélection : {value1} ({value2})"
+
+[widgets.profiler.functions]
+en = "Functions"
+fr = "Fonctions"
+
+[widgets.profiler.idle]
+en = "Idle"
+fr = "Inactif"
+
+[widgets.profiler.idle_hidden]
+en = "{value} idle hidden"
+fr = "{value} de temps d’inactivité masqué"
+
+[widgets.profiler.in_places]
+en = "{value} in {calls} places"
+fr = "{value} à {calls} endroits"
+
+[widgets.profiler.naming_the_frames_sampled_from_and_building_the_call_tr]
+en = "Naming the frames sampled from {process} and building the call tree."
+fr = "Identification des fonctions dans les piles échantillonnées de {process} et construction de l’arbre d’appels."
+
+[widgets.profiler.of]
+en = "of {value}"
+fr = "sur {value}"
+
+[widgets.profiler.open_the_profiler_s_report]
+en = "Open the profiler's report"
+fr = "Ouvrir le rapport du profileur"
+
+[widgets.profiler.open_the_report]
+en = "Open the report"
+fr = "Ouvrir le rapport"
+
+[widgets.profiler.pid_every_thread_every_1_ms]
+en = "pid {value} · every thread · every 1 ms"
+fr = "pid {value} · tous les threads · chaque ms"
+
+[widgets.profiler.profile]
+en = "Profile"
+fr = "Profiler"
+
+[widgets.profiler.profile_again]
+en = "Profile again"
+fr = "Relancer le profilage"
+
+[widgets.profiler.profile_its_processes_here]
+en = "profile its processes here"
+fr = "profiler ses processus ici"
+
+[widgets.profiler.profiling]
+en = "Profiling {process}"
+fr = "Profilage de {process}"
+
+[widgets.profiler.reading_symbols]
+en = "Reading symbols"
+fr = "Lecture des symboles"
+
+[widgets.profiler.s]
+en = "{secs} s"
+fr = "{secs} s"
+
+[widgets.profiler.s_aiden_stopped_before_the_recording_finished]
+en = "{host}'s Aiden stopped before the recording finished."
+fr = "Aiden s’est arrêté sur {host} avant la fin de l’enregistrement."
+
+[widgets.profiler.sampled]
+en = "{weight} sampled"
+fr = "{weight} échantillonné"
+
+[widgets.profiler.samples]
+en = "{weight} samples"
+fr = "{weight} échantillons"
+
+[widgets.profiler.search]
+en = "Search"
+fr = "Rechercher"
+
+[widgets.profiler.search_functions]
+en = "Search functions"
+fr = "Rechercher des fonctions"
+
+[widgets.profiler.self]
+en = "Self"
+fr = "Temps propre"
+
+[widgets.profiler.self_2]
+en = "self {value1} · {value2}"
+fr = "temps propre {value1} · {value2}"
+
+[widgets.profiler.show_wait_samples]
+en = "Show samples of threads parked in a wait"
+fr = "Afficher les échantillons des threads bloqués en attente"
+
+[widgets.profiler.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[widgets.profiler.stop_and_show_the_profile]
+en = "Stop and show the profile  ⏎"
+fr = "Arrêter et afficher le profil  ⏎"
+
+[widgets.profiler.stopping]
+en = "Stopping…"
+fr = "Arrêt en cours…"
+
+[widgets.profiler.aiden_has_no_cache_folder_to_keep_the_profile_in]
+en = "Aiden has no cache folder to keep the profile in."
+fr = "Aiden n’a pas de dossier de cache où enregistrer le profil."
+
+[widgets.profiler.the_host]
+en = "The host"
+fr = "L’hôte"
+
+[widgets.profiler.the_profile_is_too_large_to_show_mib_at_most_mib]
+en = "The profile is too large to show ({value1} MiB; at most {value2} MiB)."
+fr = "Le profil est trop volumineux pour être affiché ({value1} MiB ; {value2} MiB au maximum)."
+
+[widgets.profiler.the_recording_was_interrupted]
+en = "The recording was interrupted"
+fr = "L’enregistrement a été interrompu"
+
+[widgets.profiler.the_window_profiling_closed_before_it_finished]
+en = "The window profiling {process} closed before it finished."
+fr = "La fenêtre qui profilait {process} s’est fermée avant la fin du profilage."
+
+[widgets.profiler.thread]
+en = "Thread"
+fr = "Thread"
+
+[widgets.profiler.top_down]
+en = "Top down"
+fr = "Des appelants aux appelés"
+
+[widgets.profiler.total]
+en = "Total"
+fr = "Total"
+
+[widgets.profiler.total_2]
+en = "total {value1} · {value2}"
+fr = "total {value1} · {value2}"
+
+[widgets.profiler.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[widgets.profiler.zoom_into_it]
+en = "Zoom into it  ⏎"
+fr = "Zoomer sur la sélection  ⏎"
+
+[widgets.profiler_functions.function]
+en = "Function"
+fr = "Fonction"
+
+[widgets.profiler_functions.ms]
+en = "{value1}.{value2} ms"
+fr = "{value1},{value2} ms"
+
+[widgets.profiler_functions.s]
+en = "{value} µs"
+fr = "{value} µs"
+
+[widgets.profiler_functions.s_2]
+en = "{value1}.{value2} s"
+fr = "{value1},{value2} s"
+
+[widgets.profiler_functions.self]
+en = "Self"
+fr = "Temps propre"
+
+[widgets.profiler_functions.total]
+en = "Total"
+fr = "Total"
+
+[widgets.profiler_input.all_threads]
+en = "All threads"
+fr = "Tous les threads"
+
+[widgets.profiler_input.copy_name]
+en = "Copy Name"
+fr = "Copier le nom"
+
+[widgets.profiler_input.copy_stack]
+en = "Copy Stack"
+fr = "Copier la pile d’appels"
+
+[widgets.profiler_input.light_every_call]
+en = "Light Every Call"
+fr = "Mettre en évidence tous les appels"
+
+[widgets.profiler_input.show_everything]
+en = "Show Everything"
+fr = "Tout afficher"
+
+[widgets.profiler_input.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[widgets.profiler_input.zoom_in]
+en = "Zoom In"
+fr = "Zoomer"
+
+[widgets.profiler_input.zoom_out]
+en = "Zoom Out"
+fr = "Dézoomer"
+
+[widgets.profiler_phone.bottom_up]
+en = "Bottom Up"
+fr = "Des appelés aux appelants"
+
+[widgets.profiler_phone.copied_the_symbol]
+en = "Copied the symbol"
+fr = "Symbole copié"
+
+[widgets.profiler_phone.copy_symbol]
+en = "Copy Symbol"
+fr = "Copier le symbole"
+
+[widgets.profiler_phone.fit_100]
+en = "Fit 100%"
+fr = "Ajuster à 100 %"
+
+[widgets.profiler_phone.more]
+en = "More"
+fr = "Plus"
+
+[widgets.profiler_phone.of_total]
+en = "{value1} of total · {value2}"
+fr = "{value1} du total · {value2}"
+
+[widgets.profiler_phone.pid]
+en = "pid {value}"
+fr = "pid {value}"
+
+[widgets.profiler_phone.pinch_to_zoom_tap_any_bar_to_inspect]
+en = "Pinch to zoom · Tap any bar to inspect"
+fr = "Pincer pour zoomer · Toucher une barre pour l’inspecter"
+
+[widgets.profiler_phone.profile]
+en = "Profile · {value}"
+fr = "Profil · {value}"
+
+[widgets.profiler_phone.profile_again]
+en = "Profile Again"
+fr = "Relancer le profilage"
+
+[widgets.profiler_phone.samples]
+en = "{whole} samples"
+fr = "{whole} échantillons"
+
+[widgets.profiler_phone.show_idle]
+en = "Show Idle"
+fr = "Afficher les périodes d’inactivité"
+
+[widgets.profiler_phone.top_down]
+en = "Top Down"
+fr = "Des appelants aux appelés"
+
+[widgets.profiler_phone.zoom_subtree]
+en = "Zoom Subtree"
+fr = "Zoomer sur le sous-arbre"
+
+[widgets.profiler_world.no_function_box]
+en = "{name} has no box"
+fr = "{name} n’a pas de cadre"
+
+[widgets.profiler_world.no_profile]
+en = "no profile"
+fr = "Aucun profil"
+
+[widgets.profiler_world.no_profile_block_has_focus]
+en = "no profile block has focus"
+fr = "Aucun bloc de profil n’a le focus"
+
+[widgets.profiler_world.no_selected_process]
+en = "no task-manager block with one selected process has focus"
+fr = "Aucun bloc du gestionnaire de tâches avec un seul processus sélectionné n’a le focus"
+
+[widgets.profiler_world.the_profile_isn_t_shown_yet]
+en = "the profile isn't shown yet"
+fr = "Le profil n’est pas encore affiché"
+
+[widgets.profiler_world.unknown_fixture]
+en = "no profile fixture is called {name}"
+fr = "Aucun profil de test ne porte le nom {name}"
+
+[widgets.profiler_world.unknown_function]
+en = "no function shown is called {name}"
+fr = "Aucune fonction affichée ne porte le nom {name}"
+
+[widgets.profiler_world.unknown_thread]
+en = "no thread is called {name}"
+fr = "Aucun thread ne porte le nom {name}"
+
+[widgets.screen.accept_the_screen_sharing_request_or_allow_screen_captu]
+en = "accept the screen sharing request (or allow screen capture in its privacy settings), then try again."
+fr = "Accepter la demande de partage d’écran (ou autoriser la capture d’écran dans les réglages de confidentialité), puis réessayer."
+
+[widgets.screen.actual_size]
+en = "Actual size"
+fr = "Taille réelle"
+
+[widgets.screen.actual_size_value]
+en = "Actual size ({value})"
+fr = "Taille réelle ({value})"
+
+[widgets.screen.allow_remote_control_in_the_screen_sharing_request_then]
+en = "allow remote control in the screen sharing request, then try again."
+fr = "Autoriser le contrôle à distance dans la demande de partage d’écran, puis réessayer."
+
+[widgets.screen.allow_aiden_in_system_settings_privacy_security_accessib]
+en = "allow Aiden in System Settings › Privacy & Security › Accessibility, then try again."
+fr = "Autoriser Aiden dans Réglages Système › Confidentialité et sécurité › Accessibilité, puis réessayer."
+
+[widgets.screen.allow_aiden_in_system_settings_privacy_security_screen_s]
+en = "allow Aiden in System Settings › Privacy & Security › Screen & System Audio Recording, then try again."
+fr = "Autoriser Aiden dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran et de l’audio système, puis réessayer."
+
+[widgets.screen.bitrate]
+en = "Bitrate"
+fr = "Débit"
+
+[widgets.screen.can_t_share_its_screen]
+en = "{host} can't share its screen"
+fr = "{host} ne peut pas partager son écran"
+
+[widgets.screen.cannot_start]
+en = "cannot start: {error}"
+fr = "Impossible de démarrer : {error}"
+
+[widgets.screen.codec_jpeg]
+en = "JPEG"
+fr = "JPEG"
+
+[widgets.screen.codec_lossless]
+en = "Lossless"
+fr = "Sans perte"
+
+[widgets.screen.command_as_ctrl]
+en = "⌘ works as Ctrl"
+fr = "⌘ agit comme Ctrl"
+
+[widgets.screen.connecting_to]
+en = "Connecting to {host}…"
+fr = "Connexion à {host}…"
+
+[widgets.screen.control]
+en = "Control"
+fr = "Contrôle"
+
+[widgets.screen.control_the_pointer_and_keys_go_to_the_screen]
+en = "Control: the pointer and keys go to the screen"
+fr = "Contrôle : la souris et le clavier pilotent l’écran partagé"
+
+[widgets.screen.control_the_pointer_and_keys_go_to_the_screen_for_view]
+en = "Control: the pointer and keys go to the screen ({value} for view only)"
+fr = "Contrôle : la souris et le clavier pilotent l’écran partagé ({value} pour l’affichage seul)"
+
+[widgets.screen.ctrl_as_command]
+en = "Ctrl works as ⌘"
+fr = "Ctrl agit comme ⌘"
+
+[widgets.screen.declined_to_share_its_screen]
+en = "{host} declined to share its screen"
+fr = "{host} a refusé de partager son écran"
+
+[widgets.screen.display]
+en = "Display"
+fr = "Moniteur"
+
+[widgets.screen.display_2]
+en = "Display: {value}"
+fr = "Moniteur : {value}"
+
+[widgets.screen.exit_full_screen]
+en = "Exit full screen"
+fr = "Quitter le plein écran"
+
+[widgets.screen.fit]
+en = "Fit"
+fr = "Ajuster"
+
+[widgets.screen.fit_to_block]
+en = "Fit to block"
+fr = "Ajuster au bloc"
+
+[widgets.screen.full_screen]
+en = "Full screen"
+fr = "Plein écran"
+
+[widgets.screen.grab]
+en = "Grab"
+fr = "Capturer"
+
+[widgets.screen.grab_needs_control]
+en = "Grab the pointer: turn on control first"
+fr = "Capturer le pointeur : activez d’abord le contrôle"
+
+[widgets.screen.grab_pointer]
+en = "Grab pointer"
+fr = "Capturer le pointeur"
+
+[widgets.screen.grab_the_pointer]
+en = "Grab the pointer: its motion and every key go to the screen"
+fr = "Capturer le pointeur : ses mouvements et toutes les touches vont à l’écran"
+
+[widgets.screen.grab_the_pointer_until]
+en = "Grab the pointer: its motion and every key go to the screen until {value}"
+fr = "Capturer le pointeur : ses mouvements et toutes les touches vont à l’écran jusqu’à {value}"
+
+[widgets.screen.it_has_no_graphical_session_aiden_can_capture]
+en = "It has no graphical session Aiden can capture."
+fr = "Aucune session graphique n’est disponible pour la capture par Aiden."
+
+[widgets.screen.it_was_unplugged_or_the_session_on_it_locked_or_ended]
+en = "It was unplugged, or the session on it locked or ended."
+fr = "Le moniteur a été débranché, ou la session a été verrouillée ou fermée."
+
+[widgets.screen.jpeg_quality]
+en = "JPEG quality"
+fr = "Qualité JPEG"
+
+[widgets.screen.kbps]
+en = "{value} kbit/s"
+fr = "{value} kbit/s"
+
+[widgets.screen.keyboard_input_for_the_shared_screen]
+en = "Keyboard input for the shared screen"
+fr = "Saisie au clavier pour l’écran partagé"
+
+[widgets.screen.keys]
+en = "Keys"
+fr = "Touches"
+
+[widgets.screen.keys_as_pressed]
+en = "Send keys as pressed"
+fr = "Envoyer les touches telles que pressées"
+
+[widgets.screen.lost_the_connection_to]
+en = "Lost the connection to {host}"
+fr = "Connexion à {host} perdue"
+
+[widgets.screen.lost_the_session_daemon]
+en = "Lost the session daemon"
+fr = "Connexion au démon de session perdue"
+
+[widgets.screen.mbps]
+en = "{value} Mbit/s"
+fr = "{value} Mbit/s"
+
+[widgets.screen.no_cap]
+en = "No cap"
+fr = "Sans limite"
+
+[widgets.screen.on]
+en = "On {host}, {what}"
+fr = "Sur {host}, {what}"
+
+[widgets.screen.open_accessibility_settings]
+en = "Open Accessibility settings"
+fr = "Ouvrir les réglages d’accessibilité"
+
+[widgets.screen.open_screen_recording_settings]
+en = "Open Screen Recording settings"
+fr = "Ouvrir les réglages d’enregistrement de l’écran"
+
+[widgets.screen.quality]
+en = "Quality"
+fr = "Qualité"
+
+[widgets.screen.quality_auto]
+en = "Auto"
+fr = "Auto"
+
+[widgets.screen.quality_balanced]
+en = "Balanced"
+fr = "Équilibré"
+
+[widgets.screen.quality_custom]
+en = "Custom"
+fr = "Personnalisé"
+
+[widgets.screen.quality_high]
+en = "High"
+fr = "Élevée"
+
+[widgets.screen.quality_lossless]
+en = "Lossless"
+fr = "Sans perte"
+
+[widgets.screen.quality_low]
+en = "Low bandwidth"
+fr = "Faible débit"
+
+[widgets.screen.quality_value]
+en = "Quality: {value}"
+fr = "Qualité : {value}"
+
+[widgets.screen.reconnect]
+en = "Reconnect"
+fr = "Se reconnecter"
+
+[widgets.screen.reconnecting_to_the_session_daemon]
+en = "Reconnecting to the session daemon…"
+fr = "Reconnexion au démon de session…"
+
+[widgets.screen.screen]
+en = "Screen"
+fr = "Écran"
+
+[widgets.screen.screen_recording_is_off_for_aiden]
+en = "Screen Recording is off for Aiden"
+fr = "L’enregistrement de l’écran n’est pas autorisé pour Aiden"
+
+[widgets.screen.screen_sharing_stopped]
+en = "Screen sharing stopped"
+fr = "Partage d’écran arrêté"
+
+[widgets.screen.shared_screen]
+en = "Shared screen"
+fr = "Écran partagé"
+
+[widgets.screen.show_the_main_display]
+en = "Show the main display"
+fr = "Afficher le moniteur principal"
+
+[widgets.screen.use_a_virtual_display]
+en = "Use a virtual display"
+fr = "Utiliser un écran virtuel"
+
+[widgets.screen.sound]
+en = "Sound"
+fr = "Son"
+
+[widgets.screen.aiden_can_t_control_this_screen]
+en = "Aiden can't control this screen"
+fr = "Aiden ne peut pas contrôler cet écran"
+
+[widgets.screen.the_display_went_away]
+en = "The display went away"
+fr = "Le moniteur n’est plus disponible"
+
+[widgets.screen.approve_on_host]
+en = "If prompted, approve screen sharing on the host’s display."
+fr = "Si une demande apparaît, autorisez le partage d’écran sur l’écran de l’hôte."
+
+[widgets.screen.the_screen_shows_once_its_first_frame_arrives]
+en = "The screen shows once its first frame arrives."
+fr = "L’écran s’affichera dès la réception de la première image."
+
+[widgets.screen.translate_shortcuts]
+en = "Translate shortcuts"
+fr = "Adapter les raccourcis clavier"
+
+[widgets.screen.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[widgets.screen.view_only]
+en = "View only"
+fr = "Affichage seul"
+
+[widgets.screen.view_only_the_pointer_and_keys_stay_here]
+en = "View only: the pointer and keys stay here"
+fr = "Affichage seul : la souris et le clavier restent actifs ici"
+
+[widgets.screen.waiting_for_the_host_s_displays]
+en = "Waiting for the host's displays…"
+fr = "En attente des moniteurs de l’hôte…"
+
+[widgets.screen.scale]
+en = "Scale"
+fr = "Échelle"
+
+[widgets.screen.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[widgets.screen.zoom_in]
+en = "Zoom in"
+fr = "Zoom avant"
+
+[widgets.screen.zoom_out]
+en = "Zoom out"
+fr = "Zoom arrière"
+
+[widgets.screen.zoom_value]
+en = "Zoom: {value}"
+fr = "Zoom : {value}"
+
+[widgets.screen_world.expected_codec]
+en = "expected lossless or jpeg"
+fr = "Valeur attendue : lossless ou jpeg"
+
+[widgets.screen_world.expected_quality]
+en = "expected auto, lossless, high, balanced or low"
+fr = "Valeur attendue : auto, lossless, high, balanced ou low"
+
+[widgets.screen_world.expected_screen_key]
+en = "expected a-z, 0-9, enter, escape, backspace, tab, space, left, right, up or down"
+fr = "Touche attendue : a-z, 0-9, enter, escape, backspace, tab, space, left, right, up ou down"
+
+[widgets.screen_world.no_screen_block_has_focus]
+en = "no screen block has focus"
+fr = "Aucun bloc d’écran n’a le focus"
+
+[widgets.screen_world.the_screen_block_isn_t_sharing_with_control]
+en = "the screen block isn't sharing with control"
+fr = "Le bloc d’écran n’est pas partagé avec contrôle à distance"
+
+[widgets.script.unknown_style]
+en = "widgets: {id} has no style {style} ({styles})"
+fr = "widgets : {id} n’a pas de style {style} ({styles})"
+
+[widgets.script.unknown_widget]
+en = "widgets: unknown widget {id}"
+fr = "widgets : widget {id} inconnu"
+
+[widgets.script.widget_has_no_card]
+en = "widgets card: the bar shows no widget {id} with a card"
+fr = "Carte de widget : la barre n’affiche aucun widget {id} doté d’une carte"
+
+[widgets.skins.on]
+en = " on {host}"
+fr = " sur {host}"
+
+[widgets.skins_agents.chips]
+en = "Chips"
+fr = "Pastilles"
+
+[widgets.skins_agents.done]
+en = "{n} done"
+fr = "{n} terminé(s)"
+
+[widgets.skins_agents.dots]
+en = "Dots"
+fr = "Points"
+
+[widgets.skins_agents.failed]
+en = "{n} failed"
+fr = "{n} en échec"
+
+[widgets.skins_agents.idle]
+en = "{n} idle"
+fr = "{n} inactif(s)"
+
+[widgets.skins_agents.need_you]
+en = "{n, plural, one {# needs you} other {# need you}}"
+fr = "{n, plural, one {# attend votre intervention} other {# attendent votre intervention}}"
+
+[widgets.skins_agents.no_agent_in_any_tab]
+en = "No agent in any tab"
+fr = "Aucun agent dans les onglets"
+
+[widgets.skins_agents.no_agents]
+en = "No agents"
+fr = "Aucun agent"
+
+[widgets.skins_agents.phrase_done]
+en = "done"
+fr = "terminé"
+
+[widgets.skins_agents.phrase_failed]
+en = "failed"
+fr = "en échec"
+
+[widgets.skins_agents.phrase_idle]
+en = "idle"
+fr = "inactif"
+
+[widgets.skins_agents.phrase_waiting]
+en = "waiting on you"
+fr = "en attente de votre intervention"
+
+[widgets.skins_agents.phrase_working]
+en = "working"
+fr = "en cours"
+
+[widgets.skins_agents.tiles]
+en = "Tiles"
+fr = "Tuiles"
+
+[widgets.skins_agents.working]
+en = "{n} working"
+fr = "{n} en cours"
+
+[widgets.skins_clock.analog]
+en = "Analog"
+fr = "Analogique"
+
+[widgets.skins_clock.date]
+en = "Date"
+fr = "Date"
+
+[widgets.skins_clock.day_progress]
+en = "Day progress"
+fr = "Avancement de la journée"
+
+[widgets.skins_clock.label_12_hour]
+en = "12-hour"
+fr = "Format 12 heures"
+
+[widgets.skins_clock.of_the_day_gone]
+en = "{time} · {date} · {value}% of the day gone"
+fr = "{time} · {date} · {value} % de la journée écoulée"
+
+[widgets.skins_clock.time]
+en = "Time"
+fr = "Heure"
+
+[widgets.skins_cpu.heat]
+en = "Heat"
+fr = "Chaleur"
+
+[widgets.skins_cpu.histogram]
+en = "Histogram"
+fr = "Histogramme"
+
+[widgets.skins_cwd.folder]
+en = "Folder"
+fr = "Dossier"
+
+[widgets.skins_cwd.full_path]
+en = "Full path"
+fr = "Chemin complet"
+
+[widgets.skins_cwd.on]
+en = "{value} on {host}"
+fr = "{value} sur {host}"
+
+[widgets.skins_cwd.place]
+en = "Place"
+fr = "Emplacement"
+
+[widgets.skins_cwd.repository]
+en = "Repository"
+fr = "Dépôt"
+
+[widgets.skins_disk.capsule]
+en = "Capsule"
+fr = "Capsule"
+
+[widgets.skins_disk.free]
+en = "free"
+fr = "libre"
+
+[widgets.skins_disk.free_space]
+en = "Free space"
+fr = "Espace libre"
+
+[widgets.skins_disk.home_volume_free_of_used]
+en = "Home volume {value1} free of {value2} ({value3} used)"
+fr = "Volume du dossier personnel : {value1} libres sur {value2} ({value3} utilisés)"
+
+[widgets.skins_disk.platter]
+en = "Platter"
+fr = "Plateau"
+
+[widgets.skins_git.branch]
+en = "Branch"
+fr = "Branche"
+
+[widgets.skins_git.change_bar]
+en = "Change bar"
+fr = "Barre des modifications"
+
+[widgets.skins_git.counts]
+en = "Counts"
+fr = "Compteurs"
+
+[widgets.skins_git.pill]
+en = "Pill"
+fr = "Pastille"
+
+[widgets.skins_gpu.chip]
+en = "Chip"
+fr = "Puce"
+
+[widgets.skins_gpu.gpu_busy]
+en = "GPU {value} busy"
+fr = "GPU utilisé à {value}"
+
+[widgets.skins_gpu.history]
+en = "History"
+fr = "Historique"
+
+[widgets.skins_gpu.with_memory]
+en = "With memory"
+fr = "Avec mémoire"
+
+[widgets.skins_lines.commands]
+en = "Commands"
+fr = "Commandes"
+
+[widgets.skins_lines.count]
+en = "Count"
+fr = "Nombre"
+
+[widgets.skins_lines.k]
+en = "{value}k"
+fr = "{value}k"
+
+[widgets.skins_lines.k_2]
+en = "{value1}.{value2}k"
+fr = "{value1}.{value2}k"
+
+[widgets.skins_lines.label_1_line]
+en = "1 line"
+fr = "1 ligne"
+
+[widgets.skins_lines.lines]
+en = "{value} lines"
+fr = "{value} lignes"
+
+[widgets.skins_lines.lines_2]
+en = "{n} lines"
+fr = "{n} lignes"
+
+[widgets.skins_lines.m]
+en = "{value}M"
+fr = "{value}M"
+
+[widgets.skins_lines.m_2]
+en = "{value1}.{value2}M"
+fr = "{value1}.{value2}M"
+
+[widgets.skins_lines.rail]
+en = "Rail"
+fr = "Rail"
+
+[widgets.skins_lines.scrollback]
+en = "Scrollback: {value1} {value2}"
+fr = "Historique de défilement : {value1} {value2}"
+
+[widgets.skins_load.bars]
+en = "Bars"
+fr = "Barres"
+
+[widgets.skins_load.cores]
+en = "Cores"
+fr = "Cœurs"
+
+[widgets.skins_load.graph]
+en = "Graph"
+fr = "Graphique"
+
+[widgets.skins_load.load_average_over_1_5_and_15_minutes_on_cores_of_capaci]
+en = "Load average {value1} · {value2} · {value3} over 1, 5 and 15 minutes on {cores} cores: {value4}% of capacity, {heading}"
+fr = "Charge moyenne sur 1, 5 et 15 minutes : {value1} · {value2} · {value3} sur {cores} cœurs ({value4} % de la capacité, {heading})"
+
+[widgets.skins_load.numbers]
+en = "Numbers"
+fr = "Chiffres"
+
+[widgets.skins_memory.b]
+en = "{num} {unit}B"
+fr = "{num} {unit}o"
+
+[widgets.skins_memory.breakdown]
+en = "Breakdown"
+fr = "Répartition"
+
+[widgets.skins_memory.chip]
+en = "Chip"
+fr = "Puce"
+
+[widgets.skins_memory.memory_in_use_of]
+en = "Memory {value1} in use of {value2} ({value3})"
+fr = "Mémoire utilisée : {value1} sur {value2} ({value3})"
+
+[widgets.skins_memory.pressure]
+en = "Pressure"
+fr = "Pression mémoire"
+
+[widgets.skins_network.activity]
+en = "Activity"
+fr = "Activité"
+
+[widgets.skins_network.bars]
+en = "Bars"
+fr = "Barres"
+
+[widgets.skins_network.mirror]
+en = "Mirror"
+fr = "Miroir"
+
+[widgets.skins_network.network_down_up]
+en = "Network: {value1} down, {value2} up"
+fr = "Réseau : {value1} en réception, {value2} en envoi"
+
+[widgets.skins_network.speeds]
+en = "Speeds"
+fr = "Débits"
+
+[widgets.skins_run.a_command]
+en = "A command"
+fr = "Une commande"
+
+[widgets.skins_run.after]
+en = "{what} {value1}{code} after {value2}"
+fr = "{what} {value1}{code} après {value2}"
+
+[widgets.skins_run.before]
+en = "Before:"
+fr = "Avant :"
+
+[widgets.skins_run.command]
+en = "Command"
+fr = "Commande"
+
+[widgets.skins_run.exit]
+en = " (exit {value})"
+fr = " (code de sortie {value})"
+
+[widgets.skins_run.failed]
+en = "failed"
+fr = "a échoué"
+
+[widgets.skins_run.history]
+en = "History"
+fr = "Historique"
+
+[widgets.skins_run.runs_done]
+en = "runs, {pct}% done"
+fr = "exécutions, {pct} % terminées"
+
+[widgets.skins_run.runs_waiting]
+en = "runs, waiting"
+fr = "exécutions, en attente"
+
+[widgets.skins_run.status]
+en = "Status"
+fr = "État"
+
+[widgets.skins_run.succeeded]
+en = "succeeded"
+fr = "a réussi"
+
+[widgets.skins_run.was_stopped]
+en = "was stopped"
+fr = "a été interrompu"
+
+[widgets.skins_size.cols]
+en = "cols"
+fr = "col."
+
+[widgets.skins_size.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[widgets.skins_size.columns_rows]
+en = "{cols} columns × {rows} rows"
+fr = "{cols} colonnes × {rows} lignes"
+
+[widgets.skins_size.map]
+en = "Map"
+fr = "Carte"
+
+[widgets.skins_size.pixels]
+en = "Pixels"
+fr = "Pixels"
+
+[widgets.skins_size.px]
+en = "px"
+fr = "px"
+
+[widgets.skins_status.chips]
+en = "Chips"
+fr = "Pastilles"
+
+[widgets.skins_status.divided]
+en = "Divided"
+fr = "Séparateurs"
+
+[widgets.skins_status.icons]
+en = "Icons"
+fr = "Icônes"
+
+[widgets.skins_usage.accounts]
+en = "Accounts"
+fr = "Comptes"
+
+[widgets.skins_usage.provider]
+en = "provider:{provider}"
+fr = "fournisseur:{provider}"
+
+[widgets.skins_usage.rings]
+en = "Rings"
+fr = "Anneaux"
+
+[widgets.skins_usage.windows]
+en = "Windows"
+fr = "Fenêtres"
+
+[widgets.skins_version.build]
+en = "Build"
+fr = "Compilation"
+
+[widgets.skins_version.version]
+en = "Version"
+fr = "Version"
+
+[widgets.procs.the_selection_changed]
+en = "The selection changed, so nothing was done"
+fr = "La sélection a changé, rien n’a donc été fait"
+
+[widgets.procs.the_host_didn_t_answer]
+en = "The processes' host didn't answer"
+fr = "L’hôte des processus n’a pas répondu"

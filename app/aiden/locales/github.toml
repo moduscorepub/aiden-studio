@@ -1,0 +1,249 @@
+# GitHub blocks: pull requests, issues and Actions runs.
+
+[github.state.open]
+en = "Open"
+fr = "Ouvrir"
+
+[github.state.draft]
+en = "Draft"
+fr = "Brouillon"
+
+[github.state.merged]
+en = "Merged"
+fr = "Fusionnée"
+
+[github.state.closed]
+en = "Closed"
+fr = "Fermée"
+
+[github.state.not_planned]
+en = "Not planned"
+fr = "Non planifiée"
+
+[github.outcome.success]
+en = "Succeeded"
+fr = "Réussie"
+
+[github.outcome.failure]
+en = "Failed"
+fr = "Échec"
+
+[github.outcome.pending]
+en = "In progress"
+fr = "En cours"
+
+[github.outcome.cancelled]
+en = "Cancelled"
+fr = "Annulée"
+
+[github.outcome.skipped]
+en = "Skipped"
+fr = "Ignorée"
+
+[github.outcome.neutral]
+en = "Neutral"
+fr = "Neutre"
+
+[github.outcome.action_required]
+en = "Waiting for approval"
+fr = "En attente d'approbation"
+
+[github.section.pulls]
+en = "Pull requests"
+fr = "Pull requests"
+
+[github.section.issues]
+en = "Issues"
+fr = "Tickets"
+
+[github.section.runs]
+en = "Actions"
+fr = "Actions"
+
+[github.head.back]
+en = "Back"
+fr = "Retour"
+
+[github.head.forward]
+en = "Forward"
+fr = "Avancer"
+
+[github.head.reload]
+en = "Reload"
+fr = "Recharger"
+
+[github.head.open_on_github]
+en = "Open on GitHub"
+fr = "Ouvrir sur GitHub"
+
+[github.head.where]
+en = "Page"
+fr = "Page"
+
+[github.head.switch]
+en = "Pull requests, issues or Actions"
+fr = "Pull requests, tickets ou Actions"
+
+[github.head.run]
+en = "Run"
+fr = "Exécution"
+
+[github.head.run_number]
+en = "Run {number}"
+fr = "Exécution {number}"
+
+[github.note.no_gh]
+en = "Install the GitHub CLI"
+fr = "Installer la CLI GitHub"
+
+[github.note.no_gh_sub]
+en = "GitHub pages open here through `gh`. Install it, then sign in with `gh auth login`."
+fr = "Les pages GitHub s'ouvrent ici via `gh`. Installez-la, puis connectez-vous avec `gh auth login`."
+
+[github.note.signed_out]
+en = "Sign in to GitHub"
+fr = "Se connecter à GitHub"
+
+[github.note.signed_out_sub]
+en = "`gh` is signed out of github.com."
+fr = "`gh` est déconnecté de github.com."
+
+[github.note.sign_in]
+en = "Sign in…"
+fr = "Se connecter…"
+
+[github.note.unavailable]
+en = "GitHub opens in desktop windows"
+fr = "GitHub s'ouvre dans des fenêtres de bureau"
+
+[github.note.unavailable_sub]
+en = "This window asks GitHub nothing. Open the page on GitHub instead."
+fr = "Cette fenêtre n'interroge pas GitHub. Ouvrez plutôt la page sur GitHub."
+
+[github.note.failed]
+en = "GitHub did not answer"
+fr = "GitHub n'a pas répondu"
+
+[github.note.failed_sub]
+en = "This is what `gh` said."
+fr = "Voici ce que `gh` a répondu."
+
+[github.note.retry]
+en = "Try again"
+fr = "Réessayer"
+
+[github.no_repo]
+en = "No GitHub repository here"
+fr = "Aucun dépôt GitHub ici"
+
+[github.no_repo_sub]
+en = "The focused pane's folder has no github.com remote."
+fr = "Le dossier du volet actif n'a pas de dépôt distant github.com."
+
+[github.act.commented]
+en = "Commented on #{number}"
+fr = "Commentaire ajouté sur #{number}"
+
+[github.act.approved]
+en = "Approved #{number}"
+fr = "#{number} approuvée"
+
+[github.act.requested_changes]
+en = "Requested changes on #{number}"
+fr = "Modifications demandées sur #{number}"
+
+[github.act.reviewed]
+en = "Reviewed #{number}"
+fr = "Revue effectuée sur #{number}"
+
+[github.act.auto_merge]
+en = "#{number} will merge once it can"
+fr = "#{number} sera fusionnée dès que possible"
+
+[github.act.squashed]
+en = "Squashed and merged #{number}"
+fr = "#{number} fusionnée par squash"
+
+[github.act.rebased]
+en = "Rebased and merged #{number}"
+fr = "#{number} fusionnée par rebase"
+
+[github.act.merged]
+en = "Merged #{number}"
+fr = "#{number} fusionnée"
+
+[github.act.auto_merge_off]
+en = "Auto-merge is off for #{number}"
+fr = "La fusion automatique est désactivée pour #{number}"
+
+[github.act.reopened]
+en = "Reopened #{number}"
+fr = "#{number} rouverte"
+
+[github.act.closed]
+en = "Closed #{number}"
+fr = "#{number} fermée"
+
+[github.act.drafted]
+en = "Converted #{number} to a draft"
+fr = "#{number} convertie en brouillon"
+
+[github.act.ready]
+en = "#{number} is ready for review"
+fr = "#{number} est prête pour la revue"
+
+[github.act.edited]
+en = "Updated #{number}"
+fr = "#{number} mise à jour"
+
+[github.act.rerun]
+en = "Started the run again"
+fr = "Exécution relancée"
+
+[github.act.cancelled]
+en = "Cancelled the run"
+fr = "Exécution annulée"
+
+[github.act.cannot_comment]
+en = "Couldn't comment on #{number}"
+fr = "Impossible de commenter #{number}"
+
+[github.act.cannot_merge]
+en = "Couldn't merge #{number}"
+fr = "Impossible de fusionner #{number}"
+
+[github.act.cannot_run]
+en = "Couldn't change the run"
+fr = "Impossible de modifier l'exécution"
+
+[github.act.cannot_change]
+en = "Couldn't change #{number}"
+fr = "Impossible de modifier #{number}"
+
+[github.more.edit_title]
+en = "Edit title"
+fr = "Modifier le titre"
+
+[github.more.save_title]
+en = "Save title"
+fr = "Enregistrer le titre"
+
+[github.more.title]
+en = "Title"
+fr = "Titre"
+
+[github.more.more]
+en = "More actions"
+fr = "Plus d'actions"
+
+[github.more.convert_to_draft]
+en = "Convert to draft"
+fr = "Convertir en brouillon"
+
+[github.more.check_out]
+en = "Check out in a new tab"
+fr = "Extraire dans un nouvel onglet"
+
+[github.more.copy_link]
+en = "Copy link"
+fr = "Copier le lien"

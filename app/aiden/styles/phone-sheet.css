@@ -1,0 +1,662 @@
+/* The phone sheet (view/phone_sheet.rs): the one bottom sheet phone surfaces
+   open, over a dimming scrim. At Medium it floats on the modal glass, inset
+   from the screen's sides and foot with round corners; as it rises it grows
+   edge to edge with 12px top corners and turns opaque (phone.css
+   --ph-sheet-*).
+   Rust morphs it (scale and clip by how far it has risen) and moves it
+   between its detents (a translateY below Large, its laid-out place under the
+   top bar) and keeps its foot at the window's foot down to Medium.
+
+   Building blocks: .ps-section headings over .ps-group flat sections of .ps-row rows
+   (44px, .lg 56px: icon, label, value, chevron or switch; .bad destructive),
+   .ps-tiles quick tiles (icon over label, no tile), .ps-step bare steppers,
+   .ps-foot with one solid accent .ps-primary. Then the pane & tab sheet's own parts (phone_actions.rs)
+   and the Undo toast over the key row or composer. */
+
+@layer defaults;
+
+@scope (html.tn-phone) {
+	.ps-scrim {
+		position: fixed;
+		inset: 0;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		touch-action: none;
+		&.ps-out {
+			pointer-events: none;
+		}
+	}
+	.ps-sheet {
+		container-type: inline-size;
+		container-name: phone-sheet;
+		position: fixed;
+		top: calc(var(--ph-top) + 6px);
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		zoom: 1;
+		/* Large: edge to edge; phone_sheet.rs scales it about its top center
+		   as it sinks and rises */
+		transform-origin: 50% 0;
+		border-radius: var(--ph-sheet-top-r);
+		/* the modal glass floating, the opaque face at Large, by how far it
+		   has risen (phone_sheet.rs `--ps-rise`: 0 at the lowest detent, 1 at
+		   Large); a drag carries it, a settle eases it there */
+		background: rgb(from var(--bg-6) r g b / var(--ps-rise, 1));
+		backdrop-filter: var(--modal-filter);
+		box-shadow: var(--ph-sheet-shadow);
+		outline: none;
+		touch-action: none;
+		transition: background-color 0.5s var(--ph-spring);
+		&.ps-drag {
+			transition: none;
+		}
+		&.ps-out {
+			pointer-events: none;
+		}
+	}
+
+	/* short of Large Rust clips off what the sheet overhangs the screen's foot by
+	   (phone_sheet.rs `Geom::clip`); at Medium its hairline moves inside, as the clip takes the
+	   outer one */
+	.ps-sheet.ps-mid {
+		box-shadow: inset 0 0 0 0.5px var(--pop-edge);
+	}
+	/* Increase Contrast: opaque at every detent */
+	@media (prefers-contrast: more) {
+		.ps-sheet {
+			background: var(--modal-fill);
+		}
+	}
+
+	/* ---------- grabber and header: what a finger drags it by */
+	.ps-grab {
+		flex: none;
+		display: flex;
+		justify-content: center;
+		height: 18px;
+		padding-top: 7px;
+	}
+	.ps-grabber {
+		width: 44px;
+		height: var(--ph-grab-h);
+		border-radius: 3px;
+		background: var(--ph-grab-bg);
+	}
+	/* the header: a leading slot, the title, a trailing slot. The two side
+	   columns share what the title leaves equally (never less than their
+	   buttons), so the title stays centered on the sheet whether Cancel, Done,
+	   both or neither show; a long title ellipsizes between them (HIG) */
+	.ps-head {
+		flex: none;
+		display: grid;
+		grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+		align-items: center;
+		column-gap: 10px;
+		min-height: 52px;
+		/* symmetric, so the middle column is the sheet's middle */
+		padding: 0 var(--ps-card-in) 8px;
+	}
+	/* the pane & tab sheet heads with what it acts on: the pane's icon, then
+	   its name and line read from it, left-aligned, out to Done (a share
+	   sheet's header), so a long name ellipsizes in all the room there is */
+	.ps-actions:not(.ps-pushed) > .ps-head:has(> .ps-start > .ps-lead:not(:empty)) {
+		grid-template-columns: max-content minmax(0, 1fr) max-content;
+		column-gap: 12px;
+		.ps-titles {
+			text-align: left;
+		}
+	}
+	.ps-side {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+	}
+	.ps-start {
+		justify-content: flex-start;
+	}
+	.ps-end {
+		justify-content: flex-end;
+	}
+	.ps-lead {
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		/* concentric with the sheet's corner it sits in, as Done is: a
+		   capsule, as tall as Done */
+		border-radius: 999px;
+		background: var(--fill-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		.tn-dk {
+			--dk: 24px;
+		}
+		&:empty {
+			display: none;
+		}
+	}
+	.ps-sheet.ps-pushed .ps-lead {
+		display: none;
+	}
+	/* stretched, not centered: a centered line is as wide as its text and
+	   would run out over the sides instead of ellipsizing */
+	.ps-titles {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		/* HIG: the title centered between Cancel and Done */
+		text-align: center;
+	}
+	.ps-title {
+		margin: 0;
+		overflow: hidden;
+		font: 550 17px/22px var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.ps-sub {
+		overflow: hidden;
+		font: var(--tp-meta)/16px var(--sans);
+		color: var(--t3);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		&[hidden] {
+			display: none;
+		}
+	}
+	.ps-done,
+	.ps-cancel,
+	.ps-back {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		height: 44px;
+		padding: 0 14px;
+		font: 400 var(--tp-text)/var(--tp-text-lh) var(--sans);
+		letter-spacing: -0.02em;
+		color: var(--t2);
+		-aiden-vibrancy: none;
+		transition: opacity 0.3s var(--ease);
+		&:active {
+			opacity: 0.5;
+			transition: none;
+		}
+		&[hidden] {
+			display: none;
+		}
+	}
+	/* text only: the one affirmative action is semibold accent ink; Clear and Cancel stay plain */
+	.ps-done {
+		font-weight: 600;
+		color: var(--accent-ink);
+	}
+	.ps-cancel {
+		margin-left: -4px;
+	}
+	/* one Back everywhere: the top bar's (phone.css .ph-back: accent, body
+	   size, the name dropped onto a clipped second line when it doesn't fit) */
+	.ps-back {
+		flex-wrap: wrap;
+		gap: 0 1px;
+		max-width: 100%;
+		overflow: hidden;
+		margin-left: -6px;
+		padding: 0 10px 0 4px;
+		color: var(--accent-ink);
+		.ico {
+			flex: none;
+			width: 22px;
+			height: 100%;
+		}
+	}
+	.ps-back-t {
+		height: 100%;
+		align-content: center;
+		white-space: nowrap;
+	}
+
+	/* ---------- body: scrolls at Large; at Medium a drag grows it instead */
+	.ps-body {
+		flex: 1;
+		min-height: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+		scrollbar-width: none;
+		--ps-body-pad: max(16px, calc(var(--tn-home) * 0.6));
+		padding-bottom: var(--ps-body-pad);
+		scroll-padding: 12px 0 var(--ps-body-pad);
+		touch-action: pan-y;
+		animation: psContentIn 0.25s var(--out) 40ms backwards;
+	}
+	.ps-sheet.ps-mid .ps-body {
+		overflow-y: hidden;
+		touch-action: none;
+	}
+	.ps-sheet.has-foot .ps-body {
+		/* Start with one primary action. The sheet measures the actual foot:
+		   reserve that room both at the end of the page and on field reveal. */
+		--ps-foot-height: calc(var(--ps-foot-pad) + 62px);
+		--ps-body-pad: calc(var(--ps-foot-height) + 12px);
+	}
+	.ps-page[hidden] {
+		display: none;
+	}
+
+	/* ---------- sections and groups */
+	/* in line with the rows' icons */
+	.ps-section {
+		margin: 22px calc(var(--ps-card-in) + 16px) 8px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font: 500 13px/16px var(--sans);
+		color: var(--t3);
+	}
+	/* a section is flat: rows run the sheet's width between hairlines, no card;
+	   two sections in a row part by a full-width hairline */
+	.ps-group {
+		overflow: hidden;
+		& + .ps-group {
+			margin-top: 8px;
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+	}
+	.ps-note {
+		margin: 8px calc(var(--ps-card-in) + 16px) 0;
+		font: 13px/18px var(--sans);
+		color: var(--t3);
+		text-wrap: pretty;
+	}
+
+	/* ---------- rows: tint on touch-down, release over .3s */
+	.ps-row {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: 100%;
+		min-height: var(--tp-row, 44px);
+		padding: 0 calc(var(--ps-card-in) + 14px) 0 calc(var(--ps-card-in) + 16px);
+		border-radius: 0;
+		font-family: var(--sans);
+		font-size: var(--tp-text);
+		font-weight: 400;
+		line-height: var(--tp-text-lh);
+		letter-spacing: -0.02em;
+		color: var(--t1);
+		text-align: left;
+		transition: background 0.3s var(--ease);
+		&.lg {
+			min-height: var(--tp-row-lg, 56px);
+		}
+		> .ico {
+			flex: none;
+			width: 20px;
+			height: 20px;
+			color: var(--t2);
+		}
+		/* the hairline between rows starts at the label */
+		& + .ps-row::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: calc(var(--ps-card-in) + 50px);
+			right: 0;
+			height: 1px;
+			background: var(--l1);
+		}
+		&.bad,
+		&.bad > .ico {
+			color: var(--bad);
+		}
+		&[disabled],
+		&[disabled] > .ico {
+			color: var(--t4);
+		}
+	}
+	button.ps-row:not([disabled]):active {
+		background: var(--fill-2);
+		transition: none;
+	}
+	.ps-lbl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.ps-val {
+		flex: none;
+		max-width: 45%;
+		overflow: hidden;
+		font-family: var(--sans);
+		font-size: var(--tp-sub);
+		line-height: 18px;
+		color: var(--t3);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.ps-chev {
+		flex: none;
+		display: flex;
+		margin-left: -6px;
+		color: var(--t4);
+		.ico {
+			width: 14px;
+			height: 14px;
+		}
+	}
+	/* a switch row: the row is the switch, the track only shows it */
+	.ps-sw {
+		flex: none;
+		position: relative;
+		width: 51px;
+		height: 31px;
+		border-radius: 999px;
+		background: var(--fill-4);
+		transition: background 0.25s var(--ease);
+		i {
+			position: absolute;
+			top: 2px;
+			left: 2px;
+			width: 27px;
+			height: 27px;
+			border-radius: 999px;
+			background: light-dark(var(--bg-3), var(--t1));
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+			transition: transform 0.4s spring(400ms, 0.15);
+		}
+	}
+	.ps-row[aria-checked='true'] .ps-sw {
+		background: var(--accent-fill);
+		i {
+			transform: translateX(20px);
+		}
+	}
+
+	/* ---------- quick tiles: bare icon over label, a plate only while pressed */
+	.ps-tiles {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 8px;
+		margin: 12px var(--ps-card-in) 0;
+	}
+	.ps-tile {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		min-width: 0;
+		height: 76px;
+		padding: 0 4px;
+		border-radius: var(--ctl-r-touch);
+		color: var(--t1);
+		transition: background 0.3s var(--ease);
+		> .ico {
+			width: 20px;
+			height: 20px;
+			margin-bottom: 2px;
+			color: var(--t2);
+		}
+		&:not([disabled]):active {
+			background: var(--fill-2);
+			transition: none;
+		}
+		&[disabled] {
+			color: var(--t4);
+			> .ico {
+				color: var(--t4);
+			}
+		}
+	}
+	.ps-tl {
+		font: 550 13px/16px var(--sans);
+	}
+	.ps-tm {
+		max-width: 100%;
+		overflow: hidden;
+		font: 11px/14px var(--sans);
+		color: var(--t3);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* ---------- stepper: bare − value + */
+	.ps-step {
+		flex: none;
+		display: flex;
+		align-items: center;
+		height: 36px;
+	}
+	.ps-step-b {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 36px;
+		border-radius: var(--ctl-r-touch);
+		color: var(--t2);
+		transition: background 0.3s var(--ease);
+		.ico {
+			width: 16px;
+			height: 16px;
+		}
+		&:not([disabled]):active {
+			background: var(--fill-2);
+			transition: none;
+		}
+		&[disabled] {
+			color: var(--t4);
+		}
+	}
+	.ps-step-v {
+		min-width: 44px;
+		padding: 0 4px;
+		font: 14px/36px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+		text-align: center;
+	}
+
+	/* ---------- foot: one solid accent primary */
+	.ps-foot {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		padding: 12px var(--ps-foot-pad) var(--ps-foot-pad);
+		/* the body scrolls under the foot: fade it out so text never shows through the buttons */
+		background: linear-gradient(to bottom, transparent, var(--bg-6) 12px);
+		&[hidden] {
+			display: none;
+		}
+	}
+	.ps-primary {
+		flex: 1;
+		height: 50px;
+		border-radius: var(--ctl-r-touch);
+		background: var(--accent-fill);
+		color: #fff;
+		font: 600 16px/20px var(--sans);
+		text-align: center;
+		-aiden-vibrancy: none;
+		&:active {
+			background: var(--accent-fill-hover);
+		}
+	}
+
+	/* ---------- the pane & tab sheet (phone_actions.rs) */
+	/* its sections stack 12px apart from the header down, the agent's groups
+	   (phone_agent.rs, an omp chat's) included when they lead or follow
+	   one another without a heading */
+	.ps-actions .ps-page > .ps-group:first-child,
+	.ps-actions .ps-page > .ps-group + .ps-group {
+		margin-top: 12px;
+	}
+	.ps-search {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: calc(100% - 2 * var(--ps-card-in));
+		height: 44px;
+		margin: 12px var(--ps-card-in) 0;
+		padding: 0 14px;
+		border-radius: var(--ctl-r-touch);
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		font: 400 15px/20px var(--sans);
+		color: var(--t3);
+		text-align: left;
+		.ico {
+			flex: none;
+			width: 17px;
+			height: 17px;
+		}
+		&:active {
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+		}
+	}
+	.ps-search-t {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	/* Color: the label over a line of 9 dots (none, then the tab colors),
+	   the row's whole width so each stays a full thumb target */
+	.ps-ctl.ps-colors {
+		flex-wrap: wrap;
+		row-gap: 0;
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
+	.ps-dots {
+		flex: none;
+		display: grid;
+		grid-template-columns: repeat(9, minmax(0, 1fr));
+		width: calc(100% + 12px);
+		margin: 2px -6px 0;
+	}
+	.ps-dot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 40px;
+		border-radius: 999px;
+		&::before {
+			content: '';
+			width: 24px;
+			height: 24px;
+			border-radius: 999px;
+			background: var(--tc, transparent);
+			box-shadow: inset 0 0 0 1.5px var(--l3);
+		}
+		&[data-tc]:not([data-tc='none'])::before {
+			box-shadow: none;
+		}
+		/* the chosen one: a ring drawn round it */
+		&.on::before {
+			box-shadow:
+				0 0 0 2px var(--bg-3),
+				0 0 0 4px var(--tc, var(--t2));
+		}
+		&:active::before {
+			transform: scale(0.9);
+		}
+	}
+
+	/* ---------- the Undo toast: at the bottom, in thumb reach, over the key
+	   row or composer (phone_sheet.rs sets its bottom), one row with a real
+	   button */
+	body > .toast.ps-undo {
+		top: auto;
+		bottom: calc(var(--tn-home) + 12px);
+		zoom: 1;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 52px;
+		max-width: calc(100vw - 24px);
+		padding: 4px 4px 4px 16px;
+		border-radius: 26px;
+		&:not(.swap, .closing) {
+			animation: psToastUp 0.5s var(--out);
+		}
+		> span:not(.mono) {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			font-weight: 500;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.ico {
+			align-self: center;
+			margin-top: 0;
+		}
+		.toast-act {
+			flex: none;
+			height: 44px;
+			margin: 0;
+			padding: 0 18px;
+			border-radius: var(--ctl-r-touch);
+			font-size: 15px;
+			&:active {
+				background: var(--fill-4);
+			}
+		}
+	}
+	@keyframes psContentIn {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes psToastUp {
+		from {
+			opacity: 0;
+			transform: translate(-50%, 14px);
+		}
+	}
+	/* Companion docked in a sheet's foot (attention.rs): the foot's own padding
+   insets her pill; the floating bar's island margin would inset it twice */
+	html.tn-phone .ps-foot #companion.tn-companion .cy-pill {
+		margin: 0;
+		.cy-editor .fld-area::part(input) {
+			text-overflow: ellipsis;
+		}
+	}
+	/* a task-manager block's quit sheet (view/procs `confirm_quit`): the
+   consequence over its Quit and Force Quit rows */
+	html.tn-phone .pr-quit .pr-qmsg {
+		margin: 4px 28px 16px;
+		font: 400 var(--tp-text, 15px) / 21px var(--sans);
+		color: var(--t2);
+		text-align: center;
+		text-wrap: pretty;
+	}
+	@container phone-sheet (width < 360px) {
+		.ps-head {
+			padding: 0 8px 8px;
+			column-gap: 6px;
+		}
+		.ps-row {
+			gap: 10px;
+			padding: 0 18px 0 20px;
+		}
+		.ps-val {
+			max-width: 38%;
+		}
+	}
+}

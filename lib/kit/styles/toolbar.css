@@ -1,0 +1,7 @@
+/* Toolbars (`.kit-toolbar`): the retained `Toolbar` component sheet. The shell
+   skin stays in chrome-controls.css for every caller of the class; this host
+   exports its four slots. */
+
+:host::part(menu) {
+	flex: none;
+}

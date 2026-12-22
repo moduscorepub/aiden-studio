@@ -1,0 +1,48 @@
+# Shapes made with the tools: a click places each form in its own
+# proportions, a drag snaps its edge to a neighbour, a polygon and a curve
+# by clicks, and a long label grows its box instead of shrinking its text.
+# Then the same board in the sketch look. (Clicks stay left of the style
+# panel a selected shape opens.)
+size 1200 900
+seed empty
+look clean
+run tool_rect
+click 110 110
+run tool_ellipse
+click 300 110
+run tool_triangle
+click 490 110
+run tool_star
+click 680 110
+run tool_hexagon
+click 110 300
+run tool_cylinder
+click 300 300
+run tool_pill
+click 490 300
+run tool_diamond
+down 600 230
+move 640 280
+move 768 370
+up 768 370
+run tool_polygon
+click 40 460
+click 160 480
+click 110 590
+click 40 460
+run tool_curve
+click 220 460
+click 330 510
+click 250 600
+key Enter
+run tool_rect
+click 520 520
+run edit_text
+type "A long label wraps over several lines and grows its box instead of shrinking"
+key Escape
+select none
+wait 300
+shot shapes-create
+look sketch
+wait 300
+shot shapes-create-sketch

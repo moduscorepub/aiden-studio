@@ -1,0 +1,18 @@
+[package]
+name = "aiden-input"
+description = "Input vocabulary shared by Aiden's host and document: keys and W3C physical key codes, modifiers, editing commands, pointer buttons and gestures, drag and drop, cursors, the clipboard."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, optional = true }
+aiden-color.workspace = true
+aiden-math.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,4 @@
+| name   | qty | note       |
+| ------ | --- | ---------- |
+| widget |   3 | red, large |
+| gadget |  12 | says "hi"  |

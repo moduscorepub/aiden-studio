@@ -1,0 +1,59 @@
+<meta name="width" content="420">
+<sf-col gap="sm">
+<sf-row gap="sm">
+<sf-badge text="neutral" tone="neutral" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="neutral"></sf-spinner>
+<sf-progress :value="0.6" tone="neutral" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="accent" tone="accent" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="accent"></sf-spinner>
+<sf-progress :value="0.6" tone="accent" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="info" tone="info" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="info"></sf-spinner>
+<sf-progress :value="0.6" tone="info" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="success" tone="success" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="success"></sf-spinner>
+<sf-progress :value="0.6" tone="success" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="warning" tone="warning" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="warning"></sf-spinner>
+<sf-progress :value="0.6" tone="warning" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="error" tone="error" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="error"></sf-spinner>
+<sf-progress :value="0.6" tone="error" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="pending" tone="pending" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="pending"></sf-spinner>
+<sf-progress :value="0.6" tone="pending" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="muted" tone="muted" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="muted"></sf-spinner>
+<sf-progress :value="0.6" tone="muted" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-badge text="user" tone="user" :min='{"w":"9ch"}'></sf-badge>
+<sf-spinner style="dots" tone="user"></sf-spinner>
+<sf-progress :value="0.6" tone="user" :grow="1"></sf-progress>
+</sf-row>
+<sf-row gap="sm">
+<sf-card :head='[{"t":"success"}]' tone="success" :grow="1" :basis="0.3">
+<sf-text :spans='[{"t":"passed","s":"muted"}]'></sf-text>
+</sf-card>
+<sf-card :head='[{"t":"error"}]' tone="error" :grow="1" :basis="0.3">
+<sf-text :spans='[{"t":"2 failed","s":"muted"}]'></sf-text>
+</sf-card>
+<sf-card :head='[{"t":"info"}]' tone="info" :grow="1" :basis="0.3">
+<sf-text :spans='[{"t":"cached","s":"muted"}]'></sf-text>
+</sf-card>
+</sf-row>
+</sf-col>

@@ -1,0 +1,21 @@
+[33mcommit 2d8aedcdbb8a2c263673dc22c4c14db1be8c2efe[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: rbcdev <dev@rbc.com>
+Date:   Wed Sep 30 00:27:48 2026 +0200
+
+    feat(daemon): implemented client-side error reporting and network retries
+    
+    - Introduced a `client-errors` channel to capture and log unhandled render failures in attached clients.
+    - Implemented `send_with_retry` for idempotent requests to improve robustness against transient connection drops and daemon restarts.
+    - Configured rate limiting on the new error reporting channel.
+    - Updated the pane error state to trigger report submission and added session resyncing for recovery on retry.
+
+ web/relay/README.md                 |  7 [32m+++++[m
+ web/relay/client_errors.go          | 36 [32m++++++++++++++++++++++++++[m
+ web/relay/server.go                 |  3 [32m+++[m
+ web/relay/ui/mock/server.ts         | 25 [32m++++++++++++[m[31m------[m
+ web/relay/ui/src/App.tsx            | 35 [32m++++++++++++++++++[m[31m-------[m
+ web/relay/ui/src/api.ts             | 51 [32m++++++++++++++++++++++++++++++++++[m[31m---[m
+ web/relay/ui/src/index.tsx          | 12 [32m+++++++[m[31m--[m
+ web/relay/ui/src/pages/Panes.tsx    | 32 [32m++++++++++++++++[m[31m-------[m
+ web/relay/ui/src/pages/Sessions.tsx |  2 [32m+[m[31m-[m
+ 9 files changed, 171 insertions(+), 32 deletions(-)

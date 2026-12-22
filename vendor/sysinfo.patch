@@ -1,0 +1,31 @@
+Stencil's patch on sysinfo 0.40.0 (crates.io), vendored as vendor/sysinfo.
+
+On macOS, listing disks asked every mount from `getfsstat` for its volume
+properties (`CFURLCopyResourcePropertiesForKeys`) and only then dropped the
+ones that are not local. Reading a network volume's properties is an access to
+it: macOS asked the user to let the app access files on a network volume, on
+every listing (Tern's vitals sample and Disk card turns) until they answered,
+and a server that stopped answering hung the call. Mounts without `MNT_LOCAL`
+are now skipped before any property is read, as upstream's main branch does;
+the disks listed are the same.
+
+Reapply on a fresh copy of a newer sysinfo:
+`patch -p1 -d vendor/sysinfo < vendor/sysinfo.patch`.
+
+--- a/src/unix/apple/disk.rs
++++ b/src/unix/apple/disk.rs
+@@ -296,6 +296,14 @@
+         };
+ 
+         for c_disk in raw_disks {
++            // stencil patch: `getfsstat` already tells whether a file system is local. Remote
++            // ones (SMB, AFP, NFS, WebDAV) are skipped below anyway, but only after asking for
++            // their properties, which reads the volume: macOS then asks the user to let the app
++            // access files on a network volume (again on every listing until they answer), and a
++            // server that stops answering hangs the call. Skip them before that.
++            if c_disk.f_flags & libc::MNT_LOCAL as u32 == 0 {
++                continue;
++            }
+             let volume_url = match CFURL::from_file_system_representation(
+                 kCFAllocatorDefault,
+                 c_disk.f_mntonname.as_ptr() as *const _,

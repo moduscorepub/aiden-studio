@@ -1,0 +1,11 @@
+/* Card stack (`.kit-stack`): the retained `CardStack` component sheet. The
+   skin stays in card-stack.css for every caller of the classes; this host
+   exports each card as `::part(card)`. */
+
+:host {
+	position: relative;
+}
+
+:host::part(card) {
+	transform-origin: 50% 50%;
+}

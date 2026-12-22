@@ -1,0 +1,44 @@
+# Bound connectors: a held arrow stroke from box A to box B snaps into an
+# arrow bound at both ends; a held line between B and the ellipse becomes a
+# head-less bound arrow; moving A drags its arrow along.
+size 1280 800
+seed empty
+run tool_rect
+down 200 220
+move 360 340
+up 360 340
+run tool_rect
+down 620 200
+move 780 320
+up 780 320
+run tool_ellipse
+down 420 480
+move 580 600
+up 580 600
+key Escape
+run tool_draw
+# A to just short of B with a hooked head, held still until it snaps: both
+# boxes light up as the ends it will bind to.
+pen down 300 280
+pen move 612 262 steps 30
+pen move 584 240 steps 4
+pen move 612 262 steps 4
+pen move 586 288 steps 4
+wait 700
+shot connectors-snapped
+pen up
+# B to the ellipse as a plain line, held.
+pen down 690 300
+pen move 520 530 steps 30
+wait 700
+pen up
+wait 200
+shot connectors
+# Drag A down by its left edge.
+run tool_select
+down 200 280
+move 200 340
+move 200 420
+up 200 420
+wait 200
+shot connectors-moved

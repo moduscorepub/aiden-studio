@@ -1,0 +1,31 @@
+# Cropping a picture. A double click enters crop mode: the whole picture
+# dims around the crop box, whose corners and edges take handles. A corner
+# drag crops while the picture stays put, a drag inside moves the picture
+# under the box, Escape leaves. The cropped picture keeps its selection and
+# the object menu offers Crop and Reset Crop.
+# The board fits at 100%: page (0, 0) lands at view (220, 220), the
+# picture spans (220, 220)-(700, 580).
+size 1200 800
+seed image
+wait 600
+dblclick 460 400
+wait 300
+shot image-crop-enter
+down 700 580
+move 640 540
+move 600 500
+up 600 500
+wait 300
+shot image-crop-corner
+down 400 360
+move 380 340
+move 360 320
+up 360 320
+wait 300
+shot image-crop-pan
+key Escape
+wait 300
+shot image-crop-done
+object-menu 500 400
+wait 300
+shot image-crop-menu

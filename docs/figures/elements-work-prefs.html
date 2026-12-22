@@ -1,0 +1,11 @@
+<style>.sf-prefs { max-height: 600px }</style>
+<sf-prefs title="Deploy settings" page="general" focus="env" lead="How and where your pushes deploy."
+:pages='[{"id":"general","label":"General","icon":"sliders"},{"id":"targets","label":"Targets","icon":"server","changed":2},{"id":"keys","label":"Shortcuts","icon":"keyboard"}]'
+:sections='[{"id":"run","title":"Runs","rows":[
+{"id":"auto","label":"Deploy on push","hint":"Every push to main starts a deploy.","control":{"k":"switch","on":true}},
+{"id":"env","label":"Environment","changed":true,"defaultLabel":"Dev","control":{"k":"choice","value":"prod","options":[{"value":"dev","label":"Dev"},{"value":"staging","label":"Staging"},{"value":"prod","label":"Prod"}]}},
+{"id":"jobs","label":"Parallel jobs","control":{"k":"number","value":4,"min":1,"max":8}},
+{"id":"token","label":"API token","control":{"k":"text","value":"sk-123","secret":true}},
+{"id":"notify","label":"Notify","control":{"k":"multi","values":["slack","email"],"options":[{"value":"slack","label":"Slack"},{"value":"email","label":"Email"},{"value":"pager","label":"Pager"}]}},
+{"id":"logs","label":"Clear logs","hint":"Deletes the logs of finished runs.","control":{"k":"action","act":"clear-logs","label":"Clear"}}
+]}]'></sf-prefs>

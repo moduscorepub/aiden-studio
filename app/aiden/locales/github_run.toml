@@ -1,0 +1,217 @@
+# GitHub blocks: Actions run pages.
+
+[github_run.attempt]
+en = "Attempt {number}"
+fr = "Tentative {number}"
+
+[github_run.via_pull]
+en = "Triggered via pull request"
+fr = "Déclenché via une pull request"
+
+[github_run.via_push]
+en = "Triggered via push"
+fr = "Déclenché via un push"
+
+[github_run.via_schedule]
+en = "Scheduled"
+fr = "Planifié"
+
+[github_run.via_manual]
+en = "Run manually"
+fr = "Lancé manuellement"
+
+[github_run.via]
+en = "Triggered via {event}"
+fr = "Déclenché via {event}"
+
+[github_run.queued]
+en = "Queued"
+fr = "En file d'attente"
+
+[github_run.took.success]
+en = "Succeeded in {took}"
+fr = "Réussi en {took}"
+
+[github_run.took.failure]
+en = "Failed in {took}"
+fr = "Échec après {took}"
+
+[github_run.took.cancelled]
+en = "Cancelled after {took}"
+fr = "Annulé après {took}"
+
+[github_run.took.pending]
+en = "Running for {took}"
+fr = "En cours depuis {took}"
+
+[github_run.took.neutral]
+en = "Finished in {took}"
+fr = "Terminé en {took}"
+
+[github_run.took.skipped]
+en = "Skipped"
+fr = "Ignorée"
+
+[github_run.took.action_required]
+en = "Waiting for approval"
+fr = "En attente d'approbation"
+
+[github_run.summary]
+en = "Summary"
+fr = "Résumé"
+
+[github_run.jobs]
+en = "Jobs"
+fr = "Jobs"
+
+[github_run.workflow_file]
+en = "Workflow file"
+fr = "Fichier de workflow"
+
+[github_run.rerun]
+en = "Re-run jobs"
+fr = "Relancer les jobs"
+
+[github_run.rerunning]
+en = "Re-running…"
+fr = "Relance en cours…"
+
+[github_run.rerun_all]
+en = "Re-run all jobs"
+fr = "Relancer tous les jobs"
+
+[github_run.rerun_failed]
+en = "Re-run failed jobs"
+fr = "Relancer les jobs en échec"
+
+[github_run.rerun_job]
+en = "Re-run this job"
+fr = "Relancer ce job"
+
+[github_run.cancel]
+en = "Cancel run"
+fr = "Annuler l'exécution"
+
+[github_run.cancelling]
+en = "Cancelling…"
+fr = "Annulation…"
+
+[github_run.annotations]
+en = "Annotations"
+fr = "Annotations"
+
+[github_run.errors]
+en = "{count, plural, one {{count} error} other {{count} errors}}"
+fr = "{count, plural, one {{count} erreur} other {{count} erreurs}}"
+
+[github_run.warnings]
+en = "{count, plural, one {{count} warning} other {{count} warnings}}"
+fr = "{count, plural, one {{count} avertissement} other {{count} avertissements}}"
+
+[github_run.notices]
+en = "{count, plural, one {{count} notice} other {{count} notices}}"
+fr = "{count, plural, one {{count} notice} other {{count} notices}}"
+
+[github_run.level.failure]
+en = "Error"
+fr = "Erreur"
+
+[github_run.level.warning]
+en = "Warning"
+fr = "Avertissement"
+
+[github_run.level.notice]
+en = "Notice"
+fr = "Notice"
+
+[github_run.artifacts]
+en = "Artifacts"
+fr = "Artefacts"
+
+[github_run.artifacts_sub]
+en = "Produced during runtime"
+fr = "Produits pendant l'exécution"
+
+[github_run.name]
+en = "Name"
+fr = "Nom"
+
+[github_run.size]
+en = "Size"
+fr = "Taille"
+
+[github_run.expired]
+en = "Expired"
+fr = "Expiré"
+
+[github_run.show_times]
+en = "Show timestamps"
+fr = "Afficher les horodatages"
+
+[github_run.hide_times]
+en = "Hide timestamps"
+fr = "Masquer les horodatages"
+
+[github_run.find]
+en = "Find in log"
+fr = "Rechercher dans le journal"
+
+[github_run.find_in_log]
+en = "Find in log"
+fr = "Rechercher dans le journal"
+
+[github_run.find_prev]
+en = "Previous match"
+fr = "Résultat précédent"
+
+[github_run.find_next]
+en = "Next match"
+fr = "Résultat suivant"
+
+[github_run.find_none]
+en = "No matches"
+fr = "Aucun résultat"
+
+[github_run.find_count]
+en = "{at} of {count}"
+fr = "{at} sur {count}"
+
+[github_run.waiting_runner]
+en = "Waiting for a runner"
+fr = "En attente d'un runner"
+
+[github_run.logs_later]
+en = "Logs appear when the job finishes"
+fr = "Les journaux apparaissent à la fin du job"
+
+[github_run.no_output]
+en = "This step wrote nothing to the log"
+fr = "Cette étape n'a rien écrit dans le journal"
+
+[github_run.reading_log]
+en = "Reading the log"
+fr = "Lecture du journal"
+
+[github_run.log_failed]
+en = "The log could not be read"
+fr = "Impossible de lire le journal"
+
+[github_run.retry]
+en = "Try again"
+fr = "Réessayer"
+
+[github_run.log.error]
+en = "Error:"
+fr = "Erreur :"
+
+[github_run.log.warning]
+en = "Warning:"
+fr = "Avertissement :"
+
+[github_run.log.notice]
+en = "Notice:"
+fr = "Notice :"
+
+[github_run.log.debug]
+en = "Debug:"
+fr = "Débogage :"

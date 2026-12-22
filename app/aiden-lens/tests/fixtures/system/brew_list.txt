@@ -1,0 +1,10 @@
+==> Formulae
+abseil			asciinema		automake		aws-c-event-stream	aws-c-sdkutils
+actionlint		ast-grep		aws-c-auth		aws-c-http		aws-checksums
+ada-url			atuin			aws-c-cal		aws-c-io
+agg			autoconf		aws-c-common		aws-c-mqtt
+aom			autoconf-archive	aws-c-compression	aws-c-s3
+
+==> Casks
+antigravity		betterdisplay		blender			claude
+basictex		blackhole-2ch		chatgpt

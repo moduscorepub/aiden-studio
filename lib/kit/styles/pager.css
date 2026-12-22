@@ -1,0 +1,7 @@
+/* Pager (`.kit-pager`): the retained `Pager` component sheet. The skin stays
+   in chrome-controls.css for every caller of the class; this host exports the
+   navigation buttons and slots. */
+
+:host::part(nav) {
+	flex: none;
+}

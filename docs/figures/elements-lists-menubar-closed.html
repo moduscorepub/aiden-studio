@@ -1,0 +1,34 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-menubar id="main.strip"
+	:menus='[
+		{"id":"file","label":"File","items":[{"id":"new","label":"New window","keys":["cmd","N"]},{"id":"open","label":"Open…","keys":["cmd","O"]},"-",{"id":"close","label":"Close","keys":["cmd","W"]}]},
+		{"id":"edit","label":"Edit","items":[{"id":"undo","label":"Undo","keys":["cmd","Z"]},{"id":"redo","label":"Redo","keys":["shift","cmd","Z"]}]},
+		{"id":"view","label":"View","items":[
+			{"id":"zoom-in","label":"Zoom in","keys":["cmd","+"]},
+			{"id":"zoom-out","label":"Zoom out","keys":["cmd","-"]},
+			{"id":"actual","label":"Actual size","keys":["cmd","0"]},
+			"-",
+			{"id":"sidebar","label":"Sidebar","checked":true,"keys":["cmd","\\"]},
+			{"id":"status","label":"Status bar","checked":true}
+		]},
+		{"id":"go","label":"Go","items":[{"id":"back","label":"Back","keys":["cmd","["]}]},
+		{"id":"help","label":"Help","items":[{"id":"docs","label":"Documentation"}]}
+	]'
+></sf-menubar>
+<sf-menubar id="main.pill" variant="pill" icon="bolt"
+	:menus='[
+		{"id":"deploys","label":"Deploys","items":[{"id":"recent","label":"Recent deploys"}]},
+		{"id":"services","label":"Services","items":[
+			{"id":"all","label":"All services","icon":"list"},
+			{"id":"degraded","label":"Degraded","icon":"warn"},
+			{"id":"paused","label":"Paused","icon":"eye"},
+			"-",
+			{"id":"new","label":"New service…","icon":"plus","keys":["N"]}
+		]},
+		{"id":"logs","label":"Logs","items":[{"id":"tail","label":"Tail logs"}]},
+		{"id":"settings","label":"Settings","items":[{"id":"prefs","label":"Preferences…"}]}
+	]'
+></sf-menubar>
+</sf-col>

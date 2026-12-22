@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <style>.accent{fill:#4a41c6}.cut{clip-path:url(#clip)}</style>
+  <defs>
+    <clipPath id="clip"><rect x="4" y="4" width="28" height="32"/></clipPath>
+  </defs>
+  <path id="corner" data-measure="" class="accent cut" d="M0 0H44V16H24V44H0Z"/>
+  <g transform="translate(48 4)">
+    <rect id="frame" data-measure="" x="2" y="2" width="40" height="36" fill="#fcd68e" stroke="#503322" stroke-width="4"/>
+    <path d="M8 8H34V32H8Z M14 14H28V26H14Z" fill="#157467" fill-rule="evenodd"/>
+    <rect x="18" y="18" width="6" height="4" fill="#d12662"/>
+  </g>
+</svg>

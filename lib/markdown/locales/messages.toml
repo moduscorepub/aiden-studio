@@ -1,0 +1,95 @@
+[block.note]
+en = "Note"
+fr = "Remarque"
+
+[block.tip]
+en = "Tip"
+fr = "Astuce"
+
+[block.important]
+en = "Important"
+fr = "Important"
+
+[block.warning]
+en = "Warning"
+fr = "Avertissement"
+
+[block.caution]
+en = "Caution"
+fr = "Attention"
+
+[block.insight]
+en = "Insight"
+fr = "Éclairage"
+
+[block.details]
+en = "Details"
+fr = "Détails"
+
+[block.tab]
+en = "Tab {n}"
+fr = "Onglet {n}"
+
+[chord.empty]
+en = "key name {name} names no key"
+fr = "le nom de touche {name} ne désigne aucune touche"
+
+[chord.key]
+en = "unrecognized key {key} in key name {name}"
+fr = "touche {key} inconnue dans le nom de touche {name}"
+
+[chord.modifier]
+en = "unrecognized modifier {modifier} in key name {name}"
+fr = "modificateur {modifier} inconnu dans le nom de touche {name}"
+
+[replace.content]
+en = "invalid content for {node}"
+fr = "contenu non valide pour {node}"
+
+[replace.join]
+en = "cannot join {right} onto {left}"
+fr = "impossible de rattacher {right} à {left}"
+
+[replace.marks]
+en = "invalid marks on {node}"
+fr = "marques non valides sur {node}"
+
+[replace.non_flat]
+en = "removing non-flat range"
+fr = "suppression d’une plage non plane"
+
+[replace.open_depths]
+en = "inconsistent open depths"
+fr = "profondeurs d’ouverture incohérentes"
+
+[replace.too_deep]
+en = "inserted content deeper than insertion position"
+fr = "contenu inséré plus profond que la position d’insertion"
+
+[step.gap_does_not_fit]
+en = "content does not fit in gap"
+fr = "le contenu ne tient pas dans l’intervalle"
+
+[step.gap_not_flat]
+en = "gap is not a flat range"
+fr = "l’intervalle n’est pas une plage plane"
+
+[step.invalid_wrapper]
+en = "wrapper {node} does not form valid content of its parent wrapper"
+fr = "le conteneur {node} n’est pas un contenu valide pour son conteneur parent"
+
+[step.no_node]
+en = "no node at position {position}"
+fr = "aucun nœud à la position {position}"
+
+[step.not_textblock]
+en = "{node} is not a textblock type"
+fr = "{node} n’est pas un type de bloc de texte"
+
+[step.structure]
+en = "structure replace would overwrite content"
+fr = "le remplacement de la structure écraserait du contenu"
+
+[view.front_matter]
+en = "Front matter"
+fr = "Métadonnées d’en-tête"

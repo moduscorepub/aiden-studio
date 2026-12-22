@@ -1,0 +1,15 @@
+[package]
+name = "aiden-xml"
+description = "Borrowing XML arena, root-tag probing and serialization"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

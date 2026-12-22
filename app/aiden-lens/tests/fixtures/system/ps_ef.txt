@@ -1,0 +1,12 @@
+UID   PID  PPID C STIME TTY     TIME  CMD
+501   459     1 0 Sep27 ?       00:04 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow console
+501   678     1 0 Sep27 ?       00:01 /usr/sbin/distnoted agent
+501   680     1 0 Sep27 ?       00:02 /usr/libexec/secd
+501   682     1 0 Sep27 ?       00:24 /usr/sbin/cfprefsd agent
+501   683     1 0 Sep27 ?       00:00 /usr/libexec/UserEventAgent (Aqua)
+501   686     1 0 Sep27 ?       00:01 /System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd
+501   690     1 0 Sep27 ?       00:01 /System/Library/CoreServices/audioaccessoryd
+501   692     1 0 Sep27 ?       00:00 /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+501   693     1 0 Sep27 ?       00:00 /usr/sbin/universalaccessd launchd -s
+501   694     1 0 Sep27 ?       00:00 /System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd
+501   695     1 0 Sep27 ?       00:00 /usr/libexec/pboard

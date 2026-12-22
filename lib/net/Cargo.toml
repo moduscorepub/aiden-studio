@@ -1,0 +1,122 @@
+[package]
+name = "aiden-net"
+description = "The mesh transport: hybrid (Ed448 + ML-DSA-44) node identities with legacy Ed25519 ones until a cutoff, ways to a node (direct UDP, Tailscale, Cloudflare Mesh, the Aiden relay), the relay's link and protocol, the peer book and admission seams a node runtime dials and accepts through, and Tailscale's whois and peers."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-xml.workspace = true
+aes-gcm.workspace = true
+bytes.workspace = true
+curve25519-dalek.workspace = true
+ed25519-dalek.workspace = true
+ed448-goldilocks.workspace = true
+flume.workspace = true
+futures-core.workspace = true
+futures-sink.workspace = true
+getrandom.workspace = true
+http.workspace = true
+ml-dsa.workspace = true
+noq.workspace = true
+parking_lot.workspace = true
+postcard = { workspace = true, optional = true }
+rcgen = { workspace = true, optional = true }
+rustls.workspace = true
+rustls-platform-verifier.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+shake.workspace = true
+socket2.workspace = true
+aiden-cache.workspace = true
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+aiden-os.workspace = true
+aiden-sshkey.workspace = true
+aiden-thread.workspace = true
+strum.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-websockets.workspace = true
+toml = { workspace = true, optional = true }
+tracing.workspace = true
+url.workspace = true
+x448.workspace = true
+yasna.workspace = true
+
+# `policy::Privilege::of(uid)`; the relay link's `TCP_NOTSENT_LOWAT`.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+# Tailscale's CLI started without a console window; directory handles for pin checks.
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+p256.workspace = true
+postcard.workspace = true
+tempfile.workspace = true
+# The tests', benches' and netbench's multi-threaded runtimes
+# (`#[tokio::test(flavor = "multi_thread")]`, `Builder::new_multi_thread`).
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[[test]]
+name = "node"
+required-features = ["testing"]
+
+[[test]]
+name = "perf"
+required-features = ["testing"]
+
+[[test]]
+name = "relay"
+required-features = ["testing"]
+
+[[test]]
+name = "direct"
+required-features = ["testing"]
+
+[[test]]
+name = "defunct"
+required-features = ["testing"]
+
+[[test]]
+name = "punch"
+required-features = ["testing"]
+
+[[bench]]
+name = "net"
+harness = false
+required-features = ["testing"]
+
+[[example]]
+name = "netbench"
+required-features = ["testing"]
+
+# The field matrix and the soak (the runbook in aiden-wip's net/TESTING.md).
+[[example]]
+name = "netfield"
+required-features = ["testing"]
+
+[features]
+# The serving side: host certificates and key files, `access.toml`
+# policies, the node runtime. Off for client-only builds (iOS,
+# Android). Dependencies only it uses are optional and listed here.
+server = ["dep:postcard", "dep:rcgen", "dep:toml"]
+# Static implementations of the seams (`testing::{StaticBook, AllowAll,
+# AllowSet}`), a loopback mesh of nodes (`testing::mesh`, hence the
+# runtime of `server`) and a routing-only loopback relay (`testing::relay`)
+# for consumers' tests and a dev mesh without a membership store.
+testing = ["server"]
+
+[lints]
+workspace = true

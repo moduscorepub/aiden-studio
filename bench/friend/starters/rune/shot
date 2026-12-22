@@ -1,0 +1,10 @@
+#!/bin/sh
+# Builds the app and saves its window, 1280×800, to shot.png in this directory (or to $1):
+# as it first appears, or ($2) the frame that many milliseconds after its first frame.
+set -e
+dir=$(cd "$(dirname "$0")" && pwd)
+out=${1:-$dir/shot.png}
+case $out in /*) ;; *) out="$PWD/$out" ;; esac
+cd "$dir"
+cargo build --quiet
+exec ./target/debug/app --snap "$out" --size 1280x800 --scale 1 --at "$(awk "BEGIN { print ${2:-0} / 1000 }")"

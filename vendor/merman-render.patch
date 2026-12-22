@@ -1,0 +1,1316 @@
+Stencil's patch on merman-render 0.9.2 (crates.io), vendored as
+vendor/merman-render.
+
+Allows warnings in Cargo.toml (`[lints.rust] warnings = "allow"`): Cargo caps
+lints only for registry dependencies, not path ones, so the vendored copy stays
+as quiet as the registry one on Stencil's toolchain.
+
+Embeds the KaTeX probe script with `include_str!` and runs it through
+`node -e` instead of reading it from `CARGO_MANIFEST_DIR` (src/math.rs,
+assets/README.md), so the rlib holds no checkout path and stays cacheable
+across checkouts.
+
+Matches the web prototype's mermaid 11.16:
+- a flowchart stadium is `bbox.width + h / 4 + padding` wide, without the later
+  cap-clearance term that widened stadiums (src/flowchart/node.rs);
+- a sequence diagram's root bounds include every control block's frame bottom
+  (`bounds.endLoop()`), so a loop that ends a diagram without mirrored footer
+  actors keeps its bottom `boxMargin` (src/sequence.rs,
+  src/sequence/root_bounds.rs);
+- the label of an updated edge path sits at that path's midpoint
+  (`positionEdgeLabel`), not at the dagre anchor moved by the midpoint delta,
+  which moved back-edge labels away (src/svg/parity/edge_label_geometry.rs).
+
+Lets the deterministic text measurer take per-character extra advances on top
+of its uniform one (`measure_wrapped_with_advances`; glyphs a fixed-width face
+lacks, drawn by a fallback face, such as CJK), so stencil-diagram's labels get
+their real widths; HTML lines with such advances are measured whole through
+`width_px` (src/text/deterministic.rs).
+
+Writes resvg fallback labels without `transform: none` in their styles
+(src/svg/fallback.rs): usvg can't parse it and logged a warning per element,
+thousands per page of diagrams, and the resvg-safe stylesheet sets no
+transform for it to undo.
+
+Drop each fix once upstream ships it.
+
+Parses XML with stencil-xml and `data:` URLs with stencil-encoding instead of
+roxmltree and data-url (Cargo.toml; `roxmltree::` becomes `stencil_xml::`
+throughout, tests included; src/svg/pipeline/builtin/attr_sanitize.rs,
+src/svg/pipeline/embedding.rs and src/svg/parity/usecase/shapes.rs adapt to
+their APIs), so the build shares Stencil's parsers. This change stays for as
+long as merman-render is vendored.
+
+Reapply on a fresh copy of a newer merman-render:
+`patch -p1 -d vendor/merman-render < vendor/merman-render.patch`.
+
+diff -r a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -147,9 +147,6 @@
+ [dependencies.cssparser]
+ version = "0.38.0"
+ 
+-[dependencies.data-url]
+-version = "0.3.2"
+-
+ [dependencies.dugong]
+ version = "0.9.2"
+ 
+@@ -205,9 +202,6 @@
+ default-features = false
+ package = "roughr-merman"
+ 
+-[dependencies.roxmltree]
+-version = "0.21.1"
+-
+ [dependencies.rustc-hash]
+ version = "2.1.3"
+ 
+@@ -221,6 +215,14 @@
+ [dependencies.serde_json]
+ version = "1.0.154"
+ 
++# stencil patch: XML trees and `data:` URLs through Stencil's parsers instead of
++# roxmltree and data-url.
++[dependencies.stencil-encoding]
++path = "../../lib/encoding"
++
++[dependencies.stencil-xml]
++path = "../../lib/xml"
++
+ [dependencies.svgtypes]
+ version = "0.16.1"
+ 
+@@ -255,3 +257,8 @@
+ [dev-dependencies.serde_json]
+ version = "1.0.154"
+ features = ["float_roundtrip"]
++
++# stencil patch: cargo caps lints only for registry dependencies, not path
++# ones; keep the vendored crate as quiet as the registry copy on our toolchain.
++[lints.rust]
++warnings = "allow"
+diff -r a/assets/README.md b/assets/README.md
+--- a/assets/README.md
++++ b/assets/README.md
+@@ -2,7 +2,7 @@
+ 
+ This directory contains renderer support files whose loading and provenance are owned by `merman-render`.
+ 
+-- `katex_flowchart_probe.cjs` is a runtime file loaded relative to `CARGO_MANIFEST_DIR` by the optional Node.js KaTeX probe used for HTML and math measurement audits.
++- `katex_flowchart_probe.cjs` is embedded with `include_str!` and run through `node -e` by the optional Node.js KaTeX probe used for HTML and math measurement audits.
+ - `zenuml/*.svg` contains source-backed ZenUML symbols embedded into the Rust library with `include_str!`; [`zenuml/README.md`](zenuml/README.md) records their exact upstream version, hashes, and license.
+ 
+ New assets must state whether they are loaded at runtime or embedded at compile time, remain within this crate's ownership boundary, and carry the required upstream provenance and license material.
+diff -r a/src/family.rs b/src/family.rs
+--- a/src/family.rs
++++ b/src/family.rs
+@@ -2225,7 +2225,7 @@
+     }
+ 
+     fn decode_edge_label_positions(svg: &str) -> std::collections::HashMap<String, (f64, f64)> {
+-        let document = roxmltree::Document::parse(svg).expect("valid flowchart SVG");
++        let document = stencil_xml::Document::parse(svg).expect("valid flowchart SVG");
+         let mut positions = std::collections::HashMap::new();
+         for edge_label in document.descendants().filter(|node| {
+             node.has_tag_name("g")
+@@ -3126,7 +3126,7 @@
+         };
+ 
+         assert!(!rendered_svg.contains("cyclic-special"), "{}", rendered_svg);
+-        let document = roxmltree::Document::parse(&rendered_svg).expect("valid self-loop SVG");
++        let document = stencil_xml::Document::parse(&rendered_svg).expect("valid self-loop SVG");
+         let logical_path = document.descendants().any(|node| {
+             node.has_tag_name("path") && node.attribute("data-id") == Some("self-loop-edge")
+         });
+@@ -3261,7 +3261,7 @@
+             svg
+         };
+ 
+-        let document = roxmltree::Document::parse(&rendered_svg).expect("valid Swimlane SVG");
++        let document = stencil_xml::Document::parse(&rendered_svg).expect("valid Swimlane SVG");
+         let label_group = document
+             .descendants()
+             .find(|node| {
+diff -r a/src/flowchart/node.rs b/src/flowchart/node.rs
+--- a/src/flowchart/node.rs
++++ b/src/flowchart/node.rs
+@@ -289,12 +289,10 @@
+         let padding_y = if neo { 24.0 } else { padding };
+         let h = label_height.max(0.0) + padding_y;
+         let inscribed = h * (std::f64::consts::PI / (2.0 * 49.0)).cos();
+-        let cap = (inscribed * inscribed - label_height.max(0.0).powi(2))
+-            .max(0.0)
+-            .sqrt();
+-        let w = (label_width.max(0.0) + h / 4.0 + padding_x)
+-            .max(1.5 * h + (h - inscribed))
+-            .max(label_width.max(0.0) + padding_x + h - cap);
++        // stencil patch: mermaid 11.16 `stadium.ts` sizes the width as `bbox.width + h / 4 +
++        // padding`; the later term that keeps the label clear of the caps
++        // (`label + padding + h - cap`) widened stadiums past the web prototype's.
++        let w = (label_width.max(0.0) + h / 4.0 + padding_x).max(1.5 * h + (h - inscribed));
+         let radius = h / 2.0;
+         let mut points = vec![(-w / 2.0 + radius, -h / 2.0), (w / 2.0 - radius, -h / 2.0)];
+         points.extend(sampled_circle_points(
+diff -r a/src/math.rs b/src/math.rs
+--- a/src/math.rs
++++ b/src/math.rs
+@@ -14,7 +14,7 @@
+ use std::collections::HashMap;
+ use std::fmt::Write as _;
+ use std::io::Write as _;
+-use std::path::{Path, PathBuf};
++use std::path::PathBuf;
+ use std::process::{Command, Stdio};
+ use std::sync::Mutex;
+ 
+@@ -570,11 +570,9 @@
+         self
+     }
+ 
+-    fn script_path() -> PathBuf {
+-        Path::new(env!("CARGO_MANIFEST_DIR"))
+-            .join("assets")
+-            .join("katex_flowchart_probe.cjs")
+-    }
++    // stencil patch: embedded rather than read from `CARGO_MANIFEST_DIR`, so the rlib holds no
++    // checkout path and stays cacheable across checkouts.
++    const PROBE_SCRIPT: &'static str = include_str!("../assets/katex_flowchart_probe.cjs");
+ 
+     fn normalized_text(text: &str) -> String {
+         text.replace("\\\\", "\\")
+@@ -631,7 +629,10 @@
+         }
+ 
+         let mut child = Command::new(&self.node_command)
+-            .arg(Self::script_path())
++            .arg("-e")
++            .arg(Self::PROBE_SCRIPT)
++            // `node -e` starts user args at `argv[1]`; the probe reads its mode from `argv[2]`.
++            .arg("katex_flowchart_probe.cjs")
+             .arg(mode)
+             .current_dir(&self.node_cwd)
+             .stdin(Stdio::piped())
+@@ -847,6 +848,7 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use std::path::Path;
+ 
+     #[test]
+     fn delimited_math_detection_requires_a_complete_pair_on_one_label_line() {
+@@ -1093,7 +1095,7 @@
+         ] {
+             let html = renderer.render_html_label(label, &config).unwrap();
+             let document_source = format!("<div>{html}</div>");
+-            let document = roxmltree::Document::parse(&document_source).unwrap();
++            let document = stencil_xml::Document::parse(&document_source).unwrap();
+             let mut width_em = 0.0_f64;
+             let mut height_em = 0.0_f64;
+             let mut line_count = 0;
+diff -r a/src/sequence/root_bounds.rs b/src/sequence/root_bounds.rs
+--- a/src/sequence/root_bounds.rs
++++ b/src/sequence/root_bounds.rs
+@@ -15,6 +15,10 @@
+     pub(super) diagram_title: Option<&'a str>,
+     pub(super) nodes: &'a [LayoutNode],
+     pub(super) edges: &'a [LayoutEdge],
++    // stencil patch: mermaid 11.16 `bounds.endLoop()` + `bumpVerticalPos(loopModel.stopy - …)`
++    // keep every control block's frame bottom in the root bounds; without mirrored footer actors
++    // a loop that ends the diagram otherwise lost its bottom `boxMargin`.
++    pub(super) block_layouts: &'a rustc_hash::FxHashMap<String, crate::model::SequenceBlockLayout>,
+     pub(super) bounds_start_x: f64,
+     pub(super) bounds_stop_x: f64,
+     pub(super) actor_index: &'a HashMap<&'a str, usize>,
+@@ -108,6 +112,10 @@
+     include_footer_row_height(&mut content, ctx)?;
+ 
+     if !ctx.mirror_actors {
++        // stencil patch: include control block frame bottoms (see `block_layouts`).
++        for block in ctx.block_layouts.values() {
++            content.include_y(block.stop_y);
++        }
+         for (edge_index, e) in ctx.edges.iter().enumerate() {
+             ctx.checkpoints.checkpoint_loop(edge_index)?;
+             if e.id.starts_with("lifeline-") {
+diff -r a/src/sequence.rs b/src/sequence.rs
+--- a/src/sequence.rs
++++ b/src/sequence.rs
+@@ -519,6 +519,8 @@
+         diagram_title,
+         nodes: &nodes,
+         edges: &edges,
++        // stencil patch: see `SequenceRootBoundsContext::block_layouts`.
++        block_layouts: &block_layouts_by_id,
+         bounds_start_x,
+         bounds_stop_x,
+         actor_index: &actor_index,
+diff -r a/src/state/label.rs b/src/state/label.rs
+--- a/src/state/label.rs
++++ b/src/state/label.rs
+@@ -302,7 +302,7 @@
+         assert!(html.contains(
+             r#"<img src="x" style="display: flex; flex-direction: column; width: 100%;" />"#
+         ));
+-        roxmltree::Document::parse(&format!("<root>{html}</root>"))
++        stencil_xml::Document::parse(&format!("<root>{html}</root>"))
+             .expect("State label fragment must be valid XHTML");
+     }
+ 
+diff -r a/src/svg/fallback.rs b/src/svg/fallback.rs
+--- a/src/svg/fallback.rs
++++ b/src/svg/fallback.rs
+@@ -397,10 +397,13 @@
+                         .find(|(property, _)| property == "overflow")
+                         .map_or("hidden", |(_, value)| value.as_str());
+                     let escaped_overflow = escape_xml_attr_with_checkpoints(overflow, checkpoint)?;
++                    // stencil patch: no `transform: none` in this label's styles. usvg can't
++                    // parse it (it logs a warning per element, thousands per page of diagrams),
++                    // and the resvg-safe stylesheet carries no transform for it to undo.
+                     push_generated_fmt(
+                         &mut overlays,
+                         format_args!(
+-                            r#"<svg xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="{width}" height="{height}" viewBox="0 0 {width} {height}" preserveAspectRatio="none" style="overflow: {escaped_overflow}; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none; transform: none;">"#
++                            r#"<svg xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="{width}" height="{height}" viewBox="0 0 {width} {height}" preserveAspectRatio="none" style="overflow: {escaped_overflow}; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none;">"#
+                         ),
+                         1,
+                         svg.len().saturating_add(instance_bytes),
+@@ -413,7 +416,7 @@
+                     push_generated_fmt(
+                         &mut overlays,
+                         format_args!(
+-                            r#"<rect x="0" y="0" width="{width}" height="{height}" fill="none" style="fill: none; stroke: none; opacity: 0; display: inline; transform: none;"/>"#
++                            r#"<rect x="0" y="0" width="{width}" height="{height}" fill="none" style="fill: none; stroke: none; opacity: 0; display: inline;"/>"#
+                         ),
+                         1,
+                         svg.len().saturating_add(instance_bytes),
+@@ -427,7 +430,7 @@
+                         push_generated_fmt(
+                             &mut overlays,
+                             format_args!(
+-                                r#"<rect x="0" y="0" width="{width}" height="{height}" fill="{escaped_label_bkg}" style="fill: {escaped_label_bkg}; fill-opacity: 1; stroke: none; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none; transform: none;"/>"#
++                                r#"<rect x="0" y="0" width="{width}" height="{height}" fill="{escaped_label_bkg}" style="fill: {escaped_label_bkg}; fill-opacity: 1; stroke: none; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none;"/>"#
+                             ),
+                             1,
+                             svg.len().saturating_add(instance_bytes),
+@@ -437,7 +440,7 @@
+                         )?;
+                     }
+                     let mut text_style = format!(
+-                        "text-anchor: {anchor}; font-size: {}px; font-family: {}; line-height: {}px; fill: {}; fill-opacity: 1; stroke: none; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none; transform: none; white-space: pre; dominant-baseline: central; alignment-baseline: central;",
++                        "text-anchor: {anchor}; font-size: {}px; font-family: {}; line-height: {}px; fill: {}; fill-opacity: 1; stroke: none; opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none; white-space: pre; dominant-baseline: central; alignment-baseline: central;",
+                         typography.font_size,
+                         typography.font_family,
+                         typography.line_height,
+@@ -498,7 +501,7 @@
+                         preflight_generated,
+                     )?;
+                     let instance = format!(
+-                        r##"{wrapper}<use x="{x}" y="{y}" href="#{identifier}" style="opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none; transform: none;"/></g>"##
++                        r##"{wrapper}<use x="{x}" y="{y}" href="#{identifier}" style="opacity: 1; display: inline; visibility: inherit; clip-path: none; mask: none; filter: none;"/></g>"##
+                     );
+                     let projected_instance_bytes = instance_bytes.saturating_add(instance.len());
+                     preflight_generated(
+@@ -735,7 +738,7 @@
+     use std::cell::RefCell;
+ 
+     fn has_background_rect(svg: &str, color: &str, width: &str, height: &str) -> bool {
+-        let document = roxmltree::Document::parse(svg).unwrap();
++        let document = stencil_xml::Document::parse(svg).unwrap();
+         document.descendants().any(|node| {
+             node.has_tag_name("rect")
+                 && node.attribute("fill") == Some(color)
+@@ -1916,7 +1919,7 @@
+                 metrics.width, metrics.height,
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).expect("valid fallback SVG");
++            let document = stencil_xml::Document::parse(&output).expect("valid fallback SVG");
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| {
+@@ -1962,7 +1965,7 @@
+                     r#"<svg xmlns="http://www.w3.org/2000/svg" style="font-size:16px"><foreignObject width="{limit}" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="white-space:{white_space};width:{limit}px">{label}</div></foreignObject></svg>"#,
+                 );
+                 let output = render_fallback(&svg, measurer.as_ref());
+-                let document = roxmltree::Document::parse(&output).expect("valid fallback SVG");
++                let document = stencil_xml::Document::parse(&output).expect("valid fallback SVG");
+                 let rows: Vec<_> = document
+                     .descendants()
+                     .filter(|node| node.has_tag_name("text"))
+@@ -1992,7 +1995,7 @@
+                     r#"<svg xmlns="http://www.w3.org/2000/svg" style="font-size:16px"><foreignObject width="20" height="48" text-anchor="{anchor}"><div xmlns="http://www.w3.org/1999/xhtml" style="white-space:pre-wrap;width:20px">{label}</div></foreignObject></svg>"#
+                 );
+                 let output = render_fallback(&svg, measurer.as_ref());
+-                let document = roxmltree::Document::parse(&output).expect("valid fallback SVG");
++                let document = stencil_xml::Document::parse(&output).expect("valid fallback SVG");
+                 let rows: Vec<_> = document
+                     .descendants()
+                     .filter(|node| node.has_tag_name("text"))
+@@ -2029,7 +2032,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="100" height="24"><div style="white-space:break-spaces;width:100px">{label}</div></foreignObject></svg>"#
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let row = document
+                 .descendants()
+                 .find(|node| node.has_tag_name("text"))
+@@ -2045,7 +2048,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="200" height="72"><div style="white-space:{mode};width:200px">  a  <br/><br/> b </div></foreignObject></svg>"#
+             );
+             let output = foreign_object_label_fallback_svg_text(&svg);
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| node.has_tag_name("text"))
+@@ -2065,7 +2068,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="20" height="48" text-anchor="{anchor}"><div style="white-space:normal;width:20px">{label}</div></foreignObject></svg>"#
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| node.has_tag_name("text"))
+@@ -2087,7 +2090,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="60" height="48"><div style="white-space:break-spaces;width:60px">{label}</div></foreignObject></svg>"#
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| node.has_tag_name("text"))
+@@ -2138,7 +2141,7 @@
+             r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="8000" height="48"><div style="white-space:break-spaces;width:8000px">{label}</div></foreignObject></svg>"#
+         );
+         let output = render_fallback(&svg, &measurer);
+-        let document = roxmltree::Document::parse(&output).unwrap();
++        let document = stencil_xml::Document::parse(&output).unwrap();
+         assert_eq!(
+             document
+                 .descendants()
+@@ -2172,7 +2175,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="10" height="48"><div style="white-space:{parent};width:10px">{label}</div></foreignObject></svg>"#
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| node.has_tag_name("text"))
+@@ -2214,7 +2217,7 @@
+             .with_width_callback(|text, _| text.chars().count() as f64 * 10.0);
+         let svg = r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="100" height="48"><div style="white-space:pre-wrap;width:100px">a&amp;lt;br&amp;gt;  b</div></foreignObject></svg>"#;
+         let output = render_fallback(svg, measurer.as_ref());
+-        let document = roxmltree::Document::parse(&output).unwrap();
++        let document = stencil_xml::Document::parse(&output).unwrap();
+         let rows: Vec<_> = document
+             .descendants()
+             .filter(|node| node.has_tag_name("text"))
+@@ -2271,7 +2274,7 @@
+                 r#"<svg xmlns="http://www.w3.org/2000/svg"><foreignObject width="{width}" height="48"><div style="white-space:{parent};width:{width}px">{label}</div></foreignObject></svg>"#
+             );
+             let output = render_fallback(&svg, measurer.as_ref());
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let rows: Vec<_> = document
+                 .descendants()
+                 .filter(|node| node.has_tag_name("text"))
+diff -r a/src/svg/icon_registry/xml.rs b/src/svg/icon_registry/xml.rs
+--- a/src/svg/icon_registry/xml.rs
++++ b/src/svg/icon_registry/xml.rs
+@@ -765,7 +765,7 @@
+     retained_plan_bytes_used: usize,
+     build_work_units_used: usize,
+ ) -> Result<(Vec<IdEdit>, Vec<DefsRange>), IconRegistryBuildError> {
+-    let document = roxmltree::Document::parse(wrapped).map_err(|_| {
++    let document = stencil_xml::Document::parse(wrapped).map_err(|_| {
+         invalid_xml_error(
+             pack_index,
+             "icon body could not be represented as strict XML",
+@@ -783,7 +783,7 @@
+ 
+     for attribute in document
+         .descendants()
+-        .filter(roxmltree::Node::is_element)
++        .filter(stencil_xml::Node::is_element)
+         .flat_map(|node| node.attributes())
+         .filter(|attribute| attribute.namespace().is_none() && attribute.name() == "id")
+     {
+@@ -827,7 +827,7 @@
+     if !id_indexes.is_empty() {
+         for attribute in document
+             .descendants()
+-            .filter(roxmltree::Node::is_element)
++            .filter(stencil_xml::Node::is_element)
+             .flat_map(|node| node.attributes())
+         {
+             if attribute.namespace().is_none() && attribute.name() == "id" {
+@@ -996,7 +996,7 @@
+ 
+ fn plan_defs_ranges(
+     body: &str,
+-    document: &roxmltree::Document<'_>,
++    document: &stencil_xml::Document<'_>,
+     pack_index: usize,
+     limits: &IconRegistryBuildLimits,
+     retained_plan_bytes_used: usize,
+@@ -1211,7 +1211,7 @@
+ }
+ 
+ fn attribute_reference_edits(
+-    attribute: roxmltree::Attribute<'_, '_>,
++    attribute: stencil_xml::Attribute<'_, '_>,
+     id_indexes: &HashMap<String, usize>,
+     base_count: usize,
+     maximum: usize,
+diff -r a/src/svg/parity/edge_label_geometry.rs b/src/svg/parity/edge_label_geometry.rs
+--- a/src/svg/parity/edge_label_geometry.rs
++++ b/src/svg/parity/edge_label_geometry.rs
+@@ -111,19 +111,11 @@
+         return dagre_anchor;
+     }
+ 
+-    let Some(updated_midpoint) = calc_label_position(label_path_points) else {
+-        return dagre_anchor;
+-    };
+-    let Some(original_path_points) = original_path_points else {
+-        return updated_midpoint;
+-    };
+-    let Some(original_midpoint) = calc_label_position(original_path_points) else {
+-        return dagre_anchor;
+-    };
+-    LayoutPoint {
+-        x: dagre_anchor.x + (updated_midpoint.x - original_midpoint.x),
+-        y: dagre_anchor.y + (updated_midpoint.y - original_midpoint.y),
+-    }
++    // stencil patch: mermaid 11.16 `positionEdgeLabel` puts the label of an updated path at
++    // `utils.calcLabelPosition(path)`; 12.1's anchor + midpoint delta (`original_path_points`)
++    // moved back-edge labels away from where the web prototype draws them.
++    let _ = original_path_points;
++    calc_label_position(label_path_points).unwrap_or(dagre_anchor)
+ }
+ 
+ fn js_rounded_number_string(value: f64) -> Option<String> {
+@@ -235,7 +227,8 @@
+         );
+         assert_eq!((unchanged.x, unchanged.y), (anchor.x, anchor.y));
+         let updated = position_edge_label(anchor, Some(&points), &points, "M0,0 L10,0 L20,0", true);
+-        assert_eq!((updated.x, updated.y), (4.0, 5.0));
++        // stencil patch: mermaid 11.16 places an updated path's label at its midpoint.
++        assert_eq!((updated.x, updated.y), (10.0, 0.0));
+     }
+ 
+     #[test]
+@@ -255,7 +248,8 @@
+             "M0,10L100,10",
+             true,
+         );
+-        assert_eq!((position.x, position.y), (22.0, 18.0));
++        // stencil patch: mermaid 11.16 ignores the original route's midpoint.
++        assert_eq!((position.x, position.y), (50.0, 10.0));
+         let without_original = position_edge_label(
+             LayoutPoint { x: 12.0, y: 8.0 },
+             None,
+@@ -281,7 +275,8 @@
+             rendered_d,
+             false,
+         );
+-        assert_eq!((position.x, position.y), (60.0, 50.0));
++        // stencil patch: mermaid 11.16 moves the label onto the shortened route's midpoint.
++        assert_eq!((position.x, position.y), (50.0, 50.0));
+     }
+ 
+     #[test]
+diff -r a/src/svg/parity/flowchart/browser_measurement_tests.rs b/src/svg/parity/flowchart/browser_measurement_tests.rs
+--- a/src/svg/parity/flowchart/browser_measurement_tests.rs
++++ b/src/svg/parity/flowchart/browser_measurement_tests.rs
+@@ -203,9 +203,9 @@
+                 .join(format!("{name}.svg")),
+         )
+         .unwrap();
+-        let actual = roxmltree::Document::parse(&svg).unwrap();
+-        let expected = roxmltree::Document::parse(&reference).unwrap();
+-        let identities = |document: &roxmltree::Document<'_>| {
++        let actual = stencil_xml::Document::parse(&svg).unwrap();
++        let expected = stencil_xml::Document::parse(&reference).unwrap();
++        let identities = |document: &stencil_xml::Document<'_>| {
+             let mut ids = document
+                 .descendants()
+                 .filter_map(|n| {
+@@ -224,7 +224,7 @@
+         if name.ends_with("newshapesset6_lr_md_html_false_094") {
+             // Joining outer lines restores only the whitespace introduced by wrapping.
+             // Inner spans retain their literal text, including escaped <strong> markup.
+-            let labels = |document: &roxmltree::Document<'_>| {
++            let labels = |document: &stencil_xml::Document<'_>| {
+                 document
+                     .descendants()
+                     .filter(|n| n.has_tag_name("text"))
+@@ -271,14 +271,14 @@
+                     "{name}/{id}: {attribute}"
+                 );
+             }
+-            let commands = |n: roxmltree::Node<'_, '_>| {
++            let commands = |n: stencil_xml::Node<'_, '_>| {
+                 n.attribute("d")
+                     .unwrap()
+                     .chars()
+                     .filter(char::is_ascii_uppercase)
+                     .collect::<String>()
+             };
+-            let coordinates = |n: roxmltree::Node<'_, '_>| {
++            let coordinates = |n: stencil_xml::Node<'_, '_>| {
+                 number
+                     .find_iter(n.attribute("d").unwrap())
+                     .map(|m| m.as_str().parse::<f64>().unwrap())
+diff -r a/src/svg/parity/flowchart/label.rs b/src/svg/parity/flowchart/label.rs
+--- a/src/svg/parity/flowchart/label.rs
++++ b/src/svg/parity/flowchart/label.rs
+@@ -298,7 +298,7 @@
+                 (r"\\<span style='font-size:64px'>AVAVAV\\</span>", "AVAVAV"),
+             ] {
+                 let output = flowchart_label_html_impl(input, "markdown", &config, None);
+-                let document = roxmltree::Document::parse(&output).unwrap();
++                let document = stencil_xml::Document::parse(&output).unwrap();
+                 let span = document
+                     .descendants()
+                     .find(|node| node.has_tag_name("span"))
+@@ -338,7 +338,7 @@
+         }));
+         let input = "Before <span style='font-size:64px'>AVAVAV</span> after\n\n";
+         let output = flowchart_label_html_impl(input, "markdown", &config, None);
+-        let document = roxmltree::Document::parse(&output).unwrap();
++        let document = stencil_xml::Document::parse(&output).unwrap();
+         let span = document
+             .descendants()
+             .find(|node| node.has_tag_name("span"))
+diff -r a/src/svg/parity/flowchart/svg_emit.rs b/src/svg/parity/flowchart/svg_emit.rs
+--- a/src/svg/parity/flowchart/svg_emit.rs
++++ b/src/svg/parity/flowchart/svg_emit.rs
+@@ -796,7 +796,7 @@
+             .to_string()
+         };
+         let route = |svg: &str| {
+-            let doc = roxmltree::Document::parse(svg).unwrap();
++            let doc = stencil_xml::Document::parse(svg).unwrap();
+             let path = doc
+                 .descendants()
+                 .find(|n| n.attribute("data-points").is_some())
+diff -r a/src/svg/parity/flowchart/viewbox_node_bounds.rs b/src/svg/parity/flowchart/viewbox_node_bounds.rs
+--- a/src/svg/parity/flowchart/viewbox_node_bounds.rs
++++ b/src/svg/parity/flowchart/viewbox_node_bounds.rs
+@@ -619,7 +619,7 @@
+                 true,
+             );
+             let svg = render_measured_shape(shape, true, padding, metrics);
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             let viewbox: Vec<f64> = doc
+                 .root_element()
+                 .attribute("viewBox")
+@@ -715,7 +715,7 @@
+                     line_count: 1,
+                 },
+             );
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             let label = doc
+                 .descendants()
+                 .find(|node| node.has_tag_name("foreignObject"))
+@@ -767,7 +767,7 @@
+             line_count: 1,
+         };
+         let svg = render_measured_shape("manual-input", true, padding, metrics);
+-        let doc = roxmltree::Document::parse(&svg).unwrap();
++        let doc = stencil_xml::Document::parse(&svg).unwrap();
+         let label = doc
+             .descendants()
+             .find(|node| node.has_tag_name("foreignObject"))
+@@ -829,7 +829,7 @@
+             ),
+         ] {
+             let svg = render_measured_shape(shape, true, 15.0, metrics);
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             let polygon = doc
+                 .descendants()
+                 .find(|node| {
+@@ -857,7 +857,7 @@
+         }
+         for padding in [0.0, 15.0, 31.0] {
+             let svg = render_measured_shape("odd", true, padding, metrics);
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             let body = doc
+                 .descendants()
+                 .find(|node| node.attribute("class") == Some("basic label-container outer-path"))
+@@ -898,7 +898,7 @@
+             (true, 31.0, 41.0, 53.0),
+         ] {
+             let svg = render_measured_shape("dbl-circ", neo, padding, metrics);
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             for (class, expected) in [("inner-circle", inner), ("outer-circle", outer)] {
+                 let circle = doc
+                     .descendants()
+diff -r a/src/svg/parity/requirement/render.rs b/src/svg/parity/requirement/render.rs
+--- a/src/svg/parity/requirement/render.rs
++++ b/src/svg/parity/requirement/render.rs
+@@ -1773,7 +1773,7 @@
+         assert_eq!(svg.matches(r#"marker-start="url(#"#).count(), 1, "{svg}");
+         assert_eq!(svg.matches(r#"marker-end="url(#"#).count(), 1, "{svg}");
+ 
+-        let document = roxmltree::Document::parse(&svg).expect("valid Requirement SVG");
++        let document = stencil_xml::Document::parse(&svg).expect("valid Requirement SVG");
+         let edge_label_max_widths = document
+             .descendants()
+             .filter(|node| {
+@@ -1954,7 +1954,7 @@
+ 
+         assert_eq!(svg.matches(r#"marker-start="url(#"#).count(), 1, "{svg}");
+         assert_eq!(svg.matches(r#"marker-end="url(#"#).count(), 0, "{svg}");
+-        let document = roxmltree::Document::parse(&svg).expect("valid Requirement SVG");
++        let document = stencil_xml::Document::parse(&svg).expect("valid Requirement SVG");
+         let path_for = |id: &str| {
+             document
+                 .descendants()
+diff -r a/src/svg/parity/root_svg.rs b/src/svg/parity/root_svg.rs
+--- a/src/svg/parity/root_svg.rs
++++ b/src/svg/parity/root_svg.rs
+@@ -1445,7 +1445,7 @@
+             .unwrap();
+ 
+         let rooted = document.complete(out).unwrap();
+-        let document = roxmltree::Document::parse(&rooted).unwrap();
++        let document = stencil_xml::Document::parse(&rooted).unwrap();
+         let root = document.root_element();
+         assert_eq!(root.attribute("id"), Some(diagram_id.as_str()));
+         assert_eq!(root.attribute("viewBox"), Some("1 2 30 40"));
+diff -r a/src/svg/parity/sequence/block_text.rs b/src/svg/parity/sequence/block_text.rs
+--- a/src/svg/parity/sequence/block_text.rs
++++ b/src/svg/parity/sequence/block_text.rs
+@@ -309,7 +309,7 @@
+                     .unwrap();
+                 }
+                 let svg = format!("<svg>{out}</svg>");
+-                let document = roxmltree::Document::parse(&svg).unwrap();
++                let document = stencil_xml::Document::parse(&svg).unwrap();
+                 let rows: Vec<_> = document
+                     .descendants()
+                     .filter(|n| n.has_tag_name("text"))
+diff -r a/src/svg/parity/sequence/messages.rs b/src/svg/parity/sequence/messages.rs
+--- a/src/svg/parity/sequence/messages.rs
++++ b/src/svg/parity/sequence/messages.rs
+@@ -713,7 +713,7 @@
+             )
+             .unwrap();
+             let svg = format!("<svg>{out}</svg>");
+-            let document = roxmltree::Document::parse(&svg).unwrap();
++            let document = stencil_xml::Document::parse(&svg).unwrap();
+             let ys: Vec<_> = document
+                 .descendants()
+                 .filter(|n| n.has_tag_name("text"))
+diff -r a/src/svg/parity/sequence/notes.rs b/src/svg/parity/sequence/notes.rs
+--- a/src/svg/parity/sequence/notes.rs
++++ b/src/svg/parity/sequence/notes.rs
+@@ -208,7 +208,7 @@
+             )
+             .unwrap();
+             let svg = format!("<svg>{out}</svg>");
+-            let document = roxmltree::Document::parse(&svg).unwrap();
++            let document = stencil_xml::Document::parse(&svg).unwrap();
+             let ys: Vec<_> = document
+                 .descendants()
+                 .filter(|n| n.has_tag_name("text"))
+diff -r a/src/svg/parity/state/render.rs b/src/svg/parity/state/render.rs
+--- a/src/svg/parity/state/render.rs
++++ b/src/svg/parity/state/render.rs
+@@ -1084,10 +1084,10 @@
+             })
+         };
+         let baseline = render(serde_json::json!(false));
+-        let baseline_doc = roxmltree::Document::parse(&baseline).unwrap();
++        let baseline_doc = stencil_xml::Document::parse(&baseline).unwrap();
+         for hops in [serde_json::json!(true), serde_json::json!("gap")] {
+             let svg = render(hops);
+-            let doc = roxmltree::Document::parse(&svg).unwrap();
++            let doc = stencil_xml::Document::parse(&svg).unwrap();
+             for expected in baseline_doc
+                 .descendants()
+                 .filter(|node| node.attribute("data-edge") == Some("true"))
+@@ -1131,7 +1131,7 @@
+                     "{style}: length={length}"
+                 );
+             }
+-            let label = |document: &roxmltree::Document<'_>| {
++            let label = |document: &stencil_xml::Document<'_>| {
+                 let group = document
+                     .descendants()
+                     .find(|node| node.attribute("class") == Some("edgeLabels"))
+diff -r a/src/svg/parity/usecase/shapes.rs b/src/svg/parity/usecase/shapes.rs
+--- a/src/svg/parity/usecase/shapes.rs
++++ b/src/svg/parity/usecase/shapes.rs
+@@ -402,30 +402,40 @@
+     // The fragment is our own complete label group, so byte ranges can be applied
+     // without reparsing the entire diagram or depending on literal label content.
+     let fragment = &out[start..];
+-    let document = roxmltree::Document::parse(fragment).map_err(|error| Error::InvalidModel {
++    let document = stencil_xml::Document::parse(fragment).map_err(|error| Error::InvalidModel {
+         message: format!("invalid prepared Usecase stereotype label: {error}"),
+     })?;
+-    if let Some(span) = document
++    // stencil patch: find both edits before changing `out`; stencil-xml's
++    // iterators are opaque, so a temporary one would keep `out` borrowed.
++    let label = document
+         .descendants()
+-        .find(|node| node.has_tag_name("span") && node.attribute("class") == Some("nodeLabel"))
+-    {
++        .find(|node| node.has_tag_name("span") && node.attribute("class") == Some("nodeLabel"));
++    let label_text = label.map(|span| {
+         let container = span
+             .children()
+             .find(|node| node.has_tag_name("p"))
+             .unwrap_or(span);
+-        if let Some(text) = container.first_child().filter(|node| node.is_text()) {
+-            let range = text.range();
+-            out.insert_str(start + range.end, "</span>");
+-            out.insert_str(start + range.start, "<span class=\"usecase-stereotype\">");
+-        }
+-    } else if let Some(span) = document
+-        .descendants()
+-        .find(|node| node.has_tag_name("tspan") && node.children().any(|child| child.is_text()))
+-        && let Some(attribute) = span
+-            .attributes()
+-            .find(|attribute| attribute.name() == "class")
+-    {
+-        let insertion = attribute.range_value().end;
++        container
++            .first_child()
++            .filter(|node| node.is_text())
++            .map(|text| text.range())
++    });
++    let class_end = if label.is_some() {
++        None
++    } else {
++        document
++            .descendants()
++            .find(|node| node.has_tag_name("tspan") && node.children().any(|child| child.is_text()))
++            .and_then(|span| {
++                span.attributes()
++                    .find(|attribute| attribute.name() == "class")
++            })
++            .map(|attribute| attribute.range_value().end)
++    };
++    if let Some(Some(range)) = label_text {
++        out.insert_str(start + range.end, "</span>");
++        out.insert_str(start + range.start, "<span class=\"usecase-stereotype\">");
++    } else if let Some(insertion) = class_end {
+         out.insert_str(start + insertion, " usecase-stereotype");
+     }
+     Ok(())
+diff -r a/src/svg/parity/util.rs b/src/svg/parity/util.rs
+--- a/src/svg/parity/util.rs
++++ b/src/svg/parity/util.rs
+@@ -778,7 +778,7 @@
+ 
+         let xml = format!("<text>{expected}</text>");
+         let document =
+-            roxmltree::Document::parse(&xml).expect("escaped XML text must remain parseable");
++            stencil_xml::Document::parse(&xml).expect("escaped XML text must remain parseable");
+         assert_eq!(document.root_element().text(), Some("A]]>B]]>C"));
+     }
+ 
+diff -r a/src/svg/pipeline/builtin/attr_sanitize.rs b/src/svg/pipeline/builtin/attr_sanitize.rs
+--- a/src/svg/pipeline/builtin/attr_sanitize.rs
++++ b/src/svg/pipeline/builtin/attr_sanitize.rs
+@@ -3,6 +3,8 @@
+ use merman_core::svg_security::{MermaidSvgUriRepresentation, admit_mermaid_svg_uri_attribute};
+ use std::borrow::Cow;
+ use std::convert::Infallible;
++// stencil patch: `data:` URLs through stencil-encoding instead of data-url.
++use stencil_encoding::{data_url::DataUrl, percent};
+ 
+ use super::css_sanitize::sanitize_css_value_with_checkpoints;
+ use super::presentation_fallback::is_mermaid_missing_amount_hsl;
+@@ -408,20 +410,14 @@
+ 
+ pub(in crate::svg::pipeline) fn is_safe_data_image_url(value: &str) -> bool {
+     let decoded = merman_core::entities::decode_html_entities_to_unicode(value);
+-    let Ok(url) = data_url::DataUrl::process(decoded.as_ref()) else {
++    let Some(url) = DataUrl::parse(decoded.as_ref()) else {
+         return false;
+     };
+-    let mime = url.mime_type();
+-    let approved_mime = mime.matches("image", "png")
+-        || mime.matches("image", "jpeg")
+-        || mime.matches("image", "jpg")
+-        || mime.matches("image", "gif")
+-        || mime.matches("image", "webp");
+-    approved_mime
+-        && has_valid_percent_encoding(decoded.as_ref())
+-        && url
+-            .decode(|_| Ok::<(), std::convert::Infallible>(()))
+-            .is_ok()
++    let mime = url.media_type();
++    let approved_mime = ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/webp"]
++        .iter()
++        .any(|approved| mime.eq_ignore_ascii_case(approved));
++    approved_mime && has_valid_percent_encoding(decoded.as_ref()) && url.decode().is_ok()
+ }
+ 
+ fn has_valid_percent_encoding(data_url: &str) -> bool {
+@@ -431,16 +427,7 @@
+     let encoded_body = encoded_body
+         .split_once('#')
+         .map_or(encoded_body, |(body, _)| body);
+-    let mut bytes = encoded_body.bytes();
+-    while let Some(byte) = bytes.next() {
+-        if byte == b'%'
+-            && (!bytes.next().is_some_and(|byte| byte.is_ascii_hexdigit())
+-                || !bytes.next().is_some_and(|byte| byte.is_ascii_hexdigit()))
+-        {
+-            return false;
+-        }
+-    }
+-    true
++    percent::decode_strict(encoded_body.as_bytes()).is_some()
+ }
+ 
+ fn normalize_px_attribute(name: &str, value: &str) -> Option<String> {
+@@ -1201,7 +1188,7 @@
+         let svg = r#"<svg><text style="font-family:&quot;a;b&quot;,sans-serif;--data:url(data:image/png;base64,AAAA);stroke:#333"/></svg>"#;
+ 
+         let out = sanitize_element_attributes(svg);
+-        roxmltree::Document::parse(&out).expect("sanitized style must remain valid XML");
++        stencil_xml::Document::parse(&out).expect("sanitized style must remain valid XML");
+ 
+         assert!(
+             out.contains("font-family:&quot;a;b&quot;,sans-serif"),
+diff -r a/src/svg/pipeline/builtin/id_rebase.rs b/src/svg/pipeline/builtin/id_rebase.rs
+--- a/src/svg/pipeline/builtin/id_rebase.rs
++++ b/src/svg/pipeline/builtin/id_rebase.rs
+@@ -1200,7 +1200,7 @@
+         ] {
+             assert!(output.contains(expected), "missing {expected:?}: {output}");
+         }
+-        roxmltree::Document::parse(&output).expect("rebased SVG XML");
++        stencil_xml::Document::parse(&output).expect("rebased SVG XML");
+     }
+ 
+     #[test]
+@@ -1235,7 +1235,7 @@
+     fn preserves_referenced_whitespace_in_attributes_and_style_text() {
+         let svg = r##"<svg id="root" data-note="&#13;&#10;&#9;"><style>#root{fill:red}&#13;&#10;&#9;</style></svg>"##;
+         let output = rebase(svg);
+-        let document = roxmltree::Document::parse(&output).expect("rebased SVG XML");
++        let document = stencil_xml::Document::parse(&output).expect("rebased SVG XML");
+ 
+         assert_eq!(
+             document.root_element().attribute("data-note"),
+@@ -1244,7 +1244,8 @@
+         assert_eq!(
+             document
+                 .root_element()
+-                .first_element_child()
++                .children()
++                .find(stencil_xml::Node::is_element)
+                 .unwrap()
+                 .text(),
+             Some("#fragment-light-root{fill:red}\r\n\t")
+@@ -1512,7 +1513,7 @@
+             assert!(output.contains(expected), "missing {expected:?}: {output}");
+         }
+         assert!(!output.contains("#fragment-light-fff}"), "{output}");
+-        roxmltree::Document::parse(&output).expect("rebased SVG XML");
++        stencil_xml::Document::parse(&output).expect("rebased SVG XML");
+     }
+ 
+     #[test]
+diff -r a/src/svg/pipeline/builtin/id_suffix.rs b/src/svg/pipeline/builtin/id_suffix.rs
+--- a/src/svg/pipeline/builtin/id_suffix.rs
++++ b/src/svg/pipeline/builtin/id_suffix.rs
+@@ -346,7 +346,7 @@
+     fn expands_actual_ids_and_keeps_selector_context_and_declarations() {
+         let svg = r#"<svg><style>defs [id$='-arrowhead'] path,[id$='-missing'],.fallback{fill:transparent!important;stroke:red}</style><g id='b-arrowhead'/><g id='a-arrowhead'/></svg>"#;
+         let out = lower(svg);
+-        let doc = roxmltree::Document::parse(&out).unwrap();
++        let doc = stencil_xml::Document::parse(&out).unwrap();
+         let css = doc
+             .descendants()
+             .find(|n| n.has_tag_name("style"))
+@@ -381,7 +381,7 @@
+     fn handles_cdata_entities_and_escaped_id_values() {
+         let svg = r#"<svg><style><![CDATA[[id$='-end']{fill:red}]]></style><path id='a&quot;&amp;-end'/></svg>"#;
+         let out = lower(svg);
+-        let doc = roxmltree::Document::parse(&out).unwrap();
++        let doc = stencil_xml::Document::parse(&out).unwrap();
+         let css = doc
+             .descendants()
+             .find(|n| n.has_tag_name("style"))
+@@ -410,7 +410,7 @@
+             .with_postprocessor(ScopedCssPostprocessor::new(css))
+             .process_to_string(svg, &session)
+             .unwrap();
+-        let doc = roxmltree::Document::parse(&safe).unwrap();
++        let doc = stencil_xml::Document::parse(&safe).unwrap();
+         let css = doc
+             .descendants()
+             .find(|n| n.has_tag_name("style"))
+@@ -474,7 +474,7 @@
+             .with_rebased_ids("embed")
+             .process_to_string(svg, &session)
+             .unwrap();
+-        let doc = roxmltree::Document::parse(&out).unwrap();
++        let doc = stencil_xml::Document::parse(&out).unwrap();
+         let id = doc
+             .descendants()
+             .find(|n| n.has_tag_name("path"))
+diff -r a/src/svg/pipeline/embedding.rs b/src/svg/pipeline/embedding.rs
+--- a/src/svg/pipeline/embedding.rs
++++ b/src/svg/pipeline/embedding.rs
+@@ -16,12 +16,13 @@
+         return Ok(svg);
+     }
+     execution.checkpoint()?;
+-    let document = roxmltree::Document::parse(&svg)
++    let document = stencil_xml::Document::parse(&svg)
+         .map_err(|error| Error::svg_postprocess("normalize-embedding-ids", error.to_string()))?;
+     let mut removed = Vec::new();
+     for (index, node) in document.descendants().enumerate() {
+         checkpoint_loop(index, &mut || execution.checkpoint())?;
+-        if !node.has_tag_name(("http://www.w3.org/2000/svg", "path"))
++        // stencil patch: stencil-xml matches namespaces through `tag_name()`.
++        if !is_svg_element(node, "path")
+             || !node.attribute("class").is_some_and(|classes| {
+                 classes
+                     .split_ascii_whitespace()
+@@ -33,7 +34,7 @@
+         let Some(parent) = node.parent_element() else {
+             continue;
+         };
+-        if !parent.has_tag_name(("http://www.w3.org/2000/svg", "g")) {
++        if !is_svg_element(parent, "g") {
+             continue;
+         }
+         let classes = parent.attribute("class").unwrap_or_default();
+@@ -72,6 +73,10 @@
+     Ok(Cow::Owned(output))
+ }
+ 
++fn is_svg_element(node: stencil_xml::Node<'_, '_>, name: &str) -> bool {
++    node.has_tag_name(name) && node.tag_name().namespace() == Some(stencil_xml::SVG_NS)
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -99,7 +104,7 @@
+             let output = pipeline
+                 .process_with_metadata(MINDMAP, &metadata, &session)
+                 .unwrap();
+-            let document = roxmltree::Document::parse(&output).unwrap();
++            let document = stencil_xml::Document::parse(&output).unwrap();
+             let target = document
+                 .descendants()
+                 .filter(|node| node.attribute("id") == Some("embed-node"))
+diff -r a/src/svg/pipeline/mod.rs b/src/svg/pipeline/mod.rs
+--- a/src/svg/pipeline/mod.rs
++++ b/src/svg/pipeline/mod.rs
+@@ -804,7 +804,7 @@
+                 .process_to_string(svg, &session)
+                 .unwrap();
+             assert_eq!(out, "<svg><text>ABCD</text></svg>", "{preset:?}");
+-            roxmltree::Document::parse(&out).expect("pipeline output must remain XML 1.0");
++            stencil_xml::Document::parse(&out).expect("pipeline output must remain XML 1.0");
+         }
+     }
+ 
+@@ -961,7 +961,7 @@
+                 assert!(out.contains("media-exact"), "{out}");
+                 assert!(!out.contains("media-over"), "{out}");
+ 
+-                let document = roxmltree::Document::parse(&out).expect("valid sanitized SVG");
++                let document = stencil_xml::Document::parse(&out).expect("valid sanitized SVG");
+                 let inline_exact = document
+                     .descendants()
+                     .find(|node| node.attribute("id") == Some("inline-exact"))
+diff -r a/src/svg/pipeline/preset.rs b/src/svg/pipeline/preset.rs
+--- a/src/svg/pipeline/preset.rs
++++ b/src/svg/pipeline/preset.rs
+@@ -229,7 +229,7 @@
+             .into_string();
+ 
+         assert!(!out.contains("NaN"), "{out}");
+-        let document = roxmltree::Document::parse(&out).expect("valid generic resvg-safe SVG");
++        let document = stencil_xml::Document::parse(&out).expect("valid generic resvg-safe SVG");
+         let point = document
+             .descendants()
+             .find(|node| node.has_tag_name("circle"))
+diff -r a/src/svg/pipeline/static_validation.rs b/src/svg/pipeline/static_validation.rs
+--- a/src/svg/pipeline/static_validation.rs
++++ b/src/svg/pipeline/static_validation.rs
+@@ -80,7 +80,7 @@
+     let limits = execution.resource_policy();
+     let mut checkpoint = || execution.checkpoint();
+     checkpoint()?;
+-    let document = roxmltree::Document::parse(svg).map_err(|error| {
++    let document = stencil_xml::Document::parse(svg).map_err(|error| {
+         static_validation_error(format!("rendered SVG is not valid XML: {error}"))
+     })?;
+     checkpoint()?;
+@@ -96,7 +96,7 @@
+     let mut ids = BTreeSet::new();
+     for (iteration, node) in document
+         .descendants()
+-        .filter(roxmltree::Node::is_element)
++        .filter(stencil_xml::Node::is_element)
+         .enumerate()
+     {
+         checkpoint_loop(iteration, &mut checkpoint)?;
+@@ -115,7 +115,7 @@
+     let mut attribute_iteration = 0usize;
+     for (node_iteration, node) in document
+         .descendants()
+-        .filter(roxmltree::Node::is_element)
++        .filter(stencil_xml::Node::is_element)
+         .enumerate()
+     {
+         checkpoint_loop(node_iteration, &mut checkpoint)?;
+@@ -275,7 +275,7 @@
+ }
+ 
+ fn validate_browser_reference_expansion(
+-    document: &roxmltree::Document<'_>,
++    document: &stencil_xml::Document<'_>,
+     execution: SvgPostprocessExecution<'_>,
+ ) -> Result<()> {
+     let mut checkpoint = || execution.checkpoint();
+@@ -283,7 +283,7 @@
+     let mut elements = Vec::new();
+     for (iteration, node) in document
+         .descendants()
+-        .filter(roxmltree::Node::is_element)
++        .filter(stencil_xml::Node::is_element)
+         .enumerate()
+     {
+         checkpoint_loop(iteration, &mut checkpoint)?;
+@@ -341,7 +341,7 @@
+ }
+ 
+ fn unnamespaced_attribute<'a, 'input>(
+-    node: roxmltree::Node<'a, 'input>,
++    node: stencil_xml::Node<'a, 'input>,
+     name: &str,
+ ) -> Option<&'a str> {
+     node.attributes()
+@@ -350,7 +350,7 @@
+ }
+ 
+ fn is_inside_svg_foreign_object(
+-    node: roxmltree::Node<'_, '_>,
++    node: stencil_xml::Node<'_, '_>,
+     execution: SvgPostprocessExecution<'_>,
+ ) -> Result<bool> {
+     let mut checkpoint = || execution.checkpoint();
+diff -r a/src/text/deterministic.rs b/src/text/deterministic.rs
+--- a/src/text/deterministic.rs
++++ b/src/text/deterministic.rs
+@@ -22,12 +22,20 @@
+ struct LineWidthAccumulator {
+     heuristic_em: f64,
+     char_count: usize,
++    // stencil patch: em beyond the uniform advance of the characters with
++    // their own advance (`DeterministicTextMeasurer::measure_wrapped_with_advances`).
++    extra_em: f64,
+ }
+ 
++/// stencil patch: em a character advances beyond `char_width_factor`, for the
++/// characters that have their own advance.
++type Advances<'a> = &'a dyn Fn(char) -> Option<f64>;
++
+ #[derive(Clone, Copy)]
+ enum LineWidthSource<'a> {
+     Heuristic,
+-    UniformAdvanceEm(f64),
++    // stencil patch: optional per-character extra advances.
++    UniformAdvanceEm(f64, Option<Advances<'a>>),
+     Callback(&'a TextWidthPxFn),
+ }
+ 
+@@ -68,12 +76,15 @@
+     fn append_builtin(self, width: &mut LineWidthAccumulator, text: &str) {
+         match self.source {
+             LineWidthSource::Heuristic => append_text_width_em(&mut width.heuristic_em, text),
+-            LineWidthSource::UniformAdvanceEm(_) => {
+-                width.char_count = width.char_count.saturating_add(
+-                    text.chars()
+-                        .filter(|ch| !self.html_text || *ch != '\u{00ad}')
+-                        .count(),
+-                );
++            LineWidthSource::UniformAdvanceEm(_, advances) => {
++                let chars = text
++                    .chars()
++                    .filter(|ch| !self.html_text || *ch != '\u{00ad}');
++                width.char_count = width.char_count.saturating_add(chars.clone().count());
++                // stencil patch: plus the extra advances of the counted characters.
++                if let Some(advances) = advances {
++                    width.extra_em += chars.filter_map(advances).sum::<f64>();
++                }
+             }
+             LineWidthSource::Callback(_) => unreachable!("callback widths use complete strings"),
+         }
+@@ -82,8 +93,9 @@
+     fn finish_builtin(self, width: LineWidthAccumulator) -> f64 {
+         match self.source {
+             LineWidthSource::Heuristic => width.heuristic_em * self.font_size,
+-            LineWidthSource::UniformAdvanceEm(advance_em) => {
++            LineWidthSource::UniformAdvanceEm(advance_em, _) => {
+                 width.char_count as f64 * self.font_size * advance_em
++                    + width.extra_em * self.font_size
+             }
+             LineWidthSource::Callback(_) => unreachable!("callback widths use complete strings"),
+         }
+@@ -117,8 +129,12 @@
+     fn begin_html_line_width(&self) -> Option<crate::environment::BuiltinHtmlLineWidth> {
+         let factor = match self.source {
+             LineWidthSource::Heuristic => 0.0,
+-            LineWidthSource::UniformAdvanceEm(factor) => factor,
+-            LineWidthSource::Callback(_) => return None,
++            LineWidthSource::UniformAdvanceEm(factor, None) => factor,
++            // stencil patch: the streaming HTML width counts uniform advances only; per-character
++            // advances measure complete candidates through `width_px` instead.
++            LineWidthSource::UniformAdvanceEm(_, Some(_)) | LineWidthSource::Callback(_) => {
++                return None;
++            }
+         };
+         Some(crate::environment::BuiltinHtmlLineWidth::deterministic(
+             self.style, factor,
+@@ -470,7 +486,8 @@
+         let source = if self.char_width_factor == 0.0 {
+             LineWidthSource::Heuristic
+         } else {
+-            LineWidthSource::UniformAdvanceEm(self.char_width_factor)
++            // stencil patch: no per-character advances.
++            LineWidthSource::UniformAdvanceEm(self.char_width_factor, None)
+         };
+         let model = LineWidthModel {
+             font_size: style.font_size.max(1.0),
+@@ -512,7 +529,7 @@
+         max_width: Option<f64>,
+         wrap_mode: WrapMode,
+     ) -> TextMetrics {
+-        self.measure_wrapped_impl(text, style, max_width, wrap_mode)
++        self.measure_wrapped_impl(text, style, max_width, wrap_mode, None)
+             .0
+     }
+ 
+@@ -523,7 +540,7 @@
+         max_width: Option<f64>,
+         wrap_mode: WrapMode,
+     ) -> (TextMetrics, Option<f64>) {
+-        self.measure_wrapped_impl(text, style, max_width, wrap_mode)
++        self.measure_wrapped_impl(text, style, max_width, wrap_mode, None)
+     }
+ 
+     fn measure_mermaid_calculate_text_dimensions(
+@@ -631,17 +648,34 @@
+ }
+ 
+ impl DeterministicTextMeasurer {
++    /// stencil patch: [`TextMeasurer::measure_wrapped_with_raw_width`] of a
++    /// fixed-width measurer (`char_width_factor` set) where the characters
++    /// `advances` answers for advance that many em more than
++    /// `char_width_factor` (glyphs a fixed-width face lacks, drawn by a
++    /// fallback face). Their widths stay additive, so wrapping is unchanged.
++    pub fn measure_wrapped_with_advances(
++        &self,
++        text: &str,
++        style: &TextStyle,
++        max_width: Option<f64>,
++        wrap_mode: WrapMode,
++        advances: &dyn Fn(char) -> Option<f64>,
++    ) -> (TextMetrics, Option<f64>) {
++        self.measure_wrapped_impl(text, style, max_width, wrap_mode, Some(advances))
++    }
++
+     fn measure_wrapped_impl(
+         &self,
+         text: &str,
+         style: &TextStyle,
+         max_width: Option<f64>,
+         wrap_mode: WrapMode,
++        advances: Option<Advances<'_>>,
+     ) -> (TextMetrics, Option<f64>) {
+         let width_source = if self.char_width_factor == 0.0 {
+             LineWidthSource::Heuristic
+         } else {
+-            LineWidthSource::UniformAdvanceEm(self.char_width_factor)
++            LineWidthSource::UniformAdvanceEm(self.char_width_factor, advances)
+         };
+         Self::measure_wrapped_impl_with_width(
+             text,
+diff -r a/src/text/markdown_label.rs b/src/text/markdown_label.rs
+--- a/src/text/markdown_label.rs
++++ b/src/text/markdown_label.rs
+@@ -586,7 +586,7 @@
+ /// malformed fragment remains on the structured HTML path.
+ pub(crate) fn mermaid_xhtml_label_plain_text(fragment: &str) -> Option<String> {
+     let wrapped = format!("<merman-fragment>{fragment}</merman-fragment>");
+-    let document = roxmltree::Document::parse(&wrapped).ok()?;
++    let document = stencil_xml::Document::parse(&wrapped).ok()?;
+     let root = document.root_element();
+ 
+     let mut children = root.children();
+@@ -609,7 +609,7 @@
+ 
+ pub(crate) fn mermaid_xhtml_label_text_content(fragment: &str) -> Option<String> {
+     let wrapped = format!("<merman-fragment>{fragment}</merman-fragment>");
+-    let document = roxmltree::Document::parse(&wrapped).ok()?;
++    let document = stencil_xml::Document::parse(&wrapped).ok()?;
+     Some(
+         document
+             .root_element()
+@@ -990,7 +990,7 @@
+         );
+         // These balanced HTML tags are also XML-compatible: parsing them demonstrates the
+         // elements produced by insertion without adding another Markdown interpreter.
+-        let html_document = roxmltree::Document::parse(&html).unwrap();
++        let html_document = stencil_xml::Document::parse(&html).unwrap();
+         let html_spans: Vec<_> = html_document
+             .descendants()
+             .filter(|node| node.has_tag_name("span"))
+@@ -1007,7 +1007,7 @@
+         );
+ 
+         let fragment = mermaid_markdown_to_xhtml_label_fragment(&input, true);
+-        let document = roxmltree::Document::parse(&fragment).unwrap();
++        let document = stencil_xml::Document::parse(&fragment).unwrap();
+         let spans: Vec<_> = document
+             .descendants()
+             .filter(|node| node.has_tag_name("span"))
+diff -r a/src/xml.rs b/src/xml.rs
+--- a/src/xml.rs
++++ b/src/xml.rs
+@@ -395,7 +395,7 @@
+ 
+         let rooted = format!("<root>{normalized}</root>");
+         let document =
+-            roxmltree::Document::parse(&rooted).expect("normalized XHTML must remain valid XML");
++            stencil_xml::Document::parse(&rooted).expect("normalized XHTML must remain valid XML");
+         let image = document
+             .descendants()
+             .find(|node| node.has_tag_name("img"))
+@@ -412,7 +412,7 @@
+ 
+         let rooted = format!("<root>{normalized}</root>");
+         let document =
+-            roxmltree::Document::parse(&rooted).expect("normalized XHTML must remain valid XML");
++            stencil_xml::Document::parse(&rooted).expect("normalized XHTML must remain valid XML");
+         let input = document
+             .descendants()
+             .find(|node| node.has_tag_name("input"))

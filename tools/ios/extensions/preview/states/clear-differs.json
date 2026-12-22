@@ -1,0 +1,21 @@
+{
+	"state": "waiting",
+	"working": 1,
+	"waiting": 1,
+	"age_s": 12,
+	"clear": {
+		"state": "working",
+		"working": 9,
+		"waiting": 0
+	},
+	"text": {
+		"host": "studio",
+		"label": "omp · api",
+		"message": "Allow edit to src/main.rs?",
+		"ask": {
+			"id": "preview-ask",
+			"scopes": false,
+			"expires_in_s": 600
+		}
+	}
+}

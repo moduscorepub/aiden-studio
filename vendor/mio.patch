@@ -1,0 +1,366 @@
+Stencil's patch on mio 1.2.4 (crates.io), vendored as vendor/mio.
+
+On Windows, `SelectorInner::select2` starts each queued socket's
+`IOCTL_AFD_POLL` before waiting. When the kernel had no resources for one
+(`STATUS_INSUFFICIENT_RESOURCES`, `ERROR_NO_SYSTEM_RESOURCES` 1450, under
+nonpaged pool pressure), the error failed the whole poll (leaving
+`is_polling` set), and Tokio's I/O driver panics on any poll error ("unexpected
+error when polling the I/O driver"), crashing Tern and `tern-remote`. Such a
+socket now keeps its error, so it stays queued, the other sockets are still
+updated, and the wait ends within 50 ms to start its poll again. Other errors
+fail the poll as before.
+
+The Windows `Waker` posted a completion packet on every wake, and Tokio wakes
+its I/O driver on every task scheduled from another thread and every earlier
+timer, mostly while the driver runs rather than waits. Each packet takes
+nonpaged pool, and under pool pressure `PostQueuedCompletionStatus` failed with
+`ERROR_NO_SYSTEM_RESOURCES`, on which Tokio panics ("failed to wake I/O
+driver"). A wake is now left pending for the next poll, which delivers it
+without waiting; a packet is posted only while a thread may be waiting on the
+port, and one short of resources is posted again until it goes through or that
+wait ends.
+
+A named pipe server instance starts a read as it registers, before any client
+connected. Windows normally fails it at once with `ERROR_PIPE_LISTENING` (536),
+which `schedule_read` ignores, but some machines pend it and complete it with
+that error later. `read_done` kept it as the read's outcome, so the instance's
+client, once connected, was answered with error 536 and dropped: Tern's session
+daemon then refused every window, tray and command line for the rest of its
+run. A read completing with 536 is now no error: before the connect finished
+nothing is read until it does (its completion starts the first read), after it
+the read starts again at once.
+
+Reapply on a fresh copy of a newer mio:
+`patch -p1 -d vendor/mio < vendor/mio.patch`.
+
+--- a/src/sys/windows/selector.rs
++++ b/src/sys/windows/selector.rs
+@@ -2,6 +2,7 @@
+ use super::io_status_block::IoStatusBlock;
+ use super::Event;
+ use crate::sys::Events;
++use crate::Token;
+ 
+ cfg_net! {
+     use crate::sys::event::{
+@@ -17,14 +18,14 @@
+ use std::marker::PhantomPinned;
+ use std::os::windows::io::RawSocket;
+ use std::pin::Pin;
+-#[cfg(debug_assertions)]
+-use std::sync::atomic::AtomicUsize;
+-use std::sync::atomic::{AtomicBool, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
+ use windows_sys::Win32::Foundation::{
+-    ERROR_INVALID_HANDLE, ERROR_IO_PENDING, HANDLE, STATUS_CANCELLED, WAIT_TIMEOUT,
++    ERROR_INVALID_HANDLE, ERROR_IO_PENDING, ERROR_NONPAGED_SYSTEM_RESOURCES,
++    ERROR_NOT_ENOUGH_MEMORY, ERROR_NOT_ENOUGH_QUOTA, ERROR_NO_SYSTEM_RESOURCES,
++    ERROR_OUTOFMEMORY, ERROR_PAGED_SYSTEM_RESOURCES, HANDLE, STATUS_CANCELLED, WAIT_TIMEOUT,
+ };
+ use windows_sys::Win32::System::IO::OVERLAPPED;
+ 
+@@ -371,7 +372,6 @@
+ 
+ cfg_io_source! {
+     use super::InternalState;
+-    use crate::Token;
+ 
+     impl Selector {
+         pub(super) fn register(
+@@ -399,12 +399,52 @@
+     }
+ }
+ 
++/// stencil patch: how soon a poll retries sockets whose poll could not
++/// start for want of system resources ([`is_shortage`]), and the longest a
++/// waker waits between tries to post its wake ([`super::Waker::wake`]).
++pub(super) const SHORTAGE_RETRY: Duration = Duration::from_millis(50);
++
++/// stencil patch: whether `e` says the system was short of memory, pool or
++/// quota (`STATUS_INSUFFICIENT_RESOURCES` from `IOCTL_AFD_POLL` is
++/// `ERROR_NO_SYSTEM_RESOURCES`): transient, unlike the socket being wrong.
++pub(super) fn is_shortage(e: &io::Error) -> bool {
++    matches!(
++        e.raw_os_error().map(|code| code as u32),
++        Some(
++            ERROR_NO_SYSTEM_RESOURCES
++                | ERROR_NONPAGED_SYSTEM_RESOURCES
++                | ERROR_PAGED_SYSTEM_RESOURCES
++                | ERROR_NOT_ENOUGH_MEMORY
++                | ERROR_OUTOFMEMORY
++                | ERROR_NOT_ENOUGH_QUOTA
++        )
++    )
++}
++
++/// stencil patch: what a poll and its waker share. A wake while no thread
++/// waits on the port is left here for the next poll to deliver, instead of
++/// a completion packet ([`super::Waker::wake`]): Tokio wakes its I/O driver
++/// on every task scheduled from another thread and every earlier timer,
++/// mostly while the driver runs rather than waits, and each packet takes
++/// nonpaged pool. Under pool pressure `PostQueuedCompletionStatus` failed
++/// with `ERROR_NO_SYSTEM_RESOURCES`, and Tokio panicked on it ("failed to
++/// wake I/O driver"), crashing Tern and `tern-remote`.
++#[derive(Debug, Default)]
++pub(super) struct Wakeup {
++    /// A thread is in [`SelectorInner::select2`]: it may wait on the port.
++    pub(super) is_polling: AtomicBool,
++    /// A wake the next poll delivers without waiting.
++    pub(super) pending: AtomicBool,
++    /// The waker's token.
++    pub(super) token: AtomicUsize,
++}
++
+ #[derive(Debug)]
+ pub struct SelectorInner {
+     pub(super) cp: Arc<CompletionPort>,
+     update_queue: Mutex<VecDeque<Pin<Arc<Mutex<SockState>>>>>,
+     afd_group: AfdGroup,
+-    is_polling: AtomicBool,
++    wakeup: Arc<Wakeup>,
+ }
+ 
+ // We have ensured thread safety by introducing lock manually.
+@@ -420,11 +460,17 @@
+                 cp,
+                 update_queue: Mutex::new(VecDeque::new()),
+                 afd_group: AfdGroup::new(cp_afd),
+-                is_polling: AtomicBool::new(false),
++                wakeup: Arc::default(),
+             }
+         })
+     }
+ 
++    /// stencil patch: the state the waker of `token` shares with polls.
++    pub(super) fn wakeup(&self, token: Token) -> Arc<Wakeup> {
++        self.wakeup.token.store(token.0, Ordering::Relaxed);
++        Arc::clone(&self.wakeup)
++    }
++
+     /// # Safety
+     ///
+     /// May only be calling via `Selector::select`.
+@@ -451,27 +497,60 @@
+         events: &mut Vec<Event>,
+         timeout: Option<Duration>,
+     ) -> io::Result<usize> {
+-        assert!(!self.is_polling.swap(true, Ordering::AcqRel));
++        // stencil patch: sequentially consistent with the waker, which
++        // posts a packet only when it sees a poll here, after leaving its
++        // wake pending: either this poll sees the wake or the waker sees it.
++        assert!(!self.wakeup.is_polling.swap(true, Ordering::SeqCst));
+ 
+-        unsafe { self.update_sockets_events() }?;
++        // stencil patch: sockets whose poll the kernel had no resources to
++        // start stay queued, and the wait ends within `SHORTAGE_RETRY` to
++        // start them again. Upstream returned the error, which failed this
++        // poll for every socket (and left `is_polling` set), and Tokio
++        // panicked on it ("unexpected error when polling the I/O driver").
++        let timeout = match unsafe { self.update_sockets_events() } {
++            Err(e) if is_shortage(&e) => {
++                Some(timeout.map_or(SHORTAGE_RETRY, |t| t.min(SHORTAGE_RETRY)))
++            }
++            result => result.map(|()| timeout)?,
++        };
+ 
++        // stencil patch: a wake left pending while no thread waited is
++        // delivered now, and the port is only drained, not waited on.
++        let woken = self.wakeup.pending.swap(false, Ordering::SeqCst);
++        let timeout = if woken { Some(Duration::ZERO) } else { timeout };
++
+         let result = self.cp.get_many(statuses, timeout);
+ 
+-        self.is_polling.store(false, Ordering::Relaxed);
++        self.wakeup.is_polling.store(false, Ordering::Relaxed);
+ 
++        let woken = if woken {
++            let mut event = Event::new(Token(self.wakeup.token.load(Ordering::Relaxed)));
++            event.set_readable();
++            events.push(event);
++            1
++        } else {
++            0
++        };
+         match result {
+-            Ok(iocp_events) => Ok(unsafe { self.feed_events(events, iocp_events) }),
+-            Err(ref e) if e.raw_os_error() == Some(WAIT_TIMEOUT as i32) => Ok(0),
++            Ok(iocp_events) => Ok(woken + unsafe { self.feed_events(events, iocp_events) }),
++            Err(ref e) if e.raw_os_error() == Some(WAIT_TIMEOUT as i32) => Ok(woken),
+             Err(e) => Err(e),
+         }
+     }
+ 
+     unsafe fn update_sockets_events(&self) -> io::Result<()> {
+         let mut update_queue = self.update_queue.lock().unwrap();
++        // stencil patch: a socket short of resources keeps its error (so it
++        // stays queued) and the rest are still updated; the shortage is
++        // returned once all were tried.
++        let mut shortage = None;
+         for sock in update_queue.iter_mut() {
+             let mut sock_internal = sock.lock().unwrap();
+             if !sock_internal.is_pending_deletion() {
+-                sock_internal.update(sock)?;
++                match sock_internal.update(sock) {
++                    Err(e) if is_shortage(&e) => shortage = Some(e),
++                    result => result?,
++                }
+             }
+         }
+ 
+@@ -479,7 +558,7 @@
+         update_queue.retain(|sock| sock.lock().unwrap().has_error());
+ 
+         self.afd_group.release_unused_afd();
+-        Ok(())
++        shortage.map_or(Ok(()), Err)
+     }
+ 
+     // It returns processed count of iocp_events rather than the events itself.
+@@ -603,7 +682,7 @@
+         /// GetQueuedCompletionStatusEx() we tell the kernel about the registered
+         /// socket event(s) immediately.
+         unsafe fn update_sockets_events_if_polling(&self) -> io::Result<()> {
+-            if self.is_polling.load(Ordering::Acquire) {
++            if self.wakeup.is_polling.load(Ordering::Acquire) {
+                 self.update_sockets_events()
+             } else {
+                 Ok(())
+--- a/src/sys/windows/waker.rs
++++ b/src/sys/windows/waker.rs
+@@ -3,13 +3,19 @@
+ use crate::Token;
+ 
+ use super::iocp::CompletionPort;
++use super::selector::{is_shortage, Wakeup, SHORTAGE_RETRY};
+ use std::io;
++use std::sync::atomic::Ordering;
+ use std::sync::Arc;
++use std::thread;
++use std::time::Duration;
+ 
+ #[derive(Debug)]
+ pub struct Waker {
+     token: Token,
+     port: Arc<CompletionPort>,
++    /// stencil patch: what it shares with the selector's polls.
++    wakeup: Arc<Wakeup>,
+ }
+ 
+ impl Waker {
+@@ -17,13 +23,37 @@
+         Ok(Waker {
+             token,
+             port: selector.clone_port(),
++            wakeup: selector.inner.wakeup(token),
+         })
+     }
+ 
+     pub fn wake(&self) -> io::Result<()> {
++        // stencil patch: the wake is left pending for the next poll, and a
++        // completion packet is posted only when a thread may be waiting on
++        // the port. One short of nonpaged pool is posted again until it
++        // goes through or that wait ends (the next poll delivers it then);
++        // upstream posted on every wake and returned the error, on which
++        // Tokio panicked ("failed to wake I/O driver").
++        self.wakeup.pending.store(true, Ordering::SeqCst);
++        if !self.wakeup.is_polling.load(Ordering::SeqCst) {
++            return Ok(());
++        }
++
+         let mut ev = Event::new(self.token);
+         ev.set_readable();
+ 
+-        self.port.post(ev.to_completion_status())
++        let mut pause = Duration::from_millis(1);
++        loop {
++            match self.port.post(ev.to_completion_status()) {
++                Err(e) if is_shortage(&e) => {
++                    if !self.wakeup.is_polling.load(Ordering::SeqCst) {
++                        return Ok(());
++                    }
++                    thread::sleep(pause);
++                    pause = (pause * 2).min(SHORTAGE_RETRY);
++                }
++                result => return result,
++            }
++        }
+     }
+ }
+--- a/src/sys/windows/named_pipe.rs
++++ b/src/sys/windows/named_pipe.rs
+@@ -347,6 +347,9 @@
+     read: State,
+     write: State,
+     connect_error: Option<io::Error>,
++    // stencil patch: a client is connected (a connect finished, and no
++    // `disconnect` since), so a read now reaches it (`read_done`).
++    connected: bool,
+ }
+ 
+ #[derive(Debug)]
+@@ -440,6 +443,7 @@
+             // reads/writes and such.
+             Ok(true) => {
+                 self.inner.connecting.store(false, SeqCst);
++                self.inner.io.lock().unwrap().connected = true;
+                 Inner::post_register(&self.inner, None);
+                 Ok(())
+             }
+@@ -484,7 +488,9 @@
+     /// After a `disconnect` is issued, then a `connect` may be called again to
+     /// connect to another client.
+     pub fn disconnect(&self) -> io::Result<()> {
+-        self.inner.disconnect()
++        self.inner.disconnect()?;
++        self.inner.io.lock().unwrap().connected = false;
++        Ok(())
+     }
+ }
+ 
+@@ -504,6 +510,7 @@
+                     read: State::None,
+                     write: State::None,
+                     connect_error: None,
++                    connected: false,
+                 }),
+                 pool: Mutex::new(BufferPool::with_capacity(2)),
+             }),
+@@ -860,7 +867,10 @@
+     debug_assert_eq!(status.bytes_transferred(), 0);
+     unsafe {
+         match me.result(status.overlapped()) {
+-            Ok(n) => debug_assert_eq!(n, 0),
++            Ok(n) => {
++                debug_assert_eq!(n, 0);
++                me.io.lock().unwrap().connected = true;
++            }
+             Err(e) => me.io.lock().unwrap().connect_error = Some(e),
+         }
+     }
+@@ -911,6 +921,23 @@
+                 buf.set_len(status.bytes_transferred() as usize);
+                 io.read = State::Ok(buf, 0);
+             }
++            // stencil patch: a read issued before a client connected (as
++            // registering a server instance does) can be pended and then
++            // complete with ERROR_PIPE_LISTENING instead of failing at once,
++            // which `schedule_read` takes for no error. Some Windows machines
++            // do that for every instance a process makes from some point on.
++            // Kept as the read's outcome, it was the first thing each
++            // instance's client read, so the server dropped every client.
++            // It is no error here either: a connect still to come schedules
++            // the first read (`post_register`); one that finished meanwhile
++            // found this read in flight, so the read starts again now.
++            Err(e) if e.raw_os_error() == Some(ERROR_PIPE_LISTENING as i32) => {
++                me.put_buffer(buf);
++                if io.connected {
++                    Inner::schedule_read(&me, &mut io, events);
++                }
++                return;
++            }
+             Err(e) => {
+                 debug_assert_eq!(status.bytes_transferred(), 0);
+                 io.read = State::Err(e);

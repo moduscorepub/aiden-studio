@@ -1,0 +1,33 @@
+# devtools-styles: DevTools Elements › Styles for a nested element (element.style, matched rules highest priority first with overridden declarations struck, user agent rules, Inherited from sections, color swatches) with the :hov panel open; then a value in its in-place editor; then the Computed pane (box model, set properties, one property's trace open).
+size 1440 900
+ready
+wait 300
+devtools
+target devtools
+size 1280 800
+wait 300
+click .dt-tabs > .dt-tab:nth-child(1)
+wait 200
+click .dt-el-tree .dt-rows > .dt-el-row:nth-child(2)
+key Down
+key Right
+wait 200
+key Down
+key Right
+wait 200
+key Down
+key Down
+wait 300
+click .dt-st-bar > .dt-st-btn:nth-child(2)
+wait 300
+shot devtools-styles
+click .dt-st-bar > .dt-st-btn:nth-child(2)
+click .dt-st-sec.edit .dt-st-val.edit
+wait 300
+shot devtools-styles-edit
+key Escape
+click .dt-subtabs > .dt-subtab:nth-child(2)
+wait 300
+click .dt-cp-list > .dt-cp-row:nth-child(2) .dt-cp-line
+wait 300
+shot devtools-styles-computed

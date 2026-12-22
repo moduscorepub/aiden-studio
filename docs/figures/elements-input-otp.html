@@ -1,0 +1,16 @@
+<meta name="width" content="520">
+<meta name="font" content="sans">
+<style>
+.looks { display: grid; grid-template-columns: max-content max-content; gap: 16px 28px; align-items: start; }
+.cap { padding-top: 12px; color: var(--t3); font-size: 12px; }
+</style>
+<div class="looks">
+<div class="cap">cells</div>
+<sf-otp>481</sf-otp>
+<div class="cap">joined</div>
+<sf-otp variant="joined" :group="0">481</sf-otp>
+<div class="cap">joined, 3 – 3</div>
+<sf-otp variant="joined">481</sf-otp>
+<div class="cap">underline</div>
+<sf-otp variant="underline" :group="0" hint="Code sent to •••• 42 · resend in 0:24">481</sf-otp>
+</div>

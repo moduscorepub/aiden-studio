@@ -1,0 +1,41 @@
+[package]
+name = "aiden-image"
+description = "Raster image and texture codecs: bounded RGBA8 decoding of stills and animations, metadata, JPEG previews, mip pyramids and tiling, and PNG and baseline JPEG encoding."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+bytemuck.workspace = true
+gif.workspace = true
+hayro-jpeg2000.workspace = true
+image-webp.workspace = true
+jxl-oxide.workspace = true
+miniz_oxide.workspace = true
+png.workspace = true
+rav1d.workspace = true
+ruzstd.workspace = true
+aiden-color.workspace = true
+aiden-math.workspace = true
+aiden-thread.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+zune-jpeg.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-image-io.workspace = true
+
+[dev-dependencies]
+aiden-encoding.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+{
+	"src": "Read [the audit](docs/billing-audit.md), [MDN](https://developer.mozilla.org/en-US/) and [`code` link](docs/a.md).\n\nBroken [link] (x) and [spaced](a b).\n\nA [link with & amp](https://example.com/?a=1&b=2).",
+	"skipTitle": false,
+	"html": "<p>Read <span class=\"ilink\" data-go=\"docs/billing-audit.md\">the audit</span>, <a href=\"https://developer.mozilla.org/en-US/\" target=\"_blank\" rel=\"noreferrer\">MDN</a> and <span class=\"ilink\" data-go=\"docs/a.md\"><code>code</code> link</span>.</p>\n<p>Broken [link] (x) and [spaced](a b).</p>\n<p>A <a href=\"https://example.com/?a=1&amp;b=2\" target=\"_blank\" rel=\"noreferrer\">link with &amp; amp</a>.</p>",
+	"mermaid": [],
+	"heads": []
+}

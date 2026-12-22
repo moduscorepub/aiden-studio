@@ -1,0 +1,180 @@
+/* sidebar */
+#sidebar {
+	position: fixed;
+	top: var(--top);
+	bottom: 0;
+	left: 0;
+	width: 244px;
+	z-index: 20;
+	padding: 6px 12px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	overflow: auto;
+	scrollbar-width: none;
+	transition:
+		transform 0.5s var(--out),
+		opacity 0.35s var(--ease);
+}
+@media (max-width: 1360px) {
+	#sidebar {
+		width: 224px;
+	}
+}
+#sidebar::-webkit-scrollbar {
+	display: none;
+}
+html.side-collapsed #sidebar {
+	transform: translateX(-104%);
+	opacity: 0;
+	pointer-events: none;
+}
+/* the active row's icon strokes the shell's accent gradient (#ag); kit's base.css skins the rows */
+.nav-row.on .ico {
+	stroke: url(#ag);
+}
+.side-card {
+	border-radius: 12px;
+	padding: 12px 12px 11px;
+	background: linear-gradient(180deg, var(--bg-1), transparent);
+	box-shadow:
+		0 0 0 1px var(--l1),
+		inset 0 1px 0 var(--glass-hi);
+	font-size: 12px;
+	color: var(--t3);
+	line-height: 1.45;
+}
+.sc-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--t1);
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 8px;
+	.st {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-weight: 400;
+		font-size: 12px;
+		color: var(--t3);
+	}
+}
+/* empty-kinds fold: one quiet row standing in for groups that have nothing to list */
+.nav-fold {
+	height: 26px;
+	width: 100%;
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 8px;
+	border-radius: 7px;
+	font-size: 12px;
+	color: var(--t3);
+	white-space: nowrap;
+	transition:
+		background-color 0.15s var(--ease),
+		color 0.15s var(--ease);
+	&:hover {
+		background: var(--fill-2);
+		color: var(--t2);
+		transition:
+			background-color 0s,
+			color 0s;
+	}
+	/* a row: the press tints a step deeper, it never dips */
+	&:active {
+		background: var(--fill-3);
+	}
+	.ico {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		margin-left: -2px;
+		transform: rotate(-90deg);
+	}
+	.lbl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.n {
+		flex: none;
+		font: 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+}
+/* a filter field over a list, and the line standing in for the list when nothing matches */
+.nv-filter {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 28px;
+	padding: 0 5px 0 10px;
+	border-radius: var(--ctl-r);
+	background: var(--bg-1);
+	box-shadow: inset 0 0 0 1px var(--l1);
+	color: var(--t3);
+	flex: none;
+	&:focus-within {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	> .ico {
+		width: 13px;
+		height: 13px;
+		flex: none;
+	}
+	input {
+		all: unset;
+		flex: 1;
+		min-width: 0;
+		font-size: 13px;
+		color: var(--t1);
+		cursor: text;
+		&::placeholder {
+			color: var(--t4);
+		}
+	}
+	.x {
+		width: 18px;
+		height: 18px;
+		border-radius: 5px;
+		display: none;
+		place-items: center;
+		color: var(--t3);
+	}
+	&.has .x {
+		display: grid;
+	}
+	.x {
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+		&:hover {
+			background: var(--fill-2);
+			color: var(--t1);
+			transition:
+				background-color 0s,
+				color 0s,
+				transform 0.3s var(--out);
+		}
+		&:active {
+			transform: scale(0.97);
+			transition: transform 0.1s var(--out);
+		}
+		.ico {
+			width: 12px;
+			height: 12px;
+		}
+	}
+}
+.nv-empty {
+	padding: 5px 10px;
+	font-size: 12px;
+	color: var(--t3);
+}

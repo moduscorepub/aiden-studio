@@ -1,0 +1,17 @@
+<meta name="width" content="420">
+<meta name="role" content="plugin.ci.runs">
+<style global>
+.sf-main[data-surface='plugin.ci.runs'] [data-role^='ci.'][data-tone='pending'] {
+	--tc: light-dark(#0f8a8a, #3fd0c9);
+}
+</style>
+<sf-row gap="lg">
+<sf-row gap="sm" :grow="1" align="center">
+<sf-badge tone="pending">queued</sf-badge>
+<sf-progress :grow="1" tone="pending" :value="0.4"></sf-progress>
+</sf-row>
+<sf-row gap="sm" :grow="1" align="center">
+<sf-badge tone="pending" role="ci.state">queued</sf-badge>
+<sf-progress :grow="1" tone="pending" role="ci.bar" :value="0.4"></sf-progress>
+</sf-row>
+</sf-row>

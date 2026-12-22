@@ -1,0 +1,11 @@
+[error.launch]
+en = "{command}: {reason}"
+fr = "{command} : {reason}"
+
+[error.executable]
+en = "{path}: {reason}"
+fr = "{path} : {reason}"
+
+[error.unsupported_platform]
+en = "{launcher} is {app}'s Windows console launcher ({executable}); run {command} itself here"
+fr = "{launcher} est le lanceur de console Windows de {app} ({executable}) ; exécutez directement {command} ici"

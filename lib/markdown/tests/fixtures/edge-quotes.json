@@ -1,0 +1,7 @@
+{
+	"src": "> A quote\n> across lines\n\n> > nested quote\n\n>no space\n> - list in quote\n> - second",
+	"skipTitle": false,
+	"html": "<blockquote><p>A quote across lines</p></blockquote>\n<blockquote><blockquote><p>nested quote</p></blockquote></blockquote>\n<blockquote><p>no space</p>\n<ul><li><span class=\"li-t\">list in quote</span></li><li><span class=\"li-t\">second</span></li></ul></blockquote>",
+	"mermaid": [],
+	"heads": []
+}

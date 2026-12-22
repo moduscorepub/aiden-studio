@@ -1,0 +1,64 @@
+[33mcommit 909649f3fdf128c1fe4c4effdbec46c77ba4d80b[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    docs(project): updated architecture notes to reflect toolchain changes
+    
+    - Adjusted workspace optimization strategy to use opt-level 0 for member crates and 3 for dependencies.
+    - Updated project conventions documentation to match current toolchain configuration.
+
+[1mdiff --git a/ARCHITECTURE.md b/ARCHITECTURE.md[m
+[1mindex bc128b30..1c53d37e 100644[m
+[1m--- a/ARCHITECTURE.md[m
+[1m+++ b/ARCHITECTURE.md[m
+[36m@@ -78,15 +78,15 @@[m [mWhat drives the architecture:[m
+ ## 3. Workspace[m
+ [m
+ The scaffold already exists: `crates/window` (`aiden-window`, brings up the Metal device), `just ci` green (fmt check,[m
+[31m-clippy with the strict lint set, nextest), nightly-2026-09-14 with Cranelift for members and LLVM `opt-level = 3`[m
+[31m-for dependencies, `cargo deny`. Conventions that follow from it:[m
+[32m+[m[32mclippy with the strict lint set, nextest), nightly-2026-09-14 with members at opt-level 0 and dependencies at[m
+[32m+[m[32m`opt-level = 3`, `cargo deny`. Conventions that follow from it:[m
+ [m
+ - Every crate lives in `crates/<name>` as package `aiden-<name>`; dependency versions and features are declared[m
+   once in the root `[workspace.dependencies]`.[m
+ - `just` is the command surface. Tooling is ordinary workspace crates plus scripts under `tools/`, wired up as[m
+   recipes (`just shot`, `just ref`, `just golden`); there is no xtask.[m
+[31m-- No link-section registration (`inventory`, `linkme`, `ctor`): Cranelift rejects it. Stylesheets, components and[m
+[31m-  specimens are registered through explicit lists.[m
+[32m+[m[32m- No link-section registration (`inventory`, `linkme`, `ctor`): stylesheets, components and specimens are[m
+[32m+[m[32m  registered through explicit lists.[m
+ - House rules from `clippy.toml`: `parking_lot` locks, `jiff` for dates (`ago`, `fmtDate`, `fmtTime`), `thiserror`[m
+   error enums, every public item documented.[m
+ - The device must request the adapter's limits: the default 8192 px texture cap is too small for atlases and[m
+
+[33mcommit 6d9a38d16781dfa4177a9ee0660761b45070d93e[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    build(profile): removed redundant crate-level cargo configurations
+    
+    - Deleted local .cargo/config.toml files from the ui bindgen and canvas example crates.
+    - Standardized build profiles by removing crate-specific llvm overrides.
+    - Aligned local build environments with the project-wide workspace configuration.
+
+[1mdiff --git a/crates/ui/bindgen/.cargo/config.toml b/crates/ui/bindgen/.cargo/config.toml[m
+[1mdeleted file mode 100644[m
+[1mindex 332de703..00000000[m
+[1m--- a/crates/ui/bindgen/.cargo/config.toml[m
+[1m+++ /dev/null[m
+[36m@@ -1,4 +0,0 @@[m
+[31m-# The repo-root .cargo/config.toml (the Rust workspace's) puts dev builds on[m
+[31m-# cranelift, which cannot target wasm32; keep this crate's dev builds on LLVM.[m
+[31m-[profile.dev][m
+[31m-codegen-backend = "llvm"[m
+[1mdiff --git a/crates/canvas/examples/gpu-editor/.cargo/config.toml b/crates/canvas/examples/gpu-editor/.cargo/config.toml[m
+[1mdeleted file mode 100644[m
+[1mindex 332de703..00000000[m
+[1m--- a/crates/canvas/examples/gpu-editor/.cargo/config.toml[m
+[1m+++ /dev/null[m
+[36m@@ -1,4 +0,0 @@[m
+[31m-# The repo-root .cargo/config.toml (the Rust workspace's) puts dev builds on[m
+[31m-# cranelift, which cannot target wasm32; keep this crate's dev builds on LLVM.[m
+[31m-[profile.dev][m
+[31m-codegen-backend = "llvm"[m

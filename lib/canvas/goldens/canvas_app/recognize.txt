@@ -1,0 +1,375 @@
+# Hold-to-snap figures: each stroke is held still (the hold fires after
+# 500 ms) until it snaps. Row 1: open figures ([ ] { a brace over two
+# boxes, a parenthesis arc); row 2: hexagon, parallelograms leaning both
+# ways, a star drawn point to point and a database cylinder (a cap, then
+# the body hanging from it); row 3: a wobbly hexagon caught mid-hold (its
+# ghost over the fading ink), an elbow connector with a hooked head, a
+# double-headed arrow and a pill (a stadium).
+size 1280 800
+seed empty
+look clean
+# The two boxes the brace groups, then nothing selected.
+run tool_rect
+down 430 170
+move 530 230
+up 530 230
+run tool_rect
+down 570 170
+move 670 230
+up 670 230
+select none
+run tool_draw
+# [
+pen down 120 80
+pen move 80 80 steps 5
+pen move 80 260 steps 22
+pen move 120 260 steps 5
+wait 600
+pen up
+# ]
+pen down 200 80
+pen move 240 80 steps 5
+pen move 240 260 steps 22
+pen move 200 260 steps 5
+wait 600
+pen up
+# {
+pen down 340 80
+pen move 336 80
+pen move 333 81
+pen move 330 82
+pen move 327 84
+pen move 325 86
+pen move 323 88
+pen move 322 91
+pen move 321 94
+pen move 320 98
+pen move 320 102
+pen move 320 108
+pen move 320 114
+pen move 320 119
+pen move 320 125
+pen move 320 131
+pen move 320 136
+pen move 320 142
+pen move 320 148
+pen move 320 152
+pen move 319 156
+pen move 318 159
+pen move 317 162
+pen move 315 164
+pen move 313 166
+pen move 310 168
+pen move 307 169
+pen move 304 170
+pen move 300 170
+pen move 304 170
+pen move 307 171
+pen move 310 172
+pen move 313 174
+pen move 315 176
+pen move 317 178
+pen move 318 181
+pen move 319 184
+pen move 320 188
+pen move 320 192
+pen move 320 198
+pen move 320 204
+pen move 320 209
+pen move 320 215
+pen move 320 221
+pen move 320 226
+pen move 320 232
+pen move 320 238
+pen move 320 242
+pen move 321 246
+pen move 322 249
+pen move 323 252
+pen move 325 254
+pen move 327 256
+pen move 330 258
+pen move 333 259
+pen move 336 260
+pen move 340 260
+wait 600
+pen up
+# A brace over the boxes, opening down.
+pen down 680 126
+pen move 680 123
+pen move 679 120
+pen move 678 117
+pen move 676 114
+pen move 674 112
+pen move 671 111
+pen move 667 110
+pen move 663 109
+pen move 659 108
+pen move 654 108
+pen move 644 108
+pen move 634 108
+pen move 625 108
+pen move 615 108
+pen move 605 108
+pen move 596 108
+pen move 586 108
+pen move 576 108
+pen move 571 108
+pen move 567 107
+pen move 563 106
+pen move 559 105
+pen move 556 104
+pen move 554 102
+pen move 552 99
+pen move 551 96
+pen move 550 93
+pen move 550 90
+pen move 550 93
+pen move 549 96
+pen move 548 99
+pen move 546 102
+pen move 544 104
+pen move 541 105
+pen move 537 106
+pen move 533 107
+pen move 529 108
+pen move 524 108
+pen move 514 108
+pen move 504 108
+pen move 495 108
+pen move 485 108
+pen move 475 108
+pen move 466 108
+pen move 456 108
+pen move 446 108
+pen move 441 108
+pen move 437 109
+pen move 433 110
+pen move 429 111
+pen move 426 112
+pen move 424 114
+pen move 422 117
+pen move 421 120
+pen move 420 123
+pen move 420 126
+wait 600
+pen up
+# A parenthesis.
+pen down 783 234
+pen move 778 227
+pen move 773 220
+pen move 769 212
+pen move 766 204
+pen move 763 196
+pen move 762 187
+pen move 760 179
+pen move 760 170
+pen move 760 161
+pen move 762 153
+pen move 763 144
+pen move 766 136
+pen move 769 128
+pen move 773 120
+pen move 778 113
+pen move 783 106
+wait 600
+pen up
+# Hexagon.
+pen down 109 380
+pen move 231 380 steps 15
+pen move 260 430 steps 7
+pen move 231 480 steps 7
+pen move 109 480 steps 15
+pen move 80 430 steps 7
+pen move 109 380 steps 7
+wait 600
+pen up
+# Parallelogram leaning right.
+pen down 335 380
+pen move 480 380 steps 18
+pen move 445 480 steps 13
+pen move 300 480 steps 18
+pen move 335 380 steps 13
+wait 600
+pen up
+# Parallelogram leaning left.
+pen down 520 380
+pen move 665 380 steps 18
+pen move 700 480 steps 13
+pen move 555 480 steps 18
+pen move 520 380 steps 13
+wait 600
+pen up
+# A star, point to point.
+pen down 820 360
+pen move 867 505 steps 19
+pen move 744 415 steps 19
+pen move 896 415 steps 19
+pen move 773 505 steps 19
+pen move 820 360 steps 19
+wait 600
+pen up
+# A cylinder: the cap (no hold), then the body, held.
+pen down 1010 390
+pen move 1012 385
+pen move 1019 381
+pen move 1031 377
+pen move 1045 374
+pen move 1062 373
+pen move 1080 372
+pen move 1098 373
+pen move 1115 374
+pen move 1129 377
+pen move 1141 381
+pen move 1148 385
+pen move 1150 390
+pen move 1148 395
+pen move 1141 399
+pen move 1129 403
+pen move 1115 406
+pen move 1098 407
+pen move 1080 408
+pen move 1062 407
+pen move 1045 406
+pen move 1031 403
+pen move 1019 399
+pen move 1012 395
+pen move 1010 390
+pen up
+pen down 1010 390
+pen move 1010 520
+pen move 1011 522
+pen move 1015 527
+pen move 1024 531
+pen move 1037 534
+pen move 1053 537
+pen move 1071 538
+pen move 1089 538
+pen move 1107 537
+pen move 1123 534
+pen move 1136 531
+pen move 1145 527
+pen move 1149 522
+pen move 1150 507
+pen move 1150 390
+wait 600
+pen up
+# An elbow connector, hooked at its end.
+pen down 360 580
+pen move 480 580 steps 15
+pen move 480 690 steps 13
+pen move 600 690 steps 15
+pen move 584 676 steps 2
+pen move 600 690 steps 2
+pen move 584 704 steps 2
+wait 600
+pen up
+# A double-headed arrow, drawn from a barb of its tail's head.
+pen down 660 612
+pen move 640 630 steps 3
+pen move 660 648 steps 3
+pen move 640 630 steps 3
+pen move 900 630 steps 32
+pen move 880 612 steps 3
+pen move 900 630 steps 3
+pen move 880 648 steps 3
+wait 600
+pen up
+# A pill.
+pen down 1120 580
+pen move 1140 585
+pen move 1155 600
+pen move 1160 620
+pen move 1159 630
+pen move 1148 648
+pen move 1130 659
+pen move 1110 660
+pen move 1090 660
+pen move 1070 660
+pen move 1050 660
+pen move 1030 660
+pen move 1010 660
+pen move 990 659
+pen move 972 648
+pen move 961 630
+pen move 960 620
+pen move 965 600
+pen move 980 585
+pen move 1000 580
+pen move 1020 580
+pen move 1040 580
+pen move 1060 580
+pen move 1080 580
+pen move 1100 580
+pen move 1120 580
+pen move 1120 580
+wait 600
+pen up
+wait 200
+shot recognize
+# A wobbly, tilted hexagon mid-hold: the ink fades under the ghost of
+# the hexagon it is about to become.
+pen down 154 543
+pen move 171 549
+pen move 188 555
+pen move 205 560
+pen move 221 565
+pen move 237 570
+pen move 252 575
+pen move 267 579
+pen move 282 584
+pen move 283 591
+pen move 284 599
+pen move 285 606
+pen move 287 615
+pen move 289 624
+pen move 292 633
+pen move 294 642
+pen move 296 651
+pen move 290 657
+pen move 284 663
+pen move 277 668
+pen move 270 673
+pen move 262 677
+pen move 255 682
+pen move 248 686
+pen move 242 690
+pen move 226 683
+pen move 211 677
+pen move 197 671
+pen move 182 665
+pen move 167 659
+pen move 152 653
+pen move 137 647
+pen move 121 642
+pen move 119 634
+pen move 116 627
+pen move 113 619
+pen move 110 612
+pen move 107 605
+pen move 105 597
+pen move 104 590
+pen move 103 583
+pen move 110 578
+pen move 117 573
+pen move 125 568
+pen move 132 563
+pen move 139 557
+pen move 146 551
+pen move 151 545
+pen move 157 538
+wait 380
+shot recognize-ghost
+wait 300
+pen up
+wait 200
+run look_sketch
+wait 200
+shot recognize-sketch
+run look_mono
+wait 200
+shot recognize-mono
+run look_clean
+# The shapes flyout opens above the tool bar, its forms in groups.
+click "[aria-label='Shapes']"
+wait 300
+shot recognize-shapes

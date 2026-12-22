@@ -1,0 +1,377 @@
+/* ---------- stacktrace (kinds/stacktrace.rs): an error and its frames.
+   frames: an error card, app frames lit, library runs folded;
+   split: the frame list beside the selected frame's code;
+   mono: compact `at fn (file:line:col)` lines with Copy. */
+@scope (.sf-region, .sf-stacktrace) {
+	.sf-stacktrace {
+		--st-row: 24px;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		border-radius: var(--r-card);
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		overflow: hidden;
+
+		/* the head: icon, type over message, Copy at the end */
+		.sf-st-head {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+			padding: 10px 10px 8px 12px;
+		}
+		.sf-st-ic {
+			flex: none;
+			display: flex;
+			align-items: center;
+			height: 20px;
+			color: var(--bad-ink);
+			.ico {
+				width: 16px;
+				height: 16px;
+			}
+		}
+		.sf-st-title {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+		}
+		.sf-st-type {
+			font-weight: 600;
+			line-height: 20px;
+			letter-spacing: -0.01em;
+			color: var(--bad-ink);
+		}
+		.sf-st-msg {
+			color: var(--t2);
+			line-height: 18px;
+			overflow-wrap: anywhere;
+			user-select: text;
+			-webkit-user-select: text;
+		}
+		/* icon-only Copy rests faint until the card is hovered */
+		.sf-st-copy {
+			flex: none;
+			opacity: 0;
+			transition: opacity 160ms var(--ease);
+		}
+		&:hover .sf-st-copy,
+		.sf-st-copy.big {
+			opacity: 1;
+		}
+
+		.sf-st-body {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+		/* the trace is program output: its frames, locations and code take the
+		   terminal's Thicken text (--tv-thicken). Not its cell width: these
+		   draw at the card's own sizes, which --sf-ls (spacing --sf-fs) does not fit */
+		.sf-st-fn,
+		.sf-st-loc,
+		.sf-st-at,
+		.sf-st-lines,
+		.sf-st-frame.mono,
+		&[data-variant='mono'] .sf-st-title {
+			-aiden-font-thicken: var(--tv-thicken, none);
+		}
+
+		/* ---- frames (A) */
+		&[data-variant='frames'] {
+			box-shadow: inset 0 0 0 1px var(--bad-ring);
+			background: var(--bad-tint);
+			.sf-st-body {
+				padding: 0 6px 6px 28px;
+			}
+		}
+		.sf-st-frames {
+			display: flex;
+			flex-direction: column;
+		}
+		.sf-st-frame {
+			display: flex;
+			min-width: 0;
+			border-radius: var(--r-chip);
+			cursor: default;
+			transition:
+				background 150ms var(--ease),
+				color 150ms var(--ease);
+			&:hover {
+				background: var(--fill-2);
+				transition-duration: 0s;
+			}
+			&.sel {
+				background: var(--row-cur);
+			}
+		}
+		.sf-st-frames .sf-st-frame {
+			flex-direction: column;
+			gap: 1px;
+			padding: 4px 8px;
+		}
+		.sf-st-fn {
+			font-family: var(--tv-font, var(--mono));
+			color: var(--t1);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.sf-st-loc {
+			font-family: var(--sans);
+			font-size: 12px;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t2);
+			.dir {
+				color: var(--t3);
+			}
+			.name {
+				color: var(--t1);
+				font-weight: 500;
+			}
+			.pos {
+				color: var(--t2);
+			}
+		}
+		.sf-st-frame.sel .sf-st-fn {
+			color: var(--accent-ink, var(--accent-ink));
+		}
+		.sf-st-frame.lib {
+			.sf-st-fn,
+			.sf-st-loc .name {
+				color: var(--t3);
+				font-weight: 400;
+			}
+		}
+
+		/* a run of library frames: one quiet disclosure row */
+		.sf-st-fold-head {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			height: var(--st-row);
+			padding: 0 8px 0 4px;
+			align-self: flex-start;
+			border-radius: var(--r-chip);
+			color: var(--t3);
+			font-size: 12px;
+			cursor: default;
+			transition:
+				background 150ms var(--ease),
+				color 150ms var(--ease);
+			&:hover {
+				background: var(--fill-2);
+				color: var(--t1);
+				transition-duration: 0s;
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+		}
+		.sf-chev {
+			display: flex;
+			width: 12px;
+			height: 12px;
+			transition: transform 180ms var(--ease);
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+		.sf-st-fold.open .sf-chev {
+			transform: rotate(90deg);
+		}
+		.sf-st-fold-body {
+			display: none;
+			flex-direction: column;
+			margin-left: 9px;
+			padding-left: 6px;
+			box-shadow: inset 1px 0 0 var(--l2);
+		}
+		.sf-st-fold.open .sf-st-fold-body {
+			display: flex;
+			animation: sf-st-in 200ms var(--out);
+		}
+
+		/* ---- split (B) */
+		&[data-variant='split'] .sf-st-head {
+			padding: 8px 10px 8px 12px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+			.sf-st-ic {
+				height: 18px;
+			}
+			.sf-st-title {
+				flex-direction: row;
+				flex-wrap: wrap;
+				align-items: baseline;
+				column-gap: 8px;
+			}
+			.sf-st-type {
+				line-height: 18px;
+			}
+		}
+		.sf-st-split {
+			display: flex;
+			flex-wrap: wrap;
+			min-width: 0;
+		}
+		.sf-st-list {
+			flex: 1 1 220px;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 1px;
+			padding: 6px;
+			.sf-st-frame {
+				gap: 12px;
+				height: 28px;
+				align-items: center;
+				padding: 0 10px;
+			}
+			.sf-st-fn {
+				flex: 1;
+				min-width: 0;
+			}
+			.sf-st-at {
+				flex: none;
+				max-width: 60%;
+				font-family: var(--sans);
+				font-size: 12px;
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.sf-st-frame.sel .sf-st-at {
+				color: var(--accent-ink, var(--accent-ink));
+			}
+		}
+		.sf-st-code {
+			flex: 2 1 320px;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			background: var(--bg-4, var(--bg-1));
+			box-shadow: inset 1px 0 0 var(--l1);
+		}
+		.sf-st-nocode {
+			padding: 16px 12px;
+			color: var(--t3);
+			font-size: 12px;
+		}
+		.sf-st-pane {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			animation: sf-st-in 180ms var(--out);
+		}
+		.sf-st-path {
+			display: flex;
+			align-items: center;
+			height: 28px;
+			padding: 0 12px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		.sf-st-lines {
+			display: flex;
+			flex-direction: column;
+			padding: 4px 0 6px;
+			overflow-x: auto;
+			scrollbar-width: thin;
+			font-family: var(--tv-font, var(--mono));
+			user-select: text;
+			-webkit-user-select: text;
+		}
+		.sf-st-ln {
+			display: flex;
+			min-height: var(--sf-lh);
+			white-space: pre;
+			box-shadow: inset 2px 0 0 transparent;
+			&.err {
+				background: var(--bad-tint);
+				box-shadow: inset 2px 0 0 var(--bad);
+				.sf-st-gut {
+					color: var(--bad-ink);
+				}
+			}
+		}
+		.sf-st-gut {
+			flex: none;
+			padding: 0 12px 0 14px;
+			color: var(--t4);
+			font-variant-numeric: tabular-nums;
+			user-select: none;
+			-webkit-user-select: none;
+		}
+		.sf-st-lt {
+			padding-right: 12px;
+			color: var(--t1);
+		}
+
+		/* ---- mono (C) */
+		&[data-variant='mono'] {
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			font-family: var(--tv-font, var(--mono));
+			.sf-st-head {
+				padding: 12px 12px 6px 14px;
+			}
+			.sf-st-msg {
+				color: var(--bad-ink);
+				font-family: var(--tv-font, var(--mono));
+			}
+			.sf-st-body {
+				padding: 2px 6px 4px;
+			}
+		}
+		.sf-st-frame.mono {
+			display: block;
+			height: var(--st-row);
+			line-height: var(--st-row);
+			padding: 0 8px;
+			font-variant-numeric: tabular-nums;
+			color: var(--t2);
+			white-space: pre;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			&.lib {
+				color: var(--t4);
+			}
+			&.sel {
+				background: var(--row-cur);
+				color: var(--t1);
+			}
+		}
+		.sf-st-foot {
+			display: flex;
+			justify-content: flex-end;
+			padding: 2px 8px 8px;
+		}
+	}
+}
+
+@keyframes sf-st-in {
+	from {
+		opacity: 0;
+		transform: translateY(-2px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@scope (.sf-region, .sf-stacktrace) {
+	:where(.sf-paused) .sf-stacktrace {
+		.sf-st-pane,
+		.sf-st-fold.open .sf-st-fold-body {
+			animation: none;
+		}
+	}
+}

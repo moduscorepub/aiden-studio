@@ -1,0 +1,237 @@
+/* Breadcrumbs (kinds/breadcrumb.rs): the trail from a root to where the user is.
+   chevron (default): Geist crumbs 24px tall with an optional 14px icon, chevrons between them,
+   a soft pill under the hovered one, the current (last) crumb in full ink and inert.
+   path: Aiden's place caption made clickable: mono, `/` between dim parents, a strong leaf.
+   A folded middle is a "…" chip whose menu (kinds/menu.rs) lists the hidden crumbs. Labels cap
+   at 220px and lose their middle past it (the kind cuts them in `fit`). */
+
+@scope (.sf-region, .sf-breadcrumb) {
+	.sf-breadcrumb {
+		display: flex;
+		min-width: 0;
+		max-width: 100%;
+		font: 400 13px/18px var(--sans);
+		letter-spacing: -0.003em;
+
+		.bc-list {
+			display: flex;
+			align-items: center;
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.bc-it {
+			display: flex;
+			align-items: center;
+			flex: 0 1 auto;
+			min-width: 0;
+			/* the leaf gives up its room last */
+			&:last-child {
+				flex-shrink: 0.25;
+			}
+		}
+
+		.bc-sep {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			color: var(--t4);
+			user-select: none;
+			-webkit-user-select: none;
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+
+		.bc-crumb {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			min-width: 0;
+			height: 24px;
+			padding: 0 6px;
+			border: none;
+			border-radius: var(--r-chip);
+			background: transparent;
+			font: inherit;
+			letter-spacing: inherit;
+			white-space: nowrap;
+			color: var(--t3);
+			cursor: default;
+			user-select: none;
+			-webkit-user-select: none;
+			/* the press lands at once; the hover fades out, the release settles */
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			/* the pointer's pill, and the program's keyboard cursor (`active`) */
+			&:hover,
+			&.active {
+				color: var(--t1);
+				background: var(--fill-3);
+				.bc-ic {
+					color: var(--t2);
+				}
+			}
+			&:hover {
+				transition-duration: 0s, 0s, 0.3s;
+			}
+			&:active {
+				background: var(--fill-4);
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			/* where the user is: full ink, nothing to press */
+			&.cur {
+				color: var(--t1);
+				font-weight: 500;
+				&:hover {
+					background: transparent;
+				}
+				&:active {
+					background: transparent;
+					transform: none;
+				}
+			}
+		}
+
+		.bc-ic {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			height: 14px;
+			color: var(--t3);
+			transition: color 0.15s var(--ease);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.cur .bc-ic {
+			color: var(--t2);
+		}
+
+		.bc-lbl {
+			min-width: 0;
+			max-width: 220px;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+
+		/* the folded middle: a quiet chip, tinted while its menu is open */
+		.bc-more {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 28px;
+			height: 22px;
+			margin: 0 1px;
+			padding: 0;
+			border: none;
+			border-radius: var(--r-chip);
+			background: var(--fill-2);
+			color: var(--t2);
+			cursor: default;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+				transition-duration: 0s, 0s, 0.3s;
+			}
+			&:active {
+				background: var(--fill-4);
+				transform: scale(0.94);
+				transition: transform 0.1s var(--out);
+			}
+			&[aria-expanded='true'] {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+		}
+
+		/* its menu hangs under the chip, shown while the fold is open */
+		.bc-fold {
+			& > .sf-menu-pop {
+				display: none;
+				left: 10px;
+				z-index: 20;
+				min-width: 168px;
+			}
+			&:first-child > .sf-menu-pop {
+				left: 0;
+			}
+			&.open > .sf-menu-pop {
+				display: flex;
+			}
+		}
+
+		/* ---------- path: mono, `/` between dim parents, a strong leaf */
+		&[data-variant='path'] {
+			font: 400 13px/18px var(--sans);
+			font-variant-numeric: tabular-nums;
+
+			.bc-sep {
+				width: auto;
+				padding: 0 1px;
+				color: var(--t4);
+			}
+			.bc-crumb {
+				height: 22px;
+				padding: 0 4px;
+				color: var(--t3);
+				&:hover,
+				&.active {
+					color: var(--t1);
+					background: var(--fill-2);
+				}
+				&:active {
+					background: var(--fill-3);
+				}
+				&.cur {
+					color: var(--t1);
+					font-weight: 550;
+					&:hover,
+					&:active {
+						background: transparent;
+					}
+				}
+			}
+			.bc-more {
+				width: 24px;
+				height: 20px;
+			}
+			.bc-fold > .sf-menu-pop {
+				left: 6px;
+			}
+			.bc-fold:first-child > .sf-menu-pop {
+				left: 0;
+			}
+		}
+	}
+
+	/* ---------- a hidden pane: nothing eases, a pressed crumb does not sink */
+	.sf-paused .sf-breadcrumb {
+		.bc-crumb,
+		.bc-ic,
+		.bc-more {
+			transition: none;
+		}
+		.bc-crumb:active,
+		.bc-more:active {
+			transform: none;
+		}
+	}
+}

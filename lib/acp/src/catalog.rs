@@ -1,0 +1,417 @@
+//! The agents Aiden knows: its built-ins and the user's own.
+
+use std::{ffi::OsStr, path::PathBuf};
+
+use crate::{
+	Dirs, install,
+	install::Installed,
+	launch,
+	registry::{self, Registry},
+};
+
+/// One agent Aiden can open a chat with.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Agent {
+	/// Stable id: the hello app name and, for built-ins, the CLI's name.
+	pub id:        String,
+	/// What the UI calls it ("Claude Code").
+	pub name:      String,
+	/// The CLI a user types for it (`claude`), for built-ins.
+	pub cli:       Option<String>,
+	/// Where its ACP entry point was found on `PATH`.
+	pub cli_path:  Option<PathBuf>,
+	/// How it starts speaking ACP.
+	pub launch:    Launch,
+	/// Where Aiden learned of it.
+	pub source:    Source,
+	/// The adapter version Aiden runs, when it has one.
+	pub version:   Option<String>,
+	/// Its mark.
+	pub icon:      AgentIcon,
+	/// What Aiden installed for it, if anything.
+	pub installed: Option<Installed>,
+	/// Whether it can start now (its CLI, runner or install is there).
+	pub available: bool,
+	/// Whether typing its CLI in a Aiden shell opens Aiden's chat.
+	pub typed:     bool,
+}
+
+/// How an agent is started so that it speaks ACP on stdio.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Launch {
+	/// The CLI speaks ACP itself, given `args`.
+	Native {
+		/// Arguments that switch it to ACP (`--acp`).
+		args: Vec<String>,
+	},
+	/// An npm adapter Aiden installs, run by node (or bun).
+	Npm {
+		/// The npm package.
+		package: String,
+		/// The version installed.
+		version: String,
+		/// The variable that tells the adapter where the user's CLI is.
+		cli_env: &'static str,
+	},
+	/// The user's own command (Settings › Agents › Custom agents).
+	Command {
+		/// The program: a name on `PATH` or an absolute path.
+		program: String,
+		/// Its arguments.
+		args:    Vec<String>,
+		/// Environment added on top of the process's.
+		env:     Vec<(String, String)>,
+	},
+}
+
+/// Where Aiden learned of an agent.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source {
+	/// Aiden's own table.
+	BuiltIn,
+	/// The user's `settings.json`.
+	Custom,
+}
+
+/// An agent's mark.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum AgentIcon {
+	/// A `aiden-icons` icon, by name (`app-claude`).
+	Named(&'static str),
+	/// An SVG file (the registry's icon, cached).
+	Svg(PathBuf),
+	/// None.
+	None,
+}
+
+/// One of Aiden's own agents, as the [`BUILTINS`] table lists it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Builtin {
+	/// Its id: the hello app name and the CLI a user types.
+	pub id:       &'static str,
+	/// What the UI calls it.
+	pub name:     &'static str,
+	/// How it starts speaking ACP.
+	pub launch:   BuiltinLaunch,
+	/// Its id in the ACP registry (the source of its adapter's version and,
+	/// without a named icon, its icon).
+	pub registry: &'static str,
+	/// Its `aiden-icons` icon, if it has one.
+	pub icon:     Option<&'static str>,
+	/// The ACP entry point's binary name when it differs from the CLI a user
+	/// types: Mistral Vibe's `vibe` is its TUI, and the `vibe-acp` installed
+	/// beside it speaks ACP.
+	pub acp_bin:  Option<&'static str>,
+}
+
+/// How a built-in starts speaking ACP.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BuiltinLaunch {
+	/// The CLI speaks ACP itself, given these arguments.
+	Native(&'static [&'static str]),
+	/// An npm adapter Aiden installs.
+	Npm {
+		/// The npm package.
+		package: &'static str,
+		/// The version used while the registry isn't loaded.
+		pin:     &'static str,
+		/// The variable that tells the adapter where the user's CLI is.
+		cli_env: &'static str,
+	},
+}
+
+const CLAUDE_ADAPTER: &str = "@agentclientprotocol/claude-agent-acp";
+const CODEX_ADAPTER: &str = "@agentclientprotocol/codex-acp";
+
+impl Launch {
+	/// Whether this adapter understands the AIR message-cut extension to
+	/// `session/fork`. ACP's fork capability alone copies the whole session.
+	pub fn supports_message_cut(&self) -> bool {
+		matches!(self, Self::Npm { package, .. } if matches!(package.as_str(), CLAUDE_ADAPTER | CODEX_ADAPTER))
+	}
+}
+
+/// Aiden's own agents. Typing any of their CLIs in a Aiden shell opens Aiden's
+/// chat unless the user switches that off.
+pub const BUILTINS: &[Builtin] = &[
+	Builtin {
+		id:       "claude",
+		name:     "Claude Code",
+		launch:   BuiltinLaunch::Npm {
+			package: CLAUDE_ADAPTER,
+			pin:     "0.118.1",
+			cli_env: "CLAUDE_CODE_EXECUTABLE",
+		},
+		registry: "claude-acp",
+		icon:     Some("app-claude"),
+		acp_bin:  None,
+	},
+	Builtin {
+		id:       "codex",
+		name:     "Codex",
+		launch:   BuiltinLaunch::Npm {
+			package: CODEX_ADAPTER,
+			pin:     "2.13.0",
+			cli_env: "CODEX_PATH",
+		},
+		registry: "codex-acp",
+		icon:     Some("app-codex"),
+		acp_bin:  None,
+	},
+	Builtin {
+		id:       "copilot",
+		name:     "GitHub Copilot",
+		launch:   BuiltinLaunch::Native(&["--acp"]),
+		registry: "github-copilot-cli",
+		icon:     None,
+		acp_bin:  None,
+	},
+	Builtin {
+		id:       "agy",
+		name:     "Antigravity",
+		launch:   BuiltinLaunch::Native(&["acp"]),
+		registry: "antigravity-acp",
+		icon:     None,
+		acp_bin:  None,
+	},
+	Builtin {
+		id:       "vibe",
+		name:     "Mistral Vibe",
+		launch:   BuiltinLaunch::Native(&[]),
+		registry: "mistral-vibe",
+		icon:     None,
+		acp_bin:  Some("vibe-acp"),
+	},
+];
+
+impl Builtin {
+	/// This built-in as found under `inputs`; `runner` is whether node or bun
+	/// is on `PATH`.
+	fn agent(&self, inputs: &Inputs<'_>, runner: bool) -> Agent {
+		let entry = inputs
+			.registry
+			.and_then(|registry| registry.get(self.registry));
+		// The ACP entry point's binary: `acp_bin` when the CLI a user types
+		// isn't itself the ACP server (Mistral Vibe's `vibe` is its TUI).
+		let bin = self.acp_bin.unwrap_or(self.id);
+		let cli_path = aiden_os::path::which(bin, inputs.path, None);
+		let (launch, version, installed, available) = match self.launch {
+			BuiltinLaunch::Native(args) => (
+				Launch::Native { args: args.iter().map(|&arg| arg.to_owned()).collect() },
+				None,
+				None,
+				cli_path.is_some(),
+			),
+			BuiltinLaunch::Npm { package, pin, cli_env } => {
+				let version = entry
+					.and_then(|entry| entry.distribution.npx.as_ref())
+					.and_then(|npx| match split_version(&npx.package) {
+						(name, version) if name == package => version,
+						_ => None,
+					})
+					.unwrap_or(pin)
+					.to_owned();
+				let launch =
+					Launch::Npm { package: package.to_owned(), version: version.clone(), cli_env };
+				(
+					launch,
+					Some(version),
+					install::installed(self.id, inputs.dirs),
+					cli_path.is_some() && runner,
+				)
+			},
+		};
+		Agent {
+			id: self.id.to_owned(),
+			name: self.name.to_owned(),
+			cli: Some(self.id.to_owned()),
+			cli_path,
+			launch,
+			source: Source::BuiltIn,
+			version,
+			icon: self
+				.icon
+				.map_or_else(|| registry_icon(inputs.dirs, self.registry), AgentIcon::Named),
+			installed,
+			available,
+			typed: true,
+		}
+	}
+}
+
+/// What [`detect`] looks at.
+#[derive(Clone, Copy, Debug)]
+pub struct Inputs<'a> {
+	/// The `PATH` agents will run under.
+	pub path:     &'a OsStr,
+	/// Where agents are installed and the registry is cached.
+	pub dirs:     &'a Dirs,
+	/// The registry, when one is cached: the built-ins' adapter versions and
+	/// icons.
+	pub registry: Option<&'a Registry>,
+	/// The user's agents.
+	pub custom:   &'a [Custom],
+}
+
+/// Every agent Aiden knows under `inputs`: built-ins, then the user's.
+pub fn detect(inputs: &Inputs<'_>) -> Vec<Agent> {
+	let runner = ["node", "bun"]
+		.iter()
+		.any(|runner| aiden_os::path::which(runner, inputs.path, None).is_some());
+	BUILTINS
+		.iter()
+		.map(|builtin| builtin.agent(inputs, runner))
+		.chain(
+			inputs
+				.custom
+				.iter()
+				.map(|custom| custom_agent(custom, inputs.path)),
+		)
+		.collect()
+}
+
+/// The user's agent `custom`; available when its program resolves on `path`.
+fn custom_agent(custom: &Custom, path: &OsStr) -> Agent {
+	Agent {
+		id:        custom.id.clone(),
+		name:      custom.name.clone(),
+		cli:       None,
+		cli_path:  None,
+		launch:    Launch::Command {
+			program: custom.command.clone(),
+			args:    custom.args.clone(),
+			env:     custom.env.clone(),
+		},
+		source:    Source::Custom,
+		version:   None,
+		icon:      AgentIcon::None,
+		installed: None,
+		available: launch::resolve(&custom.command, path).is_some(),
+		typed:     false,
+	}
+}
+
+/// The registry's cached icon for `id`, when there is one.
+fn registry_icon(dirs: &Dirs, id: &str) -> AgentIcon {
+	let path = registry::icon_path(dirs, id);
+	if path.is_file() {
+		AgentIcon::Svg(path)
+	} else {
+		AgentIcon::None
+	}
+}
+
+/// An npm spec split into package and version: `@scope/name@1.2.3` →
+/// (`@scope/name`, `1.2.3`).
+fn split_version(spec: &str) -> (&str, Option<&str>) {
+	match spec.rfind('@') {
+		Some(at) if at > 0 => (&spec[..at], Some(&spec[at + 1..]).filter(|v| !v.is_empty())),
+		_ => (spec, None),
+	}
+}
+
+/// A custom agent as settings describe it (app/aiden converts its settings
+/// struct into this).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Custom {
+	/// Its id.
+	pub id:      String,
+	/// Its name.
+	pub name:    String,
+	/// The program.
+	pub command: String,
+	/// Its arguments.
+	pub args:    Vec<String>,
+	/// Environment added on top of the process's.
+	pub env:     Vec<(String, String)>,
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn builtin_adapters_follow_the_registry_version() {
+		let root = tempfile::tempdir().unwrap();
+		let dirs = Dirs { agents: root.path().join("agents"), cache: root.path().join("cache") };
+		let registry: Registry = serde_json::from_str(
+			r#"{"version": "1.0.0", "agents": [{
+				"id": "claude-acp", "name": "Claude Agent", "version": "0.99.0",
+				"distribution": {"npx": {"package": "@agentclientprotocol/claude-agent-acp@0.99.0"}}
+			}]}"#,
+		)
+		.unwrap();
+		let agents = detect(&Inputs {
+			path:     OsStr::new(""),
+			dirs:     &dirs,
+			registry: Some(&registry),
+			custom:   &[],
+		});
+		let claude = agents.iter().find(|agent| agent.id == "claude").unwrap();
+		assert_eq!(claude.version.as_deref(), Some("0.99.0"));
+		assert!(matches!(&claude.launch, Launch::Npm { version, .. } if version == "0.99.0"));
+		assert!(claude.launch.supports_message_cut());
+		assert!(
+			agents
+				.iter()
+				.find(|a| a.id == "codex")
+				.unwrap()
+				.launch
+				.supports_message_cut()
+		);
+		assert!(
+			!agents
+				.iter()
+				.find(|a| a.id == "agy")
+				.unwrap()
+				.launch
+				.supports_message_cut()
+		);
+	}
+
+	#[test]
+	fn vibe_launches_its_acp_entry_point() {
+		let root = tempfile::tempdir().unwrap();
+		let bin = root.path().join("bin");
+		std::fs::create_dir(&bin).unwrap();
+		let dirs = Dirs { agents: root.path().join("agents"), cache: root.path().join("cache") };
+		let exec = |name: &str| {
+			let file = bin.join(if cfg!(windows) {
+				format!("{name}.exe")
+			} else {
+				name.to_owned()
+			});
+			std::fs::write(&file, "#!/bin/sh\n").unwrap();
+			#[cfg(unix)]
+			{
+				use std::os::unix::fs::PermissionsExt as _;
+				std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755)).unwrap();
+			}
+			file
+		};
+		let vibe = || {
+			detect(&Inputs {
+				path:     bin.as_os_str(),
+				dirs:     &dirs,
+				registry: None,
+				custom:   &[],
+			})
+			.into_iter()
+			.find(|agent| agent.id == "vibe")
+			.unwrap()
+		};
+		// The TUI alone doesn't make ACP available.
+		exec("vibe");
+		let agent = vibe();
+		assert!(!agent.available);
+		assert_eq!(agent.cli_path, None);
+		// With `vibe-acp` beside it, that entry point launches, with no
+		// arguments.
+		let acp = exec("vibe-acp");
+		let agent = vibe();
+		assert!(agent.available);
+		let spec = crate::launch::spec(&agent, &dirs, bin.as_os_str()).unwrap();
+		assert_eq!(spec.program, acp);
+		assert!(spec.args.is_empty());
+	}
+}

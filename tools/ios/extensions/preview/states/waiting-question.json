@@ -1,0 +1,37 @@
+{
+	"v": 2,
+	"state": "waiting",
+	"working": 1,
+	"waiting": 1,
+	"age_s": 18,
+	"text": {
+		"host": "studio",
+		"label": "omp · api",
+		"message": "Which database should sessions use?",
+		"agents": [
+			{
+				"app": "omp",
+				"vendor": "anthropic",
+				"model": "Opus 4.5",
+				"state": "waiting",
+				"age_s": 18,
+				"step": "waiting for decision",
+				"tokens": 94000,
+				"subs": 1
+			}
+		],
+		"ask": {
+			"id": "preview-question",
+			"kind": "question",
+			"text": "Which database should sessions use?",
+			"short": "Which DB?",
+			"detail": "SQLite keeps one file; Postgres scales out",
+			"scopes": false,
+			"options": [
+				"SQLite",
+				"Postgres"
+			],
+			"expires_in_s": 600
+		}
+	}
+}

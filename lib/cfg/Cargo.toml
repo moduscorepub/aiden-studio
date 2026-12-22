@@ -1,0 +1,11 @@
+[package]
+name = "aiden-cfg"
+description = "Target-class cfg aliases (`wasm`, `native`, `hosts`, `desktop`) that every crate's build script sets, so code names a target class instead of spelling its target list."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

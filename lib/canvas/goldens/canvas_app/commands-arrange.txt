@@ -1,0 +1,15 @@
+# Arranging the demo: pack everything into a block, stack it in a column,
+# then Tab from nothing selected to the first shape in reading order.
+seed demo
+run select_all
+run pack
+wait 400
+shot arrange-packed
+run stack_vertically
+run zoom_to_fit
+wait 600
+shot arrange-stacked
+key Escape
+key Tab
+wait 600
+shot arrange-tab

@@ -1,0 +1,159 @@
+/* omp's subagents on the phone (agents.rs; the host's html.tn-phone): the
+   way into an agent, the way home, and who you are talking to. The chat and
+   composer stay as they are; these are additions in omp's chip vocabulary.
+
+   - Task card agent rows are 58px finger rows with a chevron: the glyph,
+     the name in mono and an unread chip on the first line, what it does now
+     (or what it was asked, once done) on the second; a tap enters it.
+   - The HUD's agents segment gives way to a hold on the composer, which
+     lists the agents (agents.rs `list`; the host raises the list out of
+     the composer).
+   - Open, the viewing header's crumbs are finger targets and `esc main` is
+     a Main chip (no keycap on a phone).
+   - The agent hub (omp's picker) as the phone draws it: tree rows with a
+     status glyph, a mono name, and cost over context at the end. */
+
+@scope (html.tn-phone) {
+	html.tn-phone {
+		/* ---------- Task card rows */
+		/* a row and the line under it share the room kept for the chevron at the end and the
+		   text's start past the glyph */
+		.sf-agent {
+			--ag-end: 34px;
+			--ag-text: 22px;
+		}
+		.sf-agent-row.ag-enter {
+			position: relative;
+			align-items: flex-start;
+			gap: 8px;
+			min-height: 58px;
+			box-sizing: border-box;
+			margin: 0 -6px;
+			padding: 11px var(--ag-end) 0 6px;
+			border-radius: 10px;
+			> .sf-agent-g {
+				height: 18px;
+			}
+			> .sf-agent-name {
+				font-size: 14px;
+				line-height: 18px;
+			}
+			/* the role badge (task) says nothing a row needs; unread does */
+			> .sf-badge:not([data-tone]) {
+				display: none;
+			}
+			> .sf-badge {
+				align-self: center;
+				margin-top: -21px;
+			}
+			> .sf-agent-task {
+				display: none;
+			}
+			.sf-agent-stats {
+				line-height: 18px;
+				> :not(.time) {
+					display: none;
+				}
+			}
+		}
+		/* settled, the second line is what it was asked */
+		.sf-agent:not(.st-running) > .sf-agent-row.ag-enter {
+			flex-wrap: wrap;
+			row-gap: 2px;
+			> .sf-agent-task {
+				display: block;
+				order: 10;
+				flex: 1 0 calc(100% - var(--ag-text));
+				margin-left: var(--ag-text);
+				font-size: 13px;
+				line-height: 18px;
+				color: var(--t3);
+			}
+		}
+		/* running, it is the line under the row's first: the tool and intent */
+		.sf-agent-row.ag-enter + .sf-agent-now {
+			position: relative;
+			margin: -29px var(--ag-end) 11px var(--ag-text);
+			font-size: 13px;
+			line-height: 18px;
+			pointer-events: none;
+			.time {
+				display: none;
+			}
+		}
+		.ag-chev {
+			position: absolute;
+			top: 50%;
+			right: 10px;
+			width: 14px;
+			height: 14px;
+			margin-top: -7px;
+			color: var(--t4);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+
+		/* ---------- the HUD's agents segment: the composer's hold has it, so it takes no room, nor
+		   do the pill and the row it leaves empty; a segment after it loses its divider */
+		.ag-seg,
+		.sf-row[data-role='omp.hud.pill']:has(> .ag-seg:only-child),
+		.sf-row[data-role='omp.hud']:has(
+				> .sf-row[data-role='omp.hud.pill']:only-child > .ag-seg:only-child
+			) {
+			display: none;
+		}
+		.ag-seg + .sf-row[data-role='omp.hud.seg']::before {
+			display: none;
+		}
+
+		/* ---------- the viewing header, open: finger crumbs and a Main chip */
+		.sf-row[data-role='omp.composer.focus'] {
+			height: 44px;
+			gap: 6px;
+			margin-top: -8px;
+			padding-bottom: 6px;
+			font-size: 13px;
+		}
+		[data-role='omp.composer.crumb'] {
+			display: inline-flex;
+			align-items: center;
+			height: 44px;
+			padding: 0 2px;
+			font-size: 13px;
+		}
+		.sf-text[data-role='omp.composer.agent'] {
+			height: 26px;
+			padding: 0 10px;
+			font-size: 13px;
+			line-height: 26px;
+		}
+		.sf-row[data-role='omp.composer.exit'] {
+			height: 34px;
+			gap: 5px;
+			padding: 0 14px;
+			font: 550 13px/1 var(--sans);
+			text-transform: capitalize;
+			color: var(--t1);
+			background-color: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l2);
+		}
+
+		/* ---------- the agent hub (omp's picker) */
+		.sf-picker.ag-hub {
+			.pk-bar [data-v='view'],
+			.pk-bar [data-v='filter'],
+			.pk-bar [data-v='open'] {
+				display: none;
+			}
+		}
+	}
+
+	/* holds press in: a Task card's row, an agent picker's row, the composer while its hold lists
+	   the agents (agents.rs) */
+	html.tn-phone
+		:is(.sf-agent-row.ag-enter, :is(.ag-hub, .ag-defs) .pk-row[data-pk='row'], .ag-hold) {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+}

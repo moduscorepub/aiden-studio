@@ -1,0 +1,26 @@
+[package]
+name = "aiden-effects"
+description = "Optional native effects for `aiden-ui`: vendor `-aiden-*` CSS properties, procedural paints, analytic filters, snapshot and screen transitions and the GPU passes behind them, registered at boot by the `Effects` plugin."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+reduce-transparency = ["aiden-ui/reduce-transparency"]
+
+[dependencies]
+aiden-hash.workspace = true
+smallvec.workspace = true
+aiden-color.workspace = true
+aiden-i18n.workspace = true
+aiden-math.workspace = true
+aiden-ui.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+aiden-theme-rbc.workspace = true
+
+[lints]
+workspace = true

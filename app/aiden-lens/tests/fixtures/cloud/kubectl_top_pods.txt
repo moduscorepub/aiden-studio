@@ -1,0 +1,3 @@
+NAME                         CPU(cores)   MEMORY(bytes)
+web-7d4b9c6f8d-2xkqp         5m           24Mi
+worker-5c8f7b9d44-lq7wn      480m         512Mi

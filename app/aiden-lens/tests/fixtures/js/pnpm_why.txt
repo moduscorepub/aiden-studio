@@ -1,0 +1,7 @@
+has-flag@4.0.0
+├── demo@1.0.0 (dependencies)
+└─┬ supports-color@7.2.0
+  └─┬ chalk@4.1.2
+    └── demo@1.0.0 (dependencies)
+
+Found 1 version of has-flag

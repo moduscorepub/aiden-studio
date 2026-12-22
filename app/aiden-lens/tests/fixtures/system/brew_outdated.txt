@@ -1,0 +1,17 @@
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+==> Updated Homebrew from cc9ff034b1 to 0598628f51.
+Updated 4 taps (steipete/tap, blacktop/tap, charmbracelet/tap and homebrew/cask).
+==> New Casks
+font-aptos
+markpad: Markdown viewer and editor
+
+Warning: Skipping gromgit/fuse because it is not trusted. Run `brew trust gromgit/fuse` to trust it.
+aom
+atuin
+aws-c-common
+aws-c-s3
+awscli
+binaryen

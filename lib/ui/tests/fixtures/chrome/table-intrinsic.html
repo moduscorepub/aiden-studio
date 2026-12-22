@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Automatic table layout's column widths in Chrome: cells' min- and
+     max-content contributions, fixed (constrained) cell widths, colspan
+     distribution, replaced content and the separated border model. Cell
+     content is text-free so fonts play no part: a wrapping flex row of
+     fixed boxes has the widest box as its min-content width and their sum
+     as its max-content width. Generated cases: table.cases.txt
+     (tools/oracle/chrome/gen.ts). -->
+<style>
+body { margin: 0 }
+.case { position: relative; width: 760px; margin: 0 0 16px }
+table { border-collapse: collapse }
+td { padding: 0; vertical-align: top }
+.sep { border-collapse: separate }
+.pad td { padding: 0 3px; border: 1px solid }
+.fl { display: flex; flex-wrap: wrap }
+.fl > div { flex: none; height: 10px }
+</style>
+
+<!-- min-content and max-content: shrink-to-fit takes every max-content width -->
+<div class="case" id="max">
+	<table id="max-t"><tbody><tr>
+		<td id="max-a"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="max-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- between the min- and max-content guesses every auto column grows alike -->
+<div class="case" id="between">
+	<table id="between-t" style="width:150px"><tbody><tr>
+		<td id="between-a"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="between-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- narrower than every min-content width: the table overflows its width -->
+<div class="case" id="min">
+	<table id="min-t" style="width:40px"><tbody><tr>
+		<td id="min-a"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="min-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- wider than every max-content width: the excess by max-content width -->
+<div class="case" id="excess">
+	<table id="excess-t" style="width:400px"><tbody><tr>
+		<td id="excess-a"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="excess-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- a fixed cell width constrains its column: it fills first -->
+<div class="case" id="fixed">
+	<table id="fixed-t" style="width:110px"><tbody><tr>
+		<td id="fixed-a" style="width:120px"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="fixed-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+<div class="case" id="fixed-mid">
+	<table id="fixed-mid-t" style="width:180px"><tbody><tr>
+		<td id="fixed-mid-a" style="width:120px"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="fixed-mid-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+<div class="case" id="fixed-wide">
+	<table id="fixed-wide-t" style="width:400px"><tbody><tr>
+		<td id="fixed-wide-a" style="width:120px"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="fixed-wide-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- a fixed width under the content's min-content width does not shrink it -->
+<div class="case" id="fixed-under">
+	<table id="fixed-under-t"><tbody><tr>
+		<td id="fixed-under-a" style="width:20px"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="fixed-under-b"><div class="fl"><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- min-width and max-width on cells -->
+<div class="case" id="clamp">
+	<table id="clamp-t"><tbody><tr>
+		<td id="clamp-a" style="min-width:150px"><div class="fl"><div style="width:40px"></div><div style="width:60px"></div></div></td>
+		<td id="clamp-b" style="max-width:50px"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>
+
+<!-- a spanning cell wider than its columns' min-content widths -->
+<div class="case" id="span-min">
+	<table id="span-min-t" style="width:100px"><tbody>
+		<tr><td id="span-min-s" colspan="2"><div class="fl"><div style="width:150px"></div></div></td></tr>
+		<tr>
+			<td id="span-min-a"><div class="fl"><div style="width:40px"></div></div></td>
+			<td id="span-min-b"><div class="fl"><div style="width:20px"></div><div style="width:40px"></div></div></td>
+		</tr>
+	</tbody></table>
+</div>
+
+<!-- a spanning cell wider than its columns' max-content widths -->
+<div class="case" id="span-max">
+	<table id="span-max-t"><tbody>
+		<tr><td id="span-max-s" colspan="2"><div class="fl"><div style="width:30px"></div><div style="width:170px"></div></div></td></tr>
+		<tr>
+			<td id="span-max-a"><div class="fl"><div style="width:40px"></div></div></td>
+			<td id="span-max-b"><div class="fl"><div style="width:20px"></div><div style="width:40px"></div></div></td>
+		</tr>
+	</tbody></table>
+</div>
+
+<!-- a spanning cell over a constrained column: the auto one takes the excess -->
+<div class="case" id="span-fixed">
+	<table id="span-fixed-t"><tbody>
+		<tr><td id="span-fixed-s" colspan="2"><div class="fl"><div style="width:260px"></div></div></td></tr>
+		<tr>
+			<td id="span-fixed-a" style="width:50px"><div class="fl"><div style="width:20px"></div></div></td>
+			<td id="span-fixed-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div></div></td>
+		</tr>
+	</tbody></table>
+</div>
+
+<!-- a three-column span under a two-column one: fewest columns first -->
+<div class="case" id="span-nested">
+	<table id="span-nested-t"><tbody>
+		<tr><td id="span-nested-w" colspan="3"><div class="fl"><div style="width:330px"></div></div></td></tr>
+		<tr>
+			<td id="span-nested-s" colspan="2"><div class="fl"><div style="width:120px"></div></div></td>
+			<td id="span-nested-c"><div class="fl"><div style="width:30px"></div></div></td>
+		</tr>
+		<tr>
+			<td id="span-nested-a"><div class="fl"><div style="width:20px"></div></div></td>
+			<td id="span-nested-b"><div class="fl"><div style="width:40px"></div></div></td>
+			<td id="span-nested-d"></td>
+		</tr>
+	</tbody></table>
+</div>
+
+<!-- replaced content: fixed boxes count whole; a percentage width is compressible -->
+<div class="case" id="replaced">
+	<table id="replaced-t" style="width:100px"><tbody><tr>
+		<td id="replaced-a"><svg id="replaced-fixed" width="90" height="10" style="display:block"></svg></td>
+		<td id="replaced-b"><svg id="replaced-pct" width="120" height="10" style="display:block;width:50%"></svg></td>
+	</tr></tbody></table>
+</div>
+<div class="case" id="replaced-auto">
+	<table id="replaced-auto-t"><tbody><tr>
+		<td id="replaced-auto-a"><svg width="90" height="10" style="display:block"></svg></td>
+		<td id="replaced-auto-b"><svg id="replaced-auto-pct" width="120" height="10" style="display:block;max-width:50%"></svg></td>
+	</tr></tbody></table>
+</div>
+
+<!-- the separated model: 2px border-spacing, cells' padding and borders in their widths -->
+<div class="case" id="separate">
+	<table id="separate-t" class="sep pad" style="width:200px"><tbody><tr>
+		<td id="separate-a" style="width:60px"><div class="fl"><div style="width:40px"></div></div></td>
+		<td id="separate-b"><div class="fl"><div style="width:30px"></div><div style="width:30px"></div></div></td>
+	</tr></tbody></table>
+</div>

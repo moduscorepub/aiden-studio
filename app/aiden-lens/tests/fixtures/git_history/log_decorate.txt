@@ -1,0 +1,32 @@
+[33mcommit b62f51ac013db30054c3bf047e18fd90d3343997[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv0.5.1[m[33m)[m
+Author: Ada Lovelace <ada@example.com>
+Date:   Wed Sep 30 18:45:00 2026 +0200
+
+    docs: explain paging
+
+[33mcommit 3b48d85f2987e3f6bbeb97bff04e76b002dfcedc[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Ada Lovelace <ada@example.com>
+Date:   Mon Sep 28 09:15:00 2026 +0200
+
+    fix(lens): colored git log decorations
+    
+    Refs read as git paints them: HEAD cyan, branches green,
+    remotes red and tags yellow.
+
+[33mcommit 21c2a9a3ffad295326e4004a54dda5504b67b4a7[m[33m ([m[1;33mtag: [m[1;33mv0.5.0[m[33m, [m[1;31mfork/feature/pager[m[33m, [m[1;32mfeature/pager[m[33m)[m
+Author: Ada Lovelace <ada@example.com>
+Date:   Fri Sep 25 11:30:00 2026 +0200
+
+    feat(term): read scrollback pages
+    
+    PageUp and PageDown now page the scrollback at a prompt.
+    A running program still gets them.
+    
+    - kept Shift+PageUp
+    - documented the opt-out
+
+[33mcommit d899967b3be2ffad88c8772fde83fd79d042d1bc[m
+Author: Ada Lovelace <ada@example.com>
+Date:   Sun Sep 20 10:00:00 2026 +0200
+
+    init workspace

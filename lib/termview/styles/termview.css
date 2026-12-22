@@ -1,0 +1,1736 @@
+/* Terminal grids (aiden-termview): the cells are one painted element
+   (.tv-rows) that reads its colors from these properties at paint time.
+   The 16 ANSI colors are a theme-aware palette tuned for each background
+   (--ansi0…15); 256-color and truecolor runs are exact. Search marks use
+   --tv-m1…3. Hosts restyle the surface through --tv-bg / --tv-fg / --tv-cur /
+   --tv-sel and pick the face with --tv-font and --tv-weight (the next fit
+   measures the cell again, and the next paint shapes the rows again, when
+   the font size, the family or the weight changes); --tv-font-bold,
+   --tv-font-italic and --tv-font-bold-italic, when set, name the families
+   those runs shape with ahead of --tv-font; --tv-thicken, when set, thickens
+   the cells' text by that -aiden-font-thicken strength. It is the host's
+   Thicken text: the code and program output views in the terminal's face
+   (surface code, diff, shell and json rows, the editor's text, notebook
+   output) take it as well, never prose or UI chrome. */
+
+:root {
+	--tv-font: var(--mono);
+	--tv-bg: light-dark(#fcfcfb, #0b0b0c);
+	--tv-cur: light-dark(#2b2d33, #e4e4e7);
+	--tv-cur-ink: light-dark(#fcfcfb, #0b0b0c);
+	--tv-sel: var(--accent-tint-strong);
+	--tv-m1: light-dark(rgba(245, 177, 61, 0.42), rgba(245, 177, 61, 0.34));
+	--tv-m2: var(--accent-tint-strong);
+	--tv-m3: var(--live-tint-strong);
+}
+
+/* a terminal that is black in every theme (`.tv-night`): a theme's own colors are tuned for its
+   background, so it takes the palette below, dark side, instead */
+.tv-night {
+	color-scheme: dark;
+	--tv-bg: #000;
+}
+
+:root,
+.tv-night {
+	--tv-fg: light-dark(#1f2126, #e4e4e7);
+	--ansi0: light-dark(#1f2126, #50525a);
+	--ansi1: light-dark(#cf3a3f, #ff6166);
+	--ansi2: light-dark(#1d8a5a, #3ecf8e);
+	--ansi3: light-dark(#a86a00, #f5b13d);
+	--ansi4: light-dark(#2f5fe0, #5b8dff);
+	--ansi5: light-dark(#8a4fd8, #b98cff);
+	--ansi6: light-dark(#0f7f93, #35c7e6);
+	--ansi7: light-dark(#6f727b, #c9cad0);
+	--ansi8: light-dark(#80838c, #7a7c85);
+	--ansi9: light-dark(#e5484d, #ff8a8e);
+	--ansi10: light-dark(#2fae74, #6fe3b0);
+	--ansi11: light-dark(#c98a0b, #ffd27a);
+	--ansi12: light-dark(#3d6fff, #8fb6ff);
+	--ansi13: light-dark(#a86af4, #d2b3ff);
+	--ansi14: light-dark(#16a3c4, #7fdcf0);
+	--ansi15: light-dark(#9ea1a8, #f7f7f8);
+}
+
+/* ---------- grid */
+.tv {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	min-width: 0;
+	/* clip, not hidden: as a scroll container, the IME field parked at the cursor's row below a
+	   transcript scrolled back gave it room to scroll, and scrollIntoView (omp's rewind page)
+	   shifted the cover up out of the pane */
+	overflow: clip;
+	cursor: text;
+	user-select: none;
+	color: var(--tv-fg);
+	font-family: var(--tv-font);
+	font-weight: var(--tv-weight, 400);
+	font-size: var(--tv-fs, 12px);
+	line-height: var(--tv-lh, 17px);
+	/* the arrow instead of the I-beam (termview `Options::pointer`) */
+	&.arrow {
+		cursor: default;
+	}
+	/* the arrow while the program tracks the mouse and ⇧ is up (termview `grab_hover`) */
+	&.grabbed {
+		cursor: default;
+	}
+	/* the pointer on a URL a click opens (termview `url_hover`), after .arrow to win */
+	&.url {
+		cursor: pointer;
+	}
+}
+/* --tv-aside: the pane's right edge reserved for a sheet in the layer (Grid::set_aside) */
+.tv-grid {
+	position: absolute;
+	left: var(--tv-px);
+	top: var(--tv-py);
+	right: var(--tv-aside, 0px);
+	bottom: 0;
+}
+.tv-rows {
+	position: absolute;
+	inset: 0;
+}
+/* a mirror of the cells (Grid::mirror): live thumbnails, inset by the grid's padding */
+.tv-mirror {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	pointer-events: none;
+	color: var(--tv-fg);
+	font-family: var(--tv-font);
+	font-weight: var(--tv-weight, 400);
+	/* covered (Grid::set_cover): only its copy of the cover (Grid::mirror_cover) shows */
+	&.covered {
+		visibility: hidden;
+		> .tv-cover {
+			display: flex;
+			flex-direction: column;
+			visibility: visible;
+		}
+	}
+}
+/* a mini terminal (mini::Mini): output inline in other content, as tall as its lines; only the shown window paints;
+   the document selection runs through its cells (not a prompt sample's), with the prose around it, even where the
+   grid around it selects nothing */
+.tv-mini {
+	position: relative;
+	overflow: hidden;
+	color: var(--tv-fg);
+	font-family: var(--tv-font);
+	font-weight: var(--tv-weight, 400);
+	font-size: var(--tv-fs, 12px);
+	line-height: var(--tv-lh, 17px);
+	&:not(.tv-sample) {
+		cursor: text;
+		user-select: text;
+	}
+}
+/* the painted window: moved to wherever the viewport is */
+.tv-mini-rows {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+/* the cells' text, and the character a covering cursor shows, thickened by the host's strength */
+.tv-rows,
+.tv-mirror,
+.tv-mini-rows,
+.tv-cursor {
+	-aiden-font-thicken: var(--tv-thicken, none);
+}
+
+/* ---------- surface hosts (Aiden Surface Protocol): blocks drawn in their
+   anchor rows' place (the grid sets top; height is the content's), the live
+   surface's dock pinned to the bottom, overlays over the pane, and a
+   screen-mode surface covering it. The blocks end above the dock, or run
+   on under it to its floor, or under all of a floating one, fading into
+   the background through a narrow band of blur (Grid::set_underlap,
+   Grid::set_floor, Grid::set_docking: bottom, mask-image and filter): the grid
+   sets them inline (and --tv-dock-h on
+   the back pill and scrollbar), never a custom property on .tv, which
+   every block would inherit */
+.tv-blocks {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: var(--tv-py, 0px);
+	z-index: 1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.tv-block {
+	position: absolute;
+	left: 0;
+	right: var(--tv-px, 0px);
+	pointer-events: auto;
+	cursor: auto;
+	&.gone {
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.tv-mirror & {
+		right: 0;
+	}
+}
+.tv-mirror .tv-dock {
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+/* the dock sizes to its content but never past the pane's top: a column its surface's dock region
+   shrinks in, so what scrolls inside (a tall ask's options) scrolls instead of running off */
+.tv-dock {
+	position: absolute;
+	left: var(--tv-px);
+	right: calc(var(--tv-px) + var(--tv-aside, 0px));
+	bottom: var(--tv-py);
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100% - 2 * var(--tv-py, 0px));
+	cursor: auto;
+	/* let go of a slot (Grid::set_slot), it glides from there back down to the bottom;
+	   seated, it follows the slot at once, and standing over a hidden foot (Grid::set_shown,
+	   .raised) it rides the edge of what shows as that moves */
+	transition: bottom 0.6s spring(600ms, 0.12);
+	&.seated,
+	&.raised {
+		transition: none;
+	}
+}
+/* the block of a slot the dock sits over, lifted to center it (Grid::set_slot): let go, it
+   settles back as the dock glides down */
+.tv-block {
+	transition: padding-top 0.6s spring(600ms, 0.12);
+	&.grid-selected::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: color-mix(in srgb, var(--tv-sel) 50%, transparent);
+		pointer-events: none;
+	}
+	&.lifted {
+		transition: none;
+	}
+}
+.tv-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+	pointer-events: none;
+	cursor: auto;
+}
+.tv-cover {
+	position: absolute;
+	inset: var(--tv-py) var(--tv-px);
+	z-index: 3;
+	display: none;
+	/* clip, not hidden: only its screen surface's main scrolls, never the cover itself */
+	overflow: clip;
+	cursor: auto;
+	.tv.covered & {
+		display: flex;
+		flex-direction: column;
+	}
+	/* warming (Grid::set_cover): laid out unseen while its page fills, the grid still showing under it */
+	.tv.warming & {
+		display: flex;
+		flex-direction: column;
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+.tv {
+	&.covered .tv-rows,
+	&.covered .tv-blocks,
+	&.covered .tv-fx,
+	&.covered .tv-cursor,
+	&.covered .tv-dock,
+	&.covered .tv-layer,
+	&.covered .tv-bar,
+	&.covered .tv-back {
+		visibility: hidden;
+	}
+	/* .scrolled and .far are read off the control itself, here and below
+	   (Grid::state_class): a rule reading them off .tv has every element of
+	   the view checked against it when one flips */
+	& .tv-back.scrolled {
+		bottom: calc(12px + var(--tv-dock-h, 0px));
+	}
+}
+
+/* ---------- cursor and input */
+.tv-cursor {
+	position: absolute;
+	z-index: 2;
+	border-radius: 2px;
+	background: var(--tv-cur);
+	color: var(--tv-cur-ink);
+	white-space: pre;
+	text-align: center;
+	pointer-events: none;
+	&.thin {
+		border-radius: 1px;
+	}
+	/* the grid options' soft block */
+	&.soft {
+		border-radius: 40% / 25%;
+	}
+	&.off {
+		background: transparent;
+		color: transparent;
+	}
+	&.hollow {
+		background: transparent;
+		color: transparent;
+		box-shadow: inset 0 0 0 1px var(--tv-cur);
+		opacity: 0.7;
+	}
+	&.thin.hollow {
+		background: var(--tv-cur);
+		box-shadow: none;
+		opacity: 0.4;
+	}
+	&.gone {
+		display: none;
+	}
+}
+/* the grid options' smooth blink: the cursor fades out, and back in quickly, in steps of about 1/30 s (a fade eased
+   at the display's rate draws every frame); aiden-code's cursor::blink paints the editors' fade in the same steps */
+.tv.smooth-blink .tv-cursor {
+	animation: tv-cursor-in 0.1s steps(3);
+	&.off {
+		background: var(--tv-cur);
+		color: var(--tv-cur-ink);
+		opacity: 0;
+		animation: tv-cursor-out 0.25s steps(8);
+	}
+}
+/* each from the shown or hidden opacity to the cursor's own (a hollow one's 0.7) */
+@keyframes tv-cursor-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes tv-cursor-out {
+	from {
+		opacity: 1;
+	}
+}
+/* a program reading a password: the cursor is a lock in its color (Grid::set_password_input), blinking and hollow
+   (dimmed) like the cursor; as the last rule it outranks the shape, blink and hollow rules above */
+.tv .tv-cursor.lock {
+	background: transparent;
+	color: var(--tv-cur);
+	box-shadow: none;
+	border-radius: 0;
+	svg {
+		position: absolute;
+		top: 0;
+	}
+	&.off {
+		color: transparent;
+	}
+	&.hollow {
+		opacity: 0.5;
+	}
+}
+.tv.smooth-blink .tv-cursor.lock.off {
+	color: var(--tv-cur);
+}
+/* the cursor's trails and pulses (aiden-kit caret.rs), painted in its color under it; .top: the composer
+   caret's, and its stand-in while it glides, over the dock */
+.tv-fx {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	color: var(--tv-cur);
+	&.top {
+		z-index: 4;
+	}
+}
+
+/* ---------- the composer's caret (a surface editor in the dock) as the grid options style it (Grid::set_options):
+   a picked shape whatever Vim's mode or the chat style ask (an underline as the full-height caret's inset bottom
+   edge, so it sits at the line's foot), and a still, paused or unfocused pane's steady caret */
+.tv .tv-dock {
+	&.caret-block .sf-ed-text .sf-caret,
+	&.caret-underline .sf-ed-text .sf-caret {
+		width: var(--sf-cw, 0.6em);
+		line-height: inherit;
+	}
+	&.caret-block .sf-editor.focused .sf-ed-text .sf-caret {
+		opacity: 0.6;
+	}
+	&.caret-soft .sf-ed-text .sf-caret {
+		border-radius: 40% / 25%;
+	}
+	&.caret-underline .sf-ed-text .sf-caret {
+		border-radius: 0;
+		background: transparent;
+		box-shadow: inset 0 -2px 0 var(--tv-cur, var(--accent));
+	}
+	&.caret-bar .sf-ed-text .sf-caret {
+		width: 2px;
+	}
+	&.caret-steady .sf-editor.focused .sf-caret {
+		animation: none;
+	}
+	&.caret-fade .sf-editor.focused .sf-caret {
+		animation: tv-caret-fade 1s steps(6) infinite;
+	}
+	.sf-still &.caret-fade .sf-editor.focused .sf-caret,
+	.sf-paused &.caret-fade .sf-editor.focused .sf-caret,
+	.sf-unfocused &.caret-fade .sf-editor.focused .sf-caret,
+	.sf-blurred &.caret-fade .sf-editor.focused .sf-caret,
+	&.caret-fade .sf-still .sf-editor.focused .sf-caret,
+	&.caret-fade .sf-paused .sf-editor.focused .sf-caret,
+	&.caret-fade .sf-unfocused .sf-editor.focused .sf-caret,
+	&.caret-fade .sf-blurred .sf-editor.focused .sf-caret {
+		animation: none;
+	}
+	.sf-caret.tv-gliding {
+		visibility: hidden;
+	}
+}
+@keyframes tv-caret-fade {
+	0%,
+	30% {
+		opacity: 1;
+	}
+	50%,
+	80% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+/* a grid idle past the caret blink timeout (Grid::blink, aiden_ui::CARET_BLINK_TIMEOUT_MS): the carets of its
+   content hold solid until the next input; important to win over each kind's own blink, whichever sheet is later */
+.tv.caret-idle .sf-caret,
+.tv.caret-idle .sf-otp-caret,
+.tv.caret-idle .sf-select-caret,
+.tv.caret-idle .pk-search .caret {
+	animation: none !important;
+}
+.tv-input {
+	position: absolute;
+	z-index: 3;
+	width: 2px;
+	height: var(--tv-lh, 17px);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	overflow: hidden;
+	font: inherit;
+	color: transparent;
+	caret-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	opacity: 0;
+	pointer-events: none;
+	&:focus,
+	&:focus-visible {
+		outline: none;
+		box-shadow: none;
+	}
+	/* IME composition: the cells draw the marked text inline at the terminal cursor (underlined, cell-aligned), a
+     surface editor at its caret (Grid::set_caret, .sf-ed-preedit); the hidden field sits at the composition's
+     caret, where the system anchors its candidate window */
+}
+
+/* ---------- the floating chip: one recipe for everything that floats over
+   the grid (back to live, the prompt stepper, Copied, a lens block's bar,
+   fold cards). The host's floating glass (`--pop-fill`, `--pop-filter`),
+   never `opacity` < 1 at rest, and its black shadow ladder. Each chip senses
+   what lies under it and flips with it both ways, as Apple's small glass
+   does: its `color-scheme` picks the glass's appearance and the host's inks
+   (`--glass-t*`, `--glass-l*`, which it wears as its own); its ink is
+   vibrant. */
+:root {
+	--tv-chip-ladder:
+		0 0 0 0.5px rgb(0 0 0/12%), 0 1px 2px rgb(0 0 0/10%), 0 4px 12px rgb(0 0 0/12%);
+	--tv-chip-shadow: var(--pop-shadow, var(--tv-chip-ladder));
+}
+
+/* ---------- back to live: one capsule, the floating chip. Laid out whole
+   (label · arrow), it rests clipped to its 28px disc at the arrow and, under
+   the pointer, its clip opens leftward over the label: one material, one
+   object, no layout animated and no tooltip repeating the label (the label
+   is its name). Scrolling back shows it, many times a day: a 100ms fade, no
+   travel. It lights under the pointer at once and eases back over .15s; the
+   press lands on its frame, the release takes .3s. It stands 3px clear of
+   the scrollbar's platter (3px in, 14px wide) */
+.tv-back {
+	position: absolute;
+	right: calc(20px + var(--tv-aside, 0px));
+	bottom: 12px;
+	z-index: 4;
+	display: none;
+	flex-direction: row-reverse;
+	align-items: center;
+	height: 28px;
+	min-width: 28px;
+	padding: 0 7px;
+	border-radius: 999px;
+	clip-path: inset(0 0 0 calc(100% - 28px) round 14px);
+	font: 500 12px/1 var(--sans);
+	letter-spacing: -0.003em;
+	font-variant-numeric: tabular-nums;
+	color: var(--t3);
+	cursor: default;
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	box-shadow: var(--tv-chip-shadow);
+	-aiden-backdrop-sense: auto;
+	--t1: var(--glass-t1);
+	--t2: var(--glass-t2);
+	--t3: var(--glass-t3);
+	--t4: var(--glass-t4);
+	--l1: var(--glass-l1);
+	--l2: var(--glass-l2);
+	-aiden-vibrancy: secondary;
+	transition:
+		color 0.15s var(--ease),
+		box-shadow 0.15s var(--ease),
+		clip-path 0.2s var(--ease),
+		transform 0.3s var(--out);
+	animation: tvBack 0.1s var(--ease);
+	&:-aiden-backdrop-dark {
+		color-scheme: dark;
+	}
+	&:-aiden-backdrop-light:where([data-theme='dark'] *) {
+		color-scheme: light;
+	}
+	&:hover,
+	&:focus-visible {
+		clip-path: inset(0 round 14px);
+	}
+	&:hover {
+		color: var(--t1);
+		-aiden-vibrancy: primary;
+		transition:
+			color 0s,
+			box-shadow 0.15s var(--ease),
+			clip-path 0.4s var(--out),
+			transform 0.3s var(--out);
+	}
+	&:active {
+		transform: scale(0.97);
+		transition:
+			color 0s,
+			transform 0.1s var(--out);
+	}
+	&:focus-visible {
+		outline: none;
+		box-shadow:
+			0 0 0 1px var(--accent),
+			0 0 0 4px var(--accent-border);
+	}
+	.ico {
+		flex: none;
+		width: 14px;
+		height: 14px;
+	}
+	/* the label sits inside the capsule, before the arrow. At rest it takes
+	   no room, so the button's box is the disc (hover, focus and a11y bounds
+	   match what's drawn); opening, it takes its room at once (the box grows
+	   leftward under the clip, nothing visible moves) and the clip reveals
+	   it; closing, the clip folds it away first and its room goes after */
+	.lbl {
+		max-width: 0;
+		padding: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		color: var(--t1);
+		-aiden-vibrancy: primary;
+		transition:
+			max-width 0s 0.2s,
+			padding 0s 0.2s;
+	}
+	&:hover .lbl,
+	&:focus-visible .lbl {
+		max-width: 160px;
+		padding: 0 10px 0 3px;
+		transition:
+			max-width 0s,
+			padding 0s;
+	}
+	/* the phone's label (below) */
+	.latest,
+	.turn {
+		display: none;
+	}
+	.tv &.scrolled {
+		display: inline-flex;
+	}
+}
+/* on a phone: a 44pt glass pill centred above the dock (a chat's working
+   row and composer), "↓ Latest" and, while the program works, the live
+   turn ("● turn 11", Grid::set_live). It shows from a screen back (.far),
+   rising 8px as it fades in, and fades out over .15s; a tap glides to the
+   end (Grid::glide_to_end) */
+html.tn-phone .tv-back {
+	left: 50%;
+	right: auto;
+	gap: 6px;
+	height: var(--tp-ctl);
+	padding: 0 18px 0 16px;
+	flex-direction: row;
+	clip-path: none;
+	font: 500 var(--tp-text) / 1 var(--sans);
+	color: var(--t1);
+	opacity: 0;
+	pointer-events: none;
+	transform: translateX(-50%) translateY(8px);
+	-aiden-vibrancy: primary;
+	background-image: linear-gradient(transparent, transparent);
+	animation: none;
+	transition:
+		opacity 0.15s var(--ease),
+		transform 0.15s var(--ease),
+		background-image 0.3s var(--out);
+	&:hover {
+		color: var(--t1);
+	}
+	.ico {
+		width: 16px;
+		height: 16px;
+		color: var(--t2);
+	}
+	.lbl {
+		display: none;
+	}
+	.latest {
+		display: inline;
+	}
+}
+html.tn-phone .tv .tv-back.far {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateX(-50%);
+	transition:
+		opacity 0.3s var(--out),
+		transform 0.3s var(--out),
+		background-image 0.3s var(--out);
+	&:active {
+		transform: translateX(-50%) scale(0.97);
+		background-image: linear-gradient(var(--tp-tint), var(--tp-tint));
+		transition:
+			transform 0.1s var(--out),
+			background-image 0s;
+	}
+}
+html.tn-phone .tv.live .tv-back {
+	.turn {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-left: 4px;
+		font: 400 var(--tp-meta) / 1 var(--sans);
+		color: var(--live-ink);
+		-aiden-vibrancy: none;
+		&::before {
+			content: '';
+			width: 6px;
+			height: 6px;
+			border-radius: 999px;
+			background: var(--live);
+		}
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html.tn-phone .tv-back,
+	html.tn-phone .tv .tv-back.far,
+	html.tn-phone .tv .tv-back.far:active {
+		transform: translateX(-50%);
+	}
+}
+@keyframes tvBack {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ---------- touch controls (Grid::set_touch, inline.rs): on a touch screen
+   the rows that hold something to do carry a pill on the row itself, and a
+   prompt stepper stands in for the back pill. A pill's button is a 44px
+   finger target centered on its row, transparent; only its pill paints, so
+   the rows around stay readable. */
+.tv.touch .tv-back {
+	display: none;
+}
+/* a chat (an agent's transcript) keeps its Latest pill on the phone, naming
+   the live turn, in place of the terminal's prompt stepper */
+html.tn-phone .tn-pane.agent .tv.touch .tv-back {
+	display: flex;
+}
+html.tn-phone .tn-pane.agent .tv.touch .tv-step {
+	display: none;
+}
+.tv-chips {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	z-index: 1;
+	overflow: hidden;
+	pointer-events: none;
+	.tv.covered & {
+		visibility: hidden;
+	}
+}
+.tv-chip {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	--tv-chip-h: 44px;
+	height: var(--tv-chip-h);
+	margin-top: calc((var(--tv-lh, 17px) - var(--tv-chip-h)) / 2);
+	padding: 0;
+	pointer-events: auto;
+	cursor: default;
+	-webkit-tap-highlight-color: transparent;
+	&.gone {
+		display: none;
+	}
+	&.fail {
+		right: 4px;
+	}
+	&.fold {
+		left: 0;
+	}
+	&:focus-visible {
+		outline: none;
+	}
+	&:focus-visible .tv-chip-pill {
+		box-shadow:
+			0 0 0 1px var(--accent),
+			0 0 0 3px var(--accent-border);
+	}
+}
+.tv-chip-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 10px;
+	/* controls-lint: allow command status chip */
+	border-radius: 999px;
+	white-space: nowrap;
+	transition:
+		background-color 0.3s var(--out),
+		transform 0.3s var(--out);
+	.tv-chip:active & {
+		transform: scale(0.97);
+		transition:
+			background-color 0s,
+			transform 0.1s var(--out);
+	}
+	/* a failed command: the status and duration in the error's tone, mono
+	   numbers, on a faint tint of it */
+	.fail & {
+		height: 26px;
+		font: 500 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--bad-ink);
+		background-color: var(--bad-tint);
+		/* controls-lint: allow command status chip */
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+	}
+	.fail:active & {
+		background-color: var(--bad-tint-strong);
+	}
+	.fail & .x {
+		font-size: 11px;
+	}
+	.fail & .more {
+		color: var(--bad-ink);
+	}
+	/* a fold: the floating chip over the marker row, its action in the accent */
+	.fold & {
+		height: 32px;
+		padding: 0 14px;
+		border-radius: 10px;
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		font-variant-numeric: tabular-nums;
+		font-family: var(--sans);
+		color: var(--t2);
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--tv-chip-shadow);
+		-aiden-backdrop-sense: auto;
+		--t1: var(--glass-t1);
+		--t2: var(--glass-t2);
+		--t3: var(--glass-t3);
+		--t4: var(--glass-t4);
+		--l1: var(--glass-l1);
+		--l2: var(--glass-l2);
+		-aiden-vibrancy: secondary;
+	}
+	.fold &:-aiden-backdrop-dark {
+		color-scheme: dark;
+	}
+	:where([data-theme='dark']) .fold &:-aiden-backdrop-light {
+		color-scheme: light;
+	}
+	.fold:active & {
+		background: var(--fill-3);
+	}
+}
+
+/* the prompt stepper: previous · next · back to live, three 44px segments
+   on a glass capsule bottom right, away from the live end only. It rises
+   6px and fades in, and fades out at half the time. */
+.tv-step {
+	position: absolute;
+	right: calc(12px + var(--tv-aside, 0px));
+	bottom: calc(12px + var(--tv-dock-h, 0px));
+	z-index: 4;
+	display: flex;
+	align-items: stretch;
+	height: 44px;
+	border-radius: 999px;
+	overflow: hidden;
+	color: var(--t1);
+	/* the floating chip's small glass and the host's shadow step, as the back pill */
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	-aiden-backdrop-sense: auto;
+	--t1: var(--glass-t1);
+	--t2: var(--glass-t2);
+	--t3: var(--glass-t3);
+	--t4: var(--glass-t4);
+	--l1: var(--glass-l1);
+	--l2: var(--glass-l2);
+	-aiden-vibrancy: primary;
+	--tv-float-shadow:
+		0 0 0 0.5px var(--pop-edge, rgb(0 0 0 / 20%)), 0 12px 30px -10px rgba(0, 0, 0, 0.36);
+	box-shadow: var(--pop-shadow, var(--tv-float-shadow));
+	opacity: 0;
+	transform: translateY(6px);
+	pointer-events: none;
+	transition:
+		opacity 0.12s var(--ease),
+		transform 0.12s var(--ease);
+	&:-aiden-backdrop-dark {
+		color-scheme: dark;
+	}
+	&:-aiden-backdrop-light:where([data-theme='dark'] *) {
+		color-scheme: light;
+	}
+	.tv &.scrolled {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+		transition:
+			opacity 0.2s var(--out),
+			transform 0.2s var(--out);
+	}
+	.tv.covered & {
+		visibility: hidden;
+	}
+}
+.tv-step-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-width: 48px;
+	height: 44px;
+	padding: 0 12px;
+	font: 500 15px/1 var(--sans);
+	letter-spacing: -0.006em;
+	font-variant-numeric: tabular-nums;
+	color: var(--t1);
+	transition: background-color 0.3s var(--out);
+	-webkit-tap-highlight-color: transparent;
+	& + & {
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	&:active {
+		background-color: var(--fill-2);
+		transition: background-color 0s;
+	}
+	.ico {
+		flex: none;
+		width: 16px;
+		height: 16px;
+	}
+	&.live {
+		padding: 0 16px 0 14px;
+		color: var(--accent-ink);
+		-aiden-vibrancy: none;
+	}
+	.lbl {
+		display: inline-block;
+	}
+	.lbl.roll-a {
+		animation: tvRollA 0.2s var(--out);
+	}
+	.lbl.roll-b {
+		animation: tvRollB 0.2s var(--out);
+	}
+}
+@keyframes tvRollA {
+	from {
+		opacity: 0;
+		transform: translateY(40%);
+	}
+}
+@keyframes tvRollB {
+	from {
+		opacity: 0;
+		transform: translateY(40%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tv-step,
+	.tv .tv-step.scrolled {
+		transform: none;
+		transition: opacity 0.15s var(--ease);
+	}
+	.tv-chip:active .tv-chip-pill {
+		transform: none;
+	}
+}
+
+/* ---------- overlay scrollbar: a kit rail (Grid::bar) painting the thumb
+   and the marks' ticks into its content box, the track, which presses map
+   through too (rail::track_rect); the padding sets it in from the
+   element's sides and ends. It appears on the frame of the scroll (.on)
+   or when the pointer nears the right edge, fades after; the thumb
+   (-aiden-rail-thumb, a color that transitions) brightens and widens
+   under the pointer at once and while dragged, and eases back over .15s.
+   Under the pointer the bar stands on a platter, as a page control's dots
+   do (UIPageControl's automatic background): the element itself becomes a
+   capsule of the popovers' glass with their edge and shadow, forming at
+   once and letting go over .15s, the thumb and ticks on it, the thumb
+   concentric, 3px in all round.
+   The capsule keeps 3px clear of the pane's side and square ends
+   (--tv-bar-end: the element's end inset, which a dock's lift adds to,
+   Grid::dock_styles). Where the host rounds the corner an end runs into
+   (--tv-corner-tr, --tv-corner-br: the pane's top-right and bottom-right
+   radii), the capsule's end centre sits level with the corner's, so it
+   runs concentric with it and the gap holds round the curve: the corner's
+   radius less the capsule's (--tv-bar-r) inside the pane's end */
+.tv-bar {
+	--tv-bar-end: 3px;
+	--tv-bar-r: 7px;
+	position: absolute;
+	top: max(var(--tv-bar-end), calc(var(--tv-corner-tr, 0px) - var(--tv-bar-r)));
+	right: calc(var(--tv-aside, 0px) + 3px);
+	bottom: max(var(--tv-bar-end), calc(var(--tv-corner-br, 0px) - var(--tv-bar-r)));
+	z-index: 4;
+	box-sizing: border-box;
+	width: 14px;
+	padding: 3px 3px 3px 5px;
+	border-radius: var(--tv-bar-r);
+	pointer-events: none;
+	visibility: hidden;
+	opacity: 0;
+	cursor: default;
+	-aiden-rail-thumb: var(--t3);
+	-aiden-rail-mark: var(--t3);
+	-aiden-rail-lit: var(--accent);
+	-aiden-rail-hover: var(--t1);
+	box-shadow: none;
+	transition:
+		opacity 0.35s var(--ease),
+		padding-left 0.15s var(--ease),
+		backdrop-filter 0.15s var(--ease),
+		box-shadow 0.15s var(--ease),
+		-aiden-rail-thumb 0.15s var(--ease);
+	&.docked {
+		bottom: calc(var(--tv-dock-h) + var(--tv-py, 0px) + var(--tv-bar-end));
+	}
+	&.has {
+		pointer-events: auto;
+		visibility: visible;
+	}
+	&.on,
+	&.always {
+		opacity: 1;
+		transition:
+			opacity 0s,
+			padding-left 0.15s var(--ease),
+			backdrop-filter 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			-aiden-rail-thumb 0.15s var(--ease);
+	}
+	&:hover,
+	&.drag {
+		opacity: 1;
+		padding-left: 3px;
+		-aiden-rail-thumb: var(--t2);
+		background-color: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		transition:
+			opacity 0s,
+			padding-left 0s,
+			backdrop-filter 0s,
+			box-shadow 0s,
+			-aiden-rail-thumb 0s;
+	}
+	&.at-mark {
+		cursor: pointer;
+	}
+	&.never {
+		display: none;
+	}
+}
+/* marks (Grid::set_marks): a chat's prompts as a minimap of dashes that
+   stays on the track while the content scrolls; the one being read is lit
+   and longer, the hovered one longest and names itself (the rail's title),
+   each easing there (the painter's own ease). The thumb becomes a soft lens
+   over them, there on the frame the bar would show and fading over .35s
+   after; it is 2px in from the platter's sides and ends, which round at its
+   4px radius plus those 2px. At rest the ticks wait 4px further right, out
+   of the reading's way, and slide into place as the bar shows or the
+   pointer comes */
+.tv-bar.has.marked {
+	--tv-bar-r: 6px;
+	opacity: 1;
+	right: calc(var(--tv-aside, 0px) + 1px);
+	padding: 2px 0 2px 2px;
+	-aiden-rail-thumb: transparent;
+	transition:
+		right 0.35s var(--ease),
+		padding-right 0.35s var(--ease),
+		backdrop-filter 0.15s var(--ease),
+		box-shadow 0.15s var(--ease),
+		-aiden-rail-thumb 0.35s var(--ease);
+	&.on,
+	&:hover,
+	&.drag {
+		right: calc(var(--tv-aside, 0px) + 3px);
+		padding-right: 2px;
+	}
+	&.on {
+		-aiden-rail-thumb: var(--l2);
+		transition:
+			right 0.2s var(--ease),
+			padding-right 0.2s var(--ease),
+			backdrop-filter 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			-aiden-rail-thumb 0s;
+	}
+	&:hover,
+	&.drag {
+		-aiden-rail-thumb: var(--l3);
+		transition:
+			right 0.2s var(--ease),
+			padding-right 0.2s var(--ease),
+			backdrop-filter 0s,
+			box-shadow 0s,
+			-aiden-rail-thumb 0s;
+	}
+}
+/* the turn rail's scrubber (rail.rs): on a phone a finger held .3s on a
+   chat's rail grabs it (.scrub); the rail widens 10 → 30pt on a snappy
+   spring, its ticks riding in toward the middle on its right padding with
+   the lens gone, a knob follows the finger and a glass bubble beside it
+   names the turn; on the lift the rail narrows over .2s */
+.tv-grip {
+	display: none;
+}
+html.tn-phone {
+	.tv-bar.has.marked {
+		transition:
+			opacity 0.35s var(--ease),
+			right 0.2s var(--ease),
+			width 0.2s var(--ease),
+			padding-right 0.2s var(--ease),
+			-aiden-rail-thumb 0.35s var(--ease);
+		/* the pill is the bar's own background, 2px in from each side (its
+		   clear side borders), so the dashes paint over it */
+		&.scrub {
+			width: 34px;
+			padding-right: 7px;
+			border-left: 2px solid transparent;
+			border-right: 2px solid transparent;
+			border-radius: 999px;
+			background-clip: padding-box;
+			background-color: var(--fill-3);
+			box-shadow: none;
+			opacity: 1;
+			-aiden-rail-thumb: transparent;
+			transition:
+				opacity 0.12s var(--ease),
+				width spring(500ms, 0.15),
+				padding-right spring(500ms, 0.15);
+			.tv-grip {
+				display: block;
+			}
+		}
+	}
+	.tv-grip {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 0;
+		z-index: 1;
+		pointer-events: none;
+	}
+	.tv-knob {
+		position: absolute;
+		top: -10px;
+		right: 7px;
+		width: 20px;
+		height: 20px;
+		border-radius: 999px;
+		background: light-dark(var(--bg-4), var(--t1));
+		box-shadow:
+			0 0 0 1px var(--l2),
+			0 2px 8px rgba(0, 0, 0, 0.3);
+	}
+	.tv-bubble {
+		position: absolute;
+		top: -24px;
+		right: calc(100% + 10px);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		height: 48px;
+		max-width: 240px;
+		padding: 0 14px;
+		border-radius: 14px;
+		white-space: nowrap;
+		/* a readout, not a control: frosted glass toward the opaque popover color */
+		background: var(--pop-fill);
+		backdrop-filter: glass(frosted, var(--bg-6));
+		box-shadow: var(--tv-chip-shadow);
+		b {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font: 500 var(--tp-text) / 1.1 var(--sans);
+			letter-spacing: -0.003em;
+			color: var(--t1);
+		}
+		span {
+			font: 400 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	/* the ticks keep their place instead of sliding into it */
+	.tv-bar.has.marked {
+		right: calc(var(--tv-aside, 0px) + 3px);
+		padding-right: 2px;
+	}
+	html.tn-phone .tv-bar.has.marked,
+	html.tn-phone .tv-bar.has.marked.scrub {
+		transition: opacity 0.12s var(--ease);
+	}
+}
+/* rubber band: the cells spring back to rest after an overscroll */
+.tv-grid.settle {
+	transition: transform 450ms spring(450ms, 0);
+}
+
+/* ---------- copy feedback: the copied cells flash (a plain fill fade) and
+   the floating chip settles at the selection's trailing end on its row,
+   both from the frame of the copy (.a/.b alternate to restart) */
+.tv-flashes {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	/* a surface's copy (Grid::flash_copied_at): its node may sit in a sheet in the layer */
+	&.over {
+		z-index: 7;
+	}
+}
+.tv-flash {
+	position: absolute;
+	border-radius: 3px;
+	opacity: 0;
+	.tv-flashes.over & {
+		border-radius: 6px;
+	}
+	.tv-flashes.on.a & {
+		animation: tvFlashA 0.7s var(--out) forwards;
+	}
+	.tv-flashes.on.b & {
+		animation: tvFlashB 0.7s var(--out) forwards;
+	}
+}
+@keyframes tvFlashA {
+	0% {
+		opacity: 1;
+		background: var(--accent-tint-strong);
+	}
+	100% {
+		opacity: 0;
+		background: var(--accent-tint-strong);
+	}
+}
+@keyframes tvFlashB {
+	0% {
+		opacity: 1;
+		background: var(--accent-tint-strong);
+	}
+	100% {
+		opacity: 0;
+		background: var(--accent-tint-strong);
+	}
+}
+.tv-copied {
+	position: absolute;
+	z-index: 5;
+	display: none;
+	align-items: center;
+	gap: 5px;
+	height: 22px;
+	padding: 0 9px 0 7px;
+	border-radius: 999px;
+	font: 500 12px/1 var(--sans);
+	letter-spacing: -0.003em;
+	white-space: nowrap;
+	color: var(--t1);
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	pointer-events: none;
+	box-shadow: var(--tv-chip-shadow);
+	-aiden-backdrop-sense: auto;
+	--t1: var(--glass-t1);
+	--t2: var(--glass-t2);
+	--t3: var(--glass-t3);
+	--t4: var(--glass-t4);
+	--l1: var(--glass-l1);
+	--l2: var(--glass-l2);
+	-aiden-vibrancy: primary;
+	&:-aiden-backdrop-dark {
+		color-scheme: dark;
+	}
+	&:-aiden-backdrop-light:where([data-theme='dark'] *) {
+		color-scheme: light;
+	}
+	.ico {
+		width: 12px;
+		height: 12px;
+		stroke-width: 1.8;
+		color: var(--ok);
+		-aiden-vibrancy: none;
+	}
+	&.over {
+		z-index: 8;
+	}
+	&.on {
+		display: inline-flex;
+		&.a {
+			animation: tvCopiedA 0.95s var(--out) forwards;
+		}
+		&.b {
+			animation: tvCopiedB 0.95s var(--out) forwards;
+		}
+	}
+}
+@keyframes tvCopiedA {
+	0% {
+		opacity: 0;
+		transform: translateX(-4px) scale(0.96);
+	}
+	14% {
+		opacity: 1;
+		transform: none;
+	}
+	72% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+		transform: none;
+	}
+}
+@keyframes tvCopiedB {
+	0% {
+		opacity: 0;
+		transform: translateX(-4px) scale(0.96);
+	}
+	14% {
+		opacity: 1;
+		transform: none;
+	}
+	72% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+		transform: none;
+	}
+}
+
+/* ---------- native prompt bars (prompt.rs): a shell prompt's information
+   line as chips over its row, left and right sides; a past prompt's bar is a
+   quiet divider between commands. Chips are chrome, set in the UI face: the
+   fit lays out and measures each shortened directory.
+   .measure lays a bar out whole while the grid measures it; .cut drops a
+   right-hand segment that doesn't fit. Tones set --pb-tone */
+.tv-pbars {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+/* native bars are Aiden-drawn chrome: the UI face (prompt.rs measures it) */
+.tv-pb {
+	position: absolute;
+	left: 0;
+	display: flex;
+	align-items: center;
+	height: var(--tv-lh, 17px);
+	font-family: var(--sans);
+	font-size: 12px;
+	letter-spacing: -0.003em;
+	font-variant-numeric: tabular-nums;
+	overflow: hidden;
+	white-space: pre;
+	&.gone {
+		display: none;
+	}
+}
+.tv.covered .tv-pbars {
+	visibility: hidden;
+}
+.tv-pb-l,
+.tv-pb-r {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.tv-pb-l {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+}
+.tv-pb-r {
+	flex: none;
+}
+/* the air between the sides: at most the three cells prompt.rs keeps */
+.tv-pb-rule {
+	flex: 1 1 0;
+	min-width: 16px;
+}
+.tv-pb.measure .tv-pb-l,
+.tv-pb.measure .tv-pb-chip {
+	flex: none;
+	overflow: visible;
+}
+.kit-chip.tv-pb-chip {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex: 0 1 auto;
+	min-width: 0;
+	height: calc(var(--tv-lh, 17px) - 3px);
+	padding: 0 7px;
+	border-radius: 6px;
+	font-family: var(--sans);
+	overflow: hidden;
+	color: var(--t2);
+	background: var(--fill-2);
+	--pb-tone: var(--t3);
+	&.cut {
+		display: none;
+	}
+	.ico {
+		flex: none;
+		width: 12px;
+		height: 12px;
+		color: var(--pb-tone);
+		&.lock {
+			width: 11px;
+			height: 11px;
+			margin-left: -1px;
+			color: var(--t3);
+		}
+	}
+}
+.tv-pb-t {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* a row too narrow even for the shortened directory clips git first */
+.tv-pb-chip.k-dir {
+	flex-shrink: 0;
+}
+.tv-pb-t .sp {
+	margin-left: 0.6em;
+}
+.tv-pb-chip {
+	&.t-accent,
+	&.t-info {
+		--pb-tone: var(--accent);
+		--pb-ink: var(--accent-ink, var(--accent));
+	}
+	&.t-success {
+		--pb-tone: var(--ok);
+		--pb-ink: var(--ok-ink, var(--ok));
+	}
+	&.t-warning {
+		--pb-tone: var(--warn);
+		--pb-ink: var(--warn-ink, var(--warn));
+	}
+	&.t-error {
+		--pb-tone: var(--bad);
+		--pb-ink: var(--bad-ink, var(--bad));
+	}
+	&.t-pending,
+	&.t-muted {
+		--pb-tone: var(--t4);
+		color: var(--t3);
+	}
+	&.t-accent,
+	&.t-info,
+	&.t-success,
+	&.t-warning,
+	&.t-error {
+		color: var(--pb-ink);
+		background: none;
+	}
+	&.t-accent::before,
+	&.t-info::before,
+	&.t-success::before,
+	&.t-warning::before,
+	&.t-error::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: var(--pb-tone);
+		opacity: 0.1;
+	}
+	&.t-pending .tv-pb-t {
+		animation: tvPbWait 1.4s var(--ease) infinite;
+	}
+}
+@keyframes tvPbWait {
+	50% {
+		opacity: 0.45;
+	}
+}
+/* the time of day is a fact, not a chip */
+.tv-pb-chip.k-time {
+	padding: 0 2px;
+	background: none;
+	color: var(--t3);
+}
+/* spans: a directory reads dim up to its anchor; git counts carry their meaning */
+.tv-pb {
+	.s-path {
+		color: var(--t3);
+	}
+	.s-anchor,
+	.s-branch {
+		color: var(--t1);
+	}
+	.s-strong {
+		font-weight: 550;
+	}
+	.s-tag,
+	.s-commit,
+	.s-ahead,
+	.s-behind {
+		color: var(--t2);
+	}
+	.s-stash,
+	.s-untracked,
+	.s-muted {
+		color: var(--t3);
+	}
+	.s-staged {
+		color: var(--ok-ink, var(--ok-ink));
+	}
+	.s-modified {
+		color: var(--warn-ink, var(--warn-ink));
+		/* git's modified count: a 5px dot, the pane header's mark */
+		&::before {
+			content: '';
+			display: inline-block;
+			width: 5px;
+			height: 5px;
+			margin: 0 3px 1px 0;
+			border-radius: 50%;
+			background: currentColor;
+			vertical-align: middle;
+		}
+	}
+	.s-conflicted,
+	.s-action,
+	.s-error {
+		color: var(--bad-ink, var(--bad-ink));
+	}
+	.s-num {
+		font-variant-numeric: tabular-nums;
+	}
+	/* a past prompt: a hairline divider carrying the facts, dim, no fills */
+	&.past {
+		.tv-pb-l,
+		.tv-pb-r {
+			gap: 12px;
+		}
+		.tv-pb-rule {
+			min-width: 0;
+			height: 1px;
+			margin: 0 10px;
+			background: var(--l2);
+		}
+		.tv-pb-chip {
+			padding: 0;
+			gap: 4px;
+			background: none;
+			color: var(--t4);
+			--pb-tone: var(--t4);
+			&::before {
+				display: none;
+			}
+			.ico {
+				width: 11px;
+				height: 11px;
+			}
+		}
+		.s-path,
+		.s-branch,
+		.s-tag,
+		.s-commit,
+		.s-ahead,
+		.s-behind,
+		.s-stash,
+		.s-untracked,
+		.s-staged,
+		.s-modified {
+			color: var(--t4);
+		}
+		.s-anchor {
+			color: var(--t3);
+			font-weight: 400;
+		}
+		.tv-pb-chip.t-error {
+			color: var(--bad-ink, var(--bad-ink));
+			--pb-tone: var(--bad);
+		}
+	}
+}
+
+/* ---------- shaped prompt bars (shape.rs): the grid paints their blocks as
+   vector shapes in the user's prompt shape. --tv-pb-rule: how far a thin
+   divider between two blocks of one color is off their background (toward
+   white on a dark one, black on a light one); --tv-pb-past: how much of its
+   colors a past prompt's bar keeps over the grid's background */
+:root {
+	--tv-pb-rule: 0.3;
+	--tv-pb-past: 0.25;
+}
+
+/* ---------- the find's current match, over the other marks: a solid
+   find-indicator fill, not just a stronger alpha */
+:root {
+	--tv-hit: light-dark(rgb(255, 214, 10), rgb(255, 204, 0));
+}
+/* a text selection in the grid's surface blocks (a lens's table, list or
+   markdown) takes the grid's own selection tint, so one drag reads the same
+   over cells and over blocks */
+.tv ::selection {
+	background: var(--tv-sel);
+}
+/* the host's link underline in the cells (Grid::set_links: a ⌘-hovered path) */
+:root {
+	--tv-link: var(--accent);
+}
+/* a new current match pops in (Apple's find indicator): a copy of its
+   plate scales from 1.25 back onto it over 120ms and fades. The plate and
+   its dark ink are painted by the grid (paint.rs) */
+.tv-hitpulse {
+	position: absolute;
+	z-index: 1;
+	display: none;
+	border-radius: 3px;
+	pointer-events: none;
+	background: var(--tv-hit);
+	box-shadow: 0 1px 3px rgb(0 0 0/25%);
+	opacity: 0;
+	&.on {
+		display: block;
+		&.a {
+			animation: tvHitA 0.3s var(--out) forwards;
+		}
+		&.b {
+			animation: tvHitB 0.3s var(--out) forwards;
+		}
+	}
+}
+@keyframes tvHitA {
+	0% {
+		opacity: 0.9;
+		transform: scale(1.25);
+	}
+	40% {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+@keyframes tvHitB {
+	0% {
+		opacity: 0.9;
+		transform: scale(1.25);
+	}
+	40% {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+/* reduced motion: the copy feedback holds still for its moment instead */
+@media (prefers-reduced-motion: reduce) {
+	.tv-hitpulse.on {
+		animation: none !important;
+		opacity: 0;
+	}
+	.tv-copied.on {
+		animation: none !important;
+		opacity: 1;
+	}
+	.tv-flashes.on .tv-flash {
+		animation: none !important;
+		opacity: 1;
+		background: var(--accent-tint-strong);
+	}
+}
+
+/* ---------- touch selection (termview `touchsel`, TermHost::touch_select):
+   teardrop handles at the selection's ends (44px targets), the loupe above a
+   dragged handle's finger, and the band over the selected rows the host's
+   edit menu hangs from (.tv-tsel-anchor; .below / .inside place it) */
+.tv-tsel {
+	position: absolute;
+	inset: 0;
+	z-index: 8;
+	pointer-events: none;
+	display: none;
+	&.on {
+		display: block;
+	}
+}
+.tv-tsel-anchor {
+	position: absolute;
+	left: 0;
+	right: 0;
+	&.gone {
+		display: none;
+	}
+}
+.tv-handle {
+	position: absolute;
+	width: 44px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	pointer-events: auto;
+	touch-action: none;
+	animation: tvHandleIn 0.35s spring(350ms, 0.15) both;
+	&.gone {
+		display: none;
+	}
+	&.start {
+		justify-content: flex-end;
+	}
+	& .stem {
+		width: 2px;
+		height: 17px;
+		flex: none;
+		border-radius: 1px;
+		background: var(--accent);
+	}
+	&.start .stem {
+		height: calc(100% - 28px);
+	}
+	&.end .stem {
+		height: calc(100% - 28px);
+	}
+	& .knob {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		border-radius: 999px;
+		background: var(--accent);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+	}
+	&.start .knob {
+		margin-bottom: -1px;
+	}
+	&.end .knob {
+		margin-top: -1px;
+	}
+}
+@keyframes tvHandleIn {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+.tv-loupe {
+	position: absolute;
+	width: 124px;
+	height: 48px;
+	overflow: hidden;
+	border-radius: 999px;
+	display: none;
+	background: var(--tv-bg, var(--bg-6));
+	box-shadow:
+		0 0 0 0.5px var(--pop-edge, rgb(0 0 0 / 20%)),
+		0 12px 30px -10px rgba(0, 0, 0, 0.5),
+		inset 0 1px 0 var(--glass-hi);
+	.tv-tsel.dragging & {
+		display: block;
+		animation: tvLoupeIn 0.16s var(--out) both;
+	}
+	& .tv-mirror {
+		transform-origin: 0 0;
+		transform: scale(1.4);
+	}
+}
+@keyframes tvLoupeIn {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tv-handle {
+		animation: tvHandleFade 0.15s linear both;
+	}
+	.tv-tsel.dragging .tv-loupe {
+		animation: tvHandleFade 0.12s linear both;
+	}
+}
+@keyframes tvHandleFade {
+	from {
+		opacity: 0;
+	}
+}

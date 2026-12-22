@@ -1,0 +1,81 @@
+aiden-color v0.1.0 (/work/aiden/crates/color)
+├── bytemuck v1.25.2
+│   └── bytemuck_derive v1.12.1 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v3.0.9
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+└── cssparser v0.38.0
+    ├── cssparser-macros v0.7.1 (proc-macro)
+    │   ├── quote v1.0.47 (*)
+    │   └── syn v3.0.9 (*)
+    ├── dtoa-short v0.3.5
+    │   └── dtoa v1.0.11
+    ├── itoa v1.0.18
+    ├── phf v0.14.0
+    │   ├── phf_macros v0.14.0 (proc-macro)
+    │   │   ├── phf_generator v0.14.0
+    │   │   │   ├── fastrand v2.5.0
+    │   │   │   └── phf_shared v0.14.0
+    │   │   │       └── siphasher v1.0.4
+    │   │   ├── phf_shared v0.14.0 (*)
+    │   │   ├── proc-macro2 v1.0.107 (*)
+    │   │   ├── quote v1.0.47 (*)
+    │   │   └── syn v2.0.119
+    │   │       ├── proc-macro2 v1.0.107 (*)
+    │   │       ├── quote v1.0.47 (*)
+    │   │       └── unicode-ident v1.0.27
+    │   └── phf_shared v0.14.0 (*)
+    └── smallvec v1.16.4
+
+aiden-thread v0.1.0 (/work/aiden/crates/thread)
+├── flume v0.12.0
+│   ├── futures-core v0.3.34
+│   ├── futures-sink v0.3.34
+│   └── spin v0.9.9
+│       └── lock_api v0.4.14
+│           └── scopeguard v1.2.0
+├── libc v0.2.191
+├── parking_lot v0.12.5
+│   ├── lock_api v0.4.14 (*)
+│   └── parking_lot_core v0.9.12
+│       ├── cfg-if v1.0.5
+│       ├── libc v0.2.191
+│       └── smallvec v1.16.4
+├── rayon v1.12.0
+│   ├── either v1.19.0
+│   └── rayon-core v1.13.0
+│       ├── crossbeam-deque v0.8.8
+│       │   ├── crossbeam-epoch v0.9.21
+│       │   │   └── crossbeam-utils v0.8.23
+│       │   └── crossbeam-utils v0.8.23
+│       └── crossbeam-utils v0.8.23
+├── tokio v1.54.1
+│   ├── bytes v1.12.1
+│   ├── libc v0.2.191
+│   ├── mio v1.2.4
+│   │   └── libc v0.2.191
+│   ├── pin-project-lite v0.2.17
+│   ├── signal-hook-registry v1.4.8
+│   │   ├── errno v0.3.14
+│   │   │   └── libc v0.2.191
+│   │   └── libc v0.2.191
+│   ├── socket2 v0.6.5
+│   │   └── libc v0.2.191
+│   └── tokio-macros v2.7.2 (proc-macro)
+│       ├── proc-macro2 v1.0.107 (*)
+│       ├── quote v1.0.47 (*)
+│       └── syn v3.0.9 (*)
+└── tracing v0.1.44
+    ├── log v0.4.34
+    ├── pin-project-lite v0.2.17
+    ├── tracing-attributes v0.1.31 (proc-macro)
+    │   ├── proc-macro2 v1.0.107 (*)
+    │   ├── quote v1.0.47 (*)
+    │   └── syn v2.0.119 (*)
+    └── tracing-core v0.1.36 (/work/aiden/vendor/tracing-core)
+        └── once_cell v1.21.4

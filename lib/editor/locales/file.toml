@@ -1,0 +1,783 @@
+[file_toolbar.file]
+en = "File"
+fr = "Fichier"
+
+[file_toolbar.location]
+en = "Location"
+fr = "Emplacement"
+
+[file_toolbar.location_input]
+en = "Open a path, or :line to go to a line"
+fr = "Saisissez un chemin pour l’ouvrir ou :line pour atteindre une ligne"
+
+[file_toolbar.location_placeholder]
+en = "Path, or :line[:column]"
+fr = "Chemin ou :line[:column]"
+
+[file_toolbar.location_title]
+en = "{path}  ⌘L"
+fr = "{path}  ⌘L"
+
+[file_toolbar.location_path]
+en = "Location: {path}"
+fr = "Emplacement : {path}"
+
+[file_toolbar.back]
+en = "Back"
+fr = "Précédent"
+
+[file_toolbar.forward]
+en = "Forward"
+fr = "Suivant"
+
+[file_toolbar.more]
+en = "More"
+fr = "Plus"
+
+[file_toolbar.find]
+en = "Find"
+fr = "Rechercher"
+
+[file_toolbar.share]
+en = "Share"
+fr = "Partager"
+
+[file_toolbar.edit]
+en = "Edit"
+fr = "Modifier"
+
+[file_toolbar.view]
+en = "View"
+fr = "Afficher"
+
+[file_toolbar.mode_shortcut]
+en = "{label}  {keys}"
+fr = "{label}  {keys}"
+
+[file_mode.text]
+en = "Text"
+fr = "Texte"
+
+[file_mode.rendered]
+en = "Rendered"
+fr = "Rendu"
+
+[file_mode.source]
+en = "Source"
+fr = "Source"
+
+[file_mode.image]
+en = "Image"
+fr = "Image"
+
+[file_mode.model]
+en = "Model"
+fr = "Modèle"
+
+[file_mode.hex]
+en = "Hex"
+fr = "Hexadécimal"
+
+[file_mode.preview]
+en = "Preview"
+fr = "Aperçu"
+
+[file_mode.info]
+en = "Info"
+fr = "Infos"
+
+[file_mode.table]
+en = "Table"
+fr = "Tableau"
+
+[file_mode.document]
+en = "Document"
+fr = "Document"
+
+[file_mode.picture]
+en = "Picture"
+fr = "Image"
+
+[file_mode.show_text]
+en = "Show text"
+fr = "Afficher le texte"
+
+[file_mode.show_rendered]
+en = "Show rendered"
+fr = "Afficher le rendu"
+
+[file_mode.show_source]
+en = "Show source"
+fr = "Afficher la source"
+
+[file_mode.show_image]
+en = "Show image"
+fr = "Afficher l’image"
+
+[file_mode.show_model]
+en = "Show model"
+fr = "Afficher le modèle"
+
+[file_mode.show_hex]
+en = "Show hex"
+fr = "Afficher en hexadécimal"
+
+[file_mode.show_preview]
+en = "Show preview"
+fr = "Afficher l’aperçu"
+
+[file_mode.show_info]
+en = "Show info"
+fr = "Afficher les informations"
+
+[file_mode.show_table]
+en = "Show table"
+fr = "Afficher le tableau"
+
+[file_mode.show_document]
+en = "Show document"
+fr = "Afficher le document"
+
+[file_actions.save]
+en = "Save"
+fr = "Enregistrer"
+
+[file_actions.save_as]
+en = "Save As…"
+fr = "Enregistrer sous…"
+
+[file_actions.copy_as_markdown]
+en = "Copy as Markdown"
+fr = "Copier au format Markdown"
+
+[file_actions.revert_to_saved]
+en = "Revert to Saved"
+fr = "Rétablir la version enregistrée"
+
+[file_actions.reopen_with_encoding]
+en = "Reopen with Encoding"
+fr = "Rouvrir avec un autre encodage"
+
+[file_actions.line_endings]
+en = "Line Endings"
+fr = "Fins de ligne"
+
+[file_actions.wrap_lines]
+en = "Wrap Lines"
+fr = "Activer le retour automatique à la ligne"
+
+[file_actions.show_document]
+en = "Show Document"
+fr = "Afficher le document"
+
+[file_actions.open_as_text_anyway]
+en = "Open as Text Anyway"
+fr = "Ouvrir quand même en mode texte"
+
+[file_actions.view_as_hex_menu]
+en = "View as Hex"
+fr = "Afficher en hexadécimal"
+
+[file_actions.view_as_hex]
+en = "View as hex"
+fr = "Afficher en hexadécimal"
+
+[file_actions.open_in_default_app_menu]
+en = "Open in Default App"
+fr = "Ouvrir dans l’application par défaut"
+
+[file_actions.open_in_default_app]
+en = "Open in default app"
+fr = "Ouvrir dans l’application par défaut"
+
+[file_actions.open_in]
+en = "Open in…"
+fr = "Ouvrir dans…"
+
+[file_actions.copy_path]
+en = "Copy Path"
+fr = "Copier le chemin"
+
+[file_actions.copy_relative_path]
+en = "Copy Relative Path"
+fr = "Copier le chemin relatif"
+
+[file_actions.discard_restored_changes]
+en = "Discard Restored Changes"
+fr = "Ignorer les modifications restaurées"
+
+[file_actions.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[file_actions.reveal]
+en = "Reveal"
+fr = "Afficher dans le dossier"
+
+[file_actions.close]
+en = "Close"
+fr = "Fermer"
+
+[file_actions.create_folders]
+en = "Create folders"
+fr = "Créer les dossiers"
+
+[file_actions.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[file_actions.compare]
+en = "Compare"
+fr = "Comparer"
+
+[file_actions.keep_mine]
+en = "Keep mine"
+fr = "Garder ma version"
+
+[file_actions.use_disk_version]
+en = "Use disk version"
+fr = "Utiliser la version sur le disque"
+
+[file_actions.use_disk]
+en = "Use disk"
+fr = "Utiliser la version sur le disque"
+
+[file_actions.recreate]
+en = "Recreate"
+fr = "Recréer"
+
+[file_actions.save_to_recreate]
+en = "Save to recreate"
+fr = "Enregistrer pour recréer"
+
+[file_failure.not_found]
+en = "No file at {name}"
+fr = "Aucun fichier à l’emplacement {name}"
+
+[file_failure.denied]
+en = "Permission denied"
+fr = "Accès refusé"
+
+[file_failure.is_directory]
+en = "This is a folder"
+fr = "Cet élément est un dossier"
+
+[file_failure.too_large]
+en = "Too large to preview ({size})"
+fr = "Fichier trop volumineux pour l’aperçu ({size})"
+
+[file_failure.unsupported]
+en = "Unsupported image format"
+fr = "Format d’image non pris en charge"
+
+[file_failure.disconnected]
+en = "Host disconnected"
+fr = "Hôte déconnecté"
+
+[file_failure.open]
+en = "Couldn't open the file"
+fr = "Impossible d’ouvrir le fichier"
+
+[file_failure.save]
+en = "Couldn't save."
+fr = "Impossible d’enregistrer."
+
+[file_size.bytes]
+en = "{value} B"
+fr = "{value} o"
+
+[file_size.kilobytes]
+en = "{value} KB"
+fr = "{value} Ko"
+
+[file_size.megabytes]
+en = "{value} MB"
+fr = "{value} Mo"
+
+[file_size.gigabytes]
+en = "{value} GB"
+fr = "{value} Go"
+
+[file_size.terabytes]
+en = "{value} TB"
+fr = "{value} To"
+
+[file_metadata.extension_kind]
+en = "{extension} file"
+fr = "Fichier {extension}"
+
+[file_metadata.kind]
+en = "Kind"
+fr = "Type"
+
+[file_metadata.size]
+en = "Size"
+fr = "Taille"
+
+[file_metadata.modified]
+en = "Modified"
+fr = "Dernière modification"
+
+[file_metadata.phone_reason]
+en = "{reason}. Open it in another app, or read its bytes."
+fr = "{reason}. Ouvrez le fichier dans une autre application ou consultez ses octets."
+
+[file_metadata.desktop_reason]
+en = "{reason}. Opens in the default app."
+fr = "{reason}. S’ouvre dans l’application par défaut."
+
+[file_metadata.phone_unavailable]
+en = "Aiden can't draw this. Open it in another app, or read its bytes."
+fr = "Aiden ne peut pas afficher ce fichier. Ouvrez-le dans une autre application ou consultez ses octets."
+
+[file_metadata.external]
+en = "Opens in the default app."
+fr = "S’ouvre dans l’application par défaut."
+
+[file_metadata.no_preview]
+en = "No preview for this format."
+fr = "Aucun aperçu pour ce format."
+
+[file_metadata.info_dialog]
+en = "File information"
+fr = "Informations sur le fichier"
+
+[file_status.modified_at]
+en = "Modified {when}"
+fr = "Modifié {when}"
+
+[file_status.saving]
+en = "Saving"
+fr = "Enregistrement en cours"
+
+[file_status.edited]
+en = "Edited"
+fr = "Modifié"
+
+[file_status.saving_hint]
+en = "Saving…"
+fr = "Enregistrement en cours…"
+
+[file_status.unsaved_hint]
+en = "Unsaved changes  ⌘S"
+fr = "Modifications non enregistrées  ⌘S"
+
+[file_status.read_only]
+en = "Read-only"
+fr = "Lecture seule"
+
+[file_status.new_file]
+en = "New file"
+fr = "Nouveau fichier"
+
+[file_status.new_file_hint]
+en = "Saving creates it  ⌘S"
+fr = "Enregistrer pour créer le fichier  ⌘S"
+
+[file_status.opened_as]
+en = "Opened as {name}"
+fr = "Ouvert en tant que {name}"
+
+[file_status.opened_as_hint]
+en = "Not valid UTF-8: reopen with another encoding"
+fr = "UTF-8 non valide : rouvrir avec un autre encodage"
+
+[file_status.large_file]
+en = "Large file — some features off"
+fr = "Fichier volumineux — certaines fonctions sont désactivées"
+
+[file_status.restored]
+en = "Restored unsaved changes"
+fr = "Modifications non enregistrées restaurées"
+
+[file_status.restored_hint]
+en = "Unsaved changes kept from your last session · Discard in ⋯"
+fr = "Modifications non enregistrées conservées depuis votre dernière session · Ignorer via ⋯"
+
+[file_status.updated]
+en = "Updated from disk"
+fr = "Mis à jour depuis le disque"
+
+[file_disk.after_line]
+en = "after line {line}"
+fr = "après la ligne {line}"
+
+[file_disk.line]
+en = "line {line}"
+fr = "ligne {line}"
+
+[file_disk.lines]
+en = "lines {start}–{end}"
+fr = "lignes {start}–{end}"
+
+[file_disk.start_after_line]
+en = "After line {line}"
+fr = "Après la ligne {line}"
+
+[file_disk.start_line]
+en = "Line {line}"
+fr = "Ligne {line}"
+
+[file_disk.start_lines]
+en = "Lines {start}–{end}"
+fr = "Lignes {start}–{end}"
+
+[file_disk.same_text]
+en = "The disk's text is the same as yours now."
+fr = "Le texte sur le disque est maintenant identique au vôtre."
+
+[file_disk.changed_one]
+en = "{place} changed there. "
+fr = "Sur le disque, modification à cet endroit : {place}. "
+
+[file_disk.changed_two]
+en = "{first} and {second} changed there. "
+fr = "Sur le disque, modifications aux endroits suivants : {first} et {second}. "
+
+[file_disk.changed_many]
+en = "{count} places changed there, from {first}. "
+fr = "Sur le disque, modifications à {count} endroits, à partir de {first}. "
+
+[file_disk.keep_text]
+en = "Your text stays until you choose."
+fr = "Votre texte est conservé jusqu’à ce que vous fassiez un choix."
+
+[file_disk.keep_edit]
+en = "Your edit to {place} stays until you choose."
+fr = "Votre modification ({place}) est conservée jusqu’à ce que vous fassiez un choix."
+
+[file_disk.conflict_title]
+en = "Changed on disk since you edited it"
+fr = "Modifié sur le disque depuis votre intervention"
+
+[file_disk.conflict_bar]
+en = "Changed on disk since you edited it."
+fr = "Le fichier a changé sur le disque depuis que vous l’avez modifié."
+
+[file_disk.deleted_title]
+en = "Deleted on disk"
+fr = "Supprimé du disque"
+
+[file_disk.deleted_bar]
+en = "Deleted on disk."
+fr = "Le fichier a été supprimé du disque."
+
+[file_disk.deleted_dirty]
+en = "Your text is still here: save it to recreate the file, or close it."
+fr = "Votre texte est toujours là : enregistrez-le pour recréer le fichier ou fermez-le."
+
+[file_disk.deleted_clean]
+en = "Save to recreate the file, or close it."
+fr = "Enregistrez pour recréer le fichier ou fermez-le."
+
+[file_git.staged_hint]
+en = "{count, plural, one {{count} staged change against HEAD · next change  ⌥F5} other {{count} staged changes against HEAD · next change  ⌥F5}}"
+fr = "{count, plural, one {{count} modification indexée par rapport à HEAD · modification suivante  ⌥F5} other {{count} modifications indexées par rapport à HEAD · modification suivante  ⌥F5}}"
+
+[file_git.unstaged_hint]
+en = "{count, plural, one {{count} unstaged change against the index · next change  ⌥F5} other {{count} unstaged changes against the index · next change  ⌥F5}}"
+fr = "{count, plural, one {{count} modification non indexée par rapport à l’index · modification suivante  ⌥F5} other {{count} modifications non indexées par rapport à l’index · modification suivante  ⌥F5}}"
+
+[file_git.phone_hint]
+en = "{count, plural, one {{count} change · next change} other {{count} changes · next change}}"
+fr = "{count, plural, one {{count} modification · modification suivante} other {{count} modifications · modification suivante}}"
+
+[file_git.change]
+en = "{count, plural, one {change} other {changes}}"
+fr = "{count, plural, one {modification} other {modifications}}"
+
+[file_git.previous]
+en = "Previous change"
+fr = "Modification précédente"
+
+[file_git.next]
+en = "Next change"
+fr = "Modification suivante"
+
+[file_encoding.utf_8]
+en = "UTF-8"
+fr = "UTF-8"
+
+[file_encoding.utf_16le]
+en = "UTF-16 LE"
+fr = "UTF-16 LE"
+
+[file_encoding.utf_16be]
+en = "UTF-16 BE"
+fr = "UTF-16 BE"
+
+[file_encoding.windows_1252]
+en = "Western (Windows 1252)"
+fr = "Occidental (Windows 1252)"
+
+[file_encoding.iso_8859_1]
+en = "Western (ISO Latin 1)"
+fr = "Occidental (ISO Latin 1)"
+
+[file_encoding.iso_8859_15]
+en = "Western (ISO Latin 9)"
+fr = "Occidental (ISO Latin 9)"
+
+[file_encoding.macintosh]
+en = "Western (Mac OS Roman)"
+fr = "Occidental (Mac OS Roman)"
+
+[file_encoding.windows_1250]
+en = "Central European (Windows 1250)"
+fr = "Europe centrale (Windows 1250)"
+
+[file_encoding.windows_1251]
+en = "Cyrillic (Windows 1251)"
+fr = "Cyrillique (Windows 1251)"
+
+[file_encoding.koi8_r]
+en = "Cyrillic (KOI8-R)"
+fr = "Cyrillique (KOI8-R)"
+
+[file_encoding.windows_1253]
+en = "Greek (Windows 1253)"
+fr = "Grec (Windows 1253)"
+
+[file_encoding.windows_1254]
+en = "Turkish (Windows 1254)"
+fr = "Turc (Windows 1254)"
+
+[file_encoding.windows_1255]
+en = "Hebrew (Windows 1255)"
+fr = "Hébreu (Windows 1255)"
+
+[file_encoding.windows_1256]
+en = "Arabic (Windows 1256)"
+fr = "Arabe (Windows 1256)"
+
+[file_encoding.shift_jis]
+en = "Japanese (Shift JIS)"
+fr = "Japonais (Shift JIS)"
+
+[file_encoding.euc_jp]
+en = "Japanese (EUC)"
+fr = "Japonais (EUC)"
+
+[file_encoding.euc_kr]
+en = "Korean (EUC)"
+fr = "Coréen (EUC)"
+
+[file_encoding.gbk]
+en = "Chinese Simplified (GBK)"
+fr = "Chinois simplifié (GBK)"
+
+[file_encoding.gb18030]
+en = "Chinese Simplified (GB 18030)"
+fr = "Chinois simplifié (GB 18030)"
+
+[file_encoding.big5]
+en = "Chinese Traditional (Big5)"
+fr = "Chinois traditionnel (Big5)"
+
+[file_encoding.lf]
+en = "LF (macOS, Linux)"
+fr = "LF (macOS, Linux)"
+
+[file_encoding.crlf]
+en = "CRLF (Windows)"
+fr = "CRLF (Windows)"
+
+[file_merge.resolved_ours]
+en = "✓ Resolved (Ours)"
+fr = "✓ Résolu (version locale)"
+
+[file_merge.resolved_theirs]
+en = "✓ Resolved (Theirs)"
+fr = "✓ Résolu (version entrante)"
+
+[file_merge.resolved_both]
+en = "✓ Resolved (Both)"
+fr = "✓ Résolu (les deux versions)"
+
+[file_merge.ours_fallback]
+en = "ours"
+fr = "version locale"
+
+[file_merge.theirs_fallback]
+en = "theirs"
+fr = "version entrante"
+
+[file_merge.ours]
+en = "Ours ({name})"
+fr = "Version locale ({name})"
+
+[file_merge.theirs]
+en = "Theirs ({name})"
+fr = "Version entrante ({name})"
+
+[file_merge.region]
+en = "Merge conflicts"
+fr = "Conflits de fusion"
+
+[file_merge.previous]
+en = "Previous conflict"
+fr = "Conflit précédent"
+
+[file_merge.next]
+en = "Next conflict"
+fr = "Conflit suivant"
+
+[file_merge.stage_hint]
+en = "Stage the resolved file and go back"
+fr = "Indexer le fichier après résolution et revenir en arrière"
+
+[file_merge.stage]
+en = "Stage Resolved"
+fr = "Indexer le fichier résolu"
+
+[file_merge.unchanged_range]
+en = "Lines {start}–{end}"
+fr = "Lignes {start}–{end}"
+
+[file_merge.unchanged]
+en = "⋯ {count} unchanged lines"
+fr = "⋯ {count} lignes inchangées"
+
+[file_merge.conflict]
+en = "Conflict {ordinal} of {total} · {ours} ⇔ {theirs}"
+fr = "Conflit {ordinal} sur {total} · {ours} ⇔ {theirs}"
+
+[file_merge.keep_ours]
+en = "Keep Ours"
+fr = "Garder la version locale"
+
+[file_merge.take_theirs]
+en = "Take Theirs"
+fr = "Prendre la version entrante"
+
+[file_merge.keep_both]
+en = "Keep Both"
+fr = "Garder les deux versions"
+
+[file_merge.more_lines]
+en = "{count, plural, other {… {count} more lines}}"
+fr = "{count, plural, other {… {count} lignes de plus}}"
+
+[file_merge.nothing]
+en = "(nothing)"
+fr = "(rien)"
+
+[file_merge.left]
+en = "{count} left"
+fr = "Reste : {count}"
+
+[file_mode.archive]
+en = "Archive"
+fr = "Archive"
+
+[file_mode.show_archive]
+en = "Show archive"
+fr = "Afficher l’archive"
+
+[file_mode.diagram]
+en = "Diagram"
+fr = "Diagramme"
+
+[file_mode.show_diagram]
+en = "Show diagram"
+fr = "Afficher le diagramme"
+
+[video_facts.duration]
+en = "Duration"
+fr = "Durée"
+
+[video_facts.resolution]
+en = "Resolution"
+fr = "Résolution"
+
+[video_facts.frame_rate]
+en = "Frame rate"
+fr = "Fréquence d’images"
+
+[video_facts.video]
+en = "Video"
+fr = "Vidéo"
+
+[video_facts.audio]
+en = "Audio"
+fr = "Audio"
+
+[video_facts.subtitles]
+en = "Subtitles"
+fr = "Sous-titres"
+
+[file_mode.slides]
+en = "Slides"
+fr = "Diapositives"
+
+[file_mode.show_slides]
+en = "Show slides"
+fr = "Afficher les diapositives"
+
+[file_mode.font]
+en = "Font"
+fr = "Police"
+
+[file_mode.show_font]
+en = "Show font"
+fr = "Afficher la police"
+
+[file_mode.outline]
+en = "Outline"
+fr = "Structure"
+
+[file_mode.show_outline]
+en = "Show outline"
+fr = "Afficher la structure"
+
+[file_mode.form]
+en = "Form"
+fr = "Formulaire"
+
+[file_mode.show_form]
+en = "Show form"
+fr = "Afficher le formulaire"
+
+[file_mode.packages]
+en = "Packages"
+fr = "Paquets"
+
+[file_mode.show_packages]
+en = "Show packages"
+fr = "Afficher les paquets"
+
+[file_data.format_hint]
+en = "Written in {format}"
+fr = "Écrit en {format}"
+
+[file_data.schema_hint]
+en = "Checked against the {schema}"
+fr = "Vérifié d’après le schéma {schema}"
+
+[file_data.schema_problems]
+en = "{count, plural, one {{schema} · {count} problem} other {{schema} · {count} problems}}"
+fr = "{count, plural, one {{schema} · {count} problème} many {{schema} · {count} problèmes} other {{schema} · {count} problèmes}}"
+
+[file_data.read_only]
+en = "read-only"
+fr = "lecture seule"
+
+[file_data.read_only_hint]
+en = "Shown as read, not edited here: edit the source to change it"
+fr = "Affiché en lecture, non modifiable ici : modifiez la source pour le changer"
+
+[file_mode.recipes]
+en = "Recipes"
+fr = "Recettes"
+
+[file_mode.show_recipes]
+en = "Show recipes"
+fr = "Afficher les recettes"
+
+[file_mode.rules]
+en = "Rules"
+fr = "Règles"
+
+[file_mode.show_rules]
+en = "Show rules"
+fr = "Afficher les règles"

@@ -1,0 +1,5 @@
+2026-09-30T10:00:01Z INFO server started on :8080
+2026-09-30T10:00:02Z WARN cache miss rate high
+2026-09-30T10:00:03Z ERROR failed to connect: timeout
+level=debug ts=2026-09-30T10:00:04Z msg="retrying"
+{"level":"error","ts":"2026-09-30T10:00:05Z","msg":"gave up"}

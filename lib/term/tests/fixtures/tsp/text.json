@@ -1,0 +1,199 @@
+{
+	"about": "text: append (streaming), replace, rejections for kinds without text, non-string text and unknown modes",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"m1",
+						"main",
+						null,
+						{
+							"id": "m1",
+							"k": "md"
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"text",
+						"m1",
+						"append",
+						"Hello"
+					],
+					[
+						"text",
+						"m1",
+						"append",
+						", world"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"text",
+						"m1",
+						"append",
+						" — ünïcödé 😀"
+					],
+					[
+						"text",
+						"main",
+						"append",
+						"x"
+					],
+					[
+						"text",
+						"m1",
+						"append",
+						5
+					],
+					[
+						"text",
+						"m1",
+						"insert",
+						"x"
+					],
+					[
+						"text",
+						"ghost",
+						"append",
+						"x"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 4,
+				"ops": [
+					[
+						"add",
+						"sh",
+						"main",
+						null,
+						{
+							"id": "sh",
+							"k": "shimmer",
+							"p": {
+								"text": "Working"
+							}
+						}
+					],
+					[
+						"text",
+						"sh",
+						"replace",
+						"Thinking"
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "Hello, world — ünïcödé 😀"
+							}
+						},
+						{
+							"id": "sh",
+							"k": "shimmer",
+							"p": {
+								"text": "Thinking"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 3,
+				"op": 1,
+				"msg": "main (col) has no primary text"
+			},
+			{
+				"s": 3,
+				"op": 2,
+				"msg": "text must be a string"
+			},
+			{
+				"s": 3,
+				"op": 3,
+				"msg": "unknown text mode insert"
+			},
+			{
+				"s": 3,
+				"op": 4,
+				"msg": "unknown id ghost"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

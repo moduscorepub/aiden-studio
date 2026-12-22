@@ -1,0 +1,8 @@
+From file:///tmp/gt/r2
+ * branch            main       -> FETCH_HEAD
+Updating e3c96ac..e4db0d0
+Fast-forward
+ src/main.rs | 2 [32m++[m
+ src/new.rs  | 1 [32m+[m
+ 2 files changed, 3 insertions(+)
+ create mode 100644 src/new.rs

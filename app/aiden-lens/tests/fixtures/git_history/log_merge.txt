@@ -1,0 +1,31 @@
+[33mcommit 910b12e10a89f06e493d84f3baf3fa8fe7eded6f[m
+Merge: 49eaf1ae 64d6c0af
+Author: rbcdev <dev@rbc.com>
+Date:   Sat Aug 22 03:41:15 2026 +0200
+
+    feat(canvas): merged wgpu canvas prototype with history
+    
+    git-subtree-dir: crates/canvas
+    git-subtree-mainline: 49eaf1ae6ec0255d3fcf0b5b157ad6f2ab78614e
+    git-subtree-split: 64d6c0af10a7751626e729b69c3a8dec4109aa0d
+
+[33mcommit 49eaf1ae6ec0255d3fcf0b5b157ad6f2ab78614e[m
+Merge: dbd9586d e78ac22b
+Author: rbcdev <dev@rbc.com>
+Date:   Sat Aug 22 03:41:14 2026 +0200
+
+    feat(diagram): merged diagram layout prototype with history
+    
+    git-subtree-dir: crates/diagram
+    git-subtree-mainline: dbd9586d581081807f3398e8a613fac67d9af9cf
+    git-subtree-split: e78ac22b3d005adbee41320de1b7dfb3e27c0dad
+
+[33mcommit dbd9586d581081807f3398e8a613fac67d9af9cf[m
+Author: rbcdev <dev@rbc.com>
+Date:   Fri Aug 21 23:07:44 2026 +0200
+
+    feat(devtools): introduced standalone html export with asset bundling
+    
+    - Add `crates/devtools/src/standalone.rs` to generate single-file HTML previews of sessions.
+    - Bundle fonts, images, and converted canvas elements as base64 assets in the rendered output.
+    - Generate `session-preview.html` preview artifact.

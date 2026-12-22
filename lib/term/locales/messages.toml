@@ -1,0 +1,711 @@
+[graphics_media.failed_to_inflate_image_data_with_error]
+en = "Failed to inflate image data with error: {name}"
+fr = "Impossible de décompresser les données de l’image : {name}"
+
+[graphics_media.failed_to_open_file_for_graphics_transmission_with_error]
+en = "Failed to open file for graphics transmission with error: {os_error_e}"
+fr = "Impossible d’ouvrir le fichier pour la transmission graphique : {os_error_e}"
+
+[graphics_media.failed_to_read_file_for_graphics_transmission_with_error]
+en = "Failed to read file for graphics transmission with error: {os_error_e}"
+fr = "Impossible de lire le fichier pour la transmission graphique : {os_error_e}"
+
+[graphics_media.image_data_size_post_inflation_does_not_match_expected_size]
+en = "Image data size post inflation does not match expected size"
+fr = "La taille des données de l’image après décompression ne correspond pas à la taille attendue"
+
+[graphics_media.permission_denied_to_read_image_file]
+en = "Permission denied to read image file"
+fr = "Accès refusé en lecture au fichier image"
+
+[graphics_media.png_image_is_too_large]
+en = "PNG image is too large"
+fr = "L’image PNG est trop volumineuse"
+
+[graphics_media.posix_shared_memory_is_not_supported_on_this_platform]
+en = "POSIX shared memory is not supported on this platform"
+fr = "La mémoire partagée POSIX n’est pas prise en charge sur cette plateforme"
+
+[graphics_media.too_large]
+en = "too large"
+fr = "trop volumineux"
+
+[graphics_media.too_much_data]
+en = "Too much data"
+fr = "Trop de données"
+
+[graphics_mod.animation_command_refers_to_non_existent_image_with_id_and_n]
+en = "Animation command refers to non-existent image with id: {id} and number: {image_number}"
+fr = "La commande d’animation fait référence à une image inexistante (ID : {id}, numéro : {image_number})"
+
+[graphics_mod.cache_size_exceeded_cannot_add_new_frames]
+en = "Cache size exceeded cannot add new frames"
+fr = "Capacité du cache dépassée : impossible d’ajouter de nouvelles images à l’animation"
+
+[graphics_mod.filename_too_long]
+en = "Filename too long"
+fr = "Nom de fichier trop long"
+
+[graphics_mod.frame_height_larger_than_image_height]
+en = "Frame height {height} larger than image height: {image_height}"
+fr = "La hauteur de la trame ({height}) dépasse celle de l’image : {image_height}"
+
+[graphics_mod.frame_width_larger_than_image_width]
+en = "Frame width {width} larger than image width: {image_width}"
+fr = "La largeur de la trame ({width}) dépasse celle de l’image : {image_width}"
+
+[graphics_mod.image_dimensions_x_do_not_match_data_size_expected_size]
+en = "Image dimensions: {width}x{height} do not match data size: {loading_data_size}, expected size: {required}"
+fr = "Les dimensions de l’image ({width}x{height}) ne correspondent pas à la taille des données ({loading_data_size}) ; taille attendue : {required}"
+
+[graphics_mod.image_too_large_width_or_height_greater_than]
+en = "Image too large, width or height greater than {MAX_IMAGE_DIMENSION}"
+fr = "Image trop grande : la largeur ou la hauteur dépasse {MAX_IMAGE_DIMENSION}"
+
+[graphics_mod.insufficient_image_data]
+en = "Insufficient image data: {loading_buf_len} < {loading_data_size}"
+fr = "Données d’image insuffisantes : {loading_buf_len} < {loading_data_size}"
+
+[graphics_mod.more_payload_loading_refers_to_non_existent_image]
+en = "More payload loading refers to non-existent image"
+fr = "Impossible de poursuivre le chargement des données : l’image n’existe pas"
+
+[graphics_mod.must_not_specify_both_image_id_and_image_number]
+en = "Must not specify both image id and image number"
+fr = "Ne pas spécifier à la fois l’ID et le numéro de l’image"
+
+[graphics_mod.no_destination_frame_number_exists_in_image_id]
+en = "No destination frame number {num_cells} exists in image id: {client_id}\n"
+fr = "Aucune trame de destination numéro {num_cells} dans l’image d’ID {client_id}\n"
+
+[graphics_mod.no_frame_with_number_found]
+en = "No frame with number: {num_cells} found"
+fr = "Aucune trame de numéro {num_cells} trouvée"
+
+[graphics_mod.no_source_frame_number_exists_in_image_id]
+en = "No source frame number {num_lines} exists in image id: {client_id}\n"
+fr = "Aucune trame source numéro {num_lines} dans l’image d’ID {client_id}\n"
+
+[graphics_mod.png_data_size_too_large]
+en = "PNG data size too large"
+fr = "Données PNG trop volumineuses"
+
+[graphics_mod.put_command_creating_a_virtual_placement_cannot_refer_to_a_p]
+en = "Put command creating a virtual placement cannot refer to a parent"
+fr = "Une commande Put qui crée un placement virtuel ne peut pas faire référence à un parent"
+
+[graphics_mod.put_command_refers_to_a_parent_image_placement_with_id_and_p]
+en = "Put command refers to a parent image placement with id: {parent_id} and placement id: {parent_placement_id} that does not exist"
+fr = "La commande Put fait référence à un placement inexistant (ID de l’image parente : {parent_id}, ID du placement : {parent_placement_id})"
+
+[graphics_mod.put_command_refers_to_a_parent_image_with_id_that_does_not_e]
+en = "Put command refers to a parent image with id: {parent_id} that does not exist"
+fr = "La commande Put fait référence à une image parente inexistante (ID : {parent_id})"
+
+[graphics_mod.put_command_refers_to_a_parent_image_with_id_that_has_no_pla]
+en = "Put command refers to a parent image with id: {parent_id} that has no placements"
+fr = "La commande Put fait référence à une image parente sans placement (ID : {parent_id})"
+
+[graphics_mod.put_command_refers_to_image_with_id_that_could_not_load_its_]
+en = "Put command refers to image with id: {id} that could not load its data"
+fr = "La commande Put fait référence à une image dont les données n’ont pas pu être chargées (ID : {id})"
+
+[graphics_mod.put_command_refers_to_itself_as_its_own_parent]
+en = "Put command refers to itself as its own parent"
+fr = "La commande Put se désigne elle-même comme parent"
+
+[graphics_mod.put_command_refers_to_non_existent_image_with_id_and_number]
+en = "Put command refers to non-existent image with id: {id} and number: {image_number}"
+fr = "La commande Put fait référence à une image inexistante (ID : {id}, numéro : {image_number})"
+
+[graphics_mod.the_destination_rectangle_is_out_of_bounds]
+en = "The destination rectangle is out of bounds"
+fr = "Le rectangle de destination est hors limites"
+
+[graphics_mod.the_source_and_destination_rectangles_overlap_and_the_src_an]
+en = "The source and destination rectangles overlap and the src and destination frames are the same"
+fr = "Les rectangles source et de destination se chevauchent et les images (frames) source et de destination sont identiques"
+
+[graphics_mod.the_source_rectangle_is_out_of_bounds]
+en = "The source rectangle is out of bounds"
+fr = "Le rectangle source est hors limites"
+
+[graphics_mod.too_much_data]
+en = "Too much data"
+fr = "Trop de données"
+
+[graphics_mod.unknown_image_format]
+en = "Unknown image format: {other}"
+fr = "Format d’image inconnu : {other}"
+
+[graphics_mod.zero_width_height_not_allowed]
+en = "Zero width/height not allowed"
+fr = "La largeur et la hauteur doivent être non nulles"
+
+[kitten_answer.cannot_open_name_source]
+en = "cannot open {name}: {source}"
+fr = "impossible d’ouvrir {name} : {source}"
+
+[kitten_answer.incorrect_owner_on_the_data]
+en = "incorrect owner on the data"
+fr = "propriétaire des données incorrect"
+
+[kitten_answer.incorrect_password]
+en = "Incorrect password"
+fr = "Mot de passe incorrect"
+
+[kitten_answer.incorrect_permissions_on_the_data_0_o]
+en = "incorrect permissions on the data {detail}"
+fr = "droits d’accès incorrects sur les données {detail}"
+
+[kitten_answer.invalid_ssh_data_request_message]
+en = "invalid ssh data request message"
+fr = "message de demande de données SSH non valide"
+
+[kitten_answer.not_a_kitten_object_0]
+en = "not a kitten object: {detail}"
+fr = "ce n’est pas un objet kitten : {detail}"
+
+[kitten_answer.the_data_does_not_fit_its_object]
+en = "the data does not fit its object"
+fr = "les données ne correspondent pas à leur objet"
+
+[kitten_answer.the_data_has_no_0]
+en = "the data has no {detail}"
+fr = "les données ne contiennent pas de {detail}"
+
+[kitten_answer.unreadable_data_0]
+en = "unreadable data: {detail}"
+fr = "données illisibles : {detail}"
+
+[notify_filter.a_field_or_is_missing]
+en = "a field or ( is missing"
+fr = "il manque un champ ou une ("
+
+[notify_filter.a_has_no_matching]
+en = "a ) has no matching ("
+fr = "une ) n’a pas de ( correspondante"
+
+[notify_filter.a_is_missing]
+en = "a ) is missing"
+fr = "il manque une )"
+
+[notify_filter.a_quote_is_not_closed]
+en = "a quote is not closed"
+fr = "un guillemet fermant manque"
+
+[notify_filter.extra_characters_at_the_end_of_the_rule]
+en = "extra characters at the end of the rule"
+fr = "caractères superflus à la fin de la règle"
+
+[notify_filter.no_field_title_body_app_type_before_0]
+en = "no field (title, body, app, type) before {detail}"
+fr = "aucun champ (title, body, app, type) avant {detail}"
+
+[prompt_picker.12_hour]
+en = "12-hour"
+fr = "12 heures"
+
+[prompt_picker.24_hour]
+en = "24-hour"
+fr = "24 heures"
+
+[prompt_picker.24_hour_with_seconds]
+en = "24-hour with seconds"
+fr = "24 heures avec secondes"
+
+[prompt_picker.agnoster]
+en = "Agnoster"
+fr = "Agnoster"
+
+[prompt_picker.bar]
+en = "Bar"
+fr = "Barre"
+
+[prompt_picker.blocks]
+en = "Blocks"
+fr = "Blocs"
+
+[prompt_picker.branch_only]
+en = "Branch only"
+fr = "Branche uniquement"
+
+[prompt_picker.catppuccin]
+en = "Catppuccin"
+fr = "Catppuccin"
+
+[prompt_picker.classic]
+en = "Classic"
+fr = "Classique"
+
+[prompt_picker.cloud]
+en = "Cloud"
+fr = "Cloud"
+
+[prompt_picker.compact]
+en = "Compact"
+fr = "Compact"
+
+[prompt_picker.counts]
+en = "Counts"
+fr = "Compteurs"
+
+[prompt_picker.directory]
+en = "Directory"
+fr = "Répertoire"
+
+[prompt_picker.directory_anchor]
+en = "Directory anchor"
+fr = "Répertoire de référence"
+
+[prompt_picker.dot]
+en = "Dot"
+fr = "Point"
+
+[prompt_picker.dots]
+en = "Dots"
+fr = "Points"
+
+[prompt_picker.dracula]
+en = "Dracula"
+fr = "Dracula"
+
+[prompt_picker.duration]
+en = "Duration"
+fr = "Durée"
+
+[prompt_picker.environment]
+en = "Environment"
+fr = "Environnement"
+
+[prompt_picker.error]
+en = "Error"
+fr = "Erreur"
+
+[prompt_picker.frame]
+en = "Frame"
+fr = "Cadre"
+
+[prompt_picker.from_the_repository]
+en = "From the repository"
+fr = "Depuis le dépôt"
+
+[prompt_picker.full_path]
+en = "Full path"
+fr = "Chemin complet"
+
+[prompt_picker.git_changed]
+en = "Git, changed"
+fr = "Git, avec modifications"
+
+[prompt_picker.git_clean]
+en = "Git, clean"
+fr = "Git, sans modifications"
+
+[prompt_picker.git_conflict]
+en = "Git, conflict"
+fr = "Git, en conflit"
+
+[prompt_picker.git_main]
+en = "git:(main)"
+fr = "git:(main)"
+
+[prompt_picker.gruvbox]
+en = "Gruvbox"
+fr = "Gruvbox"
+
+[prompt_picker.jobs]
+en = "Jobs"
+fr = "Tâches"
+
+[prompt_picker.language]
+en = "Language"
+fr = "Langage"
+
+[prompt_picker.last_only]
+en = "Last only"
+fr = "Dernier élément uniquement"
+
+[prompt_picker.last_three]
+en = "Last three"
+fr = "Trois derniers éléments"
+
+[prompt_picker.lean]
+en = "Lean"
+fr = "Épuré"
+
+[prompt_picker.line]
+en = "Line"
+fr = "Ligne"
+
+[prompt_picker.monochrome]
+en = "Monochrome"
+fr = "Monochrome"
+
+[prompt_picker.muted]
+en = "Muted"
+fr = "Tons atténués"
+
+[prompt_picker.none]
+en = "None"
+fr = "Aucun"
+
+[prompt_picker.nord]
+en = "Nord"
+fr = "Nord"
+
+[prompt_picker.pastel]
+en = "Pastel"
+fr = "Pastel"
+
+[prompt_picker.prompt]
+en = "Prompt"
+fr = "Invite de commande"
+
+[prompt_picker.prompt_after_an_error]
+en = "Prompt after an error"
+fr = "Invite après une erreur"
+
+[prompt_picker.pure]
+en = "Pure"
+fr = "Pure"
+
+[prompt_picker.rainbow]
+en = "Rainbow"
+fr = "Arc-en-ciel"
+
+[prompt_picker.root]
+en = "Root"
+fr = "Root"
+
+[prompt_picker.rounded]
+en = "Rounded"
+fr = "Arrondi"
+
+[prompt_picker.separator]
+en = "Separator"
+fr = "Séparateur"
+
+[prompt_picker.space]
+en = "Space"
+fr = "Espace"
+
+[prompt_picker.square]
+en = "Square"
+fr = "Carré"
+
+[prompt_picker.starship]
+en = "Starship"
+fr = "Starship"
+
+[prompt_picker.symbols]
+en = "Symbols"
+fr = "Symboles"
+
+[prompt_picker.system]
+en = "System"
+fr = "Système"
+
+[prompt_picker.system_state]
+en = "System state"
+fr = "État du système"
+
+[prompt_picker.aiden]
+en = "Aiden"
+fr = "Aiden"
+
+[prompt_picker.text]
+en = "Text"
+fr = "Texte"
+
+[prompt_picker.text_on_blocks]
+en = "Text on blocks"
+fr = "Texte sur des blocs"
+
+[prompt_picker.time]
+en = "Time"
+fr = "Heure"
+
+[prompt_picker.tokyo_night]
+en = "Tokyo Night"
+fr = "Tokyo Night"
+
+[prompt_picker.user_and_host]
+en = "User and host"
+fr = "Utilisateur et hôte"
+
+[prompt_picker.words]
+en = "Words"
+fr = "Mots"
+
+[prompt_shape.arrow]
+en = "Arrow"
+fr = "Flèche"
+
+[prompt_shape.chips]
+en = "Chips"
+fr = "Pastilles"
+
+[prompt_shape.fade]
+en = "Fade"
+fr = "Fondu"
+
+[prompt_shape.pill]
+en = "Pill"
+fr = "Capsule"
+
+[prompt_shape.rounded]
+en = "Rounded"
+fr = "Arrondi"
+
+[prompt_shape.slanted]
+en = "Slanted"
+fr = "Incliné"
+
+[prompt_shape.square]
+en = "Square"
+fr = "Carré"
+
+[prompt_shape.style_s_own]
+en = "Style's own"
+fr = "Selon le style"
+
+[pty.could_not_open_a_pseudoterminal_0]
+en = "could not open a pseudoterminal: {detail}"
+fr = "impossible d’ouvrir un pseudoterminal : {detail}"
+
+[pty.could_not_start_program_reason]
+en = "could not start {program}: {reason}"
+fr = "impossible de lancer {program} : {reason}"
+
+[pty.could_not_start_reading_the_output_0]
+en = "could not start reading the output: {detail}"
+fr = "impossible de commencer à lire la sortie : {detail}"
+
+[pty.pseudoterminal_i_o_0]
+en = "pseudoterminal I/O: {detail}"
+fr = "entrées/sorties du pseudoterminal : {detail}"
+
+[pty_conpty.an_argument_holds_a_nul]
+en = "an argument holds a NUL"
+fr = "un argument contient un caractère NUL"
+
+[pty_conpty.text_contains_nul]
+en = "{text} holds a NUL"
+fr = "{text} contient un caractère NUL"
+
+[pty_conpty.this_windows_has_no_pseudoconsoles_windows_10_1809_and_later]
+en = "this Windows has no pseudoconsoles (Windows 10 1809 and later have)"
+fr = "cette version de Windows ne prend pas en charge les pseudoconsoles (disponibles à partir de Windows 10 1809)"
+
+[pty_conpty.variable_contains_nul]
+en = "the variable {name} holds a NUL"
+fr = "la variable {name} contient un caractère NUL"
+
+[pty_unix.the_adopted_process_id_must_be_positive]
+en = "the adopted process id must be positive"
+fr = "l’ID du processus adopté doit être positif"
+
+[screen_pack.corrupt_screen_snapshot]
+en = "corrupt screen snapshot"
+fr = "instantané de l’écran corrompu"
+
+[transfer_mod.cannot_send_a_directory]
+en = "Cannot send a directory"
+fr = "Impossible d’envoyer un répertoire"
+
+[transfer_mod.cannot_write_data_to_a_directory_entry]
+en = "Cannot write data to a directory entry"
+fr = "Impossible d’écrire des données dans une entrée de type répertoire"
+
+[transfer_mod.cannot_write_to_a_closed_file]
+en = "Cannot write to a closed file"
+fr = "Impossible d’écrire dans un fichier fermé"
+
+[transfer_mod.cannot_write_to_a_file_without_first_starting_it]
+en = "Cannot write to a file without first starting it"
+fr = "Impossible d’écrire dans un fichier avant d’avoir démarré son transfert"
+
+[transfer_mod.empty_path]
+en = "Empty path"
+fr = "Chemin vide"
+
+[transfer_mod.failed_to_add_send_file]
+en = "Failed to add send file"
+fr = "Impossible d’ajouter le fichier à envoyer"
+
+[transfer_mod.failed_to_create_directory]
+en = "Failed to create directory"
+fr = "Impossible de créer le répertoire"
+
+[transfer_mod.failed_to_open_file_to_read_signature]
+en = "Failed to open file to read signature"
+fr = "Impossible d’ouvrir le fichier pour lire la signature"
+
+[transfer_mod.failed_to_read_data_from_file]
+en = "Failed to read data from file"
+fr = "Impossible de lire les données du fichier"
+
+[transfer_mod.failed_to_read_signature]
+en = "Failed to read signature"
+fr = "Impossible de lire la signature"
+
+[transfer_mod.failed_to_read_spec]
+en = "Failed to read spec"
+fr = "Impossible de lire la spécification"
+
+[transfer_mod.failed_to_write_to_file]
+en = "Failed to write to file"
+fr = "Impossible d’écrire dans le fichier"
+
+[transfer_mod.file_already_exists]
+en = "The file_id {file_id} already exists"
+fr = "Le file_id {file_id} existe déjà"
+
+[transfer_mod.file_was_not_in_the_approved_listing]
+en = "File was not in the approved listing"
+fr = "Le fichier ne figurait pas dans la liste approuvée"
+
+[transfer_mod.no_patched_file]
+en = "no patched file"
+fr = "Aucun fichier corrigé"
+
+[transfer_mod.no_permission_to_read_spec]
+en = "No permission to read spec"
+fr = "Autorisation de lire la spécification manquante"
+
+[transfer_mod.no_temporary_file]
+en = "no temporary file"
+fr = "Aucun fichier temporaire"
+
+[transfer_mod.no_writable_sink]
+en = "no writable sink"
+fr = "Aucune destination accessible en écriture"
+
+[transfer_mod.not_a_valid_filetype]
+en = "Not a valid filetype"
+fr = "Type de fichier non valide"
+
+[transfer_mod.patcher_vanished]
+en = "patcher vanished"
+fr = "Le processus d’application du correctif a disparu"
+
+[transfer_mod.path_component_is_longer_than_255_bytes]
+en = "Path component is longer than 255 bytes"
+fr = "Un segment du chemin dépasse 255 octets"
+
+[transfer_mod.path_contains_a_nul_byte]
+en = "Path contains a NUL byte"
+fr = "Le chemin contient un octet NUL"
+
+[transfer_mod.path_contains_a_nul_byte_2]
+en = "path contains a NUL byte"
+fr = "le chemin contient un octet NUL"
+
+[transfer_mod.path_is_longer_than_4096_bytes]
+en = "Path is longer than 4096 bytes"
+fr = "Le chemin dépasse 4096 octets"
+
+[transfer_mod.path_is_not_valid_utf_8]
+en = "Path is not valid UTF-8"
+fr = "Le chemin n’est pas encodé en UTF-8 valide"
+
+[transfer_mod.too_many_file_specs]
+en = "Too many file specs"
+fr = "Trop de spécifications de fichiers"
+
+[transfer_mod.too_many_queued_files]
+en = "Too many queued files"
+fr = "Trop de fichiers en attente"
+
+[transfer_mod.unexpected_signature]
+en = "Signature data for file that is not using rsync: {file_id}"
+fr = "Données de signature pour un fichier qui n’utilise pas rsync : {file_id}"
+
+[transfer_mod.unknown_link_target_type]
+en = "Unknown link target type: {what}"
+fr = "Type de cible de lien inconnu : {what}"
+
+[transfer_mod.unknown_signature_file]
+en = "Signature data for unknown file_id: {file_id}"
+fr = "Données de signature pour un file_id inconnu : {file_id}"
+
+[transfer_rsync.block_index_is_outside_the_file_being_patched]
+en = "block index {index} is outside the file being patched"
+fr = "L’indice de bloc {index} est hors des limites du fichier en cours de correction"
+
+[transfer_rsync.block_range_is_outside_the_file_being_patched]
+en = "Block range {index}..{index_saturating_add_count} is outside the file being patched"
+fr = "La plage de blocs {index}..{index_saturating_add_count} est hors des limites du fichier en cours de correction"
+
+[transfer_rsync.checksum_digest_not_the_correct_size]
+en = "checksum digest not the correct size"
+fr = "Taille incorrecte de la somme de contrôle"
+
+[transfer_rsync.failed_to_verify_overall_file_checksum_actual_expected]
+en = "Failed to verify overall file checksum actual: {hex_encode_actual} != expected: {hex_encode_self_hash}"
+fr = "Échec de la vérification de la somme de contrôle du fichier entier : valeur obtenue {hex_encode_actual} != valeur attendue {hex_encode_self_hash}"
+
+[transfer_rsync.internal_error_no_room_in_the_differ_buffer]
+en = "internal error: no room in the differ buffer"
+fr = "Erreur interne : plus de place dans le tampon de comparaison"
+
+[transfer_rsync.invalid_checksum_type_in_signature_header]
+en = "Invalid checksum_type in signature header"
+fr = "checksum_type non valide dans l’en-tête de signature"
+
+[transfer_rsync.invalid_strong_hash_in_signature_header]
+en = "Invalid strong_hash in signature header"
+fr = "strong_hash non valide dans l’en-tête de signature"
+
+[transfer_rsync.invalid_version_in_signature_header]
+en = "Invalid version in signature header"
+fr = "Version non valide dans l’en-tête de signature"
+
+[transfer_rsync.invalid_weak_hash_in_signature_header]
+en = "Invalid weak_hash in signature header"
+fr = "weak_hash non valide dans l’en-tête de signature"
+
+[transfer_rsync.no_header_was_found_in_the_signature_data]
+en = "No header was found in the signature data"
+fr = "Aucun en-tête trouvé dans les données de signature"
+
+[transfer_rsync.rsync_signature_header_has_too_large_block_size]
+en = "rsync signature header has too large block size {block_size} > {MAX_BLOCK_SIZE}"
+fr = "Taille de bloc trop grande dans l’en-tête de signature rsync : {block_size} > {MAX_BLOCK_SIZE}"
+
+[transfer_rsync.rsync_signature_header_has_zero_block_size]
+en = "rsync signature header has zero block size"
+fr = "Taille de bloc nulle dans l’en-tête de signature rsync"
+
+[transfer_rsync.the_checksum_was_not_received_at_the_end_of_the_delta_data]
+en = "The checksum was not received at the end of the delta data"
+fr = "La somme de contrôle n’a pas été reçue à la fin des données du delta"
+
+[transfer_rsync.there_are_leftover_bytes_in_the_delta]
+en = "There are leftover bytes in the delta"
+fr = "Il reste des octets dans le delta"
+
+[transfer_rsync.there_were_leftover_bytes_in_the_signature_data]
+en = "There were {pending_len} leftover bytes in the signature data"
+fr = "Il restait {pending_len} octets dans les données de signature"
+
+[transfer_rsync.too_many_blocks_in_the_signature_data]
+en = "too many blocks in the signature data"
+fr = "Trop de blocs dans les données de signature"
+
+[transfer_rsync.unknown_operation_type]
+en = "Unknown operation type {other}"
+fr = "Type d’opération inconnu : {other}"
+
+[transfer_zlib.truncated_zlib_stream]
+en = "truncated zlib stream"
+fr = "Flux zlib tronqué"
+
+[transfer_zlib.zlib_inflate_error]
+en = "zlib inflate error {err}"
+fr = "Erreur de décompression zlib : {err}"
+
+[transfer_zlib.zlib_stream_made_no_progress]
+en = "zlib stream made no progress"
+fr = "Le traitement du flux zlib n’a pas progressé"

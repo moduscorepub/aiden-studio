@@ -1,0 +1,51 @@
+# The eraser. Its ring follows the hovering pen and goes with the tool:
+# after switching to Draw only the pen's nib shows. In Partial mode it
+# erases only the ink under it, splitting strokes where it passes (live
+# while dragging, one undo step on release) and leaving other shapes
+# alone. Run with --theme both.
+size 1280 800
+seed empty
+run tool_draw
+pen down 200 200 pressure 0.3
+pen move 1000 220 steps 40
+pen up
+pen down 200 320 pressure 0.3
+pen move 600 400 steps 20
+pen move 1000 320 steps 20
+pen up
+pen down 200 470 pressure 0.2
+pen move 1000 490 pressure 0.4 steps 40
+pen up
+# A rectangle under the eraser's path: Partial mode leaves it alone.
+run tool_rect
+pen down 720 160
+pen move 860 540 steps 4
+pen up
+select none
+run tool_eraser
+pen hover 400 600
+wait 50
+shot eraser-hover
+run tool_draw
+pen hover 420 600
+wait 50
+shot eraser-after-switch
+# Partial mode, from the style panel.
+run tool_eraser
+click ".cv-word:last-child"
+wait 200
+shot eraser-partial-panel
+# Mid-drag: the strokes split around the eraser's path, previewed live.
+pen down 420 140
+pen move 440 560 steps 24
+pen move 780 560 steps 12
+pen move 800 140 steps 24
+wait 50
+shot eraser-partial-live
+pen up
+wait 50
+shot eraser-partial
+# One undo step brings every stroke back whole.
+run undo
+wait 100
+shot eraser-undone

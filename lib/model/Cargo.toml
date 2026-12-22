@@ -1,0 +1,46 @@
+[package]
+name = "aiden-model"
+description = "3D models as Aiden elements: a gfx render node drawing meshes offscreen, the orbiting/VRML stage, mesh-to-GPU builds and kit markdown's model fences."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+bevy_mikktspace.workspace = true
+bytemuck.workspace = true
+flume.workspace = true
+parking_lot.workspace = true
+aiden-color.workspace = true
+# Render nodes (`RenderNode`, `Scene::node`) draw the models.
+aiden-gfx = { workspace = true, features = ["custom-gpu"] }
+aiden-icons.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-diagram-view.workspace = true
+aiden-kit.workspace = true
+aiden-markdown-view.workspace = true
+aiden-math.workspace = true
+aiden-mesh.workspace = true
+aiden-thread.workspace = true
+aiden-time.workspace = true
+aiden-ui.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+jiff.workspace = true
+# `tests/gles.rs` translates the model shaders to GLSL on any host.
+naga = { workspace = true, features = ["glsl-out"] }
+png.workspace = true
+aiden-markdown.workspace = true
+aiden-fonts-symbols.workspace = true
+aiden-theme-rbc.workspace = true
+
+[lints]
+workspace = true

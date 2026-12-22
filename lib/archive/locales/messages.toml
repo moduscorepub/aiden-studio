@@ -1,0 +1,107 @@
+[error.archive_too_large]
+en = "the archive exceeds size limits: {detail}"
+fr = "l’archive dépasse les limites de taille : {detail}"
+
+[error.cannot_decompress_gzip]
+en = "cannot decompress gzip data: {detail}"
+fr = "impossible de décompresser les données gzip : {detail}"
+
+[error.entry_exceeds_ratio_limit]
+en = "the entry {name} exceeds the compression ratio limit"
+fr = "l’entrée {name} dépasse la limite du taux de compression"
+
+[error.entry_exceeds_size_limit]
+en = "the entry {name} exceeds the size limit"
+fr = "l’entrée {name} dépasse la limite de taille"
+
+[error.entry_not_found]
+en = "archive entry {name} not found"
+fr = "entrée d’archive {name} introuvable"
+
+[error.is_not_supported]
+en = "{detail} is not supported"
+fr = "{detail} n’est pas pris en charge"
+
+[error.it_exceeds_the_size_limit]
+en = "it exceeds the size limit"
+fr = "la taille dépasse la limite"
+
+[error.it_inflates_past_1_gib]
+en = "it inflates past 1 GiB"
+fr = "la taille décompressée dépasse 1 Gio"
+
+[error.it_is_not_a_zip_archive]
+en = "it is not a ZIP archive"
+fr = "ce n’est pas une archive ZIP"
+
+[error.its_zip_central_directory_is_corrupt]
+en = "its ZIP central directory is corrupt"
+fr = "le répertoire central de l’archive ZIP est corrompu"
+
+[error.its_zip_central_directory_is_missing]
+en = "its ZIP central directory is missing"
+fr = "le répertoire central de l’archive ZIP est manquant"
+
+[error.password_required]
+en = "a password is required to open this archive"
+fr = "un mot de passe est requis pour ouvrir cette archive"
+
+[error.the_encrypted_package_entry]
+en = "the encrypted package entry {name}"
+fr = "l’entrée chiffrée {name} du paquet"
+
+[error.the_file_is_malformed]
+en = "the file is malformed: {detail}"
+fr = "le fichier est mal formé : {detail}"
+
+[error.the_gzip_data_ends_early]
+en = "the gzip data ends early"
+fr = "les données gzip sont tronquées"
+
+[error.the_gzip_data_is_corrupt]
+en = "the gzip data is corrupt"
+fr = "les données gzip sont corrompues"
+
+[error.the_stored_zip_entry_has_two_sizes]
+en = "the stored ZIP entry {name} has two sizes"
+fr = "l’entrée ZIP non compressée {name} indique deux tailles différentes"
+
+[error.the_zip_archive_ends_early]
+en = "the ZIP archive ends early"
+fr = "l’archive ZIP est tronquée"
+
+[error.the_zip_entry_claims_an_impossible_size]
+en = "the ZIP entry {name} claims an impossible size"
+fr = "l’entrée ZIP {name} indique une taille impossible"
+
+[error.the_zip_entry_does_not_inflate_to_its]
+en = "the ZIP entry {name} does not inflate to its size"
+fr = "la taille décompressée de l’entrée ZIP {name} ne correspond pas à la taille annoncée"
+
+[error.the_zip_entry_fails_its_crc_check]
+en = "the ZIP entry {name} fails its CRC check"
+fr = "le contrôle CRC de l’entrée ZIP {name} a échoué"
+
+[error.the_zip_entry_has_no_local_header]
+en = "the ZIP entry {name} has no local header"
+fr = "l’entrée ZIP {name} n’a pas d’en-tête local"
+
+[error.the_zip_entry_is_corrupt]
+en = "the ZIP entry {name} is corrupt"
+fr = "l’entrée ZIP {name} est corrompue"
+
+[error.too_many_entries]
+en = "more than {limit} entries"
+fr = "plus de {limit} entrées"
+
+[error.total_size_exceeds_limit]
+en = "uncompressed size exceeds limit"
+fr = "la taille décompressée dépasse la limite"
+
+[error.wrong_password]
+en = "the archive password is incorrect"
+fr = "le mot de passe de l’archive est incorrect"
+
+[error.zip_compression_method]
+en = "ZIP compression method {method}"
+fr = "méthode de compression ZIP {method}"

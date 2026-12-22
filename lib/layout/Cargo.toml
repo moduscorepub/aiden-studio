@@ -1,0 +1,11 @@
+[package]
+name = "aiden-layout"
+description = "Aiden's CSS box layout engine: block with margin collapsing, flexbox, grid and absolute positioning over a host's tree of boxes."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

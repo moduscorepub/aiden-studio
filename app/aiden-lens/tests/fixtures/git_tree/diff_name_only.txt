@@ -1,0 +1,5 @@
+README.md
+docs/notes.md
+gone.txt
+renamed.txt
+src/lib.rs

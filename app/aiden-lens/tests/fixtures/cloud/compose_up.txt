@@ -1,0 +1,9 @@
+[+] Running 3/3
+ ✔ Network shop_default    Created                                                   0.1s
+ ✔ Container shop-db-1     Healthy                                                   5.6s
+ ✘ Container shop-web-1    Error                                                     0.4s
+Attaching to db-1, web-1
+db-1   | 2026-09-30 00:12:01.123 UTC [1] LOG:  database system is ready to accept connections
+web-1  | [2026-09-30 00:12:02] INFO: listening on :8000
+web-1  | [2026-09-30 00:12:09] ERROR: connection refused: db:5433
+web-1 exited with code 1

@@ -1,0 +1,25 @@
+<meta name="width" content="560">
+<style>
+.states { display: grid; grid-template-columns: max-content max-content; gap: 16px 28px; align-items: start; }
+.cap { padding-top: 12px; color: var(--t3); font-size: 12px; }
+</style>
+<div class="states">
+<div class="cap">empty</div>
+<sf-otp></sf-otp>
+<div class="cap">partial</div>
+<sf-otp>48</sf-otp>
+<div class="cap">full</div>
+<sf-otp>481927</sf-otp>
+<div class="cap">error</div>
+<sf-otp state="error" hint="That code didn’t work. Try again.">481927</sf-otp>
+<div class="cap">success</div>
+<sf-otp state="success" hint="Verified">481927</sf-otp>
+<div class="cap">masked</div>
+<sf-otp :mask="true">4819</sf-otp>
+<div class="cap">disabled</div>
+<sf-otp disabled hint="Wait 0:24 to try again">481</sf-otp>
+<div class="cap">joined, error</div>
+<sf-otp variant="joined" :group="0" state="error" :cursor="2">481927</sf-otp>
+<div class="cap">underline, success</div>
+<sf-otp variant="underline" :length="4" :group="0" state="success" hint="Verified">2741</sf-otp>
+</div>

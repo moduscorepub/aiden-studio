@@ -1,0 +1,26 @@
+/* The chooser for pictures another app shared with Aiden (view/received.rs),
+   as a dialog where the phone shell doesn't show (an iPad): the chats as the
+   kit's listbox rows, each led by its program's icon. The phone shell lists
+   them as switcher rows in a phone sheet (phone.css .pw-row). */
+@layer defaults;
+
+@scope (.rc-dialog) {
+	:scope {
+		.rc-list {
+			max-height: min(360px, 50vh);
+			overflow: auto;
+			.ck-ic {
+				display: grid;
+				place-items: center;
+				flex: none;
+			}
+			.tn-dk {
+				--dk: 20px;
+			}
+		}
+		.rc-none {
+			margin: 4px 0;
+			color: var(--t3);
+		}
+	}
+}

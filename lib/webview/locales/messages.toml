@@ -1,0 +1,243 @@
+[call.allow_hosts]
+en = "allow: `hosts` must be an array or null"
+fr = "allow : `hosts` doit être un tableau ou null"
+
+[call.allowed_host]
+en = "allow: `hosts` holds strings"
+fr = "allow : `hosts` doit contenir des chaînes"
+
+[call.appearance]
+en = "appearance: unknown value {other} (dark, light, null)"
+fr = "appearance : valeur inconnue {other} (dark, light, null)"
+
+[call.boolean_field]
+en = "`{key}` must be true or false"
+fr = "`{key}` doit valoir true ou false"
+
+[call.capture_format]
+en = "capture: unknown format {other} (png, jpeg)"
+fr = "capture : format inconnu {other} (png, jpeg)"
+
+[call.cookie_missing]
+en = "setCookie: `cookie` is missing"
+fr = "setCookie : `cookie` est manquant"
+
+[call.credentials_pair]
+en = "credentials: give both `username` and `password`, or neither"
+fr = "credentials : indiquez `username` et `password` ensemble ou n’indiquez ni l’un ni l’autre"
+
+[call.edit_action]
+en = "edit: unknown action {other}"
+fr = "edit : action inconnue {other}"
+
+[call.eval_args]
+en = "eval: `args` must be an array"
+fr = "eval : `args` doit être un tableau"
+
+[call.file_path]
+en = "files: `paths` holds strings"
+fr = "files : `paths` doit contenir des chaînes"
+
+[call.files_paths]
+en = "files: `paths` must be an array or null"
+fr = "files : `paths` doit être un tableau ou null"
+
+[call.input_events]
+en = "input: `events` must be an array"
+fr = "input : `events` doit être un tableau"
+
+[call.input_mod_name]
+en = "input: `mods` holds strings"
+fr = "input : `mods` doit contenir des chaînes"
+
+[call.input_modifier]
+en = "input: unknown modifier {other} (shift, ctrl, alt, meta)"
+fr = "input : modificateur inconnu {other} (shift, ctrl, alt, meta)"
+
+[call.input_mods]
+en = "input: `mods` must be an array"
+fr = "input : `mods` doit être un tableau"
+
+[call.input_type]
+en = "input: unknown type {other} (mouse, wheel, key, text)"
+fr = "input : type inconnu {other} (mouse, wheel, key, text)"
+
+[call.key_action]
+en = "input: unknown key action {other} (down, up)"
+fr = "input : action clavier inconnue {other} (down, up)"
+
+[call.mouse_action]
+en = "input: unknown mouse action {other} (move, down, up)"
+fr = "input : action de souris inconnue {other} (move, down, up)"
+
+[call.mouse_button]
+en = "input: unknown button {other} (left, right, middle)"
+fr = "input : bouton inconnu {other} (left, right, middle)"
+
+[call.number_field]
+en = "`{key}` must be a number"
+fr = "`{key}` doit être un nombre"
+
+[call.script_frames]
+en = "scripts: unknown frames {other} (main, all)"
+fr = "scripts : valeur de frames inconnue {other} (main, all)"
+
+[call.script_time]
+en = "scripts: unknown at {other} (start, end)"
+fr = "scripts : valeur de at inconnue {other} (start, end)"
+
+[call.scripts_array]
+en = "scripts: `scripts` must be an array"
+fr = "scripts : `scripts` doit être un tableau"
+
+[call.string_field]
+en = "`{key}` must be a string"
+fr = "`{key}` doit être une chaîne"
+
+[call.unknown]
+en = "unknown web call {other}"
+fr = "appel web inconnu {other}"
+
+[call.world]
+en = "unknown world {other} (page, isolated)"
+fr = "contexte d’exécution inconnu {other} (page, isolated)"
+
+[command.webcall]
+en = "a web call on the element's native page, e.g. webcall .page {example}"
+fr = "un appel web sur la page native de l’élément, par ex. webcall .page {example}"
+
+[command.webreports]
+en = "what the element's driven page reported lately"
+fr = "ce que la page pilotée par l’élément a signalé récemment"
+
+[command.webview]
+en = "what the element's web view reports, as a page would: title|url|failed|new-window|inspector-page|inspector-unavailable|media-blocked \"TEXT\", loading P, history BACK FORWARD, focus on|off, scrolled Y down|up, security-key or painted"
+fr = "ce que la vue web de l’élément signale, comme le ferait une page : title|url|failed|new-window|inspector-page|inspector-unavailable|media-blocked \"TEXT\", loading P, history BACK FORWARD, focus on|off, scrolled Y down|up, security-key ou painted"
+
+[error.call_failed]
+en = "webcall: {error}"
+fr = "webcall : {error}"
+
+[error.call_json]
+en = "webcall: bad JSON: {error}"
+fr = "webcall : JSON invalide : {error}"
+
+[error.closed]
+en = "the page closed"
+fr = "la page s’est fermée"
+
+[error.command]
+en = "{command}: not a web view command"
+fr = "{command} : ce n’est pas une commande de vue web"
+
+[error.event_flag]
+en = "webview {kind}: expected {yes}|{no}, got {word}"
+fr = "webview {kind} : {yes}|{no} attendu, {word} reçu"
+
+[error.event_text]
+en = "webview {kind}: expected one \"TEXT\""
+fr = "webview {kind} : un seul argument \"TEXT\" attendu"
+
+[error.focus]
+en = "webview focus: expected on|off"
+fr = "webview focus : on|off attendu"
+
+[error.headless]
+en = "a headless session shows no pages"
+fr = "Une session sans interface graphique n’affiche aucune page"
+
+[error.history]
+en = "webview history: expected BACK FORWARD (true|false)"
+fr = "webview history : BACK FORWARD (true|false) attendu"
+
+[error.missing]
+en = "the element shows no page"
+fr = "L’élément n’affiche aucune page"
+
+[error.no_view]
+en = "no element matching `{selector}` has a web view"
+fr = "Aucun élément correspondant à `{selector}` ne contient de vue web"
+
+[error.progress]
+en = "webview loading: P must be in [0, 1], got {p}"
+fr = "webview loading : P doit être dans [0, 1] ; valeur reçue : {p}"
+
+[error.scrolled]
+en = "webview scrolled: expected Y down|up"
+fr = "webview scrolled : Y down|up attendu"
+
+[error.selector_has_no_page]
+en = "webcall: {selector} shows no page (yet)"
+fr = "webcall : {selector} n’affiche pas encore de page"
+
+[error.usage]
+en = "webview: expected SELECTOR title|url|failed|new-window|inspector-page|inspector-unavailable|media-blocked \"TEXT\", loading P, history BACK FORWARD, focus on|off, scrolled Y down|up, security-key or painted"
+fr = "webview : syntaxe attendue : SELECTOR title|url|failed|new-window|inspector-page|inspector-unavailable|media-blocked \"TEXT\", loading P, history BACK FORWARD, focus on|off, scrolled Y down|up, security-key ou painted"
+
+[error.webcall]
+en = "webcall: expected SELECTOR JSON"
+fr = "webcall : SELECTOR JSON attendu"
+
+[error.webreports]
+en = "webreports: expected SELECTOR"
+fr = "webreports : SELECTOR attendu"
+
+[menu.back]
+en = "Back"
+fr = "Revenir en arrière"
+
+[menu.copy]
+en = "Copy"
+fr = "Copier"
+
+[menu.copy_image]
+en = "Copy Image Address"
+fr = "Copier l’adresse de l’image"
+
+[menu.copy_link]
+en = "Copy Link"
+fr = "Copier le lien"
+
+[menu.cut]
+en = "Cut"
+fr = "Couper"
+
+[menu.forward]
+en = "Forward"
+fr = "Avancer"
+
+[menu.inspect]
+en = "Inspect Element"
+fr = "Inspecter l’élément"
+
+[menu.open_image_window]
+en = "Open Image in New Window"
+fr = "Ouvrir l’image dans une nouvelle fenêtre"
+
+[menu.open_link]
+en = "Open Link"
+fr = "Ouvrir le lien"
+
+[menu.open_link_window]
+en = "Open Link in New Window"
+fr = "Ouvrir le lien dans une nouvelle fenêtre"
+
+[menu.paste]
+en = "Paste"
+fr = "Coller"
+
+[menu.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[menu.reload]
+en = "Reload"
+fr = "Recharger"
+
+[menu.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[menu.undo]
+en = "Undo"
+fr = "Annuler"

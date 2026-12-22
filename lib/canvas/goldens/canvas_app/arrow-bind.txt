@@ -1,0 +1,52 @@
+# Arrow ends attach as tldraw's: a quick drag from box A to box B aims both
+# ends at the centers (the head-less tail on A's outline, the head just off
+# B's); a press held still on A, then a slow drag that rests on the ellipse,
+# attaches both ends where they point (still stopping at the outlines).
+# Moving B drags its arrow along.
+size 1280 800
+seed empty
+run tool_rect
+down 160 200
+move 360 340
+up 360 340
+run tool_rect
+down 720 160
+move 920 300
+up 920 300
+run tool_ellipse
+down 720 480
+move 920 620
+up 920 620
+key Escape
+# Fast, center to center.
+run tool_arrow
+down 260 270
+move 540 250
+move 820 230
+up 820 230
+# Held on A's lower left, then slowly onto the ellipse's upper left.
+run tool_arrow
+down 200 320
+wait 400
+move 300 380
+wait 60
+move 500 450
+wait 60
+move 700 500
+wait 60
+move 760 520
+wait 500
+shot arrow-bind-aiming
+up 760 520
+key Escape
+wait 200
+shot arrow-bind
+# B down by its edge: its arrow follows.
+run tool_select
+down 720 230
+move 720 300
+move 720 360
+up 720 360
+key Escape
+wait 200
+shot arrow-bind-moved

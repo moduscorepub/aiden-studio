@@ -1,0 +1,210 @@
+.aiden-alert-layer {
+	position: fixed;
+	inset: 0;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 16px;
+	box-sizing: border-box;
+	border: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: auto;
+	background: rgba(0, 0, 0, 0.2);
+	outline: none;
+	z-index: 2147483647;
+	color-scheme: light dark;
+	animation: aiden-alert-fade 0.15s ease-out;
+}
+.aiden-alert {
+	box-sizing: border-box;
+	width: 280px;
+	max-width: 100%;
+	margin: auto;
+	padding: 20px 16px 16px;
+	border-radius: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	font:
+		13px/16px system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+	color: CanvasText;
+	background: color-mix(in srgb, Canvas 86%, transparent);
+	-webkit-backdrop-filter: blur(24px) saturate(1.8);
+	backdrop-filter: blur(24px) saturate(1.8);
+	box-shadow:
+		0 0 0 0.5px rgba(0, 0, 0, 0.18),
+		0 16px 48px rgba(0, 0, 0, 0.25),
+		0 2px 6px rgba(0, 0, 0, 0.08);
+	outline: none;
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
+	animation: aiden-alert-in 0.18s ease-out;
+}
+@keyframes aiden-alert-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes aiden-alert-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+.aiden-alert-icon {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 12px;
+	border-radius: 50%;
+	font:
+		700 24px/1 system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+	color: #fff;
+	background: SelectedItem;
+}
+@supports (color: AccentColor) {
+	.aiden-alert-icon[data-kind='info'] {
+		background: AccentColor;
+		color: AccentColorText;
+	}
+}
+.aiden-alert-icon[data-kind='question'] {
+	background: GrayText;
+}
+.aiden-alert-icon[data-kind='warning'] {
+	color: MarkText;
+	background: Mark;
+}
+.aiden-alert-icon[data-kind='error'] {
+	background: tomato;
+}
+.aiden-alert-title {
+	margin-bottom: 6px;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.aiden-alert-message {
+	font-weight: 700;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.aiden-alert-title + .aiden-alert-message {
+	font-weight: 400;
+}
+.aiden-alert-detail {
+	margin-top: 6px;
+	font-size: 11px;
+	line-height: 14px;
+	opacity: 0.75;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.aiden-alert-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 14px;
+	font-size: 11px;
+	line-height: 14px;
+	text-align: left;
+}
+.aiden-alert-check input {
+	flex: none;
+	margin: 0;
+}
+.aiden-alert-buttons {
+	display: flex;
+	gap: 8px;
+	align-self: stretch;
+	margin-top: 18px;
+}
+.aiden-alert-buttons[data-stack] {
+	flex-direction: column;
+}
+.aiden-alert-button {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 28px;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 6px;
+	font: inherit;
+	color: inherit;
+	background: color-mix(in srgb, CanvasText 6%, transparent);
+	box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: default;
+}
+.aiden-alert-button:active {
+	background: color-mix(in srgb, CanvasText 14%, transparent);
+}
+.aiden-alert-button[data-default] {
+	color: #fff;
+	background: SelectedItem;
+	box-shadow: none;
+}
+@supports (color: AccentColor) {
+	.aiden-alert-button[data-default] {
+		color: AccentColorText;
+		background: AccentColor;
+	}
+}
+.aiden-alert-button[data-default]:active {
+	filter: brightness(0.88);
+}
+.aiden-alert-button:focus-visible,
+.aiden-alert-check input:focus-visible {
+	outline: 2px solid SelectedItem;
+	outline-offset: 2px;
+}
+@supports (color: AccentColor) {
+	.aiden-alert-button:focus-visible,
+	.aiden-alert-check input:focus-visible {
+		outline-color: AccentColor;
+	}
+}
+@media (prefers-color-scheme: dark) {
+	.aiden-alert-layer {
+		background: rgba(0, 0, 0, 0.4);
+	}
+	.aiden-alert {
+		box-shadow:
+			0 0 0 0.5px rgba(0, 0, 0, 0.7),
+			inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+			0 16px 48px rgba(0, 0, 0, 0.5);
+	}
+	.aiden-alert-button {
+		background: color-mix(in srgb, CanvasText 10%, transparent);
+		box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+	}
+	.aiden-alert-button:active {
+		background: color-mix(in srgb, CanvasText 20%, transparent);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.aiden-alert-layer,
+	.aiden-alert {
+		animation: none;
+	}
+}

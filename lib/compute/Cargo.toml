@@ -1,0 +1,23 @@
+[package]
+name = "aiden-compute"
+description = "Blocking E2B sandbox lifecycle and streaming envd file client for Aiden."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "aiden_compute"
+
+[dependencies]
+aiden-filetype.workspace = true
+ureq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-i18n.workspace = true
+aiden-thread = { workspace = true, features = ["ureq"] }
+tracing.workspace = true
+
+[lints]
+workspace = true

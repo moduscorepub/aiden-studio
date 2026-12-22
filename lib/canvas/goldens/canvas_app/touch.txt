@@ -1,0 +1,25 @@
+# Fingers with the select tool, as on Freeform: a drag from empty canvas
+# moves the page; a finger held still first draws a selection box instead;
+# one held still on a shape opens its object menu.
+size 1440 900
+seed demo
+touch down 1 120 120
+touch move 1 320 220 steps 8
+wait 400
+touch up 1 320 220
+wait 300
+shot touch-panned
+seed demo
+select none
+touch down 1 60 60
+wait 600
+touch move 1 1100 800 steps 10
+wait 50
+shot touch-marquee
+touch up 1 1100 800
+seed demo
+select none
+touch down 1 960 560
+wait 600
+shot touch-menu
+touch up 1 960 560

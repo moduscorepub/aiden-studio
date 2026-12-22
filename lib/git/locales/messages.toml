@@ -1,0 +1,999 @@
+[ai.no-content]
+en = "omp replied with nothing"
+fr = "omp n’a rien renvoyé"
+
+[ai.no-summary]
+en = "AI reply has no commit summary"
+fr = "La réponse de l’IA ne contient aucun résumé de commit"
+
+[ai-stage.failed]
+en = "AI staging failed"
+fr = "Échec de l’indexation par l’IA"
+
+[ai-stage.files-staged]
+en = "Staged {whole, plural, one {{whole} whole file} other {{whole} whole files}} ({matched}/{total} files matched)"
+fr = "{whole, plural, one {{whole} fichier entier indexé} other {{whole} fichiers entiers indexés}} ({matched}/{total} fichiers correspondants)"
+
+[ai-stage.hunks-and-files-staged]
+en = "Staged {staged} of {hunks} hunks + {whole, plural, one {{whole} whole file} other {{whole} whole files}} ({matched}/{total} files matched)"
+fr = "Indexation de {staged} blocs sur {hunks} et de {whole, plural, one {{whole} fichier entier} other {{whole} fichiers entiers}} ({matched}/{total} fichiers correspondants)"
+
+[ai-stage.hunks-staged]
+en = "Staged {staged} of {hunks} hunks ({matched}/{total} files matched)"
+fr = "Indexation de {staged} blocs sur {hunks} ({matched}/{total} fichiers correspondants)"
+
+[ai-stage.judging]
+en = "Judging {settled}/{total} changes…"
+fr = "Évaluation des modifications ({settled}/{total})…"
+
+[ai-stage.no-match]
+en = "No changes matched “{instruction}”"
+fr = "Aucune modification ne correspond à « {instruction} »"
+
+[ai-stage.no-unstaged]
+en = "No unstaged changes to filter"
+fr = "Aucune modification non indexée à filtrer"
+
+[ai-stage.not-judged]
+en = "not judged"
+fr = "non évalué"
+
+[ai-stage.reading]
+en = "Reading changes…"
+fr = "Lecture des modifications…"
+
+[ai-stage.staging]
+en = "Staging…"
+fr = "Indexation…"
+
+[ai-stage.unreadable]
+en = "unreadable judgment"
+fr = "évaluation illisible"
+
+[ai-stage.verifying]
+en = "Verifying…"
+fr = "Vérification…"
+
+[change.added]
+en = "added"
+fr = "ajouté"
+
+[change.conflicted]
+en = "conflicted"
+fr = "en conflit"
+
+[change.copied]
+en = "copied"
+fr = "copié"
+
+[change.deleted]
+en = "deleted"
+fr = "supprimé"
+
+[change.modified]
+en = "modified"
+fr = "modifié"
+
+[change.renamed]
+en = "renamed"
+fr = "renommé"
+
+[change.type-changed]
+en = "typechange"
+fr = "type modifié"
+
+[change.untracked]
+en = "untracked"
+fr = "non suivi"
+
+[diff.base]
+en = "base"
+fr = "base"
+
+[diff.empty]
+en = "empty"
+fr = "vide"
+
+[diff.parent]
+en = "parent"
+fr = "parent"
+
+[error.binary-lines]
+en = "{path} is binary: lines cannot be picked"
+fr = "{path} est un fichier binaire : impossible de sélectionner des lignes"
+
+[error.delete-checked-out]
+en = "cannot delete {name}: it is checked out"
+fr = "impossible de supprimer {name} : cette branche est active"
+
+[error.detached-push]
+en = "HEAD is detached: nothing to push"
+fr = "HEAD est détachée : rien à pousser"
+
+[error.empty-branch-name]
+en = "the branch name is empty"
+fr = "le nom de la branche est vide"
+
+[error.empty-clone-url]
+en = "the clone URL is empty"
+fr = "l’URL de clonage est vide"
+
+[error.empty-commit]
+en = "the commit is empty"
+fr = "le commit est vide"
+
+[error.empty-commit-summary]
+en = "the commit summary is empty"
+fr = "le résumé du commit est vide"
+
+[error.empty-ignore-pattern]
+en = "the ignore pattern is empty"
+fr = "le motif d’exclusion est vide"
+
+[error.empty-lfs-pattern]
+en = "the LFS pattern is empty"
+fr = "le motif LFS est vide"
+
+[error.empty-path]
+en = "the path is empty"
+fr = "le chemin est vide"
+
+[error.empty-remote-name]
+en = "the remote name is empty"
+fr = "le nom du dépôt distant est vide"
+
+[error.empty-remote-url]
+en = "the remote URL is empty"
+fr = "l’URL du dépôt distant est vide"
+
+[error.empty-source]
+en = "the source is empty"
+fr = "la source est vide"
+
+[error.empty-tag-name]
+en = "the tag name is empty"
+fr = "le nom de l’étiquette est vide"
+
+[error.host-disconnected]
+en = "the host is not connected"
+fr = "l’hôte n’est pas connecté"
+
+[error.invalid-branch-name]
+en = "'{name}' is not a valid branch name"
+fr = "« {name} » n’est pas un nom de branche valide"
+
+[error.invalid-tag-name]
+en = "'{name}' is not a valid tag name"
+fr = "« {name} » n’est pas un nom d’étiquette valide"
+
+[error.no-ai-here]
+en = "AI help is not available on this host"
+fr = "l’assistance par IA n’est pas disponible sur cet hôte"
+
+[error.no-branch-or-commit]
+en = "no branch or commit {reference}"
+fr = "aucune branche ni aucun commit ne correspond à {reference}"
+
+[error.no-commit]
+en = "no commit {id}"
+fr = "aucun commit ne correspond à {id}"
+
+[error.no-compare-branch]
+en = "no branch to compare {tip} with"
+fr = "aucune branche à comparer à {tip}"
+
+[error.no-git-here]
+en = "This device runs git on attached hosts: open the repository on one"
+fr = "Cet appareil exécute Git sur les hôtes connectés : ouvrez le dépôt sur l’un d’eux"
+
+[error.no-operation]
+en = "no merge, rebase, cherry-pick or revert is in progress"
+fr = "aucune opération de merge, rebase, cherry-pick ou revert n’est en cours"
+
+[error.no-remote]
+en = "no remote is configured"
+fr = "aucun dépôt distant n’est configuré"
+
+[error.no-reword-commit]
+en = "there is no commit to reword"
+fr = "aucun commit dont modifier le message"
+
+[error.no-selected-lines]
+en = "no changed lines of {path} are selected"
+fr = "aucune ligne modifiée de {path} n’est sélectionnée"
+
+[error.no-shared-history]
+en = "{tip} and {base} share no history"
+fr = "{tip} et {base} n’ont aucun historique en commun"
+
+[error.no-upstream]
+en = "no upstream and no remote named origin"
+fr = "aucune branche amont ni aucun dépôt distant nommé origin"
+
+[error.no-worktree]
+en = "a bare repository or a git directory has no worktree"
+fr = "un dépôt nu ou un répertoire Git n’a pas d’arbre de travail"
+
+[error.not-object-name]
+en = "not an object name"
+fr = "ce n’est pas un nom d’objet"
+
+[error.not-repo]
+en = "{path} is not inside a git repository"
+fr = "{path} ne se trouve pas dans un dépôt Git"
+
+[error.not-repo-detail]
+en = "{path} is not inside a git repository: {detail}"
+fr = "{path} ne se trouve pas dans un dépôt Git : {detail}"
+
+[error.object-check]
+en = "{spec}: {detail}"
+fr = "{spec} : {detail}"
+
+[error.object-not-file]
+en = "{spec} is a {kind}, not a file"
+fr = "{spec} est de type {kind} et n’est pas un fichier"
+
+[error.pure-jj]
+en = "{path} is a Jujutsu workspace without a colocated git checkout"
+fr = "{path} est un espace de travail Jujutsu sans copie de travail Git au même emplacement"
+
+[error.refused]
+en = "git cannot open the repository at {path}: {reason}"
+fr = "Git ne peut pas ouvrir le dépôt à l’emplacement {path} : {reason}"
+
+[error.repo-loading]
+en = "the repository is still loading"
+fr = "le dépôt est toujours en cours de chargement"
+
+[error.spawn]
+en = "cannot run {program}: {source}"
+fr = "impossible d’exécuter {program} : {source}"
+
+[error.undo-moved-branch]
+en = "kept {branch}: it has moved since it was created"
+fr = "branche {branch} conservée : elle a été déplacée depuis sa création"
+
+[error.unknown-branch]
+en = "no branch named {name}"
+fr = "aucune branche nommée {name}"
+
+[error.unresolved-head]
+en = "HEAD does not resolve"
+fr = "impossible de résoudre HEAD"
+
+[omp.exited]
+en = "{program} stopped"
+fr = "{program} s’est arrêté"
+
+[omp.exited-with-detail]
+en = "{program} stopped: {detail}"
+fr = "{program} s’est arrêté : {detail}"
+
+[omp.input-stopped]
+en = "{program} input stopped"
+fr = "l’envoi de données à {program} s’est interrompu"
+
+[omp.missing]
+en = "{program} not found: AI help runs through {program}, install it from {site}"
+fr = "{program} est introuvable : l’assistance par IA utilise {program}. Installez-le depuis {site}"
+
+[omp.never-ready]
+en = "{program} could not start its inference server; AI help needs an {program} with `{gateway}` (`{update}`)"
+fr = "{program} n’a pas pu démarrer son serveur d’inférence ; l’assistance par IA nécessite une version de {program} avec `{gateway}` (`{update}`)"
+
+[omp.never-ready-with-detail]
+en = "{program} could not start its inference server: {detail}; AI help needs an {program} with `{gateway}` (`{update}`)"
+fr = "{program} n’a pas pu démarrer son serveur d’inférence : {detail} ; l’assistance par IA nécessite une version de {program} avec `{gateway}` (`{update}`)"
+
+[omp.no-pipes]
+en = "{program}'s pipes are missing"
+fr = "les tubes de communication de {program} sont absents"
+
+[omp.request-stopped]
+en = "{program} request stopped"
+fr = "la requête à {program} s’est interrompue"
+
+[omp.start]
+en = "cannot run {program}: {detail}"
+fr = "impossible d’exécuter {program} : {detail}"
+
+[omp.status]
+en = "{program}: {message}"
+fr = "{program} : {message}"
+
+[omp.timeout]
+en = "{program} did not answer within {seconds} s"
+fr = "{program} n’a pas répondu dans le délai de {seconds} s"
+
+[op.abort]
+en = "Abort"
+fr = "Abandonner"
+
+[op.add-remote]
+en = "Add remote {name}"
+fr = "Ajouter le dépôt distant {name}"
+
+[op.amend]
+en = "Amend"
+fr = "Modifier le dernier commit"
+
+[op.checkout]
+en = "Checkout {target}"
+fr = "Basculer sur {target}"
+
+[op.cherry-pick]
+en = "Cherry-pick {id}"
+fr = "Appliquer le commit {id} (cherry-pick)"
+
+[op.commit]
+en = "Commit"
+fr = "Valider"
+
+[op.commit-push]
+en = "Commit and push"
+fr = "Créer un commit et le pousser"
+
+[op.continue]
+en = "Continue"
+fr = "Continuer"
+
+[op.create-branch]
+en = "Create {name}"
+fr = "Créer la branche {name}"
+
+[op.create-tag]
+en = "Tag {name}"
+fr = "Créer l’étiquette {name}"
+
+[op.delete-branch]
+en = "Delete {name}"
+fr = "Supprimer la branche {name}"
+
+[op.delete-branches]
+en = "Delete {count} branches"
+fr = "Supprimer {count} branches"
+
+[op.delete-file]
+en = "Delete {path}"
+fr = "Supprimer {path}"
+
+[op.delete-remote-branch]
+en = "Delete {remote}/{name}"
+fr = "Supprimer {remote}/{name}"
+
+[op.delete-tag]
+en = "Delete tag {name}"
+fr = "Supprimer l’étiquette {name}"
+
+[op.discard]
+en = "Discard changes"
+fr = "Abandonner les modifications"
+
+[op.discard-lines]
+en = "Discard lines"
+fr = "Abandonner les modifications de ces lignes"
+
+[op.fast-forward]
+en = "Fast-forward to {target}"
+fr = "Avancer jusqu’à {target} (fast-forward)"
+
+[op.fast-forward-to]
+en = "Fast-forward {target}"
+fr = "Avancer {target} (fast-forward)"
+
+[op.fetch]
+en = "Fetch"
+fr = "Récupérer les mises à jour"
+
+[op.ignore]
+en = "Ignore {pattern}"
+fr = "Ignorer {pattern}"
+
+[op.lfs]
+en = "LFS {command}"
+fr = "LFS {command}"
+
+[op.lfs-track]
+en = "Track {pattern}"
+fr = "Suivre {pattern}"
+
+[op.lfs-untrack]
+en = "Untrack {pattern}"
+fr = "Ne plus suivre {pattern}"
+
+[op.merge]
+en = "Merge {target}"
+fr = "Fusionner {target}"
+
+[op.pull]
+en = "Pull"
+fr = "Récupérer et intégrer"
+
+[op.push]
+en = "Push"
+fr = "Pousser"
+
+[op.push-tag]
+en = "Push tag {name}"
+fr = "Pousser l’étiquette {name}"
+
+[op.rebase]
+en = "Rebase onto {target}"
+fr = "Rebaser sur {target}"
+
+[op.rebase-onto]
+en = "Rebase {source} onto {target}"
+fr = "Rebaser {source} sur {target}"
+
+[op.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[op.remove-remote]
+en = "Remove remote {name}"
+fr = "Supprimer le dépôt distant {name}"
+
+[op.rename-branch]
+en = "Rename {from}"
+fr = "Renommer la branche {from}"
+
+[op.reset]
+en = "Reset ({mode})"
+fr = "Réinitialiser ({mode})"
+
+[op.revert]
+en = "Revert {id}"
+fr = "Annuler les effets de {id}"
+
+[op.reword]
+en = "Edit message"
+fr = "Modifier le message"
+
+[op.save-patch]
+en = "Save patch"
+fr = "Enregistrer le correctif"
+
+[op.sparse]
+en = "Sparse checkout"
+fr = "Extraction partielle"
+
+[op.sparse-disable]
+en = "Disable sparse checkout"
+fr = "Désactiver l’extraction partielle"
+
+[op.stage-all]
+en = "Stage all"
+fr = "Tout indexer"
+
+[op.stage-file]
+en = "Stage {path}"
+fr = "Indexer {path}"
+
+[op.stage-files]
+en = "Stage files"
+fr = "Indexer les fichiers"
+
+[op.stage-hunk]
+en = "Stage change"
+fr = "Indexer la modification"
+
+[op.stage-lines]
+en = "Stage lines"
+fr = "Indexer les lignes"
+
+[op.stage-selection]
+en = "Stage AI selection"
+fr = "Indexer la sélection de l’IA"
+
+[op.stash]
+en = "Stash"
+fr = "Remiser les modifications"
+
+[op.stash-apply]
+en = "Apply stash"
+fr = "Appliquer la remise"
+
+[op.stash-drop]
+en = "Drop stash"
+fr = "Supprimer la remise"
+
+[op.stash-file]
+en = "Stash {path}"
+fr = "Remiser {path}"
+
+[op.stash-pop]
+en = "Pop stash"
+fr = "Appliquer et supprimer la remise"
+
+[op.undo]
+en = "Undo"
+fr = "Annuler"
+
+[op.unstage-all]
+en = "Unstage all"
+fr = "Tout retirer de l’index"
+
+[op.unstage-file]
+en = "Unstage {path}"
+fr = "Retirer {path} de l’index"
+
+[op.unstage-files]
+en = "Unstage files"
+fr = "Retirer les fichiers de l’index"
+
+[op.unstage-lines]
+en = "Unstage lines"
+fr = "Retirer les lignes de l’index"
+
+[op.untrack-file]
+en = "Stop tracking {path}"
+fr = "Ne plus suivre {path}"
+
+[op.untrack-files]
+en = "Stop tracking {count, plural, one {{count} file} other {{count} files}}"
+fr = "Ne plus suivre {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[operation.cherry-pick]
+en = "cherry-pick"
+fr = "cherry-pick"
+
+[operation.merge]
+en = "merge"
+fr = "fusion"
+
+[operation.rebase]
+en = "rebase"
+fr = "rebase"
+
+[operation.revert]
+en = "revert"
+fr = "revert"
+
+[outcome.aborted]
+en = "Aborted {operation}"
+fr = "Opération abandonnée : {operation}"
+
+[outcome.added-remote]
+en = "Added remote {name}"
+fr = "Dépôt distant {name} ajouté"
+
+[outcome.already-ignored]
+en = "{pattern} is already ignored"
+fr = "{pattern} est déjà ignoré"
+
+[outcome.amended]
+en = "Amended {id}"
+fr = "Commit {id} modifié"
+
+[outcome.amended-and-pushed]
+en = "Amended {id} and pushed"
+fr = "Commit {id} modifié et poussé"
+
+[outcome.amended-push-failed]
+en = "Amended {id}, but the push failed: {error}"
+fr = "Commit {id} modifié, mais la poussée a échoué : {error}"
+
+[outcome.checkout]
+en = "Checked out {target}"
+fr = "Basculement sur {target} effectué"
+
+[outcome.checkout-detached]
+en = "Checked out {target} (detached)"
+fr = "{target} extrait (HEAD détachée)"
+
+[outcome.cherry-pick-current]
+en = "Cherry-pick: already up to date"
+fr = "Cherry-pick : déjà à jour"
+
+[outcome.cherry-pick-moved]
+en = "Cherry-pick → {id}"
+fr = "Cherry-pick → {id}"
+
+[outcome.committed]
+en = "Committed {id}"
+fr = "Commit {id} créé"
+
+[outcome.committed-and-pushed]
+en = "Committed {id} and pushed"
+fr = "Commit {id} créé et poussé"
+
+[outcome.committed-push-failed]
+en = "Committed {id}, but the push failed: {error}"
+fr = "Commit {id} créé, mais le push a échoué : {error}"
+
+[outcome.continued]
+en = "Continued {operation}"
+fr = "Opération reprise : {operation}"
+
+[outcome.created-branch]
+en = "Created and checked out {name}"
+fr = "{name} créée et activée"
+
+[outcome.created-tag]
+en = "Created tag {name}"
+fr = "Étiquette {name} créée"
+
+[outcome.deleted-branches]
+en = "Deleted {count} branches"
+fr = "{count} branches supprimées"
+
+[outcome.deleted-item]
+en = "Deleted {name}"
+fr = "{name} a été supprimé"
+
+[outcome.deleted-remote-branch]
+en = "Deleted {remote}/{name}"
+fr = "{remote}/{name} supprimée"
+
+[outcome.deleted-tag]
+en = "Deleted tag {name}"
+fr = "Étiquette {name} supprimée"
+
+[outcome.disabled-sparse]
+en = "Disabled sparse checkout"
+fr = "Extraction partielle désactivée"
+
+[outcome.discarded-files]
+en = "Discarded changes in {count, plural, one {{count} file} other {{count} files}}"
+fr = "Modifications abandonnées dans {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[outcome.discarded-lines]
+en = "Discarded {count, plural, one {{count} line} other {{count} lines}} in {path}"
+fr = "Abandon de {count, plural, one {{count} ligne} other {{count} lignes}} dans {path}"
+
+[outcome.fast-forward-current]
+en = "Fast-forward: already up to date"
+fr = "Fast-forward : déjà à jour"
+
+[outcome.fast-forward-moved]
+en = "Fast-forward → {id}"
+fr = "Fast-forward → {id}"
+
+[outcome.fast-forward-to]
+en = "Fast-forwarded {target} to {source}"
+fr = "Fast-forward de {target} vers {source}"
+
+[outcome.fetched]
+en = "Fetched all remotes"
+fr = "Tous les dépôts distants ont été synchronisés en local"
+
+[outcome.ignored]
+en = "Ignored {pattern}"
+fr = "{pattern} ignoré"
+
+[outcome.lfs-finished]
+en = "{command} finished"
+fr = "{command} terminé"
+
+[outcome.lfs-track]
+en = "LFS tracked {pattern}"
+fr = "{pattern} désormais suivi par LFS"
+
+[outcome.lfs-untrack]
+en = "LFS untracked {pattern}"
+fr = "{pattern} n’est plus suivi par LFS"
+
+[outcome.merge-current]
+en = "Merge: already up to date"
+fr = "Fusion : déjà à jour"
+
+[outcome.merge-moved]
+en = "Merge → {id}"
+fr = "Fusion → {id}"
+
+[outcome.nothing-to-delete]
+en = "Nothing to delete"
+fr = "Rien à supprimer"
+
+[outcome.nothing-to-discard]
+en = "Nothing to discard"
+fr = "Rien à abandonner"
+
+[outcome.nothing-to-stage]
+en = "Nothing to stage"
+fr = "Rien à indexer"
+
+[outcome.nothing-to-stash]
+en = "No local changes to stash"
+fr = "Aucune modification locale à remiser"
+
+[outcome.nothing-to-unstage]
+en = "Nothing to unstage"
+fr = "Rien à désindexer"
+
+[outcome.pull-current]
+en = "Pull: already up to date"
+fr = "Pull : déjà à jour"
+
+[outcome.pull-moved]
+en = "Pull → {id}"
+fr = "Pull → {id}"
+
+[outcome.pushed]
+en = "Pushed {branch} to {remote}"
+fr = "{branch} poussée vers {remote}"
+
+[outcome.pushed-tag]
+en = "Pushed tag {name} to {remote}"
+fr = "Étiquette {name} poussée vers {remote}"
+
+[outcome.rebase-current]
+en = "Rebase: already up to date"
+fr = "Rebase : déjà à jour"
+
+[outcome.rebase-moved]
+en = "Rebase → {id}"
+fr = "Rebase → {id}"
+
+[outcome.rebased-onto]
+en = "Rebased {source} onto {target}"
+fr = "Rebase de {source} sur {target}"
+
+[outcome.removed-remote]
+en = "Removed remote {name}"
+fr = "Dépôt distant {name} supprimé"
+
+[outcome.renamed]
+en = "Renamed {from} → {to}"
+fr = "Renommage : {from} → {to}"
+
+[outcome.reset-current]
+en = "Reset: already up to date"
+fr = "Réinitialisation : déjà à jour"
+
+[outcome.reset-moved]
+en = "Reset → {id}"
+fr = "Réinitialisation → {id}"
+
+[outcome.revert-current]
+en = "Revert: already up to date"
+fr = "Revert : déjà à jour"
+
+[outcome.revert-moved]
+en = "Revert → {id}"
+fr = "Revert → {id}"
+
+[outcome.reworded]
+en = "Reworded HEAD"
+fr = "Message de HEAD modifié"
+
+[outcome.saved-patch]
+en = "Saved patch to {path}"
+fr = "Patch enregistré dans {path}"
+
+[outcome.staged-all]
+en = "Staged all changes"
+fr = "Toutes les modifications ont été indexées"
+
+[outcome.staged-files]
+en = "Staged {count, plural, one {{count} file} other {{count} files}}"
+fr = "Indexation de {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[outcome.staged-hunk]
+en = "Staged a change in {path}"
+fr = "Une modification indexée dans {path}"
+
+[outcome.staged-lines]
+en = "Staged {count, plural, one {{count} line} other {{count} lines}} in {path}"
+fr = "Indexation de {count, plural, one {{count} ligne} other {{count} lignes}} dans {path}"
+
+[outcome.staged-selection]
+en = "Staged changes in {count, plural, one {{count} file} other {{count} files}}"
+fr = "Modifications indexées dans {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[outcome.stash-apply]
+en = "Applied {entry}"
+fr = "Remise {entry} appliquée"
+
+[outcome.stash-drop]
+en = "Dropped {entry}"
+fr = "Remise {entry} supprimée"
+
+[outcome.stash-pop]
+en = "Popped {entry}"
+fr = "Remise {entry} appliquée et supprimée"
+
+[outcome.stashed]
+en = "Stashed changes"
+fr = "Modifications remisées"
+
+[outcome.stashed-file]
+en = "Stashed {path}"
+fr = "{path} remisé"
+
+[outcome.unstaged-all]
+en = "Unstaged all changes"
+fr = "Toutes les modifications ont été désindexées"
+
+[outcome.unstaged-files]
+en = "Unstaged {count, plural, one {{count} file} other {{count} files}}"
+fr = "Désindexation de {count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[outcome.unstaged-lines]
+en = "Unstaged {count, plural, one {{count} line} other {{count} lines}} in {path}"
+fr = "Désindexation de {count, plural, one {{count} ligne} other {{count} lignes}} dans {path}"
+
+[outcome.untracked-files]
+en = "Stopped tracking {count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier n’est plus suivi} other {{count} fichiers ne sont plus suivis}}"
+
+[outcome.updated-sparse]
+en = "Updated sparse checkout"
+fr = "Extraction partielle mise à jour"
+
+[pull-mode.fast-forward]
+en = "Fast-forward if possible"
+fr = "Faire un fast-forward si possible"
+
+[pull-mode.fast-forward-only]
+en = "Fast-forward only"
+fr = "Faire uniquement un fast-forward"
+
+[pull-mode.fetch-all]
+en = "Fetch all"
+fr = "Tout récupérer"
+
+[pull-mode.rebase]
+en = "Rebase"
+fr = "Rebaser"
+
+[record.amend]
+en = "amend"
+fr = "modification du dernier commit"
+
+[record.checkout]
+en = "{redo, select, true {Redid checkout of {target}} other {Undid checkout of {target}}}"
+fr = "{redo, select, true {Extraction de {target} rétablie} other {Extraction de {target} annulée}}"
+
+[record.commit]
+en = "commit"
+fr = "commit"
+
+[record.create-branch]
+en = "{redo, select, true {Redid create branch {branch}} other {Undid create branch {branch}}}"
+fr = "{redo, select, true {Création de la branche {branch} rétablie} other {Création de la branche {branch} annulée}}"
+
+[record.delete-branch]
+en = "{redo, select, true {Redid delete branch {branch}} other {Undid delete branch {branch}}}"
+fr = "{redo, select, true {Suppression de la branche {branch} rétablie} other {Suppression de la branche {branch} annulée}}"
+
+[record.delete-branches]
+en = "{redo, select, true {Redid delete {count} branches} other {Undid delete {count} branches}}"
+fr = "{redo, select, true {Suppression de {count} branches rétablie} other {Suppression de {count} branches annulée}}"
+
+[record.fast-forward]
+en = "fast-forward"
+fr = "fast-forward"
+
+[record.head]
+en = "{redo, select, true {Redid {name}} other {Undid {name}}}"
+fr = "{redo, select, true {Opération rétablie : {name}} other {Opération annulée : {name}}}"
+
+[record.pull]
+en = "pull"
+fr = "pull"
+
+[record.rename]
+en = "{redo, select, true {Redid rename {from} → {to}} other {Undid rename {from} → {to}}}"
+fr = "{redo, select, true {Renommage {from} → {to} rétabli} other {Renommage {from} → {to} annulé}}"
+
+[record.reset]
+en = "reset"
+fr = "réinitialisation"
+
+[record.reword]
+en = "reword"
+fr = "modification du message"
+
+[repo.clean-tree]
+en = "the working tree is clean"
+fr = "l’arbre de travail est propre"
+
+[repo.cloning]
+en = "Cloning {url}"
+fr = "Clonage de {url}"
+
+[repo.create-failed]
+en = "Could not create the repository"
+fr = "Impossible de créer le dépôt"
+
+[repo.creating]
+en = "Creating {path}"
+fr = "Création de {path}"
+
+[repo.lines-whitespace]
+en = "Lines can't be staged while whitespace is ignored"
+fr = "Impossible d’indexer des lignes si les espaces sont ignorés"
+
+[repo.lines-whitespace-detail]
+en = "switch the diff back to Exact whitespace (b)"
+fr = "repassez le diff en mode « Exact » (b)"
+
+[repo.load-detail-failed]
+en = "Could not load detail"
+fr = "Impossible de charger les détails"
+
+[repo.load-diff-failed]
+en = "Could not load diff"
+fr = "Impossible de charger le diff"
+
+[repo.load-file-failed]
+en = "Could not load file"
+fr = "Impossible de charger le fichier"
+
+[repo.load-file-history-failed]
+en = "Could not load file history"
+fr = "Impossible de charger l’historique du fichier"
+
+[repo.load-head-message-failed]
+en = "Could not load head message"
+fr = "Impossible de charger le message de HEAD"
+
+[repo.load-other-failed]
+en = "Could not load {what}"
+fr = "Impossible de charger {what}"
+
+[repo.load-patch-failed]
+en = "Could not load patch"
+fr = "Impossible de charger le patch"
+
+[repo.load-peek-failed]
+en = "Could not load peek"
+fr = "Impossible de charger l’aperçu"
+
+[repo.load-range-failed]
+en = "Could not load range"
+fr = "Impossible de charger la plage"
+
+[repo.load-refresh-failed]
+en = "Could not load refresh"
+fr = "Impossible d’actualiser les données"
+
+[repo.load-repository-preferences-failed]
+en = "Could not load repository preferences"
+fr = "Impossible de charger les préférences du dépôt"
+
+[repo.load-review-failed]
+en = "Could not load review"
+fr = "Impossible de charger la revue"
+
+[repo.load-snapshot-failed]
+en = "Could not load snapshot"
+fr = "Impossible de charger l’instantané"
+
+[repo.load-status-failed]
+en = "Could not load status"
+fr = "Impossible de charger l’état"
+
+[repo.nothing-to-commit]
+en = "Nothing to commit"
+fr = "Rien à valider"
+
+[repo.operation-failed]
+en = "{operation} failed"
+fr = "Échec de {operation}"
+
+[repo.operation-pending]
+en = "{operation}…"
+fr = "{operation}…"
+
+[repo.still-loading]
+en = "Still loading the repository"
+fr = "Le dépôt est toujours en cours de chargement"
+
+[repo.try-again]
+en = "try again in a moment"
+fr = "réessayez dans un instant"
+
+[whitespace.exact]
+en = "Exact"
+fr = "Exact"
+
+[whitespace.ignore-formatting]
+en = "Ignore formatting"
+fr = "Ignorer la mise en forme"
+
+[whitespace.ignore-space]
+en = "Ignore whitespace"
+fr = "Ignorer les espaces"

@@ -1,0 +1,144 @@
+/* Native CSS extensions: this sheet is the effect authoring surface. */
+body { margin: 0; background: var(--bg-2); color: var(--t1); font-family: var(--sans); font-size: 13px; }
+.fx-top {
+  position: fixed; left: 0; top: 0; right: 0; height: 56px; padding: 0 18px 0 88px; display: flex; align-items: center; gap: 14px; background: var(--topbar-bg); -webkit-app-region: drag;
+  h1 { font-size: 16px; font-weight: 550; letter-spacing: -.02em; margin: 0; white-space: nowrap; }
+  .fx-subtitle { color: var(--t3); font: 11px var(--mono); white-space: nowrap; }
+  .fx-main-tools { margin-left: auto; display: flex; gap: 5px; -webkit-app-region: no-drag; }
+}
+.fx-grid {
+  position: fixed; inset: 66px 14px 106px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px;
+  .fx-tile {
+    min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 12px; gap: 7px; border-radius: var(--r-panel); background: var(--bg-3); box-shadow: 0 0 0 1px var(--l1);
+    h2 { margin: 0; font-size: 14px; line-height: 18px; font-weight: 550; letter-spacing: -.014em; }
+    .fx-detail { color: var(--t3); font-size: 11.5px; line-height: 15px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-stage { position: relative; flex: 1; min-height: 78px; overflow: hidden; border-radius: 10px; background-color: var(--bg-1); }
+    .fx-tools { display: flex; align-items: center; gap: 3px; min-height: 25px; }
+    .fx-tools .btn { padding: 0 6px; font-size: 10.5px; }
+    .fx-caption { font-size: 10.5px; color: var(--t3); }
+  }
+}
+.fx-union, .fx-glass {
+  position: absolute; inset: 0;
+  -aiden-shape: shape-union(24px,
+    round-rect(17% 6% 32% 52% / 22px / 2), round-rect(50% 6% 32% 52% / 22px / 4),
+    round-rect(24% 76% 14px 14px / 7px), round-rect(31% 76% 14px 14px / 7px),
+    round-rect(38% 76% 14px 14px / 7px), round-rect(45% 76% 14px 14px / 7px),
+    round-rect(52% 76% 14px 14px / 7px), round-rect(59% 76% 14px 14px / 7px),
+    round-rect(66% 76% 14px 14px / 7px), round-rect(73% 76% 14px 14px / 7px));
+  transition: -aiden-shape .65s spring(400ms, .15);
+  &.separated {
+    -aiden-shape: shape-union(0px,
+      round-rect(10% 6% 32% 52% / 22px / 2), round-rect(58% 6% 32% 52% / 22px / 4),
+      round-rect(24% 76% 14px 14px / 7px), round-rect(31% 76% 14px 14px / 7px),
+      round-rect(38% 76% 14px 14px / 7px), round-rect(45% 76% 14px 14px / 7px),
+      round-rect(52% 76% 14px 14px / 7px), round-rect(59% 76% 14px 14px / 7px),
+      round-rect(66% 76% 14px 14px / 7px), round-rect(73% 76% 14px 14px / 7px));
+  }
+  &.cancelled { transition: none; }
+}
+.fx-union { background: var(--accent); }
+.fx-detail-backdrop, .fx-ripple {
+  background-color: light-dark(#e0e8ef, #131d30);
+  background-image: repeating-linear-gradient(90deg, transparent 0 11px, #6ba0ed 11px 14px), repeating-linear-gradient(0deg, transparent 0 23px, #f3bd61 23px 25px);
+}
+.fx-glass { backdrop-filter: glass(); }
+.fx-colors { display: flex; gap: 8px; }
+.fx-colors > div { flex: 1; min-width: 0; border-radius: 18px; }
+.fx-color-field, .fx-glow.living {
+  background-image: color-field(
+    anchor(#397fff, 20% 40%, 110%, 25% 30%, .8 .6, 0 0),
+    anchor(#f34c8c, 50% 55%, 110%, 25% 30%, 1.1 .6, 1 2),
+    anchor(#f5b849, 80% 50%, 110%, 25% 30%, 1.4 .6, 2 4));
+  &.run, &.living { animation: fx-color-time 1200ms linear both; }
+}
+@keyframes fx-color-time { from { -aiden-time: 0s; } to { -aiden-time: 3.6s; } }
+.fx-mesh {
+  background-image: mesh-gradient(vertices(vertex(#397fff, 0% 0%), vertex(#f34c8c, 100% 0%), vertex(#f5b849, 100% 100%), vertex(#397fff, 0% 100%)), triangles(triangle(0 1 2), triangle(0 2 3)));
+  &.run { animation: fx-mesh 1200ms ease-in-out both; }
+}
+@keyframes fx-mesh {
+  to { background-image: mesh-gradient(vertices(vertex(#f5b849, 0% 0%), vertex(#397fff, 100% 0%), vertex(#f34c8c, 100% 100%), vertex(#f5b849, 0% 100%)), triangles(triangle(0 1 2), triangle(0 2 3))); }
+}
+.fx-perimeter, .fx-glow.rim {
+  padding: 6px;
+  background-image: perimeter-gradient(18px, 0, #397fff 0%, #f34c8c 33%, #f5b849 66%, #397fff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  &.run, &.rim { animation: fx-perimeter 1200ms linear both; }
+}
+@keyframes fx-perimeter { to { background-image: perimeter-gradient(18px, 1, #397fff 0%, #f34c8c 33%, #f5b849 66%, #397fff 100%); } }
+.fx-typography { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px 12px; }
+.fx-glyph {
+  font-size: 18px; line-height: 25px; white-space: nowrap;
+  -aiden-text-offset: 0px -3px; -aiden-text-scale: .96 .96; -aiden-text-blur: 4px; -aiden-text-stagger: .018; -aiden-text-duration: 400ms;
+  &.reveal { -aiden-text-effect: reveal; animation: fx-reveal 850ms linear both; }
+  &.morph { -aiden-text-effect: morph; }
+}
+.fx-number { font: 28px var(--mono); font-variant-numeric: tabular-nums; color: var(--accent-ink); -aiden-text-offset: 0px 18px; -aiden-text-blur: 2px; -aiden-text-duration: 350ms; &.numeric { -aiden-text-effect: numeric; } }
+@keyframes fx-reveal { from { -aiden-progress: 0; } to { -aiden-progress: 1; } }
+.fx-snapshot-stage {
+  background-image: repeating-linear-gradient(135deg, var(--bg-1) 0 8px, var(--l1) 8px 9px);
+  &::before { content: "Sibling"; position: absolute; right: 8px; top: 10px; width: 62px; height: 68px; background: var(--warn); color: var(--t1); border-radius: 8px; padding: 8px; font-size: 10px; }
+  &.mirror { -aiden-background-extension: mirror; }
+  .fx-source {
+    position: absolute; left: 16px; top: 8px; width: 245px; height: 72px; padding: 12px; display: flex; flex-direction: column; gap: 7px; background: var(--bg-5); border-radius: 12px; transform: rotate(-3deg); overflow: hidden; box-shadow: 0 0 0 1px var(--l3), 0 5px 14px var(--l2);
+    -aiden-snapshot-duration: 700ms; -aiden-snapshot-transition: fade; -aiden-snapshot-target: 50% 65% 12px 8px;
+    span { z-index: 1; font-size: 12px; } .fx-source-title { font-weight: 550; }
+    .fx-source-dot { position: absolute; right: -15px; bottom: -25px; width: 85px; height: 85px; border-radius: 50%; background: var(--accent); opacity: .25; }
+    &.fade { -aiden-snapshot-transition: fade; } &.blur { -aiden-snapshot-transition: blur; }
+    &.wipe { -aiden-snapshot-transition: wipe-right; } &.genie { -aiden-snapshot-transition: genie; } &.poof { -aiden-snapshot-transition: poof; }
+    &.warp { animation: fx-warp 700ms linear both; } &.dissolve { animation: fx-dissolve 700ms linear both; }
+  }
+}
+@keyframes fx-warp { from { filter: snapshot-warp(0, 45% 80% 10% 10%, .35); } to { filter: snapshot-warp(1, 45% 80% 10% 10%, .35); } }
+@keyframes fx-dissolve { from { filter: dissolve(0, 42); } to { filter: dissolve(1, 42); } }
+.fx-ripple { &.run { filter: ripple(50% 50%, 9px, 24, 5, 200); animation: fx-ripple 1400ms linear; } .fx-ripple-label { position: absolute; left: 18px; top: 35%; font-size: 19px; font-weight: 550; color: light-dark(#182b47, #e6eefb); } }
+@keyframes fx-ripple { from { -aiden-time: 0s; } to { -aiden-time: 1.4s; } }
+.fx-filter-stage {
+  .fx-variable-blur { position: absolute; left: 0; top: 0; right: 50%; bottom: 30px; filter: variable-blur(12px, linear-gradient(90deg, transparent, black)); }
+  .fx-goo { position: absolute; left: 50%; right: 0; top: 0; bottom: 30px; color: var(--accent); filter: blur(2px) color-matrix(1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7); span { position: absolute; left: 20px; top: 6px; font-size: 34px; font-weight: 550; } .fx-goo-orb { position: absolute; left: 80px; top: 15px; width: 30px; height: 30px; background: var(--accent); border-radius: 50%; } }
+  .fx-swatches { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 30px; padding: 3px 8px; background: light-dark(#d8dae2, #232733);
+    > div { flex: 1; height: 24px; display: flex; justify-content: center; align-items: center; background: rgb(51 102 204 / 75%); color: white; font: 11px var(--mono); }
+    .contrast { filter: contrast(2); } .hue { filter: hue-rotate(90deg); } .invert { filter: invert(75%); } .sepia { filter: sepia(100%); }
+    .alpha { filter: opacity(40%); } .add { mix-blend-mode: plus-lighter; margin-left: -6px; } .ordered { filter: brightness(2) contrast(.5); } .reversed { filter: contrast(.5) brightness(2); }
+  }
+}
+.fx-particles { position: absolute; top: 0; bottom: 0; width: 33.333%; -aiden-time: 0s;
+  &.sparks { left: 0; color: #f5b849; &.run { -aiden-particles: particles(sparks, 42, 32, 700ms, 160); } }
+  &.confetti { left: 33.333%; color: #6a94ed; &.run { -aiden-particles: particles(confetti, 42, 64, 1500ms, 180); } }
+  &.poof { left: 66.666%; color: light-dark(#626979, #c2cada); &.run { -aiden-particles: particles(poof, 42, 32, 700ms, -12); } }
+  &.run { animation: fx-particles 1700ms linear both; }
+}
+@keyframes fx-particles { from { -aiden-time: 0s; } to { -aiden-time: 1.7s; } }
+.fx-follow, .fx-spring { position: absolute; left: 10px; top: 4px; width: 58px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent); color: white; font-size: 11px; }
+.fx-follow { -aiden-follow: follow(3 .85 -.2); -aiden-follow-target: 0px 0px; -aiden-squash: .15; &.expanded { -aiden-follow-target: 135px 0px; } &.cancelled { -aiden-follow: none; transform: none; } }
+.fx-spring { top: 28px; background: var(--t2); transform: translateX(0px); transition: transform 1200ms spring(500ms, .15); &.expanded { transform: translateX(135px); } &.cancelled { transition: none; transform: none; } }
+.fx-flip { position: absolute; left: 10px; bottom: 6px; width: 115px; height: 24px; border-radius: 10px; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--l3); display: flex; align-items: center; justify-content: center; &.expanded { left: 135px; width: 180px; height: 30px; border-radius: 20px; } span { font-size: 11px; white-space: nowrap; } }
+.fx-footer { position: fixed; left: 14px; right: 14px; bottom: 12px; --fx-comp-w: 230px; height: 82px; padding: 10px calc(var(--fx-comp-w) + 20px) 10px 14px; display: flex; align-items: end; gap: 6px; border-radius: var(--r-panel); background: var(--bg-3); box-shadow: 0 0 0 1px var(--l1);
+  > span { position: absolute; top: 12px; left: 14px; color: var(--t2); font: 12px var(--mono); }
+  .fx-compositions { position: absolute; top: 4px; bottom: 4px; right: 12px; width: var(--fx-comp-w); display: flex; gap: 8px; }
+  .fx-mini { flex: 1; min-width: 0; border-radius: 18px; }
+}
+.fx-bud {
+  -aiden-shape: shape-union(12px, round-rect(18% 6% 64% 24% / 10px), round-rect(44% 18% 12% 16% / 10px));
+  transition: -aiden-shape 650ms spring(400ms, .15);
+  &.bud, &.absorb, &.materialize { backdrop-filter: glass(regular, rgb(94 148 235 / 60%)); }
+  &.bud, &.materialize { -aiden-shape: shape-union(12px, round-rect(18% 6% 64% 24% / 10px), round-rect(12% 48% 76% 44% / 16px)); }
+  &.materialize { animation: fx-materialize 650ms ease-out both; }
+  &.cancelled { transition: none; }
+}
+@keyframes fx-materialize { from { backdrop-filter: glass(regular 0%, rgb(94 148 235 / 60%)); } to { backdrop-filter: glass(regular, rgb(94 148 235 / 60%)); } }
+.fx-caret { width: 170px; min-width: 120px; height: 26px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--l3); color: var(--t1); background: var(--bg-1); font: 12px var(--sans); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-contrast: more) { .fx-tile, .fx-footer { border: 1px solid var(--t2); } .fx-union, .fx-glass, .fx-bud { filter: drop-shadow(0px 0px 1px var(--t1)); } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-union, .fx-glass, .fx-spring, .fx-bud { transition: none; }
+  .fx-color-field.run, .fx-mesh.run, .fx-perimeter.run, .fx-glow.living, .fx-glow.rim { animation: none; }
+  .fx-ripple.run { filter: none; animation: none; }
+  .fx-particles.run, .fx-glyph.reveal { animation-duration: 150ms; }
+  .fx-bud.bud, .fx-bud.materialize { animation: fx-reduced-fade 150ms linear both; }
+  .fx-bud.absorb { animation: fx-reduced-fade 150ms linear reverse both; }
+  .fx-source.warp, .fx-source.dissolve { animation: fx-reduced-fade 150ms linear reverse both; }
+}
+@keyframes fx-reduced-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1300px) { .fx-top .fx-subtitle { display: none; } .fx-top { padding-left: 80px; } }

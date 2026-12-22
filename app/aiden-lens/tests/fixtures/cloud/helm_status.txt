@@ -1,0 +1,10 @@
+NAME: web
+LAST DEPLOYED: Tue Sep 29 17:22:10 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 12
+TEST SUITE: None
+NOTES:
+1. Get the application URL by running these commands:
+  export POD_NAME=$(kubectl get pods --namespace default -l "app.kubernetes.io/name=web" -o jsonpath="{.items[0].metadata.name}")
+  echo "Visit http://127.0.0.1:8080 to use your application"

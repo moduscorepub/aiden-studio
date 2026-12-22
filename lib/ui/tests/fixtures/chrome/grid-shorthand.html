@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- The `grid` shorthand in Chrome: which declarations parse, what each sets
+     (every grid longhand's specified value after `grid: <value>` over
+     non-initial values), and how the shorthand serializes. Results in
+     cssom.expected.txt. -->
+<div id="t"></div>
+<script>
+const t = document.getElementById('t');
+const lines = [];
+const longhands = [
+	'grid-template-rows', 'grid-template-columns', 'grid-template-areas',
+	'grid-auto-flow', 'grid-auto-rows', 'grid-auto-columns', 'row-gap', 'column-gap',
+];
+const before =
+	'grid-template-rows: 1px; grid-template-columns: 2px; grid-auto-flow: column dense; ' +
+	'grid-auto-rows: 3px; grid-auto-columns: 4px; row-gap: 5px; column-gap: 6px';
+for (const value of [
+	'none',
+	'10px 20px / 30px',
+	'repeat(2, 10px) / auto 1fr',
+	'auto-flow / 10px 20px',
+	'auto-flow dense / 10px',
+	'dense auto-flow / 10px',
+	'auto-flow 5px 6px / 10px',
+	'auto-flow dense minmax(5px, 1fr) / 10px',
+	'10px 20px / auto-flow',
+	'10px / auto-flow dense',
+	'10px / dense auto-flow 7px',
+	'10px / auto-flow 7px fit-content(8px)',
+	'auto-flow / auto-flow',
+	'auto-flow',
+	'10px / 20px / 30px',
+	'dense / 10px',
+	'auto-flow none / 10px',
+	'auto-flow / none',
+	'none / auto-flow',
+	'inherit',
+]) {
+	t.setAttribute('style', before);
+	t.style.setProperty('grid', value);
+	const set = t.style.getPropertyValue('grid-auto-flow') !== 'column dense' || t.style.getPropertyValue('grid-template-rows') !== '1px';
+	const parsed = t.style.getPropertyValue('grid') !== '' || set;
+	if (!parsed) {
+		lines.push(`grid: ${value}  =>  INVALID`);
+		continue;
+	}
+	const parts = longhands.map(p => `${p}=[${t.style.getPropertyValue(p)}]`);
+	lines.push(`grid: ${value}  =>  grid=[${t.style.getPropertyValue('grid')}] ${parts.join(' ')}`);
+}
+// Serialization of `grid` from longhands set one by one.
+for (const decls of [
+	'grid-template-rows: none; grid-template-columns: none; grid-template-areas: none; grid-auto-flow: row; grid-auto-rows: auto; grid-auto-columns: auto',
+	'grid-template-rows: 10px; grid-template-columns: none; grid-template-areas: none; grid-auto-flow: column; grid-auto-rows: auto; grid-auto-columns: 5px',
+	'grid-template-rows: 10px; grid-template-columns: 20px; grid-template-areas: none; grid-auto-flow: column; grid-auto-rows: auto; grid-auto-columns: auto',
+]) {
+	t.setAttribute('style', decls);
+	lines.push(`{${decls}}  =>  grid=[${t.style.getPropertyValue('grid')}]`);
+}
+window.__out = lines.join('\n');
+</script>

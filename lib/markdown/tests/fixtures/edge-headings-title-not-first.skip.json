@@ -1,0 +1,7 @@
+{
+	"src": "Intro paragraph.\n\n# Title after text\n\n# Another title",
+	"skipTitle": true,
+	"html": "<p>Intro paragraph.</p>\n<h1 id=\"h-title-after-text\">Title after text</h1>\n<h1 id=\"h-another-title\">Another title</h1>",
+	"mermaid": [],
+	"heads": []
+}

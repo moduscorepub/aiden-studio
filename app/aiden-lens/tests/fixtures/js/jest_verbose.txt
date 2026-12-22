@@ -1,0 +1,31 @@
+ PASS  __tests__/str.test.js
+  ✓ upper (2 ms)
+
+ FAIL  __tests__/math.test.js
+  math
+    ✓ adds (1 ms)
+    ✕ multiplies (1 ms)
+    ○ skipped divides
+
+  ● math › multiplies
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      1 | describe('math', () => {
+      2 |   test('adds', () => { expect(1 + 1).toBe(2); });
+    > 3 |   test('multiplies', () => { expect(2 * 3).toBe(7); });
+        |                                            ^
+      4 |   test.skip('divides', () => {});
+      5 | });
+      6 |
+
+      at Object.toBe (__tests__/math.test.js:3:44)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 1 skipped, 2 passed, 4 total
+Snapshots:   0 total
+Time:        0.335 s
+Ran all test suites.

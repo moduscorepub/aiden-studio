@@ -1,0 +1,11 @@
+# Typing in a new text box: the box, its selection and handles grow with
+# the text as it is typed, then Escape keeps it.
+size 900 500
+seed empty
+dblclick 300 250
+type "this will use vibemon"
+wait 300
+shot text-live
+key Escape
+wait 300
+shot text-live-done

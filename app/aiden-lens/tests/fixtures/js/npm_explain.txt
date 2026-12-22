@@ -1,0 +1,10 @@
+npm warn Unknown user config "tokenHelper" (//registry.example.com/:tokenHelper). This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ms@2.1.3
+node_modules/debug/node_modules/ms
+  ms@"^2.1.1" from debug@3.2.7
+  node_modules/debug
+    debug@"3.2.7" from the root project
+
+ms@2.0.0
+node_modules/ms
+  ms@"2.0.0" from the root project

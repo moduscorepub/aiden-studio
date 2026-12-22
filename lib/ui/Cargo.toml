@@ -1,0 +1,77 @@
+[package]
+name = "aiden-ui"
+description = "Retained UI toolkit: document tree, CSS cascade, layout, paint and layers, events, animation, scrolling and text input."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+[features]
+default = ["capture"]
+reduce-transparency = ["aiden-css/reduce-transparency"]
+# Screenshots (`aiden_ui::screenshot`, `Ui::screenshot`): the document as
+# it shows, rendered offscreen at the next paint and read back from the GPU.
+# On by default; apps taking screenshots enable it explicitly.
+capture = []
+# Introspection only devtools use: cascade traces (`Document::cascade`),
+# animation listing (`Document::animations`), the accessibility audit
+# (`a11y::audit`) and the restyle/layout work trace (`WorkTrace`).
+inspect = []
+# Value types sent by developer tools. Keys keep both slot and generation.
+serde = ["dep:serde", "slotmap/serde", "aiden-css/serde", "aiden-input/serde", "aiden-math/serde", "aiden-gfx/serde"]
+# Embeds `sheet!` stylesheets as shipping builds (`cfg(aiden_shipping)`) do:
+# without comments and without their source file, which devtools' save and
+# `css reload` need. Off by default.
+strip-css = []
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+accesskit.workspace = true
+bytemuck.workspace = true
+flume.workspace = true
+hashbrown.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, optional = true }
+slotmap.workspace = true
+smallvec.workspace = true
+aiden-color.workspace = true
+aiden-css.workspace = true
+aiden-encoding.workspace = true
+aiden-gfx.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-input.workspace = true
+aiden-layout.workspace = true
+aiden-macros.workspace = true
+aiden-math.workspace = true
+aiden-media.workspace = true
+aiden-path.workspace = true
+aiden-svg.workspace = true
+aiden-xml.workspace = true
+aiden-svg-gfx.workspace = true
+aiden-text = { workspace = true, features = ["gfx"] }
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+aiden-checkout.workspace = true
+accesskit_consumer.workspace = true
+aiden-image.workspace = true
+aiden-ui = { workspace = true, features = ["inspect"] }
+
+# One test binary for every file in tests/ (it.rs): see its docs.
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[lints]
+workspace = true

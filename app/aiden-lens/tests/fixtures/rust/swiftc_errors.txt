@@ -1,0 +1,5 @@
+b.swift:1:14: error: cannot convert value of type 'String' to specified type 'Int'
+1 | let x: Int = "a"
+  |              `- error: cannot convert value of type 'String' to specified type 'Int'
+2 | var y = 3
+3 | print(x)

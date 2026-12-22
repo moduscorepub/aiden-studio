@@ -1,0 +1,12 @@
+/* The retained `ColorSpectrum`, `ColorPicker` and `ColorWell` sheet. The well,
+   swatch and popover skin stays in controls.css for every caller of
+   `.cp`/`.cw`; these hosts expose their swatch and spectrum parts as
+   `::part()` points an app can restyle without reaching into the subtree. */
+
+:host::part(swatch) {
+	flex: none;
+}
+
+:host::part(knob) {
+	flex: none;
+}

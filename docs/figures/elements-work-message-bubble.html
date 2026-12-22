@@ -1,0 +1,17 @@
+<meta name="width" content="580">
+<meta name="font" content="sans">
+<sf-col>
+<sf-message id="b1" variant="bubble" author="Sarah" time="14:02" avatar="b1.av" :reactions='[{"text":"❤️","count":2}]'>
+<sf-avatar id="b1.av" text="SM" title="Sarah Moss" seed="sarah@acme.dev"></sf-avatar>
+<sf-md>Is the deploy green yet?</sf-md>
+</sf-message>
+<sf-message id="b2" variant="bubble" continued :reactions='[{"text":"👍","count":1},{"text":"🎉","count":3,"on":true}]'>
+<sf-md>Need it before the demo at three.</sf-md>
+</sf-message>
+<sf-message id="b3" variant="bubble" side="end">
+<sf-md>Yes — all 12 checks passed.</sf-md>
+</sf-message>
+<sf-message id="b4" variant="bubble" side="end" continued status="Read 14:03">
+<sf-md>Shipping it now, release notes are in **#releases**.</sf-md>
+</sf-message>
+</sf-col>

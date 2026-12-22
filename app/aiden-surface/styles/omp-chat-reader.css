@@ -1,0 +1,2690 @@
+/* Chat style Reader (the default; aiden_surface::Chat::Reader): a
+   conversation to read. Every rule is scoped to .sf-chat-reader, the class
+   the view puts on the regions, and restyles the DOM the omp-*.css role
+   sheets draw.
+   Prose, code and tables in Geist on an 880px measure (--rd-measure) centered in the pane,
+   blocks 20px apart; the user's turn a right-hand bubble; tools, thoughts and reads as quiet
+   rows (no rings) with source cards and file pills; code as a headed card;
+   the composer a 736px glass card (--rd-composer) with its toolbar under the text and the
+   status line a quiet mono footer under it. */
+
+/* The skin's own tokens, defaults scoped to its regions in the `defaults` layer:
+   any unlayered rule (the host app's, a phone sheet's) customizes them. */
+@layer defaults {
+	@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+		/* ---------- hairlines of what sits in the page (fences, runs, wells, cards, pills, the composer):
+		   a step stronger on the light page, so they part from it as surely as they do from the dark one */
+		:scope {
+			--rd-ring: light-dark(var(--l3), var(--l2));
+			--rd-line: light-dark(var(--l2), var(--l1));
+		}
+		/* ---------- widths (Aiden's Chat width): --rd-measure is the transcript's reading column;
+		   --rd-composer the composer's glass, 144px inside the measure so the text runs wider than the
+		   box it's typed in (the dock's rows keep 8px inside that) */
+		:scope {
+			--rd-measure: 880px;
+			--rd-composer: calc(var(--rd-measure) - 144px);
+		}
+		:scope.sf-width-wide {
+			--rd-measure: 1000px;
+		}
+		:scope.sf-width-full {
+			--rd-measure: 100%;
+			--rd-composer: max(calc(100% - 144px), 736px);
+		}
+	}
+}
+
+/* ---------- the measure; the bottom padding is the gap the last block's hover footer hangs in */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-main {
+		--rd-gap: 20px;
+		align-items: center;
+		gap: var(--rd-gap);
+		padding: 24px 16px 20px;
+	}
+	:scope.sf-main > * {
+		align-self: center;
+		width: 100%;
+		max-width: var(--rd-measure);
+	}
+}
+
+/* the pane cover (prefs, full-screen apps, screen pickers) is a page of its own: no measure, edge to edge */
+.tv-cover .sf-chat-reader.sf-main:not([data-surface='omp.rewind']) {
+	align-items: stretch;
+	gap: var(--sf-block-gap);
+	padding: 6px 0;
+}
+.tv-cover .sf-chat-reader.sf-main:not([data-surface='omp.rewind']) > * {
+	align-self: stretch;
+	max-width: none;
+}
+
+/* ---------- user: a right-hand bubble */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope .sf-card[data-role='omp.user'] {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	:scope.sf-main {
+		--sf-turn-gap: 4px;
+	}
+	/* the bubble anchors the hover footer to its own bottom-left corner */
+	:scope .sf-card[data-role='omp.user'] > .sf-card-body {
+		position: relative;
+		max-width: 540px;
+		padding: 10px 16px;
+		border-radius: 18px 18px 6px 18px;
+		background: var(--fill-3);
+	}
+	/* Keep the bubble sized to the prompt, even for one-word messages.
+	   The reaction sits below its trailing corner, above the hover tools. */
+	:scope
+		.sf-card[data-role='omp.user']
+		> .sf-card-body:has(> .sf-row[data-role='omp.user.badges'] > [data-role='omp.reaction']) {
+		--reaction-space: calc(var(--sf-reaction-height) + 4px);
+		margin-bottom: var(--reaction-space);
+		> .sf-row[data-role='omp.user.badges'] {
+			position: absolute;
+			top: calc(100% + 4px);
+			right: 0;
+		}
+		> .sf-row[data-role='omp.user.tools'] {
+			top: calc(100% + var(--reaction-space));
+			right: 0;
+			left: auto;
+		}
+	}
+	:scope .sf-card[data-role='omp.user'] .sf-md {
+		gap: 8px;
+	}
+	:scope .sf-card[data-role='omp.user'] .sf-md .md {
+		font: 14px/1.5 var(--sans);
+		letter-spacing: -0.003em;
+		font-variant-ligatures: common-ligatures contextual;
+	}
+	:scope .sf-card[data-role='omp.user'] .sf-md .md p {
+		margin: 0 0 8px;
+	}
+	:scope .sf-card[data-role='omp.user'] .sf-md .md > *:last-child {
+		margin-bottom: 0;
+	}
+	:scope .sf-card[data-role='omp.user.synthetic'] > .sf-card-body {
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+
+	/* ---------- assistant prose: Geist 14/20, the size prose takes in every pane
+	   (the spine, a notebook's Markdown, a Markdown file) */
+	:scope [data-role='omp.assistant'],
+	:scope [data-role='omp.assistant.rewound'] {
+		--sf-reply-gap: 10px;
+		padding: 0;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md {
+		gap: 10px;
+		font: 14px/20px var(--sans);
+		letter-spacing: -0.006em;
+		font-variant-ligatures: common-ligatures contextual;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md {
+		font: inherit;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md p {
+		margin: 0 0 10px;
+	}
+	/* No trailing paragraph margin before the next block, a hover footer or a work head. */
+	:scope
+		[data-role^='omp.assistant']
+		> .sf-md:is(:last-child, :has(+ [data-role='omp.turn.usage']), :has(+ .sf-work-head))
+		.md:last-child
+		> *:last-child {
+		margin-bottom: 0;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md strong {
+		font-weight: 600;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md :not(pre) > code {
+		font: 13px/1 var(--tv-font, var(--mono));
+		padding: 1px 5px;
+		border-radius: 5px;
+		background: var(--fill-3);
+		box-shadow: none;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md a {
+		color: var(--accent-ink);
+		text-decoration-color: transparent;
+		transition: text-decoration-color 0.15s var(--ease);
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md a:hover {
+		text-decoration-color: var(--accent-ring);
+		transition-duration: 0s;
+	}
+	/* lists: the house bullet (a 4px --t3 dot on the first line, 16px of hang), drawn here so it holds
+	   whatever the shared prose sheet does; nested ones hollow and a step quieter; numbers hang in 22px */
+	:scope [data-role^='omp.assistant'] > .sf-md .md :is(ul, ol) {
+		margin: 0 0 10px;
+		padding-left: 22px;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md li {
+		margin: 0 0 4px;
+		padding-left: 0;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md ul:not(.tasks) {
+		padding-left: 0;
+		> li {
+			position: relative;
+			padding-left: 16px;
+			&::marker {
+				color: transparent;
+			}
+			&::before {
+				content: '';
+				position: absolute;
+				left: 4px;
+				top: 8px;
+				width: 4px;
+				height: 4px;
+				border-radius: 50%;
+				background: var(--t3);
+				box-shadow: none;
+			}
+		}
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md ul:not(.tasks) ul:not(.tasks) > li::before {
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--t3);
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md li:last-child {
+		margin-bottom: 0;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md ul {
+		list-style-type: disc;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md li ul {
+		margin: 6px 0 0;
+		list-style-type: circle;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md li li {
+		color: var(--t2);
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md blockquote {
+		padding-left: 14px;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md th {
+		font-size: 13px;
+		font-family: var(--sans);
+	}
+	/* headings: Sized → Geist titles; Annotated → body-size Geist led by a quiet mono marker */
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md :is(h1, h2, h3, h4) {
+		margin: 14px 0 10px;
+		font-family: var(--sans);
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.016em;
+	}
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md h1 {
+		font-size: 20px;
+	}
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md h2 {
+		font-size: 17px;
+	}
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md h3 {
+		font-size: 15px;
+	}
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md h4 {
+		font-size: 14px;
+	}
+	:scope:not(.sf-h-annotated) [data-role^='omp.assistant'] > .sf-md .md :is(h1, h2, h3, h4) code {
+		font-size: 0.86em;
+	}
+	:scope.sf-h-annotated [data-role^='omp.assistant'] > .sf-md .md :is(h1, h2, h3, h4) {
+		margin: 14px 0 8px;
+		font: 600 14px/1.5 var(--sans);
+		letter-spacing: -0.01em;
+		font-variant-ligatures: inherit;
+	}
+	:scope.sf-h-annotated [data-role^='omp.assistant'] > .sf-md .md :is(h1, h2, h3, h4)::before {
+		font: 400 13px/1 var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope [data-role^='omp.assistant'] > .sf-md .md > :is(h1, h2, h3, h4):first-child {
+		margin-top: 12px;
+	}
+	:scope
+		[data-role^='omp.assistant']
+		> .sf-md
+		> .md:first-child
+		> :is(h1, h2, h3, h4):first-child {
+		margin-top: 0;
+	}
+	/* fences: a card with a header row (language · Copy, always shown) */
+	:scope .sf-md .md .code {
+		--fence-radius: 12px;
+		margin: 4px 0 12px;
+		border-radius: var(--fence-radius);
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--rd-ring, var(--l2));
+	}
+	/* The same header paints the top edge at rest and while pinned. */
+	:scope .sf-md .md .code:has(> .code-head) {
+		border-radius: 0 0 var(--fence-radius) var(--fence-radius);
+		box-shadow: inset 0 -1px 0 1px var(--rd-ring, var(--l2));
+	}
+	:scope .sf-md .md .code-head {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: 32px;
+		padding: 0 5px 0 13px;
+		opacity: 1;
+		border: 1px solid var(--rd-ring, var(--l2));
+		border-bottom-color: var(--rd-line, var(--l1));
+		border-radius: var(--fence-radius) var(--fence-radius) 0 0;
+		/* Mask the scrolling code behind the corners without covering the next line. */
+		box-shadow: 0 calc(-1 * var(--fence-radius)) 0 var(--fence-radius) var(--bg-3);
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-md .md .code-head > .code-copy {
+		margin-left: auto;
+		height: 22px;
+		padding: 0 8px;
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-md .md .code-head > .code-copy:hover {
+		color: var(--t1);
+	}
+	/* Run before Copy at the right; the output a section of the card under a hairline */
+	:scope .sf-md .md .code-head > .code-run {
+		margin-left: auto;
+		height: 22px;
+		padding: 0 8px;
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-md .md .code-head > .code-run:hover,
+	:scope .sf-md .md .code.running > .code-head > .code-run {
+		color: var(--t1);
+	}
+	:scope .sf-md .md .code-head > .code-run + .code-copy {
+		margin-left: 0;
+	}
+	:scope .sf-md .md .code-out {
+		padding: 10px 14px 4px;
+	}
+	:scope .sf-md .md .code-out-foot {
+		height: 28px;
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-md .md .code pre {
+		padding: 12px 14px;
+		font: 13px/1.65 var(--tv-font, var(--mono));
+		/* off the grid's size: --sf-ls (content.css) spaces --sf-fs only */
+		letter-spacing: 0;
+	}
+	/* mermaid figures: the fence card, its header row naming the diagram */
+	:scope .sf-md .md .mfig {
+		margin: 4px 0 12px;
+		border-radius: 12px;
+		box-shadow: inset 0 0 0 1px var(--rd-ring, var(--l2));
+	}
+	:scope .sf-md .md .mfig-head {
+		height: 32px;
+		padding: 0 6px 0 14px;
+		box-shadow: inset 0 -1px 0 var(--rd-line, var(--l1));
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-md .md .mfig-body {
+		padding: 14px;
+	}
+	:scope .sf-md .md .mfig-body .mmd-fallback {
+		font: 13px/1.65 var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope .sf-md .md .mfig-src {
+		padding: 14px;
+		font: 13px/1.65 var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+
+	/* ---------- thinking: a quiet italic "Thought for Ns ›" row; the thought italic */
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-head {
+		gap: 4px;
+		min-height: 24px;
+		font: italic 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsible > .sf-section-head:hover {
+		color: var(--t1);
+	}
+	:scope .sf-section[data-role^='omp.thinking'].collapsed > .sf-section-head .sf-chev {
+		transform: rotate(-90deg);
+	}
+	:scope .sf-section[data-role^='omp.thinking']:not(.collapsed) > .sf-section-head .sf-chev {
+		transform: none;
+	}
+	:scope .sf-section[data-role='omp.thinking.live'] > .sf-section-head .sf-head > .sf-row {
+		gap: 8px;
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body {
+		margin: 4px 0 2px;
+		padding: 0 0 0 22px;
+		box-shadow: none;
+		font: italic 13px/20px var(--sans);
+		color: var(--omp-thinkingText, var(--t3));
+	}
+	/* every thought rail in Reader shares the 14px icon axis (x0+7) and text column (x0+22)
+	   across folded, unfolded and Expand thoughts modes */
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body:has(> .sf-rail) {
+		margin-left: 0;
+		padding-left: 0;
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body > .sf-rail {
+		--sf-step-mid: 10px;
+		--sf-step-x: 7px;
+		--sf-step-pad: 22px;
+	}
+	:scope:not(.sf-thoughts-open)
+		.sf-section[data-role^='omp.thinking']
+		> .sf-section-body
+		> .sf-rail
+		> .sf-step:only-child {
+		padding-left: var(--sf-step-pad);
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body .md p {
+		margin: 0 0 8px;
+	}
+	:scope .sf-section[data-role^='omp.thinking'] > .sf-section-body .md > *:last-child {
+		margin-bottom: 0;
+	}
+	/* the idle recap wears the thought's face */
+	:scope .sf-row[data-role='omp.recap'] {
+		font: italic 13px/20px var(--sans);
+		letter-spacing: -0.003em;
+	}
+	:scope .sf-row[data-role='omp.recap'] > .sf-icon {
+		margin-top: 3px;
+	}
+
+	/* ---------- notices: Geist like the prose around them, paths and ids in mono.
+	   Notice rows (warnings, errors, background activity, prompt file reads) at
+	   13px; inline notices (TTSR, todo reminders), markers and retry/abort lines
+	   at 12.5px */
+	:scope .sf-row[data-role^='omp.notice.'] {
+		font: 13px/20px var(--sans);
+		letter-spacing: -0.003em;
+	}
+	:scope .sf-row[data-role^='omp.notice.'] > .sf-icon {
+		margin-top: 3px;
+	}
+	:scope .sf-row[data-role^='omp.notice.'] .sf-t-code {
+		font: 13px/1 var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope .sf-section[data-role^='omp.notice.'] > .sf-section-head,
+	:scope .sf-section[data-role^='omp.notice.'] > .sf-section-body,
+	:scope [data-role^='omp.marker.'],
+	:scope .sf-section[data-role='omp.assistant.recovered'] > .sf-section-head,
+	:scope [data-role='omp.assistant.abort'] {
+		font-family: var(--sans);
+		font-size: 13px;
+		letter-spacing: -0.003em;
+	}
+
+	/* ---------- tools: no frame, a quiet head row, the body flush with its icon */
+	:scope .sf-tool.card {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	/* no state tint either: `omp-tools.css` scopes its tints at the card itself,
+	   which is nearer than the reader, so these need the extra class to win */
+	:scope .sf-tool.card:is(.st-running, .st-pending, .st-error, .st-ask) {
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-tool > .sf-tool-head {
+		min-height: 24px;
+		gap: 8px;
+		margin: 0 -6px;
+		padding: 0 6px;
+		border-radius: 7px;
+	}
+	:scope .sf-tool-ic {
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+	}
+	:scope .sf-tool-ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	:scope .sf-tool-line {
+		gap: 8px;
+	}
+	:scope .sf-tool-title {
+		font: 500 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+	}
+	:scope .sf-tool-target {
+		font-size: 13px;
+		/* the intent a step under the verb: the head's hierarchy */
+		color: var(--t2);
+	}
+	:scope .sf-tool-target:is(.query, .text) {
+		font: 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+	}
+	:scope .sf-tool-target.query .q {
+		display: none;
+	}
+	/* meta joins the time at the right: the head's spacer moves in front of it */
+	:scope .sf-tool-line > .sf-tool-sp {
+		order: 1;
+	}
+	:scope .sf-tool-line > .sf-tool-meta {
+		order: 2;
+	}
+	:scope .sf-tool-line > .sf-tool-note {
+		order: 3;
+	}
+	:scope :is(.sf-tool-meta, .sf-tool-time) {
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	:scope .sf-tool.st-running .sf-tool-time {
+		color: var(--t2);
+	}
+	:scope .sf-tool > .sf-tool-body {
+		margin: 6px 0 0;
+		padding: 0;
+		box-shadow: none;
+		gap: 8px;
+	}
+	:scope .sf-tool.sf-irc > .sf-tool-body {
+		margin: 4px 0 0;
+		padding: 2px 0 2px 22px;
+		gap: 6px;
+	}
+	:scope .sf-tool.clamped > .sf-tool-body {
+		max-height: calc(var(--sf-clamp) + 6px);
+	}
+	/* on the text column, its words where the body's are */
+	:scope .sf-tool > .sf-tool-more {
+		margin: 4px 0 0 calc(var(--line-text) - 6px);
+		font: 12px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-tool.clamped.tail > .sf-tool-more {
+		margin: 4px 0 0 calc(var(--line-text) - 6px);
+	}
+	/* tools drawn as generic cards (card kind, role omp.tool.*): the same quiet row */
+	:scope.sf-main > .sf-card[data-role^='omp.tool'] {
+		background: none;
+		box-shadow: none;
+		border-radius: 0;
+	}
+	:scope.sf-main > .sf-card[data-role^='omp.tool'] > .sf-card-head {
+		min-height: 24px;
+		margin: 0 -6px;
+		padding: 0 6px;
+		border-radius: 7px;
+	}
+	:scope.sf-main > .sf-card[data-role^='omp.tool'] > .sf-card-head .sf-card-ic {
+		color: var(--t3);
+	}
+	:scope.sf-main > .sf-card[data-role^='omp.tool'] > .sf-card-body {
+		padding: 6px 0 0;
+	}
+	:scope.sf-main > .sf-card[data-role^='omp.tool'] > .sf-more {
+		margin: 4px 0 0 -8px;
+	}
+	/* raw bodies (a search's text, an answer) and a magic edit's described changes, one per
+	   file section until the diffs replace them: quiet small prose */
+	:scope .sf-tool-body > .sf-md,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'],
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md {
+		gap: 6px;
+		font: 13px/1.55 var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-tool-body > .sf-md .md,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md {
+		color: inherit;
+	}
+	:scope .sf-tool-body > .sf-md .md p,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md p,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md p {
+		margin: 0 0 6px;
+	}
+	:scope .sf-tool-body > .sf-md .md :is(ul, ol),
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md :is(ul, ol),
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md :is(ul, ol) {
+		margin: 0 0 6px;
+		padding-left: 18px;
+	}
+	:scope .sf-tool-body > .sf-md .md > *:last-child,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md > *:last-child,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md > *:last-child {
+		margin-bottom: 0;
+	}
+	:scope .sf-tool-body > .sf-md .md li,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md li,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md li {
+		margin: 0 0 2px;
+	}
+	:scope .sf-tool-body > .sf-md .md a,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md a,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md a {
+		color: var(--t2);
+		text-decoration: none;
+	}
+	:scope .sf-tool-body > .sf-md .md :not(pre) > code,
+	:scope .sf-tool-body .sf-md[data-role='omp.tool.edit.change'] .md :not(pre) > code,
+	:scope .sf-card.sf-irc > .sf-card-body > .sf-md .md :not(pre) > code {
+		font: 12px/1 var(--tv-font, var(--mono));
+		padding: 1px 4px;
+		border-radius: 4px;
+		background: var(--fill-2);
+	}
+	/* code, diffs and terminal output keep a quiet well of their own */
+	:scope .sf-tool-body > :is(.sf-code, .sf-diff, .sf-ansi) {
+		border-radius: 10px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--rd-line, var(--l1));
+	}
+	:scope .sf-tool-body > .sf-code > .sf-code-body {
+		padding: 8px 12px;
+	}
+	/* the `…` between a file's runs, on their well (omp-tools.css: tools on the line) */
+	:scope .sf-tool-body > .sf-tool-gap {
+		background: var(--bg-4);
+	}
+	:scope .sf-tool-body > .sf-diff > .sf-diff-body {
+		padding: 4px 0;
+	}
+	/* a multi-file edit: each file's diff in a well of its own under its path */
+	:scope .sf-tool-body > .sf-section > .sf-section-body > .sf-diff {
+		border-radius: 10px;
+		background: var(--bg-4);
+		> .sf-diff-body {
+			padding: 4px 0;
+		}
+	}
+	/* runs: the fence card's look (omp-tools.css draws the box) */
+	:scope .sf-tool [data-role='omp.run'] {
+		--run-r: 12px;
+		--run-px: 14px;
+		--run-py: 10px;
+		--run-ring: var(--rd-ring, var(--l2));
+		--run-line: var(--rd-line, var(--l1));
+	}
+	/* the transcript's line runs on the tools' icon axis, their words on the head's text column
+	   (omp-tools.css: tools on the line) */
+	:scope .sf-tool {
+		--line-axis: 7px;
+		--line-text: 22px;
+	}
+	:scope .sf-tool-body > .sf-ansi {
+		padding: 8px 12px;
+	}
+
+	/* web search sources: a grid of cards — mark + host · age on top, the title (2 lines) below, then
+	   the page excerpt of a search without an answer (omp-tools.css hides it while the tool is folded).
+	   Three columns; two once excerpts show, so they get a readable measure */
+	:scope .sf-tool-body [data-role='omp.tool.sources'] {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
+	}
+	:scope
+		.sf-tool:not(.collapsed)
+		[data-role='omp.tool.sources']:has([data-role='omp.tool.excerpt']) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 720px) {
+	@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+		:scope .sf-tool-body [data-role='omp.tool.sources'] {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:scope
+			.sf-tool:not(.collapsed)
+			[data-role='omp.tool.sources']:has([data-role='omp.tool.excerpt']) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+@media (max-width: 480px) {
+	@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+		:scope .sf-tool-body [data-role='omp.tool.sources'] {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope .sf-tool-body .sf-row[data-role='omp.tool.source'] {
+		min-width: 0;
+		flex-wrap: wrap;
+		align-items: center;
+		align-content: flex-start;
+		column-gap: 6px;
+		row-gap: 6px;
+		padding: 9px 11px;
+		border-radius: 10px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--rd-line, var(--l1));
+		transition: box-shadow 0.15s var(--ease);
+	}
+	/* a card: the ring lands at once and eases away, a press deepens it, nothing scales */
+	:scope .sf-tool-body .sf-row[data-role='omp.tool.source']:hover {
+		box-shadow: inset 0 0 0 1px var(--l3);
+		transition-duration: 0s;
+	}
+	:scope .sf-tool-body .sf-row[data-role='omp.tool.source']:active {
+		box-shadow: inset 0 0 0 1px var(--l4);
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > .sf-badge {
+		order: 0;
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 15px;
+		height: 15px;
+		padding: 0;
+		border-radius: 4px;
+		font: 600 10px/1 var(--sans);
+		color: var(--t1);
+		background: var(--fill-4);
+		box-shadow: none;
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > :nth-child(3) {
+		order: 1;
+		flex: 1 1 0;
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font: 12px/15px var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > :nth-child(2) {
+		order: 2;
+		flex: 1 1 100%;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		font: 500 13px/17px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > :nth-child(2) .sf-link {
+		color: var(--t1);
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > [data-role='omp.tool.excerpt'] {
+		order: 3;
+		flex: 1 1 100%;
+		min-width: 0;
+		font: 12px/17px var(--sans);
+		color: var(--t3);
+	}
+	:scope .sf-row[data-role='omp.tool.source'] > [data-role='omp.tool.excerpt'] .sf-t-muted {
+		color: inherit;
+	}
+
+	/* file rows and chips (inline read groups, lists, changed files): pill links that wrap */
+	:scope .sf-tool.inline > .sf-tool-body,
+	:scope .sf-tool-body [data-role='omp.tool.files'] {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	:scope .sf-tool.inline > .sf-tool-body > *,
+	:scope .sf-tool-body [data-role='omp.tool.files'] > * {
+		flex: 1 1 100%;
+	}
+	:scope .sf-tool-body .sf-row:is([data-role='omp.tool.file'], [data-role='omp.tool.chip']) {
+		flex: 0 1 auto;
+		min-height: 24px;
+		height: 24px;
+		padding: 0 10px;
+		border-radius: 999px;
+		font: 12px/1 var(--sans);
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--rd-line, var(--l1));
+		transition:
+			box-shadow 0.15s var(--ease),
+			scale 0.3s var(--out);
+	}
+	:scope .sf-tool-body .sf-row:is([data-role='omp.tool.file'], [data-role='omp.tool.chip']):hover {
+		box-shadow: inset 0 0 0 1px var(--l3);
+		transition:
+			box-shadow 0s,
+			scale 0.3s var(--out);
+	}
+	:scope
+		.sf-tool-body
+		.sf-row:is([data-role='omp.tool.file'], [data-role='omp.tool.chip']):active {
+		box-shadow: inset 0 0 0 1px var(--l4);
+		scale: 0.97;
+		transition: scale 0.1s var(--out);
+	}
+	:scope .sf-row:is([data-role='omp.tool.file'], [data-role='omp.tool.chip']) .sf-text {
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	:scope .sf-row[data-role='omp.tool.file'] .sf-t-path {
+		color: var(--t2);
+	}
+	:scope .sf-row[data-role='omp.tool.file'] .sf-t-path .dir {
+		color: var(--t4);
+	}
+
+	/* ---------- dock: quiet rows over a glass composer inside the transcript's measure, a mono
+	   footer under it; whatever else omp docks (a pending diff, a live tool) sits 8px inside it too.
+	   Scrolled back, the transcript slides on under the rows over the composer
+	   and on under the floating composer itself (Chat::docking), fading out on the
+	   scroll edge, the dock keeping 24px clear at its top when nothing floats there
+	   (Chat::underlap) */
+	:scope.sf-dock {
+		padding-top: 24px;
+	}
+	:scope.sf-dock > .sf-col:not([data-role]) > :not([data-role^='omp.editor']) {
+		align-self: center;
+		width: calc(100% - 32px);
+		max-width: calc(var(--rd-composer) - 16px);
+	}
+	/* a dialog over the composer (omp-panels.css) at the composer's width and corners */
+	:scope.sf-dock > .sf-col:not([data-role]) > .sf-col[data-role='omp.dock.dialog'] {
+		width: calc(100% - 24px);
+		max-width: var(--rd-composer);
+		margin: 0 auto 8px;
+		border-radius: 22px;
+	}
+	:scope
+		:is(
+			.sf-row[data-role='omp.hud.activity'],
+			.sf-col[data-role='omp.hud.jobs'],
+			.sf-col[data-role='omp.queue'],
+			.sf-row[data-role='omp.hud'],
+			.sf-col[data-role='omp.tray'],
+			.sf-row[data-role='omp.track'],
+			.sf-row[data-role='omp.errorBanner']
+		),
+	:scope.sf-dock > .sf-col[data-role='omp.hud.status'] {
+		align-self: center;
+		width: calc(100% - 32px);
+		max-width: calc(var(--rd-composer) - 16px);
+		margin-left: auto;
+		margin-right: auto;
+	}
+	/* the activity line: spinner · timer │ intent at the left, the plain todo at
+	   the right; a bare status column (omp-composer.css) in its place. It sits
+	   just over the context line's labels, its box reaching into theirs: the
+	   labels paint and take the pointer over it (the composer comes later), and
+	   the todo ends short of the window size at the context line's right end
+	   (four mono cells, as 922K) */
+	:scope .sf-row[data-role='omp.hud.activity'],
+	:scope.sf-dock > .sf-col[data-role='omp.hud.status'] {
+		min-height: 26px;
+		margin-bottom: 4px;
+	}
+	/* job lines: in the activity line's column, their trunk under its spinner */
+	:scope .sf-col[data-role='omp.hud.jobs'] {
+		--job-trunk: 8px;
+		margin-bottom: 4px;
+	}
+	:scope .sf-row[data-role='omp.hud.activity']:has(+ .sf-col[data-role='omp.hud.jobs']) {
+		margin-bottom: 0;
+	}
+	:scope
+		[data-role='omp.hud.activity']
+		> :is([data-role='omp.hud.todo'], .sf-tray-dots:last-child) {
+		margin-right: 42px;
+	}
+	:scope .sf-row:is([data-role='omp.working'], [data-role='omp.hint.retry']) {
+		height: 26px;
+		padding: 0 2px;
+		font: 13px/1 var(--sans);
+		color: var(--t3);
+	}
+	:scope [data-role='omp.working'] :is(.sf-shimmer, [data-role='omp.working.label']) {
+		font: 13px/26px var(--sans);
+	}
+	:scope [data-role='omp.working'] .sf-elapsed {
+		font: 12px/26px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+}
+
+/* the turn's clock has one home here, the working row: while it shows, the status line's omp
+   segment keeps its mark and drops the spinner and timer omp repeats in it */
+.sf-chat-reader.sf-dock:has([data-role='omp.working'])
+	.sf-seg[data-role='omp.status.pi']
+	.sf-seg-k {
+	display: none;
+}
+
+/* the separator is a hairline, not a glyph */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope [data-role='omp.working.sep'] {
+		width: 1px;
+		height: 14px;
+		margin: 0 2px;
+		align-self: center;
+		overflow: hidden;
+		font-size: 0;
+		color: transparent;
+		background: var(--l2);
+	}
+
+	/* ---------- an empty chat: the horizon and the intro. Until something is said, omp's welcome
+	   card closes on a slot as tall as the dock with room around it (View::slot), and the pane seats
+	   the composer over it in its middle (Grid::set_slot), taller than the docked one over the
+	   aurora (below): the lockup above, omp's notices under it on its width. A hairline in omp's
+	   colors crosses the pane through the composer (its column's ::after, over a glow, its
+	   ::before), drawn out from the middle with a light running across it as the chat opens.
+
+	   The intro (`.sf-intro-*` on the regions, the host's pick: `omp-intro()` in glyphs or braille
+	   dots) bursts over the whole pane as the chat opens (the slot's ::after, centered on
+	   the horizon): a wave in its medium with omp's mark large over the composer, landing on the
+	   lockup's mark 0.7s in (where the view measures it: `--sf-mark-*`, `--sf-sky`), the rest gone by
+	   0.9s. The composer takes keys all along. A band of it stays over the horizon (the slot's
+	   ::before: drifting glyph clouds or braille hills), and the lockup's mark keeps the
+	   medium until the first prompt (below). Once a prompt goes, the slot closes and the composer
+	   shrinks as it glides down to the pane's bottom (termview.css, on the same spring), the line
+	   sliding up to its top edge and narrowing into the context line as it fades. */
+	:scope {
+		--rd-slot-gap: 28px;
+		--rd-glide: 0.6s spring(600ms, 0.12);
+		/* omp's colors (the logo's) around a turn, pink again at the end so the seam doesn't show */
+		--rd-aurora: var(--data-3), var(--data-7), var(--data-4), var(--a2), var(--data-3);
+		/* the intro's medium and omp's colors for it: pink, violet, cyan, blue */
+		--rd-intro: glyphs;
+		--rd-omp: var(--data-3), var(--data-7), var(--data-4), var(--a2);
+		&.sf-intro-dot-matrix {
+			--rd-intro: braille;
+		}
+	}
+	/* The opening frame is also the prelude to a resume. Reveal the
+	   centered layout with the aurora, not before it. Input is live already. */
+	:scope.sf-fresh:not(.sf-compact):is(.sf-main, .sf-dock) {
+		animation: rd-fade-in 0.14s var(--out) 0.1s backwards;
+	}
+	:scope .sf-slot {
+		position: relative;
+		flex: none;
+		align-self: stretch;
+		height: 0;
+		transition: height var(--rd-glide);
+		&.open {
+			/* the host's px, unzoomed */
+			height: calc(var(--tv-dock-h, 0px) / var(--sf-zoom, 1) + 2 * var(--rd-slot-gap));
+			transition: none;
+		}
+		/* the band: glyph clouds or braille hills over the horizon, in once the burst is through,
+		   drifting on a clock ticking ten times a second (`-aiden-time`, a step every 100 ms so the
+		   frames between stay asleep) that holds while the pane or the window is elsewhere */
+		&::before {
+			content: '';
+			position: absolute;
+			left: -1200px;
+			right: -1200px;
+			bottom: 50%;
+			z-index: -1;
+			height: 300px;
+			pointer-events: none;
+			background-image: omp-intro(var(--rd-intro) band, var(--t1), var(--rd-omp));
+			background-size: 100% 100%;
+			background-repeat: no-repeat;
+			opacity: 0;
+			transition: opacity 0.4s var(--ease);
+		}
+		&.open::before {
+			opacity: 1;
+			animation:
+				rd-fade-in 0.6s var(--out) 0.68s both,
+				rd-intro-clock 3600s steps(36000) infinite;
+		}
+	}
+	/* Both the burst and the animated logo draw omp's mark. Other agents
+	   share the band but keep their own SVG. Older omp sends no app name. */
+	:scope:where([data-app='omp'], :not([data-app])) .sf-slot {
+		/* the burst: the whole pane, the horizon at its middle, the composer's top half the dock
+		   over it; once through it draws nothing */
+		&::after {
+			content: '';
+			position: absolute;
+			left: -1600px;
+			right: -1600px;
+			top: calc(50% - 1600px);
+			z-index: -1;
+			height: 3200px;
+			pointer-events: none;
+			background-image: omp-intro(
+				var(--rd-intro) burst,
+				var(--t1),
+				var(--rd-omp),
+				var(--sf-mark-x, 0px) var(--sf-mark-y, 120px) var(--sf-mark-w, 52px),
+				calc(var(--tv-dock-h, 0px) / var(--sf-zoom, 1) / 2) var(--sf-sky, 400px)
+			);
+			opacity: 0;
+			transition: opacity 0.4s var(--ease);
+		}
+		&.open::after {
+			opacity: 1;
+			/* the burst ends on nothing: its last frame fades out, never a residue of its wave */
+			animation:
+				rd-burst 1.03s linear both,
+				rd-gone 0.15s linear 0.9s forwards;
+		}
+	}
+	/* the band belongs to omp's lockup: under any other empty card (a plugin chat's) the pane rests
+	   clean once the burst is through */
+	:scope .sf-card:not([data-role='omp.welcome']) > .sf-slot.open::before {
+		opacity: 0;
+		animation: none;
+	}
+	:scope:is(.sf-blurred, .sf-unfocused, .sf-paused) .sf-slot.open::before {
+		animation-play-state: running, paused;
+	}
+	/* the lockup's mark in a chat that opened empty (its card holds the slot): the intro's medium
+	   fills it (the logo's ::after) from the burst landing it until the first prompt, when the logo
+	   settles in the ink; it no longer rises in or sweeps omp's colors */
+	:scope:where([data-app='omp'], :not([data-app])) [data-role='omp.welcome']:has(.sf-slot) {
+		[data-role='omp.welcome.logo'] {
+			position: relative;
+			animation: none;
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				background-image: omp-intro(var(--rd-intro) mark, var(--t1), var(--rd-omp));
+				opacity: 0;
+				transition: opacity 0.45s var(--ease);
+			}
+			.sf-img-svg {
+				transition: opacity 0.45s var(--ease);
+			}
+			:is(.trace, .mark, .s0, .s1, .s2) {
+				animation: none;
+			}
+			.trace {
+				stroke-opacity: 0;
+			}
+		}
+		[data-role='omp.welcome.mark'] {
+			animation-delay: 0.6s;
+		}
+	}
+	:scope:where([data-app='omp'], :not([data-app])).sf-fresh
+		[data-role='omp.welcome']:has(.sf-slot)
+		[data-role='omp.welcome.logo'] {
+		&::after {
+			opacity: 1;
+			transition: none;
+			animation:
+				rd-fade-in 0.16s linear 0.6s both,
+				rd-intro-clock 3600s steps(36000) infinite;
+		}
+		.sf-img-svg {
+			opacity: 0;
+			transition: none;
+		}
+	}
+	:scope:where([data-app='omp'], :not([data-app])).sf-fresh:is(
+			.sf-blurred,
+			.sf-unfocused,
+			.sf-paused
+		)
+		[data-role='omp.welcome']:has(.sf-slot)
+		[data-role='omp.welcome.logo']::after {
+		animation-play-state: running, paused;
+	}
+}
+@keyframes rd-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes rd-gone {
+	to {
+		opacity: 0;
+	}
+}
+
+/* the burst's clock: its first 1.52s in 0.8s, the tail at its pace */
+@keyframes rd-burst {
+	from {
+		-aiden-time: 0s;
+	}
+	77.67% {
+		-aiden-time: 1.52s;
+	}
+	to {
+		-aiden-time: 1.75s;
+	}
+}
+
+@keyframes rd-intro-clock {
+	to {
+		-aiden-time: 3600s;
+	}
+}
+
+/* the horizon on the composer's column, at rest on its top edge, unseen */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-dock > .sf-col:not([data-role]):has(> [data-role^='omp.editor']) {
+		position: relative;
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			/* under the composer, which frosts the line passing behind it */
+			z-index: -1;
+			pointer-events: none;
+			opacity: 0;
+			transform: scaleX(0.6);
+			transition:
+				opacity 0.45s var(--ease),
+				top var(--rd-glide),
+				transform var(--rd-glide);
+		}
+		/* the glow: omp's violet pooling around the line, fading out to the pane's sides */
+		&::before {
+			height: 28px;
+			margin-top: -14px;
+			background: radial-gradient(
+				50% 50% at 50% 50%,
+				light-dark(
+					color-mix(in srgb, var(--data-7) 24%, transparent),
+					color-mix(in srgb, var(--data-7) 30%, transparent)
+				),
+				transparent
+			);
+		}
+		/* the line in omp's colors, under a light that runs across it once */
+		&::after {
+			height: 1px;
+			background:
+				linear-gradient(
+						90deg,
+						transparent,
+						light-dark(var(--accent), var(--accent-ink)),
+						transparent
+					)
+					no-repeat,
+				linear-gradient(
+					90deg,
+					transparent,
+					var(--data-3) 26%,
+					var(--data-7) 42%,
+					var(--data-4) 58%,
+					var(--a2) 74%,
+					transparent
+				);
+			background-size:
+				22% 100%,
+				100% 100%;
+			background-position:
+				-40% 0,
+				0 0;
+		}
+	}
+	:scope.sf-dock.sf-fresh {
+		padding-top: 0;
+		> .sf-col:not([data-role]):has(> [data-role^='omp.editor']) {
+			&::before,
+			&::after {
+				/* the composer's middle: the column holds it and the 10px margin under it */
+				top: calc(50% - 5px);
+				opacity: 1;
+				transform: none;
+				transition: none;
+				animation: rd-horizon 1.1s var(--out) both;
+			}
+			&::after {
+				animation:
+					rd-horizon 1.1s var(--out) both,
+					rd-sweep 1.8s var(--ease) 0.5s both;
+			}
+		}
+	}
+}
+@keyframes rd-horizon {
+	from {
+		opacity: 0;
+		transform: scaleX(0);
+	}
+}
+
+@keyframes rd-sweep {
+	from {
+		background-position:
+			-40% 0,
+			0 0;
+	}
+	to {
+		background-position:
+			140% 0,
+			0 0;
+	}
+}
+
+/* the aurora: as the empty chat opens, omp's colors bloom once under the composer and fade to
+   none within 0.9s; at rest the glass carries no hue (apple-craft §5) */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-dock.sf-fresh .sf-col[data-role^='omp.editor'] {
+		&::before {
+			inset: auto 10% -18px;
+			height: 44px;
+			background: conic-gradient(from 0deg, var(--rd-aurora));
+			filter: blur(26px);
+			opacity: 0;
+			animation: rd-aurora 0.9s var(--out) 0.1s backwards;
+		}
+	}
+}
+
+/* under a sheet the bloom is over, not held mid-glow (surface.css pauses what is covered) */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-dock.sf-fresh.sf-covered .sf-col[data-role^='omp.editor']::before {
+		animation: none;
+	}
+}
+
+.sf-covered .sf-chat-reader.sf-dock.sf-fresh .sf-col[data-role^='omp.editor']::before {
+	animation: none;
+}
+@keyframes rd-aurora {
+	from {
+		opacity: 0.3;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+/* A restored conversation opens directly at its end. Only a first send
+   takes the composer and welcome from the middle to their resting places. */
+.tv-block:has(> .sf-main.sf-restoring),
+.tv-dock:has(> .sf-dock.sf-restoring) {
+	transition: none;
+}
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-restoring {
+		--rd-glide: 0s;
+		.sf-slot::before,
+		.sf-slot::after,
+		.sf-col[data-role^='omp.editor'] {
+			transition: none;
+		}
+	}
+}
+
+/* the empty chat's composer: three lines tall; it settles to the docked size as it glides down.
+   Its draft takes less of the pane (omp-composer.css), so the lockup over it stays in a short
+   one. Folded, it is the same 36px pill as any other */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-dock.sf-fresh:not(.sf-folded) .sf-col[data-role^='omp.editor'] {
+		--sf-draft-share: 0.3;
+		--bud-at: 26px;
+		padding: 18px 14px 12px 22px;
+		border-radius: 26px;
+		.sf-editor {
+			min-height: 66px;
+		}
+	}
+	/* the room omp leaves around the welcome card (main's padding, the spacers before the card and at
+	   the end, the card's top padding) only pushes the composer off the pane's middle, and the lift
+	   centers it as well without it: while the chat is empty it goes, so a short pane still fits the
+	   lockup over the composer. It glides back on the lift's spring as the chat opens, so the lockup
+	   moves as it did with it. A pane too short even so (the grid's .cramped: the block outgrows it,
+	   its top cut) fades the lockup and tip out rather than show them cut. */
+	:scope.sf-main {
+		transition:
+			padding-top var(--rd-glide),
+			padding-bottom var(--rd-glide);
+		> .sf-spacer {
+			transition:
+				height var(--rd-glide),
+				margin-top var(--rd-glide);
+		}
+		> .sf-card[data-role='omp.welcome'] {
+			transition: margin-top var(--rd-glide);
+			> .sf-card-body {
+				transition:
+					padding-top var(--rd-glide),
+					opacity 0.3s var(--ease);
+			}
+		}
+	}
+	:scope.sf-main.sf-fresh {
+		padding-top: 0;
+		transition: none;
+		/* notices under the composer keep the room under them */
+		&:not(:has(> [data-role^='omp.notice.'], > [data-role='omp.status-block'])) {
+			padding-bottom: 0;
+		}
+		/* the spacers before the card and at the end take no height, and the card and the last
+		   spacer a margin taking back main's gap before them */
+		> .sf-spacer:has(+ .sf-card[data-role='omp.welcome']),
+		> .sf-spacer:last-child {
+			height: 0;
+			transition: none;
+		}
+		> .sf-spacer + .sf-card[data-role='omp.welcome'],
+		> .sf-spacer:last-child {
+			margin-top: calc(-1 * var(--rd-gap));
+			transition: none;
+		}
+		> .sf-card[data-role='omp.welcome'] > .sf-card-body {
+			padding-top: 0;
+			transition: opacity 0.3s var(--ease);
+		}
+	}
+}
+
+.tv-block.cramped
+	.sf-chat-reader.sf-main.sf-fresh
+	> .sf-card[data-role='omp.welcome']
+	> .sf-card-body {
+	opacity: 0;
+}
+
+/* omp's notices (a warning at startup) line up with the composer's text, then widen to the
+   measure */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-main > :is([data-role^='omp.notice.'], [data-role='omp.status-block']) {
+		transition:
+			max-width var(--rd-glide),
+			padding-left var(--rd-glide),
+			padding-right var(--rd-glide);
+	}
+	:scope.sf-main.sf-fresh > :is([data-role^='omp.notice.'], [data-role='omp.status-block']) {
+		max-width: var(--rd-composer);
+		padding-left: 22px;
+		padding-right: 22px;
+		transition: none;
+	}
+
+	:scope .sf-col[data-role^='omp.editor'] {
+		align-self: center;
+		width: calc(100% - 24px);
+		max-width: var(--rd-composer);
+		--bud-at: 22px;
+		margin: 0 auto 10px;
+		padding: 14px 12px 10px 18px;
+		gap: 8px;
+		border-radius: 22px;
+		animation-name: omp-reader-droplet;
+		/* omp-composer.css's, and the empty chat's corners (above) easing back as the composer docks */
+		transition:
+			box-shadow 0.3s var(--ease),
+			padding 0.32s var(--ease),
+			gap 0.32s var(--ease),
+			border-radius var(--rd-glide);
+	}
+}
+@keyframes omp-reader-droplet {
+	0% {
+		opacity: 0;
+		transform: translateY(12px) scale(0.9, 0.72);
+		border-radius: 28px;
+	}
+	55% {
+		opacity: 1;
+		transform: translateY(-2px) scale(1.012, 1.04);
+	}
+	78% {
+		transform: translateY(0) scale(0.996, 0.99);
+	}
+	100% {
+		transform: none;
+		border-radius: 22px;
+	}
+}
+
+/* the UI font (Geist unless set), with the mono face for key glyphs (⇧ ⇥ ⏎) it lacks */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor {
+		--sf-lh: 22px;
+		min-height: 22px;
+		font:
+			14px/22px var(--sans),
+			'Ioskeley Mono Term';
+		letter-spacing: -0.006em;
+		/* input.css's focus ring, and the empty chat's size easing back */
+		transition:
+			box-shadow 0s,
+			background 0.15s var(--ease),
+			min-height var(--rd-glide);
+	}
+	/* a shell-mode draft is code: the mono face on the same line box */
+	:scope .sf-col[data-role^='omp.editor'] .sf-editor.code {
+		font: 13px/22px var(--tv-font, var(--mono));
+		letter-spacing: 0;
+	}
+	:scope .sf-col[data-role^='omp.editor'] .sf-ed-ph {
+		color: var(--t3);
+	}
+	/* the tail wraps under the text as a toolbar: thinking chip left, send/stop right */
+	:scope [data-role='omp.composer.line'] {
+		flex-wrap: wrap;
+		row-gap: 10px;
+	}
+	:scope [data-role='omp.composer.line'] > .sf-editor {
+		flex: 1 1 0;
+		min-width: 60%;
+	}
+	:scope [data-role='omp.composer.tail'] {
+		flex: 1 1 100%;
+		min-height: 32px;
+		margin-left: 0;
+		gap: 6px;
+	}
+	/* pills: the thinking chip (old tail), the model and effort chips (the bar); round, as the composer
+	   they sit in */
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		) {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		height: 28px;
+		gap: 6px;
+		padding: 0 12px 0 10px;
+		/* controls-lint: allow the composer's pills stay round inside the round composer */
+		border-radius: 999px;
+		background: none;
+		/* controls-lint: allow the composer's pills keep their hairline */
+		box-shadow: inset 0 0 0 1px var(--l2);
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		white-space: pre;
+		/* the fold sinks them on `transform`; a press dips them on `scale`, on its own clock */
+		transition:
+			background-color 0.15s var(--ease),
+			box-shadow 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.2s var(--ease),
+			height 0.32s var(--ease),
+			opacity 0.16s var(--ease),
+			scale 0.3s var(--out);
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		):hover {
+		background: var(--fill-2);
+		/* controls-lint: allow the composer's pills keep their hairline */
+		box-shadow: inset 0 0 0 1px var(--l3);
+		color: var(--t1);
+		transition:
+			background-color 0s,
+			box-shadow 0s,
+			color 0s,
+			transform 0.2s var(--ease),
+			height 0.32s var(--ease),
+			opacity 0.16s var(--ease),
+			scale 0.3s var(--out);
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		):active {
+		background: var(--fill-3);
+		scale: 0.97;
+		transition:
+			background-color 0s,
+			box-shadow 0s,
+			color 0s,
+			transform 0.2s var(--ease),
+			height 0.32s var(--ease),
+			opacity 0.16s var(--ease),
+			scale 0.1s var(--out);
+	}
+	:scope [data-role='omp.composer.thinking'] {
+		margin-right: auto;
+	}
+	:scope .sf-row[data-role='omp.composer.model'] {
+		flex: 0 1 auto;
+		gap: 6px;
+		padding: 0 9px 0 10px;
+		color: var(--t1);
+	}
+	:scope [data-role='omp.composer.model'] > .sf-icon:first-child {
+		color: var(--t3);
+	}
+	/* the bar (omp's bottom row under the text): chips · tok/s · facts · usage ·
+	   send, all centered. The labels and numbers trim to their capitals
+	   (omp-composer.css), so a chip's glyphs center on its label's caps and the
+	   caps of the chips and the numbers share one middle */
+	:scope .sf-row[data-role='omp.composer.bar'] {
+		align-items: center;
+		min-height: 32px;
+		gap: 6px;
+		margin: 2px -2px 0 -8px;
+	}
+	/* + is a ringed circle beside the chips, at their height */
+	:scope .sf-attach {
+		--sf-attach: 28px;
+		border-radius: 999px;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-attach:hover {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l3);
+	}
+	:scope .sf-attach:active {
+		background: var(--fill-3);
+	}
+	:scope.sf-folded .sf-attach {
+		height: 24px;
+	}
+	:scope [data-role='omp.composer.rate'] {
+		margin-left: 6px;
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] {
+		height: 28px;
+		font: 12px/1 var(--sans);
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg {
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.composer.extras'] .sf-seg-t {
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-place,
+	:scope .sf-tags {
+		height: 28px;
+		font-size: 12px;
+	}
+	:scope [data-role='omp.composer.usage'] {
+		padding: 0 6px 0 4px;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+	}
+	:scope .sf-meter[data-role='omp.composer.context'] {
+		--ctx-bud-x: calc(var(--bud-at) - 28px);
+		left: 28px;
+		right: 28px;
+	}
+	:scope [data-role='omp.composer.send'] {
+		margin-left: auto;
+	}
+	/* dictation as tall as the send disc beside it */
+	:scope .sf-row[data-role='omp.composer.dictation'] {
+		min-width: 32px;
+		height: 32px;
+		&:is([data-tone='error'], [data-tone='pending']) {
+			padding: 0 14px 0 12px;
+		}
+	}
+	:scope [data-role='omp.composer.send'] .kbd {
+		width: 32px;
+		min-width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		font-size: 13px;
+		color: var(--t1);
+		background: var(--fill-3);
+		box-shadow: none;
+	}
+	/* the glyphs cut from the ink disc take the page's color at full alpha: a glass window's
+	   page is see-through and would leave them a faint tint of the disc */
+	:scope [data-role='omp.composer.send']:hover .kbd {
+		color: rgb(from var(--bg-2) r g b/1);
+		background: var(--t1);
+	}
+	/* Stop: a 32px ink disc holding a small square, the label only in its tooltip */
+	:scope [data-role='omp.composer.stop'] {
+		position: relative;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		margin-left: auto;
+		padding: 0;
+		overflow: hidden;
+		border-radius: 50%;
+		font-size: 0;
+		color: transparent;
+		background: var(--t1);
+		box-shadow: none;
+	}
+	:scope [data-role='omp.composer.stop']::before {
+		content: '';
+		position: absolute;
+		left: 11px;
+		top: 11px;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		background: rgb(from var(--bg-2) r g b/1);
+	}
+	:scope [data-role='omp.composer.stop']:hover {
+		background: var(--t2);
+	}
+	/* Skip & send: a skip-forward glyph in the warning ink (::before, one polygon: a play triangle
+	   and a bar) in Send's 32px round slot, outlined in the same ink; the label only in its
+	   tooltip */
+	:scope [data-role='omp.composer.skip'] {
+		position: relative;
+		flex: none;
+		width: 32px;
+		height: 32px;
+		margin-left: auto;
+		padding: 0;
+		border-radius: 50%;
+		font-size: 0;
+		color: transparent;
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--warn-ring);
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			width: 10px;
+			height: 10px;
+			margin: auto;
+			background: var(--warn);
+			clip-path: polygon(
+				0 0,
+				6.5px 5px,
+				0 10px,
+				0 0,
+				7.5px 0,
+				10px 0,
+				10px 10px,
+				7.5px 10px,
+				7.5px 0
+			);
+		}
+		&:hover {
+			background: var(--fill-2);
+		}
+	}
+
+	/* folded (omp-composer.css): the glass closes to a 36px pill — the caption
+	   at the text's left edge, the usage at the right */
+	:scope.sf-folded .sf-col[data-role^='omp.editor'] {
+		min-height: 36px;
+		padding: 6px 12px 6px 18px;
+		gap: 0;
+	}
+	:scope .sf-caption {
+		left: 8px;
+		font-size: 13px;
+		letter-spacing: -0.006em;
+	}
+	:scope.sf-folded .sf-row[data-role='omp.composer.bar'] {
+		min-height: 24px;
+		margin: 0 -2px 0 -8px;
+	}
+	:scope.sf-folded
+		:is(
+			[data-role='omp.composer.thinking'],
+			.sf-row[data-role='omp.composer.model'],
+			.sf-row[data-role='omp.composer.effort']
+		),
+	:scope.sf-folded .sf-row[data-role='omp.composer.dictation'],
+	:scope.sf-folded :is(.sf-place, .sf-tags),
+	:scope.sf-folded [data-role='omp.composer.stop'],
+	:scope.sf-folded [data-role='omp.composer.skip'],
+	:scope.sf-folded [data-role='omp.composer.send'] .kbd,
+	:scope.sf-folded .sf-status[data-role='omp.composer.extras'] {
+		height: 24px;
+	}
+	:scope [data-role='omp.composer.stop'],
+	:scope [data-role='omp.composer.skip'],
+	:scope [data-role='omp.composer.send'] .kbd {
+		transition:
+			height 0.32s var(--ease),
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			scale 0.3s var(--out);
+	}
+	:scope [data-role='omp.composer.send']:hover .kbd {
+		transition:
+			height 0.32s var(--ease),
+			background-color 0s,
+			color 0s,
+			scale 0.3s var(--out);
+	}
+	:scope [data-role='omp.composer.send']:active .kbd {
+		transition:
+			height 0.32s var(--ease),
+			background-color 0s,
+			color 0s,
+			scale 0.1s var(--out);
+	}
+	/* Send, Stop and Skip & send are one control in one slot, and a turn or an ask waiting above
+	   swaps them there. The one that leaves stays a moment as the view's ghost (`--sf-exit`),
+	   lifted out of the row over its old place at the bar's end, and fades and shrinks while the
+	   other grows in from a small blur: one button changing its glyph, no bounce. A button
+	   arriving with no ghost beside it (first paint, the bar unfolding) just stands there */
+	:scope
+		:is(
+			[data-role='omp.composer.send'],
+			[data-role='omp.composer.stop'],
+			[data-role='omp.composer.skip']
+		) {
+		--sf-exit: 250ms;
+	}
+	:scope
+		:is(
+			[data-role='omp.composer.send'],
+			[data-role='omp.composer.stop'],
+			[data-role='omp.composer.skip']
+		)
+		* {
+		--sf-exit: 0s;
+	}
+	:scope
+		.sf-row[data-role='omp.composer.bar']
+		> :is(
+			[data-role='omp.composer.send'],
+			[data-role='omp.composer.stop'],
+			[data-role='omp.composer.skip']
+		).sf-ghost {
+		position: absolute;
+		top: 50%;
+		right: 0;
+		margin: 0;
+		translate: 0 -50%;
+		pointer-events: none;
+		animation: omp-swap-out 90ms var(--ease) both;
+	}
+	:scope
+		.sf-row[data-role='omp.composer.bar']:has(> .sf-ghost)
+		> :is(
+			[data-role='omp.composer.send'],
+			[data-role='omp.composer.stop'],
+			[data-role='omp.composer.skip']
+		):not(.sf-ghost) {
+		/* a symbol replace: the old glyph is gone before the new one grows in, never both at once */
+		animation: omp-swap-in 160ms spring(160ms, 0.15) 90ms backwards;
+	}
+}
+@keyframes omp-swap-out {
+	from {
+		opacity: 1;
+		scale: 1;
+	}
+	to {
+		opacity: 0;
+		scale: 0.8;
+	}
+}
+
+@keyframes omp-swap-in {
+	from {
+		opacity: 0;
+		scale: 0.8;
+	}
+	to {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+/* a queued message that is sent leaves for the transcript, not the way a dismissed thing
+   goes: the view keeps its pill a moment (`--sf-exit`) while it lifts toward the transcript
+   and blurs out, then what its height held up glides into the room (`--sf-glide-out`) */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope :is(.sf-col[data-role='omp.queue'], .sf-row[data-role='omp.queue.item']) {
+		--sf-exit: 140ms;
+		--sf-glide-out: 200ms;
+	}
+	:scope .sf-row[data-role='omp.queue.item'] * {
+		--sf-exit: 0s;
+		--sf-glide-out: 0s;
+	}
+	:scope :is(.sf-col[data-role='omp.queue'], .sf-row[data-role='omp.queue.item']).sf-ghost {
+		animation: omp-queue-sent 140ms var(--ease) both;
+	}
+}
+@keyframes omp-queue-sent {
+	from {
+		opacity: 1;
+		transform: translateY(0px);
+		filter: blur(0px);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-4px);
+		filter: blur(4px);
+	}
+}
+
+/* status line: a centered mono footer, no pill chrome */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope .sf-status[data-role='omp.status'] {
+		height: 20px;
+		margin: 0 16px 8px;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		font: 12px/1 var(--sans);
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-st-row {
+		justify-content: center;
+	}
+	/* segments space themselves with padding, not gaps: the strip's fit measures segment boxes */
+	:scope .sf-status[data-role='omp.status'] :is(.sf-st-l, .sf-st-r) {
+		gap: 0;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-st-r {
+		margin-left: 0;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg {
+		height: 20px;
+		gap: 5px;
+		padding: 0 7px;
+		border-radius: 4px;
+		background: none;
+		box-shadow: none;
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg:hover {
+		background: none;
+		box-shadow: none;
+		color: var(--t2);
+		transition-duration: 0s;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg.sf-act:active {
+		color: var(--t1);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-t {
+		font: 12px/1 var(--sans);
+		font-weight: 400;
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-ic {
+		color: var(--t4);
+	}
+	:scope .sf-status[data-role='omp.status'] .sf-seg-ic .ico {
+		width: 12px;
+		height: 12px;
+	}
+	:scope .sf-seg[data-role='omp.status.model'] .sf-seg-t .sf-t-accent {
+		color: var(--t3);
+	}
+
+	/* ---------- glass: every floating sheet (pickers, panels, popovers, dock
+	   panels, the prefs editor) is the composer's glass under a long soft shadow.
+	   The modal ones (pickers, dimmed panel overlays, the prefs editor) wear the
+	   host's modal glass; dock panels, menus, completions and hover cards its
+	   popover glass. Shadows: dock panels keep the composer's; popovers and the
+	   modal sheets (the prefs editor here; pickers take theirs in
+	   omp-pickers.css, dimmed panels below) take the host's ladder */
+	:scope .sf-col[data-role^='omp.overlay.'],
+	:scope .sf-ov-card,
+	:scope .sf-prefs .pf-menu {
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+	}
+	:scope .sf-overlay.modal > .sf-ov-card {
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+	}
+}
+
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-region .sf-col[data-role^='omp.overlay.'],
+	:scope.sf-region .sf-ov-card,
+	:scope.sf-region .sf-prefs .pf-menu {
+		box-shadow: var(--pop-shadow);
+	}
+	:scope.sf-region .sf-prefs .pf-editor > .sf-col {
+		box-shadow: var(--modal-shadow);
+	}
+	:scope .sf-ov-card {
+		border-radius: 18px;
+	}
+	/* panel sheets float over a dimmed pane: the palette's lift, not the composer's */
+	:scope .sf-overlay[data-role^='omp.overlay.'] {
+		--ov-x: 20px;
+		--ov-end: 18px;
+		.sf-ov-card {
+			box-shadow: var(--modal-shadow);
+		}
+	}
+	:scope .sf-col[data-role^='omp.overlay.'] {
+		border-radius: 18px;
+		padding: 16px 20px 18px;
+	}
+	/* the hook prompts' parts carry their own insets so their hairlines run full-bleed */
+	:scope
+		.sf-col:is(
+			[data-role='omp.overlay.hook-input'],
+			[data-role='omp.overlay.hook-select'],
+			[data-role='omp.overlay.hook-confirm']
+		) {
+		--hi-x: 20px;
+		gap: 0;
+		padding: 0;
+	}
+	/* the tool approval (omp-panels.css) likewise, at the composer's place and corner */
+	:scope .sf-col[data-role='omp.approval'] {
+		--ap-x: 20px;
+		gap: 0;
+		padding: 0;
+		> .sf-row[data-role='omp.actions']:last-child {
+			padding: 8px 12px 10px 14px;
+		}
+	}
+	/* the prefs editor sheet: the overlay sheets' corner and insets */
+	:scope .sf-prefs .pf-editor > .sf-col {
+		--ov-r: 20px;
+		--ov-x: 20px;
+		--ov-end: 18px;
+		border-radius: var(--ov-r);
+	}
+
+	/* ---------- selection: a soft rounded fill, no accent edge; lists everywhere */
+	:scope .sf-item.sel,
+	:scope .sf-list .sf-item.sel:hover {
+		background-color: var(--row-cur);
+		box-shadow: none;
+	}
+	:scope .sf-item.sel:not([data-tone]) .sf-item-ic {
+		color: var(--t1);
+	}
+	:scope .sf-item.sel mark.sf-mark {
+		background: none;
+		font-weight: 600;
+	}
+	:scope .sf-ov-card .sf-list .sf-item {
+		border-radius: 10px;
+	}
+	:scope .sf-ov-card .sf-list .sf-item.sel::after {
+		display: none;
+	}
+	/* tabs: words, the current one on a flat plate */
+	:scope .sf-tabs {
+		gap: 2px;
+		box-shadow: none;
+		font: 500 13px/1 var(--sans);
+	}
+	:scope .sf-tab {
+		height: 28px;
+		padding: 0 11px;
+		border-radius: var(--ctl-r-sm);
+	}
+	:scope .sf-tab.on,
+	:scope .sf-tab.on:hover {
+		color: var(--t1);
+		background-color: var(--fill-3);
+		box-shadow: none;
+	}
+
+	/* ---------- buttons: the panels' flat chips (omp-panels.css omp.btn) at the reader's 30px */
+	:scope .sf-row[data-role='omp.actions'] {
+		gap: 8px;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+		height: 30px;
+		padding: 0 12px;
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='accent'] {
+		padding: 0 14px;
+	}
+	/* unavailable: dim ink, nothing answers */
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted'],
+	:scope :is(.sf-row, .sf-button)[data-role='omp.btn'][data-tone='muted']:hover {
+		opacity: 1;
+		color: rgb(from var(--t2) r g b/45%);
+		background: var(--fill-2);
+		box-shadow: none;
+	}
+
+	/* ---------- pickers: the sheet reads like the composer; Geist rows, mono facts */
+	:scope .pk-head {
+		gap: 12px;
+		padding: 0 16px 0 20px;
+	}
+	:scope .pk-title .t {
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: -0.014em;
+	}
+	:scope .pk-title .sub {
+		font-size: 13px;
+	}
+	/* the pickers' `.pk-sb-pill .pk-search` sits nearer its `@scope (.sf-picker)`, so name the picker here */
+	:scope .sf-picker .pk-search {
+		font-size: 15px;
+		letter-spacing: -0.006em;
+	}
+	:scope .pk-search .caret {
+		background: var(--t1);
+	}
+	/* scopes: plain column, rounded soft rows */
+	:scope .pk-scopes {
+		gap: 2px;
+		padding: 12px 10px;
+		background: none;
+	}
+	:scope .pk-scope.nav-row {
+		height: 32px;
+		padding: 0 10px;
+		font-size: 14px;
+	}
+	:scope .pk-sgh {
+		padding: 0 10px;
+		font-size: 13px;
+	}
+	/* tabs: the pickers' outlined segments (≤ 4) or joined track, at the reader's 28px */
+	:scope .pk-tabs {
+		padding: 0 14px;
+	}
+	:scope .pk-tab {
+		height: 28px;
+		padding: 0 11px;
+		font-size: 13px;
+	}
+	:scope .pk-tabs.chips .pk-tab {
+		height: 26px;
+	}
+	:scope .pk-tabs.chips .pk-tab.on .n {
+		color: var(--t3);
+		opacity: 1;
+	}
+	/* rows: the neutral selection plate, no edge bar; the current item an ok check */
+	:scope .pk-rows {
+		margin: 0 10px;
+	}
+	:scope .pk-selbar {
+		background: var(--row-cur);
+	}
+	:scope .pk-selbar::before {
+		display: none;
+	}
+	:scope .pk-row:not(.grp):hover {
+		background: var(--fill-2);
+	}
+	:scope .pk-row.sel,
+	:scope .pk-row.sel:hover {
+		background: none;
+	}
+	:scope .pk-label {
+		font-size: 14px;
+	}
+	:scope .pk-detail {
+		font-size: 13px;
+	}
+	:scope .pk-gl {
+		font-size: 13px;
+	}
+	:scope .pk-cur {
+		color: var(--ok-ink);
+	}
+	:scope .pk-badge,
+	:scope .pk-chip {
+		padding: 0 7px;
+		/* controls-lint: allow data chip (tags) */
+		border-radius: 999px;
+	}
+	/* `.pk-fact.pk-fh` (omp-pickers) is nearer the picker root; name it */
+	:scope .sf-picker .pk-fact {
+		font-size: 12px;
+		color: var(--t3);
+	}
+	:scope .pk-fact:is(.f-dim, .f-time) {
+		color: var(--t4);
+	}
+	:scope .pk-row.sel .pk-fact {
+		color: var(--t2);
+	}
+	:scope .pk-row.sel .pk-meter > i {
+		background: var(--t2);
+	}
+	:scope .pk-g.on::before {
+		background: var(--fill-4);
+	}
+	:scope .pk-confirm {
+		border-radius: 10px;
+	}
+	:scope .pk-err {
+		border-radius: 12px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	:scope .pk-empty .t {
+		font-size: 14px;
+	}
+	/* preview: a page, not a pane — Geist title and excerpt, facts in mono */
+	:scope .pk-pv {
+		padding: 20px 22px 22px;
+		background: none;
+	}
+	:scope .pk-pv-slot {
+		gap: 14px;
+		font: 13px/1.55 var(--sans);
+	}
+	:scope .pk-pv-slot [data-role='omp.picker.title'] {
+		font: 600 18px/1.35 var(--sans);
+		letter-spacing: -0.016em;
+	}
+	:scope .pk-pv-slot .sf.sf-kv {
+		row-gap: 6px;
+		font-size: 13px;
+	}
+	:scope .pk-pv-slot .sf-kv-v {
+		font-size: 12px;
+	}
+	/* a value that fits beside its label ends the row; one that does not goes under the label and
+	   reads from the left at the pane's full width, instead of wrapping ragged against the right edge */
+	:scope .pk-pv-slot .sf-kv:not(.inline) > .sf-kv-item {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		column-gap: 16px;
+		row-gap: 1px;
+	}
+	:scope .pk-pv-slot .sf-kv:not(.inline) .sf-kv-k {
+		flex: none;
+	}
+	:scope .pk-pv-slot .sf-kv:not(.inline) .sf-kv-v {
+		flex: 0 1 auto;
+		max-width: 100%;
+		text-align: left;
+	}
+	:scope .pk-pv-slot .sf-badge {
+		border-radius: 999px;
+	}
+	/* excerpts read as prose; inline code and fences keep the mono face */
+	:scope .pk-pv-slot .sf-md {
+		gap: 8px;
+		font: 13px/1.55 var(--sans);
+		letter-spacing: -0.003em;
+	}
+	:scope .pk-pv-slot .sf-md .md p {
+		margin: 0 0 8px;
+	}
+	:scope .pk-pv-slot .sf-md .md :not(pre) > code {
+		font: 12px/1 var(--tv-font, var(--mono));
+		padding: 1px 5px;
+		border-radius: 5px;
+		background: var(--fill-3);
+	}
+	:scope .pk-pv-slot [data-role^='omp.picker.block'] {
+		padding: 9px 12px;
+		border-radius: 10px;
+	}
+	:scope .pk-pv-slot [data-role='omp.picker.block.focused']::before {
+		display: none;
+	}
+	:scope .pk-sheet.f-preview .pk-pv {
+		box-shadow:
+			inset 1px 0 0 var(--l1),
+			inset 0 0 0 1px var(--l3);
+	}
+	/* role strip: the pickers' joined track at the reader's metrics */
+	:scope .pk-strip {
+		padding: 8px 20px;
+	}
+	:scope .pk-schip {
+		height: 26px;
+		padding: 0 11px;
+		font-size: 13px;
+	}
+	/* footer: the pickers' flat chips at the panels' 30px, the primary solid in the corner */
+	:scope .pk-bar {
+		gap: 6px;
+		padding: 0 12px 0 14px;
+	}
+	:scope .pk-btn {
+		height: 30px;
+		padding: 0 12px;
+	}
+	:scope .pk-bar .pk-btn.primary {
+		height: 30px;
+		margin-left: 6px;
+		padding: 0 14px;
+	}
+	/* disabled: dim ink, no answer to the pointer */
+	:scope .pk-btn.off,
+	:scope .pk-btn.off:hover {
+		opacity: 1;
+		color: rgb(from var(--t2) r g b/45%);
+		background: var(--fill-2);
+	}
+	:scope .pk-confirm .pk-btn {
+		height: 24px;
+	}
+	/* narrow: the footer's secondary actions go bare and close up so every action keeps its room */
+	:scope .sf.sf-picker.narrow .pk-bar {
+		gap: 2px;
+		padding: 0 8px 0 10px;
+	}
+	:scope .sf.sf-picker.narrow .pk-btn:not(.primary, .danger) {
+		padding: 0 7px;
+		background: none;
+	}
+	:scope .sf-picker.narrow .pk-btn:not(.primary, .danger):hover {
+		background: var(--fill-2);
+	}
+
+	/* ---------- panels: sheet heads titled like the pickers' */
+	:scope .sf-overlay[data-role^='omp.overlay.'] .sf-ov-head {
+		font: 600 15px/1.3 var(--sans);
+		letter-spacing: -0.014em;
+	}
+	:scope [data-role='omp.sheet.head'] {
+		gap: 8px;
+		font: 600 14px/1.3 var(--sans);
+	}
+	/* the dock's error banner: rounded to the composer under it */
+	:scope .sf-row[data-role='omp.errorBanner'] {
+		padding: 9px 10px 9px 16px;
+		border-radius: 14px;
+	}
+	/* an agent's question over the composer (omp-panels.css): the dock panels' insets; the form's
+	   rows a step roomier */
+	:scope
+		.sf-col[data-role='omp.dock.dialog']
+		> .sf-col:is(
+			[data-role='omp.overlay.permission'],
+			[data-role='omp.overlay.ask'],
+			[data-role='omp.overlay.login']
+		) {
+		--aq-x: 20px;
+		.sf-list[data-role='omp.ask.options'] {
+			--ask-row-y: 6px;
+			.sf-item {
+				min-height: 32px;
+			}
+		}
+	}
+	:scope.sf-dock .sf-col[data-role='omp.editor.ask'] {
+		--ask-t: 16px;
+		--ask-x: 10px;
+		gap: 12px;
+		padding: var(--ask-t) var(--ask-x) 0;
+	}
+	/* the question tabs at the size of the pickers' chips (.pk-tab above) */
+	:scope .sf-tabs[data-role='omp.ask.questions'] {
+		--ask-tab-x: 11px;
+		.sf-tab {
+			height: 28px;
+		}
+	}
+	:scope.sf-dock .sf-col[data-role='omp.editor.ask.hidden'] {
+		min-height: 44px;
+		padding: 6px 8px 6px 18px;
+		gap: 0;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item {
+		border-radius: 12px;
+	}
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-tone='accent'], [data-tone='success'])::before {
+		background: radial-gradient(circle, #fff 0 2.5px, var(--accent-fill) 3px);
+	}
+	:scope
+		.sf-list[data-role='omp.ask.options']
+		.sf-item:is([data-role='omp.ask.check'], [data-role='omp.ask.other.check']):is(
+			[data-tone='accent'],
+			[data-tone='success']
+		)::before {
+		background: var(--accent-fill);
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item[data-tone] .sf-item-ic {
+		color: #fff;
+	}
+	:scope .sf-list[data-role='omp.ask.options'] .sf-item-value {
+		color: var(--t2);
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	/* plan review: the first option the solid primary, the rest flat chips (`.sf-ov-card` outranks the
+	   sheets' palette rows, omp-panels.css) */
+	:scope .sf-list[data-role='omp.plan.toc'] .sf-item {
+		min-height: 28px;
+		border-radius: 8px;
+	}
+	:scope .sf-overlay[data-role='omp.overlay.planReview']:not(.ph) .sf-ov-body > .sf-col {
+		--dock-pad: 12px;
+		/* the footer's foot stays quieter than its decisions: the picker without its ring */
+		> .sf-row[data-role='omp.plan.slider'] > .sf-tabs {
+			box-shadow: none;
+		}
+		/* the footer's chips at the decisions' 28px */
+		> .sf-row:is([data-role='omp.plan.tools'], [data-role='omp.plan.dock'])
+			> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+			height: 28px;
+		}
+	}
+	/* the newer dock: Approve ▾ the solid primary (its options part a step apart by a hairline), the
+	   model a flat chip like the composer's */
+	:scope .sf-menu[data-role='omp.plan.model'] {
+		> .sf-menu-trigger {
+			gap: 6px;
+			padding: 0 10px 0 12px;
+			border-radius: var(--ctl-r);
+			font: 500 13px/1 var(--sans);
+			background: var(--fill-2);
+			box-shadow: none;
+			&:hover {
+				background: var(--fill-3);
+			}
+		}
+		&.open > .sf-menu-trigger {
+			background: var(--fill-3);
+		}
+	}
+	:scope .sf-ov-card .sf-list[data-role='omp.plan.options'] .sf-item {
+		padding: 0 12px;
+		border-radius: var(--ctl-r);
+		&:hover,
+		&.sel {
+			background-color: var(--fill-3);
+		}
+		&.sel::after {
+			display: none;
+		}
+		&:first-child {
+			padding-right: 0;
+			background-color: var(--accent-fill);
+		}
+		&:first-child:hover {
+			background-color: var(--accent-fill-hover);
+		}
+	}
+	:scope [data-role='omp.plan.feedback'] {
+		border-radius: var(--ctl-r);
+	}
+	/* login: the code on a source card; the link and the answer field are the panels' wells */
+	:scope :is(.sf-overlay, .sf-col)[data-role='omp.overlay.login'] {
+		--login-field-x: 14px;
+		[data-role='omp.login.code'] {
+			border-radius: 14px;
+			background: var(--bg-4);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			&:hover {
+				background: var(--bg-4);
+				box-shadow: inset 0 0 0 1px var(--l3);
+			}
+		}
+	}
+	/* hotkeys and session info: Geist labels, flat keycaps */
+	:scope [data-role='omp.hotkeys.group'] > .sf-section-head {
+		font: 500 13px/1.3 var(--sans);
+	}
+	:scope .sf-table[data-role='omp.hotkeys.table'] .sf-tbl-c:not(:first-child) {
+		font-size: 13px;
+	}
+	:scope .sf-table[data-role='omp.hotkeys.table'] .sf-t-key {
+		border-radius: var(--ctl-r-sm);
+		background: var(--fill-2);
+		box-shadow: none;
+	}
+	/* usage: the figures in a source card */
+	:scope .sf-row[data-role='omp.usage.stats'] {
+		border-radius: 14px;
+		background: var(--bg-4);
+	}
+	/* transcript panels (context, jobs): a source card on the measure */
+	:scope.sf-main > .sf-card:is([data-role='omp.context'], [data-role='omp.jobs']) {
+		border-radius: 14px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	/* agent hub preview: the name in Geist like every picker title */
+	:scope [data-role='omp.hub.title'] {
+		font: 600 17px/1.3 var(--sans);
+		letter-spacing: -0.016em;
+	}
+	:scope .sf-row[data-role='omp.hub.activity.row'] {
+		border-radius: 8px;
+	}
+
+	/* ---------- autocomplete: a small glass popover, rounded soft rows */
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-ov-card {
+		border-radius: 16px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-ov-body {
+		padding: 6px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item {
+		border-radius: 10px;
+	}
+	:scope .sf-overlay[data-role='omp.autocomplete'] .sf-item-detail {
+		font: 13px/1.3 var(--sans);
+	}
+
+	/* ---------- prefs: the kit page on a quiet sidebar and a Reader document — Geist
+	   titles, rows on source cards, the kit's flat controls */
+	:scope .sf-prefs .pf .pf-nav {
+		padding: 16px 12px;
+		background: none;
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	:scope .sf-prefs .pf .pf-doc {
+		max-width: 816px;
+	}
+	:scope .sf-prefs .pf .pf-head {
+		border-bottom-color: var(--l1);
+	}
+	:scope .sf-prefs .pf .pf-eyebrow {
+		font: 12px/1 var(--sans);
+	}
+	:scope .sf-prefs .pf .pf-title {
+		font-size: 26px;
+		letter-spacing: -0.024em;
+	}
+	:scope .sf-prefs .pf .pf-lead {
+		font-size: 15px;
+		line-height: 1.6;
+	}
+	:scope .sf-prefs .pf .pf-sec-t {
+		margin: 0 0 10px 4px;
+		font-size: 13px;
+	}
+	:scope .sf-prefs .pf .pf-rows {
+		border-radius: 14px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-prefs .pf .pf-row {
+		padding: 12px 18px;
+	}
+	:scope .sf-prefs .pf .pf-row.pf-key {
+		padding: 8px 18px;
+	}
+	:scope .sf-prefs .pf .pf-lbl .t {
+		font-size: 14px;
+		letter-spacing: -0.006em;
+	}
+	:scope .sf-prefs .pf .pf-lbl .h {
+		font-size: 13px;
+		line-height: 1.5;
+	}
+	:scope .sf-prefs .pf .pf-dot {
+		left: 7px;
+		top: 21px;
+	}
+	/* keyboard focus on a row: a plate inset 4px in the card, concentric with it (14 − 4), no ring;
+	   it sits under the row's content (as kit grid.css's selection) */
+	:scope .sf-prefs .pf .pf-row.focus {
+		isolation: isolate;
+		box-shadow: none;
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 4px;
+			z-index: -1;
+			border-radius: 10px;
+			background: var(--fill-2);
+			pointer-events: none;
+		}
+	}
+	/* keyboard focus on a section: its title lit, its card as a focused row */
+	:scope .sf-prefs .pf .pf-sec.focus > .pf-sec-t {
+		color: var(--t1);
+	}
+	:scope .sf-prefs .pf .pf-sec.focus > .pf-rows {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l4);
+	}
+	:scope .sf-prefs .pf .pf-caret {
+		background: var(--t1);
+	}
+	:scope .sf-prefs .pf :is(.pf-chip, .pf-oi).sel {
+		outline: 1.5px solid var(--t3);
+		outline-offset: 2px;
+	}
+	:scope .sf-prefs .pf .pf-order {
+		border-radius: 12px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	:scope .sf-prefs .pf .pf-oi {
+		border-radius: 10px;
+	}
+	:scope .sf-prefs .pf .pf-oi.on .n {
+		color: var(--t2);
+	}
+	:scope .sf-prefs .pf .pf-item {
+		border-radius: 10px;
+	}
+	:scope .sf-prefs .pf .pf-preview {
+		border-radius: 12px;
+		background: var(--bg-4);
+	}
+	:scope .sf-prefs .pf .pf-status.loading {
+		border-radius: 14px;
+		background: var(--bg-4);
+	}
+	:scope .sf-prefs .pf .pf-part-h {
+		border-radius: 8px;
+	}
+	/* the popup menu: a glass popover, soft selected row, the current value's check in ok */
+	:scope .sf-prefs .pf .pf-menu {
+		border-radius: 14px;
+	}
+	:scope .sf-prefs .pf .pf-menu .mi {
+		border-radius: 10px;
+	}
+	:scope .sf-prefs .pf .pf-menu .mi.sel {
+		background: var(--fill-3);
+	}
+	:scope .sf-prefs .pf .pf-check,
+	:scope .sf-prefs .pf .pf-check .ico {
+		color: var(--ok);
+	}
+
+	/* ---------- apps (git, ps, cleanse): the panels' flat controls, soft selection, source-card wells */
+	:scope :is(.sf-icon, .sf-button)[data-role^='omp.app.ibtn'] {
+		border-radius: 50%;
+	}
+	:scope :is(.sf-icon, .sf-button)[data-role='omp.app.ibtn.set'] {
+		color: var(--t1);
+		background: var(--fill-3);
+	}
+	:scope :is(.sf-row, .sf-button)[data-role='omp.app.qbtn'] {
+		height: 24px;
+		padding: 0 10px;
+	}
+	:scope [data-role='omp.app.title'] {
+		font: 600 15px/1.3 var(--sans);
+		letter-spacing: -0.012em;
+	}
+	:scope .sf-row[data-role='omp.app.confirm'] {
+		border-radius: 14px;
+	}
+	:scope .sf-diff[data-role='omp.app.git.diff'] {
+		border-radius: 12px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	:scope [data-role='omp.app.git.branch'] {
+		padding: 2px 8px;
+		border-radius: 999px;
+		font-size: 12px;
+		color: var(--t2);
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	:scope .sf-row[data-role^='omp.app.git.sechead'] {
+		border-radius: 8px;
+	}
+	:scope .sf-row[data-role='omp.app.git.sechead.on'] {
+		color: var(--t1);
+		background: var(--fill-3);
+		box-shadow: none;
+	}
+	:scope .sf-list[data-role='omp.app.git.files'] .sf-item {
+		border-radius: 8px;
+	}
+	:scope
+		:is(
+			[data-role^='omp.app.git.summary'],
+			[data-role^='omp.app.git.body'],
+			[data-role^='omp.app.git.field']
+		) {
+		border-radius: 8px;
+	}
+	:scope
+		[data-role$='.on']:is(
+			[data-role^='omp.app.git.summary'],
+			[data-role^='omp.app.git.body'],
+			[data-role^='omp.app.git.field']
+		) {
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	/* `.sf` so this outranks input.css's `.sf-input[data-variant='field'].focused` (root == subject) */
+	:scope [data-role='omp.app.git.summary.on'] .sf-input.sf {
+		background: none;
+		box-shadow: none;
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle'] {
+		padding: 0 11px 0 9px;
+		border-radius: var(--ctl-r);
+		background: var(--fill-2);
+		box-shadow: none;
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle.set'] {
+		color: var(--t1);
+		background: var(--fill-3);
+	}
+	:scope .sf-row[data-role^='omp.app.git.toggle.set'] .sf-icon {
+		color: var(--ok);
+	}
+	:scope .sf-row[data-role$='.on'][data-role^='omp.app.git.toggle'] {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	:scope [data-role='omp.app.git.avatar'] {
+		color: var(--t1);
+		background: var(--fill-3);
+	}
+	:scope .sf-list[data-role='omp.ps.processes'] .sf-item {
+		border-radius: 10px;
+	}
+	:scope .sf-ansi:is([data-role='omp.ps.logs'], [data-role='omp.jobs.output']) {
+		border-radius: 12px;
+		background: var(--bg-4);
+	}
+	:scope [data-role='omp.cleanse.lane'] {
+		padding: 8px 12px;
+		border-radius: 12px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+
+	/* ---------- the work fold (omp-transcript.css): the head on the measure in
+	   Geist; a step shown whole sits flush with the lines, tighter than the conversation's rhythm */
+	:scope.sf-main .sf-work-shots {
+		align-self: center;
+		width: 100%;
+		max-width: var(--rd-measure);
+	}
+	:scope.sf-main .sf-work-head {
+		align-self: center;
+		width: 100%;
+		max-width: var(--rd-measure);
+		font: 500 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+	}
+	:scope.sf-main .sf-work-more {
+		align-self: center;
+		width: 100%;
+		max-width: var(--rd-measure);
+		font: 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+	}
+	:scope.sf-main .sf-work-more:hover {
+		color: var(--t1);
+	}
+	/* its lines in the head's face, a shade quieter */
+	:scope.sf-main {
+		--sf-work-gap: var(--rd-gap);
+	}
+	:scope.sf-main .sf-work-line {
+		font: 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+	}
+	:scope.sf-main .sf-work-line:not(.inert):hover {
+		color: var(--t1);
+	}
+	:scope.sf-main > .sf-work {
+		animation: sf-work-arrive 0.22s var(--out) backwards;
+	}
+}
+/* a run's blocks, unfolding or arriving while the agent works, resolve where they stand */
+@keyframes sf-work-arrive {
+	from {
+		opacity: 0;
+		filter: blur(2px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0px);
+	}
+}
+
+/* ---------- a chain of thoughts (omp-transcript.css): a follower's message closes the main gap */
+@scope (.sf-chat-reader) to (.sf-chat-spine, .sf-chat-console) {
+	:scope.sf-main > .sf-thought-tail {
+		margin-top: calc(-1 * var(--rd-gap));
+	}
+	/* omp's usage line (omp-transcript.css): its block takes back the main gap, a work run's too */
+	:scope.sf-main > .sf-col:has(> [data-role='omp.usage.turn']) {
+		margin-top: calc(-1 * var(--rd-gap));
+	}
+
+	/* a non-omp chat's empty card (a plugin's welcome, holding the composer's slot): the open
+	   composer's painted face over its blur, rimmed; its seated composer's text, footer and the card's
+	   text share one column */
+	:scope .sf-card:not([data-role^='omp.']):has(> .sf-slot) {
+		background: var(--composer-face);
+		backdrop-filter: var(--composer-filter);
+		-aiden-rim: var(--rim);
+		box-shadow: var(--pop-shadow);
+	}
+	:scope.sf-dock > .sf-col:not([data-role]) > .sf-editor {
+		padding-inline: 12px;
+		font-family: var(--sans);
+	}
+	:scope.sf-dock > .sf-col:not([data-role]):has(> .sf-editor) > .sf-row {
+		padding-inline: 12px;
+	}
+}

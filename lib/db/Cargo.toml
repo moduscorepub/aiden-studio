@@ -1,0 +1,59 @@
+[package]
+name = "aiden-db"
+description = "UI-free engine behind Aiden's database block and the formats it opens: SQLite (schema model and CREATE parser, table rebuilds, savepoint editing, pragmas, script execution, filtered and sorted paged queries, display and conditional formats, CSV/JSON/SQL import and export, project files, on a worker thread), a format registry, and data files (Parquet, CSV) as SQLite virtual tables read in place (lazy columns, statistics pruning, sorts served from the file)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+aiden-hash.workspace = true
+encoding_rs.workspace = true
+parking_lot.workspace = true
+quick-xml.workspace = true
+regex.workspace = true
+serde.workspace = true
+aiden-encoding.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-svg.workspace = true
+aiden-xml.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+# The engine proper (SQLite, the `REGEXP` dialect, data files as tables, the
+# worker thread): a browser tab only names its data types and the formats.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+arrow-array.workspace = true
+arrow-buffer.workspace = true
+arrow-ipc.workspace = true
+arrow-ord.workspace = true
+arrow-schema.workspace = true
+arrow-select.workspace = true
+bytes.workspace = true
+fallible-iterator.workspace = true
+flate2.workspace = true
+flume.workspace = true
+memchr.workspace = true
+onig.workspace = true
+parquet.workspace = true
+rayon.workspace = true
+rusqlite.workspace = true
+ruzstd.workspace = true
+serde_json.workspace = true
+snap.workspace = true
+aiden-archive.workspace = true
+aiden-thread.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

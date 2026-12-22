@@ -1,0 +1,562 @@
+# Native completion for Aiden (protocol: lib/term/src/completion.rs). Sourced by
+# kitty-integration when the pane has AIDEN_COMPLETE=1.
+#
+# Tab still runs zsh's own completion system, but through a `compadd` wrapper
+# that records every match it adds: the word, its description, its group and
+# what kind of thing it is. One match is inserted the usual way; with several,
+# the common prefix is inserted, the matches go to the terminal as
+#
+#   ESC _ cmp;q;<json> ESC \
+#
+# and the widget waits up to 300 ms for `ESC _ cmp;ok;<id> ESC \`. Without it
+# Tab does what it did before this file was read. With it the terminal shows
+# the matches and answers with `cmp;pick;<id>;{"w":…}` (the pick is inserted
+# the way zsh inserts a match) or `cmp;none;<id>;{"q":…}` (the word before the
+# cursor becomes `q`, the prefix plus what was typed while the list was open).
+# A request carries at most 2000 matches (`"more":true` when there are
+# others) and `"find":true`: for one cut short, `cmp;find;<id>;{"f":…}` asks
+# for those of all the matches that the filter `f` finds, answered with
+# `ESC _ cmp;found;<json> ESC \` while the wait goes on. Other input ends the
+# wait, the line kept as it is, and `ESC _ cmp;end;<id> ESC \` tells the
+# terminal no answer is read any more.
+#
+# Tab is taken over at the first prompt, once the user's startup files have
+# run, and only when it is still bound to one of zsh's own completion widgets
+# (or to fzf-tab or Oh My Zsh's waiting dots, which list zsh's matches their
+# own way; their Tab is the fallback) and `compinit` has run. Otherwise
+# `_aiden_complete_skip` says why not. Tab's widget is `aiden-complete`, not
+# named `_…`: zsh-autosuggestions wraps every widget but those, and must see
+# Tab change the line to suggest anew and dim what it suggests.
+
+[[ -o interactive && ${AIDEN_COMPLETE-} == 1 && -z ${TMUX-}${STY-}${ZELLIJ-} ]] || 'builtin' 'return' 0
+
+# Aliases are off until the end of this file, so that none of the user's
+# rewrites it as zsh reads it, and then as they were.
+'builtin' 'typeset' -g _aiden_cmp_aliases=${options[aliases]}
+'builtin' 'setopt' no_aliases
+
+'builtin' 'typeset' -g _aiden_complete_skip='' _aiden_cmp_orig=''
+'builtin' 'typeset' -gi _aiden_cmp_id=0 _aiden_cmp_open=0 _aiden_cmp_pick=0
+# One entry per match: the word as zsh would insert it (quoted), the word
+# itself, its description, group index (from 0, or empty), kind, suffix and
+# the index of the `compadd` call it came from in `_aiden_cmp_calls`.
+'builtin' 'typeset' -ga _aiden_cmp_hit _aiden_cmp_w _aiden_cmp_d _aiden_cmp_g _aiden_cmp_k _aiden_cmp_s _aiden_cmp_c
+# Per `compadd` call: its insertion options and the prefix/suffix parameters,
+# NUL-separated name/value pairs.
+'builtin' 'typeset' -ga _aiden_cmp_calls
+# Group headers in the order they were first seen, and whether zsh sorts each
+# group's matches (1) or keeps them in the order they were added (0).
+'builtin' 'typeset' -ga _aiden_cmp_groups _aiden_cmp_gsort
+# `header<NUL>word` (the word as listed, prefixes included) for every match
+# recorded, to drop duplicates. Keyed by header, not by zsh's group: the list
+# shows groups that share a header as one, and two of them often add the same
+# match (`_path_files` adds `.` and `..` as globbed files and as directories).
+'builtin' 'typeset' -gA _aiden_cmp_seen
+# Terminal input read while waiting that was not for us; given back to zle.
+'builtin' 'typeset' -g _aiden_cmp_typed=''
+# The word the request completes as it stands on the line.
+'builtin' 'typeset' -g _aiden_cmp_prefix=''
+
+# The kind of a match (`$REPLY`) from the completion tag `$1`, whether it is a
+# file (`$2`), the path to test for a file (`$3`) and the word (`$4`).
+_aiden_cmp_kind() {
+	case $1 in
+		(*director*|*dirs*) REPLY=dir ;;
+		(*file*|paths) REPLY=file ;;
+		(builtins|reserved-words) REPLY=builtin ;;
+		(*alias*) REPLY=alias ;;
+		(functions|*-functions) REPLY=function ;;
+		(commands|*-commands|commands-*|executables) REPLY=command ;;
+		(*option*) REPLY=option ;;
+		(*head*|*branch*) REPLY=branch ;;
+		(*tag*) REPLY=tag ;;
+		(*remote*) REPLY=remote ;;
+		(*host*) REPLY=host ;;
+		(*user*) REPLY=user ;;
+		(*process*|jobs|pids|signals) REPLY=process ;;
+		(*parameter*|*variable*|*environment*) REPLY=env ;;
+		(*value*|*argument*) REPLY=value ;;
+		(*) REPLY=other ;;
+	esac
+	if [[ -n $2 ]]; then
+		if [[ -L $3 ]]; then
+			REPLY=link
+		elif [[ -d $3 ]]; then
+			REPLY=dir
+		elif [[ -f $3 && -x $3 ]]; then
+			REPLY=exec
+		elif [[ -e $3 || $REPLY != dir ]]; then
+			REPLY=file
+		fi
+	fi
+	[[ $REPLY == (other|value) && $4 == -* ]] && REPLY=option
+	'builtin' 'return' 0
+}
+
+# Stands in for `compadd` while Tab runs zsh's completion: records the matches
+# the call adds, then adds them.
+_aiden_cmp_compadd() {
+	'builtin' 'local' -A _tc_apre _tc_hpre _tc_dscrs _tc_oad _tc_expl _tc_grp _tc_suf _tc_wdir
+	'builtin' 'local' -a _tc_isfile _tc_opts _tc_drop _tc_ord
+	'builtin' 'zparseopts' -a _tc_opts P:=_tc_apre p:=_tc_hpre d:=_tc_dscrs X:=_tc_expl O:=_tc_oad A:=_tc_oad D:=_tc_oad \
+		f=_tc_isfile S:=_tc_suf W:=_tc_wdir J:=_tc_grp V:=_tc_grp i: s: I: x:=_tc_drop r: R: F: M+: E: q e Q n U C \
+		a=_tc_drop l=_tc_drop k=_tc_drop o::=_tc_ord 1=_tc_drop 2=_tc_drop 2>/dev/null
+	# Calls that only filter or ask for matches add nothing. Every local is
+	# prefixed: callers name their arrays in the arguments.
+	if (( $#_tc_oad )); then
+		'builtin' 'compadd' "$@"
+		'builtin' 'return'
+	fi
+	'builtin' 'local' -a _tc_hits _tc_dsc
+	(( $#_tc_dscrs )) && _tc_dsc=("${(@P)${(v)_tc_dscrs}}")
+	'builtin' 'compadd' -A _tc_hits -D _tc_dsc "$@"
+	if (( $#_tc_hits )); then
+		# The header zsh would show: the `-X` explanation without its prompt
+		# escapes, or the group's name. zsh sorts a group's matches unless it
+		# was added unsorted (`-V`, `-o nosort`).
+		'builtin' 'local' _tc_head=${(v)_tc_expl} _tc_gname=${(v)_tc_grp} _tc_gi='' _tc_sep _tc_sorted=1
+		(( ${+_tc_grp[-V]} )) || [[ $_tc_ord == *nosort* ]] && _tc_sorted=0
+		if [[ -n $_tc_head ]]; then
+			_tc_head=${(%)_tc_head}
+			_tc_head=${_tc_head//$'\e'\[[0-9;]#[a-zA-Z]/}
+			_tc_head=${_tc_head//[[:cntrl:]]/}
+		elif [[ $_tc_gname != -default- ]]; then
+			_tc_head=$_tc_gname
+		fi
+		'builtin' 'zstyle' -s ":completion:${curcontext}:" list-separator _tc_sep || _tc_sep=--
+		# Where a file's type is tested: `-W`, or the prefixes on the line.
+		'builtin' 'local' _tc_dir=''
+		if (( $#_tc_isfile )); then
+			_tc_dir=${(v)_tc_wdir}
+			if [[ -n $_tc_dir ]]; then
+				[[ $_tc_dir == */ ]] || _tc_dir+=/
+			else
+				_tc_dir=${(Q)${(e)~${:-$IPREFIX${(v)_tc_hpre}}}}
+			fi
+		fi
+		_tc_opts+=("${(@kv)_tc_apre}" "${(@kv)_tc_hpre}" "${(@kv)_tc_suf}" "${(@kv)_tc_wdir}" $_tc_isfile)
+		_aiden_cmp_calls+=("args"$'\0'"${(pj:\1:)_tc_opts}"$'\0'"IPREFIX"$'\0'"$IPREFIX"$'\0'"PREFIX"$'\0'"$PREFIX"$'\0'"SUFFIX"$'\0'"$SUFFIX"$'\0'"ISUFFIX"$'\0'"$ISUFFIX")
+		'builtin' 'local' _tc_hit _tc_word _tc_full _tc_desc REPLY
+		'builtin' 'local' _tc_pre="${(Q)${:-${(v)_tc_apre}${(v)_tc_hpre}}}"
+		'builtin' 'integer' _tc_i
+		for (( _tc_i = 1; _tc_i <= $#_tc_hits; _tc_i++ )); do
+			_tc_hit=$_tc_hits[_tc_i]
+			_tc_word=${(Q)_tc_hit}
+			_tc_full=$_tc_pre$_tc_word
+			[[ -n ${_aiden_cmp_seen[$_tc_head$'\0'$_tc_full]} ]] && 'builtin' 'continue'
+			_aiden_cmp_seen[$_tc_head$'\0'$_tc_full]=1
+			if [[ -n $_tc_head && -z $_tc_gi ]]; then
+				_tc_gi=${_aiden_cmp_groups[(ie)$_tc_head]}
+				if (( _tc_gi > $#_aiden_cmp_groups )); then
+					_aiden_cmp_groups+=("$_tc_head")
+					_aiden_cmp_gsort+=($_tc_sorted)
+				fi
+				(( _tc_gi-- ))
+			fi
+			# A display string is `word -- description` (`_describe`), or a
+			# line that starts with the word (`-l`), or something else to show.
+			_tc_desc=${_tc_dsc[_tc_i]-}
+			if [[ $_tc_desc == *[[:space:]]${_tc_sep}[[:space:]]* ]]; then
+				_tc_desc=${_tc_desc#*[[:space:]]${_tc_sep}[[:space:]]}
+			elif [[ $_tc_desc == ${_tc_hit}[[:space:]]* || $_tc_desc == ${_tc_word}[[:space:]]* ]]; then
+				_tc_desc=${_tc_desc#*[[:space:]]}
+			elif [[ $_tc_desc == ($_tc_hit|$_tc_word) ]]; then
+				_tc_desc=''
+			fi
+			_tc_desc=${${_tc_desc##[[:space:]]#}%%[[:space:]]#}
+			if [[ -z $curtag ]] && { (( ${_tc_opts[(Ie)-e]} )) || [[ $curcontext == *parameter* ]] }; then
+				REPLY=env
+			else
+				_aiden_cmp_kind "$curtag" "$_tc_isfile" "$_tc_dir$_tc_word" "$_tc_word"
+			fi
+			_aiden_cmp_hit+=("$_tc_hit")
+			_aiden_cmp_w+=("$_tc_full")
+			_aiden_cmp_d+=("${_tc_desc//[[:cntrl:]]/ }")
+			_aiden_cmp_g+=("$_tc_gi")
+			_aiden_cmp_k+=("$REPLY")
+			if [[ $REPLY == dir ]]; then
+				_aiden_cmp_s+=(/)
+			else
+				_aiden_cmp_s+=("${(v)_tc_suf-}")
+			fi
+			_aiden_cmp_c+=($#_aiden_cmp_calls)
+		done
+	fi
+	'builtin' 'compadd' "$@"
+}
+
+# Stands in for `zformat` while Tab runs zsh's completion: a group's header is
+# rendered by `_description` from the `format` style for its tag or for
+# `descriptions`, often decorated (`-- %d --`, colors); the popover shows just
+# the description, `%d`.
+_aiden_cmp_zformat() {
+	if [[ $1 == -[fF] && ${funcstack[2]-} == _description ]]; then
+		'builtin' 'zformat' "$1" "$2" '%d' "${(@)argv[4,-1]}"
+	else
+		'builtin' 'zformat' "$@"
+	fi
+}
+
+# Defines function `$1` with body `$2`. The body is parsed again, and this
+# runs with the user's options: with aliases off, none of theirs rewrites it
+# (a body taken from `$functions` has its own already expanded).
+_aiden_cmp_define() {
+	'builtin' 'setopt' 'local_options' 'no_aliases'
+	functions[$1]=$2
+}
+
+# The completion widget behind Tab: zsh's completion with the recording
+# `compadd`. With several matches nothing is listed and only their common
+# prefix is inserted; `_aiden_cmp_open` tells the caller to ask the terminal.
+_aiden_cmp_capture() {
+	'builtin' 'local' _aiden_cmp_had=${+functions[compadd]} _aiden_cmp_old=${functions[compadd]-}
+	'builtin' 'local' _aiden_cmp_zhad=${+functions[zformat]} _aiden_cmp_zold=${functions[zformat]-}
+	'builtin' 'local' -a _aiden_cmp_fmt _aiden_cmp_grouped
+	# While the matches are recorded, group headers are the tags' descriptions
+	# (the `format` style is `%d` wherever it is set, and set where it is not),
+	# and matches that share a description are added one by one, each with its
+	# own.
+	'builtin' 'zstyle' -g _aiden_cmp_fmt ':completion:*:descriptions' format
+	'builtin' 'zstyle' -g _aiden_cmp_grouped ':completion:*' list-grouped
+	'builtin' 'zstyle' ':completion:*:descriptions' format '%d'
+	'builtin' 'zstyle' ':completion:*' list-grouped false
+	_aiden_cmp_define compadd "$functions[_aiden_cmp_compadd]"
+	_aiden_cmp_define zformat "$functions[_aiden_cmp_zformat]"
+	{
+		# fzf-tab keeps zsh's `_main_complete` under another name and puts
+		# its list in its place.
+		if (( $+functions[_ftb__main_complete] )); then
+			COLUMNS=500 _ftb__main_complete
+		else
+			COLUMNS=500 _main_complete
+		fi
+	} always {
+		if (( _aiden_cmp_had )); then
+			_aiden_cmp_define compadd "$_aiden_cmp_old"
+		else
+			'builtin' 'unfunction' compadd
+		fi
+		if (( _aiden_cmp_zhad )); then
+			_aiden_cmp_define zformat "$_aiden_cmp_zold"
+		else
+			'builtin' 'unfunction' zformat
+		fi
+		if (( $#_aiden_cmp_fmt )); then
+			'builtin' 'zstyle' ':completion:*:descriptions' format "${_aiden_cmp_fmt[@]}"
+		else
+			'builtin' 'zstyle' -d ':completion:*:descriptions' format
+		fi
+		if (( $#_aiden_cmp_grouped )); then
+			'builtin' 'zstyle' ':completion:*' list-grouped "${_aiden_cmp_grouped[@]}"
+		else
+			'builtin' 'zstyle' -d ':completion:*' list-grouped
+		fi
+	}
+	(( $#_aiden_cmp_hit > 1 && compstate[nmatches] > 1 )) || 'builtin' 'return' 0
+	_aiden_cmp_open=1
+	compstate[list]=''
+	if [[ -n $compstate[unambiguous] &&
+		$compstate[unambiguous] != "$compstate[quote]$IPREFIX$PREFIX$compstate[quote]" ]]; then
+		compstate[insert]=unambiguous
+	else
+		compstate[insert]=''
+	fi
+}
+
+# Inserts match `_aiden_cmp_pick` the way zsh inserts a completion.
+_aiden_cmp_apply() {
+	'builtin' 'local' i=$_aiden_cmp_pick
+	'builtin' 'local' -A v
+	v=("${(@0)_aiden_cmp_calls[$_aiden_cmp_c[i]]}")
+	'builtin' 'local' -a args
+	args=("${(@ps:\1:)v[args]}")
+	[[ -n $args[1] ]] || args=()
+	IPREFIX=$v[IPREFIX] PREFIX=$v[PREFIX] SUFFIX=$v[SUFFIX] ISUFFIX=$v[ISUFFIX]
+	'builtin' 'compadd' "${args[@]}" -Q -- "$_aiden_cmp_hit[i]"
+	compstate[list]=''
+	compstate[insert]=1
+	[[ $RBUFFER == ' '* ]] || compstate[insert]+=' '
+}
+
+# `$1` as a JSON string, in `REPLY`. Bytes, not characters: runs in the C
+# locale, so only ASCII control characters are escaped.
+_aiden_cmp_json() {
+	'builtin' 'local' s=$1
+	s=${s//\\/\\\\}
+	s=${s//\"/\\\"}
+	s=${s//$'\n'/\\n}
+	s=${s//$'\t'/\\t}
+	s=${s//$'\r'/\\r}
+	[[ $s == *[[:cntrl:]]* ]] && s=${s//(#m)[[:cntrl:]]/\\u${(l:4::0:)$(( [##16] #MATCH ))}}
+	REPLY="\"$s\""
+}
+
+# The JSON members `"groups":…,"items":…,"more":…` for the recorded matches at
+# indices `$@`, in `REPLY`: at most 2000 items and about 200 000 bytes, `more`
+# true when some were left out.
+_aiden_cmp_items() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	'builtin' 'local' LC_ALL=C
+	'builtin' 'local' -a groups items
+	'builtin' 'local' item more=false
+	'builtin' 'integer' i size=0
+	for (( i = 1; i <= $#_aiden_cmp_groups; i++ )); do
+		_aiden_cmp_json "$_aiden_cmp_groups[i]"
+		item="{\"name\":$REPLY"
+		(( _aiden_cmp_gsort[i] )) || item+=',"o":false'
+		groups+=("$item}")
+		(( size += $#item + 2 ))
+	done
+	for i; do
+		_aiden_cmp_json "$_aiden_cmp_w[i]"
+		item="{\"w\":$REPLY"
+		if [[ -n $_aiden_cmp_d[i] ]]; then
+			_aiden_cmp_json "$_aiden_cmp_d[i]"
+			item+=",\"d\":$REPLY"
+		fi
+		[[ -n $_aiden_cmp_g[i] ]] && item+=",\"g\":$_aiden_cmp_g[i]"
+		item+=",\"k\":\"$_aiden_cmp_k[i]\""
+		if [[ -n $_aiden_cmp_s[i] ]]; then
+			_aiden_cmp_json "$_aiden_cmp_s[i]"
+			item+=",\"s\":$REPLY"
+		fi
+		item+='}'
+		if (( $#items >= 2000 || size + $#item > 199000 )); then
+			more=true
+			'builtin' 'break'
+		fi
+		items+=("$item")
+		(( size += $#item + 1 ))
+	done
+	REPLY="\"groups\":[${(j:,:)groups}],\"items\":[${(j:,:)items}],\"more\":$more"
+}
+
+# The request for all the recorded matches (`_aiden_cmp_items`), completing the
+# word `$1`, in `REPLY`.
+_aiden_cmp_request() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	'builtin' 'local' prefix=$1 LC_ALL=C jprefix jline members
+	_aiden_cmp_items {1..$#_aiden_cmp_w}
+	members=$REPLY
+	_aiden_cmp_json "$prefix"
+	jprefix=$REPLY
+	_aiden_cmp_json "$BUFFER"
+	jline=$REPLY
+	REPLY="{\"v\":1,\"id\":$_aiden_cmp_id,\"prefix\":$jprefix,\"line\":$jline,\"cursor\":${#LBUFFER}"
+	REPLY+=",$members,\"find\":true}"
+}
+
+# Answers the terminal's `find` (its JSON in `$1`) with `cmp;found`: the
+# recorded matches whose word or description holds the characters of the
+# filter in order, spaces aside and ignoring case, as its list's filter
+# matches them.
+_aiden_cmp_found() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	_aiden_cmp_field "$1" f
+	'builtin' 'local' f=$REPLY pat='(#i)*' c jf
+	'builtin' 'local' -a hits
+	'builtin' 'integer' i
+	for c in ${(s::)f// /}; do
+		pat+="${(b)c}*"
+	done
+	for (( i = 1; i <= $#_aiden_cmp_w; i++ )); do
+		[[ $_aiden_cmp_w[i] == ${~pat} || $_aiden_cmp_d[i] == ${~pat} ]] && hits+=($i)
+	done
+	_aiden_cmp_json "$f"
+	jf=$REPLY
+	_aiden_cmp_items $hits
+	{ 'builtin' 'print' -rn -- $'\e_cmp;found;'"{\"id\":$_aiden_cmp_id,\"f\":$jf,$REPLY}"$'\e\\' >/dev/tty } 2>/dev/null
+}
+
+# Reads terminal input until the terminal's `cmp` message for the current
+# request arrives, leaving what follows `cmp;` in `REPLY`. `$1` is how long to
+# wait for input, empty for as long as it takes. Other input is kept in
+# `_aiden_cmp_typed`; with `$2` set it also ends the wait (status 2). Status 1
+# is a timeout.
+_aiden_cmp_recv() {
+	'builtin' 'local' t=$1 c body
+	'builtin' 'local' -a wait
+	[[ -n $t ]] && wait=(-t "$t")
+	while :; do
+		'builtin' 'read' -s -k 1 "${wait[@]}" c || 'builtin' 'return' 1
+		if [[ $c != $'\e' ]]; then
+			_aiden_cmp_typed+=$c
+			[[ -n $2 ]] && 'builtin' 'return' 2
+			'builtin' 'continue'
+		fi
+		if ! 'builtin' 'read' -s -k 1 -t 1 c || [[ $c != _ ]]; then
+			_aiden_cmp_typed+=$'\e'$c
+			[[ -n $2 ]] && 'builtin' 'return' 2
+			'builtin' 'continue'
+		fi
+		body=''
+		while 'builtin' 'read' -s -k 1 -t 1 c; do
+			if [[ $c == $'\e' ]]; then
+				'builtin' 'read' -s -k 1 -t 1 c
+				'builtin' 'break'
+			fi
+			body+=$c
+		done
+		# Anything else, or an answer to an earlier request, is dropped.
+		if [[ $body == cmp\;(ok|pick|none|find)\;$_aiden_cmp_id(|\;*) ]]; then
+			REPLY=${body#cmp;}
+			'builtin' 'return' 0
+		fi
+	done
+}
+
+# The string field `$2` of the JSON object `$1`, decoded, in `REPLY`.
+_aiden_cmp_field() {
+	'builtin' 'local' rest=${1#*\"$2\":}
+	REPLY=''
+	[[ $rest != $1 ]] || 'builtin' 'return' 1
+	rest=${rest##[[:space:]]#}
+	[[ $rest == \"* ]] || 'builtin' 'return' 1
+	rest=${rest#\"}
+	'builtin' 'local' c
+	while [[ -n $rest ]]; do
+		c=${rest[1]}
+		rest=${rest:1}
+		case $c in
+			(\") 'builtin' 'return' 0 ;;
+			(\\)
+				c=${rest[1]}
+				rest=${rest:1}
+				case $c in
+					(n) REPLY+=$'\n' ;;
+					(t) REPLY+=$'\t' ;;
+					(r) REPLY+=$'\r' ;;
+					(b) REPLY+=$'\b' ;;
+					(f) REPLY+=$'\f' ;;
+					(u)
+						REPLY+=${(#):-0x${rest[1,4]}}
+						rest=${rest:4}
+						;;
+					(*) REPLY+=$c ;;
+				esac
+				;;
+			(*) REPLY+=$c ;;
+		esac
+	done
+	'builtin' 'return' 1
+}
+
+# Sends the recorded matches to the terminal and waits for it to show them.
+# Status 1: the terminal did not answer.
+_aiden_cmp_ask() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	# The word before the cursor, as it stands on the line.
+	'builtin' 'local' -a words
+	words=(${(z)LBUFFER})
+	_aiden_cmp_prefix=''
+	[[ -n $words[-1] && $LBUFFER == *$words[-1] ]] && _aiden_cmp_prefix=$words[-1]
+	(( ++_aiden_cmp_id ))
+	_aiden_cmp_request "$_aiden_cmp_prefix"
+	{ 'builtin' 'print' -rn -- $'\e_cmp;q;'"$REPLY"$'\e\\' >/dev/tty } 2>/dev/null || 'builtin' 'return' 1
+	_aiden_cmp_recv 0.3 && [[ $REPLY == ok\;* ]] || 'builtin' 'return' 1
+}
+
+# Waits for the terminal's answer, answering its `find`s on the way. Status 0:
+# insert match `_aiden_cmp_pick`, picked; 1: done. Keys typed meanwhile end the
+# wait and keep the line as it is; the terminal hears that no answer is read
+# any more (`cmp;end`).
+_aiden_cmp_answer() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases
+	'builtin' 'local' kind json prefix=$_aiden_cmp_prefix
+	while :; do
+		if ! _aiden_cmp_recv '' stop; then
+			{ 'builtin' 'print' -rn -- $'\e_cmp;end;'"$_aiden_cmp_id"$'\e\\' >/dev/tty } 2>/dev/null
+			'builtin' 'return' 1
+		fi
+		kind=${REPLY%%\;*} json=${REPLY#*\;*\;}
+		[[ $kind == ok ]] && 'builtin' 'continue'
+		if [[ $kind == find ]]; then
+			_aiden_cmp_found "$json"
+			'builtin' 'continue'
+		fi
+		case $kind in
+			(pick)
+				if _aiden_cmp_field "$json" w; then
+					_aiden_cmp_pick=${_aiden_cmp_w[(ie)$REPLY]}
+					(( _aiden_cmp_pick <= $#_aiden_cmp_w )) && 'builtin' 'return' 0
+				fi
+				# A match not recorded goes in as is.
+				[[ -n $REPLY ]] && LBUFFER=${LBUFFER%$prefix}${(q)REPLY}
+				;;
+			(none)
+				_aiden_cmp_field "$json" q && [[ $REPLY != $prefix ]] &&
+					LBUFFER=${LBUFFER%$prefix}$REPLY
+				;;
+		esac
+		'builtin' 'return' 1
+	done
+}
+
+# Tab, the widget `aiden-complete`. Runs with the user's options, which decide
+# how zsh inserts and lists.
+_aiden_complete() {
+	_aiden_cmp_hit=() _aiden_cmp_w=() _aiden_cmp_d=() _aiden_cmp_g=() _aiden_cmp_k=() _aiden_cmp_s=() _aiden_cmp_c=()
+	_aiden_cmp_calls=() _aiden_cmp_groups=() _aiden_cmp_gsort=() _aiden_cmp_seen=() _aiden_cmp_open=0 _aiden_cmp_typed=''
+	'builtin' 'zle' _aiden_cmp_capture
+	'builtin' 'local' -i ret=$?
+	(( _aiden_cmp_open )) || 'builtin' 'return' ret
+	# Shows the common prefix before the list opens at the cursor.
+	'builtin' 'zle' -R
+	if _aiden_cmp_ask; then
+		ret=0
+		if _aiden_cmp_answer; then
+			'builtin' 'zle' _aiden_cmp_apply
+			ret=$?
+		fi
+	else
+		'builtin' 'zle' "${_aiden_cmp_orig:-expand-or-complete}"
+		ret=$?
+	fi
+	[[ -z $_aiden_cmp_typed ]] || 'builtin' 'zle' -U -- "$_aiden_cmp_typed"
+	'builtin' 'return' ret
+}
+
+# Takes over Tab at the first prompt, once the startup files have bound it.
+_aiden_cmp_install() {
+	'builtin' 'emulate' -L zsh -o no_aliases
+	precmd_functions=(${precmd_functions:#_aiden_cmp_install})
+	'builtin' 'unfunction' _aiden_cmp_install
+	if (( ! $+functions[_main_complete] )); then
+		_aiden_complete_skip='compinit has not run'
+		'builtin' 'return' 0
+	fi
+	'builtin' 'local' widget=${${(z)"$('builtin' 'bindkey' -M main '^I')"}[2]} via=''
+	# fzf's Tab completes `**` itself and hands the rest on.
+	if [[ $widget == fzf-completion ]]; then
+		via=$widget
+		widget=${fzf_default_completion:-expand-or-complete}
+	fi
+	# zsh's own widgets, and the front ends that only change how zsh's
+	# matches are shown: fzf-tab's list, Oh My Zsh's waiting dots.
+	case ${widget#.} in
+		(expand-or-complete|complete-word|menu-complete|menu-expand-or-complete|expand-or-complete-prefix) ;;
+		(fzf-tab-complete|expand-or-complete-with-dots) ;;
+		(*)
+			_aiden_complete_skip="Tab is bound to ${via:+$via, then }$widget"
+			'builtin' 'return' 0
+			;;
+	esac
+	_aiden_cmp_orig=$widget
+	'builtin' 'zle' -C _aiden_cmp_capture complete-word _aiden_cmp_capture
+	'builtin' 'zle' -C _aiden_cmp_apply complete-word _aiden_cmp_apply
+	'builtin' 'zle' -N aiden-complete _aiden_complete
+	if [[ -n $via ]]; then
+		'builtin' 'typeset' -g fzf_default_completion=aiden-complete
+		'builtin' 'return' 0
+	fi
+	'builtin' 'local' km
+	for km in emacs viins main; do
+		[[ ${${(z)"$('builtin' 'bindkey' -M $km '^I')"}[2]} == $widget ]] &&
+			'builtin' 'bindkey' -M $km '^I' aiden-complete
+	done
+}
+
+'builtin' 'typeset' -ga precmd_functions
+precmd_functions=(${precmd_functions:#_aiden_cmp_install} _aiden_cmp_install)
+options[aliases]=$_aiden_cmp_aliases
+'builtin' 'unset' _aiden_cmp_aliases

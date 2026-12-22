@@ -1,0 +1,707 @@
+[manifest.relative_path]
+en = "{field} {path} must be a relative path inside the plugin"
+fr = "{field} {path} doit être un chemin relatif à l’intérieur de l’extension"
+
+[manifest.entry_extension]
+en = "{field} {path} must be a .luau or .lua file"
+fr = "{field} {path} doit être un fichier .luau ou .lua"
+
+[manifest.manifest_size]
+en = "plugin.toml is larger than 64 KiB"
+fr = "plugin.toml dépasse 64 Kio"
+
+[manifest.missing_schema]
+en = "missing schema"
+fr = "Schéma manquant"
+
+[manifest.unsupported_schema]
+en = "unsupported schema {schema}"
+fr = "Schéma {schema} non pris en charge"
+
+[manifest.integer_schema]
+en = "schema must be an integer"
+fr = "Le schéma doit être un entier"
+
+[manifest.invalid_id]
+en = "invalid id {id} (lowercase letters, digits and -, 1-32 long)"
+fr = "Identifiant {id} non valide (1 à 32 caractères : lettres minuscules, chiffres et tirets)"
+
+[manifest.reserved_id]
+en = "plugin id \"aiden\" is reserved for native blocks"
+fr = "L’identifiant d’extension \"aiden\" est réservé aux blocs natifs"
+
+[manifest.name_length]
+en = "name must be 1-64 characters"
+fr = "Le nom doit comporter de 1 à 64 caractères"
+
+[manifest.needs_entry_or_syntaxes]
+en = "needs one of: host, window, ui, syntaxes"
+fr = "Nécessite l’une des clés suivantes : host, window, ui, syntaxes"
+
+[manifest.blocks_need_entry]
+en = "blocks need a host or ui entry"
+fr = "Les blocs nécessitent une entrée host ou ui"
+
+[manifest.lenses_need_host]
+en = "lenses need a host entry"
+fr = "Les lentilles nécessitent une entrée host"
+
+[manifest.invalid_block_id]
+en = "invalid block id {id}"
+fr = "Identifiant de bloc {id} non valide"
+
+[manifest.duplicate_block_id]
+en = "duplicate block id {id}"
+fr = "Identifiant de bloc {id} en double"
+
+[manifest.invalid_lens_id]
+en = "invalid lens id {id}"
+fr = "Identifiant de lentille {id} non valide"
+
+[manifest.duplicate_lens_id]
+en = "duplicate lens id {id}"
+fr = "Identifiant de lentille {id} en double"
+
+[manifest.lens_missing_pattern]
+en = "lens {id} needs at least one match pattern"
+fr = "La lentille {id} nécessite au moins un motif de correspondance"
+
+[manifest.invalid_locale]
+en = "{field} {tag} must be a valid language tag"
+fr = "{field} {tag} doit être une balise de langue valide"
+
+[manifest.duplicate_id]
+en = "duplicate id {id}"
+fr = "identifiant {id} en double"
+
+[manifest.too_many_plugins]
+en = "too many plugins"
+fr = "Trop d’extensions"
+
+[manifest.read_link]
+en = "cannot read link: {error}"
+fr = "Impossible de lire le lien : {error}"
+
+[manifest.relative_link]
+en = "link target {target} is not an absolute path"
+fr = "La cible du lien {target} n’est pas un chemin absolu"
+
+[manifest.link_not_dir]
+en = "link target {target} is not a directory"
+fr = "La cible du lien {target} n’est pas un dossier"
+
+[manifest.no_manifest]
+en = "no plugin.toml"
+fr = "Fichier plugin.toml manquant"
+
+[manifest.read_manifest]
+en = "cannot read plugin.toml: {error}"
+fr = "Impossible de lire plugin.toml : {error}"
+
+[manifest.missing_entry]
+en = "missing entry {entry}"
+fr = "Entrée {entry} manquante"
+
+[manifest.read_style]
+en = "cannot read style {style}: {error}"
+fr = "Impossible de lire le style {style} : {error}"
+
+[manifest.missing_syntax]
+en = "missing syntax {syntax}"
+fr = "Syntaxe {syntax} manquante"
+
+[manifest.styles_size]
+en = "styles are larger than 256 KiB"
+fr = "La taille des styles dépasse 256 Kio"
+
+[i18n.relative_dir]
+en = "aiden.i18n.load_dir: {path} must be a relative path inside the plugin"
+fr = "aiden.i18n.load_dir : {path} doit être un chemin relatif à l’intérieur de l’extension"
+
+[i18n.outside_package]
+en = "aiden.i18n.load_dir: {path} resolves outside the plugin"
+fr = "aiden.i18n.load_dir : {path} pointe hors de l’extension"
+
+[i18n.too_many_files]
+en = "aiden.i18n.load_dir: more than 64 locale files"
+fr = "aiden.i18n.load_dir : plus de 64 fichiers de paramètres régionaux"
+
+[i18n.catalog_error]
+en = "aiden.i18n.load_dir {path}: {error}"
+fr = "aiden.i18n.load_dir {path} : {error}"
+
+[i18n.invalid_locale]
+en = "aiden.i18n: invalid locale {tag}"
+fr = "aiden.i18n : paramètre régional {tag} non valide"
+
+[i18n.invalid_bytes]
+en = "aiden.i18n.number: byte count must be finite, nonnegative and less than 2^64"
+fr = "aiden.i18n.number : le nombre d’octets doit être fini, positif ou nul, et inférieur à 2^64"
+
+[i18n.invalid_decimals]
+en = "aiden.i18n.number: decimals must be at most 100"
+fr = "aiden.i18n.number : le nombre de décimales ne doit pas dépasser 100"
+
+[i18n.invalid_form]
+en = "aiden.i18n.ago: form must be compact or prose"
+fr = "aiden.i18n.ago : form doit valoir compact ou prose"
+
+[i18n.invalid_list_style]
+en = "aiden.i18n.list: style must be and, or, or unit"
+fr = "aiden.i18n.list : style doit valoir and, or ou unit"
+
+[i18n.catalog_depth]
+en = "aiden.i18n.load: translation tables are nested too deeply or cyclic"
+fr = "aiden.i18n.load : les tables de traduction sont trop imbriquées ou contiennent des cycles"
+
+[i18n.catalog_value]
+en = "aiden.i18n.load: {key} must be a string or table"
+fr = "aiden.i18n.load : {key} doit être une chaîne ou une table"
+
+[i18n.duplicate_message]
+en = "aiden.i18n.load: duplicate message {key}"
+fr = "aiden.i18n.load : message {key} en double"
+
+[i18n.duplicate_locale]
+en = "aiden.i18n.load: duplicate locale"
+fr = "aiden.i18n.load : paramètre régional en double"
+
+[vm.hard_slice]
+en = "aiden: lua exceeded hard slice budget of {ms} ms"
+fr = "aiden : Lua a dépassé la limite stricte de {ms} ms par tranche d’exécution"
+
+[vm.hook_failed]
+en = "Plugin {plugin}: {hook} failed"
+fr = "Extension {plugin} : échec de {hook}"
+
+[vm.read_entry]
+en = "cannot read {path}: {error}"
+fr = "impossible de lire {path} : {error}"
+
+[vm.paused_hook]
+en = "aiden: {hook} is paused for {seconds} s after exceeding its budget"
+fr = "aiden : {hook} est suspendu pendant {seconds} s pour avoir dépassé le temps imparti"
+
+[vm.lua_budget]
+en = "aiden: {hook} exceeded {ms} ms"
+fr = "aiden : {hook} a dépassé la limite de {ms} ms"
+
+[vm.cpu_budget]
+en = "aiden: {hook} exceeded {ms} ms of CPU time, native calls included"
+fr = "aiden : {hook} a dépassé la limite de {ms} ms de temps CPU, appels natifs compris"
+
+[vm.wall_budget]
+en = "aiden: {hook} exceeded {ms} ms of wall time, blocked native calls included"
+fr = "aiden : {hook} a dépassé la limite de {ms} ms de temps écoulé, appels natifs bloqués compris"
+
+[host.worker_stopped]
+en = "the plugin's worker stopped"
+fr = "Le worker de l’extension s’est arrêté"
+
+[host.worker_start]
+en = "cannot start the plugin's worker: {error}"
+fr = "Impossible de démarrer le worker de l’extension : {error}"
+
+[host.no_block]
+en = "no block type {kind} on this host"
+fr = "Aucun bloc de type {kind} sur cet hôte"
+
+[host.missing_block]
+en = "block {id} is declared in plugin.toml but not defined with aiden.block.define"
+fr = "Le bloc {id} est déclaré dans plugin.toml, mais n’est pas défini avec aiden.block.define"
+
+[host.missing_lens]
+en = "lens {id} is declared in plugin.toml but not defined with aiden.lens.define"
+fr = "La lentille {id} est déclarée dans plugin.toml, mais n’est pas définie avec aiden.lens.define"
+
+[host.spawn_result]
+en = "spawn must return a spec table or nil, got {kind}"
+fr = "spawn doit renvoyer une table spec ou nil ; valeur reçue : {kind}"
+
+[host.reopen_result]
+en = "reopen must return a command line or nil, got {kind}"
+fr = "reopen doit renvoyer une ligne de commande ou nil ; valeur reçue : {kind}"
+
+[host.reopen_blank]
+en = "reopen must return a non-blank command line without control characters"
+fr = "reopen doit renvoyer une ligne de commande non vide et sans caractères de contrôle"
+
+[async_api.vm_gone]
+en = "the VM is gone"
+fr = "la VM n’est plus disponible"
+
+[async_api.already_taken]
+en = "awaitable result was already taken"
+fr = "le résultat asynchrone a déjà été récupéré"
+
+[async_api.sleep_invalid]
+en = "aiden.sleep: ms must be finite and nonnegative"
+fr = "aiden.sleep: ms doit être fini et positif ou nul"
+
+[async_api.sleep_too_large]
+en = "aiden.sleep: duration is too large"
+fr = "aiden.sleep: la durée est trop longue"
+
+[timer.invalid_time]
+en = "aiden.timer: ms must be finite"
+fr = "aiden.timer: ms doit être fini"
+
+[timer.plugin_gone]
+en = "the plugin is gone"
+fr = "l’extension n’est plus disponible"
+
+[timer.too_large]
+en = "aiden.timer: ms is too large"
+fr = "aiden.timer: la valeur de ms est trop élevée"
+
+[process.empty_argv]
+en = "{call}: argv is empty"
+fr = "{call}: argv est vide"
+
+[process.io]
+en = "{call} {program}: {error}"
+fr = "{call} {program}: {error}"
+
+[process.kill_signal]
+en = "aiden.process.spawn: kill takes \"terminate\", \"interrupt\" or \"kill\", not {signal}"
+fr = "aiden.process.spawn: kill accepte \"terminate\", \"interrupt\" ou \"kill\", pas {signal}"
+
+[process.split]
+en = "{call}: split must be \"lines\" or \"chunks\", not {mode}"
+fr = "{call}: split doit valoir \"lines\" ou \"chunks\", pas {mode}"
+
+[process.run_arguments]
+en = "aiden.process.run(argv, opts?, cb): bad arguments"
+fr = "aiden.process.run(argv, opts?, cb): arguments non valides"
+
+[process.companion_spawn]
+en = "aiden.process.spawn is not available to Companion"
+fr = "aiden.process.spawn n’est pas disponible pour Companion"
+
+[process.unavailable]
+en = "aiden.process is not available on iOS"
+fr = "aiden.process n’est pas disponible sur iOS"
+
+[process.stdin_closed]
+en = "aiden.process.spawn: the child's stdin is closed"
+fr = "aiden.process.spawn: l’entrée standard (stdin) du processus enfant est fermée"
+
+[fetch.stopped]
+en = "stopped"
+fr = "arrêté"
+
+[fetch.io]
+en = "aiden.fetch {url}: {reason}"
+fr = "aiden.fetch {url}: {reason}"
+
+[fetch.arguments]
+en = "aiden.fetch(url, opts?, cb): bad arguments"
+fr = "aiden.fetch(url, opts?, cb): arguments non valides"
+
+[fetch.companion_stream]
+en = "aiden.fetch: stream is not available to Companion"
+fr = "aiden.fetch: stream n’est pas disponible pour Companion"
+
+[fetch.invalid_url]
+en = "not an absolute http or https URL"
+fr = "l’URL doit être absolue et utiliser http ou https"
+
+[fs.io]
+en = "aiden.fs.{verb} {path}: {error}"
+fr = "aiden.fs.{verb} {path}: {error}"
+
+[fs.invalid_bound]
+en = "aiden.fs.read: max_bytes must be a nonnegative integer fitting usize"
+fr = "aiden.fs.read: max_bytes doit être un entier positif ou nul représentable par usize"
+
+[fs.disk_file]
+en = "expected a disk file"
+fr = "un fichier sur disque est attendu"
+
+[fs.regular_file]
+en = "expected a regular, non-symlink file"
+fr = "un fichier ordinaire, sans lien symbolique, est attendu"
+
+[fs.over_bound]
+en = "file exceeds max_bytes"
+fr = "la taille du fichier dépasse max_bytes"
+
+[fs.invalid_write_path]
+en = "aiden.fs: invalid write path"
+fr = "aiden.fs: chemin d’écriture non valide"
+
+[fs.write_outside_workspace]
+en = "aiden.fs: write outside the allowed workspace"
+fr = "aiden.fs: écriture hors de l’espace de travail autorisé"
+
+[vm_static.date_field]
+en = "field '{key}' missing in date table"
+fr = "le champ '{key}' manque dans la table de date"
+
+[vm_static.no_module]
+en = "no module"
+fr = "aucun module"
+
+[host_api.undeclared_block]
+en = "aiden.block.define: block {id} is not declared in plugin.toml"
+fr = "aiden.block.define: le bloc {id} n’est pas déclaré dans plugin.toml"
+
+[host_api.undeclared_lens]
+en = "aiden.lens.define: lens {id} is not declared in plugin.toml"
+fr = "aiden.lens.define: la lentille {id} n’est pas déclarée dans plugin.toml"
+
+[host_api.unknown_event]
+en = "aiden.on: unknown host event {name} ({hooks})"
+fr = "aiden.on: événement de l’hôte inconnu : {name} ({hooks})"
+
+[host_api.require_function]
+en = "{api}: {id}: `{name}` must be a function"
+fr = "{api}: {id}: `{name}` doit être une fonction"
+
+[host_api.block_feature]
+en = "aiden.block.define: {id}: unknown feature {name} ({choices})"
+fr = "aiden.block.define: {id}: fonctionnalité inconnue : {name} ({choices})"
+
+[host_api.block_mode]
+en = "aiden.block.define: {id}: unknown mode {name} ({choices})"
+fr = "aiden.block.define: {id}: mode inconnu : {name} ({choices})"
+
+[host_api.block_chat]
+en = "aiden.block.define: {id}: `chat` must be a boolean, not {kind}"
+fr = "aiden.block.define: {id}: `chat` doit être un booléen, pas {kind}"
+
+[host_api.block_font]
+en = "aiden.block.define: {id}: unknown font {name} ({choices})"
+fr = "aiden.block.define: {id}: police inconnue : {name} ({choices})"
+
+[host_api.status]
+en = "cx:status: {error}"
+fr = "cx:status: {error}"
+
+[host_api.unknown_state]
+en = "unknown state {state} ({choices})"
+fr = "état inconnu : {state} ({choices})"
+
+[host_api.unknown_kind]
+en = "unknown kind {kind} ({choices})"
+fr = "type inconnu : {kind} ({choices})"
+
+[host_api.progress]
+en = "progress {progress} is outside 0-100"
+fr = "la valeur de progression {progress} est hors de l’intervalle 0-100"
+
+[host_api.status_size]
+en = "msg is {bytes} bytes, over {limit}"
+fr = "msg fait {bytes} octets et dépasse la limite de {limit}"
+
+[host_api.refresh_from_formatter]
+en = "aiden.chrome.refresh: not from a formatter"
+fr = "aiden.chrome.refresh: l’appel ne provient pas d’un formateur"
+
+[host_api.frame_list]
+en = "cx:frame: ops must be a list"
+fr = "cx:frame: ops doit être une liste"
+
+[host_api.status_multiline]
+en = "msg must be one line without control characters"
+fr = "msg doit tenir sur une seule ligne et ne contenir aucun caractère de contrôle"
+
+[canvas.string_field]
+en = "canvas {key} must be a string"
+fr = "le champ {key} du canevas doit être une chaîne"
+
+[canvas.state_field]
+en = "canvas state needs {key}"
+fr = "le champ {key} est requis dans l’état du canvas"
+
+[canvas.invalid_path]
+en = "invalid canvas path {path}"
+fr = "chemin de canvas non valide : {path}"
+
+[canvas.unknown_path]
+en = "unknown canvas path {path}"
+fr = "chemin de canvas inconnu : {path}"
+
+[canvas.unknown_parent]
+en = "unknown canvas parent in {path}"
+fr = "parent du canvas inconnu dans {path}"
+
+[canvas.unknown_kind]
+en = "unknown canvas kind {kind}"
+fr = "type de canvas inconnu : {kind}"
+
+[canvas.unsupported_kind]
+en = "canvas kind {kind} is not supported"
+fr = "le type de canvas {kind} n’est pas pris en charge"
+
+[canvas.missing_view]
+en = "canvas has no view to update"
+fr = "le canvas n’a aucune vue à mettre à jour"
+
+[canvas.replacement_node]
+en = "canvas replacement must be a node"
+fr = "le canvas doit être remplacé par un nœud"
+
+[canvas.props_table]
+en = "canvas props must be a table"
+fr = "les propriétés du canvas doivent former une table"
+
+[canvas.change_size]
+en = "canvas change exceeds 256 KiB"
+fr = "La modification du canvas dépasse 256 Kio"
+
+[canvas.change_md_and_view]
+en = "canvas change cannot contain both md and view"
+fr = "La modification du canvas ne peut pas contenir à la fois md et view"
+
+[canvas.state_version]
+en = "unsupported canvas state version"
+fr = "Version de l’état du canvas non prise en charge"
+
+[canvas.owner_mismatch]
+en = "canvas owner mismatch"
+fr = "Le propriétaire du canvas ne correspond pas"
+
+[canvas.root_key]
+en = "canvas root key __canvas is reserved"
+fr = "La clé racine __canvas du canvas est réservée"
+
+[canvas.set_null]
+en = "canvas set removes with false, not null"
+fr = "Pour supprimer une entrée du canvas avec set, utiliser false plutôt que null"
+
+[canvas.owner_id]
+en = "canvas owner must be a plugin id or companion"
+fr = "Le propriétaire du canvas doit être un identifiant de plugin ou companion"
+
+[canvas.title_limit]
+en = "canvas title exceeds 80 characters"
+fr = "Le titre du canvas dépasse 80 caractères"
+
+[canvas.about_limit]
+en = "canvas about exceeds 2000 characters"
+fr = "Le champ about du canvas dépasse 2 000 caractères"
+
+[canvas.node_limit]
+en = "canvas exceeds 2000 nodes"
+fr = "Le canvas contient plus de 2 000 nœuds"
+
+[canvas.depth_limit]
+en = "canvas exceeds depth 32"
+fr = "La profondeur du canvas dépasse 32"
+
+[canvas.empty_path]
+en = "empty canvas path"
+fr = "Chemin du canvas vide"
+
+[canvas.change_table]
+en = "canvas change must be a table"
+fr = "La modification du canvas doit être une table"
+
+[canvas.missing_owner]
+en = "canvas owner is required"
+fr = "Le propriétaire du canvas est obligatoire"
+
+[canvas.set_table]
+en = "canvas set must be a table of paths"
+fr = "Le champ set du canvas doit être une table de chemins"
+
+[canvas.missing_kind]
+en = "canvas node needs string k"
+fr = "Un nœud du canvas doit avoir un champ k de type chaîne"
+
+[canvas.parent_node]
+en = "canvas parent is not a node"
+fr = "Le parent dans le canvas n’est pas un nœud"
+
+[canvas.children_list]
+en = "canvas children must be a list"
+fr = "Les enfants d’un nœud du canvas doivent former une liste"
+
+[widget.id]
+en = "aiden.chrome.widget: bad id `{id}` (a lowercase letter, then up to 31 lowercase letters, digits and `-`)"
+fr = "aiden.chrome.widget : identifiant `{id}` invalide (une lettre minuscule, suivie d’au plus 31 caractères parmi les lettres minuscules, les chiffres et le tiret `-`)"
+
+[widget.spec]
+en = "aiden.chrome.widget `{id}`: {reason}"
+fr = "aiden.chrome.widget `{id}` : {reason}"
+
+[widget.icon]
+en = "unknown icon `{name}`"
+fr = "Icône `{name}` inconnue"
+
+[widget.style]
+en = "unknown style `{style}` (text, bar, ring or graph)"
+fr = "Style `{style}` inconnu (text, bar, ring ou graph)"
+
+[widget.view_field]
+en = "a widget view's `{key}` is {kind}"
+fr = "Le champ `{key}` d’une vue de widget doit être de type suivant : {kind}"
+
+[widget.string]
+en = "a string"
+fr = "une chaîne de caractères"
+
+[widget.number]
+en = "a number"
+fr = "un nombre"
+
+[widget.numbers]
+en = "a list of numbers"
+fr = "une liste de nombres"
+
+[widget.rows]
+en = "a list of rows"
+fr = "une liste de lignes"
+
+[widget.no_name]
+en = "no name"
+fr = "Nom manquant"
+
+[widget.no_render]
+en = "no render function"
+fr = "Fonction render manquante"
+
+[widget.no_styles]
+en = "no styles"
+fr = "Aucun style"
+
+[widget.render_table]
+en = "a widget's render returns a view table or nil"
+fr = "La fonction render d’un widget doit renvoyer une table de vue ou nil"
+
+[widget.view_text]
+en = "a widget view's `text` is a string"
+fr = "Le champ `text` d’une vue de widget doit être une chaîne de caractères"
+
+[base64.decode]
+en = "aiden.base64.decode: {reason}"
+fr = "aiden.base64.decode : {reason}"
+
+[json.at_path]
+en = "{path}: {error}"
+fr = "{path} : {error}"
+
+[json.cyclic]
+en = "{path}: cyclic table"
+fr = "{path} : table cyclique"
+
+[json.value_kind]
+en = "cannot encode a {kind} as JSON"
+fr = "Impossible d’encoder une valeur de type {kind} en JSON"
+
+[json.key_kind]
+en = "cannot encode a {kind} key as JSON"
+fr = "Impossible d’encoder une clé de type {kind} en JSON"
+
+[json.number]
+en = "cannot encode {number} as JSON"
+fr = "Impossible d’encoder {number} en JSON"
+
+[json.nested_at_path]
+en = "{path}: cannot encode tables nested this deep as JSON"
+fr = "{path} : impossible d’encoder en JSON des tables imbriquées aussi profondément"
+
+[json.nested]
+en = "cannot encode tables nested this deep (or cyclic) as JSON"
+fr = "impossible d’encoder en JSON des tables aussi profondément imbriquées (ou cycliques)"
+
+[json.decode]
+en = "aiden.json.decode: {error}"
+fr = "aiden.json.decode: {error}"
+
+[parse.error]
+en = "aiden.parse.{function}: {message}"
+fr = "aiden.parse.{function}: {message}"
+
+[parse.string]
+en = "{arg}: expected a string, got {kind}"
+fr = "{arg} : chaîne attendue, {kind} reçu"
+
+[parse.lines]
+en = "lines: expected a list of strings, got {kind}"
+fr = "lines : liste de chaînes attendue, {kind} reçu"
+
+[ui.error]
+en = "aiden.ui.{function}: {message}"
+fr = "aiden.ui.{function}: {message}"
+
+[ui.expected]
+en = "{arg}: expected {want}, got {kind}"
+fr = "{arg} : valeur attendue : {want} ; valeur reçue : {kind}"
+
+[ui.cwd]
+en = "opts.cwd: expected a folder path, got {cwd}"
+fr = "opts.cwd : chemin de dossier attendu, {cwd} reçu"
+
+[ui.whole]
+en = "{arg}: expected an integer in {min}..={max}, got {n}"
+fr = "{arg} : entier dans {min}..={max} attendu, {n} reçu"
+
+[ui.span]
+en = "{arg}: expected a span (a table with a string `t`)"
+fr = "{arg} : span attendu (une table avec un champ `t` de type chaîne)"
+
+[ui.node_list]
+en = "{arg}: expected a list of nodes, got one node (wrap it in {{}})"
+fr = "{arg} : liste de nœuds attendue, un seul nœud reçu (entourez-le de {{}})"
+
+[ui.node]
+en = "{arg}: expected a node (a table with a string `k`)"
+fr = "{arg} : nœud attendu (une table avec un champ `k` de type chaîne)"
+
+[ui.one_of]
+en = "{arg}: expected one of {names}, got {value}"
+fr = "{arg} : une valeur parmi {names} attendue, {value} reçu"
+
+[ui.align]
+en = "{arg}: unknown align {value} (start|center|end)"
+fr = "{arg} : alignement {value} inconnu (start|center|end)"
+
+[ui.truncate]
+en = "{arg}: unknown truncate {value} (end|start|middle)"
+fr = "{arg} : mode de troncature {value} inconnu (end|start|middle)"
+
+[ui.severity]
+en = "{arg}: unknown severity {value} (error|warning|note|help)"
+fr = "{arg} : niveau de gravité {value} inconnu (error|warning|note|help)"
+
+[ui.boolean]
+en = "a boolean"
+fr = "un booléen"
+
+[ui.table]
+en = "a table"
+fr = "une table"
+
+[ui.list]
+en = "a list"
+fr = "une liste"
+
+[ui.string]
+en = "a string"
+fr = "une chaîne de caractères"
+
+[ui.number]
+en = "a number"
+fr = "un nombre"
+
+[ui.props]
+en = "a table of props"
+fr = "une table de propriétés"
+
+[ui.span_or_string]
+en = "a span or a string"
+fr = "un span ou une chaîne"
+
+[ui.boolean_or_reason]
+en = "a boolean or a reason string"
+fr = "un booléen ou une chaîne indiquant le motif"
+
+[ui.pair]
+en = "{arg}: expected a {{a, b}} pair, got {kind}"
+fr = "{arg} : paire {{a, b}} attendue, {kind} reçu"
+
+[ui.triple]
+en = "{arg}: expected a {{message, line, code}} triple, got {kind}"
+fr = "{arg} : triplet {{message, line, code}} attendu, {kind} reçu"

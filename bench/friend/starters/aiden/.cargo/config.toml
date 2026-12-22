@@ -1,0 +1,4 @@
+# The AidenKit checkout's manifest uses these unstable Cargo features; reading it needs them on.
+[unstable]
+profile-rustflags = true
+profile-hint-mostly-unused = true

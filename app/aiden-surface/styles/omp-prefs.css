@@ -1,0 +1,424 @@
+/* prefs (kinds/prefs.rs): the kit Preferences page (kit prefs.css) as a full pane page.
+   Overrides only: the host box, the program-driven search and text fields, the editor card, the preview slot. */
+
+/* the page fills the pane cover (the chat styles' cover rules drop their measure): prefs.rs sets the cover's height; the
+   margin undoes main's top padding. The cover is inset by the grid's padding and clips, so nothing reaches past it */
+@scope (.sf-region, .sf-prefs) {
+	.sf-prefs {
+		flex: none;
+		display: flex;
+		min-height: 0;
+		position: relative;
+		overflow: hidden;
+		background: var(--bg-3);
+		color: var(--t1);
+		font-family: var(--sans);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.tv-cover .sf-main > .sf-prefs {
+		margin-top: -6px;
+	}
+	.sf-prefs > .pf {
+		flex: 1;
+	}
+	/* in the layer: a sheet docked at the pane's right edge, as wide as the host reserves (--tv-aside, Grid::set_aside: Aiden's
+	   prefs_width setting), unzoomed (--sf-zoom) so it ends where the grid and dock do; 440px is Aiden's default
+	   (DEFAULT_PREFS_WIDTH) for a host that reserves none */
+	.sf-layer .sf-prefs {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: calc(var(--tv-aside, 440px) / var(--sf-zoom, 1));
+		pointer-events: auto;
+	}
+	/* in the layer as a window (Env::settings_window): the element is the dim backdrop over the whole pane (a click on it
+	   closes), the page a card centered on it, sized and made as Aiden's own Settings (aiden prefs.css: 980 by 720, 24px clear
+	   of the edges, the modal glass). Not --bg-3: a glass window makes that see-through, and the pane would read through
+	   the card unblurred */
+	.sf-layer .sf-prefs.sf-window {
+		inset: 0;
+		width: auto;
+		display: block;
+		overflow: visible;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+		animation: sfPfDim 0.18s var(--ease);
+		> .pf {
+			--sf-pf-w: min(980px, calc(100% - 48px));
+			--sf-pf-h: min(max(720px, 80%), calc(100% - 48px));
+			position: absolute;
+			left: calc(50% - var(--sf-pf-w) / 2);
+			top: calc(50% - var(--sf-pf-h) / 2);
+			width: var(--sf-pf-w);
+			height: var(--sf-pf-h);
+			border-radius: 16px;
+			overflow: hidden;
+			background: var(--modal-fill);
+			backdrop-filter: var(--modal-filter);
+			/* the host's modal shadow, as the pickers' sheet */
+			box-shadow: var(--modal-shadow);
+			animation: sfPfIn 0.22s var(--out);
+		}
+	}
+	/* a window with room lists its pages as a labeled column (kit .pf.sheet.wide); this page's rows carry a bare .lbl, not
+	   the kit's .pf-txt, which the sheet otherwise hides */
+	.sf-prefs.sf-window .pf.sheet.wide .pf-nav .nav-row > .lbl {
+		display: block;
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+@keyframes sfPfDim {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes sfPfIn {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+		backdrop-filter: glass(regular 0%);
+	}
+}
+
+/* nav: the changed count per page, and a changed row's dot, quiet: accent marks focus only */
+@scope (.sf-region, .sf-prefs) {
+	.sf-prefs .nav-row .meta.pf-changed {
+		color: var(--t3);
+	}
+	.sf-prefs .pf-dot {
+		background: var(--t3);
+	}
+
+	/* search shows the program's query (keys go to the program) */
+	.sf-prefs .pf-search .q {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 13px;
+		color: var(--t1);
+	}
+	.sf-prefs .pf-search .q.ph {
+		color: var(--t4);
+	}
+	/* while the program's search field has the keys: its text as typed, the caret inside */
+	.sf-prefs .pf-search .q .pre,
+	.sf-prefs .pf-search .q .post {
+		white-space: pre;
+	}
+	.sf-prefs .pf-search .q .pf-caret {
+		display: inline-block;
+		vertical-align: middle;
+	}
+	/* the program's search field (`search` slot): its input fills the pill bare, in the pill's face,
+	   in place of the drawn query; its caret shows only while it has the keys */
+	.sf-prefs .pf-field {
+		display: none;
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		align-items: center;
+		font-size: 13px;
+		color: var(--t1);
+	}
+	.sf-prefs .pf-search.has-field {
+		> .q {
+			display: none;
+		}
+		> .pf-field {
+			display: flex;
+		}
+	}
+	/* `.sf` so this outranks input.css's `.sf-input[data-variant='field'].focused` */
+	.sf-prefs .pf-field > .sf-input.sf {
+		--sf-lh: 18px;
+		flex: 1;
+		height: 100%;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		font: inherit;
+		line-height: var(--sf-lh);
+		&:not(.focused) .sf-caret {
+			visibility: hidden;
+		}
+	}
+	/* the field with the keys (focus in it, or the program's caret): a hairline of accent, no glow,
+	   as Aiden's settings search and the find bar's field */
+	.sf-prefs .pf-search {
+		transition: box-shadow 0.15s var(--ease);
+		&:focus-within,
+		&:has(.pf-caret),
+		&:has(.sf-input.focused) {
+			box-shadow: inset 0 0 0 1px var(--accent-ring);
+			transition: box-shadow 0s;
+		}
+	}
+
+	/* text rows: the field look, the program's draft and a drawn caret while it edits */
+	.sf-prefs .pf-in {
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		white-space: pre;
+		cursor: text;
+	}
+	.sf-prefs .pf-in .v,
+	.sf-prefs .pf-in .ph {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-prefs .pf-in .ph {
+		color: var(--t4);
+	}
+	.sf-prefs .pf-in .secret {
+		letter-spacing: 0.12em;
+		color: var(--t2);
+	}
+	/* the app's quiet field focus (Aiden's settings sheet): a hairline of accent, no glow */
+	.sf-prefs .pf-in.editing {
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	.sf-prefs .pf-caret {
+		flex: none;
+		width: 1.5px;
+		height: 16px;
+		margin: 0 -0.75px;
+		background: var(--accent);
+		animation: pfCaret 1.1s steps(1) infinite;
+	}
+}
+@keyframes pfCaret {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* status-line preview: the real status strip on a well */
+@scope (.sf-region, .sf-prefs) {
+	.sf-prefs .pf-preview {
+		overflow: hidden;
+		margin-top: 10px;
+		padding: 10px 14px;
+		border-radius: 10px;
+		background: var(--bg-1);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.sf-prefs .pf-preview:empty {
+		display: none;
+	}
+	.sf-prefs .pf-extra {
+		margin-top: 28px;
+	}
+
+	/* a sub-editor without a native control: a glass sheet over the page, on the same anatomy as the
+	   overlay sheets (omp-panels.css) and the ⌘K palette — the editor's own head over a hairline, a
+	   Geist body, the action row (or key legend) that ends it as a full-bleed footer under a hairline.
+	   It hangs from the top like the picker sheets do, not centered in the pane. A chat style retunes
+	   the corner (--ov-r), footer blur (--ov-frost) and the insets (--ov-x
+	   sides, --ov-y top, --ov-end bottom); the content keeps the rules. */
+	.sf-prefs .pf-editor {
+		display: none;
+		position: absolute;
+		inset: 0;
+		z-index: 8;
+		justify-items: center;
+		align-items: start;
+		padding: 48px 24px;
+		background: var(--modal-dim);
+		backdrop-filter: var(--modal-dim-filter);
+	}
+	.sf-prefs .pf-editor.on {
+		display: grid;
+	}
+	.sf-prefs .pf-editor > .sf-col {
+		--ov-r: 16px;
+		--ov-x: 18px;
+		--ov-y: 16px;
+		--ov-end: 16px;
+		--ov-frost: blur(24px);
+		gap: 12px;
+		width: min(620px, 100%);
+		max-height: 100%;
+		overflow: auto;
+		scrollbar-width: thin;
+		padding: var(--ov-y) var(--ov-x) var(--ov-end);
+		border-radius: var(--ov-r);
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		background: var(--modal-fill);
+		backdrop-filter: var(--modal-filter);
+		box-shadow: var(--pop-shadow);
+		animation: popIn 0.22s var(--out);
+		/* a card inside (plugin value editors, titled fields) is the sheet itself: no second frame;
+		   its head is the sheet's head, full-bleed over a hairline */
+		> .sf-card {
+			margin: calc(0px - var(--ov-y)) calc(0px - var(--ov-x)) calc(0px - var(--ov-end));
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			> .sf-card-head {
+				min-height: 52px;
+				padding: 0 var(--ov-x);
+				box-shadow: inset 0 -1px 0 var(--l1);
+				.sf-head {
+					font: 550 14px/1.3 var(--sans);
+					letter-spacing: -0.012em;
+					color: var(--t1);
+				}
+			}
+			> .sf-card-body {
+				gap: 12px;
+				padding: var(--ov-y) var(--ov-x) var(--ov-end);
+			}
+		}
+		/* a one-line field is a form field here, not a prompt: no `>` lead, the control height */
+		.sf-input {
+			height: 32px;
+			padding: 0 10px;
+			border-radius: 8px;
+			.sf-ed-prompt {
+				display: none;
+			}
+		}
+		/* lists: the palette's rows, the selection a neutral fill with the brand-gradient edge */
+		.sf-list:not(.virtual) {
+			--sf-row: 32px;
+		}
+		.sf-list .sf-item {
+			gap: 10px;
+			padding: 0 10px;
+			border-radius: 8px;
+		}
+		.sf-list .sf-item.sel {
+			background-color: var(--fill-2);
+		}
+		.sf-list .sf-item.sel::after {
+			display: block;
+			top: 9px;
+			bottom: 9px;
+		}
+		.sf-t-code {
+			font: 13px var(--tv-font, var(--mono));
+		}
+		/* the row that ends the editor — its actions, or its key legend — is the sheet's footer */
+		> .sf-col > .sf-row:is([data-role='omp.actions'], [data-role='omp.overlay.hints']):last-child,
+		> .sf-card
+			> .sf-card-body
+			> .sf-row:is([data-role='omp.actions'], [data-role='omp.overlay.hints']):last-child {
+			position: sticky;
+			bottom: 0;
+			margin: 4px calc(0px - var(--ov-x)) calc(0px - var(--ov-end));
+			padding: 10px var(--ov-x);
+			border-radius: 0 0 var(--ov-r) var(--ov-r);
+			/* a scroll edge over the sheet's own glass, never a second glass */
+			background: transparent;
+			backdrop-filter: var(--ov-frost);
+			box-shadow: inset 0 1px 0 var(--l1);
+		}
+		> .sf-col > .sf-row[data-role='omp.actions']:last-child,
+		> .sf-card > .sf-card-body > .sf-row[data-role='omp.actions']:last-child {
+			padding: 9px 12px;
+		}
+	}
+
+	/* a picker sheet is its own frame */
+	.sf-prefs .pf-editor > .sf-picker {
+		width: min(720px, 100%);
+		max-height: 100%;
+	}
+
+	/* the menu opens under its button inside the page, not at a viewport point */
+	.sf-prefs .pf-menu {
+		position: absolute;
+		z-index: 9;
+		min-width: min(240px, var(--pf-room, 240px));
+	}
+	.sf-prefs .pf-menu.still {
+		animation: none;
+	}
+	/* its row stacks over the rows after it: a row that is a stacking context of its own (the reader's focus plate
+	   isolates it) keeps the menu's z-index inside it, and the later rows would paint over the menu and take its clicks */
+	.sf-prefs .pf-row.editing {
+		z-index: 1;
+	}
+
+	/* ---------- the docked sheet's page strip, as Aiden's own settings sheet has it (aiden prefs.css):
+	   one row at every width. The icons give up width evenly down to their glyphs, and under that
+	   the row scrolls sideways, its ends fading in the sheet's margin (a settings window with room lists
+	   its pages as a column instead: kit .pf.sheet.wide) */
+	.sf-prefs .pf.sheet:not(.wide) {
+		.pf-groups {
+			flex-wrap: nowrap;
+			height: 36px;
+			min-height: 0;
+			margin: 0 -12px;
+			padding: 0 12px;
+			overflow-x: auto;
+			overflow-y: hidden;
+			scrollbar-width: none;
+			scroll-padding: 0 12px;
+			mask-image: linear-gradient(
+				90deg,
+				transparent,
+				#000 12px,
+				#000 calc(100% - 12px),
+				transparent
+			);
+		}
+		/* the groups give their icons to the row itself (so all of them shrink as one line); a group's
+		   hairline hangs before its first icon */
+		.pf-group,
+		.pf-items {
+			display: contents;
+		}
+		.pf-group:not(:first-child) {
+			&::before {
+				display: none;
+			}
+			.nav-row:first-child {
+				margin-left: 17px;
+				&::before {
+					content: '';
+					position: absolute;
+					left: -9px;
+					top: 7px;
+					bottom: 7px;
+					width: 1px;
+					background: var(--l2);
+				}
+			}
+		}
+		/* a tab answers on the press: the tint lands with the pointer and eases out behind it, the dip
+		   lets go slowly */
+		.pf-nav .nav-row {
+			flex: 0 1 32px;
+			width: auto;
+			min-width: 16px;
+			margin-left: 2px;
+			&:first-child {
+				margin-left: 0;
+			}
+			&:active {
+				transition: transform 0.1s var(--out);
+			}
+			/* the underline keeps its 16px whatever the icon's share of the row */
+			&.on::after {
+				left: 50%;
+				right: auto;
+				width: 16px;
+				margin-left: -8px;
+			}
+		}
+	}
+}

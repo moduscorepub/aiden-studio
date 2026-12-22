@@ -1,0 +1,41 @@
+[package]
+name = "aiden-disasm"
+description = "UI-free binary analysis and reverse-engineering engine: multi-backend worker supervision (IDA Pro, Ghidra, Binary Ninja), shared content-addressed database store, Tier-0 static executable metadata/hex/strings fallback, and Sugiyama CFG layout."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-filetype.workspace = true
+aiden-hash.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flate2.workspace = true
+flume.workspace = true
+sha2.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+tar.workspace = true
+ureq.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,109 @@
+/* The Memory widget in the bar (view/widgets/skins/memory.rs), over
+   widgets.css: `.wg[data-widget='memory']`, classes `.wg-memory-*`.
+
+   Breakdown (`parts`): `.wg-memory-bar` of four `.wg-memory-seg[data-part]`
+   over the track (free memory). Chip (`chip`): `.wg-memory-chip`, ten
+   `.wg-memory-col`s of two `.wg-memory-cell[data-part]`. Pressure
+   (`pressure`): `.wg-memory-dot[data-p]` and `.wg-memory-of` (used, a
+   reading in the room of `999M`, then `/installed`). The used share
+   (`.wg-memory-v`, a reading; the generic faces' `.wg-v`) keeps the room
+   of `100%`.
+
+   The parts are one ink at falling strengths — app strongest, cached files
+   faintest — the gauge's own (`--wg-fill`), so warn and alarm tint them
+   all. */
+
+.wg[data-widget='memory'] {
+	> .wg-v {
+		text-align: right;
+		&::before {
+			content: '100%';
+		}
+	}
+
+	[data-part='app'] {
+		background: var(--wg-fill);
+	}
+	[data-part='wired'] {
+		background: rgb(from var(--wg-fill) r g b / 62%);
+	}
+	[data-part='compressed'] {
+		background: rgb(from var(--wg-fill) r g b / 40%);
+	}
+	[data-part='cached'] {
+		background: rgb(from var(--wg-fill) r g b / 18%);
+	}
+	[data-part='free'] {
+		background: var(--fill-3);
+	}
+
+	.wg-memory-bar {
+		position: relative;
+		flex: none;
+		--seg-gap: 1px;
+		width: 44px;
+		height: 6px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--fill-3);
+	}
+	.wg-memory-seg {
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 calc((1 - var(--b, 0)) * 100% + min(var(--seg-gap), (1 - var(--b, 0)) * 1000 * var(--seg-gap))) 0 calc(var(--a, 0) * 100%));
+		transition: clip-path var(--spring, spring(500ms, 0));
+		&.nil {
+			display: none;
+		}
+	}
+
+	.wg-memory-chip {
+		display: flex;
+		flex: none;
+		gap: 1px;
+	}
+	.wg-memory-col {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+	}
+	.wg-memory-cell {
+		width: 4px;
+		height: 4px;
+		border-radius: 1px;
+		transition: background-color 0.3s var(--ease);
+	}
+
+	&[data-style='pressure'] {
+		gap: 7px;
+	}
+	.wg-memory-dot {
+		flex: none;
+		width: 7px;
+		height: 7px;
+		border-radius: 999px;
+		--wg-memory-p: var(--ok);
+		background: var(--wg-memory-p);
+		box-shadow: 0 0 0 2.5px rgb(from var(--wg-memory-p) r g b / 20%);
+		transition:
+			background-color 0.3s var(--ease),
+			box-shadow 0.3s var(--ease);
+		&[data-p='elevated'] {
+			--wg-memory-p: var(--warn);
+		}
+		&[data-p='critical'] {
+			--wg-memory-p: var(--bad);
+		}
+	}
+	.wg-memory-of {
+		display: inline-flex;
+		align-items: baseline;
+		white-space: nowrap;
+	}
+	.wg-memory-total {
+		color: var(--t4);
+	}
+	&[data-level] .wg-memory-used {
+		color: var(--wg-fill);
+	}
+}

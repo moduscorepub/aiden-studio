@@ -1,0 +1,94 @@
+[package]
+name = "aiden-window"
+description = "The generic Aiden app runtime: runs aiden-ui documents in aiden-platform windows with frame pacing, menus, accessibility and extensions, behind one command line for every app (aiden-harness adds headless sessions, scenarios and live control)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+# Host services an app opts into; each turns on the same `aiden-platform`
+# feature and the window items built on it.
+[features]
+# Opt in to the system's Reduce Transparency preference.
+reduce-transparency = ["aiden-ui/reduce-transparency", "aiden-platform/reduce-transparency", "aiden-effects/reduce-transparency"]
+# `register` / `unregister` of the app's URL schemes and file types.
+associations = ["aiden-platform/associations"]
+# Share rows in menus (`MenuItem::Share`) and their `ShareFinished` outcome.
+share = ["aiden-platform/share"]
+# The Dock menu and tray icon (`Menus::set_dock`, `Menus::set_tray`).
+tray = ["aiden-platform/tray"]
+# The app's web view policy (`App::WEB_VIEWS`, `#[app(web_views = …)]`).
+webview = ["aiden-platform/webview"]
+# A document's system integration (`system`): dialogs, shell calls,
+# notifications, Dock and window state, global shortcuts and input,
+# permissions, shares, associations and sounds.
+system = [
+	"associations",
+	"share",
+	"aiden-platform/global-input",
+	"aiden-platform/notifications",
+	"aiden-platform/sound",
+]
+
+[dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, optional = true }
+serde_json.workspace = true
+aiden-i18n.workspace = true
+aiden-macros.workspace = true
+aiden-math.workspace = true
+# Custom cursors' documents (`cursors`).
+aiden-media.workspace = true
+aiden-os.workspace = true
+aiden-platform = { workspace = true, features = ["locale"] }
+aiden-thread.workspace = true
+aiden-trace.workspace = true
+aiden-ui.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+# The web build's entry (`web::mount`, which `#[app]` exports to the page).
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys.workspace = true
+
+[dev-dependencies]
+# The `effects` example only (never the src unit tests): its kit theme, the
+# chrome, devtools and spelling it registers, and the harness its world and
+# shots run on (and the integration tests' headless sessions).
+aiden-devtools.workspace = true
+aiden-effects.workspace = true
+aiden-harness.workspace = true
+# `examples/app-icon.rs` and `examples/mask.rs`: render an SVG into the
+# bundle icon set and into a template image.
+png.workspace = true
+aiden-color.workspace = true
+aiden-image.workspace = true
+aiden-kit.workspace = true
+aiden-spelling.workspace = true
+aiden-theme-rbc.workspace = true
+# `HungGpus`' unit tests.
+tempfile.workspace = true
+
+# Linux's crash marker is shared with the next process without signal handlers.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+# The GPU opening tests end a worker thread in place.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+libc.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[lints]
+workspace = true

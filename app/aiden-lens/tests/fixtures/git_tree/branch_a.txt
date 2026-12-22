@@ -1,0 +1,8 @@
+  hotfix[m
+* [32mmain[m
+  feature[m
+  [31mremotes/local/HEAD[m -> local/main
+  [31mremotes/local/feature[m
+  [31mremotes/local/main[m
+  [31mremotes/origin/feature[m
+  [31mremotes/origin/main[m

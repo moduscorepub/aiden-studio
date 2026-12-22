@@ -1,0 +1,7 @@
+<sf-col gap="xs">
+<sf-agent name="runner-3" agent="linux" task="Build and test main" status="running" model="anthropic/opus" thinking="thinkingHigh" :stats='{"tools":14,"done":0.4,"context":0.78,"cost":0.42,"age":72000}' :tool='{"name":"bash","intent":"Running the test suite","age":8000}'></sf-agent>
+<sf-agent name="runner-4" agent="linux" task="Lint the workspace" status="done" :stats='{"tools":6,"tokens":19400,"cost":0.08,"took":41000}'></sf-agent>
+<sf-agent name="runner-5" agent="macos" task="Sign the app bundle" status="failed" :badges='[{"text":"flaky","tone":"warning"}]' :stats='{"tools":3,"took":12000}'></sf-agent>
+<sf-agent name="crawler-1" task="Fetch the changelog" status="running" :depth="1" :stats='{"requests":2,"age":5000}' :retry='{"attempt":2,"max":5,"delay":30000,"age":12000,"error":"429 Too Many Requests"}'></sf-agent>
+<sf-agent name="runner-6" task="Waiting for a slot" status="idle"></sf-agent>
+</sf-col>

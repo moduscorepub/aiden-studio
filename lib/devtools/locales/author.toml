@@ -1,0 +1,451 @@
+[sources.app]
+en = "App"
+fr = "Application"
+
+[sources.applied_no_file]
+en = "Applied to the page · no source file on disk"
+fr = "Appliqué à la page · aucun fichier source sur le disque"
+
+[sources.applied_searching]
+en = "Applied · still looking for the source file"
+fr = "Appliqué · recherche du fichier source toujours en cours"
+
+[sources.apply_read_only]
+en = "the user-agent stylesheet is read-only"
+fr = "La feuille de style de l’agent utilisateur est en lecture seule"
+
+[sources.default_snippet]
+en = "Snippet #{n}"
+fr = "Extrait #{n}"
+
+[sources.delete_snippet]
+en = "Delete snippet"
+fr = "Supprimer l’extrait"
+
+[sources.devtools]
+en = "DevTools"
+fr = "DevTools"
+
+[sources.empty_body]
+en = "Pick a stylesheet or a snippet in the navigator. Edits apply to the page as you type; ⌘S saves them to the source file."
+fr = "Sélectionnez une feuille de style ou un extrait dans le navigateur de sources. Les modifications s’appliquent à la page au fur et à mesure de la saisie ; ⌘S les enregistre dans le fichier source."
+
+[sources.empty_title]
+en = "No file open"
+fr = "Aucun fichier ouvert"
+
+[sources.filter]
+en = "Filter sources"
+fr = "Filtrer les sources"
+
+[sources.kept]
+en = "Kept for this session"
+fr = "Conservé pour cette session"
+
+[sources.kit]
+en = "Kit"
+fr = "Kit"
+
+[sources.new_snippet]
+en = "New snippet"
+fr = "Nouvel extrait"
+
+[sources.no_file_details]
+en = "{name} · no source file on disk"
+fr = "{name} · aucun fichier source sur le disque"
+
+[sources.open_files]
+en = "Open files"
+fr = "Fichiers ouverts"
+
+[sources.page]
+en = "Page"
+fr = "Page"
+
+[sources.read_only]
+en = "Read-only"
+fr = "Lecture seule"
+
+[sources.read_only_label]
+en = "{label} (read-only)"
+fr = "{label} (lecture seule)"
+
+[sources.rename_snippet]
+en = "Rename snippet"
+fr = "Renommer l’extrait"
+
+[sources.resize_navigator]
+en = "Resize navigator"
+fr = "Redimensionner le navigateur de sources"
+
+[sources.run_snippet]
+en = "Run snippet"
+fr = "Exécuter l’extrait"
+
+[sources.run_snippet_shortcut]
+en = "Run snippet  ⌘⏎"
+fr = "Exécuter l’extrait  ⌘⏎"
+
+[sources.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sources.save_failed]
+en = "Could not save: {error}"
+fr = "Échec de l’enregistrement : {error}"
+
+[sources.save_shortcut]
+en = "Save  ⌘S"
+fr = "Enregistrer  ⌘S"
+
+[sources.saved]
+en = "Saved"
+fr = "Enregistré"
+
+[sources.searching_details]
+en = "{name} · looking for the source file…"
+fr = "{name} · recherche du fichier source…"
+
+[sources.snippet_details]
+en = "Snippet · Luau, kept in memory for this session"
+fr = "Extrait · Luau, conservé en mémoire pour cette session"
+
+[sources.snippet_name]
+en = "Snippet name"
+fr = "Nom de l’extrait"
+
+[sources.snippets]
+en = "Snippets"
+fr = "Extraits"
+
+[sources.starter_snippet]
+en = "-- Luau, run against the inspected document (⌘⏎)\n"
+fr = "-- Luau, à exécuter sur le document inspecté (⌘⏎)\n"
+
+[sources.tree_label]
+en = "Sources"
+fr = "Sources"
+
+[sources.unsaved_label]
+en = "{label}, unsaved changes"
+fr = "{label}, modifications non enregistrées"
+
+[sources.user_agent]
+en = "user agent"
+fr = "Agent utilisateur"
+
+[sources.user_agent_details]
+en = "{name} · user-agent stylesheet, read-only"
+fr = "{name} · feuille de style de l’agent utilisateur, en lecture seule"
+
+[sources.user_agent_read_only]
+en = "The user-agent stylesheet is read-only"
+fr = "La feuille de style de l’agent utilisateur est en lecture seule"
+
+[changes.copy_all]
+en = "Copy all changes"
+fr = "Copier toutes les modifications"
+
+[changes.copy_all_title]
+en = "Copy all changes as a unified diff"
+fr = "Copier toutes les modifications au format diff unifié"
+
+[changes.empty_body]
+en = "Stylesheet edits made in Styles or Sources show here as diffs you can copy or revert."
+fr = "Les modifications apportées aux feuilles de style dans Styles ou Sources s’affichent ici sous forme de diffs que vous pouvez copier ou annuler."
+
+[changes.empty_title]
+en = "No changes"
+fr = "Aucune modification"
+
+[changes.list_label]
+en = "Changed stylesheets"
+fr = "Feuilles de style modifiées"
+
+[changes.open_in_sources]
+en = "Open in Sources"
+fr = "Ouvrir dans Sources"
+
+[changes.patch_file]
+en = "Patch"
+fr = "Patch"
+
+[changes.revert]
+en = "Revert"
+fr = "Annuler les modifications"
+
+[changes.revert_title]
+en = "Revert changes to this stylesheet"
+fr = "Annuler les modifications de cette feuille de style"
+
+[changes.save_patch]
+en = "Save patch…"
+fr = "Enregistrer le patch…"
+
+[changes.summary]
+en = "{count, plural, one {# stylesheet changed} other {# stylesheets changed}} · +{added} −{removed}"
+fr = "{count, plural, one {# feuille de style modifiée} other {# feuilles de style modifiées}} · +{added} −{removed}"
+
+[console.all_levels]
+en = "All levels"
+fr = "Tous les niveaux"
+
+[console.clear]
+en = "Clear console"
+fr = "Vider la console"
+
+[console.clear_shortcut]
+en = "Clear console  ⌘K"
+fr = "Vider la console  ⌘K"
+
+[console.completions]
+en = "Completions"
+fr = "Suggestions de saisie"
+
+[console.custom_levels]
+en = "Custom levels"
+fr = "Niveaux personnalisés"
+
+[console.default_levels]
+en = "Default levels"
+fr = "Niveaux par défaut"
+
+[console.document_busy]
+en = "the document is busy"
+fr = "Le document est occupé"
+
+[console.element_removed]
+en = "the element was removed from the document"
+fr = "L’élément a été retiré du document"
+
+[console.error_count]
+en = "{count, plural, one {# error} other {# errors}}"
+fr = "{count, plural, one {# erreur} other {# erreurs}}"
+
+[console.error_count_title]
+en = "{count, plural, one {# error} other {# errors}} · show in the Console"
+fr = "{count, plural, one {# erreur} other {# erreurs}} · afficher dans la console"
+
+[console.errors]
+en = "Errors"
+fr = "Erreurs"
+
+[console.errors_only]
+en = "Errors only"
+fr = "Erreurs uniquement"
+
+[console.errors_title]
+en = "Errors · show in the Console"
+fr = "Erreurs · afficher dans la console"
+
+[console.expand_title]
+en = "Expand · double-click to reveal in Elements"
+fr = "Développer · double-cliquez pour afficher dans Éléments"
+
+[console.expired_children]
+en = "no children (expired)"
+fr = "Aucun enfant (expiré)"
+
+[console.filter]
+en = "Filter messages"
+fr = "Filtrer les messages"
+
+[console.help]
+en = "Luau against the inspected document.\n  $0 … $4           the selected element, then earlier selections\n  $(sel) / $$(sel)  the first / every element matching a CSS selector\n  $_                the last result      $temp1 …  stored elements\n  document          :query(sel) :query_all(sel) .body .root .focused\n                    :sheets() → {sheet_fields}\n                    :sheet(name) → :source() / :replace(css)\n  element           .tag .id .classes .text (settable) .parent .children\n                    :attr(n) :set_attr(n, v) :remove_attr(n)\n                    :add_class(c) :remove_class(c) :toggle_class(c[, on]) :has_class(c)\n                    :style(prop) (computed) :set_style(prop, value|nil)\n                    :rect() :remove() :focus() :click() :scroll_into_view()\n                    :matches(sel) :closest(sel) :listeners()\n  inspect(x)        select x and reveal it in Elements\n  copy(x)           copy text, an element's markup or a table\n  print(…) clear() state() run(cmd) help()"
+fr = "Luau sur le document inspecté.\n  $0 … $4           l’élément sélectionné, puis les sélections précédentes\n  $(sel) / $$(sel)  le premier élément / tous les éléments correspondant à un sélecteur CSS\n  $_                le dernier résultat      $temp1 …  éléments mémorisés\n  document          :query(sel) :query_all(sel) .body .root .focused\n                    :sheets() → {sheet_fields}\n                    :sheet(name) → :source() / :replace(css)\n  element           .tag .id .classes .text (modifiable) .parent .children\n                    :attr(n) :set_attr(n, v) :remove_attr(n)\n                    :add_class(c) :remove_class(c) :toggle_class(c[, on]) :has_class(c)\n                    :style(prop) (calculé) :set_style(prop, value|nil)\n                    :rect() :remove() :focus() :click() :scroll_into_view()\n                    :matches(sel) :closest(sel) :listeners()\n  inspect(x)        sélectionner x et l’afficher dans Éléments\n  copy(x)           copier du texte, le balisage d’un élément ou une table\n  print(…) clear() state() run(cmd) help()"
+
+[console.hidden_count]
+en = "{count} hidden"
+fr = "{count} masqué(s)"
+
+[console.hide_all]
+en = "Hide all"
+fr = "Tout masquer"
+
+[console.info]
+en = "Info"
+fr = "Info"
+
+[console.invalid_attribute_type]
+en = "an attribute cannot be a {type_name}"
+fr = "Un attribut ne peut pas être de type {type_name}"
+
+[console.invalid_selector]
+en = "{selector} is not a valid selector: {error}"
+fr = "{selector} n’est pas un sélecteur valide : {error}"
+
+[console.log_levels]
+en = "Log levels"
+fr = "Niveaux de journalisation"
+
+[console.messages]
+en = "Console messages"
+fr = "Messages de la console"
+
+[console.more_properties]
+en = "{count} more"
+fr = "{count} de plus"
+
+[console.no_document]
+en = "the document is only reachable while a console command runs"
+fr = "Le document n’est accessible que pendant l’exécution d’une commande de la console"
+
+[console.no_pending_request]
+en = "no document request is pending"
+fr = "Aucune requête de document en attente"
+
+[console.older_messages]
+en = "{count, plural, one {# older message not shown} other {# older messages not shown}}"
+fr = "{count, plural, one {# message plus ancien non affiché} other {# messages plus anciens non affichés}}"
+
+[console.open_elsewhere]
+en = "The console is open in the main panel"
+fr = "La console est ouverte dans le panneau principal"
+
+[console.out_of_memory]
+en = "out of memory: the console's Luau has {limit} MiB"
+fr = "Mémoire insuffisante : Luau dispose de {limit} Mio dans la console"
+
+[console.panel_label]
+en = "Console"
+fr = "Console"
+
+[console.preserve_log]
+en = "Preserve log"
+fr = "Conserver le journal"
+
+[console.preserve_log_title]
+en = "Preserve log: clear() from code is refused"
+fr = "Conserver le journal : les appels à clear() depuis le code sont refusés"
+
+[console.prompt]
+en = "Console prompt"
+fr = "Invite de la console"
+
+[console.prompt_placeholder]
+en = "Luau — help() lists the API"
+fr = "Luau — help() liste les fonctions de l’API"
+
+[console.show_timestamps]
+en = "Show timestamps"
+fr = "Afficher les horodatages"
+
+[console.start_failed]
+en = "cannot start Luau: {reason}"
+fr = "Impossible de démarrer Luau : {reason}"
+
+[console.timeout]
+en = "timed out: the code ran longer than {seconds} s"
+fr = "Délai dépassé : l’exécution du code a duré plus de {seconds} s"
+
+[console.unavailable]
+en = "cannot start Luau: built without the `console-luau` feature"
+fr = "Impossible de démarrer Luau : l’application a été compilée sans la fonctionnalité `console-luau`"
+
+[console.unknown_property]
+en = "unknown property {property}"
+fr = "Propriété inconnue : {property}"
+
+[console.verbose]
+en = "Verbose"
+fr = "Détaillé"
+
+[console.warning_count]
+en = "{count, plural, one {# warning} other {# warnings}}"
+fr = "{count, plural, one {# avertissement} other {# avertissements}}"
+
+[console.warning_count_title]
+en = "{count, plural, one {# warning} other {# warnings}} · show in the Console"
+fr = "{count, plural, one {# avertissement} other {# avertissements}} · afficher dans la console"
+
+[console.warnings]
+en = "Warnings"
+fr = "Avertissements"
+
+[console.warnings_only]
+en = "Warnings only"
+fr = "Avertissements uniquement"
+
+[console.warnings_title]
+en = "Warnings · show in the Console"
+fr = "Avertissements · afficher dans la console"
+
+[application.app_state]
+en = "App state"
+fr = "État de l’application"
+
+[application.app_state_hint]
+en = "What the app reports as its state (the state control command)"
+fr = "État renvoyé par l’application via la commande de contrôle state"
+
+[application.auto_refresh]
+en = "Auto refresh"
+fr = "Actualisation automatique"
+
+[application.auto_refresh_title]
+en = "Auto refresh every second"
+fr = "Actualiser automatiquement toutes les secondes"
+
+[application.focused]
+en = "focused"
+fr = "ciblé"
+
+[application.geometry]
+en = "{width} × {height} at {x}, {y}"
+fr = "{width} × {height} en {x}, {y}"
+
+[application.hidden]
+en = "hidden"
+fr = "masqué"
+
+[application.menus]
+en = "Menus"
+fr = "Menus"
+
+[application.menus_hint]
+en = "The document's native menus"
+fr = "Menus natifs du document"
+
+[application.no_web_views]
+en = "This document shows no web pages."
+fr = "Ce document n’affiche aucune page web."
+
+[application.nothing_loaded]
+en = "(nothing loaded)"
+fr = "(aucun contenu chargé)"
+
+[application.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[application.refresh_shortcut]
+en = "Refresh  ⌘R"
+fr = "Actualiser  ⌘R"
+
+[application.reveal_in_elements]
+en = "Reveal in Elements"
+fr = "Afficher dans Éléments"
+
+[application.sections]
+en = "Application sections"
+fr = "Sections de l’application"
+
+[application.system]
+en = "System"
+fr = "Système"
+
+[application.system_hint]
+en = "Notifications, dialogs, badge, global shortcuts and keychain accounts"
+fr = "Notifications, boîtes de dialogue, badge, raccourcis globaux et comptes du trousseau"
+
+[application.untitled_page]
+en = "Untitled page"
+fr = "Page sans titre"
+
+[application.web_views]
+en = "Web views"
+fr = "Vues web"
+
+[application.web_views_hint]
+en = "Elements showing web pages"
+fr = "Éléments qui affichent des pages web"

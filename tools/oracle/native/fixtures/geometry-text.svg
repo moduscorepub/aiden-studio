@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="245" viewBox="0 0 236 245">
+  <style>text{font-family:Geist;fill:#202b4d}.decorated{fill:url(#letters)}.emoji{font-family:Twemoji}</style>
+  <defs>
+    <linearGradient id="letters" gradientUnits="userSpaceOnUse" x1="8" x2="137">
+      <stop stop-color="#9918e2"/><stop offset="1" stop-color="#27b794"/>
+    </linearGradient>
+    <path id="emoji-curve" d="M0 30C17 -12 54 -5 69 22"/>
+  </defs>
+  <g transform="translate(8 2) scale(1.2 .85)">
+    <path id="curve" data-measure="" d="M0 45C10 -6 92 -8 101 45H0Z" fill="#f1a441" stroke="#514171" stroke-width="3"/>
+    <ellipse id="ellipse" data-measure="" transform="rotate(-20 140 24)" cx="140" cy="24" rx="25" ry="13" fill="#36b9a2"/>
+  </g>
+  <path d="M6 80H153 M6 117H153 M6 163H153 M174 50V168 M213 50V168" fill="none" stroke="#ccc"/>
+  <text id="shifted" data-measure="" x="8" y="80" font-size="25">H<tspan baseline-shift="sub" font-size="16">2</tspan>O<tspan baseline-shift="super" font-size="16">+</tspan></text>
+  <text id="length" data-measure="" x="8" y="117" font-size="20" textLength="140" lengthAdjust="spacingAndGlyphs" font-variation-settings="'wght' 800">AXIS 170</text>
+  <text id="deltas" data-measure="" x="105" y="149" font-size="20" text-anchor="end">a<tspan dx="6" dy="8" rotate="-15 12">bc</tspan></text>
+  <text id="vertical" data-measure="" x="174" y="54" font-size="19" writing-mode="vertical-rl" text-orientation="upright">A0Hg</text>
+  <text id="sideways" data-measure="" x="213" y="54" font-size="19" writing-mode="vertical-rl">A0Hg</text>
+  <text id="decorated" class="decorated" data-measure="" x="8" y="206" font-size="27" text-decoration="underline line-through">Agjp Qy</text>
+  <g transform="translate(145 210) rotate(-12) scale(1.05 .8)">
+    <text id="emoji" class="emoji" data-measure="" font-size="24"><textPath href="#emoji-curve" startOffset="6">🌈😀</textPath></text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+/* Completion (`.cmpl`): the retained `Completion` component sheet. The skin
+   stays in completion.css for every caller of the classes; this host exports
+   the list and documentation pane as `::part()` points. */
+
+:host {
+	display: flex;
+	flex-direction: column;
+}
+
+:host::part(list) {
+	min-height: 0;
+}
+
+:host::part(doc) {
+	flex: none;
+}

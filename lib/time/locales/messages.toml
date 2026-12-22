@@ -1,0 +1,59 @@
+[ago.compact.now]
+en = "now"
+fr = "maintenant"
+
+[ago.compact.minute]
+en = "{count}m"
+fr = "{count} min"
+
+[ago.compact.hour]
+en = "{count}h"
+fr = "{count} h"
+
+[ago.compact.day]
+en = "{count}d"
+fr = "{count} j"
+
+[ago.compact.week]
+en = "{count}w"
+fr = "{count} sem."
+
+[ago.compact.month]
+en = "{count}mo"
+fr = "{count} mois"
+
+[ago.compact.year]
+en = "{count}y"
+fr = "{count} a"
+
+[ago.prose.now]
+en = "just now"
+fr = "à l’instant"
+
+[ago.prose.yesterday]
+en = "yesterday"
+fr = "hier"
+
+[ago.prose.minute]
+en = "{count, plural, one {# minute ago} other {# minutes ago}}"
+fr = "{count, plural, one {il y a # minute} other {il y a # minutes}}"
+
+[ago.prose.hour]
+en = "{count, plural, one {# hour ago} other {# hours ago}}"
+fr = "{count, plural, one {il y a # heure} other {il y a # heures}}"
+
+[ago.prose.day]
+en = "{count, plural, one {# day ago} other {# days ago}}"
+fr = "{count, plural, one {il y a # jour} other {il y a # jours}}"
+
+[ago.prose.week]
+en = "{count, plural, one {# week ago} other {# weeks ago}}"
+fr = "{count, plural, one {il y a # semaine} other {il y a # semaines}}"
+
+[ago.prose.month]
+en = "{count, plural, one {# month ago} other {# months ago}}"
+fr = "{count, plural, one {il y a # mois} other {il y a # mois}}"
+
+[ago.prose.year]
+en = "{count, plural, one {# year ago} other {# years ago}}"
+fr = "{count, plural, one {il y a # an} other {il y a # ans}}"

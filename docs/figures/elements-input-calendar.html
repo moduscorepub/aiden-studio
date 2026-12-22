@@ -1,0 +1,6 @@
+<meta name="width" content="580">
+<meta name="font" content="sans">
+<sf-row gap="lg">
+<sf-calendar id="trip" range :value='["2026-10-12","2026-10-16"]' month="2026-10" today="2026-10-30"></sf-calendar>
+<sf-calendar id="deploy" value="2026-10-21" month="2026-10" today="2026-10-30" min="2026-10-06" max="2026-10-27" weekStart="sun" :marks='["2026-10-08",{"date":"2026-10-14","tone":"warning"},"2026-10-21",{"date":"2026-10-23","tone":"error"}]' note="Deploys run Tue–Thu · 3 scheduled"></sf-calendar>
+</sf-row>

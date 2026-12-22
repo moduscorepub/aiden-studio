@@ -1,0 +1,54 @@
+/* A deck of cards stacked in depth (card_stack.rs): the front card in flow at the card width
+   (--kit-stack-w, the deck's width by default) and centered; the cards after it spread out to the right and
+   those before it to the left, each further back, turned toward the middle and darker (never see-through,
+   so nothing ghosts through a card as it passes), bunching toward a limit however many there are.
+   card_stack.rs writes each card's transform, filter, opacity and stacking order and the deck's
+   perspective; here the card box and the motion. A card changing place glides there on the smooth spring
+   (transitions retarget mid-flight), and its stacking order changes at once, so the card coming forward
+   passes in front of the one sinking back. The cards out take the front card's box, clipped; inside them
+   the pointer reaches only the card itself. The app gives the cards their faces. */
+@scope (.kit-stack) {
+	.kit-stack {
+		position: relative;
+		> .kit-stack-card {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc((100% - var(--kit-stack-w, 100%)) / 2);
+			width: var(--kit-stack-w, 100%);
+			overflow: hidden;
+			pointer-events: none;
+			transform-origin: 50% 50%;
+			transition:
+				transform 560ms spring(560ms, 0),
+				opacity 560ms spring(560ms, 0),
+				filter 560ms spring(560ms, 0);
+			> * {
+				pointer-events: none;
+			}
+		}
+		> [data-at='0'] {
+			position: relative;
+			top: auto;
+			bottom: auto;
+			left: auto;
+			margin-inline: auto;
+			overflow: visible;
+			pointer-events: auto;
+			> * {
+				pointer-events: auto;
+			}
+		}
+		> :is(
+			[data-at='1'],
+			[data-at='2'],
+			[data-at='3'],
+			[data-at='-1'],
+			[data-at='-2'],
+			[data-at='-3']
+		) {
+			pointer-events: auto;
+			cursor: pointer;
+		}
+	}
+}

@@ -1,0 +1,30 @@
+# devtools-sources: DevTools Sources panel with kit's theme.css open from the navigator, the light --accent edited live (find, replace the value), then the Changes drawer with its diff.
+size 1440 900
+ready
+wait 300
+devtools
+target devtools
+wait 300
+click .dt-tabs > .dt-tab:nth-child(3)
+wait 200
+click .tree-node[data-id="sheet:theme.css"] > .tree-row
+wait 1500
+shot devtools-sources-open
+click .dt-src-pane.on .ed-code
+wait 100
+key Meta+f
+type "#3d6fff"
+key Enter
+key Escape
+type "#e5484d"
+wait 500
+shot devtools-sources-edited
+key Escape
+wait 200
+click .dt-drawer .dt-subtab:nth-child(4)
+wait 300
+shot devtools-sources
+
+appearance dark
+wait 600
+shot devtools-sources-dark

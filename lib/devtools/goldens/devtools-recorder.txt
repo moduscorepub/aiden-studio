@@ -1,0 +1,53 @@
+# devtools-recorder: the Recorder panel after recording interactions with Aiden (⌘K palette, typing,
+# Escape, a new tab and the first tab clicked by selector, a click and a scroll on the pane by point); the steps
+# replayed with a step added by hand that fails inline; then the device toolbar: its dimensions menu
+# and the iPhone 15 preset applied to the app.
+size 1440 900
+ready
+wait 600
+devtools
+target devtools
+click ".dt-tab:nth-child(10)"
+click .dt-rec-btn.rec
+target main
+key Meta+k
+wait 700
+type "audit"
+wait 400
+key Escape
+wait 900
+click "#tabbar .tb-add"
+wait 600
+click "#tabbar .tb-tabs > .tt:nth-child(1)"
+wait 500
+click 900 450
+wait 500
+wheel 0 120
+wait 300
+target devtools
+click .dt-rec-btn.rec
+move 400 500
+wait 200
+shot devtools-recorder
+# Replay (⌘⏎) after adding a step whose element does not exist.
+click ".dt-rec-add .dt-rec-line"
+type "click .missing"
+key Enter
+wait 100
+click .dt-rec-replay
+wait 6000
+move 400 500
+shot devtools-recorder-replayed
+# Device toolbar (⇧⌘M).
+key Meta+Shift+m
+wait 200
+click .dt-dev-preset
+wait 300
+shot devtools-device-menu
+click ".pop .mi:nth-child(8)"
+move 400 500
+wait 300
+shot devtools-device
+target main
+wait 300
+shot devtools-device-app

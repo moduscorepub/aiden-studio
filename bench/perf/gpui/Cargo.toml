@@ -1,0 +1,36 @@
+[package]
+name = "ui-bench-gpui"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "ui-bench: the benchmark pages built with GPUI (see ../SPEC.md)."
+
+[workspace]
+
+[[bin]]
+name = "ui-bench-gpui"
+path = "src/main.rs"
+
+[dependencies]
+gpui = { version = "=0.3.0", default-features = false }
+
+# The platform backend per target: X11 only on Linux (no Wayland); on macOS
+# AppKit + Metal with CoreText text (`font-kit`; without it GPUI draws no text).
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["x11"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["font-kit"] }
+
+# `--unthrottled` (README "Unthrottled frames"): GPUI's platform crates with
+# unthrottle.patch applied, which `./unthrottle.sh` writes. The patch is inert
+# unless GPUI_UNTHROTTLED=1 is set.
+[patch.crates-io]
+gpui_platform_apple = { path = "target/patched/gpui_platform_apple-0.3.0" }
+gpui_platform_linux = { path = "target/patched/gpui_platform_linux-0.3.0" }
+gpui_renderer_wgpu = { path = "target/patched/gpui_renderer_wgpu-0.3.0" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16

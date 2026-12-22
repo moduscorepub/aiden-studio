@@ -1,0 +1,425 @@
+/* Attachments (kinds/attachment.rs): a file a message carries or a composer is about to send.
+   chip: a type tile tinted by the file family, name over a mono meta line, bare action icons;
+   tile: a 68px thumbnail with the name under it and a corner × on hover; pill: a compact
+   composer-tray pill. Busy states shimmer the name over an accent progress line; error rings
+   the attachment in --bad. The family color is --tc (set by data-type). */
+@scope (.sf-region, .sf-attachment) {
+	.sf-attachment {
+		--tc: var(--t3);
+		--att-bar: var(--accent);
+		position: relative;
+		flex: none;
+		min-width: 0;
+		align-self: flex-start;
+		font-family: var(--sans);
+		transition:
+			opacity 0.2s var(--ease),
+			transform 0.2s var(--ease),
+			box-shadow 0.16s var(--ease),
+			background-color 0.16s var(--ease);
+
+		&[data-type='pdf'],
+		&[data-type='doc'] {
+			--tc: var(--accent);
+		}
+		&[data-type='sheet'] {
+			--tc: var(--ok);
+		}
+		&[data-type='code'] {
+			--tc: var(--warn);
+		}
+		&[data-type='image'],
+		&[data-type='video'],
+		&[data-type='audio'] {
+			--tc: var(--ink-pen);
+		}
+		&[data-state='error'] {
+			--tc: var(--bad);
+		}
+		&.openable {
+			cursor: pointer;
+		}
+		&.removing {
+			opacity: 0;
+			transform: scale(0.96);
+			pointer-events: none;
+		}
+
+		/* ---------- shared parts */
+		.att-name {
+			min-width: 0;
+			overflow: hidden;
+			color: var(--t1);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.att-meta {
+			min-width: 0;
+			overflow: hidden;
+			color: var(--t3);
+			font: 12px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		&[data-state='error'] .att-meta {
+			color: var(--bad-ink);
+		}
+		.att-sr {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			opacity: 0;
+		}
+		.att-ext {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--tc);
+			font: 600 11px/1 var(--sans);
+			letter-spacing: 0.02em;
+			.ico {
+				width: 16px;
+				height: 16px;
+			}
+		}
+		.att-acts {
+			display: flex;
+			flex: none;
+			align-items: center;
+			gap: 2px;
+		}
+		.att-act {
+			display: inline-grid;
+			place-items: center;
+			flex: none;
+			width: 26px;
+			height: 26px;
+			padding: 0;
+			border: 0;
+			border-radius: var(--ctl-r);
+			background: transparent;
+			color: var(--t3);
+			cursor: pointer;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+			&:hover {
+				background: var(--fill-2);
+				color: var(--t1);
+				transition:
+					background-color 0s,
+					color 0s,
+					transform 0.3s var(--out);
+			}
+			&:active {
+				background: var(--fill-3);
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			&[data-act='retry'] {
+				color: var(--bad-ink);
+				&:hover {
+					background: var(--bad-tint);
+				}
+			}
+		}
+		/* the progress line: accent on a faint track; no `progress` sweeps a band */
+		.att-bar {
+			position: absolute;
+			height: 2px;
+			overflow: hidden;
+			border-radius: 999px;
+			background: rgb(from var(--att-bar) r g b / 14%);
+			> i {
+				display: block;
+				height: 100%;
+				border-radius: inherit;
+				background: var(--att-bar);
+				clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round 999px);
+				transition: clip-path var(--spring, spring(500ms, 0));
+			}
+			&.indeterminate > i {
+				clip-path: none;
+				width: 34%;
+				animation: att-sweep 1.4s var(--ease) infinite;
+			}
+		}
+		&[data-state='processing'] {
+			--att-bar: var(--live);
+		}
+		/* the thumbnail: the picture covers its host and hides the type badge under it */
+		.sf-thumb {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			z-index: 0;
+		}
+		.att-tile > .att-act,
+		.att-tile > .att-bar {
+			z-index: 1;
+		}
+		.att-tile.sf-thumb-ready > .att-ext,
+		.att-tile.sf-thumb-ready > .att-face {
+			visibility: hidden;
+		}
+
+		/* ---------- A · chip */
+		&[data-variant='chip'] {
+			display: flex;
+			align-items: center;
+			--att-pad: 8px;
+			--att-tile: 36px;
+			--att-gap: 10px;
+			gap: var(--att-gap);
+			width: 280px;
+			max-width: 100%;
+			min-height: 52px;
+			padding: 8px 6px 8px var(--att-pad);
+			border-radius: var(--r-card);
+			background: var(--bg-4);
+			box-shadow:
+				inset 0 0 0 1px var(--l2),
+				0 1px 2px rgb(0 0 0 / 6%);
+
+			.att-tile {
+				position: relative;
+				display: grid;
+				place-items: center;
+				flex: none;
+				width: var(--att-tile);
+				height: var(--att-tile);
+				overflow: hidden;
+				border-radius: var(--ctl-r);
+				background: rgb(from var(--tc) r g b / 11%);
+				box-shadow: inset 0 0 0 1px rgb(from var(--tc) r g b / 14%);
+			}
+			.att-body {
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				min-width: 0;
+				gap: 1px;
+			}
+			.att-name {
+				font: 500 13px/18px var(--sans);
+				letter-spacing: -0.003em;
+			}
+			.att-bar {
+				left: calc(var(--att-pad) + var(--att-tile) + var(--att-gap));
+				right: 14px;
+				bottom: 6px;
+			}
+			&.openable:hover {
+				box-shadow:
+					inset 0 0 0 1px var(--l3),
+					0 2px 6px -2px rgb(from var(--t1) r g b / 12%);
+			}
+			&.openable:active {
+				transform: scale(0.995);
+			}
+			&.busy {
+				padding-bottom: 12px;
+				.att-meta {
+					color: var(--t2);
+				}
+			}
+			&[data-state='error'] {
+				background: var(--bad-tint);
+				box-shadow:
+					inset 0 0 0 1px var(--bad-ring),
+					0 0 0 3px var(--bad-border);
+			}
+		}
+
+		/* ---------- B · tile */
+		&[data-variant='tile'] {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			width: 76px;
+			padding-top: 4px;
+
+			.att-tile {
+				position: relative;
+				display: grid;
+				place-items: center;
+				width: 68px;
+				height: 68px;
+				border-radius: 10px;
+				background: light-dark(rgb(from var(--tc) r g b / 7%), rgb(from var(--tc) r g b / 11%));
+				box-shadow: inset 0 0 0 1px var(--l2);
+				transition:
+					box-shadow 0.16s var(--ease),
+					transform 0.16s var(--ease);
+			}
+			.att-tile.sf-thumb-ready {
+				background: var(--bg-1);
+			}
+			.att-face {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 5px;
+				color: var(--tc);
+				.ico {
+					width: 20px;
+					height: 20px;
+				}
+			}
+			.att-ext {
+				font-size: 10px;
+				font-weight: 550;
+				opacity: 0.9;
+			}
+			.att-name {
+				max-width: 76px;
+				color: var(--t2);
+				font: 12px/15px var(--sans);
+				text-align: center;
+			}
+			.att-x {
+				position: absolute;
+				top: -6px;
+				right: -6px;
+				width: 20px;
+				height: 20px;
+				border-radius: 999px;
+				background: var(--bg-4);
+				color: var(--t2);
+				box-shadow:
+					0 0 0 0.5px var(--pop-edge),
+					0 1px 3px rgb(0 0 0 / 16%);
+				opacity: 0;
+				transform: scale(0.8);
+				transition:
+					opacity 0.14s var(--ease),
+					transform 0.18s var(--out),
+					color 0.12s var(--ease);
+				.ico {
+					width: 11px;
+					height: 11px;
+				}
+				&:hover {
+					color: var(--t1);
+					background: var(--bg-4);
+				}
+			}
+			.att-retry {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				margin: -13px 0 0 -13px;
+				background: var(--bg-4);
+				box-shadow: 0 0 0 1px var(--bad-border);
+				opacity: 0;
+				transition: opacity 0.14s var(--ease);
+			}
+			.att-bar {
+				left: 8px;
+				right: 8px;
+				bottom: 7px;
+				height: 3px;
+			}
+			&.busy .att-face,
+			&.busy .sf-thumb {
+				opacity: 0.55;
+			}
+			&:hover .att-x,
+			&[data-state='error'] .att-x {
+				opacity: 1;
+				transform: none;
+			}
+			&:hover .att-retry {
+				opacity: 1;
+			}
+			&.openable:hover .att-tile {
+				box-shadow: inset 0 0 0 1px var(--l3);
+			}
+			&.openable:active .att-tile {
+				transform: scale(0.97);
+			}
+			&[data-state='error'] {
+				.att-tile {
+					background: var(--bad-tint);
+					box-shadow:
+						inset 0 0 0 1.5px var(--bad),
+						0 0 0 3px var(--bad-border);
+				}
+				.att-name {
+					color: var(--bad-ink);
+				}
+			}
+		}
+
+		/* ---------- C · pill */
+		&[data-variant='pill'] {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			max-width: 260px;
+			height: 28px;
+			padding: 0 4px 0 10px;
+			overflow: hidden;
+			border-radius: 999px;
+			background: var(--fill-2, var(--fill-2));
+			box-shadow: inset 0 0 0 1px var(--l1);
+
+			.att-ic {
+				display: inline-grid;
+				flex: none;
+				color: var(--tc);
+				.ico {
+					width: 14px;
+					height: 14px;
+				}
+			}
+			.att-name {
+				font: 13px/16px var(--sans);
+				color: var(--t1);
+			}
+			.att-act {
+				width: 20px;
+				height: 20px;
+				border-radius: 999px;
+				.ico {
+					width: 12px;
+					height: 12px;
+				}
+			}
+			.att-bar {
+				left: 12px;
+				right: 12px;
+				bottom: 2px;
+			}
+			&.openable:hover {
+				background: color-mix(in oklab, var(--fill-2, var(--fill-2)), var(--t1) 5%);
+			}
+			&[data-state='error'] {
+				background: var(--bad-tint);
+				box-shadow: inset 0 0 0 1px var(--bad-ring);
+				.att-name {
+					color: var(--bad-ink);
+				}
+			}
+		}
+	}
+}
+
+@keyframes att-sweep {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(300%);
+	}
+}

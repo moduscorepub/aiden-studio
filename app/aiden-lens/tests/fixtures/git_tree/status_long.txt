@@ -1,0 +1,25 @@
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	[32mmodified:   docs/notes.md[m
+	[32mdeleted:    gone.txt[m
+	[32mrenamed:    old.txt -> renamed.txt[m
+	[32mnew file:   src/lib.rs[m
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	[31mboth modified:   README.md[m
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   docs/notes.md[m
+	[31mmodified:   src/main.rs[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mbuild/      scratch.log[m
+

@@ -1,0 +1,82 @@
+# Lines through several points and arrow labels moved along their routes.
+# The line tool's ⇧-clicks add points to the selected line's end: a straight
+# zigzag, then the same made one smooth curve (Spline › Cubic). Dragging the
+# zigzag's add handle between two points inserts a point there. Arrow labels
+# dragged along straight, curved and elbow routes stay on them, clear of
+# the heads.
+size 1280 900
+seed empty
+look clean
+run tool_line
+down 80 220
+move 140 170
+up 200 120
+run tool_line
+click 320 220 shift
+click 440 120 shift
+run tool_line
+down 520 220
+move 570 170
+up 620 120
+run tool_line
+click 720 220 shift
+click 820 120 shift
+click ".cv-style .cv-opt[aria-label=Cubic]"
+select none
+run tool_arrow
+down 80 420
+move 240 420
+up 400 420
+run edit_text
+type "moved"
+key Escape
+run tool_select
+click 110 420
+down 262 420
+move 220 420
+move 150 420
+up 150 420
+select none
+run tool_arrow
+click ".cv-style .cv-opt[aria-label=Curved]"
+down 480 420
+move 630 420
+up 780 420
+run edit_text
+type "moved"
+key Escape
+run tool_select
+click 500 432
+down 652 462
+move 700 455
+move 740 445
+up 740 445
+select none
+run tool_arrow
+click ".cv-style .cv-opt[aria-label=Elbow]"
+down 120 560
+move 270 650
+up 420 740
+run edit_text
+type "moved"
+key Escape
+run tool_select
+click 160 560
+down 292 650
+move 330 700
+move 370 748
+up 370 748
+select none
+click 140 170
+down 260 170
+move 260 210
+move 260 250
+up 260 250
+wait 300
+shot lines
+select none
+wait 300
+shot lines-all
+look sketch
+wait 300
+shot lines-sketch

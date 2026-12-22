@@ -1,0 +1,12 @@
+{
+  "comment": "Known-answer vector for local://push-contract.md 'Sealed payloads'. sealed = base64url(nonce[12] || AES-256-GCM(key, nonce, plaintext, aad)), tag appended.",
+  "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "nonce_hex": "a0a1a2a3a4a5a6a7a8a9aaab",
+  "grant": "EBESExQVFhcYGRobHB0eHw",
+  "id": "EBESExQVFhcYGRobHB0eHw.pane-12",
+  "kind": "needs-you",
+  "aad_hex": "7465726e2d707573682076310045424553457851564668635947526f624842306548770045424553457851564668635947526f624842306548772e70616e652d3132006e656564732d796f75",
+  "plaintext": "{\"v\":1,\"seq\":7,\"at\":1794330000,\"host\":\"devbox\",\"pane\":12,\"title\":\"omp · aiden\",\"body\":\"Waiting for you: Allow edit to src/main.rs?\",\"actions\":[]}",
+  "sealed": "oKGio6SlpqeoqaqrnToKD3_6Lp0RAPbxPU3s_BHYeyqjgHtYrz0Wtk-bWSO6GTSLjRhxWTrqZqdxWK_bN3ooLUDqK0xtfH830Bzgko6e6gJAhSZX1JGLfeGtpdbvJ4nGqqXgWNRXafvY7iT66KRNxHGO9vTr4SYR6eSCXwQ1BceqFe9TD7ysx5s4kySrP8IM7GCsNVY6iuJ9JOL0soLwFg_M4KwlO76GlS1lyQYy9eY",
+  "tampered_kind": "finished"
+}

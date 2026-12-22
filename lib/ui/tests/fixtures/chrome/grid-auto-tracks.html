@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Implicit track sizing from grid-auto-rows / grid-auto-columns. Measured in
+     Chrome; results in grid-auto.cases.txt (border boxes relative to each
+     `.case`). Items carry no text: sizes come from `.b` blocks of fixed size. -->
+<style>
+	html, body { margin: 0 }
+	* { box-sizing: border-box }
+	.case { margin-bottom: 20px; display: grid; width: 300px }
+	.b { display: block }
+	.i { display: inline-block; width: 60px; height: 10px }
+</style>
+
+<!-- A list repeats forward from the first implicit track after the explicit grid. -->
+<div class="case" id="rows-cycle" data-note="no template; auto-rows 10px 20px 30px; 7 items">
+	<div id="a"></div><div id="b"></div><div id="c"></div><div id="d"></div>
+	<div id="e"></div><div id="f"></div><div id="g"></div>
+</div>
+<style>#rows-cycle { grid-auto-rows: 10px 20px 30px }</style>
+
+<!-- After an explicit row the pattern starts at its first entry again. -->
+<div class="case" id="rows-after-explicit" data-note="template-rows 50px 5px; auto-rows 10px 20px 30px; 6 items">
+	<div id="a"></div><div id="b"></div><div id="c"></div><div id="d"></div>
+	<div id="e"></div><div id="f"></div>
+</div>
+<style>#rows-after-explicit { grid-template-rows: 50px 5px; grid-auto-rows: 10px 20px 30px }</style>
+
+<!-- Implicit tracks before the explicit grid take the list backwards from its last entry. -->
+<div class="case" id="rows-before-explicit" data-note="template-rows 50px; auto-rows 10px 20px 30px; items at -6/-5 .. -2/-1 and two after">
+	<div id="n4" style="grid-row: -6 / -5"></div>
+	<div id="n3" style="grid-row: -5 / -4"></div>
+	<div id="n2" style="grid-row: -4 / -3"></div>
+	<div id="n1" style="grid-row: -3 / -2"></div>
+	<div id="x" style="grid-row: 1"></div>
+	<div id="p1" style="grid-row: 2"></div>
+	<div id="p2" style="grid-row: 3"></div>
+</div>
+<style>#rows-before-explicit { grid-template-rows: 50px; grid-auto-rows: 10px 20px 30px }</style>
+
+<!-- Same, with a gap and only the far negative track occupied: empty implicit tracks still get their size. -->
+<div class="case" id="rows-before-gap" data-note="template-rows 50px; auto-rows 10px 20px 30px; row-gap 4px; one item at -6/-5, one at 3">
+	<div id="n4" style="grid-row: -6 / -5"></div>
+	<div id="x" style="grid-row: 1"></div>
+	<div id="p2" style="grid-row: 3"></div>
+</div>
+<style>#rows-before-gap { grid-template-rows: 50px; grid-auto-rows: 10px 20px 30px; row-gap: 4px }</style>
+
+<!-- Columns: explicit 50px 50px, auto-columns 30px 40px; one item spans explicit and implicit tracks. -->
+<div class="case" id="cols-span-explicit-implicit" data-note="template-columns 50px 50px; auto-columns 30px 40px; column-gap 2px; item 2/span 3; item at -4/-3">
+	<div id="s" style="grid-column: 2 / span 3; grid-row: 1"></div>
+	<div id="n" style="grid-column: -5 / -4; grid-row: 2"></div>
+	<div id="e" style="grid-column: 1; grid-row: 3"></div>
+</div>
+<style>#cols-span-explicit-implicit { width: auto; justify-content: start; grid-template-columns: 50px 50px; grid-auto-columns: 30px 40px; column-gap: 2px; grid-auto-rows: 10px }</style>
+
+<!-- An auto-sized implicit track next to a fixed explicit one: a spanning item's extra size goes into the implicit track. -->
+<div class="case" id="span-into-auto-implicit" data-note="template-columns 50px; auto-columns auto; item 1/span 2 with 120px content; item in col 2 with 20px content">
+	<div id="s" style="grid-column: 1 / span 2; grid-row: 1"><div class="b" style="width:120px;height:10px"></div></div>
+	<div id="c2" style="grid-column: 2; grid-row: 2"><div class="b" style="width:20px;height:10px"></div></div>
+</div>
+<style>#span-into-auto-implicit { width: auto; justify-content: start; grid-template-columns: 50px; grid-auto-columns: auto }</style>
+
+<!-- minmax() in auto rows: rows grow from 20px with content, capped by nothing (auto max). -->
+<div class="case" id="rows-minmax" data-note="auto-rows minmax(20px, auto) minmax(5px, 15px); items with 10px, 40px, 30px, 30px content">
+	<div id="a"><div class="b" style="height:10px"></div></div>
+	<div id="b"><div class="b" style="height:40px"></div></div>
+	<div id="c"><div class="b" style="height:30px"></div></div>
+	<div id="d"><div class="b" style="height:30px"></div></div>
+</div>
+<style>#rows-minmax { grid-auto-rows: minmax(20px, auto) minmax(5px, 15px) }</style>
+
+<!-- fr in auto columns share the free space. -->
+<div class="case" id="cols-fr" data-note="width 300; auto-flow column; auto-columns 1fr 2fr; 3 items; template-rows 10px">
+	<div id="a"></div><div id="b"></div><div id="c"></div>
+</div>
+<style>#cols-fr { grid-auto-flow: column; grid-auto-columns: 1fr 2fr; grid-template-rows: 10px }</style>
+
+<!-- fit-content() in auto columns: max(min-content, min(max-content, argument)).
+     Each item holds two 60px inline blocks: min-content 60, max-content 120. -->
+<div class="case" id="cols-fit-content" data-note="justify-content start; auto-flow column; auto-columns fit-content(50px) fit-content(100px) fit-content(200px); contents min 60 max 120">
+	<div id="a"><span class="i"></span><span class="i"></span></div>
+	<div id="b"><span class="i"></span><span class="i"></span></div>
+	<div id="c"><span class="i"></span><span class="i"></span></div>
+</div>
+<style>#cols-fit-content { justify-content: start; font-size: 0; grid-auto-flow: column; grid-auto-columns: fit-content(50px) fit-content(100px) fit-content(200px); grid-template-rows: 10px }</style>
+
+<!-- fit-content() with a percentage of the 300px width. -->
+<div class="case" id="cols-fit-content-percent" data-note="width 300, justify-content start; auto-flow column; auto-columns fit-content(30%); contents min 60 max 120">
+	<div id="a"><span class="i"></span><span class="i"></span></div>
+</div>
+<style>#cols-fit-content-percent { justify-content: start; font-size: 0; grid-auto-flow: column; grid-auto-columns: fit-content(30%); grid-template-rows: 10px }</style>
+
+<!-- fit-content() rows: block-axis content 40px tall against 25px and 60px limits. -->
+<div class="case" id="rows-fit-content" data-note="auto-rows fit-content(25px) fit-content(60px); items with 40px content">
+	<div id="a"><div class="b" style="height:40px"></div></div>
+	<div id="b"><div class="b" style="height:40px"></div></div>
+</div>
+<style>#rows-fit-content { grid-auto-rows: fit-content(25px) fit-content(60px) }</style>
+
+<!-- Percentages in auto rows resolve against a definite height... -->
+<div class="case" id="rows-percent-definite" data-note="height 200; auto-rows 25% 10%; 3 items">
+	<div id="a"></div><div id="b"></div><div id="c"></div>
+</div>
+<style>#rows-percent-definite { height: 200px; align-content: start; grid-auto-rows: 25% 10% }</style>
+
+<!-- ...and behave as auto against an indefinite one. -->
+<div class="case" id="rows-percent-indefinite" data-note="height auto; auto-rows 25%; items with 10px, 30px content">
+	<div id="a"><div class="b" style="height:10px"></div></div>
+	<div id="b"><div class="b" style="height:30px"></div></div>
+</div>
+<style>#rows-percent-indefinite { grid-auto-rows: 25% }</style>
+
+<!-- Percentages in auto columns against the definite width. -->
+<div class="case" id="cols-percent" data-note="width 300; auto-flow column; auto-columns 10% 20%; 3 items; justify-content start">
+	<div id="a"></div><div id="b"></div><div id="c"></div>
+</div>
+<style>#cols-percent { justify-content: start; grid-auto-flow: column; grid-auto-columns: 10% 20%; grid-template-rows: 10px }</style>
+
+<!-- min-content / max-content in auto tracks. -->
+<div class="case" id="cols-intrinsic" data-note="justify-content start; auto-flow column; auto-columns min-content max-content; each item two 30px blocks inline">
+	<div id="a"><span class="b" style="display:inline-block;width:30px;height:10px"></span><span class="b" style="display:inline-block;width:30px;height:10px"></span></div>
+	<div id="b"><span class="b" style="display:inline-block;width:30px;height:10px"></span><span class="b" style="display:inline-block;width:30px;height:10px"></span></div>
+</div>
+<style>#cols-intrinsic { justify-content: start; grid-auto-flow: column; grid-auto-columns: min-content max-content; font-size: 0 }</style>
+
+<!-- Default auto rows stretch under align-content: normal with a definite height. -->
+<div class="case" id="rows-auto-stretch" data-note="height 100; auto-rows auto (initial); 2 items with 10px content">
+	<div id="a"><div class="b" style="height:10px"></div></div>
+	<div id="b"><div class="b" style="height:10px"></div></div>
+</div>
+<style>#rows-auto-stretch { height: 100px }</style>
+
+<!-- Absolutely positioned children take implicit lines other items created, and create none themselves. -->
+<div class="case" id="abs-implicit-lines" style="position: relative" data-note="template-rows 50px; auto-rows 10px 20px; 3 auto items; abs at row 3/4; abs at row 9/10 (no such line: auto)">
+	<div id="a"></div><div id="b"></div><div id="c"></div>
+	<div id="p" style="position: absolute; grid-row: 3 / 4; inset: 0"></div>
+	<div id="q" style="position: absolute; grid-row: 9 / 10; inset: 0"></div>
+</div>
+<style>#abs-implicit-lines { grid-template-rows: 50px; grid-auto-rows: 10px 20px }</style>

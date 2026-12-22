@@ -1,0 +1,41 @@
+[package]
+name = "aiden-markdown"
+description = "CommonMark/GFM markdown parsed by hand-written state machines to a borrowing typed tree, with TeX math delimiting, callouts, severity pills, mermaid and SVG figures and swatches; with the `editor` feature, the rich Markdown editor (document model, commands, input rules, view)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# The rich Markdown editor (`edit`): a document
+# model, transactions, commands and input rules over the parser's tree, and
+# its view: the tree rendered into a aiden-ui document.
+editor = [
+	"dep:aiden-hash",
+	"dep:smallvec",
+	"dep:aiden-textbuf",
+	"dep:aiden-ui",
+	"dep:thiserror",
+	"dep:web-time",
+]
+
+[dependencies]
+aiden-encoding.workspace = true
+aiden-i18n.workspace = true
+aiden-hash = { workspace = true, optional = true }
+memchr.workspace = true
+smallvec = { workspace = true, optional = true }
+aiden-color.workspace = true
+aiden-textbuf = { workspace = true, optional = true }
+aiden-ui = { workspace = true, optional = true }
+thiserror = { workspace = true, optional = true }
+tracing.workspace = true
+web-time = { workspace = true, optional = true }
+xutf.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

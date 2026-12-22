@@ -1,0 +1,1793 @@
+# Aiden catalog — phone shell, attention, banners, inbox, notices, touch controls.
+
+[phone.attention.waiting_on_you]
+en = "Waiting on you"
+fr = "Attend votre réponse"
+
+[phone.attention.failed]
+en = "Failed"
+fr = "Échec"
+
+[phone.attention.finished]
+en = "Finished"
+fr = "Terminé"
+
+[phone.attention.bells]
+en = "Bells"
+fr = "Signaux sonores"
+
+[phone.attention.needs_you]
+en = "Needs you"
+fr = "À traiter"
+
+[phone.attention.clear_what_s_listed]
+en = "Clear what's listed"
+fr = "Effacer les éléments affichés"
+
+[phone.attention.clear]
+en = "Clear"
+fr = "Effacer"
+
+[phone.attention.companion_s_whole_conversation]
+en = "Companion's whole conversation"
+fr = "Toute la conversation avec Companion"
+
+[phone.attention.chat]
+en = "Chat"
+fr = "Conversation"
+
+[phone.attention.more]
+en = "More"
+fr = "Plus"
+
+[phone.attention.dismiss]
+en = "Dismiss"
+fr = "Ignorer"
+
+[phone.attention.ask_companion]
+en = "Ask Companion"
+fr = "Demander à Companion"
+
+[phone.attention.open_pane]
+en = "Open pane"
+fr = "Ouvrir le volet"
+
+[phone.attention.nothing_needs_you]
+en = "Nothing needs you"
+fr = "Rien à traiter"
+
+[phone.attention.agents_waiting_on_you_failed_exits_long_commands]
+en = "Agents waiting on you, failed exits, long commands and bells land here."
+fr = "Les agents qui attendent votre réponse, les commandes en échec ou de longue durée et les signaux sonores s’affichent ici."
+
+[phone.attention.companion_is_watching]
+en = "Companion is watching"
+fr = "Companion surveille le volet"
+
+[phone.attention.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[phone.attention.scheduled]
+en = "Scheduled"
+fr = "Planifié"
+
+[phone.attention.mute]
+en = "Mute"
+fr = "Couper les alertes"
+
+[phone.attention.open]
+en = "Open"
+fr = "Ouvrir"
+
+[phone.attention.mute_tab]
+en = "Mute tab"
+fr = "Couper les alertes de l’onglet"
+
+[phone.attention.copy_detail]
+en = "Copy detail"
+fr = "Copier le détail"
+
+[phone.attention.companion_stopped_watching]
+en = "Companion stopped watching"
+fr = "Companion a cessé de surveiller le volet"
+
+[phone.attention.command]
+en = "Command"
+fr = "Commande"
+
+[phone.attention.run_again]
+en = "Run again"
+fr = "Relancer"
+
+[phone.attention.copy]
+en = "Copy"
+fr = "Copier"
+
+[phone.attention.copied]
+en = "Copied"
+fr = "Copié"
+
+[phone.attention.last_output]
+en = "Last output"
+fr = "Dernière sortie"
+
+[phone.attention.copy_output]
+en = "Copy output"
+fr = "Copier la sortie"
+
+[phone.attention.companion]
+en = "Companion"
+fr = "Companion"
+
+[phone.attention.group_count]
+en = "{heading} {count}"
+fr = "{heading} {count}"
+
+[phone.attention.stop_watching_pane]
+en = "Stop watching: {title}"
+fr = "Arrêter la surveillance : {title}"
+
+[phone.attention.item_accessibility]
+en = "{label}: {line}. {phrase}"
+fr = "{label} : {line}. {phrase}"
+
+[phone.attention.cleared_count]
+en = "Cleared {count}"
+fr = "{count} effacé(s)"
+
+[phone.attention.repeated]
+en = "×{count}"
+fr = "×{count}"
+
+[phone.attention.shown_lines]
+en = "{shown} of {count, plural, one {# lines} other {# lines}}"
+fr = "{shown} sur {count, plural, one {# ligne} other {# lignes}}"
+
+[phone.attention.listed]
+en = "{count} listed"
+fr = "{count} dans la liste"
+
+[phone.attention.across_sessions]
+en = "{count} across {sessions, plural, one {# sessions} other {# sessions}}"
+fr = "{count} sur {sessions, plural, one {# session} other {# sessions}}"
+
+[phone.attention.last_run]
+en = "last run: {time}"
+fr = "dernière exécution : {time}"
+
+[phone.attention.muted_alerts]
+en = "Muted alerts from “{name}”"
+fr = "Alertes de « {name} » désactivées"
+
+[phone.attention.cleared_item]
+en = "Cleared “{label}” from Needs you"
+fr = "« {label} » retiré de la liste En attente de votre réponse"
+
+[phone.attention.exit_status]
+en = "exit {status}"
+fr = "code de sortie {status}"
+
+[phone.attention.time_ago]
+en = "{time} ago"
+fr = "il y a {time}"
+
+[phone.attention.mute_alerts]
+en = "Mute alerts from “{tab}”"
+fr = "Couper les alertes de « {tab} »"
+
+[phone.attention.status_waiting]
+en = "waiting"
+fr = "en attente"
+
+[phone.attention.status_finished]
+en = "finished"
+fr = "terminé"
+
+[phone.attention.status_failed]
+en = "failed"
+fr = "en échec"
+
+[phone.attention.status_bell]
+en = "bell"
+fr = "signal sonore"
+
+[phone.attention.ask_failed]
+en = "Why did “{label}” fail?"
+fr = "Pourquoi « {label} » a-t-il échoué ?"
+
+[phone.attention.ask_waiting]
+en = "What is “{label}” waiting for?"
+fr = "Qu’attend « {label} » ?"
+
+[phone.attention.ask_event]
+en = "What happened in “{label}”?"
+fr = "Que s’est-il passé dans « {label} » ?"
+
+[phone.banners.notifications]
+en = "Notifications"
+fr = "Notifications"
+
+[phone.banners.open_pane]
+en = "Open pane"
+fr = "Ouvrir le volet"
+
+[phone.banners.dismiss]
+en = "Dismiss"
+fr = "Ignorer"
+
+[phone.banners.mute_this_tab]
+en = "Mute this tab"
+fr = "Couper les alertes de cet onglet"
+
+[phone.banners.notification_item]
+en = "{label}: {line}"
+fr = "{label} : {line}"
+
+[phone.block_pill.actions]
+en = "Actions"
+fr = "Actions"
+
+[phone.extrakeys.stop]
+en = "stop"
+fr = "Arrêter"
+
+[phone.extrakeys.eof]
+en = "eof"
+fr = "EOF"
+
+[phone.extrakeys.clear]
+en = "clear"
+fr = "Effacer"
+
+[phone.extrakeys.suspend]
+en = "suspend"
+fr = "Suspendre"
+
+[phone.extrakeys.terminal_keys]
+en = "Terminal keys"
+fr = "Touches du terminal"
+
+[phone.extrakeys.your_keys]
+en = "Your keys"
+fr = "Vos touches"
+
+[phone.extrakeys.chat_keys]
+en = "Chat keys"
+fr = "Touches de conversation"
+
+[phone.extrakeys.control_locked]
+en = "Control, locked"
+fr = "Ctrl verrouillé"
+
+[phone.extrakeys.control_chord]
+en = "Control-{letter}, {name}"
+fr = "Control-{letter}, {name}"
+
+[phone.extrakeys.hold_for_history]
+en = "{key}, hold for history"
+fr = "{key}, appui long pour l’historique"
+
+[phone.extrakeys.swipe_up_for]
+en = "{key}, swipe up for {alt}"
+fr = "{key}, balayez vers le haut pour {alt}"
+
+[phone.extrakeys.key_enter]
+en = "Enter"
+fr = "Entrée"
+
+[phone.extrakeys.hide_keyboard]
+en = "Hide keyboard"
+fr = "Masquer le clavier"
+
+[phone.extrakeys.key_escape]
+en = "Escape"
+fr = "Échap"
+
+[phone.extrakeys.key_tab]
+en = "Tab"
+fr = "Tab"
+
+[phone.extrakeys.key_control]
+en = "Control"
+fr = "Ctrl"
+
+[phone.extrakeys.key_alt]
+en = "Alt"
+fr = "Alt"
+
+[phone.extrakeys.key_left]
+en = "Left"
+fr = "Gauche"
+
+[phone.extrakeys.key_down]
+en = "Down"
+fr = "Bas"
+
+[phone.extrakeys.key_up]
+en = "Up"
+fr = "Haut"
+
+[phone.extrakeys.key_right]
+en = "Right"
+fr = "Droite"
+
+[phone.extrakeys.chord_search]
+en = "search"
+fr = "rechercher"
+
+[phone.extrakeys.chord_start]
+en = "start"
+fr = "début"
+
+[phone.extrakeys.chord_end]
+en = "end"
+fr = "fin"
+
+[phone.extrakeys.chord_exit]
+en = "exit"
+fr = "quitter"
+
+[phone.extrakeys.chord_newline]
+en = "new line"
+fr = "saut de ligne"
+
+[phone.inbox.inbox]
+en = "Inbox"
+fr = "Boîte de réception"
+
+[phone.inbox.nothing_needs_you]
+en = "Nothing needs you"
+fr = "Rien à signaler"
+
+[phone.inbox.bells_long_commands_failed_exits_and_agents_waiting]
+en = "Bells, long commands, failed exits and agents waiting on you land here."
+fr = "Les alertes sonores, les commandes longues, les échecs d’exécution et les agents qui attendent votre réponse s’affichent ici."
+
+[phone.inbox.dismiss_2]
+en = "Dismiss"
+fr = "Ignorer"
+
+[phone.inbox.dismiss_3]
+en = "Dismiss  ⌫"
+fr = "Ignorer  ⌫"
+
+[phone.inbox.no_pane_has_focus]
+en = "no pane has focus"
+fr = "aucun volet n’est actif"
+
+[phone.inbox.the_inbox_is_closed_or_empty]
+en = "the inbox is closed or empty"
+fr = "la boîte de réception est fermée ou vide"
+
+[phone.inbox.repeated]
+en = "×{count}"
+fr = "×{count}"
+
+[phone.inbox.item_title]
+en = "{what} · {label} · {detail}"
+fr = "{what} · {label} · {detail}"
+
+[phone.inbox.nothing_needs_you_shortcut]
+en = "Nothing needs you  {keys}"
+fr = "Rien à signaler  {keys}"
+
+[phone.inbox.need_attention_shortcut]
+en = "{count, plural, one {# need attention} other {# need attention}}  {keys}"
+fr = "{count, plural, one {# élément à vérifier} other {# éléments à vérifier}}  {keys}"
+
+[phone.inbox.inbox_attention]
+en = "Inbox, {count, plural, one {# need attention} other {# need attention}}"
+fr = "Boîte de réception, {count, plural, one {# élément à vérifier} other {# éléments à vérifier}}"
+
+[phone.inbox.repeat_hint]
+en = "Times since you looked"
+fr = "Occurrences depuis votre dernière consultation"
+
+[phone.inbox.parked]
+en = "Parked"
+fr = "Mis de côté"
+
+[phone.inbox.parked_hint]
+en = "In the parked panes: going there deals it out"
+fr = "Dans les volets mis de côté : s’y rendre le fait ressortir"
+
+[phone.inbox.notification_center]
+en = "Notification Center"
+fr = "Centre de notifications"
+
+[phone.inbox.needs_you]
+en = "Needs you"
+fr = "Besoin de vous"
+
+[phone.inbox.companion_schedule]
+en = "Companion’s schedule"
+fr = "Planification de Companion"
+
+[phone.inbox.companion_running]
+en = "Companion is running this"
+fr = "Companion l’exécute en ce moment"
+
+[phone.inbox.companion_task_failed]
+en = "Failed: {error}"
+fr = "Échec : {error}"
+
+[phone.inbox.companion_waits_for_window]
+en = "Waiting for window {window}"
+fr = "En attente de la fenêtre {window}"
+
+[phone.inbox.working]
+en = "Working"
+fr = "En cours de travail"
+
+[phone.inbox.live]
+en = "live"
+fr = "en direct"
+
+[phone.inbox.working_stack]
+en = "{count, plural, one {# pane working} other {# panes working}}"
+fr = "{count, plural, one {# volet en cours de travail} many {# volets en cours de travail} other {# volets en cours de travail}}"
+
+[phone.inbox.clear_notifications]
+en = "Clear notifications"
+fr = "Effacer les notifications"
+
+[phone.inbox.notification_settings]
+en = "Notification settings"
+fr = "Réglages des notifications"
+
+[phone.inbox.close_center]
+en = "Close"
+fr = "Fermer"
+
+[phone.inbox.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[phone.inbox.clear_group]
+en = "Clear these notifications"
+fr = "Effacer ces notifications"
+
+[phone.inbox.stack_label]
+en = "{label}, {count, plural, one {# notification} other {# notifications}}"
+fr = "{label}, {count, plural, one {# notification} many {# notifications} other {# notifications}}"
+
+[phone.inbox.rang_the_bell_times]
+en = "Rang the bell {count, plural, one {# time} other {# times}} today"
+fr = "A sonné {count, plural, one {# fois} many {# fois} other {# fois}} aujourd’hui"
+
+[phone.inbox.keep]
+en = "Keep"
+fr = "Garder"
+
+[phone.inbox.peek_next_waiting]
+en = "Peek next waiting"
+fr = "Jeter un œil au prochain en attente"
+
+[phone.notices.needs_you]
+en = "Needs you"
+fr = "En attente de votre réponse"
+
+[phone.notices.turn_finished]
+en = "Turn finished"
+fr = "Tour terminé"
+
+[phone.notices.allowed_once]
+en = "Allowed once"
+fr = "Autorisé une fois"
+
+[phone.notices.allowed_for_this_session]
+en = "Allowed for this session"
+fr = "Autorisé pour cette session"
+
+[phone.notices.denied]
+en = "Denied"
+fr = "Refusé"
+
+[phone.notices.allow_once]
+en = "Allow once"
+fr = "Autoriser une fois"
+
+[phone.notices.allow_for_this_session]
+en = "Allow for this session"
+fr = "Autoriser pour cette session"
+
+[phone.notices.deny]
+en = "Deny"
+fr = "Refuser"
+
+[phone.notices.open_in_aiden]
+en = "Open in Aiden"
+fr = "Ouvrir dans Aiden"
+
+[phone.notices.approval_continues]
+en = "{outcome} · {label} continues"
+fr = "{outcome} · {label} poursuit son exécution"
+
+[phone.path_preview.open]
+en = "Open"
+fr = "Ouvrir"
+
+[phone.path_preview.insert_path_at_prompt]
+en = "Insert path at prompt"
+fr = "Insérer le chemin à l’invite"
+
+[phone.path_preview.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[phone.path_preview.show_in_files]
+en = "Show in Files"
+fr = "Afficher dans Fichiers"
+
+[phone.path_preview.share]
+en = "Share…"
+fr = "Partager…"
+
+[phone.path_preview.open_link]
+en = "Open link"
+fr = "Ouvrir le lien"
+
+[phone.path_preview.open_in_browser]
+en = "Open in browser"
+fr = "Ouvrir dans le navigateur"
+
+[phone.path_preview.open_in_aiden]
+en = "Open in Aiden"
+fr = "Ouvrir dans Aiden"
+
+[phone.path_preview.copy_link]
+en = "Copy link"
+fr = "Copier le lien"
+
+[phone.path_preview.preview]
+en = "Preview: {name}"
+fr = "Aperçu : {name}"
+
+[phone.path_preview.open_at_column]
+en = "Open at {line}:{column}"
+fr = "Ouvrir à {line}:{column}"
+
+[phone.path_preview.open_at_line]
+en = "Open at line {line}"
+fr = "Ouvrir à la ligne {line}"
+
+[phone.shell.tab]
+en = "Tab"
+fr = "Onglet"
+
+[phone.shell.menu]
+en = "Menu"
+fr = "Menu"
+
+[phone.shell.pane_and_tab_actions]
+en = "Pane and tab actions"
+fr = "Actions sur les volets et les onglets"
+
+[phone.shell.new]
+en = "New"
+fr = "Nouveau"
+
+[phone.shell.new_tab_or_block_hold_to_ask_companion]
+en = "New tab or block · hold to ask Companion"
+fr = "Nouvel onglet ou bloc · appui long pour demander à Companion"
+
+[phone.shell.running]
+en = "Running"
+fr = "En cours"
+
+[phone.shell.jump_to_tab_file_action]
+en = "Jump to tab, file, action…"
+fr = "Accéder à un onglet, un fichier ou une action…"
+
+[phone.shell.show_tabs_as_cards]
+en = "Show tabs as cards"
+fr = "Afficher les onglets sous forme de cartes"
+
+[phone.shell.needs_you]
+en = "Needs you"
+fr = "En attente de votre réponse"
+
+[phone.shell.new_session]
+en = "New session"
+fr = "Nouvelle session"
+
+[phone.shell.parked_for_later]
+en = "Parked for later"
+fr = "Mis de côté pour plus tard"
+
+[phone.shell.companion]
+en = "Companion"
+fr = "Companion"
+
+[phone.shell.files]
+en = "Files"
+fr = "Fichiers"
+
+[phone.shell.settings]
+en = "Settings"
+fr = "Paramètres"
+
+[phone.shell.scan_the_code_it_shows_that_s_it]
+en = "Scan the code it shows. That's it: your sessions appear here."
+fr = "Scannez le code affiché. C’est tout : vos sessions s’affichent ici."
+
+[phone.shell.point_this_device_s_camera_at_the_code]
+en = "Point this device's Camera at the code and open it in Aiden."
+fr = "Pointez l’appareil photo de cet appareil vers le code, puis ouvrez-le dans Aiden."
+
+[phone.shell.connect]
+en = "Connect"
+fr = "Se connecter"
+
+[phone.shell.hosts]
+en = "Hosts"
+fr = "Hôtes"
+
+[phone.shell.connect_your_computer]
+en = "Connect your computer"
+fr = "Connecter votre ordinateur"
+
+[phone.shell.aiden_here_runs_the_sessions_on_your_computer]
+en = "Aiden here runs the sessions on your computer."
+fr = "Les sessions que vous voyez ici s’exécutent dans Aiden sur votre ordinateur."
+
+[phone.shell.on_your_computer_open_aiden_and_choose]
+en = "On your computer, open Aiden and choose "
+fr = "Sur votre ordinateur, ouvrez Aiden et choisissez "
+
+[phone.shell.connect_from_mobile]
+en = "Connect from mobile…"
+fr = "Se connecter depuis un mobile…"
+
+[phone.shell.in_the_command_palette]
+en = " in the command palette."
+fr = " dans la palette de commandes."
+
+[phone.shell.scan_the_code]
+en = "Scan the code"
+fr = "Scanner le code"
+
+[phone.shell.add_a_host_by_address]
+en = "Add a host by address"
+fr = "Ajouter un hôte par son adresse"
+
+[phone.shell.connected]
+en = "Connected"
+fr = "Connecté"
+
+[phone.shell.connecting]
+en = "Connecting…"
+fr = "Connexion…"
+
+[phone.shell.reconnecting]
+en = "Reconnecting…"
+fr = "Reconnexion…"
+
+[phone.shell.verify_its_key]
+en = "Verify its key"
+fr = "Vérifier sa clé"
+
+[phone.shell.disconnected]
+en = "Disconnected"
+fr = "Déconnecté"
+
+[phone.shell.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[phone.shell.show_tabs_as_a_list]
+en = "Show tabs as a list"
+fr = "Afficher les onglets sous forme de liste"
+
+[phone.shell.show_its_tabs]
+en = "Show its tabs"
+fr = "Afficher ses onglets"
+
+[phone.shell.fold_its_tabs]
+en = "Fold its tabs"
+fr = "Replier la liste de ses onglets"
+
+[phone.shell.locked]
+en = "Locked"
+fr = "Verrouillé"
+
+[phone.shell.locked_2]
+en = "locked"
+fr = "verrouillé"
+
+[phone.shell.no_tabs]
+en = "No tabs"
+fr = "Aucun onglet"
+
+[phone.shell.park]
+en = "Park"
+fr = "Mettre de côté"
+
+[phone.shell.close]
+en = "Close"
+fr = "Fermer"
+
+[phone.shell.back_to]
+en = "Back to {label}"
+fr = "Revenir à {label}"
+
+[phone.shell.host_card]
+en = "{host}, hosts"
+fr = "{host}, hôtes"
+
+[phone.shell.reconnect_to]
+en = "Reconnect to {host}"
+fr = "Se reconnecter à {host}"
+
+[phone.shell.tab_description]
+en = "{title}, {sub}"
+fr = "{title}, {sub}"
+
+[phone.shell.tab_status]
+en = "{label}, {status}"
+fr = "{label}, {status}"
+
+[phone.shell.pane_of_tab]
+en = "{pane}, pane of {tab}"
+fr = "{pane}, volet de {tab}"
+
+[phone.shell.tab_description_with_status]
+en = "{title}, {sub}, {status}"
+fr = "{title}, {sub}, {status}"
+
+[phone.shell.pane_count]
+en = "{count, plural, one {# panes} other {# panes}}"
+fr = "{count, plural, one {# volet} other {# volets}}"
+
+[phone.shell.cannot_reach]
+en = "Couldn't reach {name}"
+fr = "Impossible de joindre {name}"
+
+[phone.shell.connecting_to]
+en = "Connecting to {name}…"
+fr = "Connexion à {name}…"
+
+[phone.shell.pane_position]
+en = "{title}, pane {position}"
+fr = "{title}, volet {position}"
+
+[phone.shell.switch_pane_title]
+en = "{what} · Switch pane or tab"
+fr = "{what} · Changer de volet ou d’onglet"
+
+[phone.shell.switch_pane_aria]
+en = "{what}, switch pane or tab"
+fr = "{what}, changer de volet ou d’onglet"
+
+[phone.shell.exit_status]
+en = "exit {status}"
+fr = "code de sortie {status}"
+
+[phone.shell.actions_for]
+en = "Actions for {name}"
+fr = "Actions pour {name}"
+
+[phone.shell.mark_failed]
+en = "failed"
+fr = "échec"
+
+[phone.shell.mark_waiting]
+en = "waiting"
+fr = "en attente"
+
+[phone.shell.mark_bell]
+en = "bell"
+fr = "sonnerie"
+
+[phone.shell.mark_done]
+en = "done"
+fr = "terminé"
+
+[phone.shell.mark_running]
+en = "running"
+fr = "en cours"
+
+[phone.actions.this_session]
+en = "This session"
+fr = "Cette session"
+
+[phone.actions.search_actions_files_branches]
+en = "Search actions, files, branches…"
+fr = "Rechercher des actions, fichiers, branches…"
+
+[phone.actions.this_checkout]
+en = "this checkout"
+fr = "cet arbre de travail"
+
+[phone.actions.files]
+en = "Files"
+fr = "Fichiers"
+
+[phone.actions.git]
+en = "Git"
+fr = "Git"
+
+[phone.actions.find]
+en = "Find"
+fr = "Rechercher"
+
+[phone.actions.in_output]
+en = "in output"
+fr = "dans la sortie"
+
+[phone.actions.note]
+en = "Note"
+fr = "Note"
+
+[phone.actions.this_pane]
+en = "this pane"
+fr = "ce volet"
+
+[phone.actions.this_pane_2]
+en = "This pane"
+fr = "Ce volet"
+
+[phone.actions.watch_in_corner]
+en = "Watch in corner"
+fr = "Surveiller dans un coin"
+
+[phone.actions.stays_live]
+en = "stays live"
+fr = "reste actif"
+
+[phone.actions.park_pane]
+en = "Park pane"
+fr = "Mettre le volet de côté"
+
+[phone.actions.move_to]
+en = "Move to…"
+fr = "Déplacer vers…"
+
+[phone.actions.tab_session]
+en = "tab, session"
+fr = "onglet, session"
+
+[phone.actions.this_tab]
+en = "This tab"
+fr = "Cet onglet"
+
+[phone.actions.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[phone.actions.limits]
+en = "Limits"
+fr = "Limites"
+
+[phone.actions.move_to_2]
+en = "Move to"
+fr = "Déplacer vers"
+
+[phone.actions.move_the_pane]
+en = "Move the pane"
+fr = "Déplacer le volet"
+
+[phone.actions.another_tab]
+en = "Another tab…"
+fr = "Un autre onglet…"
+
+[phone.actions.or_a_new_one]
+en = "or a new one"
+fr = "ou un nouvel onglet"
+
+[phone.actions.another_session]
+en = "Another session…"
+fr = "Une autre session…"
+
+[phone.actions.move_the_pane_to_a_new_tab_in]
+en = "Move the pane to a new tab in another session"
+fr = "Déplacer le volet vers un nouvel onglet dans une autre session"
+
+[phone.actions.no_other_session_on_this_host]
+en = "No other session on this host"
+fr = "Aucune autre session sur cet hôte"
+
+[phone.actions.text_size]
+en = "Text size"
+fr = "Taille du texte"
+
+[phone.actions.text_size_2]
+en = "text size"
+fr = "taille du texte"
+
+[phone.actions.color]
+en = "Color"
+fr = "Couleur"
+
+[phone.actions.tab_color]
+en = "Tab color"
+fr = "Couleur de l’onglet"
+
+[phone.actions.no_color]
+en = "No color"
+fr = "Sans couleur"
+
+[phone.actions.vcpu]
+en = "vCPU"
+fr = "vCPU"
+
+[phone.actions.ram]
+en = "RAM"
+fr = "RAM"
+
+[phone.actions.a_limited_tab_s_programs_restart_held_to]
+en = "A limited tab's programs restart, held to these together."
+fr = "Les programmes de l’onglet redémarrent et partagent ces limites."
+
+[phone.actions.off]
+en = "Off"
+fr = "Désactivé"
+
+[phone.actions.this_tab_title]
+en = "This tab · {title}"
+fr = "Cet onglet · {title}"
+
+[phone.actions.close_tabs]
+en = "Close {count, plural, one {# tabs} other {# tabs}}"
+fr = "Fermer {count, plural, one {# onglet} other {# onglets}}"
+
+[phone.actions.parked_item]
+en = "Parked “{name}”"
+fr = "« {name} » mis de côté"
+
+[phone.actions.vcpu_count]
+en = "{count} vCPU"
+fr = "{count} vCPU"
+
+[phone.actions.this_folder]
+en = "this folder"
+fr = "ce dossier"
+
+[phone.actions.clean]
+en = "clean"
+fr = "sans modification"
+
+[phone.actions.limits_off]
+en = "off"
+fr = "désactivées"
+
+[phone.agent.agents]
+en = "Agents"
+fr = "Agents"
+
+[phone.agent.status]
+en = "Status"
+fr = "État"
+
+[phone.agent.model]
+en = "Model"
+fr = "Modèle"
+
+[phone.agent.spawned_by]
+en = "Spawned by"
+fr = "Lancé par"
+
+[phone.agent.cost]
+en = "Cost"
+fr = "Coût"
+
+[phone.agent.context]
+en = "Context"
+fr = "Contexte"
+
+[phone.agent.find_in_transcript]
+en = "Find in transcript"
+fr = "Rechercher dans la transcription"
+
+[phone.agent.stop_turn]
+en = "Stop turn"
+fr = "Interrompre le tour"
+
+[phone.agent.all_agents]
+en = "All agents"
+fr = "Tous les agents"
+
+[phone.agent.kill]
+en = "Kill"
+fr = "Arrêter de force"
+
+[phone.agent.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[phone.agent.agent_accessibility]
+en = "{agent}, {state}{model}. Agents"
+fr = "{agent}, {state}{model}. Agents"
+
+[phone.agent.agents_title]
+en = "{agent} · Agents"
+fr = "{agent} · Agents"
+
+[phone.agent.agent_facts]
+en = "{agent} facts"
+fr = "Informations sur {agent}"
+
+[phone.agent.assigned_by]
+en = "Assigned by {parent}"
+fr = "Assigné par {parent}"
+
+[phone.agent.agent_actions]
+en = "{agent} actions"
+fr = "Actions pour {agent}"
+
+[phone.agent.kill_agent_action]
+en = "Kill {agent}…"
+fr = "Arrêter {agent} de force…"
+
+[phone.agent.kill_agent_question]
+en = "Kill {agent}?"
+fr = "Arrêter {agent} de force ?"
+
+[phone.agent.kill_agent]
+en = "Kill {agent}"
+fr = "Arrêter {agent} de force"
+
+[phone.agent.kill_warning]
+en = "{agent}'s turn stops now and it ends. Its transcript and what it reported stay with this session."
+fr = "Le tour de {agent} est interrompu immédiatement et l’agent s’arrête. Sa transcription et ce qu’il a signalé restent dans cette session."
+
+[phone.agent.running]
+en = "running"
+fr = "en cours"
+
+[phone.agent.idle]
+en = "idle"
+fr = "en attente"
+
+[phone.hosts.settings]
+en = "Settings"
+fr = "Paramètres"
+
+[phone.hosts.hosts]
+en = "Hosts"
+fr = "Hôtes"
+
+[phone.hosts.add]
+en = "Add"
+fr = "Ajouter"
+
+[phone.hosts.connect_a_computer]
+en = "Connect a computer"
+fr = "Connecter un ordinateur"
+
+[phone.hosts.scan_its_code]
+en = "scan its code"
+fr = "scanner son code"
+
+[phone.hosts.add_a_host_by_address]
+en = "Add a host by address"
+fr = "Ajouter un hôte par son adresse"
+
+[phone.hosts.ssh_tailnet]
+en = "ssh, tailnet"
+fr = "ssh, tailnet"
+
+[phone.hosts.this_host]
+en = "This host"
+fr = "Cet hôte"
+
+[phone.hosts.new_session]
+en = "New session"
+fr = "Nouvelle session"
+
+[phone.hosts.this_computer]
+en = "this computer"
+fr = "cet ordinateur"
+
+[phone.hosts.its_key_changed]
+en = "Its key changed"
+fr = "Sa clé a changé"
+
+[phone.hosts.running_here]
+en = "Running here"
+fr = "En cours d’exécution ici"
+
+[phone.hosts.your_computers]
+en = "Your computers"
+fr = "Vos ordinateurs"
+
+[phone.hosts.saved]
+en = "Saved"
+fr = "Enregistrés"
+
+[phone.hosts.from_your_hosts]
+en = "From your hosts"
+fr = "Depuis vos hôtes"
+
+[phone.hosts.saved_tap_to_connect]
+en = "Saved · tap to connect"
+fr = "Enregistré · toucher pour se connecter"
+
+[phone.hosts.forget]
+en = "Forget"
+fr = "Oublier"
+
+[phone.hosts.could_not_connect]
+en = "Could not connect"
+fr = "Impossible de se connecter"
+
+[phone.hosts.host]
+en = "Host"
+fr = "Hôte"
+
+[phone.hosts.connect]
+en = "Connect"
+fr = "Se connecter"
+
+[phone.hosts.forget_2]
+en = "Forget…"
+fr = "Oublier…"
+
+[phone.hosts.update]
+en = "Update"
+fr = "Mettre à jour"
+
+[phone.hosts.trust_key]
+en = "Trust key"
+fr = "Faire confiance à la clé"
+
+[phone.hosts.disconnect]
+en = "Disconnect"
+fr = "Se déconnecter"
+
+[phone.hosts.its_sessions_keep_running_there_settings_hosts_can]
+en = "Its sessions keep running there; Settings › Hosts can connect again"
+fr = "Ses sessions continuent de tourner sur cet hôte ; pour vous reconnecter, ouvrez Paramètres › Hôtes"
+
+[phone.hosts.open]
+en = "Open"
+fr = "Ouvrir"
+
+[phone.hosts.windows]
+en = "Windows…"
+fr = "Fenêtres…"
+
+[phone.hosts.show_another_of_its_windows]
+en = "Show another of its windows"
+fr = "Afficher une autre fenêtre de cet hôte"
+
+[phone.hosts.trust_new_key]
+en = "Trust new key…"
+fr = "Faire confiance à la nouvelle clé…"
+
+[phone.hosts.it_presented_another_key_than_the_pinned_one]
+en = "It presented another key than the pinned one"
+fr = "Cet hôte a présenté une clé différente de celle enregistrée"
+
+[phone.hosts.update_aiden_there]
+en = "Update Aiden there"
+fr = "Mettre à jour Aiden sur cet hôte"
+
+[phone.hosts.move_up]
+en = "Move up"
+fr = "Monter"
+
+[phone.hosts.move_down]
+en = "Move down"
+fr = "Descendre"
+
+[phone.hosts.notices]
+en = "Notices"
+fr = "Notifications"
+
+[phone.hosts.say_when_it_can_t_be_reached_or]
+en = "Say when it can't be reached or its connection drops"
+fr = "Signaler si l’hôte est inaccessible ou si sa connexion est interrompue"
+
+[phone.hosts.it_stays_saved_its_tabs_keep_running_there]
+en = "It stays saved; its tabs keep running there"
+fr = "L’hôte reste enregistré ; ses onglets restent actifs sur cet hôte"
+
+[phone.hosts.on_host]
+en = "On {host}"
+fr = "Sur {host}"
+
+[phone.hosts.host_status]
+en = "{host}, {status}, {line}"
+fr = "{host}, {status}, {line}"
+
+[phone.hosts.saved_on_host]
+en = "Saved on {host} · tap to connect"
+fr = "Enregistré sur {host} · toucher pour se connecter"
+
+[phone.hosts.saved_host_description]
+en = "{name}, {status}, {address}"
+fr = "{name}, {status}, {address}"
+
+[phone.hosts.disconnected_from]
+en = "Disconnected from {name}"
+fr = "Déconnecté de {name}"
+
+[phone.hosts.current]
+en = "current"
+fr = "actuel"
+
+[phone.hosts.session_count]
+en = "{count, plural, one {# session} other {# sessions}}"
+fr = "{count, plural, one {# session} other {# sessions}}"
+
+[phone.hosts.tab_count]
+en = "{count, plural, one {# tab} other {# tabs}}"
+fr = "{count, plural, one {# onglet} other {# onglets}}"
+
+[phone.nav.workspace]
+en = "Workspace"
+fr = "Espace de travail"
+
+[phone.new.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[phone.new.in_tab]
+en = "In tab"
+fr = "Dans l’onglet"
+
+[phone.new.place_toggle]
+en = "{now}. Tap for {next}"
+fr = "{now}. Touchez pour {next}"
+
+[phone.new.terminal]
+en = "Terminal"
+fr = "Terminal"
+
+[phone.new.login_shell]
+en = "login shell"
+fr = "shell de connexion"
+
+[phone.new.agent]
+en = "Agent"
+fr = "Agent"
+
+[phone.new.agent_chat]
+en = "agent chat"
+fr = "conversation avec un agent"
+
+[phone.new.git]
+en = "Git"
+fr = "Git"
+
+[phone.new.files]
+en = "Files"
+fr = "Fichiers"
+
+[phone.new.full_page_tree]
+en = "full-page tree"
+fr = "arborescence en pleine page"
+
+[phone.new.note]
+en = "Note"
+fr = "Note"
+
+[phone.new.markdown]
+en = "Markdown"
+fr = "Markdown"
+
+[phone.new.companion]
+en = "Companion"
+fr = "Companion"
+
+[phone.new.workspace_blocks]
+en = "Workspace blocks"
+fr = "Blocs de l’espace de travail"
+
+[phone.new.browser_preview]
+en = "Browser preview"
+fr = "Aperçu dans le navigateur"
+
+[phone.new.url_localhost]
+en = "URL / localhost"
+fr = "URL / localhost"
+
+[phone.new.task_board]
+en = "Task board"
+fr = "Tableau des tâches"
+
+[phone.new.sqlite_database]
+en = "SQLite database…"
+fr = "Base de données SQLite…"
+
+[phone.new.notebook]
+en = "Notebook…"
+fr = "Notebook…"
+
+[phone.new.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[phone.new.processes]
+en = "Processes"
+fr = "Processus"
+
+[phone.new.task_manager]
+en = "task manager"
+fr = "gestionnaire des tâches"
+
+[phone.new.remote_screen]
+en = "Remote screen"
+fr = "Écran distant"
+
+[phone.new.live_display]
+en = "live display"
+fr = "affichage en direct"
+
+[phone.new.no_checkout_here]
+en = "no checkout here"
+fr = "aucune copie de travail ici"
+
+[phone.new.start_in]
+en = "Start in"
+fr = "Démarrer dans"
+
+[phone.new.folders]
+en = "Folders"
+fr = "Dossiers"
+
+[phone.new.new_in]
+en = "New in {name}"
+fr = "Nouveau dans {name}"
+
+[phone.new.starts_in]
+en = "Starts in {dir}. Choose a folder"
+fr = "Démarre dans {dir}. Choisir un dossier"
+
+[phone.new.database_file_or_memory]
+en = ".db / memory"
+fr = ".db / mémoire"
+
+[phone.new.sketch]
+en = "sketch"
+fr = "brouillon"
+
+[phone.new.assistant]
+en = "assistant"
+fr = "assistant"
+
+[phone.peek.peek]
+en = "Peek"
+fr = "Aperçu"
+
+[phone.peek.peek_at_other_panes]
+en = "Peek at other panes"
+fr = "Aperçu des autres volets"
+
+[phone.peek.panes]
+en = "Panes"
+fr = "Volets"
+
+[phone.peek.show_this_pane_instead_of_the_chat]
+en = "Show this pane instead of the chat"
+fr = "Afficher ce volet à la place de la conversation"
+
+[phone.peek.switch]
+en = "Switch"
+fr = "Basculer"
+
+[phone.peek.pane]
+en = "Pane"
+fr = "Volet"
+
+[phone.peek.copy_last_output]
+en = "Copy last output"
+fr = "Copier la dernière sortie"
+
+[phone.peek.no_command_output_yet]
+en = "No command output yet"
+fr = "Pas encore de sortie de commande"
+
+[phone.peek.copied]
+en = "Copied"
+fr = "Copié"
+
+[phone.peek.snippet_stopped]
+en = "Snippet stopped"
+fr = "Extrait arrêté"
+
+[phone.peek.snippet_failed]
+en = "Snippet failed"
+fr = "Échec de l’extrait"
+
+[phone.peek.quote_in]
+en = "Quote in {pane}"
+fr = "Citer dans {pane}"
+
+[phone.peek.ran_snippet]
+en = "Ran snippet in {place}"
+fr = "Extrait exécuté dans {place}"
+
+[phone.peek.snippet_exit]
+en = "Snippet failed · exit {code}"
+fr = "Échec de l’extrait · code de sortie {code}"
+
+[phone.search.all]
+en = "All"
+fr = "Tout"
+
+[phone.search.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[phone.search.actions]
+en = "Actions"
+fr = "Actions"
+
+[phone.search.files]
+en = "Files"
+fr = "Fichiers"
+
+[phone.search.git]
+en = "Git"
+fr = "Git"
+
+[phone.search.add_pane_to_this_tab]
+en = "Add pane to this tab"
+fr = "Ajouter un volet à cet onglet"
+
+[phone.search.split]
+en = "Split"
+fr = "Scinder"
+
+[phone.search.watch_in_corner]
+en = "Watch in corner"
+fr = "Surveiller dans un coin"
+
+[phone.search.picture_in_picture]
+en = "Picture in picture"
+fr = "Incrustation"
+
+[phone.search.parked_for_later]
+en = "Parked for later"
+fr = "Mis de côté"
+
+[phone.search.parked_panes]
+en = "Parked panes"
+fr = "Volets mis de côté"
+
+[phone.search.show_tabs_as_cards]
+en = "Show tabs as cards"
+fr = "Afficher les onglets sous forme de cartes"
+
+[phone.search.overview]
+en = "Overview"
+fr = "Vue d’ensemble"
+
+[phone.search.needs_you]
+en = "Needs you"
+fr = "À traiter"
+
+[phone.search.inbox]
+en = "Inbox"
+fr = "Boîte de réception"
+
+[phone.search.search_tabs_files_actions]
+en = "Search tabs, files, actions"
+fr = "Rechercher des onglets, des fichiers, des actions"
+
+[phone.search.search]
+en = "Search"
+fr = "Rechercher"
+
+[phone.search.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[phone.search.search_in]
+en = "Search in"
+fr = "Rechercher dans"
+
+[phone.search.type_to_find_a_tab_a_file_an]
+en = "Type to find a tab, a file, an action or a branch."
+fr = "Saisir du texte pour trouver un onglet, un fichier, une action ou une branche."
+
+[phone.search.nothing_matches]
+en = "Nothing matches."
+fr = "Aucun résultat."
+
+[phone.search.result_description]
+en = "{label}, {description}"
+fr = "{label}, {description}"
+
+[phone.search.previous_name]
+en = "was {name}"
+fr = "anciennement {name}"
+
+[phone.sheet.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[phone.sheet.done]
+en = "Done"
+fr = "Terminer"
+
+[phone.sheet.undo]
+en = "Undo"
+fr = "Annuler"
+
+[phone.sheet.back_to]
+en = "Back to {page}"
+fr = "Revenir à {page}"
+
+[phone.sheet.less]
+en = "Less {label}"
+fr = "Moins : {label}"
+
+[phone.sheet.more]
+en = "More {label}"
+fr = "Plus : {label}"
+
+[phone.switch.switch_tab]
+en = "Switch tab"
+fr = "Changer d’onglet"
+
+[phone.switch.parked_for_later]
+en = "Parked for later"
+fr = "Mis de côté"
+
+[phone.switch.panes_in_this_tab]
+en = "Panes in this tab"
+fr = "Volets de cet onglet"
+
+[phone.switch.this_tab]
+en = "This tab"
+fr = "Cet onglet"
+
+[phone.switch.add_pane]
+en = "Add pane"
+fr = "Ajouter un volet"
+
+[phone.switch.other_tabs]
+en = "Other tabs"
+fr = "Autres onglets"
+
+[phone.switch.nothing_is_parked_park_a_pane_from_or]
+en = "Nothing is parked. Park a pane from ⋯ or a tab's swipe; it waits here."
+fr = "Aucun volet mis de côté. Pour retrouver un volet ici plus tard, le mettre de côté via ⋯ ou en balayant un onglet."
+
+[phone.switch.open_tab]
+en = "Open tab"
+fr = "Ouvrir l’onglet"
+
+[phone.switch.in_tab]
+en = "In tab"
+fr = "Dans l’onglet"
+
+[phone.switch.session]
+en = "Session"
+fr = "Session"
+
+[phone.switch.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[phone.switch.session_note]
+en = "Session note"
+fr = "Note de session"
+
+[phone.switch.locked]
+en = "Locked"
+fr = "Verrouillé"
+
+[phone.switch.order]
+en = "Order"
+fr = "Ordre"
+
+[phone.switch.move_up]
+en = "Move up"
+fr = "Déplacer vers le haut"
+
+[phone.switch.move_down]
+en = "Move down"
+fr = "Déplacer vers le bas"
+
+[phone.switch.close]
+en = "Close"
+fr = "Fermer"
+
+[phone.switch.close_session]
+en = "Close session…"
+fr = "Fermer la session…"
+
+[phone.switch.pane_position]
+en = "{position} of {count} · {detail}"
+fr = "{position} sur {count} · {detail}"
+
+[phone.switch.parked_count]
+en = "Parked for later · {count}"
+fr = "Mis de côté · {count}"
+
+[phone.switch.panes_in_tab_count]
+en = "{count, plural, one {# panes in this tab} other {# panes in this tab}}"
+fr = "{count, plural, one {# volet dans cet onglet} many {# volets dans cet onglet} other {# volets dans cet onglet}}"
+
+[phone.switch.other_tabs_in]
+en = "Other tabs in {space}"
+fr = "Autres onglets dans {space}"
+
+[phone.switch.open_as_tab]
+en = "Open {label} as a tab"
+fr = "Ouvrir {label} dans un nouvel onglet"
+
+[phone.switch.open_in_tab]
+en = "Open {label} in this tab"
+fr = "Ouvrir {label} dans cet onglet"
+
+[phone.switch.tab_description]
+en = "{title}, {sub}"
+fr = "{title}, {sub}"
+
+[phone.watch.watching]
+en = "Watching"
+fr = "Sous surveillance"
+
+[phone.watch.watch]
+en = "Watch"
+fr = "Surveiller"
+
+[phone.watch.open]
+en = "Open"
+fr = "Ouvrir"
+
+[phone.watch.bring_back]
+en = "Bring back"
+fr = "Ramener"
+
+[phone.watch.tuck_to_the_edge]
+en = "Tuck to the edge"
+fr = "Ranger sur le bord"
+
+[phone.watch.stop_watching]
+en = "Stop watching"
+fr = "Arrêter la surveillance"
+
+[phone.watch.watching_open]
+en = "Watching {pane}. Open it"
+fr = "Surveillance de {pane}. Ouvrir le volet"
+
+[phone.term_actions.shell_fallback]
+en = "shell"
+fr = "shell"
+
+[phone.term_actions.terminal_actions]
+en = "Terminal Actions"
+fr = "Actions du terminal"
+
+[phone.term_actions.paste]
+en = "Paste"
+fr = "Coller"
+
+[phone.term_actions.select_output]
+en = "Select Output"
+fr = "Sélectionner la sortie"
+
+[phone.term_actions.find]
+en = "Find"
+fr = "Rechercher"
+
+[phone.term_actions.keys]
+en = "Keys"
+fr = "Touches"
+
+[phone.term_actions.scrollback]
+en = "Scrollback"
+fr = "Historique de défilement"
+
+[phone.term_actions.command_history]
+en = "Command History…"
+fr = "Historique des commandes…"
+
+[phone.term_actions.insert_path]
+en = "Insert Path…"
+fr = "Insérer un chemin…"
+
+[phone.term_actions.open_scrollback_in_editor]
+en = "Open Scrollback in Editor"
+fr = "Ouvrir l’historique de défilement dans l’éditeur"
+
+[phone.term_actions.fold_long_output]
+en = "Fold Long Output"
+fr = "Replier les sorties longues"
+
+[phone.term_actions.shell]
+en = "Shell"
+fr = "Shell"
+
+[phone.term_actions.clear_screen_scrollback]
+en = "Clear Screen & Scrollback"
+fr = "Effacer l’écran et l’historique de défilement"
+
+[phone.term_actions.restart_shell]
+en = "Restart Shell"
+fr = "Redémarrer le shell"
+
+[phone.term_actions.ends]
+en = "Ends "
+fr = "Arrête "
+
+[phone.term_actions.which_is_still_running_and_starts_a_fresh]
+en = ", which is still running, and starts a fresh "
+fr = ", qui est toujours en cours d’exécution, et en lance un nouveau "
+
+[phone.term_actions.command_count]
+en = "{count, plural, one {# cmds} other {# cmds}}"
+fr = "{count, plural, one {# cmd} many {# cmd} other {# cmd}}"
+
+[phone.term_actions.line_count]
+en = "{count} ln"
+fr = "{count} lig."
+
+[phone.term_actions.restart]
+en = "Restart {name}"
+fr = "Redémarrer {name}"
+
+[phone.term_actions.restart_shell_question]
+en = "Restart the shell?"
+fr = "Redémarrer le shell ?"
+
+[phone.term_actions.scrollback_stays]
+en = ". The scrollback stays."
+fr = ". L’historique de défilement est conservé."
+
+[phone.term_actions.key_home]
+en = "Home"
+fr = "Home"
+
+[phone.term_actions.key_end]
+en = "End"
+fr = "End"
+
+[phone.term_actions.key_pgup]
+en = "Page up"
+fr = "Page précédente"
+
+[phone.term_actions.key_pgdn]
+en = "Page down"
+fr = "Page suivante"
+
+[phone.term_select.edit]
+en = "Edit"
+fr = "Modifier"
+
+[phone.term_select.copy]
+en = "Copy"
+fr = "Copier"
+
+[phone.term_select.paste]
+en = "Paste"
+fr = "Coller"
+
+[phone.term_select.select_line]
+en = "Select Line"
+fr = "Sélectionner la ligne"
+
+[phone.term_select.select_block]
+en = "Select Block"
+fr = "Sélectionner le bloc"
+
+[phone.term_select.more]
+en = "More"
+fr = "Plus"
+
+[phone.term_select.back]
+en = "Back"
+fr = "Retour"
+
+[phone.term_select.quote]
+en = "Quote"
+fr = "Citer"
+
+[phone.term_select.share]
+en = "Share…"
+fr = "Partager…"
+
+[phone.term_select.more_actions]
+en = "More Actions"
+fr = "Plus d’actions"
+
+[phone.term_select.find_selection]
+en = "Find “{short}{suffix}”"
+fr = "Rechercher « {short}{suffix} »"

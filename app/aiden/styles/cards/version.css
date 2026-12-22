@@ -1,0 +1,43 @@
+/* The Version widget's card (view/widgets/cards/version.rs), over the shared
+   frame in widget-cards.css. Classes: `.wgc-version-*`.
+
+   .wgc-version-up      the section saying where updates stand
+   .wgc-version-line    its icon and words, `data-tone` ok/warn tinting them */
+
+.wgc[data-widget='version'] {
+	.wgc-hero .wgc-cap {
+		max-width: 60%;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-version-line {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 22px;
+		color: var(--t2);
+		svg {
+			flex: none;
+			width: 13px;
+			height: 13px;
+			color: var(--t3);
+		}
+		&[data-tone='ok'] svg {
+			color: var(--ok);
+		}
+		&[data-tone='warn'] {
+			color: var(--warn-ink);
+			svg {
+				color: var(--warn);
+			}
+		}
+	}
+	.wgc-version-say {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+}

@@ -1,0 +1,52 @@
+# Arrow routes: an elbow between stacked boxes runs vertical first (out of
+# the top box's bottom, into the lower box's top, its middle leg halfway);
+# between boxes side by side it runs horizontal first, from side to side.
+# A straight arrow's middle handle bends it into a curve through the
+# pointer.
+size 1280 800
+seed empty
+run tool_rect
+down 160 100
+move 320 200
+up 320 200
+run tool_rect
+down 380 400
+move 540 500
+up 540 500
+run tool_rect
+down 700 120
+move 860 220
+up 860 220
+run tool_rect
+down 1000 380
+move 1160 480
+up 1160 480
+key Escape
+run tool_arrow
+click ".cv-style .cv-opt[aria-label=Elbow]"
+down 240 150
+move 400 300
+move 460 450
+up 460 450
+run tool_arrow
+down 780 170
+move 900 300
+move 1080 430
+up 1080 430
+key Escape
+wait 200
+shot arrow-routes-elbow
+run tool_arrow
+click ".cv-style .cv-opt[aria-label=Straight]"
+down 200 680
+move 400 680
+move 600 680
+up 600 680
+wait 200
+shot arrow-routes-straight
+down 400 680
+move 400 660
+move 400 620
+up 400 620
+wait 200
+shot arrow-routes-curved

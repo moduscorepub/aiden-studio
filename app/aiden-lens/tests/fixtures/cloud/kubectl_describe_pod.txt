@@ -1,0 +1,53 @@
+Name:             worker-5c8f7b9d44-lq7wn
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             node-a/10.0.0.5
+Start Time:       Tue, 29 Sep 2026 22:51:07 +0000
+Labels:           app=worker
+                  pod-template-hash=5c8f7b9d44
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.31
+IPs:
+  IP:           10.244.0.31
+Controlled By:  ReplicaSet/worker-5c8f7b9d44
+Containers:
+  worker:
+    Container ID:   containerd://7a1f0c3d9e2b
+    Image:          ghcr.io/acme/worker:2.3.0
+    Image ID:       ghcr.io/acme/worker@sha256:1c9e0a
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+    Ready:          False
+    Restart Count:  17
+    Environment:
+      QUEUE_URL:  redis://cache:6379
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8x2lk (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-8x2lk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  65m                  default-scheduler  Successfully assigned default/worker-5c8f7b9d44-lq7wn to node-a
+  Normal   Pulled     63m (x5 over 65m)    kubelet            Container image "ghcr.io/acme/worker:2.3.0" already present on machine
+  Warning  BackOff    2m (x290 over 65m)   kubelet            Back-off restarting failed container worker in pod worker-5c8f7b9d44-lq7wn_default(3e1f)

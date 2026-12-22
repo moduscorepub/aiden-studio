@@ -1,0 +1,51 @@
+[package]
+name = "aiden-files"
+description = "UI-free file tree engine: arena model and incremental flattening, natural sort, directory listing without stats, gitignore via aiden-vcs, git-status deltas, a path index and matcher, project search, file operations with undo records, and the worker that runs them locally or inside a daemon."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+aiden-i18n.workspace = true
+aiden-filetype.workspace = true
+flume.workspace = true
+memchr.workspace = true
+regex.workspace = true
+thiserror.workspace = true
+# The engine protocol's messages (`src/pb.rs`, generated from
+# `proto/files.proto`).
+prost.workspace = true
+# `Trashed` in undo records and `path`'s raw name bytes (plain data on every
+# target).
+aiden-os.workspace = true
+# Status summaries in events (plain data on every target; repositories on
+# native only).
+aiden-vcs.workspace = true
+
+# A browser has no filesystem: only the model, sort, matcher and protocol
+# types build for wasm32.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+parking_lot.workspace = true
+aiden-thread.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+# `index`: the scanner's `opendir`/`readdir`/`lstat`.
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+# The engine protocol's messages from `proto/files.proto`: protox compiles
+# the schema in pure Rust (no `protoc`), prost-build writes the Rust.
+[build-dependencies]
+prost-build.workspace = true
+protox.workspace = true
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

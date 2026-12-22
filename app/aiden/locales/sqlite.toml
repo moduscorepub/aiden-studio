@@ -1,0 +1,6145 @@
+# SQLite browser and editor.
+
+[sqlite.browse.add_one_with_new_record_or_press]
+en = "Add one with New Record (or press Tab past the last cell)."
+fr = "Ajoutez-en une avec « Nouvel enregistrement » (ou appuyez sur Tab dans la dernière cellule)."
+
+[sqlite.browse.bad_row_row]
+en = "bad row {row}"
+fr = "Ligne {row} non valide"
+
+[sqlite.browse.browse_data]
+en = "Browse Data"
+fr = "Parcourir les données"
+
+[sqlite.browse.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.browse.check_the_filters_and_display_formats_then]
+en = "Check the filters and display formats, then refresh (F5)."
+fr = "Vérifiez les filtres et les formats d’affichage, puis actualisez (F5)."
+
+[sqlite.browse.clear_the_filters_to_see_every_row]
+en = "Clear the filters to see every row."
+fr = "Effacez les filtres pour afficher toutes les lignes."
+
+[sqlite.browse.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.browse.create_one_in_execute_sql_with_create]
+en = "Create one in Execute SQL with CREATE TABLE, or import a CSV file from the database menu."
+fr = "Créez une table avec CREATE TABLE dans « Exécuter du SQL », ou importez un fichier CSV depuis le menu de la base de données."
+
+[sqlite.browse.data_browsers]
+en = "Data browsers"
+fr = "Explorateurs de données"
+
+[sqlite.browse.delete_record]
+en = "{count, plural, =0 {Delete record} one {Delete record} other {Delete records}}"
+fr = "{count, plural, =0 {Supprimer l’enregistrement} one {Supprimer l’enregistrement} other {Supprimer les enregistrements}}"
+
+[sqlite.browse.delete_records]
+en = "Delete records"
+fr = "Supprimer les enregistrements"
+
+[sqlite.browse.determining_row_count]
+en = "determining row count…"
+fr = "Comptage des lignes…"
+
+[sqlite.browse.duplicate_record]
+en = "{count, plural, =0 {Duplicate record} one {Duplicate record} other {Duplicate records}}"
+fr = "{count, plural, =0 {Dupliquer l’enregistrement} one {Dupliquer l’enregistrement} other {Dupliquer les enregistrements}}"
+
+[sqlite.browse.edit_cell]
+en = "Edit cell…"
+fr = "Modifier la cellule…"
+
+[sqlite.browse.expected_row_column]
+en = "expected ROW:COLUMN"
+fr = "Format attendu : ROW:COLUMN"
+
+[sqlite.browse.find]
+en = "Find"
+fr = "Rechercher"
+
+[sqlite.browse.find_and_replace]
+en = "Find and replace"
+fr = "Rechercher et remplacer"
+
+[sqlite.browse.go_to_row]
+en = "Go to row"
+fr = "Aller à la ligne"
+
+[sqlite.browse.it_was_dropped_or_renamed_pick_another]
+en = "It was dropped or renamed. Pick another table above."
+fr = "La table a été supprimée ou renommée. Choisissez-en une autre ci-dessus."
+
+[sqlite.browse.its_rows_show_here_ready_to_filter]
+en = "Its rows show here, ready to filter, sort and edit."
+fr = "Ses lignes s’affichent ici. Vous pouvez les filtrer, les trier et les modifier."
+
+[sqlite.browse.leave_it_empty_to_follow_the_table]
+en = "Leave it empty to follow the table's name."
+fr = "Laissez ce champ vide pour reprendre automatiquement le nom de la table."
+
+[sqlite.browse.load_and_select_all]
+en = "Load and Select All"
+fr = "Charger et tout sélectionner"
+
+[sqlite.browse.load_every_row_first]
+en = "Load every row first?"
+fr = "Charger d’abord toutes les lignes ?"
+
+[sqlite.browse.loading_a_big_table_can_take_a]
+en = "Loading a big table can take a while and a lot of memory."
+fr = "Le chargement d’une grande table peut prendre du temps et mobiliser beaucoup de mémoire."
+
+[sqlite.browse.new_data_browser]
+en = "New data browser"
+fr = "Nouvel explorateur de données"
+
+[sqlite.browse.new_record]
+en = "New Record"
+fr = "Nouvel enregistrement"
+
+[sqlite.browse.new_record_insert_values]
+en = "New Record · Insert Values…"
+fr = "Nouvel enregistrement · Insérer des valeurs…"
+
+[sqlite.browse.new_record_options]
+en = "New record options"
+fr = "Options du nouvel enregistrement"
+
+[sqlite.browse.no_browse_chord_k]
+en = "no browse chord {k}"
+fr = "Aucun raccourci de navigation pour {k}"
+
+[sqlite.browse.no_column_value]
+en = "no column {value}"
+fr = "Aucune colonne {value}"
+
+[sqlite.browse.no_rows_match_the_filters]
+en = "No rows match the filters"
+fr = "Aucune ligne ne correspond aux filtres"
+
+[sqlite.browse.no_rows_yet]
+en = "No rows yet"
+fr = "Aucune ligne pour le moment"
+
+[sqlite.browse.no_table_or_view_is_called_name]
+en = "no table or view is called {name}"
+fr = "Aucune table ni vue ne porte le nom {name}"
+
+[sqlite.browse.no_table_shows]
+en = "no table shows"
+fr = "Aucune table affichée"
+
+[sqlite.browse.no_tables_yet]
+en = "No tables yet"
+fr = "Aucune table pour le moment"
+
+[sqlite.browse.not_a_link_or_a_file]
+en = "Not a link or a file"
+fr = "Ni un lien ni un fichier"
+
+[sqlite.browse.not_all_rows_are_loaded_load_them]
+en = "Not all rows are loaded. Load them all before selecting everything?"
+fr = "Certaines lignes ne sont pas chargées. Toutes les charger avant de tout sélectionner ?"
+
+[sqlite.browse.nothing_selected_to_copy]
+en = "nothing selected to copy"
+fr = "Aucune sélection à copier"
+
+[sqlite.browse.opened_value]
+en = "Opened {value}"
+fr = "{value} ouvert"
+
+[sqlite.browse.paste]
+en = "Paste"
+fr = "Coller"
+
+[sqlite.browse.pick_a_table]
+en = "Pick a table"
+fr = "Choisir une table"
+
+[sqlite.browse.pick_a_table_to_browse]
+en = "Pick a table to browse"
+fr = "Choisir une table à parcourir"
+
+[sqlite.browse.references_value_column_hold_and_click_to]
+en = "References {value}({column})\nHold ⌘⇧ and click to jump there"
+fr = "Fait référence à {value}({column})\nMaintenez ⌘⇧ enfoncées et cliquez pour y accéder"
+
+[sqlite.browse.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[sqlite.browse.rename]
+en = "Rename"
+fr = "Renommer"
+
+[sqlite.browse.rename_data_browser]
+en = "Rename data browser"
+fr = "Renommer l’explorateur de données"
+
+[sqlite.browse.sqlite_couldn_t_read_the_rows]
+en = "SQLite couldn't read the rows"
+fr = "SQLite n’a pas pu lire les lignes"
+
+[sqlite.browse.table]
+en = "Table"
+fr = "Table"
+
+[sqlite.browse.table_or_view_to_browse]
+en = "Table or view to browse"
+fr = "Table ou vue à parcourir"
+
+[sqlite.browse.the_row_s_identity]
+en = "The row's identity"
+fr = "Identifiant de la ligne"
+
+[sqlite.browse.this_table_is_gone]
+en = "This table is gone"
+fr = "Cette table n’existe plus"
+
+[sqlite.browse.title]
+en = "Title"
+fr = "Titre"
+
+[sqlite.browse.type_a_row_number]
+en = "Type a row number"
+fr = "Saisir un numéro de ligne"
+
+[sqlite.browse.value_1_value_2_of_value_3]
+en = "{value_1} – {value_2} of {value_3}"
+fr = "{value_1} – {value_2} sur {value_3}"
+
+[sqlite.browse_clipboard.image]
+en = "Image"
+fr = "Image"
+
+[sqlite.browse_columns.case_sensitive]
+en = "Case sensitive"
+fr = "Respecter la casse"
+
+[sqlite.browse_columns.choose_a_new_encoding_for_all_tables]
+en = "Choose a new encoding for all tables."
+fr = "Choisissez un nouvel encodage pour toutes les tables."
+
+[sqlite.browse_columns.choose_a_new_encoding_for_this_table]
+en = "Choose a new encoding for this table."
+fr = "Choisissez un nouvel encodage pour cette table."
+
+[sqlite.browse_columns.choose_at_least_one_column]
+en = "Choose at least one column."
+fr = "Choisissez au moins une colonne."
+
+[sqlite.browse_columns.cleared_sorting]
+en = "Cleared sorting"
+fr = "Tri réinitialisé"
+
+[sqlite.browse_columns.close]
+en = "Close"
+fr = "Fermer"
+
+[sqlite.browse_columns.close_esc]
+en = "Close  Esc"
+fr = "Fermer  Esc"
+
+[sqlite.browse_columns.column_name]
+en = "Column name"
+fr = "Nom de la colonne"
+
+[sqlite.browse_columns.copied_column_name]
+en = "Copied column name"
+fr = "Nom de colonne copié"
+
+[sqlite.browse_columns.couldn_t_create_the_view]
+en = "Couldn't create the view"
+fr = "Impossible de créer la vue"
+
+[sqlite.browse_columns.couldn_t_set_the_encoding]
+en = "Couldn't set the encoding"
+fr = "Impossible de définir l’encodage"
+
+[sqlite.browse_columns.couldn_t_unlock_the_view]
+en = "Couldn't unlock the view"
+fr = "Impossible de déverrouiller la vue"
+
+[sqlite.browse_columns.create_view]
+en = "Create view"
+fr = "Créer une vue"
+
+[sqlite.browse_columns.created_view]
+en = "Created view"
+fr = "Vue créée"
+
+[sqlite.browse_columns.database_encoding]
+en = "Database encoding"
+fr = "Encodage de la base de données"
+
+[sqlite.browse_columns.database_encoding_2]
+en = "database encoding"
+fr = "encodage de la base de données"
+
+[sqlite.browse_columns.encoding]
+en = "Encoding"
+fr = "Encodage"
+
+[sqlite.browse_columns.enter_column_name]
+en = "Enter column name"
+fr = "Saisir le nom de la colonne"
+
+[sqlite.browse_columns.filter_this_column]
+en = "Filter this column…"
+fr = "Filtrer cette colonne…"
+
+[sqlite.browse_columns.find_column]
+en = "Find column"
+fr = "Rechercher une colonne"
+
+[sqlite.browse_columns.key_columns]
+en = "Key columns"
+fr = "Colonnes de la clé"
+
+[sqlite.browse_columns.lead_leave_it_empty_to_use_the]
+en = "{lead} Leave it empty to use the database encoding."
+fr = "{lead} Laissez ce champ vide pour utiliser l’encodage de la base de données."
+
+[sqlite.browse_columns.locked_view_editing]
+en = "Locked view editing"
+fr = "Modification de la vue verrouillée"
+
+[sqlite.browse_columns.next_column]
+en = "Next column"
+fr = "Colonne suivante"
+
+[sqlite.browse_columns.next_column_2]
+en = "Next column  ⏎"
+fr = "Colonne suivante  ⏎"
+
+[sqlite.browse_columns.no_column]
+en = "No column"
+fr = "Aucune colonne"
+
+[sqlite.browse_columns.no_column_tools_chord_has_that_id]
+en = "no column tools chord has that id"
+fr = "aucune combinaison de touches des outils de colonne ne porte cet identifiant"
+
+[sqlite.browse_columns.no_column_value]
+en = "no column {value}"
+fr = "aucune colonne {value}"
+
+[sqlite.browse_columns.no_table_is_browsed]
+en = "no table is browsed"
+fr = "aucune table n’est affichée"
+
+[sqlite.browse_columns.not_a_data_column]
+en = "not a data column"
+fr = "ce n’est pas une colonne de données"
+
+[sqlite.browse_columns.pick_a_pseudo_primary_key_columns_whose]
+en = "Pick a pseudo primary key: columns whose values identify each row"
+fr = "Choisir une pseudo-clé primaire : les colonnes dont les valeurs identifient chaque ligne"
+
+[sqlite.browse_columns.please_specify_the_view_name]
+en = "Please specify the view name."
+fr = "Indiquez le nom de la vue."
+
+[sqlite.browse_columns.previous_column]
+en = "Previous column"
+fr = "Colonne précédente"
+
+[sqlite.browse_columns.previous_column_2]
+en = "Previous column  ⇧⏎"
+fr = "Colonne précédente  ⇧⏎"
+
+[sqlite.browse_columns.save_as_view]
+en = "Save as view"
+fr = "Enregistrer en tant que vue"
+
+[sqlite.browse_columns.save_table_as]
+en = "Save table as"
+fr = "Enregistrer la table sous"
+
+[sqlite.browse_columns.set_encoding]
+en = "Set encoding"
+fr = "Définir l’encodage"
+
+[sqlite.browse_columns.set_encoding_for_all_tables]
+en = "Set encoding for all tables"
+fr = "Définir l’encodage de toutes les tables"
+
+[sqlite.browse_columns.sort_ascending]
+en = "Sort ascending"
+fr = "Trier par ordre croissant"
+
+[sqlite.browse_columns.sort_descending]
+en = "Sort descending"
+fr = "Trier par ordre décroissant"
+
+[sqlite.browse_columns.the_filtered_sorted_rows_of_sub_as]
+en = "The filtered, sorted rows of {sub} as a view"
+fr = "Les lignes filtrées et triées de {sub} sous forme de vue"
+
+[sqlite.browse_columns.there_is_already_an_object_with_that]
+en = "There is already an object with that name. Please choose a different name."
+fr = "Un objet porte déjà ce nom. Choisissez un autre nom."
+
+[sqlite.browse_columns.this_encoding_is_either_not_valid_or]
+en = "This encoding is either not valid or not supported."
+fr = "Cet encodage n’est pas valide ou n’est pas pris en charge."
+
+[sqlite.browse_columns.total_found]
+en = "{total} found"
+fr = "{total} trouvé(s)"
+
+[sqlite.browse_columns.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.browse_columns.unlock]
+en = "Unlock"
+fr = "Déverrouiller"
+
+[sqlite.browse_columns.unlock_view_editing]
+en = "Unlock view editing"
+fr = "Déverrouiller la modification de la vue"
+
+[sqlite.browse_columns.unlocked_view_editing]
+en = "Unlocked view editing"
+fr = "Modification de la vue déverrouillée"
+
+[sqlite.browse_columns.value_can_t_run_now]
+en = "{value} can't run now"
+fr = "Impossible d’exécuter {value} pour le moment"
+
+[sqlite.browse_columns.view_name]
+en = "View name"
+fr = "Nom de la vue"
+
+[sqlite.browse_condformats.add_format]
+en = "Add format"
+fr = "Ajouter un format"
+
+[sqlite.browse_condformats.add_one_to_color_the_cells_whose]
+en = "Add one to color the cells whose value matches a condition."
+fr = "Ajoutez un format pour colorer les cellules dont la valeur remplit une condition."
+
+[sqlite.browse_condformats.added_a_conditional_format]
+en = "Added a conditional format"
+fr = "Format conditionnel ajouté"
+
+[sqlite.browse_condformats.alignment]
+en = "Alignment"
+fr = "Alignement"
+
+[sqlite.browse_condformats.any_value]
+en = "Any value"
+fr = "Toute valeur"
+
+[sqlite.browse_condformats.background]
+en = "Background"
+fr = "Arrière-plan"
+
+[sqlite.browse_condformats.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.browse_condformats.clear_all]
+en = "Clear all"
+fr = "Tout effacer"
+
+[sqlite.browse_condformats.clear_all_conditional_formats_of_this_column]
+en = "Clear all conditional formats of this column?"
+fr = "Effacer tous les formats conditionnels de cette colonne ?"
+
+[sqlite.browse_condformats.cleared_conditional_formats]
+en = "Cleared conditional formats"
+fr = "Formats conditionnels effacés"
+
+[sqlite.browse_condformats.condition]
+en = "Condition"
+fr = "Condition"
+
+[sqlite.browse_condformats.conditional_formats]
+en = "Conditional formats"
+fr = "Formats conditionnels"
+
+[sqlite.browse_condformats.conditional_formats_for_name]
+en = "Conditional formats for “{name}”"
+fr = "Formats conditionnels pour « {name} »"
+
+[sqlite.browse_condformats.conditions_use_the_filter_grammar_5_null]
+en = "Conditions use the filter grammar: >5, =NULL, 1~9, /regex/, text containing a value. An empty condition styles every cell."
+fr = "Les conditions suivent la syntaxe des filtres : >5, =NULL, 1~9, /regex/, texte contenant une valeur. Si la condition est vide, le format s’applique à toutes les cellules."
+
+[sqlite.browse_condformats.count_plural_one_format_other_formats]
+en = "{count, plural, one {# format} other {# formats}}"
+fr = "{count, plural, one {# format} other {# formats}}"
+
+[sqlite.browse_condformats.every_format_in_the_list_goes_nothing]
+en = "Every format in the list goes; nothing is saved until you choose Save."
+fr = "Tous les formats de la liste seront supprimés. Aucune modification ne sera enregistrée tant que vous n’aurez pas choisi « Enregistrer »."
+
+[sqlite.browse_condformats.font]
+en = "Font"
+fr = "Police"
+
+[sqlite.browse_condformats.grid_font]
+en = "Grid font"
+fr = "Police de la grille"
+
+[sqlite.browse_condformats.move_down]
+en = "Move down"
+fr = "Déplacer vers le bas"
+
+[sqlite.browse_condformats.move_up]
+en = "Move up"
+fr = "Déplacer vers le haut"
+
+[sqlite.browse_condformats.no_conditional_formats]
+en = "No conditional formats"
+fr = "Aucun format conditionnel"
+
+[sqlite.browse_condformats.none_left]
+en = "none left"
+fr = "il n’en reste aucun"
+
+[sqlite.browse_condformats.remove_every_format_of_this_column]
+en = "Remove every format of this column"
+fr = "Supprimer tous les formats de cette colonne"
+
+[sqlite.browse_condformats.remove_format]
+en = "Remove format"
+fr = "Supprimer le format"
+
+[sqlite.browse_condformats.reset]
+en = "Reset…"
+fr = "Réinitialiser…"
+
+[sqlite.browse_condformats.sample_123]
+en = "Sample 123"
+fr = "Exemple 123"
+
+[sqlite.browse_condformats.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.browse_condformats.saved_conditional_formats]
+en = "Saved conditional formats"
+fr = "Formats conditionnels enregistrés"
+
+[sqlite.browse_condformats.size]
+en = "Size"
+fr = "Taille"
+
+[sqlite.browse_condformats.text_color]
+en = "Text color"
+fr = "Couleur du texte"
+
+[sqlite.browse_condformats.value_first_matching_format_wins]
+en = "{value} · first matching format wins"
+fr = "{value} · le premier format correspondant s’applique"
+
+[sqlite.browse_display.a_custom_format_must_apply_a_function]
+en = "A custom format must apply a function to the column, like upper(\"name\"), and return one value."
+fr = "Un format personnalisé doit appliquer une fonction à la colonne, comme upper(\"name\"), et renvoyer une seule valeur."
+
+[sqlite.browse_display.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[sqlite.browse_display.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.browse_display.display_format]
+en = "Display format"
+fr = "Format d’affichage"
+
+[sqlite.browse_display.display_format_of_name]
+en = "Display format of “{name}”"
+fr = "Format d’affichage de « {name} »"
+
+[sqlite.browse_display.expression]
+en = "Expression"
+fr = "Expression"
+
+[sqlite.browse_display.format]
+en = "Format"
+fr = "Format"
+
+[sqlite.browse_display.set_display_format]
+en = "Set display format"
+fr = "Définir le format d’affichage"
+
+[sqlite.browse_display.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.browse_display.value_cells_show_and_filters_match_the]
+en = "{value} · cells show, and filters match, the formatted value"
+fr = "{value} · les cellules affichent, et les filtres s’appliquent à, la valeur formatée"
+
+[sqlite.browse_edit.a_value_byte_blob]
+en = "a {value}-byte blob"
+fr = "un BLOB de {value} octets"
+
+[sqlite.browse_edit.can_t_paste_here]
+en = "Can't paste here"
+fr = "Impossible de coller ici"
+
+[sqlite.browse_edit.can_t_set_the_selection_to_null]
+en = "Can't set the selection to NULL"
+fr = "Impossible de définir la sélection sur NULL"
+
+[sqlite.browse_edit.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.browse_edit.column_name_has_a_not_null_constraint]
+en = "Column {name} has a NOT NULL constraint."
+fr = "La colonne {name} est soumise à une contrainte NOT NULL."
+
+[sqlite.browse_edit.couldn_t_apply_the_edit]
+en = "Couldn't apply the edit"
+fr = "Impossible d’appliquer la modification"
+
+[sqlite.browse_edit.couldn_t_read_the_file]
+en = "Couldn't read the file"
+fr = "Impossible de lire le fichier"
+
+[sqlite.browse_edit.cut_n_value]
+en = "Cut {n} {value}"
+fr = "Coupé : {n} {value}"
+
+[sqlite.browse_edit.emptied_a_cell]
+en = "Emptied a cell"
+fr = "Une cellule vidée"
+
+[sqlite.browse_edit.emptied_n_cells]
+en = "Emptied {n} cells"
+fr = "{n} cellules vidées"
+
+[sqlite.browse_edit.generated_columns_are_computed_by_sqlite]
+en = "Generated columns are computed by SQLite."
+fr = "Les colonnes générées sont calculées par SQLite."
+
+[sqlite.browse_edit.nothing_was_dropped]
+en = "Nothing was dropped"
+fr = "Aucun élément déposé"
+
+[sqlite.browse_edit.paste]
+en = "Paste"
+fr = "Coller"
+
+[sqlite.browse_edit.paste_anyway]
+en = "Paste anyway?"
+fr = "Coller quand même ?"
+
+[sqlite.browse_edit.pasted_an_image]
+en = "Pasted an image"
+fr = "Une image collée"
+
+[sqlite.browse_edit.pasted_n_value]
+en = "Pasted {n} {value}"
+fr = "Collage : {n} {value}"
+
+[sqlite.browse_edit.pasting_writes_past_the_selection_from_its]
+en = "Pasting writes past the selection, from its first cell."
+fr = "Le collage commence à la première cellule sélectionnée et déborde de la sélection."
+
+[sqlite.browse_edit.put_name_in_the_cell]
+en = "Put {name} in the cell"
+fr = "Insérer {name} dans la cellule"
+
+[sqlite.browse_edit.read_only_cell]
+en = "Read-only cell"
+fr = "Cellule en lecture seule"
+
+[sqlite.browse_edit.read_only_database]
+en = "Read-only database"
+fr = "Base de données en lecture seule"
+
+[sqlite.browse_edit.referenced_values]
+en = "Referenced values"
+fr = "Valeurs référencées"
+
+[sqlite.browse_edit.reopen_it_writable_to_edit]
+en = "Reopen it writable to edit."
+fr = "Rouvrir la base en mode écriture pour la modifier."
+
+[sqlite.browse_edit.set_column_to_value]
+en = "Set {column} to {value}"
+fr = "Définir {column} sur {value}"
+
+[sqlite.browse_edit.set_n_cells_to_null]
+en = "Set {n} cells to NULL"
+fr = "Définir {n} cellules sur NULL"
+
+[sqlite.browse_edit.set_to_null]
+en = "Set to NULL"
+fr = "Définir sur NULL"
+
+[sqlite.browse_edit.table_is_no_longer_open_in_browse]
+en = "{table} is no longer open in Browse Data."
+fr = "{table} n’est plus ouverte dans Parcourir les données."
+
+[sqlite.browse_edit.the_clipboard_holds_more_cells_than_the]
+en = "The clipboard holds more cells than the range selected."
+fr = "Le presse-papiers contient plus de cellules que la plage sélectionnée."
+
+[sqlite.browse_edit.the_column_shows_through_a_display_format]
+en = "The column shows through a display format; reset it to edit the stored value."
+fr = "Un format d’affichage est appliqué à la colonne. Réinitialisez-le pour modifier la valeur stockée."
+
+[sqlite.browse_edit.the_database_is_open_read_only]
+en = "The database is open read-only."
+fr = "La base de données est ouverte en lecture seule."
+
+[sqlite.browse_edit.the_grid_is_read_only]
+en = "The grid is read-only."
+fr = "La grille est en lecture seule."
+
+[sqlite.browse_edit.the_row_is_still_loading]
+en = "The row is still loading."
+fr = "La ligne est encore en cours de chargement."
+
+[sqlite.browse_edit.the_rowid_column_identifies_the_row_it]
+en = "The rowid column identifies the row; it isn't edited here."
+fr = "La colonne rowid identifie la ligne et ne peut pas être modifiée ici."
+
+[sqlite.browse_edit.the_rows_are_still_being_counted]
+en = "The rows are still being counted."
+fr = "Le décompte des lignes est toujours en cours."
+
+[sqlite.browse_edit.this_cell_can_t_be_edited]
+en = "This cell can't be edited."
+fr = "Cette cellule ne peut pas être modifiée."
+
+[sqlite.browse_edit.this_table_can_t_be_edited]
+en = "This table can't be edited."
+fr = "Cette table ne peut pas être modifiée."
+
+[sqlite.browse_edit.updated_value_cells]
+en = "Updated {value} cells"
+fr = "{value} cellules mises à jour"
+
+[sqlite.browse_edit.values_in_this_column]
+en = "Values in this column"
+fr = "Valeurs de cette colonne"
+
+[sqlite.browse_edit.views_are_read_only_until_editing_is]
+en = "Views are read-only until editing is unlocked with a pseudo primary key (header menu ▸ Unlock view editing)."
+fr = "Les vues sont en lecture seule tant que la modification n’a pas été déverrouillée à l’aide d’une pseudo-clé primaire (menu d’en-tête ▸ Déverrouiller la modification de la vue)."
+
+[sqlite.browse_filters.clear_all_conditional_formats]
+en = "Clear all conditional formats"
+fr = "Effacer tous les formats conditionnels"
+
+[sqlite.browse_filters.cleared_filters]
+en = "Cleared filters"
+fr = "Filtres effacés"
+
+[sqlite.browse_filters.edit_conditional_formats]
+en = "Edit conditional formats…"
+fr = "Modifier les formats conditionnels…"
+
+[sqlite.browse_filters.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[sqlite.browse_filters.filter_expressions]
+en = "Filter expressions"
+fr = "Expressions de filtre"
+
+[sqlite.browse_filters.filter_f_right_click_for_expressions]
+en = "Filter  ⌃⇧F · right-click for expressions"
+fr = "Filtrer  ⌃⇧F · clic droit pour accéder aux expressions"
+
+[sqlite.browse_filters.filter_in_any_column]
+en = "Filter in any column"
+fr = "Filtrer dans toutes les colonnes"
+
+[sqlite.browse_filters.filter_name]
+en = "Filter {name}"
+fr = "Filtre {name}"
+
+[sqlite.browse_filters.invalid_regular_expression_e]
+en = "Invalid regular expression: {e}"
+fr = "Expression régulière non valide : {e}"
+
+[sqlite.browse_filters.set_filter_expression]
+en = "Set filter expression"
+fr = "Définir l’expression du filtre"
+
+[sqlite.browse_filters.use_for_conditional_format]
+en = "Use for conditional format"
+fr = "Utiliser pour la mise en forme conditionnelle"
+
+[sqlite.browse_filters.what_s_this]
+en = "What's this?"
+fr = "Qu’est-ce que c’est ?"
+
+[sqlite.browse_find.1_replacement_made]
+en = "1 replacement made."
+fr = "1 remplacement effectué."
+
+[sqlite.browse_find.bad_pattern_e]
+en = "Bad pattern: {e}"
+fr = "Motif non valide : {e}"
+
+[sqlite.browse_find.find_in_the_table]
+en = "Find in the table"
+fr = "Rechercher dans la table"
+
+[sqlite.browse_find.no_match]
+en = "No match"
+fr = "Aucune correspondance"
+
+[sqlite.browse_find.replace]
+en = "Replace"
+fr = "Remplacer"
+
+[sqlite.browse_find.replace_all]
+en = "Replace All"
+fr = "Tout remplacer"
+
+[sqlite.browse_find.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "Réponse inattendue : {other}"
+
+[sqlite.browse_find.whole_cell]
+en = "Whole cell"
+fr = "Cellule entière"
+
+[sqlite.browse_formats.background_color]
+en = "Background color"
+fr = "Couleur d’arrière-plan"
+
+[sqlite.browse_formats.cleared_formats]
+en = "Cleared formats"
+fr = "Mise en forme effacée"
+
+[sqlite.browse_formats.conditional_formats]
+en = "Conditional formats…"
+fr = "Mises en forme conditionnelles…"
+
+[sqlite.browse_formats.font]
+en = "Font"
+fr = "Police"
+
+[sqlite.browse_formats.font_size]
+en = "Font size"
+fr = "Taille de police"
+
+[sqlite.browse_formats.format]
+en = "Format"
+fr = "Mise en forme"
+
+[sqlite.browse_formats.grid_font]
+en = "Grid font"
+fr = "Police de la grille"
+
+[sqlite.browse_formats.hide_format_toolbar]
+en = "Hide format toolbar"
+fr = "Masquer la barre de mise en forme"
+
+[sqlite.browse_formats.select_cells_or_columns_first]
+en = "Select cells or columns first"
+fr = "Sélectionnez d’abord des cellules ou des colonnes"
+
+[sqlite.browse_formats.text_color]
+en = "Text color"
+fr = "Couleur du texte"
+
+[sqlite.browse_records.added_a_record]
+en = "Added a record"
+fr = "Un enregistrement ajouté"
+
+[sqlite.browse_records.click_a_row_number_to_select_records]
+en = "Click a row number to select records."
+fr = "Cliquez sur un numéro de ligne pour sélectionner des enregistrements."
+
+[sqlite.browse_records.couldn_t_value]
+en = "Couldn't {value}"
+fr = "Impossible de {value}"
+
+[sqlite.browse_records.deleted_value_records]
+en = "{count, plural, one {Deleted a record} other {Deleted {shown} records}}"
+fr = "{count, plural, one {Un enregistrement supprimé} other {{shown} enregistrements supprimés}}"
+
+[sqlite.browse_records.duplicated_a_record]
+en = "Duplicated a record"
+fr = "Un enregistrement dupliqué"
+
+[sqlite.browse_records.duplicated_n_records]
+en = "Duplicated {n} records"
+fr = "{n} enregistrements dupliqués"
+
+[sqlite.browse_records.fill_them_in_then_save]
+en = "Fill them in, then save."
+fr = "Renseignez les valeurs, puis enregistrez."
+
+[sqlite.browse_records.select_a_record_first]
+en = "Select a record first"
+fr = "Sélectionnez d’abord un enregistrement"
+
+[sqlite.browse_records.some_rows_are_still_loading]
+en = "Some rows are still loading"
+fr = "Certaines lignes sont encore en cours de chargement"
+
+[sqlite.browse_records.the_engine_answered_something_else]
+en = "The engine answered something else"
+fr = "Le moteur a renvoyé une réponse inattendue"
+
+[sqlite.browse_records.the_table_needs_values_for_a_new]
+en = "The table needs values for a new record"
+fr = "Des valeurs sont requises pour ajouter un enregistrement à la table"
+
+[sqlite.browse_records.try_again_once_they_show]
+en = "Try again once they show."
+fr = "Réessayez une fois les lignes affichées."
+
+[sqlite.browse_records.z_undoes_it]
+en = "⌘Z undoes it"
+fr = "⌘Z pour annuler"
+
+[sqlite.cell.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[sqlite.cell.apply_data_to_cell]
+en = "Apply data to cell  ⌘⏎"
+fr = "Appliquer les données à la cellule  ⌘⏎"
+
+[sqlite.cell.apply_from_file]
+en = "Apply from file"
+fr = "Appliquer depuis un fichier"
+
+[sqlite.cell.auto]
+en = "Auto"
+fr = "Auto"
+
+[sqlite.cell.auto_format_pretty_print_on_loading_compact]
+en = "Auto-format: pretty print on loading, compact on saving."
+fr = "Formatage automatique : mise en forme lisible au chargement, format compact à l’enregistrement."
+
+[sqlite.cell.automatically_adjust_the_editor_mode_to_the]
+en = "Automatically adjust the editor mode to the loaded data type"
+fr = "Adapter automatiquement le mode de l’éditeur au type de données chargées"
+
+[sqlite.cell.binary]
+en = "Binary"
+fr = "Binaire"
+
+[sqlite.cell.binary_data_can_t_be_viewed_in]
+en = "Binary data can't be viewed in this mode"
+fr = "Les données binaires ne peuvent pas être affichées dans ce mode"
+
+[sqlite.cell.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.cell.cell_ext]
+en = "cell.{ext}"
+fr = "cell.{ext}"
+
+[sqlite.cell.choose_a_filename_to_export_data]
+en = "Choose a filename to export data"
+fr = "Choisir un nom de fichier pour exporter les données"
+
+[sqlite.cell.copied_hex_and_ascii]
+en = "Copied hex and ASCII"
+fr = "Données copiées en hexadécimal et en ASCII"
+
+[sqlite.cell.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.cell.couldn_t_evaluate_the_expression]
+en = "Couldn't evaluate the expression"
+fr = "Impossible d’évaluer l’expression"
+
+[sqlite.cell.couldn_t_export_the_cell]
+en = "Couldn't export the cell"
+fr = "Impossible d’exporter la cellule"
+
+[sqlite.cell.couldn_t_import_the_file]
+en = "Couldn't import the file"
+fr = "Impossible d’importer le fichier"
+
+[sqlite.cell.couldn_t_read_the_cell]
+en = "Couldn't read the cell"
+fr = "Impossible de lire la cellule"
+
+[sqlite.cell.couldn_t_read_the_file_back]
+en = "Couldn't read the file back"
+fr = "Impossible de relire le fichier"
+
+[sqlite.cell.couldn_t_write_a_temporary_file]
+en = "Couldn't write a temporary file"
+fr = "Impossible d’écrire le fichier temporaire"
+
+[sqlite.cell.discard]
+en = "Discard"
+fr = "Abandonner les modifications"
+
+[sqlite.cell.edit_cell]
+en = "Edit Cell"
+fr = "Modifier la cellule"
+
+[sqlite.cell.edit_cell_2]
+en = "Edit cell"
+fr = "Modifier la cellule"
+
+[sqlite.cell.editing_row_value_1_column_value_2]
+en = "Editing row={value_1}, column={value_2}"
+fr = "Modification : ligne={value_1}, colonne={value_2}"
+
+[sqlite.cell.editor_mode]
+en = "Editor mode"
+fr = "Mode de l’éditeur"
+
+[sqlite.cell.evaluation]
+en = "Evaluation"
+fr = "Évaluation"
+
+[sqlite.cell.export]
+en = "Export"
+fr = "Exporter"
+
+[sqlite.cell.export_to_file]
+en = "Export to file…"
+fr = "Exporter vers un fichier…"
+
+[sqlite.cell.exported_the_cell]
+en = "Exported the cell"
+fr = "Cellule exportée"
+
+[sqlite.cell.format]
+en = "Format"
+fr = "Formater"
+
+[sqlite.cell.image]
+en = "Image"
+fr = "Image"
+
+[sqlite.cell.image_data_can_t_be_viewed_in]
+en = "Image data can't be viewed in this mode"
+fr = "Impossible d’afficher les données d’image dans ce mode"
+
+[sqlite.cell.import_an_image_file_to_set_one]
+en = "Import an image file to set one."
+fr = "Importez un fichier image pour en ajouter une."
+
+[sqlite.cell.import_from_file]
+en = "Import from file…"
+fr = "Importer depuis un fichier…"
+
+[sqlite.cell.imported_into_the_cell]
+en = "Imported into the cell"
+fr = "Importé dans la cellule"
+
+[sqlite.cell.insert]
+en = "Insert"
+fr = "Insérer"
+
+[sqlite.cell.invalid_data_for_this_mode]
+en = "Invalid data for this mode"
+fr = "Données non valides pour ce mode"
+
+[sqlite.cell.json]
+en = "JSON"
+fr = "JSON"
+
+[sqlite.cell.lines_line_value]
+en = "{lines} line{value}"
+fr = "{lines} ligne{value}"
+
+[sqlite.cell.mode]
+en = "Mode"
+fr = "Mode"
+
+[sqlite.cell.more_cell_actions]
+en = "More cell actions"
+fr = "Autres actions sur la cellule"
+
+[sqlite.cell.name_changed_apply_the_saved_data_to]
+en = "{name} changed: apply the saved data to the cell, or cancel."
+fr = "{name} a été modifié : appliquez les données enregistrées à la cellule ou annulez."
+
+[sqlite.cell.no_cell_is_selected]
+en = "No cell is selected"
+fr = "Aucune cellule n’est sélectionnée"
+
+[sqlite.cell.no_cell_selected]
+en = "No cell selected"
+fr = "Aucune cellule sélectionnée"
+
+[sqlite.cell.no_sheet]
+en = "no sheet"
+fr = "aucune feuille"
+
+[sqlite.cell.no_sqlite_block]
+en = "no SQLite block"
+fr = "aucun bloc SQLite"
+
+[sqlite.cell.no_table_is_called_value]
+en = "no table is called {value}"
+fr = "aucune table ne s’appelle {value}"
+
+[sqlite.cell.not_an_image]
+en = "Not an image"
+fr = "Ce n’est pas une image"
+
+[sqlite.cell.not_svg]
+en = "Not SVG"
+fr = "Ce n’est pas du SVG"
+
+[sqlite.cell.opened_name_in_its_default_app_edit]
+en = "Opened {name} in its default app. Edit and save it there, then apply it here."
+fr = "{name} a été ouvert dans l’application par défaut. Modifiez-le et enregistrez-le dans cette application, puis appliquez les modifications ici."
+
+[sqlite.cell.paste]
+en = "Paste"
+fr = "Coller"
+
+[sqlite.cell.query_results_are_read_only]
+en = "Query results are read-only"
+fr = "Les résultats de la requête sont en lecture seule"
+
+[sqlite.cell.read_only]
+en = "read-only"
+fr = "lecture seule"
+
+[sqlite.cell.read_only_database]
+en = "Read-only database"
+fr = "Base de données en lecture seule"
+
+[sqlite.cell.reopen_it_writable_to_edit]
+en = "Reopen it writable to edit."
+fr = "Rouvrez la base en mode écriture pour la modifier."
+
+[sqlite.cell.result_row_value_1_value_2]
+en = "Result · row {value_1} · {value_2}"
+fr = "Résultat · ligne {value_1} · {value_2}"
+
+[sqlite.cell.right_to_left_text]
+en = "Right-to-left text"
+fr = "Texte de droite à gauche"
+
+[sqlite.cell.rtl_text]
+en = "RTL Text"
+fr = "Texte de droite à gauche"
+
+[sqlite.cell.select_a_cell_in_browse_or_in]
+en = "Select a cell in Browse or in a result to see and edit its value here."
+fr = "Sélectionnez une cellule dans la vue Parcourir ou dans un résultat pour afficher et modifier sa valeur ici."
+
+[sqlite.cell.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[sqlite.cell.set_as_null]
+en = "Set as NULL"
+fr = "Définir sur NULL"
+
+[sqlite.cell.show_browse_data_to_edit_its_cells]
+en = "Show Browse Data to edit its cells"
+fr = "Afficher la vue Parcourir les données pour modifier les cellules"
+
+[sqlite.cell.shown_size_apply_to_write_it]
+en = "{shown} · {size} · Apply to write it"
+fr = "{shown} · {size} · Appliquez pour l’écrire"
+
+[sqlite.cell.sort_keys]
+en = "Sort keys"
+fr = "Trier les clés"
+
+[sqlite.cell.sort_keys_when_pretty_print_is_on]
+en = "Sort Keys: when pretty print is on, will sort the json keys alphabetically."
+fr = "Trier les clés : trie les clés JSON par ordre alphabétique lorsque la mise en forme est activée."
+
+[sqlite.cell.svg]
+en = "SVG"
+fr = "SVG"
+
+[sqlite.cell.text]
+en = "Text"
+fr = "Texte"
+
+[sqlite.cell.the_database_is_open_read_only]
+en = "The database is open read-only"
+fr = "La base de données est ouverte en lecture seule"
+
+[sqlite.cell.the_database_isn_t_open]
+en = "the database isn't open"
+fr = "la base de données n’est pas ouverte"
+
+[sqlite.cell.the_edit_cell_sheet_has_no_cell]
+en = "the Edit Cell sheet has no cell"
+fr = "la feuille Modifier la cellule ne contient aucune cellule"
+
+[sqlite.cell.the_hex_editor_isn_t_editable]
+en = "the hex editor isn't editable"
+fr = "l’éditeur hexadécimal ne permet pas la modification"
+
+[sqlite.cell.the_mode_has_no_text_editor]
+en = "the mode has no text editor"
+fr = "ce mode ne dispose pas d’éditeur de texte"
+
+[sqlite.cell.this_cell_is_read_only]
+en = "This cell is read-only"
+fr = "Cette cellule est en lecture seule"
+
+[sqlite.cell.this_data_isn_t_an_image_aiden]
+en = "This data isn't an image Aiden can show. Try switching to Binary or Text mode."
+fr = "Ces données ne correspondent pas à une image que Aiden peut afficher. Essayez le mode Binaire ou Texte."
+
+[sqlite.cell.this_data_isn_t_text_try_switching]
+en = "This data isn't text. Try switching to Image or Binary mode."
+fr = "Ces données ne sont pas du texte. Essayez le mode Image ou Binaire."
+
+[sqlite.cell.this_table_or_view_can_t_be]
+en = "This table or view can't be edited"
+fr = "Cette table ou cette vue ne peut pas être modifiée"
+
+[sqlite.cell.try_switching_to_binary_mode]
+en = "Try switching to Binary mode."
+fr = "Essayez le mode Binaire."
+
+[sqlite.cell.try_switching_to_image_or_binary_mode]
+en = "Try switching to Image or Binary mode."
+fr = "Essayez le mode Image ou Binaire."
+
+[sqlite.cell.typing_inserts_click_or_press_insert_to]
+en = "Typing inserts; click (or press Insert) to overwrite instead"
+fr = "La saisie se fait en mode insertion. Cliquez ici (ou appuyez sur Insert) pour passer en mode remplacement"
+
+[sqlite.cell.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.cell.unsaved_data_in_the_cell_editor]
+en = "Unsaved data in the cell editor"
+fr = "Données non enregistrées dans l’éditeur de cellule"
+
+[sqlite.cell.value_1_row_value_2_value_3]
+en = "{value_1} · row {value_2} · {value_3}"
+fr = "{value_1} · ligne {value_2} · {value_3}"
+
+[sqlite.cell.value_has_no_column_column]
+en = "{value} has no column {column}"
+fr = "{value} ne contient pas de colonne {column}"
+
+[sqlite.cell.value_is_not_a_valid_url_or]
+en = "Value is not a valid URL or filename"
+fr = "La valeur ne correspond ni à une URL ni à un nom de fichier valide"
+
+[sqlite.cell.word_wrap]
+en = "Word wrap"
+fr = "Retour automatique à la ligne"
+
+[sqlite.cell.wrap]
+en = "Wrap"
+fr = "Renvoyer à la ligne"
+
+[sqlite.cell.xml]
+en = "XML"
+fr = "XML"
+
+[sqlite.cell_hex.bytes]
+en = "Bytes"
+fr = "Octets"
+
+[sqlite.database.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[sqlite.database.all_of_its_data_is_lost]
+en = "All of its data is lost."
+fr = "Toutes ses données sont perdues."
+
+[sqlite.database.all_of_their_data_is_lost]
+en = "All of their data is lost."
+fr = "Toutes leurs données sont perdues."
+
+[sqlite.database.an_in_memory_database_closing_it_loses]
+en = "An in-memory database: closing it loses its data"
+fr = "Base de données en mémoire : sa fermeture entraîne la perte de ses données"
+
+[sqlite.database.and_value_more]
+en = " (and {value} more)"
+fr = " (et {value} de plus)"
+
+[sqlite.database.area]
+en = "Area"
+fr = "Zone"
+
+[sqlite.database.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.database.clear_list]
+en = "Clear list"
+fr = "Vider la liste"
+
+[sqlite.database.clear_list_2]
+en = "Clear List"
+fr = "Vider la liste"
+
+[sqlite.database.close]
+en = "Close"
+fr = "Fermer"
+
+[sqlite.database.close_database]
+en = "Close database"
+fr = "Fermer la base de données"
+
+[sqlite.database.close_database_2]
+en = "Close database?"
+fr = "Fermer la base de données ?"
+
+[sqlite.database.close_sheet]
+en = "Close sheet"
+fr = "Fermer la feuille"
+
+[sqlite.database.close_this_in_memory_database]
+en = "Close this in-memory database?"
+fr = "Fermer cette base de données en mémoire ?"
+
+[sqlite.database.close_value_in_memory_databases]
+en = "Close {value} in-memory databases?"
+fr = "Fermer {value} bases de données en mémoire ?"
+
+[sqlite.database.collation_needed_proceed]
+en = "Collation needed! Proceed?"
+fr = "Règle de comparaison requise ! Continuer ?"
+
+[sqlite.database.couldn_t_open_name]
+en = "Couldn't open {name}"
+fr = "Impossible d’ouvrir {name}"
+
+[sqlite.database.couldn_t_read_name]
+en = "Couldn't read {name}"
+fr = "Impossible de lire {name}"
+
+[sqlite.database.couldn_t_read_the_project]
+en = "Couldn't read the project"
+fr = "Impossible de lire le projet"
+
+[sqlite.database.couldn_t_read_the_project_e]
+en = "Couldn't read the project: {e}"
+fr = "Impossible de lire le projet : {e}"
+
+[sqlite.database.couldn_t_revert_changes]
+en = "Couldn't revert changes"
+fr = "Impossible d’annuler les modifications"
+
+[sqlite.database.couldn_t_save_the_database]
+en = "Couldn't save the database"
+fr = "Impossible d’enregistrer la base de données"
+
+[sqlite.database.couldn_t_undo]
+en = "Couldn't undo"
+fr = "Impossible d’annuler la dernière action"
+
+[sqlite.database.couldn_t_write_changes]
+en = "Couldn't write changes"
+fr = "Impossible d’écrire les modifications"
+
+[sqlite.database.create]
+en = "Create"
+fr = "Créer"
+
+[sqlite.database.database]
+en = "Database"
+fr = "Base de données"
+
+[sqlite.database.database_menu]
+en = "Database menu"
+fr = "Menu de la base de données"
+
+[sqlite.database.discard]
+en = "Discard"
+fr = "Abandonner"
+
+[sqlite.database.discarding_leaves_each_file_as_it_was]
+en = "Discarding leaves each file as it was last written; in-memory databases lose their data either way."
+fr = "Si vous abandonnez les modifications, chaque fichier restera dans son dernier état enregistré. Dans tous les cas, les bases de données en mémoire perdront leurs données."
+
+[sqlite.database.discarding_them_leaves_the_file_as_it]
+en = "Discarding them leaves the file as it was last written."
+fr = "Si vous abandonnez les modifications, le fichier restera dans son dernier état enregistré."
+
+[sqlite.database.drag_to_resize]
+en = "Drag to resize"
+fr = "Faire glisser pour redimensionner"
+
+[sqlite.database.everything_since_the_last_write_goes_back]
+en = "Everything since the last write goes back to how it was."
+fr = "Toutes les modifications depuis le dernier enregistrement seront annulées."
+
+[sqlite.database.extensions_load_only_on_this_machine]
+en = "Extensions load only on this machine"
+fr = "Les extensions ne se chargent que sur cette machine"
+
+[sqlite.database.failed_action]
+en = "Failed: {action}"
+fr = "Échec : {action}"
+
+[sqlite.database.if_you_choose_to_proceed_be_aware]
+en = "If you choose to proceed, be aware bad things can happen to your database. Create a backup!"
+fr = "Si vous continuez, vous risquez d’endommager votre base de données. Faites une sauvegarde !"
+
+[sqlite.database.in_memory]
+en = "in memory"
+fr = "en mémoire"
+
+[sqlite.database.name_isn_t_connected]
+en = "{name} isn't connected"
+fr = "{name} n’est pas connecté"
+
+[sqlite.database.name_lost_this_database_s_unwritten_changes]
+en = "{name} lost this database's unwritten changes"
+fr = "{name} a perdu les modifications non enregistrées de cette base de données"
+
+[sqlite.database.name_opens_databases_without_the_extensions_preferences]
+en = "{name} opens databases without the extensions Preferences name."
+fr = "{name} ouvre les bases de données sans les extensions indiquées dans les préférences."
+
+[sqlite.database.name_runs_an_older_aiden]
+en = "{name} runs an older Aiden"
+fr = "{name} utilise une version plus ancienne de Aiden"
+
+[sqlite.database.new_database]
+en = "New database"
+fr = "Nouvelle base de données"
+
+[sqlite.database.new_database_2]
+en = "New Database…"
+fr = "Nouvelle base de données…"
+
+[sqlite.database.new_in_memory_database]
+en = "New In-Memory Database"
+fr = "Nouvelle base de données en mémoire"
+
+[sqlite.database.no]
+en = "No"
+fr = "Non"
+
+[sqlite.database.no_recent_databases]
+en = "No recent databases"
+fr = "Aucune base de données récente"
+
+[sqlite.database.not_a_project_file]
+en = "Not a project file"
+fr = "Ce fichier n’est pas un fichier de projet"
+
+[sqlite.database.not_connected]
+en = "Not connected"
+fr = "Non connecté"
+
+[sqlite.database.open]
+en = "Open"
+fr = "Ouvrir"
+
+[sqlite.database.open_another]
+en = "Open another…"
+fr = "En ouvrir une autre…"
+
+[sqlite.database.open_database]
+en = "Open database"
+fr = "Ouvrir la base de données"
+
+[sqlite.database.open_database_2]
+en = "Open database…"
+fr = "Ouvrir une base de données…"
+
+[sqlite.database.open_database_3]
+en = "Open Database…"
+fr = "Ouvrir une base de données…"
+
+[sqlite.database.open_database_read_only]
+en = "Open database read-only…"
+fr = "Ouvrir une base de données en lecture seule…"
+
+[sqlite.database.open_database_read_only_2]
+en = "Open Database Read-Only…"
+fr = "Ouvrir une base de données en lecture seule…"
+
+[sqlite.database.open_databases_there]
+en = "open databases there"
+fr = "y ouvrir des bases de données"
+
+[sqlite.database.open_recent]
+en = "Open recent"
+fr = "Ouvrir un élément récent"
+
+[sqlite.database.open_recent_database]
+en = "Open Recent Database"
+fr = "Ouvrir une base de données récente"
+
+[sqlite.database.opened_read_only_changes_can_t_be]
+en = "Opened read-only: changes can't be written"
+fr = "Ouverte en lecture seule : impossible d’enregistrer les modifications"
+
+[sqlite.database.opened_read_only_from_the_recent_list]
+en = "Opened read-only from the recent list"
+fr = "Ouverte en lecture seule depuis la liste des bases récentes"
+
+[sqlite.database.opened_with_problems]
+en = "Opened with problems"
+fr = "Ouverte malgré des problèmes"
+
+[sqlite.database.opening_the_project_reopens_its_database]
+en = "Opening the project reopens its database."
+fr = "L’ouverture du projet rouvre sa base de données."
+
+[sqlite.database.ran_name]
+en = "Ran {name}"
+fr = "{name} exécuté"
+
+[sqlite.database.read_only]
+en = "read-only"
+fr = "lecture seule"
+
+[sqlite.database.reading]
+en = "Reading file"
+fr = "Lecture"
+
+[sqlite.database.reading_the_whole_file]
+en = "Reading the whole file: the row count and queries over every row wait for it"
+fr = "Lecture du fichier entier : le nombre de lignes et les requêtes sur toutes les lignes attendent la fin de cette lecture"
+
+[sqlite.database.reopening_drops_unwritten_changes]
+en = "Reopening drops unwritten changes."
+fr = "La réouverture efface les modifications non enregistrées."
+
+[sqlite.database.revert]
+en = "Revert"
+fr = "Annuler les modifications"
+
+[sqlite.database.revert_changes]
+en = "Revert changes…"
+fr = "Annuler les modifications…"
+
+[sqlite.database.revert_changes_2]
+en = "Revert changes?"
+fr = "Annuler les modifications ?"
+
+[sqlite.database.revert_the_changes_to_name]
+en = "Revert the changes to “{name}”?"
+fr = "Annuler les modifications apportées à « {name} » ?"
+
+[sqlite.database.reverted_changes]
+en = "Reverted changes"
+fr = "Modifications annulées"
+
+[sqlite.database.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.database.save_database_as]
+en = "Save database as"
+fr = "Enregistrer la base de données sous"
+
+[sqlite.database.save_database_as_2]
+en = "Save Database As…"
+fr = "Enregistrer la base de données sous…"
+
+[sqlite.database.save_database_as_copies_the_database_as]
+en = "Save database as copies the database as it was last written."
+fr = "« Enregistrer la base de données sous » copie la dernière version enregistrée de la base."
+
+[sqlite.database.saved_the_database]
+en = "Saved the database"
+fr = "Base de données enregistrée"
+
+[sqlite.database.sheet]
+en = "Sheet"
+fr = "Feuille"
+
+[sqlite.database.sql_log]
+en = "SQL log"
+fr = "Journal SQL"
+
+[sqlite.database.sqlite_database]
+en = "SQLite database"
+fr = "Base de données SQLite"
+
+[sqlite.database.sqlite_database_name]
+en = "SQLite database {name}"
+fr = "Base de données SQLite {name}"
+
+[sqlite.database.sqlite_project_files_value]
+en = "SQLite project files (*.{value})"
+fr = "Fichiers de projet SQLite (*.{value})"
+
+[sqlite.database.sqlite_refused]
+en = "SQLite refused"
+fr = "Opération refusée par SQLite"
+
+[sqlite.database.state_the_database_opens_once_name_is]
+en = "{state}. The database opens once {name} is back."
+fr = "{state}. La base de données s’ouvrira dès que {name} sera de nouveau disponible."
+
+[sqlite.database.the_file_closed]
+en = "The file closed"
+fr = "Fichier fermé"
+
+[sqlite.database.the_file_isn_t_text]
+en = "The file isn't text."
+fr = "Ce n’est pas un fichier texte."
+
+[sqlite.database.the_host]
+en = "The host"
+fr = "L’hôte"
+
+[sqlite.database.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[sqlite.database.undid_the_last_change]
+en = "Undid the last change"
+fr = "Dernière modification annulée"
+
+[sqlite.database.undo_last_change]
+en = "Undo last change"
+fr = "Annuler la dernière modification"
+
+[sqlite.database.unwritten_changes]
+en = "Unwritten changes"
+fr = "Modifications non enregistrées"
+
+[sqlite.database.unwritten_changes_s]
+en = "Unwritten changes  ⌘S"
+fr = "Modifications non enregistrées  ⌘S"
+
+[sqlite.database.value_databases_have_unwritten_changes_write_them]
+en = "{value} databases have unwritten changes. Write them before closing?"
+fr = "{value} bases de données contiennent des modifications non enregistrées. Les enregistrer avant de fermer ?"
+
+[sqlite.database.view]
+en = "View"
+fr = "Vue"
+
+[sqlite.database.write_changes]
+en = "Write Changes"
+fr = "Enregistrer les modifications"
+
+[sqlite.database.write_or_revert_the_changes_first]
+en = "Write or revert the changes first"
+fr = "Enregistrer ou annuler d’abord les modifications"
+
+[sqlite.database.write_the_changes_to_name_before_closing]
+en = "Write the changes to “{name}” before closing?"
+fr = "Enregistrer les modifications dans « {name} » avant de fermer ?"
+
+[sqlite.database.wrote_changes]
+en = "Wrote changes"
+fr = "Modifications enregistrées"
+
+[sqlite.database.yes]
+en = "Yes"
+fr = "Oui"
+
+[sqlite.database.yes_don_t_ask_again]
+en = "Yes. Don't ask again"
+fr = "Oui. Ne plus demander"
+
+[sqlite.dialogs.a_table_from_csv_files]
+en = "A table from CSV files"
+fr = "Une table à partir de fichiers CSV"
+
+[sqlite.dialogs.another_import_or_export_runs]
+en = "Another import or export runs"
+fr = "Une autre importation ou exportation est en cours"
+
+[sqlite.dialogs.couldn_t_save_the_export]
+en = "Couldn't save the export"
+fr = "Impossible d’enregistrer l’exportation"
+
+[sqlite.dialogs.create_index]
+en = "Create Index…"
+fr = "Créer un index…"
+
+[sqlite.dialogs.create_table]
+en = "Create Table…"
+fr = "Créer une table…"
+
+[sqlite.dialogs.csv_or_json_tables_and_views]
+en = "CSV or JSON, tables and views"
+fr = "Tables et vues au format CSV ou JSON"
+
+[sqlite.dialogs.database_from_sql_file]
+en = "Database from SQL file…"
+fr = "Créer une base de données à partir d’un fichier SQL…"
+
+[sqlite.dialogs.database_to_sql_file]
+en = "Database to SQL file…"
+fr = "Exporter la base de données dans un fichier SQL…"
+
+[sqlite.dialogs.dropped_files]
+en = "Dropped files"
+fr = "Fichiers déposés"
+
+[sqlite.dialogs.export]
+en = "Export"
+fr = "Exporter"
+
+[sqlite.dialogs.export_2]
+en = "Export…"
+fr = "Exporter…"
+
+[sqlite.dialogs.export_data]
+en = "Export data"
+fr = "Exporter les données"
+
+[sqlite.dialogs.export_sql]
+en = "Export SQL"
+fr = "Exporter en SQL"
+
+[sqlite.dialogs.import]
+en = "Import"
+fr = "Importer"
+
+[sqlite.dialogs.import_csv]
+en = "Import CSV"
+fr = "Importer un fichier CSV"
+
+[sqlite.dialogs.modify_table]
+en = "Modify Table"
+fr = "Modifier la table"
+
+[sqlite.dialogs.no_dialog_is_open]
+en = "no dialog is open"
+fr = "aucune boîte de dialogue n’est ouverte"
+
+[sqlite.dialogs.no_index_is_called_name]
+en = "no index is called {name}"
+fr = "aucun index ne porte le nom {name}"
+
+[sqlite.dialogs.no_sqlite_block]
+en = "no SQLite block"
+fr = "aucun bloc SQLite"
+
+[sqlite.dialogs.no_table_or_view_is_called_name]
+en = "no table or view is called {name}"
+fr = "aucune table ni vue ne porte le nom {name}"
+
+[sqlite.dialogs.only_import_takes_more_than_one_file]
+en = "Only Import takes more than one file."
+fr = "Seule l’importation accepte plusieurs fichiers."
+
+[sqlite.dialogs.row_n_isn_t_there_1_rows]
+en = "row {n} isn't there (1–{rows})"
+fr = "la ligne {n} n’existe pas (1–{rows})"
+
+[sqlite.dialogs.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[sqlite.dialogs.table_from_csv_data_in_clipboard]
+en = "Table from CSV data in Clipboard…"
+fr = "Créer une table à partir des données CSV du presse-papiers…"
+
+[sqlite.dialogs.table_from_csv_file]
+en = "Table from CSV file…"
+fr = "Créer une table à partir d’un fichier CSV…"
+
+[sqlite.dialogs.table_s_as_csv_file]
+en = "Table(s) as CSV file…"
+fr = "Exporter une ou plusieurs tables en CSV…"
+
+[sqlite.dialogs.table_s_to_json]
+en = "Table(s) to JSON…"
+fr = "Exporter une ou plusieurs tables en JSON…"
+
+[sqlite.dialogs.the_database_as_sql_statements]
+en = "The database as SQL statements"
+fr = "La base de données sous forme d’instructions SQL"
+
+[sqlite.dialogs.the_database_closed]
+en = "The database closed"
+fr = "Base de données fermée"
+
+[sqlite.dialogs.wait_for_it_or_stop_it_first]
+en = "Wait for it or stop it first."
+fr = "Attendez la fin de l’opération ou arrêtez-la d’abord."
+
+[sqlite.dialogs.what_should_happen_with_the_dropped_file]
+en = "What should happen with the dropped file?"
+fr = "Que faire du fichier déposé ?"
+
+[sqlite.dialogs.what_should_happen_with_the_n_dropped]
+en = "What should happen with the {n} dropped files?"
+fr = "Que faire des {n} fichiers déposés ?"
+
+[sqlite.dialogs_add_record.add_record]
+en = "Add record"
+fr = "Ajouter un enregistrement"
+
+[sqlite.dialogs_add_record.add_record_isn_t_open]
+en = "Add Record isn't open"
+fr = "La boîte de dialogue « Ajouter un enregistrement » n’est pas ouverte"
+
+[sqlite.dialogs_add_record.are_you_sure_you_want_to_restore]
+en = "Are you sure you want to restore all the entered values to their defaults?"
+fr = "Rétablir les valeurs par défaut de tous les champs renseignés ?"
+
+[sqlite.dialogs_add_record.auto_increment]
+en = "Auto-increment"
+fr = "Incrémentation automatique"
+
+[sqlite.dialogs_add_record.blank_every_value_so_each_column_gets]
+en = "Blank every value so each column gets its default"
+fr = "Vider tous les champs pour appliquer la valeur par défaut de chaque colonne"
+
+[sqlite.dialogs_add_record.bold_not_null]
+en = "Bold: not null"
+fr = "En gras : valeur non nulle"
+
+[sqlite.dialogs_add_record.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.dialogs_add_record.check_constraint_check]
+en = "Check constraint · {check}"
+fr = "Contrainte CHECK · {check}"
+
+[sqlite.dialogs_add_record.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.dialogs_add_record.default_value_default]
+en = "Default value · {default}"
+fr = "Valeur par défaut · {default}"
+
+[sqlite.dialogs_add_record.empty_string]
+en = "Empty string"
+fr = "Chaîne vide"
+
+[sqlite.dialogs_add_record.empty_string_2]
+en = "empty string"
+fr = "chaîne vide"
+
+[sqlite.dialogs_add_record.error_adding_record_e]
+en = "Error adding record: {e}"
+fr = "Erreur lors de l’ajout de l’enregistrement : {e}"
+
+[sqlite.dialogs_add_record.every_value_goes_back_to_blank_so]
+en = "Every value goes back to blank, so each column gets its default."
+fr = "Tous les champs sont vidés pour que chaque colonne reprenne sa valeur par défaut."
+
+[sqlite.dialogs_add_record.foreign_key]
+en = "Foreign key"
+fr = "Clé étrangère"
+
+[sqlite.dialogs_add_record.foreign_key_fk]
+en = "Foreign key · {fk}"
+fr = "Clé étrangère · {fk}"
+
+[sqlite.dialogs_add_record.generated_sqlite_computes_it]
+en = "Generated: SQLite computes it"
+fr = "Valeur générée par SQLite"
+
+[sqlite.dialogs_add_record.insert]
+en = "Insert"
+fr = "Insérer"
+
+[sqlite.dialogs_add_record.inserted_a_record_into_table]
+en = "Inserted a record into {table}"
+fr = "Un enregistrement a été inséré dans {table}"
+
+[sqlite.dialogs_add_record.into_value_1_table_n_column_value]
+en = "Into {kind, select, view {view } other {}}{table} · {count, plural, one {{count} column} other {{count} columns}}"
+fr = "Dans {kind, select, view {la vue } other {}}{table} · {count, plural, one {{count} colonne} other {{count} colonnes}}"
+
+[sqlite.dialogs_add_record.italic_blank_gets_its_default]
+en = "Italic: blank, gets its default"
+fr = "En italique : champ vide, valeur par défaut"
+
+[sqlite.dialogs_add_record.leave_blank_default]
+en = "Leave blank (default)"
+fr = "Laisser vide (valeur par défaut)"
+
+[sqlite.dialogs_add_record.no_columns_the_record_gets_sqlite_s]
+en = "No columns: the record gets SQLite's defaults."
+fr = "Aucune colonne : SQLite applique ses valeurs par défaut à l’enregistrement."
+
+[sqlite.dialogs_add_record.no_such_table]
+en = "No such table"
+fr = "Table introuvable"
+
+[sqlite.dialogs_add_record.not_null]
+en = "Not null"
+fr = "Non nul"
+
+[sqlite.dialogs_add_record.primary_key]
+en = "Primary key"
+fr = "Clé primaire"
+
+[sqlite.dialogs_add_record.records_can_t_be_added]
+en = "Records can't be added."
+fr = "Impossible d’ajouter des enregistrements."
+
+[sqlite.dialogs_add_record.restore_defaults]
+en = "Restore defaults"
+fr = "Rétablir les valeurs par défaut"
+
+[sqlite.dialogs_add_record.restore_defaults_2]
+en = "Restore Defaults"
+fr = "Rétablir les valeurs par défaut"
+
+[sqlite.dialogs_add_record.set_null]
+en = "Set NULL"
+fr = "Définir sur NULL"
+
+[sqlite.dialogs_add_record.set_null_caps]
+en = "Set NULL  {caps}"
+fr = "Définir sur NULL  {caps}"
+
+[sqlite.dialogs_add_record.set_to_null]
+en = "Set to NULL"
+fr = "Définir sur NULL"
+
+[sqlite.dialogs_add_record.sql_to_run]
+en = "SQL to run"
+fr = "SQL à exécuter"
+
+[sqlite.dialogs_add_record.the_database_is_read_only]
+en = "The database is read-only"
+fr = "La base de données est en lecture seule"
+
+[sqlite.dialogs_add_record.tip_set_null_caps]
+en = "{tip}\nSet NULL  {caps}"
+fr = "{tip}\nDéfinir sur NULL  {caps}"
+
+[sqlite.dialogs_add_record.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.dialogs_add_record.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.dialogs_add_record.unique_constraint]
+en = "Unique constraint"
+fr = "Contrainte d’unicité"
+
+[sqlite.dialogs_add_record.use_the_default_v]
+en = "Use the default ({v})"
+fr = "Utiliser la valeur par défaut ({v})"
+
+[sqlite.dialogs_add_record.value]
+en = "Value"
+fr = "Valeur"
+
+[sqlite.dialogs_add_record.value_is_a_generated_column]
+en = "{value} is a generated column"
+fr = "{value} est une colonne générée"
+
+[sqlite.dialogs_add_record.value_of_value]
+en = "Value of {value}"
+fr = "Valeur de {value}"
+
+[sqlite.dialogs_add_record.value_options]
+en = "Value options"
+fr = "Options de valeur"
+
+[sqlite.dialogs_add_record.value_options_for_value]
+en = "Value options for {value}"
+fr = "Options de valeur pour {value}"
+
+[sqlite.dialogs_add_record.values]
+en = "Values"
+fr = "Valeurs"
+
+[sqlite.dialogs_edit_index.add_a_column_or_an_expression]
+en = "Add a column or an expression"
+fr = "Ajouter une colonne ou une expression"
+
+[sqlite.dialogs_edit_index.add_expression_column]
+en = "Add expression column"
+fr = "Ajouter une colonne d’expression"
+
+[sqlite.dialogs_edit_index.add_to_index]
+en = "Add to index"
+fr = "Ajouter à l’index"
+
+[sqlite.dialogs_edit_index.add_to_index_2]
+en = "Add to index  ⏎"
+fr = "Ajouter à l’index  ⏎"
+
+[sqlite.dialogs_edit_index.choose_a_table]
+en = "Choose a table"
+fr = "Choisir une table"
+
+[sqlite.dialogs_edit_index.choose_a_table_2]
+en = "Choose a table…"
+fr = "Choisir une table…"
+
+[sqlite.dialogs_edit_index.choose_a_table_first]
+en = "Choose a table first."
+fr = "Choisir d’abord une table."
+
+[sqlite.dialogs_edit_index.collate_collate]
+en = "COLLATE {collate}"
+fr = "COLLATE {collate}"
+
+[sqlite.dialogs_edit_index.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.dialogs_edit_index.column_or_expression]
+en = "Column or expression"
+fr = "Colonne ou expression"
+
+[sqlite.dialogs_edit_index.couldn_t_set_a_savepoint_to_return]
+en = "Couldn't set a savepoint to return to: {e}"
+fr = "Impossible de créer un point de sauvegarde auquel revenir : {e}"
+
+[sqlite.dialogs_edit_index.couldn_t_take_the_changes_back]
+en = "Couldn't take the changes back"
+fr = "Impossible d’annuler les modifications"
+
+[sqlite.dialogs_edit_index.create]
+en = "Create"
+fr = "Créer"
+
+[sqlite.dialogs_edit_index.create_index]
+en = "Create index"
+fr = "Créer un index"
+
+[sqlite.dialogs_edit_index.default]
+en = "Default"
+fr = "Par défaut"
+
+[sqlite.dialogs_edit_index.double_click_a_table_column_or_press]
+en = "Double-click a table column or press → to add it; {braces} adds an expression."
+fr = "Double-cliquer sur une colonne de la table ou appuyer sur → pour l’ajouter ; {braces} ajoute une expression."
+
+[sqlite.dialogs_edit_index.edit_index]
+en = "Edit index"
+fr = "Modifier l’index"
+
+[sqlite.dialogs_edit_index.edit_index_isn_t_open]
+en = "Edit Index isn't open"
+fr = "La boîte de dialogue « Modifier l’index » n’est pas ouverte"
+
+[sqlite.dialogs_edit_index.every_column_is_in_the_index]
+en = "Every column is in the index."
+fr = "Toutes les colonnes figurent dans l’index."
+
+[sqlite.dialogs_edit_index.expression_e_g_lower_name]
+en = "Expression, e.g. lower(name)"
+fr = "Expression, p. ex. lower(name)"
+
+[sqlite.dialogs_edit_index.expression_value]
+en = "Expression {value}"
+fr = "Expression {value}"
+
+[sqlite.dialogs_edit_index.iid_saving_drops_it_and_creates_it]
+en = "{iid} · saving drops it and creates it again"
+fr = "{iid} · l’enregistrement supprime puis recrée l’index"
+
+[sqlite.dialogs_edit_index.index_columns]
+en = "Index columns"
+fr = "Colonnes de l’index"
+
+[sqlite.dialogs_edit_index.index_name]
+en = "Index name"
+fr = "Nom de l’index"
+
+[sqlite.dialogs_edit_index.indices_can_t_be_created_or_changed]
+en = "Indices can't be created or changed."
+fr = "Impossible de créer ou de modifier des index."
+
+[sqlite.dialogs_edit_index.move_down]
+en = "Move down"
+fr = "Déplacer vers le bas"
+
+[sqlite.dialogs_edit_index.move_down_2]
+en = "Move down  ⌥↓"
+fr = "Déplacer vers le bas  ⌥↓"
+
+[sqlite.dialogs_edit_index.move_index_columns]
+en = "Move index columns"
+fr = "Déplacer les colonnes de l’index"
+
+[sqlite.dialogs_edit_index.move_up]
+en = "Move up"
+fr = "Monter"
+
+[sqlite.dialogs_edit_index.move_up_2]
+en = "Move up  ⌥↑"
+fr = "Monter  ⌥↑"
+
+[sqlite.dialogs_edit_index.name]
+en = "Name"
+fr = "Nom"
+
+[sqlite.dialogs_edit_index.name_the_index]
+en = "Name the index"
+fr = "Nommez l’index"
+
+[sqlite.dialogs_edit_index.no_column_name_is_left_to_add]
+en = "no column {name} is left to add"
+fr = "aucune colonne nommée {name} ne reste à ajouter"
+
+[sqlite.dialogs_edit_index.no_keyword]
+en = "no keyword"
+fr = "aucun mot-clé"
+
+[sqlite.dialogs_edit_index.no_such_index]
+en = "No such index"
+fr = "Index introuvable"
+
+[sqlite.dialogs_edit_index.no_table_name_is_offered]
+en = "no table {name} is offered"
+fr = "aucune table nommée {name} n’est proposée"
+
+[sqlite.dialogs_edit_index.no_tables_yet]
+en = "No tables yet"
+fr = "Aucune table pour le moment"
+
+[sqlite.dialogs_edit_index.no_two_rows_may_have_the_same]
+en = "No two rows may have the same values in the index's columns"
+fr = "Deux lignes ne peuvent pas avoir les mêmes valeurs dans toutes les colonnes de l’index"
+
+[sqlite.dialogs_edit_index.on_on]
+en = "on {on}"
+fr = "sur {on}"
+
+[sqlite.dialogs_edit_index.order]
+en = "Order"
+fr = "Ordre de tri"
+
+[sqlite.dialogs_edit_index.order_of_row_value]
+en = "Order of row {value}"
+fr = "Ordre de tri de la ligne {value}"
+
+[sqlite.dialogs_edit_index.partial_index]
+en = "Partial index"
+fr = "Index partiel"
+
+[sqlite.dialogs_edit_index.partial_index_condition]
+en = "Partial index condition"
+fr = "Condition de l’index partiel"
+
+[sqlite.dialogs_edit_index.remove_from_index]
+en = "Remove from index"
+fr = "Retirer de l’index"
+
+[sqlite.dialogs_edit_index.remove_from_index_2]
+en = "Remove from index  ⌫"
+fr = "Retirer de l’index  ⌫"
+
+[sqlite.dialogs_edit_index.row_value_is_a_column_not_an]
+en = "row {value} is a column, not an expression"
+fr = "La ligne {value} contient une colonne, pas une expression"
+
+[sqlite.dialogs_edit_index.run_it]
+en = "Run it  ⌘⏎"
+fr = "Exécuter  ⌘⏎"
+
+[sqlite.dialogs_edit_index.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.dialogs_edit_index.speeds_up_lookups_and_sorts_on_a]
+en = "Speeds up lookups and sorts on a table's columns or expressions"
+fr = "Accélère les recherches et les tris sur les colonnes d’une table ou sur des expressions"
+
+[sqlite.dialogs_edit_index.sql_to_run]
+en = "SQL to run"
+fr = "SQL à exécuter"
+
+[sqlite.dialogs_edit_index.sqlite_made_it_for_a_unique_or]
+en = "SQLite made it for a UNIQUE or PRIMARY KEY constraint: change that in Modify Table."
+fr = "SQLite a créé cet index pour une contrainte UNIQUE ou PRIMARY KEY. Modifiez la contrainte dans « Modifier la table »."
+
+[sqlite.dialogs_edit_index.table]
+en = "Table"
+fr = "Table"
+
+[sqlite.dialogs_edit_index.table_columns]
+en = "Table columns"
+fr = "Colonnes de la table"
+
+[sqlite.dialogs_edit_index.aiden_couldn_t_read_all_of_this]
+en = "Aiden couldn't read all of this index's statement. Saving writes it again from what is shown here."
+fr = "Aiden n’a pas pu lire l’intégralité de l’instruction SQL de cet index. L’enregistrement réécrira l’instruction à partir des éléments affichés ici."
+
+[sqlite.dialogs_edit_index.the_database_is_read_only]
+en = "The database is read-only"
+fr = "La base de données est en lecture seule"
+
+[sqlite.dialogs_edit_index.the_expression_in_row_value_is_empty]
+en = "The expression in row {value} is empty"
+fr = "L’expression de la ligne {value} est vide"
+
+[sqlite.dialogs_edit_index.this_table_has_no_columns]
+en = "This table has no columns."
+fr = "Cette table ne contient aucune colonne."
+
+[sqlite.dialogs_edit_index.tracks_by_name]
+en = "tracks_by_name"
+fr = "tracks_by_name"
+
+[sqlite.dialogs_edit_index.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.dialogs_edit_index.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "Réponse inattendue : {other}"
+
+[sqlite.dialogs_edit_index.unique]
+en = "Unique"
+fr = "Unique"
+
+[sqlite.dialogs_edit_index.value_belongs_to_a_constraint]
+en = "{value} belongs to a constraint"
+fr = "{value} est associé à une contrainte"
+
+[sqlite.dialogs_edit_index.value_double_click_to_add]
+en = "{value} · double-click to add"
+fr = "{value} · Double-cliquez pour ajouter"
+
+[sqlite.dialogs_edit_index.verb_index_name]
+en = "{verb} index {name}"
+fr = "{verb} l’index {name}"
+
+[sqlite.dialogs_edit_index.where_optional_e_g_price_1]
+en = "WHERE … (optional), e.g. price > 1"
+fr = "WHERE … (facultatif), par ex. price > 1"
+
+[sqlite.dialogs_edit_table.add]
+en = "Add"
+fr = "Ajouter"
+
+[sqlite.dialogs_edit_table.add_field]
+en = "Add field"
+fr = "Ajouter un champ"
+
+[sqlite.dialogs_edit_table.all_data_currently_stored_in_this_field]
+en = "All data currently stored in this field will be lost."
+fr = "Toutes les données actuellement stockées dans ce champ seront perdues."
+
+[sqlite.dialogs_edit_table.are_you_sure_you_want_to_delete]
+en = "Are you sure you want to delete the field '{name}'?"
+fr = "Voulez-vous vraiment supprimer le champ « {name} » ?"
+
+[sqlite.dialogs_edit_table.are_you_sure_you_want_to_save]
+en = "Are you sure you want to save the database?"
+fr = "Voulez-vous vraiment enregistrer la base de données ?"
+
+[sqlite.dialogs_edit_table.autoincrement]
+en = "Autoincrement"
+fr = "Incrémentation automatique"
+
+[sqlite.dialogs_edit_table.can_t_edit_the_table]
+en = "Can't edit the table"
+fr = "Impossible de modifier la table"
+
+[sqlite.dialogs_edit_table.can_t_modify]
+en = "Can't modify"
+fr = "Modification impossible"
+
+[sqlite.dialogs_edit_table.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.dialogs_edit_table.check]
+en = "Check"
+fr = "Contrainte CHECK"
+
+[sqlite.dialogs_edit_table.check_expression]
+en = "Check expression"
+fr = "Expression de la contrainte CHECK"
+
+[sqlite.dialogs_edit_table.checks]
+en = "Checks"
+fr = "Contraintes CHECK"
+
+[sqlite.dialogs_edit_table.choose]
+en = "Choose…"
+fr = "Choisir…"
+
+[sqlite.dialogs_edit_table.choose_the_columns]
+en = "Choose the columns"
+fr = "Choisir les colonnes"
+
+[sqlite.dialogs_edit_table.choose_the_referenced_table_and_column]
+en = "Choose the referenced table and column"
+fr = "Choisir la table et la colonne référencées"
+
+[sqlite.dialogs_edit_table.collation]
+en = "Collation"
+fr = "Règle de tri"
+
+[sqlite.dialogs_edit_table.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[sqlite.dialogs_edit_table.constraint_name]
+en = "Constraint name"
+fr = "Nom de la contrainte"
+
+[sqlite.dialogs_edit_table.constraints]
+en = "Constraints"
+fr = "Contraintes"
+
+[sqlite.dialogs_edit_table.create]
+en = "Create"
+fr = "Créer"
+
+[sqlite.dialogs_edit_table.create_statement]
+en = "CREATE statement"
+fr = "Instruction CREATE"
+
+[sqlite.dialogs_edit_table.create_table]
+en = "Create table"
+fr = "Créer une table"
+
+[sqlite.dialogs_edit_table.default]
+en = "Default"
+fr = "Valeur par défaut"
+
+[sqlite.dialogs_edit_table.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[sqlite.dialogs_edit_table.edit_table]
+en = "Edit table"
+fr = "Modifier la table"
+
+[sqlite.dialogs_edit_table.edit_table_isn_t_open]
+en = "Edit Table isn't open"
+fr = "La fenêtre de modification de la table n’est pas ouverte"
+
+[sqlite.dialogs_edit_table.edit_table_o]
+en = "Edit table {o}"
+fr = "Modifier la table {o}"
+
+[sqlite.dialogs_edit_table.editing_the_table_requires_to_save_all]
+en = "Editing the table requires to save all pending changes now."
+fr = "Pour modifier la table, vous devez d’abord enregistrer toutes les modifications en attente."
+
+[sqlite.dialogs_edit_table.expression]
+en = "expression"
+fr = "expression"
+
+[sqlite.dialogs_edit_table.fields]
+en = "Fields"
+fr = "Champs"
+
+[sqlite.dialogs_edit_table.foreign_key]
+en = "Foreign key"
+fr = "Clé étrangère"
+
+[sqlite.dialogs_edit_table.foreign_keys]
+en = "Foreign keys"
+fr = "Clés étrangères"
+
+[sqlite.dialogs_edit_table.keys]
+en = "Keys"
+fr = "Clés"
+
+[sqlite.dialogs_edit_table.label_name]
+en = "{label} ({name})"
+fr = "{label} ({name})"
+
+[sqlite.dialogs_edit_table.modify_table]
+en = "Modify table"
+fr = "Modifier la table"
+
+[sqlite.dialogs_edit_table.move_down]
+en = "Move down"
+fr = "Descendre"
+
+[sqlite.dialogs_edit_table.move_to_bottom]
+en = "Move to bottom"
+fr = "Déplacer tout en bas"
+
+[sqlite.dialogs_edit_table.move_to_top]
+en = "Move to top"
+fr = "Déplacer tout en haut"
+
+[sqlite.dialogs_edit_table.move_up]
+en = "Move up"
+fr = "Monter"
+
+[sqlite.dialogs_edit_table.name]
+en = "Name"
+fr = "Nom"
+
+[sqlite.dialogs_edit_table.nn_not_null_pk_primary_key_ai]
+en = "NN not null · PK primary key · AI autoincrement · U unique"
+fr = "NN non nul · PK clé primaire · AI auto-incrémentation · U unique"
+
+[sqlite.dialogs_edit_table.no_column_picker_is_open]
+en = "no column picker is open"
+fr = "aucun sélecteur de colonne n’est ouvert"
+
+[sqlite.dialogs_edit_table.no_fields_yet_add_one_to_start]
+en = "No fields yet. Add one to start the table."
+fr = "Aucun champ pour l’instant. Ajoutez-en un pour commencer à définir la table."
+
+[sqlite.dialogs_edit_table.no_foreign_keys]
+en = "No foreign keys."
+fr = "Aucune clé étrangère."
+
+[sqlite.dialogs_edit_table.no_primary_key_or_unique_keys_over]
+en = "No primary key or unique keys over several columns."
+fr = "Aucune clé primaire ni clé unique portant sur plusieurs colonnes."
+
+[sqlite.dialogs_edit_table.no_schema_is_called_s]
+en = "no schema is called {s}"
+fr = "aucun schéma ne porte le nom {s}"
+
+[sqlite.dialogs_edit_table.no_table_checks]
+en = "No table checks."
+fr = "Aucune contrainte CHECK sur la table."
+
+[sqlite.dialogs_edit_table.no_table_is_called_obj]
+en = "No table is called {obj}."
+fr = "Aucune table ne porte le nom {obj}."
+
+[sqlite.dialogs_edit_table.none]
+en = "none"
+fr = "aucun"
+
+[sqlite.dialogs_edit_table.none_2]
+en = "None"
+fr = "Aucun"
+
+[sqlite.dialogs_edit_table.not_null]
+en = "Not null"
+fr = "Non nul"
+
+[sqlite.dialogs_edit_table.not_registered]
+en = "not registered"
+fr = "non enregistré"
+
+[sqlite.dialogs_edit_table.ok]
+en = "OK"
+fr = "OK"
+
+[sqlite.dialogs_edit_table.on_conflict]
+en = "On conflict"
+fr = "En cas de conflit"
+
+[sqlite.dialogs_edit_table.options]
+en = "Options"
+fr = "Options"
+
+[sqlite.dialogs_edit_table.primary_key]
+en = "Primary key"
+fr = "Clé primaire"
+
+[sqlite.dialogs_edit_table.references]
+en = "References"
+fr = "Références"
+
+[sqlite.dialogs_edit_table.remove]
+en = "Remove"
+fr = "Supprimer"
+
+[sqlite.dialogs_edit_table.remove_field]
+en = "Remove field"
+fr = "Supprimer le champ"
+
+[sqlite.dialogs_edit_table.remove_the_selected_field]
+en = "Remove the selected field"
+fr = "Supprimer le champ sélectionné"
+
+[sqlite.dialogs_edit_table.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.dialogs_edit_table.schema]
+en = "Schema"
+fr = "Schéma"
+
+[sqlite.dialogs_edit_table.strict]
+en = "Strict"
+fr = "Strict"
+
+[sqlite.dialogs_edit_table.strict_values_must_match_the_column_types]
+en = "STRICT: values must match the column types (INT, INTEGER, TEXT, BLOB, REAL, ANY)"
+fr = "STRICT : les valeurs doivent correspondre aux types des colonnes (INT, INTEGER, TEXT, BLOB, REAL, ANY)"
+
+[sqlite.dialogs_edit_table.table_name]
+en = "table name"
+fr = "nom de la table"
+
+[sqlite.dialogs_edit_table.that_field_isn_t_there]
+en = "That field isn't there."
+fr = "Ce champ n’existe pas."
+
+[sqlite.dialogs_edit_table.that_isn_t_a_key]
+en = "That isn't a key."
+fr = "Ce n’est pas une clé."
+
+[sqlite.dialogs_edit_table.that_key_isn_t_there]
+en = "That key isn't there."
+fr = "Cette clé n’existe pas."
+
+[sqlite.dialogs_edit_table.that_row_isn_t_shown]
+en = "that row isn't shown"
+fr = "cette ligne n’est pas affichée"
+
+[sqlite.dialogs_edit_table.this_table_s_create_statement_couldn_t]
+en = "This table's CREATE statement couldn't be fully parsed. Editing it may drop what wasn't understood; check the SQL before saving."
+fr = "L’instruction CREATE de cette table n’a pas pu être analysée en totalité. La modification risque de supprimer les éléments non reconnus ; vérifiez le SQL avant d’enregistrer."
+
+[sqlite.dialogs_edit_table.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.dialogs_edit_table.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.dialogs_edit_table.unique]
+en = "Unique"
+fr = "Unique"
+
+[sqlite.dialogs_edit_table.unnamed]
+en = "unnamed"
+fr = "sans nom"
+
+[sqlite.dialogs_edit_table.without_rowid]
+en = "Without rowid"
+fr = "Sans rowid"
+
+[sqlite.dialogs_edit_table_phone.1_row_copied]
+en = "1 row copied"
+fr = "1 ligne copiée"
+
+[sqlite.dialogs_edit_table_phone.a_parent_row_can_t_be_deleted]
+en = "A {parent} row can't be deleted while {table} rows point at it."
+fr = "Impossible de supprimer une ligne de {parent} tant que des lignes de {table} y font référence."
+
+[sqlite.dialogs_edit_table_phone.add_column]
+en = "Add column"
+fr = "Ajouter une colonne"
+
+[sqlite.dialogs_edit_table_phone.autoincrement]
+en = "Autoincrement"
+fr = "Auto-incrémentation"
+
+[sqlite.dialogs_edit_table_phone.check]
+en = "Check"
+fr = "Contrainte CHECK"
+
+[sqlite.dialogs_edit_table_phone.checks]
+en = "Checks"
+fr = "Contraintes CHECK"
+
+[sqlite.dialogs_edit_table_phone.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.dialogs_edit_table_phone.column_name]
+en = "Column name"
+fr = "Nom de la colonne"
+
+[sqlite.dialogs_edit_table_phone.column_value_of_n]
+en = "column {value} of {n}"
+fr = "colonne {value} sur {n}"
+
+[sqlite.dialogs_edit_table_phone.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[sqlite.dialogs_edit_table_phone.constraints]
+en = "Constraints"
+fr = "Contraintes"
+
+[sqlite.dialogs_edit_table_phone.create]
+en = "Create"
+fr = "Créer"
+
+[sqlite.dialogs_edit_table_phone.create_statement]
+en = "CREATE statement"
+fr = "Instruction CREATE"
+
+[sqlite.dialogs_edit_table_phone.create_table]
+en = "Create table"
+fr = "Créer une table"
+
+[sqlite.dialogs_edit_table_phone.deleting_a_parent_row_leaves_its_table]
+en = "Deleting a {parent} row leaves its {table} rows pointing at nothing (NULL)."
+fr = "Supprimer une ligne de {parent} remplace sa référence par NULL dans les lignes de {table} qui y font référence."
+
+[sqlite.dialogs_edit_table_phone.deleting_a_parent_row_sets_its_table]
+en = "Deleting a {parent} row sets its {table} rows back to their default."
+fr = "Supprimer une ligne de {parent} rétablit la valeur par défaut de la clé étrangère dans les lignes de {table} qui y font référence."
+
+[sqlite.dialogs_edit_table_phone.deleting_a_parent_row_that_table_rows]
+en = "Deleting a {parent} row that {table} rows point at fails when foreign keys are on."
+fr = "Si les clés étrangères sont activées, la suppression d’une ligne de {parent} échoue lorsque des lignes de {table} y font référence."
+
+[sqlite.dialogs_edit_table_phone.done]
+en = "Done"
+fr = "Terminer"
+
+[sqlite.dialogs_edit_table_phone.edit_order]
+en = "Edit order"
+fr = "Modifier l’ordre"
+
+[sqlite.dialogs_edit_table_phone.every_row_needs_a_value]
+en = "Every row needs a value"
+fr = "Chaque ligne doit avoir une valeur"
+
+[sqlite.dialogs_edit_table_phone.foreign_key]
+en = "Foreign key"
+fr = "Clé étrangère"
+
+[sqlite.dialogs_edit_table_phone.foreign_keys]
+en = "Foreign keys"
+fr = "Clés étrangères"
+
+[sqlite.dialogs_edit_table_phone.identifies_each_row]
+en = "Identifies each row"
+fr = "Identifie chaque ligne"
+
+[sqlite.dialogs_edit_table_phone.its_rows_copied]
+en = "its rows copied"
+fr = "ses lignes sont copiées"
+
+[sqlite.dialogs_edit_table_phone.keys]
+en = "Keys"
+fr = "Clés"
+
+[sqlite.dialogs_edit_table_phone.line_default_def]
+en = "{line} · default {def}"
+fr = "{line} · valeur par défaut : {def}"
+
+[sqlite.dialogs_edit_table_phone.modify_table]
+en = "Modify table"
+fr = "Modifier la table"
+
+[sqlite.dialogs_edit_table_phone.modify_value]
+en = "Modify {value}"
+fr = "Modifier {value}"
+
+[sqlite.dialogs_edit_table_phone.move_down]
+en = "Move down"
+fr = "Descendre"
+
+[sqlite.dialogs_edit_table_phone.move_up]
+en = "Move up"
+fr = "Monter"
+
+[sqlite.dialogs_edit_table_phone.n_column_value]
+en = "{n} column{value}"
+fr = "{n} colonne{value}"
+
+[sqlite.dialogs_edit_table_phone.n_rows_copied]
+en = "{n} rows copied"
+fr = "{n} lignes copiées"
+
+[sqlite.dialogs_edit_table_phone.name]
+en = "Name"
+fr = "Nom"
+
+[sqlite.dialogs_edit_table_phone.new_rows_count_up_ids_never_reused]
+en = "New rows count up, ids never reused"
+fr = "Les identifiants des nouvelles lignes augmentent sans jamais être réutilisés"
+
+[sqlite.dialogs_edit_table_phone.new_table]
+en = "New table"
+fr = "Nouvelle table"
+
+[sqlite.dialogs_edit_table_phone.no_two_rows_share_a_value]
+en = "No two rows share a value"
+fr = "Deux lignes ne peuvent pas avoir la même valeur"
+
+[sqlite.dialogs_edit_table_phone.none]
+en = "none"
+fr = "aucun"
+
+[sqlite.dialogs_edit_table_phone.none_2]
+en = "None"
+fr = "Aucun"
+
+[sqlite.dialogs_edit_table_phone.not_null]
+en = "Not null"
+fr = "Non nul"
+
+[sqlite.dialogs_edit_table_phone.on_conflict]
+en = "On conflict"
+fr = "En cas de conflit"
+
+[sqlite.dialogs_edit_table_phone.on_value]
+en = "On {value}"
+fr = "Lors de {value}"
+
+[sqlite.dialogs_edit_table_phone.on_w_v]
+en = "ON {w} {v}"
+fr = "ON {w} {v}"
+
+[sqlite.dialogs_edit_table_phone.on_what]
+en = "ON {what} "
+fr = "ON {what} "
+
+[sqlite.dialogs_edit_table_phone.options]
+en = "Options"
+fr = "Options"
+
+[sqlite.dialogs_edit_table_phone.points_at_another_table_s_row]
+en = "Points at another table's row"
+fr = "Référence une ligne d’une autre table"
+
+[sqlite.dialogs_edit_table_phone.primary_key]
+en = "Primary key"
+fr = "Clé primaire"
+
+[sqlite.dialogs_edit_table_phone.rebuilds_table_copied]
+en = "Rebuilds {table}: {copied}"
+fr = "Reconstruit {table} : {copied}"
+
+[sqlite.dialogs_edit_table_phone.remove]
+en = "Remove"
+fr = "Supprimer"
+
+[sqlite.dialogs_edit_table_phone.remove_column]
+en = "Remove column"
+fr = "Supprimer la colonne"
+
+[sqlite.dialogs_edit_table_phone.remove_foreign_key]
+en = "Remove foreign key"
+fr = "Supprimer la clé étrangère"
+
+[sqlite.dialogs_edit_table_phone.remove_title]
+en = "Remove {title}"
+fr = "Supprimer {title}"
+
+[sqlite.dialogs_edit_table_phone.removed_name]
+en = "Removed {name}"
+fr = "{name} : suppression effectuée"
+
+[sqlite.dialogs_edit_table_phone.rows_rows_are_deleted_with_their_parent]
+en = "{rows} rows are deleted with their {parent} row."
+fr = "Les lignes de {rows} sont supprimées avec leur ligne parente dans {parent}."
+
+[sqlite.dialogs_edit_table_phone.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.dialogs_edit_table_phone.save_table]
+en = "Save table"
+fr = "Enregistrer la table"
+
+[sqlite.dialogs_edit_table_phone.sql]
+en = "SQL"
+fr = "SQL"
+
+[sqlite.dialogs_edit_table_phone.strict]
+en = "Strict"
+fr = "Strict"
+
+[sqlite.dialogs_edit_table_phone.table]
+en = "Table"
+fr = "Table"
+
+[sqlite.dialogs_edit_table_phone.table_name]
+en = "Table name"
+fr = "Nom de la table"
+
+[sqlite.dialogs_edit_table_phone.table_name_2]
+en = "table name"
+fr = "nom de la table"
+
+[sqlite.dialogs_edit_table_phone.the_primary_key_is_the_storage_key]
+en = "The primary key is the storage key"
+fr = "La clé primaire sert de clé de stockage"
+
+[sqlite.dialogs_edit_table_phone.the_primary_key_s_on_conflict_what]
+en = "The primary key's ON CONFLICT: what a write that breaks it does."
+fr = "La clause ON CONFLICT de la clé primaire définit le comportement en cas d’écriture qui enfreint cette contrainte."
+
+[sqlite.dialogs_edit_table_phone.title_sqlite_recreates_the_table_with_the]
+en = "{title}. SQLite recreates the table with the new definition, copies the rows across and drops the old one. Nothing is written if it fails."
+fr = "{title}. SQLite recrée la table avec la nouvelle définition, y copie les lignes, puis supprime l’ancienne table. En cas d’échec, rien n’est écrit."
+
+[sqlite.dialogs_edit_table_phone.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.dialogs_edit_table_phone.undo]
+en = "Undo"
+fr = "Annuler"
+
+[sqlite.dialogs_edit_table_phone.unique]
+en = "Unique"
+fr = "Unique"
+
+[sqlite.dialogs_edit_table_phone.unique_key]
+en = "Unique key"
+fr = "Clé unique"
+
+[sqlite.dialogs_edit_table_phone.values]
+en = "Values"
+fr = "Valeurs"
+
+[sqlite.dialogs_edit_table_phone.values_must_match_the_column_types]
+en = "Values must match the column types"
+fr = "Les valeurs doivent correspondre au type de leur colonne"
+
+[sqlite.dialogs_edit_table_phone.without_rowid]
+en = "Without rowid"
+fr = "Sans rowid"
+
+[sqlite.dialogs_export_data.all_files]
+en = "All Files"
+fr = "Tous les fichiers"
+
+[sqlite.dialogs_export_data.char]
+en = "Char"
+fr = "Caractère"
+
+[sqlite.dialogs_export_data.choose_a_directory]
+en = "Choose a directory"
+fr = "Choisir un dossier"
+
+[sqlite.dialogs_export_data.choose_a_filename_to_export_data]
+en = "Choose a filename to export data"
+fr = "Choisir un nom de fichier pour l’exportation"
+
+[sqlite.dialogs_export_data.column_names_in_first_line]
+en = "Column names in first line"
+fr = "Noms des colonnes sur la première ligne"
+
+[sqlite.dialogs_export_data.comma]
+en = "Comma"
+fr = "Virgule"
+
+[sqlite.dialogs_export_data.comma_separated_values_files]
+en = "Comma-Separated Values Files"
+fr = "Fichiers de valeurs séparées par des virgules"
+
+[sqlite.dialogs_export_data.couldn_t_export_file]
+en = "Couldn't export {file}"
+fr = "Impossible d’exporter {file}"
+
+[sqlite.dialogs_export_data.delimiter_separated_values_files]
+en = "Delimiter-Separated Values Files"
+fr = "Fichiers de valeurs séparées par un délimiteur"
+
+[sqlite.dialogs_export_data.double_quote]
+en = "Double quote"
+fr = "Guillemet double"
+
+[sqlite.dialogs_export_data.each_of_the_value_tables_goes_to]
+en = "Each of the {value} tables goes to a file of its own."
+fr = "Chacune des {value} tables est exportée dans un fichier distinct."
+
+[sqlite.dialogs_export_data.export]
+en = "Export…"
+fr = "Exporter…"
+
+[sqlite.dialogs_export_data.export_2]
+en = "Export"
+fr = "Exporter"
+
+[sqlite.dialogs_export_data.export_data_as_csv]
+en = "Export data as CSV"
+fr = "Exporter les données au format CSV"
+
+[sqlite.dialogs_export_data.export_data_as_json]
+en = "Export data as JSON"
+fr = "Exporter les données au format JSON"
+
+[sqlite.dialogs_export_data.export_data_isn_t_open]
+en = "Export data isn't open"
+fr = "La fenêtre d’exportation des données n’est pas ouverte"
+
+[sqlite.dialogs_export_data.export_finished_with_errors]
+en = "Export finished with errors."
+fr = "L’exportation s’est terminée avec des erreurs."
+
+[sqlite.dialogs_export_data.export_stopped]
+en = "Export stopped"
+fr = "Exportation interrompue"
+
+[sqlite.dialogs_export_data.exported_done_of_asked_tables_before_the]
+en = "Exported {done} of {asked} tables before the stop."
+fr = "{done} tables sur {asked} exportées avant l’arrêt."
+
+[sqlite.dialogs_export_data.exported_done_tables_value]
+en = "Exported {done} tables ({value})"
+fr = "{done} tables exportées ({value})"
+
+[sqlite.dialogs_export_data.exported_value_to_file]
+en = "Exported {value} to {file}"
+fr = "{value} exporté vers {file}"
+
+[sqlite.dialogs_export_data.exporting_file]
+en = "Exporting {file}…"
+fr = "Exportation de {file}…"
+
+[sqlite.dialogs_export_data.exporting_value_tables]
+en = "Exporting {value} tables…"
+fr = "Exportation de {value} tables…"
+
+[sqlite.dialogs_export_data.field_separator]
+en = "Field separator"
+fr = "Séparateur de champs"
+
+[sqlite.dialogs_export_data.indent_by_four_spaces_off_writes_one]
+en = "Indent by four spaces; off writes one compact line"
+fr = "Indente de quatre espaces ; si désactivé, écrit tout sur une seule ligne."
+
+[sqlite.dialogs_export_data.integers_and_reals_as_numbers_text_as]
+en = "Integers and reals as numbers, text as strings, blobs as Base64, NULL as null."
+fr = "Les entiers et les réels sont exportés sous forme de nombres, le texte sous forme de chaînes, les BLOB en Base64 et NULL sous la forme null."
+
+[sqlite.dialogs_export_data.json_files]
+en = "JSON Files"
+fr = "Fichiers JSON"
+
+[sqlite.dialogs_export_data.n_of_all]
+en = "{n} of {all}"
+fr = "{n} sur {all}"
+
+[sqlite.dialogs_export_data.n_rows]
+en = "{n} rows"
+fr = "{n} lignes"
+
+[sqlite.dialogs_export_data.name_isn_t_listed]
+en = "{name} isn't listed"
+fr = "{name} ne figure pas dans la liste"
+
+[sqlite.dialogs_export_data.new_line_characters]
+en = "New line characters"
+fr = "Caractères de fin de ligne"
+
+[sqlite.dialogs_export_data.new_lines]
+en = "New lines"
+fr = "Fins de ligne"
+
+[sqlite.dialogs_export_data.no_tables_or_views_to_export]
+en = "No tables or views to export"
+fr = "Aucune table ni vue à exporter"
+
+[sqlite.dialogs_export_data.none]
+en = "None"
+fr = "Aucun"
+
+[sqlite.dialogs_export_data.nothing_was_written]
+en = "Nothing was written."
+fr = "Rien n’a été écrit."
+
+[sqlite.dialogs_export_data.other]
+en = "Other"
+fr = "Autre"
+
+[sqlite.dialogs_export_data.other_field_separator]
+en = "Other field separator"
+fr = "Autre séparateur de champs"
+
+[sqlite.dialogs_export_data.other_new_line_characters]
+en = "Other new line characters"
+fr = "Autres caractères de fin de ligne"
+
+[sqlite.dialogs_export_data.other_quote_character]
+en = "Other quote character"
+fr = "Autre caractère de citation"
+
+[sqlite.dialogs_export_data.pipe]
+en = "Pipe"
+fr = "Barre verticale"
+
+[sqlite.dialogs_export_data.please_select_at_least_1_table]
+en = "Please select at least 1 table."
+fr = "Sélectionnez au moins une table."
+
+[sqlite.dialogs_export_data.pretty_print]
+en = "Pretty print"
+fr = "Indenter le JSON"
+
+[sqlite.dialogs_export_data.query]
+en = "Query"
+fr = "Requête"
+
+[sqlite.dialogs_export_data.query_result_database]
+en = "Query result · {database}"
+fr = "Résultat de la requête · {database}"
+
+[sqlite.dialogs_export_data.quote_character]
+en = "Quote character"
+fr = "Caractère de citation"
+
+[sqlite.dialogs_export_data.result]
+en = "Result"
+fr = "Résultat"
+
+[sqlite.dialogs_export_data.rows_row_value_1_as_fetched_value]
+en = "{rows} row{value_1} as fetched · {value_2}"
+fr = "{rows} ligne{value_1} dans l’ordre de récupération · {value_2}"
+
+[sqlite.dialogs_export_data.saves_a_and_b_into_the_folder]
+en = "Saves {a} and {b} into the folder you choose."
+fr = "Enregistre {a} et {b} dans le dossier de votre choix."
+
+[sqlite.dialogs_export_data.saves_a_b_and_value_more_into]
+en = "Saves {a}, {b} and {value} more into the folder you choose."
+fr = "Enregistre {a}, {b} et {value} de plus dans le dossier de votre choix."
+
+[sqlite.dialogs_export_data.saves_one_where_you_choose]
+en = "Saves {one} where you choose."
+fr = "Enregistre {one} à l’emplacement de votre choix."
+
+[sqlite.dialogs_export_data.select_all_or_none]
+en = "Select all or none"
+fr = "Tout sélectionner ou tout désélectionner"
+
+[sqlite.dialogs_export_data.select_at_least_one_table_to_export]
+en = "Select at least one table to export."
+fr = "Sélectionnez au moins une table à exporter."
+
+[sqlite.dialogs_export_data.semicolon]
+en = "Semicolon"
+fr = "Point-virgule"
+
+[sqlite.dialogs_export_data.single_quote]
+en = "Single quote"
+fr = "Guillemet simple"
+
+[sqlite.dialogs_export_data.tab]
+en = "Tab"
+fr = "Tabulation"
+
+[sqlite.dialogs_export_data.tab_separated_values_files]
+en = "Tab-Separated Values Files"
+fr = "Fichiers de valeurs séparées par des tabulations"
+
+[sqlite.dialogs_export_data.tables_and_views]
+en = "Tables and views"
+fr = "Tables et vues"
+
+[sqlite.dialogs_export_data.text]
+en = "Text"
+fr = "Texte"
+
+[sqlite.dialogs_export_data.text_files]
+en = "Text Files"
+fr = "Fichiers texte"
+
+[sqlite.dialogs_export_data.the_csv_export_has_no_pretty_printing]
+en = "the CSV export has no pretty printing"
+fr = "l’export CSV ne propose pas de mise en forme"
+
+[sqlite.dialogs_export_data.the_export_didn_t_run]
+en = "The export didn't run"
+fr = "L’export n’a pas été lancé"
+
+[sqlite.dialogs_export_data.the_json_export_has_no_what]
+en = "the JSON export has no {what}"
+fr = "l’export JSON ne propose pas de {what}"
+
+[sqlite.dialogs_export_data.unix_lf]
+en = "Unix: LF"
+fr = "Unix : LF"
+
+[sqlite.dialogs_export_data.view]
+en = "view"
+fr = "vue"
+
+[sqlite.dialogs_export_data.windows_cr_lf]
+en = "Windows: CR+LF"
+fr = "Windows : CR+LF"
+
+[sqlite.dialogs_export_sql.all_files]
+en = "All Files"
+fr = "Tous les fichiers"
+
+[sqlite.dialogs_export_sql.choose_a_filename_to_export]
+en = "Choose a filename to export"
+fr = "Choisissez un nom de fichier pour l’exportation"
+
+[sqlite.dialogs_export_sql.data]
+en = "Data"
+fr = "Données"
+
+[sqlite.dialogs_export_sql.data_only]
+en = "Data only"
+fr = "Données uniquement"
+
+[sqlite.dialogs_export_sql.drop_table_then_create_table]
+en = "DROP TABLE, then CREATE TABLE"
+fr = "DROP TABLE, puis CREATE TABLE"
+
+[sqlite.dialogs_export_sql.everything]
+en = "Everything"
+fr = "Tout"
+
+[sqlite.dialogs_export_sql.export]
+en = "Export…"
+fr = "Exporter…"
+
+[sqlite.dialogs_export_sql.export_2]
+en = "Export"
+fr = "Exporter"
+
+[sqlite.dialogs_export_sql.export_cancelled_or_failed]
+en = "Export cancelled or failed."
+fr = "L’export a été annulé ou a échoué."
+
+[sqlite.dialogs_export_sql.export_completed]
+en = "Export completed."
+fr = "Export terminé."
+
+[sqlite.dialogs_export_sql.export_sql]
+en = "Export SQL"
+fr = "Exporter en SQL"
+
+[sqlite.dialogs_export_sql.export_sql_isn_t_open]
+en = "Export SQL isn't open"
+fr = "La boîte de dialogue d’export SQL n’est pas ouverte"
+
+[sqlite.dialogs_export_sql.exporting_file]
+en = "Exporting {file}…"
+fr = "Exportation de {file}…"
+
+[sqlite.dialogs_export_sql.keep_column_names_in_insert_into]
+en = "Keep column names in INSERT INTO"
+fr = "Conserver les noms de colonnes dans INSERT INTO"
+
+[sqlite.dialogs_export_sql.keep_old_schema]
+en = "Keep old schema"
+fr = "Conserver l’ancien schéma"
+
+[sqlite.dialogs_export_sql.keep_original_create_statements]
+en = "Keep original CREATE statements"
+fr = "Conserver les instructions CREATE d’origine"
+
+[sqlite.dialogs_export_sql.multiple_rows_values_per_insert_statement]
+en = "Multiple rows (VALUES) per INSERT statement"
+fr = "Plusieurs lignes (VALUES) par instruction INSERT"
+
+[sqlite.dialogs_export_sql.no_tables_or_views_to_export]
+en = "No tables or views to export"
+fr = "Aucune table ni vue à exporter"
+
+[sqlite.dialogs_export_sql.old_schema]
+en = "Old schema"
+fr = "Ancien schéma"
+
+[sqlite.dialogs_export_sql.overwrite_old_schema]
+en = "Overwrite old schema"
+fr = "Écraser l’ancien schéma"
+
+[sqlite.dialogs_export_sql.please_select_at_least_one_table_or]
+en = "Please select at least one table or view."
+fr = "Sélectionner au moins une table ou une vue."
+
+[sqlite.dialogs_export_sql.schema]
+en = "Schema"
+fr = "Schéma"
+
+[sqlite.dialogs_export_sql.schema_and_data]
+en = "schema and data"
+fr = "schéma et données"
+
+[sqlite.dialogs_export_sql.schema_only]
+en = "Schema only"
+fr = "Schéma uniquement"
+
+[sqlite.dialogs_export_sql.script]
+en = "Script"
+fr = "Script"
+
+[sqlite.dialogs_export_sql.sql_files]
+en = "SQL Files"
+fr = "Fichiers SQL"
+
+[sqlite.dialogs_export_sql.stopped_nothing_was_written]
+en = "Stopped; nothing was written."
+fr = "Opération arrêtée ; rien n’a été écrit."
+
+[sqlite.dialogs_export_sql.text_files]
+en = "Text Files"
+fr = "Fichiers texte"
+
+[sqlite.dialogs_export_sql.the_export_didn_t_run]
+en = "The export didn't run"
+fr = "L’exportation n’a pas été lancée"
+
+[sqlite.dialogs_export_sql.views_are_always_included_indices_and_triggers]
+en = "Views are always included; indices and triggers come with their tables."
+fr = "Les vues sont toujours incluses ; les index et les déclencheurs sont exportés avec leurs tables."
+
+[sqlite.dialogs_export_sql.what_the_script_looks_like]
+en = "What the script looks like"
+fr = "Aperçu du script"
+
+[sqlite.dialogs_export_sql.what_to_export]
+en = "What to export"
+fr = "Éléments à exporter"
+
+[sqlite.dialogs_export_sql.write_each_create_as_sqlite_stored_it]
+en = "Write each CREATE as SQLite stored it instead of regenerating it"
+fr = "Écrire chaque instruction CREATE telle qu’elle est stockée par SQLite plutôt que de la régénérer"
+
+[sqlite.dialogs_import_csv.abort_import]
+en = "Abort import"
+fr = "Interrompre l’importation"
+
+[sqlite.dialogs_import_csv.advanced]
+en = "Advanced"
+fr = "Options avancées"
+
+[sqlite.dialogs_import_csv.all_files]
+en = "All Files"
+fr = "Tous les fichiers"
+
+[sqlite.dialogs_import_csv.can_t_import_here]
+en = "Can't import here"
+fr = "Importation impossible ici"
+
+[sqlite.dialogs_import_csv.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.dialogs_import_csv.char]
+en = "char"
+fr = "caractère"
+
+[sqlite.dialogs_import_csv.check_the_files_whose_columns_match_the]
+en = "Check the files whose columns match the selected file's, uncheck the others"
+fr = "Cocher les fichiers dont les colonnes correspondent à celles du fichier sélectionné et décocher les autres"
+
+[sqlite.dialogs_import_csv.choose_a_file_to_import]
+en = "Choose a file to import."
+fr = "Choisir un fichier à importer."
+
+[sqlite.dialogs_import_csv.choose_text_files]
+en = "Choose text files"
+fr = "Choisir des fichiers texte"
+
+[sqlite.dialogs_import_csv.clipboard]
+en = "Clipboard"
+fr = "Presse-papiers"
+
+[sqlite.dialogs_import_csv.clipboard_text_is_read_as_it_is]
+en = "Clipboard text is read as it is"
+fr = "Le texte du presse-papiers est lu tel quel"
+
+[sqlite.dialogs_import_csv.clipboard_text_lines_line_value_2]
+en = "Clipboard text · {lines, plural, one {{lines} line} other {{lines} lines}}"
+fr = "Texte du presse-papiers · {lines, plural, one {{lines} ligne} other {{lines} lignes}}"
+
+[sqlite.dialogs_import_csv.column_names_in_first_line]
+en = "Column names in first line"
+fr = "Noms des colonnes sur la première ligne"
+
+[sqlite.dialogs_import_csv.columns_differ]
+en = "Columns differ"
+fr = "Les colonnes diffèrent"
+
+[sqlite.dialogs_import_csv.comma]
+en = "comma"
+fr = "virgule"
+
+[sqlite.dialogs_import_csv.comma_separated_values_files]
+en = "Comma-Separated Values Files"
+fr = "Fichiers de valeurs séparées par des virgules"
+
+[sqlite.dialogs_import_csv.concordance_dat_files]
+en = "Concordance DAT files"
+fr = "Fichiers DAT de Concordance"
+
+[sqlite.dialogs_import_csv.conflict_strategy]
+en = "Conflict strategy"
+fr = "Gestion des conflits"
+
+[sqlite.dialogs_import_csv.count_plural_one_count_file_other_count]
+en = "{count, plural, one {{count} file} other {{count} files}}"
+fr = "{count, plural, one {{count} fichier} other {{count} fichiers}}"
+
+[sqlite.dialogs_import_csv.delimiter_separated_values_files]
+en = "Delimiter-Separated Values Files"
+fr = "Fichiers de valeurs avec séparateur"
+
+[sqlite.dialogs_import_csv.deselect_all]
+en = "Deselect All"
+fr = "Tout désélectionner"
+
+[sqlite.dialogs_import_csv.double]
+en = "double"
+fr = "double"
+
+[sqlite.dialogs_import_csv.encoding]
+en = "Encoding"
+fr = "Encodage"
+
+[sqlite.dialogs_import_csv.field_separator]
+en = "Field separator"
+fr = "Séparateur de champs"
+
+[sqlite.dialogs_import_csv.file]
+en = "File"
+fr = "Fichier"
+
+[sqlite.dialogs_import_csv.file_reading]
+en = "{file} · reading…"
+fr = "{file} · lecture en cours…"
+
+[sqlite.dialogs_import_csv.files]
+en = "Files"
+fr = "Fichiers"
+
+[sqlite.dialogs_import_csv.ignore_row]
+en = "Ignore row"
+fr = "Ignorer la ligne"
+
+[sqlite.dialogs_import_csv.import]
+en = "Import"
+fr = "Importer"
+
+[sqlite.dialogs_import_csv.import_csv_data_from_the_clipboard]
+en = "Import CSV data from the clipboard"
+fr = "Importer des données CSV depuis le presse-papiers"
+
+[sqlite.dialogs_import_csv.import_csv_file]
+en = "Import CSV file"
+fr = "Importer un fichier CSV"
+
+[sqlite.dialogs_import_csv.import_each_file_into_its_own_table]
+en = "Import each file into its own table, named after the file"
+fr = "Importer chaque fichier dans une table distincte portant le nom du fichier"
+
+[sqlite.dialogs_import_csv.import_into_the_existing_table]
+en = "Import into the existing table?"
+fr = "Importer dans la table existante ?"
+
+[sqlite.dialogs_import_csv.import_stopped_the_file_s_rows_were]
+en = "Import stopped: the file's rows were taken back."
+fr = "Importation interrompue : l’ajout des lignes du fichier a été annulé."
+
+[sqlite.dialogs_import_csv.import_value]
+en = "Import {value}"
+fr = "Importer {value}"
+
+[sqlite.dialogs_import_csv.imported_into_value]
+en = "Imported into {value}"
+fr = "Importation dans {value} terminée"
+
+[sqlite.dialogs_import_csv.imported_value_1_into_value_2_tables]
+en = "Imported {value_1} into {value_2} tables"
+fr = "Importation de {value_1} dans {value_2} tables terminée"
+
+[sqlite.dialogs_import_csv.imported_value_into_table]
+en = "Imported {value} into {table}"
+fr = "Importation de {value} dans {table} terminée"
+
+[sqlite.dialogs_import_csv.importing_label]
+en = "Importing {label}…"
+fr = "Importation de {label}…"
+
+[sqlite.dialogs_import_csv.match_similar]
+en = "Match Similar"
+fr = "Sélectionner les fichiers aux colonnes identiques"
+
+[sqlite.dialogs_import_csv.matches]
+en = "Matches"
+fr = "Correspondances"
+
+[sqlite.dialogs_import_csv.n_rows]
+en = "{n} rows"
+fr = "{n} lignes"
+
+[sqlite.dialogs_import_csv.no]
+en = "No"
+fr = "Non"
+
+[sqlite.dialogs_import_csv.no_data]
+en = "No data"
+fr = "Aucune donnée"
+
+[sqlite.dialogs_import_csv.no_question_is_asked]
+en = "no question is asked"
+fr = "aucune question n’est posée"
+
+[sqlite.dialogs_import_csv.no_such_file_to_import]
+en = "No such file to import"
+fr = "Fichier à importer introuvable"
+
+[sqlite.dialogs_import_csv.none]
+en = "None"
+fr = "Aucun"
+
+[sqlite.dialogs_import_csv.not_imported_into_the_existing_table]
+en = "Not imported into the existing table"
+fr = "Non importé dans la table existante"
+
+[sqlite.dialogs_import_csv.nothing_to_import]
+en = "Nothing to import"
+fr = "Rien à importer"
+
+[sqlite.dialogs_import_csv.nothing_to_import_the_file_holds_no]
+en = "Nothing to import: the file holds no data."
+fr = "Rien à importer : le fichier ne contient aucune donnée."
+
+[sqlite.dialogs_import_csv.on_conflict]
+en = "On conflict"
+fr = "En cas de conflit"
+
+[sqlite.dialogs_import_csv.other]
+en = "Other…"
+fr = "Autre…"
+
+[sqlite.dialogs_import_csv.other_code]
+en = "Other (code)"
+fr = "Autre (code)"
+
+[sqlite.dialogs_import_csv.other_encoding]
+en = "Other encoding"
+fr = "Autre encodage"
+
+[sqlite.dialogs_import_csv.other_printable]
+en = "Other (printable)"
+fr = "Autre (imprimable)"
+
+[sqlite.dialogs_import_csv.pipe]
+en = "pipe"
+fr = "barre verticale"
+
+[sqlite.dialogs_import_csv.please_enter_a_table_name]
+en = "Please enter a table name."
+fr = "Saisissez un nom de table."
+
+[sqlite.dialogs_import_csv.preview]
+en = "Preview"
+fr = "Aperçu"
+
+[sqlite.dialogs_import_csv.quote_character]
+en = "Quote character"
+fr = "Caractère de citation"
+
+[sqlite.dialogs_import_csv.quotes_are_data]
+en = "quotes are data"
+fr = "les guillemets font partie des données"
+
+[sqlite.dialogs_import_csv.remove_spaces_around_each_field]
+en = "Remove spaces around each field"
+fr = "Supprimer les espaces autour de chaque champ"
+
+[sqlite.dialogs_import_csv.replace_existing_row]
+en = "Replace existing row"
+fr = "Remplacer la ligne existante"
+
+[sqlite.dialogs_import_csv.same_columns_as_the_selected_file]
+en = "Same columns as the selected file"
+fr = "Mêmes colonnes que dans le fichier sélectionné"
+
+[sqlite.dialogs_import_csv.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[sqlite.dialogs_import_csv.semicolon]
+en = "semicolon"
+fr = "point-virgule"
+
+[sqlite.dialogs_import_csv.separate_tables]
+en = "Separate tables"
+fr = "Tables distinctes"
+
+[sqlite.dialogs_import_csv.single]
+en = "single"
+fr = "simple"
+
+[sqlite.dialogs_import_csv.skipped]
+en = "Skipped"
+fr = "Ignoré"
+
+[sqlite.dialogs_import_csv.status]
+en = "Status"
+fr = "État"
+
+[sqlite.dialogs_import_csv.tab]
+en = "Tab"
+fr = "Tabulation"
+
+[sqlite.dialogs_import_csv.tab_separated_values_files]
+en = "Tab-Separated Values Files"
+fr = "Fichiers de valeurs séparées par des tabulations"
+
+[sqlite.dialogs_import_csv.table]
+en = "Table"
+fr = "Table"
+
+[sqlite.dialogs_import_csv.table_name]
+en = "Table name"
+fr = "Nom de la table"
+
+[sqlite.dialogs_import_csv.text_files]
+en = "Text Files"
+fr = "Fichiers texte"
+
+[sqlite.dialogs_import_csv.the_clipboard_holds_no_text]
+en = "The clipboard holds no text."
+fr = "Le presse-papiers ne contient aucun texte."
+
+[sqlite.dialogs_import_csv.the_database_isn_t_open_for_writing]
+en = "The database isn't open for writing."
+fr = "La base de données n’est pas ouverte en écriture."
+
+[sqlite.dialogs_import_csv.the_file_holds_no_rows]
+en = "The file holds no rows"
+fr = "Le fichier ne contient aucune ligne"
+
+[sqlite.dialogs_import_csv.the_import_didn_t_run]
+en = "The import didn't run"
+fr = "L’importation n’a pas été lancée"
+
+[sqlite.dialogs_import_csv.the_preview_didn_t_run]
+en = "The preview didn't run"
+fr = "L’aperçu n’a pas été généré"
+
+[sqlite.dialogs_import_csv.there_is_already_a_table_named_table]
+en = "There is already a table named '{table}'. Do you want to import the data into it?"
+fr = "Une table nommée « {table} » existe déjà. Voulez-vous y importer les données ?"
+
+[sqlite.dialogs_import_csv.trim_fields]
+en = "Trim fields"
+fr = "Supprimer les espaces en début et en fin de champ"
+
+[sqlite.dialogs_import_csv.value_no_type]
+en = "{value}: no type"
+fr = "{value} : aucun type"
+
+[sqlite.dialogs_import_csv.windows_1252]
+en = "windows-1252"
+fr = "windows-1252"
+
+[sqlite.dialogs_import_csv.yes]
+en = "Yes"
+fr = "Oui"
+
+[sqlite.dialogs_import_csv.yes_to_all]
+en = "Yes to All"
+fr = "Oui à tout"
+
+[sqlite.dialogs_import_sql.all_files]
+en = "All Files"
+fr = "Tous les fichiers"
+
+[sqlite.dialogs_import_sql.can_t_create_the_database]
+en = "Can't create the database"
+fr = "Impossible de créer la base de données"
+
+[sqlite.dialogs_import_sql.can_t_import_here]
+en = "Can't import here"
+fr = "Impossible d’importer ici"
+
+[sqlite.dialogs_import_sql.choose_a_file_to_import]
+en = "Choose a file to import"
+fr = "Choisir un fichier à importer"
+
+[sqlite.dialogs_import_sql.choose_a_filename_to_save_under]
+en = "Choose a filename to save under"
+fr = "Choisir un nom de fichier pour l’enregistrement"
+
+[sqlite.dialogs_import_sql.couldn_t_read_the_file]
+en = "Couldn't read the file"
+fr = "Impossible de lire le fichier"
+
+[sqlite.dialogs_import_sql.create]
+en = "Create"
+fr = "Créer"
+
+[sqlite.dialogs_import_sql.do_you_want_to_create_a_new]
+en = "Do you want to create a new database file to hold the imported data?"
+fr = "Voulez-vous créer un nouveau fichier de base de données pour y stocker les données importées ?"
+
+[sqlite.dialogs_import_sql.error_importing_data]
+en = "Error importing data"
+fr = "Erreur lors de l’importation des données"
+
+[sqlite.dialogs_import_sql.file_value_already_exists_please_choose_a]
+en = "File {value} already exists. Please choose a different name."
+fr = "Le fichier {value} existe déjà. Choisissez un autre nom."
+
+[sqlite.dialogs_import_sql.if_you_answer_no_we_will_attempt]
+en = "If you answer no we will attempt to import the data in the SQL file to the current database."
+fr = "Si vous répondez non, Aiden tentera d’importer les données du fichier SQL dans la base de données actuelle."
+
+[sqlite.dialogs_import_sql.import]
+en = "Import"
+fr = "Importer"
+
+[sqlite.dialogs_import_sql.import_completed]
+en = "Import completed."
+fr = "Importation terminée."
+
+[sqlite.dialogs_import_sql.import_completed_some_foreign_key_constraints_are]
+en = "Import completed. Some foreign key constraints are violated."
+fr = "Importation terminée. Certaines contraintes de clé étrangère ne sont pas respectées."
+
+[sqlite.dialogs_import_sql.import_sql]
+en = "Import SQL"
+fr = "Importer du SQL"
+
+[sqlite.dialogs_import_sql.import_stopped]
+en = "Import stopped"
+fr = "Importation interrompue"
+
+[sqlite.dialogs_import_sql.importing_name]
+en = "Importing {name}…"
+fr = "Importation de {name}…"
+
+[sqlite.dialogs_import_sql.no_such_file_to_import]
+en = "No such file to import"
+fr = "Fichier à importer introuvable"
+
+[sqlite.dialogs_import_sql.please_fix_them_before_saving]
+en = "Please fix them before saving."
+fr = "Corrigez ces violations avant d’enregistrer."
+
+[sqlite.dialogs_import_sql.sql_files]
+en = "SQL Files"
+fr = "Fichiers SQL"
+
+[sqlite.dialogs_import_sql.text_files]
+en = "Text Files"
+fr = "Fichiers texte"
+
+[sqlite.dialogs_import_sql.the_database_isn_t_open_for_writing]
+en = "The database isn't open for writing."
+fr = "La base de données n’est pas ouverte en écriture."
+
+[sqlite.dialogs_import_sql.the_import_didn_t_run]
+en = "The import didn't run"
+fr = "L’importation n’a pas été lancée"
+
+[sqlite.dialogs_select_items.add]
+en = "Add  ⏎"
+fr = "Ajouter  ⏎"
+
+[sqlite.dialogs_select_items.add_2]
+en = "Add"
+fr = "Ajouter"
+
+[sqlite.dialogs_select_items.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[sqlite.dialogs_select_items.available]
+en = "Available"
+fr = "Disponibles"
+
+[sqlite.dialogs_select_items.available_columns]
+en = "Available columns"
+fr = "Colonnes disponibles"
+
+[sqlite.dialogs_select_items.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.dialogs_select_items.choose_columns]
+en = "Choose columns"
+fr = "Choisir les colonnes"
+
+[sqlite.dialogs_select_items.clauses]
+en = "Clauses"
+fr = "Clauses"
+
+[sqlite.dialogs_select_items.clear]
+en = "Clear"
+fr = "Effacer"
+
+[sqlite.dialogs_select_items.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.dialogs_select_items.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[sqlite.dialogs_select_items.foreign_key]
+en = "Foreign key"
+fr = "Clé étrangère"
+
+[sqlite.dialogs_select_items.move_down]
+en = "Move down  ⌥↓"
+fr = "Descendre  ⌥↓"
+
+[sqlite.dialogs_select_items.move_down_2]
+en = "Move down"
+fr = "Descendre"
+
+[sqlite.dialogs_select_items.move_up]
+en = "Move up  ⌥↑"
+fr = "Monter  ⌥↑"
+
+[sqlite.dialogs_select_items.move_up_2]
+en = "Move up"
+fr = "Monter"
+
+[sqlite.dialogs_select_items.no_foreign_key]
+en = "No foreign key"
+fr = "Aucune clé étrangère"
+
+[sqlite.dialogs_select_items.none]
+en = "None"
+fr = "Aucun"
+
+[sqlite.dialogs_select_items.primary_key]
+en = "Primary key"
+fr = "Clé primaire"
+
+[sqlite.dialogs_select_items.remove]
+en = "Remove  ⏎"
+fr = "Retirer  ⏎"
+
+[sqlite.dialogs_select_items.remove_2]
+en = "Remove"
+fr = "Retirer"
+
+[sqlite.dialogs_select_items.selected]
+en = "Selected"
+fr = "Sélectionnés"
+
+[sqlite.dialogs_select_items.selected_columns]
+en = "Selected columns"
+fr = "Colonnes sélectionnées"
+
+[sqlite.dialogs_select_items.table]
+en = "Table"
+fr = "Table"
+
+[sqlite.dialogs_select_items.this_table]
+en = "this table"
+fr = "cette table"
+
+[sqlite.execute.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.execute.cut]
+en = "Cut"
+fr = "Couper"
+
+[sqlite.execute.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[sqlite.execute.execute]
+en = "Execute"
+fr = "Exécuter"
+
+[sqlite.execute.execute_sql]
+en = "Execute SQL"
+fr = "Exécuter le SQL"
+
+[sqlite.execute.find]
+en = "Find…"
+fr = "Rechercher…"
+
+[sqlite.execute.find_and_replace]
+en = "Find and Replace…"
+fr = "Rechercher et remplacer…"
+
+[sqlite.execute.new_sql_tab]
+en = "New SQL tab"
+fr = "Nouvel onglet SQL"
+
+[sqlite.execute.paste]
+en = "Paste"
+fr = "Coller"
+
+[sqlite.execute.redo]
+en = "Redo"
+fr = "Rétablir"
+
+[sqlite.execute.resize_the_editor_and_the_results]
+en = "Resize the editor and the results"
+fr = "Redimensionner l’éditeur et les résultats"
+
+[sqlite.execute.resize_the_results_and_the_messages]
+en = "Resize the results and the messages"
+fr = "Redimensionner les résultats et les messages"
+
+[sqlite.execute.save_results]
+en = "Save results"
+fr = "Enregistrer les résultats"
+
+[sqlite.execute.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[sqlite.execute.sql_menu]
+en = "SQL menu"
+fr = "Menu SQL"
+
+[sqlite.execute.stop]
+en = "Stop  ⌘."
+fr = "Arrêter  ⌘."
+
+[sqlite.execute.the_editor_is_read_only_while_statements]
+en = "The editor is read-only while statements run"
+fr = "L’éditeur est en lecture seule pendant l’exécution des instructions"
+
+[sqlite.execute.toggle_comment]
+en = "Toggle Comment"
+fr = "Commenter ou décommenter"
+
+[sqlite.execute.undo]
+en = "Undo"
+fr = "Annuler"
+
+[sqlite.execute.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[sqlite.execute_close.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.execute_close.do_you_want_to_save_the_changes]
+en = "Do you want to save the changes made to the SQL file {value}?"
+fr = "Voulez-vous enregistrer les modifications apportées au fichier SQL {value} ?"
+
+[sqlite.execute_close.do_you_want_to_save_the_changes_2]
+en = "Do you want to save the changes made to SQL tabs in the project file '{value}'?"
+fr = "Voulez-vous enregistrer les modifications des onglets SQL dans le fichier de projet « {value} » ?"
+
+[sqlite.execute_close.do_you_want_to_save_the_changes_3]
+en = "Do you want to save the changes made to SQL tabs in a new project file?"
+fr = "Voulez-vous enregistrer les modifications des onglets SQL dans un nouveau fichier de projet ?"
+
+[sqlite.execute_close.don_t_save]
+en = "Don't Save"
+fr = "Ne pas enregistrer"
+
+[sqlite.execute_close.don_t_save_leaves_the_file_as]
+en = "Don't Save leaves the file as it was last saved."
+fr = "L’option « Ne pas enregistrer » laisse le fichier dans son dernier état enregistré."
+
+[sqlite.execute_close.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.execute_close.stop_and_close]
+en = "Stop and Close"
+fr = "Arrêter et fermer"
+
+[sqlite.execute_close.stop_executing]
+en = "Stop executing?"
+fr = "Arrêter l’exécution ?"
+
+[sqlite.execute_close.tabs_that_aren_t_saved_to_files]
+en = "Tabs that aren't saved to files keep their SQL only in a project."
+fr = "Pour les onglets qui ne sont pas enregistrés dans des fichiers, le SQL n’est conservé que dans un projet."
+
+[sqlite.execute_close.unsaved_sql_file]
+en = "Unsaved SQL file"
+fr = "Fichier SQL non enregistré"
+
+[sqlite.execute_close.unsaved_sql_tabs]
+en = "Unsaved SQL tabs"
+fr = "Onglets SQL non enregistrés"
+
+[sqlite.execute_close.you_are_still_executing_sql_statements_closing]
+en = "You are still executing SQL statements. Closing the database now will stop their execution, possibly leaving the database in an inconsistent state. Are you sure you want to close the database?"
+fr = "Des instructions SQL sont encore en cours d’exécution. Fermer la base de données maintenant interrompra leur exécution et risque de laisser la base dans un état incohérent. Voulez-vous vraiment fermer la base de données ?"
+
+[sqlite.execute_complete.schema]
+en = "schema"
+fr = "schéma"
+
+[sqlite.execute_log.application]
+en = "Application"
+fr = "Application"
+
+[sqlite.execute_log.clear]
+en = "Clear"
+fr = "Effacer"
+
+[sqlite.execute_log.clear_the_entries_shown]
+en = "Clear the entries shown"
+fr = "Effacer les entrées affichées"
+
+[sqlite.execute_log.close_the_log]
+en = "Close the log"
+fr = "Fermer le journal"
+
+[sqlite.execute_log.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.execute_log.error_log]
+en = "Error log"
+fr = "Journal des erreurs"
+
+[sqlite.execute_log.find]
+en = "Find…"
+fr = "Rechercher…"
+
+[sqlite.execute_log.find_in_the_log]
+en = "Find in the log"
+fr = "Rechercher dans le journal"
+
+[sqlite.execute_log.find_in_the_log_f]
+en = "Find in the log  ⌘F"
+fr = "Rechercher dans le journal  ⌘F"
+
+[sqlite.execute_log.log_entries]
+en = "Log entries"
+fr = "Entrées du journal"
+
+[sqlite.execute_log.n_entries]
+en = "{n} entries"
+fr = "{n} entrées"
+
+[sqlite.execute_log.no_entries]
+en = "no entries"
+fr = "aucune entrée"
+
+[sqlite.execute_log.no_errors_logged_sqlite_reports_its_problems]
+en = "No errors logged. SQLite reports its problems here."
+fr = "Aucune erreur consignée. Les erreurs signalées par SQLite s’affichent ici."
+
+[sqlite.execute_log.no_statements_yet]
+en = "No statements yet."
+fr = "Aucune instruction pour l’instant."
+
+[sqlite.execute_log.no_statements_yet_what_you_execute_shows]
+en = "No statements yet. What you execute shows here."
+fr = "Aucune instruction pour l’instant. Les instructions que vous exécutez s’affichent ici."
+
+[sqlite.execute_log.open_in_sql]
+en = "Open in SQL"
+fr = "Ouvrir dans l’éditeur SQL"
+
+[sqlite.execute_log.run_again]
+en = "Run again"
+fr = "Réexécuter"
+
+[sqlite.execute_log.select_all]
+en = "Select All"
+fr = "Tout sélectionner"
+
+[sqlite.execute_log.show_what_the_user_or_the_application]
+en = "Show what the user or the application submitted, or SQLite's error log"
+fr = "Afficher les instructions soumises par l’utilisateur ou l’application, ou le journal des erreurs de SQLite"
+
+[sqlite.execute_log.sql_log]
+en = "SQL Log"
+fr = "Journal SQL"
+
+[sqlite.execute_log.submitted_by]
+en = "Submitted by"
+fr = "Soumis par"
+
+[sqlite.execute_log.the_sql_log_is_read_only]
+en = "The SQL Log is read-only"
+fr = "Le journal SQL est en lecture seule"
+
+[sqlite.execute_log.user]
+en = "User"
+fr = "Utilisateur"
+
+[sqlite.execute_phone.close]
+en = "Close"
+fr = "Fermer"
+
+[sqlite.execute_phone.completions]
+en = "Completions"
+fr = "Suggestions de saisie"
+
+[sqlite.execute_phone.export_results]
+en = "Export results"
+fr = "Exporter les résultats"
+
+[sqlite.execute_phone.main_value]
+en = "main · {value}"
+fr = "main · {value}"
+
+[sqlite.execute_phone.no_rows]
+en = "No rows"
+fr = "Aucune ligne"
+
+[sqlite.execute_phone.results]
+en = "Results"
+fr = "Résultats"
+
+[sqlite.execute_phone.run]
+en = "Run"
+fr = "Exécution"
+
+[sqlite.execute_phone.run_all]
+en = "Run all"
+fr = "Tout exécuter"
+
+[sqlite.execute_phone.run_sql]
+en = "Run SQL"
+fr = "Exécuter le SQL"
+
+[sqlite.execute_phone.running_for_secs_seconds]
+en = "Running for {secs} seconds"
+fr = "En cours d’exécution depuis {secs} secondes"
+
+[sqlite.execute_phone.sql_keys]
+en = "SQL keys"
+fr = "Touches SQL"
+
+[sqlite.execute_phone.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[sqlite.execute_phone.type_key]
+en = "Type {key}"
+fr = "Saisir {key}"
+
+[sqlite.execute_results.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.execute_results.copy_as_sql]
+en = "Copy as SQL"
+fr = "Copier au format SQL"
+
+[sqlite.execute_results.copy_with_headers]
+en = "Copy with Headers"
+fr = "Copier avec les en-têtes"
+
+[sqlite.execute_results.determining_row_count]
+en = "Determining row count…"
+fr = "Comptage des lignes…"
+
+[sqlite.execute_results.export_to_csv]
+en = "Export to CSV…"
+fr = "Exporter en CSV…"
+
+[sqlite.execute_results.export_to_json]
+en = "Export to JSON…"
+fr = "Exporter en JSON…"
+
+[sqlite.execute_results.messages]
+en = "Messages"
+fr = "Messages"
+
+[sqlite.execute_results.n_rows]
+en = "{n} rows"
+fr = "{n} lignes"
+
+[sqlite.execute_results.n_rows_counting]
+en = "{n}+ rows · counting…"
+fr = "{n}+ lignes · comptage en cours…"
+
+[sqlite.execute_results.no_results_yet]
+en = "No results yet"
+fr = "Aucun résultat pour l’instant"
+
+[sqlite.execute_results.please_specify_the_view_name]
+en = "Please specify the view name"
+fr = "Indiquez le nom de la vue"
+
+[sqlite.execute_results.results]
+en = "Results"
+fr = "Résultats"
+
+[sqlite.execute_results.results_of_the_last_executed_statements]
+en = "Results of the last executed statements"
+fr = "Résultats des dernières instructions exécutées"
+
+[sqlite.execute_results.save_as_view]
+en = "Save as view"
+fr = "Enregistrer en tant que vue"
+
+[sqlite.execute_results.save_as_view_2]
+en = "Save as view…"
+fr = "Enregistrer en tant que vue…"
+
+[sqlite.execute_results.save_results]
+en = "Save results"
+fr = "Enregistrer les résultats"
+
+[sqlite.execute_results.save_the_results]
+en = "Save the results"
+fr = "Enregistrer les résultats"
+
+[sqlite.execute_results.save_view]
+en = "Save View"
+fr = "Enregistrer la vue"
+
+[sqlite.execute_results.statements_that_return_rows_show_them_here]
+en = "Statements that return rows show them here."
+fr = "Les lignes renvoyées par les instructions s’affichent ici."
+
+[sqlite.execute_results.there_is_already_an_object_with_that]
+en = "There is already an object with that name. Please choose a different name."
+fr = "Un objet porte déjà ce nom. Choisissez un autre nom."
+
+[sqlite.execute_results.view_name]
+en = "View name"
+fr = "Nom de la vue"
+
+[sqlite.execute_results.view_successfully_created]
+en = "View successfully created."
+fr = "La vue a bien été créée."
+
+[sqlite.execute_run.already_executing]
+en = "Already executing"
+fr = "Exécution déjà en cours"
+
+[sqlite.execute_run.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.execute_run.commit_changes]
+en = "Commit changes?"
+fr = "Valider les modifications ?"
+
+[sqlite.execute_run.execution_finished_with_errors_message]
+en = "Execution finished with errors.\n{message}"
+fr = "L’exécution s’est terminée avec des erreurs.\n{message}"
+
+[sqlite.execute_run.no]
+en = "No"
+fr = "Non"
+
+[sqlite.execute_run.setting_pragma_values_or_vacuuming_will_commit]
+en = "Setting PRAGMA values or vacuuming will commit your current transaction.\nAre you sure?"
+fr = "Modifier des valeurs PRAGMA ou exécuter VACUUM validera la transaction en cours.\nVoulez-vous continuer ?"
+
+[sqlite.execute_run.statements_are_executing_in_this_tab]
+en = "Statements are executing in this tab"
+fr = "Des instructions sont en cours d’exécution dans cet onglet"
+
+[sqlite.execute_run.stop_and_execute]
+en = "Stop and Execute"
+fr = "Arrêter et exécuter"
+
+[sqlite.execute_run.the_results_went_away]
+en = "the results went away"
+fr = "les résultats ne sont plus disponibles"
+
+[sqlite.execute_run.yes]
+en = "Yes"
+fr = "Oui"
+
+[sqlite.execute_run.you_are_already_executing_sql_statements_do]
+en = "You are already executing SQL statements. Do you want to stop them in order to execute the current statements instead? Note that this might leave the database in an inconsistent state."
+fr = "Des instructions SQL sont déjà en cours d’exécution. Voulez-vous les arrêter pour exécuter les nouvelles à la place ? Cela risque de laisser la base de données dans un état incohérent."
+
+[sqlite.execute_script.no_results_are_selected]
+en = "no results are selected"
+fr = "aucun résultat sélectionné"
+
+[sqlite.execute_script.no_sql_tab]
+en = "no SQL tab"
+fr = "aucun onglet SQL"
+
+[sqlite.execute_script.no_sql_tab_i]
+en = "no SQL tab {i}"
+fr = "aucun onglet SQL {i}"
+
+[sqlite.execute_script.not_an_execute_chord_s_id_execute]
+en = "not an Execute chord's id (execute_line, export_csv, …)"
+fr = "identifiant de raccourci d’exécution non valide (execute_line, export_csv, …)"
+
+[sqlite.execute_script.the_database_isn_t_open]
+en = "the database isn't open"
+fr = "la base de données n’est pas ouverte"
+
+[sqlite.execute_script.the_sql_log_isn_t_open]
+en = "the SQL Log isn't open"
+fr = "le journal SQL n’est pas ouvert"
+
+[sqlite.execute_tabs.all_files]
+en = "All files (*)"
+fr = "Tous les fichiers (*)"
+
+[sqlite.execute_tabs.answer_yes_to_all_to_reload_the]
+en = "Answer \"Yes to All\" to reload the file on any external update without further prompting.\nAnswer \"No to All\" to ignore any external update without further prompting.\nModifying and saving the file will restore prompting."
+fr = "Répondre « Oui pour tout » pour recharger le fichier à chaque modification externe sans nouvelle confirmation.\nRépondre « Non pour tout » pour ignorer toute modification externe sans nouvelle confirmation.\nModifier puis enregistrer le fichier rétablira la demande de confirmation."
+
+[sqlite.execute_tabs.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.execute_tabs.close_sql_tab]
+en = "Close SQL tab"
+fr = "Fermer l’onglet SQL"
+
+[sqlite.execute_tabs.close_sql_tab_2]
+en = "Close SQL tab?"
+fr = "Fermer l’onglet SQL ?"
+
+[sqlite.execute_tabs.close_sql_tab_w]
+en = "Close SQL tab  ⌃W"
+fr = "Fermer l’onglet SQL  ⌃W"
+
+[sqlite.execute_tabs.close_tab]
+en = "Close Tab"
+fr = "Fermer l’onglet"
+
+[sqlite.execute_tabs.closing_the_tab_without_saving_loses_its]
+en = "Closing the tab without saving loses its changes."
+fr = "Fermer l’onglet sans enregistrer entraînera la perte des modifications."
+
+[sqlite.execute_tabs.couldn_t_open_an_sql_tab_s]
+en = "Couldn't open an SQL tab's file"
+fr = "Impossible d’ouvrir le fichier d’un onglet SQL"
+
+[sqlite.execute_tabs.couldn_t_open_the_sql_file]
+en = "Couldn't open the SQL file"
+fr = "Impossible d’ouvrir le fichier SQL"
+
+[sqlite.execute_tabs.couldn_t_read_file_value_e]
+en = "Couldn't read file \"{value}\": {e}."
+fr = "Impossible de lire le fichier « {value} » : {e}."
+
+[sqlite.execute_tabs.couldn_t_read_the_dropped_file]
+en = "Couldn't read the dropped file"
+fr = "Impossible de lire le fichier déposé"
+
+[sqlite.execute_tabs.couldn_t_reload_the_sql_file]
+en = "Couldn't reload the SQL file"
+fr = "Impossible de recharger le fichier SQL"
+
+[sqlite.execute_tabs.couldn_t_save_file_message]
+en = "Couldn't save file: {message}."
+fr = "Impossible d’enregistrer le fichier : {message}."
+
+[sqlite.execute_tabs.couldn_t_save_the_sql_file]
+en = "Couldn't save the SQL file"
+fr = "Impossible d’enregistrer le fichier SQL"
+
+[sqlite.execute_tabs.discard]
+en = "Discard"
+fr = "Ignorer les modifications"
+
+[sqlite.execute_tabs.do_you_want_to_save_the_changes]
+en = "Do you want to save the changes made to the SQL file {value}?"
+fr = "Voulez-vous enregistrer les modifications apportées au fichier SQL {value} ?"
+
+[sqlite.execute_tabs.do_you_want_to_save_the_sql]
+en = "Do you want to save the SQL of the tab '{title}' to a file?"
+fr = "Voulez-vous enregistrer le contenu SQL de l’onglet « {title} » dans un fichier ?"
+
+[sqlite.execute_tabs.executing]
+en = "Executing"
+fr = "Exécution en cours"
+
+[sqlite.execute_tabs.file_changed]
+en = "File changed"
+fr = "Fichier modifié"
+
+[sqlite.execute_tabs.it_isn_t_text]
+en = "it isn't text"
+fr = "ce n’est pas du texte"
+
+[sqlite.execute_tabs.loading_the_file]
+en = "Loading the file…"
+fr = "Chargement du fichier…"
+
+[sqlite.execute_tabs.modified]
+en = "Modified"
+fr = "Modifié"
+
+[sqlite.execute_tabs.no]
+en = "No"
+fr = "Non"
+
+[sqlite.execute_tabs.no_to_all]
+en = "No to All"
+fr = "Non pour tout"
+
+[sqlite.execute_tabs.open]
+en = "Open"
+fr = "Ouvrir"
+
+[sqlite.execute_tabs.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.execute_tabs.saved_value]
+en = "Saved {value}"
+fr = "{value} enregistré"
+
+[sqlite.execute_tabs.select_file_name]
+en = "Select file name"
+fr = "Choisir un nom de fichier"
+
+[sqlite.execute_tabs.select_sql_file_to_open]
+en = "Select SQL file to open"
+fr = "Choisir le fichier SQL à ouvrir"
+
+[sqlite.execute_tabs.sql_editor_title]
+en = "SQL editor {title}"
+fr = "Éditeur SQL {title}"
+
+[sqlite.execute_tabs.sql_files_sql]
+en = "SQL files (*.sql)"
+fr = "Fichiers SQL (*.sql)"
+
+[sqlite.execute_tabs.sql_n]
+en = "SQL {n}"
+fr = "SQL {n}"
+
+[sqlite.execute_tabs.tab_name]
+en = "Tab name"
+fr = "Nom de l’onglet"
+
+[sqlite.execute_tabs.text_files_txt]
+en = "Text files (*.txt)"
+fr = "Fichiers texte (*.txt)"
+
+[sqlite.execute_tabs.the_file_value_was_modified_by_another]
+en = "The file \"{value}\" was modified by another program. Do you want to reload it?{lost}"
+fr = "Le fichier « {value} » a été modifié par un autre programme. Voulez-vous le recharger ?{lost}"
+
+[sqlite.execute_tabs.unsaved_sql]
+en = "Unsaved SQL"
+fr = "SQL non enregistré"
+
+[sqlite.execute_tabs.yes]
+en = "Yes"
+fr = "Oui"
+
+[sqlite.execute_tabs.yes_to_all]
+en = "Yes to All"
+fr = "Oui pour tout"
+
+[sqlite.menus.all_tables]
+en = "All tables…"
+fr = "Toutes les tables…"
+
+[sqlite.menus.copy_image]
+en = "Copy image"
+fr = "Copier l’image"
+
+[sqlite.menus.copy_insert]
+en = "Copy INSERT statement"
+fr = "Copier l’instruction INSERT"
+
+[sqlite.menus.copy_select]
+en = "Copy SELECT statement"
+fr = "Copier l’instruction SELECT"
+
+[sqlite.menus.delete]
+en = "Delete…"
+fr = "Supprimer…"
+
+[sqlite.menus.detach]
+en = "Detach…"
+fr = "Détacher…"
+
+[sqlite.menus.drop]
+en = "Drop…"
+fr = "Supprimer…"
+
+[sqlite.menus.edit_in_sql]
+en = "Edit in SQL…"
+fr = "Modifier en SQL…"
+
+[sqlite.menus.equal_to]
+en = "Equal to"
+fr = "Égal à"
+
+[sqlite.menus.filter_by_value]
+en = "Filter by value"
+fr = "Filtrer par valeur"
+
+[sqlite.menus.modify]
+en = "Modify…"
+fr = "Modifier…"
+
+[sqlite.menus.rename]
+en = "Rename…"
+fr = "Renommer…"
+
+[sqlite.menus.save_as]
+en = "Save as…"
+fr = "Enregistrer sous…"
+
+[sqlite.menus.this_table]
+en = "This table…"
+fr = "Cette table…"
+
+[sqlite.phone.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.phone.n_unsaved_changes]
+en = "{count, plural, one {{count} unsaved change} other {{count} unsaved changes}}"
+fr = "{count, plural, one {{count} modification non enregistrée} other {{count} modifications non enregistrées}}"
+
+[sqlite.phone.no_column_name]
+en = "no column {name}"
+fr = "aucune colonne {name}"
+
+[sqlite.phone.no_field_name]
+en = "no field {name}"
+fr = "aucun champ {name}"
+
+[sqlite.phone.no_object_name]
+en = "no object {name}"
+fr = "aucun objet {name}"
+
+[sqlite.phone.no_table_or_view_name]
+en = "no table or view {name}"
+fr = "aucune table ni vue {name}"
+
+[sqlite.phone.no_table_row_name]
+en = "no table row {name}"
+fr = "aucune ligne de table {name}"
+
+[sqlite.phone.nothing_was_written_yet_the_database_stays]
+en = "Nothing was written yet: the database stays as it was."
+fr = "Rien n’a encore été écrit : la base de données reste inchangée."
+
+[sqlite.phone.revert]
+en = "Revert…"
+fr = "Rétablir l’état initial…"
+
+[sqlite.phone.revert_2]
+en = "Revert"
+fr = "Rétablir l’état initial"
+
+[sqlite.phone.revert_changes_in_scope]
+en = "Revert {changes} in {scope}?"
+fr = "Annuler {changes} dans {scope} ?"
+
+[sqlite.phone.undo]
+en = "Undo"
+fr = "Annuler"
+
+[sqlite.phone.unsaved_changes]
+en = "Unsaved changes"
+fr = "Modifications non enregistrées"
+
+[sqlite.phone_db.browse]
+en = "Browse"
+fr = "Parcourir"
+
+[sqlite.phone_db.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.phone_db.copied_the_create_statement]
+en = "Copied the create statement"
+fr = "Instruction CREATE copiée"
+
+[sqlite.phone_db.copy_create_statement]
+en = "Copy CREATE statement"
+fr = "Copier l’instruction CREATE"
+
+[sqlite.phone_db.copy_name]
+en = "Copy name"
+fr = "Copier le nom"
+
+[sqlite.phone_db.create_index]
+en = "Create index…"
+fr = "Créer un index…"
+
+[sqlite.phone_db.create_table]
+en = "Create table…"
+fr = "Créer une table…"
+
+[sqlite.phone_db.database]
+en = "Database"
+fr = "Base de données"
+
+[sqlite.phone_db.drop]
+en = "Drop"
+fr = "Supprimer"
+
+[sqlite.phone_db.drop_table]
+en = "Drop table"
+fr = "Supprimer la table"
+
+[sqlite.phone_db.drop_table_value_1_rows_from_value]
+en = "Drop table {value_1}{rows} from {value_2}?"
+fr = "Supprimer la table {value_1}{rows} de {value_2} ?"
+
+[sqlite.phone_db.dropped_value]
+en = "Dropped {value}"
+fr = "Suppression de {value} effectuée"
+
+[sqlite.phone_db.export]
+en = "Export"
+fr = "Exporter"
+
+[sqlite.phone_db.export_csv_json]
+en = "Export CSV / JSON…"
+fr = "Exporter en CSV / JSON…"
+
+[sqlite.phone_db.filter_objects]
+en = "Filter objects"
+fr = "Filtrer les objets"
+
+[sqlite.phone_db.filter_total_objects]
+en = "Filter {total} objects"
+fr = "Filtrer les {total} objets"
+
+[sqlite.phone_db.more]
+en = "More"
+fr = "Plus"
+
+[sqlite.phone_db.new]
+en = "New"
+fr = "Nouveau"
+
+[sqlite.phone_db.no_objects_match]
+en = "No objects match"
+fr = "Aucun objet ne correspond"
+
+[sqlite.phone_db.run_sql]
+en = "Run SQL"
+fr = "Exécuter le SQL"
+
+[sqlite.phone_db.undo_takes_it_back_until_you_write]
+en = "Undo takes it back until you write changes."
+fr = "Vous pouvez annuler cette action tant que les modifications ne sont pas enregistrées."
+
+[sqlite.phone_query.attach_database]
+en = "Attach database…"
+fr = "Attacher une base de données…"
+
+[sqlite.phone_query.choose_a_database_to_compact]
+en = "Choose a database to compact."
+fr = "Choisissez une base de données à compacter."
+
+[sqlite.phone_query.compact]
+en = "Compact…"
+fr = "Compacter…"
+
+[sqlite.phone_query.compact_database]
+en = "Compact database"
+fr = "Compacter la base de données"
+
+[sqlite.phone_query.compact_one]
+en = "Compact {one}."
+fr = "Compacter {one}."
+
+[sqlite.phone_query.compact_value]
+en = "Compact {value}."
+fr = "Compacter {value}."
+
+[sqlite.phone_query.compacted_the_database]
+en = "Compacted the database"
+fr = "Base de données compactée"
+
+[sqlite.phone_query.couldn_t_compact_the_database]
+en = "Couldn't compact the database"
+fr = "Impossible de compacter la base de données"
+
+[sqlite.phone_query.csv_or_json_tables_and_views]
+en = "CSV or JSON, tables and views"
+fr = "Tables et vues au format CSV ou JSON"
+
+[sqlite.phone_query.database]
+en = "Database"
+fr = "Base de données"
+
+[sqlite.phone_query.databases_to_compact]
+en = "Databases to compact"
+fr = "Bases de données à compacter"
+
+[sqlite.phone_query.export_data]
+en = "Export data…"
+fr = "Exporter les données…"
+
+[sqlite.phone_query.export_sql]
+en = "Export SQL…"
+fr = "Exporter le SQL…"
+
+[sqlite.phone_query.file]
+en = "File"
+fr = "Fichier"
+
+[sqlite.phone_query.import_and_export]
+en = "Import and export"
+fr = "Importation et exportation"
+
+[sqlite.phone_query.import_csv]
+en = "Import CSV…"
+fr = "Importer un CSV…"
+
+[sqlite.phone_query.n_changed]
+en = "{n} changed"
+fr = "Modifications : {n}"
+
+[sqlite.phone_query.pragmas]
+en = "Pragmas"
+fr = "Pragmas"
+
+[sqlite.phone_query.sql_log]
+en = "SQL log"
+fr = "Journal SQL"
+
+[sqlite.phone_query.vacuum_rebuilds_each_file_reclaiming_free_space]
+en = "VACUUM rebuilds each file, reclaiming free space"
+fr = "VACUUM reconstruit chaque fichier pour récupérer l’espace inutilisé"
+
+[sqlite.phone_query.vacuum_rebuilds_main_and_scratch]
+en = "VACUUM rebuilds main and scratch"
+fr = "VACUUM reconstruit main et scratch"
+
+[sqlite.phone_query.what_your_pending_changes_are_written_first]
+en = "{what} Your pending changes are written first."
+fr = "{what} Les modifications en attente sont d’abord enregistrées."
+
+[sqlite.phone_query.writes_changes]
+en = "writes changes"
+fr = "enregistre les modifications"
+
+[sqlite.phone_row.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.phone_row.copied_as_sql]
+en = "Copied as SQL"
+fr = "Copié au format SQL"
+
+[sqlite.phone_row.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.phone_row.copy_as_sql]
+en = "Copy as SQL"
+fr = "Copier au format SQL"
+
+[sqlite.phone_row.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[sqlite.phone_row.deleted_a_record]
+en = "Deleted a record"
+fr = "Un enregistrement a été supprimé"
+
+[sqlite.phone_row.duplicate]
+en = "Duplicate"
+fr = "Dupliquer"
+
+[sqlite.phone_row.edit]
+en = "Edit…"
+fr = "Modifier…"
+
+[sqlite.phone_row.filter_like_this]
+en = "Filter like this"
+fr = "Filtrer sur cette valeur"
+
+[sqlite.phone_row.insert]
+en = "Insert"
+fr = "Insérer"
+
+[sqlite.phone_row.inserted_a_record]
+en = "Inserted a record"
+fr = "Un enregistrement a été inséré"
+
+[sqlite.phone_row.n_column_value]
+en = "{n} column{value}"
+fr = "{n} colonne{value}"
+
+[sqlite.phone_row.new_record]
+en = "New record"
+fr = "Nouvel enregistrement"
+
+[sqlite.phone_row.next_row]
+en = "Next row"
+fr = "Ligne suivante"
+
+[sqlite.phone_row.open_label_in_value]
+en = "Open {label} in {value}"
+fr = "Ouvrir {label} dans {value}"
+
+[sqlite.phone_row.previous_row]
+en = "Previous row"
+fr = "Ligne précédente"
+
+[sqlite.phone_row.record]
+en = "Record"
+fr = "Enregistrement"
+
+[sqlite.phone_row.row_value]
+en = "Row {value}"
+fr = "Ligne {value}"
+
+[sqlite.phone_row.rowid_rowid_value_of_of]
+en = "rowid {rowid} · {value} of {of}"
+fr = "rowid {rowid} · {value} sur {of}"
+
+[sqlite.phone_row.rowid_value]
+en = "rowid {value}"
+fr = "rowid {value}"
+
+[sqlite.phone_row.set_to_null]
+en = "Set to NULL"
+fr = "Définir sur NULL"
+
+[sqlite.phone_row.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.phone_row.use_as_filter]
+en = "Use as filter"
+fr = "Utiliser comme filtre"
+
+[sqlite.phone_row.value_not_inserted_yet]
+en = "{value} · not inserted yet"
+fr = "{value} · pas encore inséré"
+
+[sqlite.phone_sheets.also_color_matching_rows]
+en = "Also color matching rows"
+fr = "Colorer aussi les lignes correspondantes"
+
+[sqlite.phone_sheets.apply]
+en = "Apply"
+fr = "Appliquer"
+
+[sqlite.phone_sheets.cell]
+en = "Cell"
+fr = "Cellule"
+
+[sqlite.phone_sheets.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.phone_sheets.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[sqlite.phone_sheets.condition]
+en = "Condition"
+fr = "Condition"
+
+[sqlite.phone_sheets.discard]
+en = "Discard"
+fr = "Ignorer les modifications"
+
+[sqlite.phone_sheets.discard_your_edit_to_value]
+en = "Discard your edit to {value}?"
+fr = "Ignorer la modification de {value} ?"
+
+[sqlite.phone_sheets.file]
+en = "File…"
+fr = "Fichier…"
+
+[sqlite.phone_sheets.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[sqlite.phone_sheets.go_to_row]
+en = "Go to row"
+fr = "Aller à la ligne"
+
+[sqlite.phone_sheets.keep_editing]
+en = "Keep Editing"
+fr = "Poursuivre la modification"
+
+[sqlite.phone_sheets.new_filter]
+en = "New filter"
+fr = "Nouveau filtre"
+
+[sqlite.phone_sheets.pin_name_first]
+en = "Pin {name} first"
+fr = "Épingler {name} en premier"
+
+[sqlite.phone_sheets.row_number]
+en = "Row number"
+fr = "Numéro de ligne"
+
+[sqlite.phone_sheets.show_1_row]
+en = "Show 1 row"
+fr = "Afficher 1 ligne"
+
+[sqlite.phone_sheets.show_rows]
+en = "Show rows"
+fr = "Afficher les lignes"
+
+[sqlite.phone_sheets.show_value_rows]
+en = "Show {value} rows"
+fr = "Afficher {value} lignes"
+
+[sqlite.phone_sheets.the_new_value_wasn_t_applied_to]
+en = "The new value wasn't applied to the cell."
+fr = "La nouvelle valeur n’a pas été appliquée à la cellule."
+
+[sqlite.phone_sheets.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.phone_sheets.value]
+en = "Value"
+fr = "Valeur"
+
+[sqlite.phone_sheets.wrap]
+en = "Wrap"
+fr = "Retour à la ligne"
+
+[sqlite.phone_table.clear_filters]
+en = "Clear filters"
+fr = "Supprimer les filtres"
+
+[sqlite.phone_table.clear_the_filter_on_column]
+en = "Clear the filter on {column}"
+fr = "Supprimer le filtre sur {column}"
+
+[sqlite.phone_table.clear_the_sort]
+en = "Clear the sort"
+fr = "Annuler le tri"
+
+[sqlite.phone_table.columns]
+en = "Columns"
+fr = "Colonnes"
+
+[sqlite.phone_table.columns_2]
+en = "Columns…"
+fr = "Colonnes…"
+
+[sqlite.phone_table.counting_rows]
+en = "counting rows…"
+fr = "comptage des lignes…"
+
+[sqlite.phone_table.export_csv_json]
+en = "Export CSV / JSON…"
+fr = "Exporter en CSV / JSON…"
+
+[sqlite.phone_table.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[sqlite.phone_table.filters_and_columns]
+en = "Filters and columns"
+fr = "Filtres et colonnes"
+
+[sqlite.phone_table.find]
+en = "Find"
+fr = "Rechercher"
+
+[sqlite.phone_table.go_to_row]
+en = "Go to row"
+fr = "Aller à la ligne"
+
+[sqlite.phone_table.modify_table]
+en = "Modify table…"
+fr = "Modifier la table…"
+
+[sqlite.phone_table.plot]
+en = "Plot"
+fr = "Graphique"
+
+[sqlite.phone_table.record]
+en = "Record"
+fr = "Enregistrement"
+
+[sqlite.phone_table.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[sqlite.phone_table.table_actions]
+en = "Table actions"
+fr = "Actions sur la table"
+
+[sqlite.phone_table.value_1_of_value_2_rows]
+en = "{value_1} of {value_2} rows"
+fr = "{value_1} lignes sur {value_2}"
+
+[sqlite.plot.browse_a_table_or_run_a_query]
+en = "Browse a table or run a query, then pick the columns to plot."
+fr = "Parcourez une table ou exécutez une requête, puis choisissez les colonnes à tracer."
+
+[sqlite.plot.choose_a_filename_to_save_under]
+en = "Choose a filename to save under"
+fr = "Choisissez un nom de fichier pour l’enregistrement"
+
+[sqlite.plot.choose_a_y1_or_y2_column_below]
+en = "Choose a Y1 or Y2 column below"
+fr = "Choisissez une colonne pour Y1 ou Y2 ci-dessous"
+
+[sqlite.plot.choose_an_axis_color]
+en = "Choose an axis color"
+fr = "Choisissez la couleur de l’axe"
+
+[sqlite.plot.choose_the_x_column_below]
+en = "Choose the X column below"
+fr = "Choisissez la colonne pour X ci-dessous"
+
+[sqlite.plot.circle]
+en = "Circle"
+fr = "Cercle"
+
+[sqlite.plot.column]
+en = "Column"
+fr = "Colonne"
+
+[sqlite.plot.copied_the_plot]
+en = "Copied the plot"
+fr = "Graphique copié"
+
+[sqlite.plot.couldn_t_save_the_plot]
+en = "Couldn't save the plot"
+fr = "Impossible d’enregistrer le graphique"
+
+[sqlite.plot.cross]
+en = "Cross"
+fr = "Croix"
+
+[sqlite.plot.crosscircle]
+en = "CrossCircle"
+fr = "Croix cerclée"
+
+[sqlite.plot.crosssquare]
+en = "CrossSquare"
+fr = "Croix dans un carré"
+
+[sqlite.plot.curves_keep_row_order]
+en = "Curves keep row order"
+fr = "Les courbes suivent l’ordre des lignes"
+
+[sqlite.plot.diamond]
+en = "Diamond"
+fr = "Losange"
+
+[sqlite.plot.disc]
+en = "Disc"
+fr = "Disque"
+
+[sqlite.plot.dot]
+en = "Dot"
+fr = "Points"
+
+[sqlite.plot.fixed_number_format]
+en = "Fixed number format"
+fr = "Format numérique à décimales fixes"
+
+[sqlite.plot.impulse]
+en = "Impulse"
+fr = "Impulsions"
+
+[sqlite.plot.its_x_column_is_gone_choose_another]
+en = "Its X column is gone: choose another below"
+fr = "La colonne X n’est plus disponible : choisissez-en une autre ci-dessous"
+
+[sqlite.plot.line]
+en = "Line"
+fr = "Courbe"
+
+[sqlite.plot.line_type]
+en = "Line type"
+fr = "Type de ligne"
+
+[sqlite.plot.line_type_how_points_connect]
+en = "Line type: how points connect"
+fr = "Type de ligne : façon dont les points sont reliés"
+
+[sqlite.plot.load_all]
+en = "Load all"
+fr = "Tout charger"
+
+[sqlite.plot.load_all_data]
+en = "Load all data"
+fr = "Charger toutes les données"
+
+[sqlite.plot.load_all_data_and_redraw_plot]
+en = "Load all data and redraw plot"
+fr = "Charger toutes les données et redessiner le graphique"
+
+[sqlite.plot.load_all_data_and_redraw_plot_warning]
+en = "Load all data and redraw plot.\nWarning: not all data has been fetched from the table yet due to the partial fetch mechanism."
+fr = "Charger toutes les données et redessiner le graphique.\nAttention : les données de la table sont récupérées par lots et n’ont pas encore toutes été chargées."
+
+[sqlite.plot.loaded_of_total_rows]
+en = "{loaded} of {total} rows"
+fr = "{loaded} lignes sur {total}"
+
+[sqlite.plot.loaded_row_value]
+en = "{loaded, plural, one {{loaded} row} other {{loaded} rows}}"
+fr = "{loaded, plural, one {{loaded} ligne} other {{loaded} lignes}}"
+
+[sqlite.plot.logarithmic_scale_x]
+en = "Logarithmic scale (X)"
+fr = "Échelle logarithmique (X)"
+
+[sqlite.plot.logarithmic_scale_y]
+en = "Logarithmic scale (Y)"
+fr = "Échelle logarithmique (Y)"
+
+[sqlite.plot.name_color]
+en = "{name} color"
+fr = "Couleur de {name}"
+
+[sqlite.plot.no_plot]
+en = "no plot"
+fr = "aucun graphique"
+
+[sqlite.plot.no_rows_to_plot]
+en = "No rows to plot"
+fr = "Aucune ligne à tracer"
+
+[sqlite.plot.none]
+en = "None"
+fr = "Aucun"
+
+[sqlite.plot.nothing_to_plot]
+en = "Nothing to plot"
+fr = "Rien à tracer"
+
+[sqlite.plot.peace]
+en = "Peace"
+fr = "Symbole de la paix"
+
+[sqlite.plot.plot]
+en = "Plot"
+fr = "Tracer"
+
+[sqlite.plot.plot_against_name]
+en = "Plot against {name}"
+fr = "Tracer en fonction de {name}"
+
+[sqlite.plot.plot_columns]
+en = "Plot columns"
+fr = "Tracer les colonnes"
+
+[sqlite.plot.plot_name_on_axis_name]
+en = "Plot {name} on {axis_name}"
+fr = "Tracer {name} sur {axis_name}"
+
+[sqlite.plot.plot_options]
+en = "Plot options"
+fr = "Options du graphique"
+
+[sqlite.plot.plus]
+en = "Plus"
+fr = "Signe plus"
+
+[sqlite.plot.pluscircle]
+en = "PlusCircle"
+fr = "Plus cerclé"
+
+[sqlite.plot.plussquare]
+en = "PlusSquare"
+fr = "Plus encadré"
+
+[sqlite.plot.png_png]
+en = "PNG (*.png)"
+fr = "PNG (*.png)"
+
+[sqlite.plot.point_shape]
+en = "Point shape"
+fr = "Forme des points"
+
+[sqlite.plot.point_shape_the_marker_at_each_point]
+en = "Point shape: the marker at each point"
+fr = "Forme des points : symbole affiché à chaque point"
+
+[sqlite.plot.query_results]
+en = "Query results"
+fr = "Résultats de la requête"
+
+[sqlite.plot.reset_view]
+en = "Reset view"
+fr = "Réinitialiser la vue"
+
+[sqlite.plot.results]
+en = "Results"
+fr = "Résultats"
+
+[sqlite.plot.row_model_row]
+en = "row {model_row}"
+fr = "ligne {model_row}"
+
+[sqlite.plot.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.plot.save_plot]
+en = "Save plot…"
+fr = "Enregistrer le graphique…"
+
+[sqlite.plot.save_plot_as_png_jpg_pdf_bmp]
+en = "Save plot as PNG, JPG, PDF, BMP or SVG…"
+fr = "Enregistrer le graphique au format PNG, JPG, PDF, BMP ou SVG…"
+
+[sqlite.plot.save_the_plot]
+en = "Save the plot"
+fr = "Enregistrer le graphique"
+
+[sqlite.plot.saved_the_plot]
+en = "Saved the plot"
+fr = "Graphique enregistré"
+
+[sqlite.plot.show_legend]
+en = "Show legend"
+fr = "Afficher la légende"
+
+[sqlite.plot.source_plotting_rows]
+en = "{source}: plotting {rows}"
+fr = "{source} : tracé de {rows}"
+
+[sqlite.plot.square]
+en = "Square"
+fr = "Carré"
+
+[sqlite.plot.stacked_bars]
+en = "Stacked bars"
+fr = "Barres empilées"
+
+[sqlite.plot.star]
+en = "Star"
+fr = "Étoile"
+
+[sqlite.plot.stepcenter]
+en = "StepCenter"
+fr = "Paliers centrés"
+
+[sqlite.plot.stepleft]
+en = "StepLeft"
+fr = "Paliers à gauche"
+
+[sqlite.plot.stepright]
+en = "StepRight"
+fr = "Paliers à droite"
+
+[sqlite.plot.that_row_has_no_point]
+en = "that row has no point"
+fr = "aucun point ne correspond à cette ligne"
+
+[sqlite.plot.that_row_isn_t_plotted]
+en = "that row isn't plotted"
+fr = "cette ligne n’est pas tracée"
+
+[sqlite.plot.the_plot_has_no_column_name]
+en = "the plot has no column {name}"
+fr = "le graphique ne contient pas de colonne {name}"
+
+[sqlite.plot.the_table_or_result_is_empty_there]
+en = "The table or result is empty: there is nothing to draw yet."
+fr = "La table ou le jeu de résultats est vide : il n’y a encore rien à tracer."
+
+[sqlite.plot.triangle]
+en = "Triangle"
+fr = "Triangle"
+
+[sqlite.plot.triangleinverted]
+en = "TriangleInverted"
+fr = "Triangle inversé"
+
+[sqlite.plot.value_plot_png]
+en = "{value}-plot.png"
+fr = "{value}-plot.png"
+
+[sqlite.plot.x_axis]
+en = "X axis"
+fr = "Axe X"
+
+[sqlite.plot.x_axis_name]
+en = "X axis: {name}"
+fr = "Axe X : {name}"
+
+[sqlite.plot_chart.date]
+en = "Date"
+fr = "Date"
+
+[sqlite.plot_chart.date_time]
+en = "Date/Time"
+fr = "Date et heure"
+
+[sqlite.plot_chart.label]
+en = "Label"
+fr = "Libellé"
+
+[sqlite.plot_chart.numeric]
+en = "Numeric"
+fr = "Numérique"
+
+[sqlite.plot_chart.time]
+en = "Time"
+fr = "Heure"
+
+[sqlite.plot_phone.axes_and_series]
+en = "Axes and series"
+fr = "Axes et séries"
+
+[sqlite.plot_phone.chart_type]
+en = "Chart type"
+fr = "Type de graphique"
+
+[sqlite.plot_phone.choose_a_series_to_plot]
+en = "Choose a series to plot."
+fr = "Choisir une série à tracer."
+
+[sqlite.plot_phone.copy]
+en = "Copy"
+fr = "Copier"
+
+[sqlite.plot_phone.load_all]
+en = "Load all"
+fr = "Tout charger"
+
+[sqlite.plot_phone.loaded_of_t_rows]
+en = "{loaded} of {t} rows"
+fr = "{loaded} lignes sur {t}"
+
+[sqlite.plot_phone.loaded_row_value]
+en = "{loaded} row{value}"
+fr = "{loaded} ligne{value}"
+
+[sqlite.plot_phone.move_to_y1]
+en = "Move to Y1"
+fr = "Déplacer vers Y1"
+
+[sqlite.plot_phone.move_to_y2]
+en = "Move to Y2"
+fr = "Déplacer vers Y2"
+
+[sqlite.plot_phone.plot]
+en = "Plot"
+fr = "Tracer"
+
+[sqlite.plot_phone.plot_options]
+en = "Plot options"
+fr = "Options du graphique"
+
+[sqlite.plot_phone.reset_zoom]
+en = "Reset zoom"
+fr = "Réinitialiser le zoom"
+
+[sqlite.plot_phone.row_model]
+en = " · row {model}"
+fr = " · ligne {model}"
+
+[sqlite.plot_phone.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.plot_phone.x_axis_x_label]
+en = "X axis: {x_label}"
+fr = "Axe X : {x_label}"
+
+[sqlite.pragmas.16_kib]
+en = "16 KiB"
+fr = "16 KiB"
+
+[sqlite.pragmas.1_kib]
+en = "1 KiB"
+fr = "1 KiB"
+
+[sqlite.pragmas.2_kib]
+en = "2 KiB"
+fr = "2 KiB"
+
+[sqlite.pragmas.32_kib]
+en = "32 KiB"
+fr = "32 KiB"
+
+[sqlite.pragmas.4_kib]
+en = "4 KiB"
+fr = "4 KiB"
+
+[sqlite.pragmas.512_bytes]
+en = "512 bytes"
+fr = "512 octets"
+
+[sqlite.pragmas.64_kib]
+en = "64 KiB"
+fr = "64 KiB"
+
+[sqlite.pragmas.8_kib]
+en = "8 KiB"
+fr = "8 KiB"
+
+[sqlite.pragmas.a_number_for_the_application_s_own]
+en = "A number for the application's own use, such as its schema version."
+fr = "Un nombre réservé à l’application, par exemple pour indiquer la version de son schéma."
+
+[sqlite.pragmas.application]
+en = "Application"
+fr = "Application"
+
+[sqlite.pragmas.auto_vacuum]
+en = "Auto vacuum"
+fr = "Compactage automatique"
+
+[sqlite.pragmas.automatic_index]
+en = "Automatic index"
+fr = "Index automatique"
+
+[sqlite.pragmas.behavior]
+en = "Behavior"
+fr = "Comportement"
+
+[sqlite.pragmas.bytes]
+en = "bytes"
+fr = "octets"
+
+[sqlite.pragmas.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.pragmas.case_sensitive_like]
+en = "Case sensitive LIKE"
+fr = "LIKE sensible à la casse"
+
+[sqlite.pragmas.checkpoint_full_fsync]
+en = "Checkpoint full FSYNC"
+fr = "FSYNC complet aux points de contrôle"
+
+[sqlite.pragmas.checkpoint_the_write_ahead_log_once_it]
+en = "Checkpoint the write-ahead log once it holds this many pages; 0 turns it off."
+fr = "Effectuer un point de contrôle du journal WAL lorsqu’il atteint ce nombre de pages ; 0 désactive cette fonction."
+
+[sqlite.pragmas.commit_and_save]
+en = "Commit and save"
+fr = "Valider et enregistrer"
+
+[sqlite.pragmas.commit_your_changes]
+en = "Commit your changes?"
+fr = "Valider les modifications ?"
+
+[sqlite.pragmas.couldn_t_read_the_pragmas]
+en = "Couldn't read the pragmas"
+fr = "Impossible de lire les pragmas"
+
+[sqlite.pragmas.couldn_t_save_the_pragmas]
+en = "Couldn't save the pragmas"
+fr = "Impossible d’enregistrer les pragmas"
+
+[sqlite.pragmas.default]
+en = "Default"
+fr = "Par défaut"
+
+[sqlite.pragmas.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[sqlite.pragmas.edit_pragmas]
+en = "Edit Pragmas"
+fr = "Modifier les pragmas"
+
+[sqlite.pragmas.enforce_foreign_key_constraints]
+en = "Enforce FOREIGN KEY constraints."
+fr = "Appliquer les contraintes FOREIGN KEY."
+
+[sqlite.pragmas.every_change_since_the_last_write_is]
+en = "Every change since the last write is written first; Undo can't take them back."
+fr = "Toutes les modifications depuis la dernière écriture sont d’abord enregistrées ; elles ne peuvent plus être annulées."
+
+[sqlite.pragmas.exclusive]
+en = "Exclusive"
+fr = "Exclusif"
+
+[sqlite.pragmas.exclusive_keeps_the_file_locked_from_the]
+en = "Exclusive keeps the file locked from the first read or write until the database closes."
+fr = "Le mode exclusif verrouille le fichier dès la première lecture ou écriture et jusqu’à la fermeture de la base de données."
+
+[sqlite.pragmas.extra]
+en = "Extra"
+fr = "Renforcé"
+
+[sqlite.pragmas.file]
+en = "File"
+fr = "Fichier"
+
+[sqlite.pragmas.foreign_keys]
+en = "Foreign keys"
+fr = "Clés étrangères"
+
+[sqlite.pragmas.full]
+en = "Full"
+fr = "Complet"
+
+[sqlite.pragmas.full_fsync]
+en = "Full FSYNC"
+fr = "FSYNC complet"
+
+[sqlite.pragmas.how_often_sqlite_waits_for_data_to]
+en = "How often SQLite waits for data to reach the disk: Off is fastest, Extra the most durable."
+fr = "Fréquence à laquelle SQLite attend que les données soient écrites sur le disque : le mode désactivé est le plus rapide, le mode renforcé offre la meilleure durabilité."
+
+[sqlite.pragmas.how_transactions_stay_atomic_a_rollback_journal]
+en = "How transactions stay atomic: a rollback journal kept one of several ways, a write-ahead log (WAL), or none."
+fr = "Pour garantir l’atomicité des transactions, SQLite peut conserver un journal d’annulation de différentes manières, utiliser un journal d’écriture anticipée (WAL) ou se passer de journal."
+
+[sqlite.pragmas.ignore_check_constraints]
+en = "Ignore check constraints"
+fr = "Ignorer les contraintes CHECK"
+
+[sqlite.pragmas.incremental]
+en = "Incremental"
+fr = "Incrémental"
+
+[sqlite.pragmas.journal_and_durability]
+en = "Journal and durability"
+fr = "Journal et durabilité"
+
+[sqlite.pragmas.journal_mode]
+en = "Journal mode"
+fr = "Mode de journalisation"
+
+[sqlite.pragmas.journal_size_limit]
+en = "Journal size limit"
+fr = "Taille maximale du journal"
+
+[sqlite.pragmas.let_sqlite_build_temporary_indices_for_queries]
+en = "Let SQLite build temporary indices for queries that lack one."
+fr = "Autoriser SQLite à créer des index temporaires pour les requêtes qui n’ont pas d’index adapté."
+
+[sqlite.pragmas.let_triggers_fire_other_triggers_themselves_included]
+en = "Let triggers fire other triggers, themselves included."
+fr = "Autoriser les déclencheurs à en activer d’autres ou à se réactiver eux-mêmes."
+
+[sqlite.pragmas.locking_mode]
+en = "Locking mode"
+fr = "Mode de verrouillage"
+
+[sqlite.pragmas.make_like_match_letter_case_exactly]
+en = "Make LIKE match letter case exactly."
+fr = "Exiger que LIKE respecte la casse des lettres."
+
+[sqlite.pragmas.max_page_count]
+en = "Max page count"
+fr = "Nombre maximal de pages"
+
+[sqlite.pragmas.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[sqlite.pragmas.n_changes]
+en = "{count, plural, one {# change} other {# changes}}"
+fr = "{count, plural, one {# modification} other {# modifications}}"
+
+[sqlite.pragmas.name_takes_one_of_its_choices]
+en = "{name} takes one of its choices"
+fr = "{name} doit prendre l’une des valeurs proposées"
+
+[sqlite.pragmas.no_changes]
+en = "No changes"
+fr = "Aucune modification"
+
+[sqlite.pragmas.no_pragma_name_in_the_form]
+en = "no pragma {name} in the form"
+fr = "aucun pragma {name} dans le formulaire"
+
+[sqlite.pragmas.none]
+en = "None"
+fr = "Aucun"
+
+[sqlite.pragmas.normal]
+en = "Normal"
+fr = "Normal"
+
+[sqlite.pragmas.off]
+en = "Off"
+fr = "Désactivé"
+
+[sqlite.pragmas.opened_read_only_pragmas_can_t_be]
+en = "Opened read-only: pragmas can't be changed."
+fr = "Base ouverte en lecture seule : impossible de modifier les pragmas."
+
+[sqlite.pragmas.overwrite_deleted_content_with_zeros]
+en = "Overwrite deleted content with zeros."
+fr = "Remplacer les données supprimées par des zéros."
+
+[sqlite.pragmas.page_size]
+en = "Page size"
+fr = "Taille des pages"
+
+[sqlite.pragmas.pages]
+en = "pages"
+fr = "pages"
+
+[sqlite.pragmas.persist]
+en = "Persist"
+fr = "Conserver"
+
+[sqlite.pragmas.pragmas]
+en = "Pragmas"
+fr = "Pragmas"
+
+[sqlite.pragmas.recursive_triggers]
+en = "Recursive triggers"
+fr = "Déclencheurs récursifs"
+
+[sqlite.pragmas.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[sqlite.pragmas.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.pragmas.saved_pragmas]
+en = "Saved pragmas"
+fr = "Pragmas enregistrés"
+
+[sqlite.pragmas.secure_delete]
+en = "Secure delete"
+fr = "Suppression sécurisée"
+
+[sqlite.pragmas.setting_pragma_values_will_commit_your_current]
+en = "Setting PRAGMA values will commit your current transaction. Are you sure?"
+fr = "Modifier les valeurs PRAGMA validera la transaction en cours. Continuer ?"
+
+[sqlite.pragmas.settings_of_the_main_database_changes_apply]
+en = "Settings of the main database. Changes apply when you save."
+fr = "Paramètres de la base de données principale. Les modifications s’appliquent à l’enregistrement."
+
+[sqlite.pragmas.skip_check_constraints_when_writing]
+en = "Skip CHECK constraints when writing."
+fr = "Ignorer les contraintes CHECK lors de l’écriture."
+
+[sqlite.pragmas.storage]
+en = "Storage"
+fr = "Stockage"
+
+[sqlite.pragmas.synchronous]
+en = "Synchronous"
+fr = "Synchronisation"
+
+[sqlite.pragmas.temp_store]
+en = "Temp store"
+fr = "Stockage temporaire"
+
+[sqlite.pragmas.the_database_is_read_only]
+en = "the database is read-only"
+fr = "la base de données est en lecture seule"
+
+[sqlite.pragmas.the_most_a_journal_or_wal_file]
+en = "The most a journal or WAL file keeps after a transaction; −1 for no limit."
+fr = "Taille maximale conservée par un fichier journal ou WAL après une transaction ; −1 pour aucune limite."
+
+[sqlite.pragmas.the_most_pages_the_database_file_may]
+en = "The most pages the database file may grow to."
+fr = "Nombre maximal de pages que peut contenir le fichier de base de données."
+
+[sqlite.pragmas.the_size_of_each_database_page_changing]
+en = "The size of each database page. Changing it rebuilds the file (VACUUM)."
+fr = "Taille de chaque page de la base de données. Toute modification reconstruit le fichier (VACUUM)."
+
+[sqlite.pragmas.truncate]
+en = "Truncate"
+fr = "Tronquer"
+
+[sqlite.pragmas.try_again]
+en = "Try again"
+fr = "Réessayer"
+
+[sqlite.pragmas.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.pragmas.use_f_fullfsync_for_every_sync_on]
+en = "Use F_FULLFSYNC for every sync on macOS: slower, safer."
+fr = "Utiliser F_FULLFSYNC à chaque synchronisation sur macOS : plus lent, mais plus sûr."
+
+[sqlite.pragmas.use_f_fullfsync_while_checkpointing_on_macos]
+en = "Use F_FULLFSYNC while checkpointing on macOS."
+fr = "Utiliser F_FULLFSYNC lors des points de contrôle sur macOS."
+
+[sqlite.pragmas.user_version]
+en = "User version"
+fr = "Version utilisateur"
+
+[sqlite.pragmas.wal]
+en = "WAL"
+fr = "WAL"
+
+[sqlite.pragmas.wal_auto_checkpoint]
+en = "WAL auto checkpoint"
+fr = "Point de contrôle automatique du WAL"
+
+[sqlite.pragmas.where_temporary_tables_and_indices_live_as]
+en = "Where temporary tables and indices live: as SQLite was built, in files, or in memory."
+fr = "Emplacement des tables et index temporaires : selon la configuration de compilation de SQLite, dans des fichiers ou en mémoire."
+
+[sqlite.pragmas.whether_freed_pages_go_back_to_the]
+en = "Whether freed pages go back to the file system: never, at every commit, or when incremental_vacuum runs. Changing it rebuilds the file (VACUUM)."
+fr = "Restitution des pages libérées au système de fichiers : jamais, à chaque validation de transaction ou à l’exécution de incremental_vacuum. Toute modification reconstruit le fichier (VACUUM)."
+
+[sqlite.pragmas_phone.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.pragmas_phone.find_a_pragma]
+en = "Find a pragma"
+fr = "Rechercher un pragma"
+
+[sqlite.pragmas_phone.n_pragmas_changed]
+en = "{count, plural, one {# pragma changed} other {# pragmas changed}}"
+fr = "{count, plural, one {# pragma modifié} other {# pragmas modifiés}}"
+
+[sqlite.pragmas_phone.no_pragma_matches_find]
+en = "No pragma matches “{find}”."
+fr = "Aucun pragma ne correspond à « {find} »."
+
+[sqlite.pragmas_phone.not_saved_yet]
+en = "not saved yet"
+fr = "pas encore enregistré"
+
+[sqlite.pragmas_phone.opened_read_only_pragmas_can_t_be]
+en = "Opened read-only: pragmas can't be changed."
+fr = "Base ouverte en lecture seule : impossible de modifier les pragmas."
+
+[sqlite.pragmas_phone.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[sqlite.pragmas_phone.reset_n_pragmas]
+en = "{count, plural, one {Reset # pragma} other {Reset # pragmas}}"
+fr = "{count, plural, one {Réinitialiser # pragma} other {Réinitialiser # pragmas}}"
+
+[sqlite.pragmas_phone.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.pragmas_phone.the_values_go_back_to_what_the]
+en = "The values go back to what the database holds."
+fr = "Les valeurs seront rétablies à celles de la base de données."
+
+[sqlite.project.all_files]
+en = "All files"
+fr = "Tous les fichiers"
+
+[sqlite.project.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.project.close_project]
+en = "Close project"
+fr = "Fermer le projet"
+
+[sqlite.project.couldn_t_save_the_project]
+en = "Couldn't save the project"
+fr = "Impossible d’enregistrer le projet"
+
+[sqlite.project.do_you_want_to_save_the_changes]
+en = "Do you want to save the changes made to the project file “{name}”?"
+fr = "Enregistrer les modifications apportées au fichier de projet « {name} » ?"
+
+[sqlite.project.don_t_save]
+en = "Don't Save"
+fr = "Ne pas enregistrer"
+
+[sqlite.project.its_browse_settings_sql_tabs_layout_pragmas]
+en = "Its browse settings, SQL tabs, layout, pragmas or attached databases changed since it was saved."
+fr = "Les paramètres de navigation, les onglets SQL, la disposition, les pragmas ou les bases de données attachées ont changé depuis le dernier enregistrement."
+
+[sqlite.project.open]
+en = "Open"
+fr = "Ouvrir"
+
+[sqlite.project.open_project]
+en = "Open project"
+fr = "Ouvrir un projet"
+
+[sqlite.project.open_project_2]
+en = "Open project…"
+fr = "Ouvrir un projet…"
+
+[sqlite.project.project]
+en = "Project"
+fr = "Projet"
+
+[sqlite.project.project_project_extension]
+en = "project.{PROJECT_EXTENSION}"
+fr = "project.{PROJECT_EXTENSION}"
+
+[sqlite.project.save]
+en = "Save"
+fr = "Enregistrer"
+
+[sqlite.project.save_all]
+en = "Save all"
+fr = "Tout enregistrer"
+
+[sqlite.project.save_project]
+en = "Save project"
+fr = "Enregistrer le projet"
+
+[sqlite.project.save_project_as]
+en = "Save project as…"
+fr = "Enregistrer le projet sous…"
+
+[sqlite.project.save_the_project]
+en = "Save the project?"
+fr = "Enregistrer le projet ?"
+
+[sqlite.project.saved_the_project]
+en = "Saved the project"
+fr = "Projet enregistré"
+
+[sqlite.project.sqlite_project_files_sqbpro]
+en = "SQLite project files (*.sqbpro)"
+fr = "Fichiers de projet SQLite (*.sqbpro)"
+
+[sqlite.project.the_project_file_isn_t_text]
+en = "The project file isn't text."
+fr = "Le fichier de projet n’est pas un fichier texte."
+
+[sqlite.structure.all_data_associated_with_the_table_will]
+en = "All data associated with the table will be lost. "
+fr = "Toutes les données associées à la table seront perdues. "
+
+[sqlite.structure.are_you_sure_you_want_to_delete]
+en = "Are you sure you want to delete the {value_1} '{value_2}'?"
+fr = "Voulez-vous vraiment supprimer : {value_1} « {value_2} » ?"
+
+[sqlite.structure.browse_value]
+en = "Browse {value}"
+fr = "Parcourir {value}"
+
+[sqlite.structure.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.structure.clipboard_and_drop_options]
+en = "Clipboard and drop options"
+fr = "Options du presse-papiers et de suppression"
+
+[sqlite.structure.consequence_undo_takes_it_back_until_you]
+en = "{consequence}Undo takes it back until you write changes.\n\n{drop}"
+fr = "{consequence}Vous pouvez annuler cette opération tant que les modifications n’ont pas été écrites.\n\n{drop}"
+
+[sqlite.structure.copied_the_create_statement]
+en = "Copied the create statement"
+fr = "Instruction CREATE copiée"
+
+[sqlite.structure.copied_the_name]
+en = "Copied the name"
+fr = "Nom copié"
+
+[sqlite.structure.copied_value_names]
+en = "Copied {value} names"
+fr = "{value} noms copiés"
+
+[sqlite.structure.copy_create_statement]
+en = "Copy create statement"
+fr = "Copier l’instruction de création"
+
+[sqlite.structure.copy_name]
+en = "Copy name"
+fr = "Copier le nom"
+
+[sqlite.structure.couldn_t_delete_the_value]
+en = "Couldn't delete the {value}"
+fr = "Impossible de supprimer {value}"
+
+[sqlite.structure.couldn_t_run_the_dropped_sql]
+en = "Couldn't run the dropped SQL"
+fr = "Impossible d’exécuter le SQL déposé"
+
+[sqlite.structure.create_a_table]
+en = "Create a table"
+fr = "Créer une table"
+
+[sqlite.structure.create_an_index]
+en = "Create an index"
+fr = "Créer un index"
+
+[sqlite.structure.create_index]
+en = "Create index"
+fr = "Créer un index"
+
+[sqlite.structure.create_index_2]
+en = "Create index…"
+fr = "Créer un index…"
+
+[sqlite.structure.create_table]
+en = "Create table"
+fr = "Créer une table"
+
+[sqlite.structure.create_table_2]
+en = "Create table…"
+fr = "Créer une table…"
+
+[sqlite.structure.create_the_first_one_write_create_table]
+en = "Create the first one, write CREATE TABLE in Execute SQL, or import a CSV file from the database menu."
+fr = "Créez une première table, saisissez CREATE TABLE dans « Exécuter du SQL » ou importez un fichier CSV depuis le menu de la base de données."
+
+[sqlite.structure.database]
+en = "database"
+fr = "base de données"
+
+[sqlite.structure.database_structure]
+en = "Database structure"
+fr = "Structure de la base de données"
+
+[sqlite.structure.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[sqlite.structure.delete_value]
+en = "Delete {value}"
+fr = "Supprimer {value}"
+
+[sqlite.structure.delete_value_1_value_2]
+en = "Delete {value_1} {value_2}?"
+fr = "Supprimer {value_1} {value_2} ?"
+
+[sqlite.structure.delete_value_2]
+en = "Delete {value}…"
+fr = "Supprimer {value}…"
+
+[sqlite.structure.deleted_value_1_value_2]
+en = "Deleted {value_1} {value_2}"
+fr = "Suppression de {value_1} {value_2} terminée"
+
+[sqlite.structure.detach_database]
+en = "Detach database"
+fr = "Détacher la base de données"
+
+[sqlite.structure.edit_trigger_in_sql]
+en = "Edit trigger in SQL…"
+fr = "Modifier le déclencheur en SQL…"
+
+[sqlite.structure.edit_value_1_value_2]
+en = "Edit {value_1} {value_2}"
+fr = "Modifier {value_1} {value_2}"
+
+[sqlite.structure.edit_view_in_sql]
+en = "Edit view in SQL…"
+fr = "Modifier la vue en SQL…"
+
+[sqlite.structure.export_as_csv_file]
+en = "Export as CSV file…"
+fr = "Exporter au format CSV…"
+
+[sqlite.structure.export_as_json_file]
+en = "Export as JSON file…"
+fr = "Exporter au format JSON…"
+
+[sqlite.structure.foreign_key]
+en = "Foreign key"
+fr = "Clé étrangère"
+
+[sqlite.structure.indices]
+en = "Indices"
+fr = "Index"
+
+[sqlite.structure.modify]
+en = "Modify"
+fr = "Modifier"
+
+[sqlite.structure.modify_index]
+en = "Modify index…"
+fr = "Modifier l’index…"
+
+[sqlite.structure.modify_table]
+en = "Modify table…"
+fr = "Modifier la table…"
+
+[sqlite.structure.modify_value]
+en = "Modify {value}"
+fr = "Modifier {value}"
+
+[sqlite.structure.name]
+en = "Name"
+fr = "Nom"
+
+[sqlite.structure.no_row_is_called_name_unfold_its]
+en = "no row is called {name} (unfold its object first)"
+fr = "aucune ligne ne porte le nom {name} (développez d’abord l’objet correspondant)"
+
+[sqlite.structure.no_tables_yet]
+en = "No tables yet"
+fr = "Aucune table pour l’instant"
+
+[sqlite.structure.nothing_is_selected]
+en = "nothing is selected"
+fr = "aucun élément sélectionné"
+
+[sqlite.structure.primary_key]
+en = "Primary key"
+fr = "Clé primaire"
+
+[sqlite.structure.ran_the_dropped_sql]
+en = "Ran the dropped SQL"
+fr = "Le SQL déposé a été exécuté"
+
+[sqlite.structure.refresh]
+en = "Refresh"
+fr = "Actualiser"
+
+[sqlite.structure.row_counts]
+en = "Row counts"
+fr = "Nombre de lignes"
+
+[sqlite.structure.schema]
+en = "Schema"
+fr = "Schéma"
+
+[sqlite.structure.structure]
+en = "Structure"
+fr = "Structure"
+
+[sqlite.structure.tables]
+en = "Tables"
+fr = "Tables"
+
+[sqlite.structure.temporary]
+en = "Temporary"
+fr = "Temporaire"
+
+[sqlite.structure.triggers]
+en = "Triggers"
+fr = "Déclencheurs"
+
+[sqlite.structure.type]
+en = "Type"
+fr = "Type"
+
+[sqlite.structure.unexpected_reply_other]
+en = "unexpected reply: {other}"
+fr = "réponse inattendue : {other}"
+
+[sqlite.structure.value_can_t_run_now]
+en = "{value} can't run now"
+fr = "Impossible d’exécuter {value} pour le moment"
+
+[sqlite.structure.views]
+en = "Views"
+fr = "Vues"
+
+[sqlite.tools.a_database_is_attached_under_that_name]
+en = "A database is attached under that name already"
+fr = "Une base de données est déjà attachée sous ce nom"
+
+[sqlite.tools.all_files]
+en = "All files"
+fr = "Tous les fichiers"
+
+[sqlite.tools.attach]
+en = "Attach"
+fr = "Attacher"
+
+[sqlite.tools.attach_database]
+en = "Attach database"
+fr = "Attacher une base de données"
+
+[sqlite.tools.attach_database_2]
+en = "Attach database…"
+fr = "Attacher une base de données…"
+
+[sqlite.tools.attached_alias]
+en = "Attached {alias}"
+fr = "Base de données attachée sous le nom {alias}"
+
+[sqlite.tools.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[sqlite.tools.choose]
+en = "Choose"
+fr = "Choisir"
+
+[sqlite.tools.compact]
+en = "Compact"
+fr = "Compacter"
+
+[sqlite.tools.compact_database]
+en = "Compact database"
+fr = "Compacter la base de données"
+
+[sqlite.tools.compact_database_2]
+en = "Compact database…"
+fr = "Compacter la base de données…"
+
+[sqlite.tools.compacted_the_database]
+en = "Compacted the database"
+fr = "Base de données compactée"
+
+[sqlite.tools.compacting_writes_all_your_pending_changes_first]
+en = "Compacting writes all your pending changes first."
+fr = "Toutes les modifications en attente sont enregistrées avant le compactage."
+
+[sqlite.tools.couldn_t_attach_the_database]
+en = "Couldn't attach the database"
+fr = "Impossible d’attacher la base de données"
+
+[sqlite.tools.couldn_t_compact_the_database]
+en = "Couldn't compact the database"
+fr = "Impossible de compacter la base de données"
+
+[sqlite.tools.couldn_t_detach_the_database]
+en = "Couldn't detach the database"
+fr = "Impossible de détacher la base de données"
+
+[sqlite.tools.couldn_t_load_the_extension]
+en = "Couldn't load the extension"
+fr = "Impossible de charger l’extension"
+
+[sqlite.tools.databases_to_compact]
+en = "Databases to compact"
+fr = "Bases de données à compacter"
+
+[sqlite.tools.detach_alias]
+en = "Detach {alias}?"
+fr = "Détacher {alias} ?"
+
+[sqlite.tools.detach_database]
+en = "Detach database"
+fr = "Détacher la base de données"
+
+[sqlite.tools.detach_the_database_attached_as_alias]
+en = "Detach the database attached as “{alias}”?"
+fr = "Détacher la base de données attachée sous le nom « {alias} » ?"
+
+[sqlite.tools.detached_alias]
+en = "Detached {alias}"
+fr = "{alias} a été détachée"
+
+[sqlite.tools.dropped_or_copied]
+en = "Dropped or copied"
+fr = "Déposé ou copié"
+
+[sqlite.tools.extensions_so_dylib_dll]
+en = "Extensions (*.so *.dylib *.dll)"
+fr = "Extensions (*.so *.dylib *.dll)"
+
+[sqlite.tools.foreign_key_check]
+en = "Foreign-key check"
+fr = "Vérification des clés étrangères"
+
+[sqlite.tools.give_it_a_name]
+en = "Give it a name"
+fr = "Donner un nom"
+
+[sqlite.tools.insert_statement]
+en = "INSERT statement"
+fr = "Instruction INSERT"
+
+[sqlite.tools.integrity_check]
+en = "Integrity check"
+fr = "Vérification de l’intégrité"
+
+[sqlite.tools.just_names]
+en = "Just names"
+fr = "Noms seuls"
+
+[sqlite.tools.load]
+en = "Load"
+fr = "Charger"
+
+[sqlite.tools.load_extension]
+en = "Load extension"
+fr = "Charger une extension"
+
+[sqlite.tools.load_extension_2]
+en = "Load extension…"
+fr = "Charger une extension…"
+
+[sqlite.tools.loaded_the_extension]
+en = "Loaded the extension"
+fr = "L’extension a été chargée"
+
+[sqlite.tools.name]
+en = "Name"
+fr = "Nom"
+
+[sqlite.tools.no_compact_dialog_lists_that_schema]
+en = "no Compact dialog lists that schema"
+fr = "Aucune boîte de dialogue « Compacter » ne liste ce schéma"
+
+[sqlite.tools.no_tables_to_count]
+en = "No tables to count"
+fr = "Aucune table dont compter les lignes"
+
+[sqlite.tools.no_tools_dialog_is_open]
+en = "no tools dialog is open"
+fr = "Aucune boîte de dialogue d’outils n’est ouverte"
+
+[sqlite.tools.optimize]
+en = "Optimize"
+fr = "Optimiser"
+
+[sqlite.tools.qualified_names]
+en = "Qualified names"
+fr = "Noms qualifiés"
+
+[sqlite.tools.quick_integrity_check]
+en = "Quick integrity check"
+fr = "Vérification rapide de l’intégrité"
+
+[sqlite.tools.quoted_names]
+en = "Quoted names"
+fr = "Noms entre guillemets"
+
+[sqlite.tools.row_counts]
+en = "Row counts"
+fr = "Nombre de lignes"
+
+[sqlite.tools.save_database_as_can_t_run_now]
+en = "Save database as can't run now (unwritten changes?)"
+fr = "Impossible d’utiliser « Enregistrer la base de données sous » pour l’instant (modifications non enregistrées ?)"
+
+[sqlite.tools.select_statement]
+en = "SELECT statement"
+fr = "Instruction SELECT"
+
+[sqlite.tools.show_row_counts]
+en = "Show row counts"
+fr = "Afficher le nombre de lignes"
+
+[sqlite.tools.the_attach_dialog_isn_t_open]
+en = "the Attach dialog isn't open"
+fr = "La boîte de dialogue « Attacher » n’est pas ouverte"
+
+[sqlite.tools.the_engine_answered_something_else]
+en = "The engine answered something else"
+fr = "Le moteur a renvoyé une autre réponse"
+
+[sqlite.tools.the_name_sql_reaches_its_tables_by]
+en = "The name SQL reaches its tables by: SELECT * FROM name.table."
+fr = "Nom utilisé en SQL pour accéder aux tables de cette base : SELECT * FROM name.table."
+
+[sqlite.tools.tools]
+en = "Tools"
+fr = "Outils"
+
+[sqlite.tools.vacuum_rebuilds_each_file_reclaiming_free_space]
+en = "VACUUM rebuilds each file, reclaiming free space."
+fr = "VACUUM reconstruit chaque fichier pour récupérer l’espace inutilisé."
+
+[sqlite.tools.value_can_t_run_now]
+en = "{value} can't run now"
+fr = "Impossible d’exécuter {value} pour l’instant"
+
+[sqlite.tools.write_and_detach]
+en = "Write and detach"
+fr = "Enregistrer et détacher"
+
+[sqlite.tools.your_pending_changes_are_written_first_sqlite]
+en = "Your pending changes are written first: SQLite can't attach inside a transaction."
+fr = "Les modifications en attente sont d’abord enregistrées : SQLite ne peut pas attacher de base de données au cours d’une transaction."
+
+[sqlite.tools.your_pending_changes_are_written_first_sqlite_2]
+en = "Your pending changes are written first: SQLite can't detach inside a transaction."
+fr = "Les modifications en attente sont d’abord enregistrées : SQLite ne peut pas détacher de base de données au cours d’une transaction."
+
+[sqlite.world.no_sqlite_block_has_focus]
+en = "no SQLite block has focus"
+fr = "Aucun bloc SQLite n’a le focus"
+
+[sqlite.world.not_a_row_row]
+en = "not a row: {row}"
+fr = "Ce n’est pas une ligne : {row}"
+
+[sqlite.world.ran_the_statements]
+en = "Ran the statements"
+fr = "Les instructions ont été exécutées"
+
+[sqlite.world.the_database_isn_t_open_for_writing]
+en = "the database isn't open for writing"
+fr = "La base de données n’est pas ouverte en écriture"
+
+[sqlite.world.unexpected_reply_other]
+en = "unexpected reply {other}"
+fr = "Réponse inattendue : {other}"

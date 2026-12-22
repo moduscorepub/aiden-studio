@@ -1,0 +1,45 @@
+[package]
+name = "aiden-notebook"
+description = "UI-free Jupyter-style notebook engine behind Aiden's notebook block: the nbformat 4 model and its exact serialization, output accumulation (streams, carriage returns, display updates), ANSI and HTML parsing for rich outputs, exports, Python interpreter discovery and a stdlib-only Python kernel driven over pipes (no IPython or ipykernel)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+serde.workspace = true
+# Exact float parsing: metadata floats are written back in Python's shortest
+# repr, which only matches when the parsed value is the nearest double.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+aiden-encoding.workspace = true
+# Markdown cells rendered to HTML in the HTML export.
+aiden-markdown.workspace = true
+tracing.workspace = true
+# Cell ids: `SystemTime::now` panics on wasm32-unknown-unknown.
+web-time.workspace = true
+xutf.workspace = true
+
+# The kernel process, its pipes and its installed package: process targets only.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+sha2.workspace = true
+# `console::windowless`: the interpreter starts without a console window on
+# Windows; `process::signal_group`: interrupting the kernel's process group;
+# `user::Env`: the home directory interpreters are found under; `path::which`:
+# the default interpreter on `PATH`.
+aiden-os.workspace = true
+aiden-thread.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

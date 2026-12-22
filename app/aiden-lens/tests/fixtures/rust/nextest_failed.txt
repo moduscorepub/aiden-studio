@@ -1,0 +1,52 @@
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`test` profile [unoptimized + debuginfo]]8;;\ target(s) in 0.00s
+────────────
+[32;1m Nextest run[0m ID [1m45af8156-3b01-46c4-a2db-81a726adbda7[0m with nextest profile: [1mdefault[0m
+[32;1m    Starting[0m [1m4[0m tests across [1m3[0m binaries ([1m1[0m test [33;1mskipped[0m)
+[32;1m        PASS[0m [   0.007s] (1/4) [35;1mlensfix::api[0m [34;1mpublic_add[0m
+[32;1m        PASS[0m [   0.007s] (2/4) [35;1mlensfix[0m [36mtests[0m[36m::[0m[34;1madds_small[0m
+[31;1m        FAIL[0m [   0.007s] (3/4) [35;1mlensfix[0m [36mtests[0m[36m::[0m[34;1moverflow_panics[0m
+[31;1m [0m [31;1mstdout[0m [31;1m───[0m
+
+    running 1 test
+    test tests::overflow_panics ... FAILED
+
+    failures:
+
+    failures:
+        tests::overflow_panics
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+    [0m
+[31;1m [0m [31;1mstderr[0m [31;1m───[0m
+
+    [0m[31;1mthread 'tests::overflow_panics' (80577938) panicked at src/lib.rs:35:9:[0m
+    [31;1mboom at the edge[0m
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace[0m
+
+[31;1m        FAIL[0m [   0.007s] (4/4) [35;1mlensfix[0m [36mtests[0m[36m::[0m[34;1madds_negative[0m
+[31;1m [0m [31;1mstdout[0m [31;1m───[0m
+
+    running 1 test
+    checking negatives
+    test tests::adds_negative ... FAILED
+
+    failures:
+
+    failures:
+        tests::adds_negative
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+    [0m
+[31;1m [0m [31;1mstderr[0m [31;1m───[0m
+
+    [0m[31;1mthread 'tests::adds_negative' (80577940) panicked at src/lib.rs:26:9:[0m
+    [31;1massertion `left == right` failed[0m
+      left: -3
+     right: -4
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace[0m
+
+────────────
+[31;1m     Summary[0m [   0.009s] [1m4[0m tests run: [1m2[0m [32;1mpassed[0m, [1m2[0m [31;1mfailed[0m, [1m1[0m [33;1mskipped[0m
+[31;1m        FAIL[0m [   0.007s] (3/4) [35;1mlensfix[0m [36mtests[0m[36m::[0m[34;1moverflow_panics[0m
+[31;1m        FAIL[0m [   0.007s] (4/4) [35;1mlensfix[0m [36mtests[0m[36m::[0m[34;1madds_negative[0m
+[31;1merror[0m: test run failed

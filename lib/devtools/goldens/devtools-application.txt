@@ -1,0 +1,20 @@
+# devtools-application: DevTools Application panel on Aiden split in two panes: its state as a JSON tree (expanded one level), then the System section and the Web views section.
+size 1440 900
+ready
+split right
+ready
+wait 300
+devtools
+target devtools
+wait 300
+click .dt-tabs > .dt-tab:nth-child(6)
+wait 400
+click .dt-app-sec.on .dt-json-row:nth-child(3)
+wait 200
+shot devtools-application
+click .dt-app-nav > .dt-app-row:nth-child(3)
+wait 200
+shot devtools-application-system
+click .dt-app-nav > .dt-app-row:nth-child(4)
+wait 200
+shot devtools-application-webviews

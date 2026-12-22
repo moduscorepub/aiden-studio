@@ -1,0 +1,24 @@
+<meta name="width" content="900">
+<meta name="font" content="sans">
+<style>
+.g { display: flex; gap: 22px; }
+.g > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cap { font-size: 11.5px; font-weight: 500; color: var(--t3); }
+</style>
+<div class="g">
+<div>
+<div class="cap">A · Icon and keycap, clear inside</div>
+<sf-input id="main.find" placeholder="Find in table" icon="search" :keys='["cmd","f"]'></sf-input>
+<sf-input id="main.who" placeholder="Find in table" icon="search" clear>alice</sf-input>
+</div>
+<div>
+<div class="cap">B · Attached wells, stepper with a unit</div>
+<sf-input id="main.url" mono prefix="https://" suffix=".com">deploy.acme</sf-input>
+<sf-input id="main.size" stepper unit="bytes">4096</sf-input>
+</div>
+<div>
+<div class="cap">C · Attached buttons, secret</div>
+<sf-input id="main.ask" placeholder="Ask anything…" :buttons='[{"act":"send","text":"Send","variant":"primary"}]'></sf-input>
+<sf-input id="main.key" secret :buttons='[{"act":"copy","icon":"copy","title":"Copy key"}]'>sk-live-4f9a2c</sf-input>
+</div>
+</div>

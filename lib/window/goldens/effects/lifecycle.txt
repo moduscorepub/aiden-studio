@@ -1,0 +1,38 @@
+fx-reset
+wait 32
+fx-start physics
+wait 520
+shot perceptual-before-settle
+wait 3500
+fx-assert callbacks
+fx-assert idle
+shot physical-settled
+fx-reset
+fx-start physics
+wait 80
+fx-cancel
+wait 2000
+fx-assert cancelled
+fx-assert released
+shot cancelled-without-callbacks
+fx-reset
+fx-start particles
+wait 200
+shot seeded-particles
+wait 1700
+fx-assert idle
+shot particles-released
+fx-start bud
+wait 250
+fx-start absorb
+wait 1000
+fx-assert idle
+shot absorbed
+fx-start materialize
+wait 800
+fx-assert idle
+shot materialized
+fx-start living
+wait 1400
+fx-assert idle
+shot living-color-rest

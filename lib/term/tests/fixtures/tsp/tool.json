@@ -1,0 +1,186 @@
+{
+	"about": "tool: head data props merged by set; exit/took arrive when done, age and intent removed",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"t",
+						"main",
+						null,
+						{
+							"id": "t",
+							"k": "tool",
+							"p": {
+								"role": "omp.tool.bash",
+								"name": "bash",
+								"title": "Bash",
+								"target": "cargo test -p x",
+								"targetKind": "command",
+								"lang": "bash",
+								"status": "running",
+								"age": 1200,
+								"frame": "card",
+								"collapsible": true,
+								"collapsed": true,
+								"preview": {
+									"tail": 10
+								},
+								"intent": "Running tests",
+								"tools": [
+									{
+										"id": "copy",
+										"label": "Copy"
+									}
+								]
+							},
+							"c": [
+								{
+									"id": "t.out",
+									"k": "ansi",
+									"p": {
+										"text": "ok\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"t",
+						{
+							"status": "error",
+							"exit": 1,
+							"took": 6150,
+							"age": null,
+							"intent": null,
+							"meta": [
+								"+8 \u22121"
+							],
+							"badges": [
+								{
+									"text": "you",
+									"tone": "user"
+								}
+							]
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "t",
+							"k": "tool",
+							"p": {
+								"role": "omp.tool.bash",
+								"name": "bash",
+								"title": "Bash",
+								"target": "cargo test -p x",
+								"targetKind": "command",
+								"lang": "bash",
+								"status": "error",
+								"frame": "card",
+								"collapsible": true,
+								"collapsed": true,
+								"preview": {
+									"tail": 10
+								},
+								"tools": [
+									{
+										"id": "copy",
+										"label": "Copy"
+									}
+								],
+								"exit": 1,
+								"took": 6150,
+								"meta": [
+									"+8 \u22121"
+								],
+								"badges": [
+									{
+										"text": "you",
+										"tone": "user"
+									}
+								]
+							},
+							"c": [
+								{
+									"id": "t.out",
+									"k": "ansi",
+									"p": {
+										"text": "ok\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

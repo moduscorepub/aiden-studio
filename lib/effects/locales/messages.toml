@@ -1,0 +1,75 @@
+[css.blur-mask]
+en = "{function} requires a gradient or URL mask"
+fr = "{function} requiert un masque de type dégradé ou URL"
+
+[css.bridge-name]
+en = "bridge names start with --"
+fr = "les noms de pont commencent par --"
+
+[css.bridge-side]
+en = "expected a bridge side"
+fr = "côté de pont attendu"
+
+[css.field-anchor]
+en = "{function} needs an anchor"
+fr = "{function} requiert une ancre"
+
+[css.flux-heat]
+en = "{function} heat must be between 0 and 1"
+fr = "la chaleur de {function} doit être comprise entre 0 et 1"
+
+[css.follow-frequency]
+en = "{function} frequency must be positive"
+fr = "la fréquence de {function} doit être positive"
+
+[css.intro-layer]
+en = "unknown {function} layer"
+fr = "couche de {function} inconnue"
+
+[css.intro-pattern]
+en = "unknown {function} pattern"
+fr = "motif de {function} inconnu"
+
+[css.length-nonnegative]
+en = "length must be nonnegative (positive where required)"
+fr = "la longueur doit être positive ou nulle (strictement positive si nécessaire)"
+
+[css.mesh-topology]
+en = "mesh needs >=3 vertices and valid, distinct triangle indices"
+fr = "le maillage requiert >=3 sommets et des indices de triangle valides et distincts"
+
+[css.number-nonnegative]
+en = "number must be nonnegative"
+fr = "le nombre doit être positif ou nul"
+
+[css.particle-distribution]
+en = "unknown particle distribution"
+fr = "distribution de particules inconnue"
+
+[css.perimeter-positions]
+en = "perimeter stop positions must be finite"
+fr = "les positions des points d’arrêt sur le périmètre doivent être finies"
+
+[css.round-rect-exponent]
+en = "{function} exponent must be in [2, 8]"
+fr = "l’exposant de {function} doit appartenir à [2, 8]"
+
+[css.squash-range]
+en = "squash must be in [0, 0.15]"
+fr = "le facteur d’écrasement doit appartenir à [0, 0.15]"
+
+[css.time-finite]
+en = "time must be finite"
+fr = "le temps doit être fini"
+
+[css.time-nonnegative]
+en = "time must be finite and nonnegative (positive where required)"
+fr = "la durée doit être finie et positive ou nulle (strictement positive si nécessaire)"
+
+[css.union-shape]
+en = "{function} needs a shape"
+fr = "{function} requiert une forme"
+
+[css.unsigned-integer]
+en = "expected an unsigned 32-bit integer"
+fr = "entier non signé sur 32 bits attendu"

@@ -1,0 +1,1 @@
+ 10:14:22 up 3 days,  2:01,  2 users,  load average: 0.52, 0.58, 1.59

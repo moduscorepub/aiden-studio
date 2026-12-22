@@ -1,0 +1,17 @@
+<meta name="width" content="460">
+<sf-col gap="sm">
+<sf-rule label="Today"></sf-rule>
+<sf-rule label="Checkpoint 3" icon="history" time="14:02"></sf-rule>
+<sf-rule label="Sarah joined" icon="user"></sf-rule>
+<sf-rule variant="note" label="Sarah joined the session" icon="user" time="14:01"></sf-rule>
+<sf-rule variant="note" :label='[{"t": "Context compacted"}, {"t": " · 182k → 41k", "s": "muted"}]' icon="warning" tone="warning"></sf-rule>
+<sf-rule variant="note" label="Plain note, no icon or time"></sf-rule>
+<sf-rule variant="note" :label='[{"t": "Checkpoint 3"}, {"t": " · 12 files", "s": "muted"}]' icon="history" time="14:02" end="r1"><sf-button id="r1" variant="quiet" size="sm" :actions='{"click":"restore"}'>Restore</sf-button></sf-rule>
+<sf-rule variant="note" label="Checkpoint 2" icon="history" end="r3"><sf-button id="r3" variant="quiet" size="sm">Restore</sf-button></sf-rule>
+<sf-spacer size="xs"></sf-spacer>
+<sf-col>
+<sf-rule variant="pin" label="Checkpoint 3" icon="history" time="14:02" end="r2"><sf-button id="r2" variant="quiet" size="sm" icon="undo">Restore</sf-button></sf-rule>
+<sf-rule variant="pin" label="Deploy started" icon="rocket" tone="success"></sf-rule>
+<sf-rule variant="pin" label="Plain pin"></sf-rule>
+</sf-col>
+</sf-col>

@@ -1,0 +1,3 @@
+NAME   SIZE  KIND
+alpha  12    dir
+beta   3400  file

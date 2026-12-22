@@ -1,0 +1,5 @@
+flowchart TD
+  A[客户端/浏览器] --> B[API 网关]
+  B --> C[用户服务]
+  C --> G[(PostgreSQL)]
+  E --> H[(Redis 缓存)]

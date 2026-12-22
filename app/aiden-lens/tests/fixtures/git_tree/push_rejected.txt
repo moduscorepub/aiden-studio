@@ -1,0 +1,19 @@
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 10 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 312 bytes | 312.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote:
+remote: Create a pull request for 'topic' on GitHub by visiting:
+remote:      https://github.com/acme/widget/pull/new/topic
+remote:
+To github.com:acme/widget.git
+   a1b2c3d..e4f5a6b  main -> main
+ ! [rejected]        dev -> dev (fetch first)
+ * [new branch]      topic -> topic
+error: failed to push some refs to 'github.com:acme/widget.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. Integrate the remote changes (e.g.
+hint: 'git pull ...') before pushing again.

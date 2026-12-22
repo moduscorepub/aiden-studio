@@ -1,0 +1,11 @@
+--2026-09-30 00:56:36--  https://speed.cloudflare.com/__down?bytes=5000000
+Resolving speed.cloudflare.com (speed.cloudflare.com)... 162.159.140.220, 172.66.0.218
+Connecting to speed.cloudflare.com (speed.cloudflare.com)|162.159.140.220|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 5000000 (4.8M) [application/octet-stream]
+Saving to: ‘/tmp/netfx/w.bin’
+
+/tmp/netfx/w.bin      0%[                    ]       0  --.-KB/s               /tmp/netfx/w.bin     10%[=>                  ] 526.82K  2.36MB/s               /tmp/netfx/w.bin     24%[===>                ]   1.15M  2.12MB/s               /tmp/netfx/w.bin     45%[========>           ]   2.17M  2.90MB/s               /tmp/netfx/w.bin     61%[===========>        ]   2.91M  3.05MB/s               /tmp/netfx/w.bin     80%[===============>    ]   3.83M  3.10MB/s               /tmp/netfx/w.bin    100%[===================>]   4.77M  3.36MB/s    in 1.4s    
+
+2026-09-30 00:56:38 (3.36 MB/s) - ‘/tmp/netfx/w.bin’ saved [5000000/5000000]
+

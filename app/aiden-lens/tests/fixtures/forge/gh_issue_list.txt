@@ -1,0 +1,6 @@
+
+Showing 2 of 14 open issues in acme/widgets
+
+ID   TITLE                         LABELS             UPDATED
+#88  Toolbar icons blurry on 1.5x  bug, ui            about 3 hours ago
+#85  Support Wayland clipboard     enhancement        about 2 days ago

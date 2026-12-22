@@ -1,0 +1,9 @@
+<meta name="width" content="420">
+<meta name="font" content="sans">
+<sf-questions id="q" variant="list" :step="1" :answers='{"dir":"deleg","detail":"full"}' :items='[
+ {"id":"dir","prompt":"Direction","choices":[{"value":"deleg","label":"Delegation"},{"value":"ask","label":"Question prompts"}]},
+ {"id":"detail","prompt":"How much detail?","other":{"placeholder":"Describe it…"},"choices":[{"value":"focused","label":"Focused"},{"value":"full","label":"Complete flow"}]},
+ {"id":"parts","prompt":"Scope","multi":true,"choices":["SDK","Book"]},
+ {"id":"when","prompt":"Deadline","required":true,"choices":["This week","Next week"]}]'>
+<sf-input key="detail.other" placeholder="Describe it…"></sf-input>
+</sf-questions>

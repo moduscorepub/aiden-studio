@@ -1,0 +1,5 @@
+U	README.md
+M	docs/notes.md
+D	gone.txt
+R100	old.txt	renamed.txt
+A	src/lib.rs

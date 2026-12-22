@@ -1,0 +1,410 @@
+/* Menus (kinds/menu.rs): the `menu` kind (a button opening a dropdown) and the popover other
+   kinds open from their own anchors (`.sf-menu-pop`). The look is kit's `.pop`/`.mi` (kit's
+   base.css) at a Mac menu's density: a 12px sheet on the host's popover glass, 28px rows whose
+   6px corners run concentric with it, a lead column for icons and marks, the shortcut as a
+   keycap at the right. `dense` rows are 24px; a row with a `detail` is a rich two-line row. */
+
+/* ---------- the node: its trigger, and the box its popover hangs from */
+@scope (.sf-region, .sf-menu, .sf-menu-pop) {
+	.sf-menu {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		align-self: flex-start;
+		> .sf-menu-pop {
+			display: none;
+		}
+		&.open > .sf-menu-pop {
+			display: flex;
+		}
+		/* open: the trigger stays pressed while its menu shows */
+		&.open > .sf-menu-trigger {
+			color: var(--t1);
+			background: var(--fill-3);
+		}
+		&.open > .sf-menu-trigger[data-variant='quiet'] {
+			background: var(--fill-2);
+		}
+		&.open > .sf-menu-trigger[data-variant='primary'] {
+			background: var(--accent-fill);
+			box-shadow:
+				inset 0 0 0 1px var(--l3),
+				0 1px 2px rgb(0 0 0 / 14%);
+		}
+		.sf-menu-caret {
+			display: grid;
+			place-items: center;
+			width: 12px;
+			height: 12px;
+			margin-right: -3px;
+			color: var(--t3);
+			transition: transform 0.2s var(--ease);
+			.ico {
+				width: 12px;
+				height: 12px;
+			}
+		}
+		&.open .sf-menu-caret {
+			transform: rotate(180deg);
+		}
+		.sf-menu-trigger[data-variant='primary'] .sf-menu-caret {
+			color: inherit;
+			opacity: 0.8;
+		}
+	}
+
+	.sf-menu-anchor {
+		position: relative;
+	}
+
+	/* ---------- the popover */
+	.sf-menu-pop {
+		position: absolute;
+		z-index: 40;
+		top: calc(100% + 4px);
+		left: 0;
+		display: flex;
+		flex-direction: column;
+		min-width: 220px;
+		max-width: 360px;
+		--sf-menu-pad: 6px;
+		padding: var(--sf-menu-pad);
+		border-radius: 12px;
+		font: 400 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t1);
+		text-align: left;
+		white-space: nowrap;
+		background: var(--pop-fill);
+		backdrop-filter: var(--pop-filter);
+		box-shadow: var(--pop-shadow);
+		/* knows what it floats over (:-aiden-backdrop-busy / -dark), for a host's adaptive shadow */
+		-aiden-backdrop-sense: auto;
+		animation: sf-menu-in 0.2s var(--out);
+		transform-origin: 0 0;
+		&[data-align='end'] {
+			left: auto;
+			right: 0;
+			transform-origin: 100% 0;
+		}
+		&.menu-placed {
+			right: auto;
+		}
+		&.menu-placed-scroll {
+			overflow-y: auto;
+		}
+		/* a submenu beside its row, its first row level with it; the pointer heading for it
+		   keeps its row hovered across the gap and the rows on the way */
+		&.sf-menu-subpop {
+			display: none;
+			-aiden-aim: auto;
+			top: calc(-1 * var(--sf-menu-pad));
+			left: calc(100% + 4px);
+			right: auto;
+			transform-origin: 0 0;
+			animation-duration: 0.16s;
+		}
+
+		.sf-menu-sep {
+			flex: none;
+			height: 1px;
+			margin: 5px 4px;
+			background: var(--l1);
+		}
+		.sf-menu-head {
+			flex: none;
+			padding: 7px 10px 3px;
+			font-size: 12px;
+			font-weight: 500;
+			color: var(--t3);
+		}
+		.sf-menu-sep + .sf-menu-head {
+			padding-top: 4px;
+		}
+
+		.sf-menu-item {
+			position: relative;
+			flex: none;
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			height: 28px;
+			padding: 0 8px;
+			border-radius: 6px;
+			color: var(--t1);
+			cursor: default;
+			/* the highlight lands and leaves with the pointer (and with the arrow keys: nothing
+			   trails); a press tints a step deeper on its frame */
+			&:hover,
+			&.active,
+			&.open {
+				background: var(--fill-2);
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+			&.open > .sf-menu-subpop {
+				display: flex;
+			}
+			&.danger {
+				color: var(--bad-ink);
+				.sf-menu-lead {
+					color: var(--bad-ink);
+				}
+				&:hover,
+				&.active {
+					background: var(--bad-tint);
+				}
+			}
+			&.dis {
+				color: var(--t4);
+				.sf-menu-lead,
+				.sf-menu-keys,
+				.sf-menu-detail {
+					color: var(--t4);
+				}
+				&:hover,
+				&:active {
+					background: transparent;
+				}
+			}
+		}
+
+		/* the lead column: an icon, else a check or radio mark */
+		.sf-menu-lead {
+			flex: none;
+			position: relative;
+			display: grid;
+			place-items: center;
+			width: 16px;
+			height: 16px;
+			color: var(--t3);
+			.ico {
+				width: 15px;
+				height: 15px;
+			}
+		}
+		.sf-menu-check {
+			display: grid;
+			place-items: center;
+			color: var(--accent-ink);
+			opacity: 0;
+			transform: scale(0.6);
+			transition:
+				opacity 0.15s var(--ease),
+				transform 0.2s var(--out);
+			.ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.sf-menu-dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: var(--accent);
+			opacity: 0;
+			transform: scale(0.4);
+			transition:
+				opacity 0.15s var(--ease),
+				transform 0.2s var(--out);
+		}
+		.sf-menu-item.on {
+			.sf-menu-check,
+			.sf-menu-dot {
+				opacity: 1;
+				transform: none;
+			}
+		}
+		/* a check row with an icon: the icon shows while off, the mark while on */
+		.sf-menu-item.iconed .sf-menu-ic {
+			position: absolute;
+			inset: 0;
+			display: grid;
+			place-items: center;
+		}
+		.sf-menu-item.iconed.on .sf-menu-ic {
+			display: none;
+		}
+		.sf-menu-item.iconed .sf-menu-check,
+		.sf-menu-item.iconed .sf-menu-dot {
+			position: absolute;
+		}
+
+		.sf-menu-text {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 1px;
+		}
+		.sf-menu-label {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.sf-menu-detail {
+			font-size: 12px;
+			color: var(--t3);
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		/* a quiet figure at a row's end (a split list's `(…)`, list/split.rs) */
+		.sf-menu-note {
+			flex: none;
+			margin-left: auto;
+			padding-left: 16px;
+			font: 400 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+		/* a row's shortcut: the app's keycap face at menu scale, brighter on the highlighted row */
+		.sf-menu-keys {
+			flex: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 18px;
+			height: 18px;
+			margin-left: 14px;
+			padding: 0 4px;
+			border-radius: 5px;
+			font: 500 11px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			letter-spacing: 0.04em;
+			color: var(--t3);
+			background: var(--fill-2);
+			box-shadow:
+				inset 0 0 0 1px var(--l2),
+				inset 0 -1px 0 var(--l1);
+		}
+		.sf-menu-item:not(.dis):is(:hover, .active) > .sf-menu-keys {
+			color: var(--t2);
+			background: var(--bg-4);
+		}
+		.sf-menu-more {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			height: 14px;
+			margin-right: -3px;
+			color: var(--t3);
+			.ico {
+				width: 13px;
+				height: 13px;
+			}
+		}
+		.sf-menu-item.open > .sf-menu-more {
+			color: var(--t2);
+		}
+
+		/* C: a rich row — the icon in a soft tile, a title over a description */
+		.sf-menu-item.rich {
+			height: auto;
+			min-width: 268px;
+			min-height: 48px;
+			padding: 7px 10px 7px 8px;
+			gap: 12px;
+			.sf-menu-lead {
+				width: 32px;
+				height: 32px;
+				border-radius: var(--ctl-r);
+				background: var(--bg-1, var(--fill-2));
+				box-shadow: inset 0 0 0 1px var(--l1);
+				color: var(--t2);
+				.ico {
+					width: 16px;
+					height: 16px;
+				}
+			}
+			.sf-menu-label {
+				font-weight: 500;
+			}
+			&:hover .sf-menu-lead,
+			&.active .sf-menu-lead {
+				background: var(--fill-3);
+				color: var(--t1);
+			}
+			&.danger .sf-menu-lead {
+				background: var(--bad-tint);
+				color: var(--bad-ink);
+			}
+		}
+
+		/* B: dense — 24px rows, 12.5px text */
+		&[data-variant='dense'] {
+			min-width: 180px;
+			--sf-menu-pad: 4px;
+			border-radius: 10px;
+			font-size: 13px;
+			.sf-menu-item {
+				height: 24px;
+				gap: 8px;
+				padding: 0 8px;
+				border-radius: 6px;
+			}
+			.sf-menu-head {
+				padding: 5px 8px 2px;
+				font-size: 12px;
+			}
+			.sf-menu-sep {
+				margin: 4px 4px;
+			}
+			.sf-menu-lead {
+				width: 14px;
+				height: 14px;
+				.ico {
+					width: 13px;
+					height: 13px;
+				}
+			}
+			.sf-menu-keys {
+				min-width: 16px;
+				height: 16px;
+				font-size: 10px;
+			}
+			.sf-menu-detail {
+				font-size: 12px;
+			}
+			.sf-menu-item.rich {
+				min-width: 220px;
+				min-height: 36px;
+				padding: 4px 8px 4px 6px;
+				gap: 9px;
+				.sf-menu-lead {
+					width: 24px;
+					height: 24px;
+					border-radius: var(--r-chip);
+					.ico {
+						width: 13px;
+						height: 13px;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* the glass forms (from `none`) and its shadow builds while the menu grows; its rows fade in over
+   the first part of that (sf-face, input.css) */
+@keyframes sf-menu-in {
+	from {
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+		transform: scale(0.97) translateY(-3px);
+	}
+}
+
+@scope (.sf-region, .sf-menu, .sf-menu-pop) {
+	:where(.sf-menu-pop) > * {
+		animation: sf-face 0.1s var(--out) backwards;
+	}
+	.sf-paused :where(.sf-menu-pop) > * {
+		animation: none;
+	}
+
+	.sf-paused .sf-menu-pop {
+		animation: none;
+	}
+}

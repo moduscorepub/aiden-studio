@@ -1,0 +1,101 @@
+/* The Directory widget in the bar (view/widgets/skins/cwd.rs), over
+   widgets.css: `.wg[data-widget='cwd']`, classes `.wg-cwd-*`.
+
+   .wg-cwd-ico     the place's icon (folder, home, worktree, scratch, server)
+   .wg-cwd-host    the machine, a small tag, for a pane on another one
+   .wg-cwd-p       the words: .wg-cwd-dim parents (.wg-cwd-head: the first,
+                   .wg-cwd-gap: `…/` where the middle folds) and a strong
+                   .wg-cwd-leaf; or, in a
+                   checkout (repo), .wg-cwd-repo › .wg-cwd-in
+   `.off` parts aren't needed by this folder: each style keeps one shape. */
+
+.wg[data-widget='cwd'] {
+	gap: 5px;
+	.off {
+		display: none;
+	}
+	.wg-cwd-ico {
+		color: var(--t4);
+		transition: color 0.15s var(--ease);
+	}
+	.wg-cwd-host {
+		flex: none;
+		max-width: 96px;
+		overflow: hidden;
+		padding: 0 4px;
+		border-radius: 4px;
+		font-size: 10.5px;
+		line-height: 15px;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t2);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.wg-cwd-p {
+		display: inline-flex;
+		flex: 0 1 auto;
+		align-items: baseline;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	/* parents give way first, the leaf last */
+	.wg-cwd-dim {
+		flex: 0 100 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t4);
+	}
+	.wg-cwd-gap {
+		flex: none;
+	}
+	.wg-cwd-leaf,
+	.wg-cwd-repo {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--t2);
+		transition: color 0.15s var(--ease);
+	}
+	.wg-cwd-repo {
+		font-weight: 500;
+	}
+	.wg-cwd-sep {
+		flex: none;
+		margin: 0 5px;
+		color: var(--t4);
+	}
+	.wg-cwd-in {
+		flex: 0 100 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+
+	/* the folder's name, alone: a touch stronger */
+	&[data-style='leaf'] .wg-cwd-leaf {
+		font-weight: 500;
+	}
+
+	/* the path alone, no icon: the root's mark leads */
+	&[data-style='path'] .wg-cwd-head {
+		color: var(--t3);
+	}
+
+	/* pointed at, or its card open: the words lift with the plate */
+	&:hover,
+	&.open {
+		.wg-cwd-ico {
+			color: var(--t2);
+		}
+		.wg-cwd-leaf,
+		.wg-cwd-repo {
+			color: var(--t1);
+		}
+	}
+}

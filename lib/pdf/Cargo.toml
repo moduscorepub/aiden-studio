@@ -1,0 +1,31 @@
+[package]
+name = "aiden-pdf"
+description = "Pure-Rust PDF engine modeled on PDF.js: parser, decryption, filters, color spaces, fonts, operator lists, text extraction, annotations, outlines, XMP metadata and SVG export."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+encoding_rs.workspace = true
+aiden-filetype.workspace = true
+flate2.workspace = true
+miniz_oxide.workspace = true
+parking_lot.workspace = true
+sha2.workspace = true
+skrifa.workspace = true
+aiden-color.workspace = true
+aiden-encoding.workspace = true
+aiden-hash.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-path.workspace = true
+aiden-xml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+unicode-bidi.workspace = true
+zune-jpeg.workspace = true
+
+[lints]
+workspace = true

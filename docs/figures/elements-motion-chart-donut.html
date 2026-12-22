@@ -1,0 +1,6 @@
+<meta name="width" content="520">
+<sf-col gap="lg">
+<sf-chart kind="donut" caption="requests" :series='[{"label":"api","value":552},{"label":"web","value":288},{"label":"worker","value":216},{"label":"cron","value":144}]'></sf-chart>
+<sf-chart kind="donut" size="sm" unit="GB" total="64 GB" caption="disk" :series='[{"label":"apps","value":31.5,"token":"accent"},{"label":"cache","value":12.2,"token":"warning"},{"label":"free","value":20.3,"token":"muted"}]'></sf-chart>
+<sf-chart kind="donut" size="lg" caption="tokens" :series='[{"label":"input","value":182400},{"label":"output","value":41200},{"label":"cache read","value":620000},{"label":"cache write","value":38000}]'></sf-chart>
+</sf-col>

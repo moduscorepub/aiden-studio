@@ -1,0 +1,755 @@
+/* aiden-surface data and terminal kinds: ansi and rows (mini terminals),
+   kv, table, tree. Surface text is the terminal mono face at --sf-fs/--sf-lh;
+   headers and affordances use the sans face at 11–12px. */
+
+/* ---------- ansi / rows: a mini terminal over the surface (transparent; ANSI colors are termview's --ansiN) */
+@scope (.sf-region, .sf-ansi, .sf-rows, .sf-term-clip, .sf-kv, .sf-table, .sf-tree, .sf-json) {
+	.sf-ansi,
+	.sf-rows {
+		position: relative;
+		min-width: 0;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-ansi.scroll {
+		overflow-x: hidden;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.sf-rows {
+		overflow: hidden;
+	}
+	.sf-term-clip {
+		position: relative;
+		min-width: 0;
+	}
+	.sf-term-clip .tv-mini {
+		background: transparent;
+	}
+	.sf-term-clip.clamped {
+		height: var(--sf-clip);
+		overflow: hidden;
+	}
+	.sf-term-clip.clamped.fade-bottom {
+		mask-image: linear-gradient(180deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(
+			180deg,
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+	}
+	.sf-term-clip.clamped.fade-top {
+		mask-image: linear-gradient(0deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(0deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+	}
+	/* the preview button; code's .sf-code-more shares its look */
+	.sf-ansi-more,
+	.sf-code-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 22px;
+		margin: 2px 0 0 -8px;
+		padding: 0 8px;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		font: 500 12px/1 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.sf-ansi-more:hover,
+	.sf-code-more:hover {
+		background: var(--fill-2);
+		color: var(--t1);
+		transition-duration: 0s;
+	}
+	.sf-ansi-more:focus-visible,
+	.sf-code-more:focus-visible {
+		box-shadow: 0 0 0 2px var(--accent-ring);
+	}
+	.sf-ansi-more .ico,
+	.sf-code-more .ico {
+		width: 12px;
+		height: 12px;
+		transition: transform 0.2s var(--out);
+	}
+	.sf-ansi-more.open .ico,
+	.sf-code-more.open .ico {
+		transform: rotate(180deg);
+	}
+	.sf-ansi-more.sf-hidden,
+	.sf-code-more.sf-hidden {
+		display: none;
+	}
+	/* a tail preview's button sits above the clip, pointing at the earlier lines */
+	.sf-ansi-more.tail {
+		margin: 0 0 2px -8px;
+	}
+	.sf-ansi-more.tail .ico {
+		transform: rotate(180deg);
+	}
+	.sf-ansi-more.tail.open .ico {
+		transform: none;
+	}
+	.sf-rows-mark {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 1;
+		height: 16px;
+		padding: 0 5px;
+		border-radius: 4px;
+		font: 500 10px/16px var(--sans);
+		letter-spacing: 0.02em;
+		color: var(--t4);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l2);
+		pointer-events: auto;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	/* ---------- kv: aligned rows or one inline line. The rows (virtual items) are grids inheriting
+	   .sf-kv's tracks and column gap; the key track is the widest key, set inline. */
+	.sf-kv {
+		display: flex;
+		flex-direction: column;
+		grid-template-columns: var(--sf-key-width, max-content) minmax(0, 1fr);
+		column-gap: 14px;
+		row-gap: 1px;
+		min-width: 0;
+	}
+	.sf-kv-item {
+		display: grid;
+		grid-template-columns: inherit;
+		column-gap: inherit;
+		min-width: 0;
+	}
+	.sf-kv-sep {
+		display: none;
+	}
+	.sf-kv-k {
+		color: var(--t3);
+		white-space: nowrap;
+	}
+	.sf-kv-v {
+		min-width: 0;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	/* a machine value's facts (`$0.19 · 5 req · 7 tools`, each with its dot: kinds/data.rs) stay whole:
+	   the line breaks between two, never inside one, unless one alone is longer than the line */
+	.sf-kv-v > .sf-fact {
+		display: inline-block;
+		max-width: 100%;
+	}
+	.sf-kv.inline {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0;
+		row-gap: 0;
+	}
+	.sf-kv.inline > .sf-kv-item {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+		min-width: 0;
+		white-space: nowrap;
+	}
+	/* `value · Key value`: the dot centred between the pairs (6px each side) */
+	.sf-kv.inline > .sf-kv-item:not(.first) {
+		margin-left: 6px;
+	}
+	.sf-kv.inline .sf-kv-sep {
+		display: inline;
+		padding: 0;
+		color: var(--t4);
+	}
+	.sf-kv.inline > .sf-kv-item.first > .sf-kv-sep {
+		display: none;
+	}
+	.sf-kv.inline .sf-kv-v {
+		white-space: nowrap;
+	}
+
+	/* ---------- table: grid rows inheriting .sf-tbl's column tracks (set inline), hairline rows; cells carry the hairlines */
+	.sf-table {
+		position: relative;
+		min-width: 0;
+	}
+	/* measured by kinds/data.rs fit, never seen: zeros in the cells' face (their real advance), then each head at its natural width */
+	.sf-tbl-probe {
+		position: absolute;
+		left: 0;
+		top: 0;
+		display: flex;
+		align-items: flex-start;
+		visibility: hidden;
+		white-space: pre;
+		pointer-events: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-tbl-probe > * {
+		flex: none;
+	}
+	.sf-tbl {
+		display: flex;
+		flex-direction: column;
+		margin: 0 -7px;
+		min-width: 0;
+	}
+	.sf-tbl-body {
+		display: flex;
+		flex-direction: column;
+		grid-template-columns: inherit;
+		min-width: 0;
+	}
+	.sf-tbl-row {
+		display: grid;
+		grid-template-columns: inherit;
+		min-width: 0;
+	}
+	.sf-tbl-h,
+	.sf-tbl-c {
+		min-width: 0;
+		padding: 0 7px;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.sf-tbl-h {
+		height: 24px;
+		line-height: 24px;
+		font: 500 12px/24px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+		box-shadow: inset 0 -1px 0 var(--l2);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-tbl-c {
+		padding-top: 3px;
+		padding-bottom: 3px;
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	.sf-tbl-row.last > .sf-tbl-c {
+		box-shadow: none;
+	}
+	/* meter cells: a thin bar across the cell, centered on the row's text (the meter sheet sits later: these win by specificity) */
+	.sf-tbl-c.meter {
+		display: flex;
+		align-items: center;
+		min-height: var(--sf-lh, 17px);
+		text-overflow: clip;
+	}
+	.sf-tbl-c.meter > .sf-meter {
+		flex: 1 1 auto;
+		min-width: 0;
+		gap: 0;
+	}
+	.sf-tbl-c.meter .sf-mt-track {
+		min-width: 0;
+	}
+	/* numbers line up: every end-aligned column is tabular */
+	.sf-tbl-c.ta-end,
+	.sf-tbl-h.ta-end {
+		font-variant-numeric: tabular-nums;
+	}
+	/* a `mono` column: identifiers in the text's face with tabular figures, never the theme's `.mono`
+	   face (a terminal-grid region's cells are mono already) */
+	.sf-tbl-c.mono {
+		font-family: inherit;
+		letter-spacing: inherit;
+		font-variant-numeric: tabular-nums;
+	}
+	/* rows: a selectable table's rows tint on hover and press, landing and leaving with the pointer
+	   (no fade: one would trail the selection down the rows behind the arrow keys); the selected row
+	   is the neutral plate, no accent and no leading bar (list.css .sf-item.sel); a disabled row dims */
+	/* a selectable table's rows are controls, as list items are: a double click activates the row
+	   instead of selecting a word (Copy row is on its menu) */
+	.sf-table.selectable .sf-tbl-body > .sf-tbl-row {
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-table.selectable .sf-tbl-body > .sf-tbl-row:not(.dis) {
+		cursor: pointer;
+	}
+	.sf-table.selectable .sf-tbl-body > .sf-tbl-row:not(.dis):hover {
+		background-color: var(--fill-2);
+	}
+	.sf-table.selectable .sf-tbl-body > .sf-tbl-row:not(.dis):active {
+		background-color: var(--row-press);
+	}
+	.sf-tbl-body > .sf-tbl-row.sel,
+	.sf-table.selectable .sf-tbl-body > .sf-tbl-row.sel:hover {
+		background-color: var(--row-cur);
+	}
+	.sf-tbl-row.dis {
+		color: var(--t4);
+		cursor: default;
+	}
+	/* cells that draw a control, a pill or a mark: centered on the row's line, the row's full height
+	   (one line + 6px) so 18px badges and 22px buttons fit the fixed stride */
+	.sf-tbl-c.c-text,
+	.sf-tbl-c.c-badge,
+	.sf-tbl-c.c-btn,
+	.sf-tbl-c.c-spark {
+		display: flex;
+		align-items: center;
+		text-overflow: clip;
+	}
+	.sf-tbl-c.c-badge,
+	.sf-tbl-c.c-btn {
+		height: calc(var(--sf-lh) + 6px);
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+	.sf-tbl-c.c-text {
+		gap: 6px;
+	}
+	.sf-tbl-c.ta-center:is(.c-text, .c-badge, .c-btn) {
+		justify-content: center;
+	}
+	.sf-tbl-c.ta-end:is(.c-text, .c-badge, .c-btn) {
+		justify-content: flex-end;
+	}
+	.sf-tbl-t {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* a status dot in its tone */
+	.sf-tbl-dot {
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--tc);
+	}
+	/* an icon in its tone, else quiet */
+	.sf-tbl-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		color: var(--t3);
+	}
+	.sf-tbl-ic[data-tone] {
+		color: var(--tc);
+	}
+	.sf-tbl-ic .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-tbl-row.dis .sf-tbl-ic,
+	.sf-tbl-row.dis .sf-tbl-dot {
+		opacity: 0.5;
+	}
+	/* a sparkline the text's height, across its cell (the chart kind's spark; rows mount as they
+	   scroll, so its bars don't play the entrance) */
+	.sf-tbl-c.c-spark > .sf-chart {
+		flex: 1 1 auto;
+		min-width: 0;
+		gap: 0;
+		--chart-c: var(--omp-accent, var(--accent));
+	}
+	.sf-tbl-c.c-spark > .sf-chart[data-tone] {
+		--chart-c: var(--tc);
+	}
+	.sf-tbl-c.c-spark .sf-chart .bars {
+		height: var(--sf-lh);
+	}
+	.sf-tbl-c.c-spark .sf-chart .b {
+		animation: none;
+	}
+	/* `empty`: a calm line centered in the body */
+	.sf-tbl-empty {
+		padding: 10px 7px;
+		text-align: center;
+		color: var(--t3);
+		white-space: pre;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-tbl-h.off,
+	.sf-tbl-h.sortable.off,
+	.sf-tbl-c.off {
+		display: none;
+	}
+	.ta-center {
+		text-align: center;
+	}
+	.ta-end {
+		text-align: right;
+	}
+
+	/* ---------- table sorting: a sortable head takes clicks; its arrow (kit grid's .gr-so) peeks on hover, shows in the
+	   accent on the sorted column and turns up for ascending. `variant: bar` puts the sorted head in an accent pill and
+	   tints its column softly */
+	.sf-tbl-h.sortable {
+		display: flex;
+		align-items: center;
+		text-overflow: clip;
+		cursor: pointer;
+		transition: color 0.15s var(--ease);
+	}
+	.sf-tbl-h.sortable.ta-center {
+		justify-content: center;
+	}
+	.sf-tbl-h.sortable.ta-end {
+		justify-content: flex-end;
+	}
+	.sf-tbl-hw {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		min-width: 0;
+		border-radius: var(--r-chip);
+		transition:
+			color 0.15s var(--ease),
+			background-color 0.15s var(--ease);
+	}
+	.sf-tbl-hl {
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.sf-tbl-sort {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 11px;
+		height: 11px;
+		color: var(--t3);
+		opacity: 0;
+		transition:
+			opacity 0.15s var(--ease),
+			color 0.15s var(--ease);
+	}
+	.sf-tbl-sort .ico {
+		width: 11px;
+		height: 11px;
+		stroke-width: 2;
+		transition: transform 0.2s var(--out);
+	}
+	.sf-tbl-h.sortable:hover {
+		color: var(--t1);
+	}
+	.sf-tbl-h.sortable:hover .sf-tbl-sort {
+		opacity: 0.6;
+	}
+	.sf-tbl-h.sorted {
+		color: var(--t1);
+	}
+	.sf-tbl-h.sorted .sf-tbl-sort,
+	.sf-tbl-h.sorted:hover .sf-tbl-sort {
+		color: var(--accent-ink);
+		opacity: 1;
+	}
+	.sf-tbl-h.asc .sf-tbl-sort .ico {
+		transform: rotate(180deg);
+	}
+	.sf-table[data-variant='bar'] .sf-tbl-hw {
+		height: 20px;
+		margin: 0 -6px;
+		padding: 0 6px;
+	}
+	.sf-table[data-variant='bar'] .sf-tbl-h.sortable:hover .sf-tbl-hw {
+		background-color: var(--fill-2);
+	}
+	.sf-table[data-variant='bar'] .sf-tbl-h.sorted .sf-tbl-hw,
+	.sf-table[data-variant='bar'] .sf-tbl-h.sorted:hover .sf-tbl-hw {
+		color: var(--accent-ink, var(--accent));
+		background-color: var(--accent-tint);
+	}
+	.sf-table[data-variant='bar'] .sf-tbl-c.sorted {
+		background-color: var(--accent-tint);
+	}
+
+	/* ---------- table picking (`multi`): rows are controls that tint on hover and press, picked rows wear the neutral
+	   plate; `variant: check` leads with a column of kit checkboxes (.cbx) under a tri-state header box, `variant: bar`
+	   drops the column and marks picks by the plate alone (list.css .sf-item.sel). The selection bar sits under the rows while
+	   any are picked */
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row {
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row:not(.dis) {
+		cursor: pointer;
+	}
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row:not(.dis):hover {
+		background-color: var(--fill-2);
+		transition: none;
+	}
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row:not(.dis):active {
+		background-color: var(--fill-3);
+		transition: none;
+	}
+	.sf-tbl-body > .sf-tbl-row.picked,
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row.picked:not(.dis):hover {
+		background-color: var(--row-cur);
+	}
+	.sf-table.multi .sf-tbl-body > .sf-tbl-row.picked:not(.dis):active {
+		background-color: var(--row-press);
+	}
+	/* the checkbox column: the box on the row's line, 7px in from the table's edge */
+	.sf-tbl-h.c-check,
+	.sf-tbl-c.c-check {
+		display: flex;
+		align-items: center;
+		padding-right: 0;
+		text-overflow: clip;
+	}
+	.sf-tbl-h.c-check {
+		cursor: pointer;
+	}
+	.sf-tbl-c.c-check {
+		height: calc(var(--sf-lh) + 6px);
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+	.sf-tbl-h.c-check .cbx,
+	.sf-tbl-c.c-check .cbx {
+		min-height: 0;
+	}
+	.sf-tbl-h.c-check:hover .cbx-box,
+	.sf-table.multi .sf-tbl-row:not(.dis):hover .sf-tbl-c.c-check .cbx-box {
+		box-shadow: inset 0 0 0 1px var(--t4);
+	}
+	.sf-tbl-h.c-check:hover .cbx:is(.on, .mixed) .cbx-box,
+	.sf-table.multi .sf-tbl-row:not(.dis):hover .sf-tbl-c.c-check .cbx.on .cbx-box {
+		box-shadow:
+			inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+			0 1px 2px rgb(0 0 0 / 14%);
+	}
+	.sf-tbl-row.dis .sf-tbl-c.c-check .cbx {
+		opacity: 0.45;
+	}
+	/* the selection bar: the count, a quiet hint, the program's buttons, and Clear with its esc keycap at the end */
+	.sf-tbl-bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		min-height: 36px;
+		margin: 0 -7px;
+		padding: 6px 7px 0;
+		box-shadow: inset 0 1px 0 var(--l2);
+		font: 500 12px/16px var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t2);
+		white-space: nowrap;
+		user-select: none;
+		-webkit-user-select: none;
+		animation: sf-tbl-bar-in 0.22s var(--out);
+	}
+	.sf-tbl-count {
+		flex: none;
+		color: var(--t1);
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-tbl-sep {
+		flex: none;
+		color: var(--t4);
+	}
+	.sf-tbl-hint {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-weight: 400;
+		color: var(--t3);
+	}
+	.sf-tbl-acts {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-left: 10px;
+	}
+	.sf-tbl-clear {
+		flex: none;
+		margin-left: auto;
+	}
+}
+@keyframes sf-tbl-bar-in {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@scope (.sf-region, .sf-ansi, .sf-rows, .sf-term-clip, .sf-kv, .sf-table, .sf-tree, .sf-json) {
+	.sf-paused .sf-tbl-bar {
+		animation: none;
+	}
+
+	/* ---------- tree: rows at the surface line height, 14px per level, guides, turning chevrons */
+	.sf-tree {
+		--sf-tree-step: 14px;
+		--sf-tree-tw: 16px;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+	.sf-tree-node {
+		--d: 0;
+		display: flex;
+		flex-direction: column;
+		flex: none;
+		min-width: 0;
+	}
+	.sf-tree-row {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: calc(var(--sf-lh) + 6px);
+		min-width: 0;
+		padding: 0 6px 0 calc(var(--d) * var(--sf-tree-step));
+		border-radius: 5px;
+		white-space: nowrap;
+	}
+	.sf-tree-row:hover {
+		background-color: var(--fill-2);
+	}
+	.sf-tree-tw {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: var(--sf-tree-tw);
+		height: var(--sf-tree-tw);
+		padding: 0;
+		border: 0;
+		border-radius: 4px;
+		background: transparent;
+		color: var(--t4);
+	}
+	.sf-tree-tw:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	.sf-tree-tw:focus-visible {
+		box-shadow: 0 0 0 2px var(--accent-ring);
+	}
+	.sf-tree-tw .ico {
+		width: 10px;
+		height: 10px;
+		transition: transform 0.2s var(--out);
+	}
+	.sf-tree-node.shut > .sf-tree-row .sf-tree-tw .ico {
+		transform: rotate(-90deg);
+	}
+	.sf-tree-row.leaf .sf-tree-tw {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.sf-tree-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+	}
+	.sf-tree-ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	.sf-tree-ic.sf-hidden {
+		display: none;
+	}
+	.sf-tree-lbl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* json: a folding row turns on a click anywhere on it; labels keep the
+	   spaces that right-align array indices and, being data, take the terminal's
+	   thickening and cell width */
+	.sf-json .sf-tree-row:not(.leaf) {
+		cursor: pointer;
+	}
+	.sf-json .sf-tree-lbl {
+		white-space: pre;
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+	}
+	/* A finite tree mounts visible preorder rows, with explicit ARIA levels and
+	   sibling positions; the nested groups remain the full-capture shape. */
+	.sf-tree.windowed .sf-tree-kids {
+		display: none;
+	}
+	.sf-tree.windowed .sf-tree-row::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--sf-tree-tw) / 2);
+		width: calc(var(--d) * var(--sf-tree-step));
+		background: repeating-linear-gradient(
+			90deg,
+			var(--l2) 0 1px,
+			transparent 1px var(--sf-tree-step)
+		);
+		pointer-events: none;
+	}
+
+	/* children fold like kit's tree; each group draws its parent's guide under the parent's chevron */
+	.sf-tree-kids {
+		display: grid;
+		grid-template-rows: 1fr;
+		transition: grid-template-rows 0.3s var(--out);
+	}
+	.sf-tree-kids > div {
+		position: relative;
+		min-height: 0;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition: opacity 0.22s var(--ease);
+	}
+	.sf-tree-kids > div::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--sf-tree-tw) / 2 + var(--d) * var(--sf-tree-step));
+		width: 1px;
+		background: var(--l2);
+		pointer-events: none;
+	}
+	.sf-tree-node.shut > .sf-tree-kids {
+		grid-template-rows: 0fr;
+	}
+	.sf-tree-node.shut > .sf-tree-kids > div {
+		opacity: 0;
+	}
+	.sf-tree-kids.sf-hidden {
+		display: none;
+	}
+
+	/* dark: hairlines and chips are token-driven; the fallback marker sits on a darker chip */
+
+	/* a row with a menu (.sf-tbl-menu) presses in under a finger's long press */
+	html.tn-phone .sf-tbl-body > .sf-tbl-row.sf-tbl-menu:not(.dis) {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+}

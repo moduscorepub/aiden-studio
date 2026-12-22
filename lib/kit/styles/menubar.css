@@ -1,0 +1,11 @@
+/* Menu bar: the retained `MenuBar` component sheet. This host exports its
+   title as `::part(title)`. */
+
+:host {
+	display: flex;
+	align-items: center;
+}
+
+:host::part(title) {
+	flex: none;
+}

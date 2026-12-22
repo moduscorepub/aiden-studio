@@ -1,0 +1,1379 @@
+[attachment.cancel_upload]
+en = "Cancel upload"
+fr = "Annuler l’envoi"
+
+[attachment.processing]
+en = "Processing"
+fr = "Traitement en cours"
+
+[attachment.remove]
+en = "Remove"
+fr = "Retirer"
+
+[attachment.retry]
+en = "Retry"
+fr = "Réessayer"
+
+[attachment.upload_failed]
+en = "Upload failed"
+fr = "Échec de l’envoi"
+
+[attachment.uploading]
+en = "Uploading"
+fr = "Envoi en cours"
+
+[block.command_failed]
+en = "Command failed"
+fr = "Échec de la commande"
+
+[block.command_failed_more_actions]
+en = "Command failed: more actions"
+fr = "Échec de la commande : autres actions"
+
+[block.copy_output]
+en = "Copy output"
+fr = "Copier la sortie"
+
+[block.exit_code]
+en = "exit {code}"
+fr = "code de sortie {code}"
+
+[block.native]
+en = "Native"
+fr = "Natif"
+
+[block.native_view]
+en = "Native view"
+fr = "Vue native"
+
+[block.output]
+en = "Output"
+fr = "Sortie"
+
+[block.raw]
+en = "Raw"
+fr = "Brut"
+
+[block.raw_output]
+en = "Raw output"
+fr = "Sortie brute"
+
+[breadcrumb.breadcrumb]
+en = "Breadcrumb"
+fr = "Fil d’Ariane"
+
+[calendar.between_dates]
+en = "{start} – {end}"
+fr = "{start} – {end}"
+
+[calendar.choose_a_date]
+en = "Choose a date"
+fr = "Choisir une date"
+
+[calendar.date_span]
+en = "{start} – {end}{year}"
+fr = "{start} – {end}{year}"
+
+[calendar.day_label]
+en = "{weekday}, {month} {day}, {year}"
+fr = "{weekday} {day} {month} {year}"
+
+[calendar.long_date]
+en = "{month} {day}, {year}"
+fr = "{day} {month} {year}"
+
+[calendar.month_april]
+en = "April"
+fr = "avril"
+
+[calendar.month_august]
+en = "August"
+fr = "août"
+
+[calendar.month_december]
+en = "December"
+fr = "décembre"
+
+[calendar.month_february]
+en = "February"
+fr = "février"
+
+[calendar.month_january]
+en = "January"
+fr = "janvier"
+
+[calendar.month_july]
+en = "July"
+fr = "juillet"
+
+[calendar.month_june]
+en = "June"
+fr = "juin"
+
+[calendar.month_march]
+en = "March"
+fr = "mars"
+
+[calendar.month_may]
+en = "May"
+fr = "mai"
+
+[calendar.month_november]
+en = "November"
+fr = "novembre"
+
+[calendar.month_october]
+en = "October"
+fr = "octobre"
+
+[calendar.month_september]
+en = "September"
+fr = "septembre"
+
+[calendar.month_short_april]
+en = "Apr"
+fr = "avr."
+
+[calendar.month_short_august]
+en = "Aug"
+fr = "août"
+
+[calendar.month_short_december]
+en = "Dec"
+fr = "déc."
+
+[calendar.month_short_february]
+en = "Feb"
+fr = "févr."
+
+[calendar.month_short_january]
+en = "Jan"
+fr = "janv."
+
+[calendar.month_short_july]
+en = "Jul"
+fr = "juil."
+
+[calendar.month_short_june]
+en = "Jun"
+fr = "juin"
+
+[calendar.month_short_march]
+en = "Mar"
+fr = "mars"
+
+[calendar.month_short_may]
+en = "May"
+fr = "mai"
+
+[calendar.month_short_november]
+en = "Nov"
+fr = "nov."
+
+[calendar.month_short_october]
+en = "Oct"
+fr = "oct."
+
+[calendar.month_short_september]
+en = "Sep"
+fr = "sept."
+
+[calendar.month_year]
+en = "{month} {year}"
+fr = "{month} {year}"
+
+[calendar.next_month]
+en = "Next month"
+fr = "Mois suivant"
+
+[calendar.pick_a_date]
+en = "Pick a date"
+fr = "Choisir une date"
+
+[calendar.pick_dates]
+en = "Pick dates"
+fr = "Choisir des dates"
+
+[calendar.previous_month]
+en = "Previous month"
+fr = "Mois précédent"
+
+[calendar.ranges]
+en = "Ranges"
+fr = "Plages de dates"
+
+[calendar.short_date]
+en = "{month} {day}"
+fr = "{day} {month}"
+
+[calendar.weekday_friday]
+en = "Friday"
+fr = "vendredi"
+
+[calendar.weekday_letter_friday]
+en = "F"
+fr = "V"
+
+[calendar.weekday_letter_monday]
+en = "M"
+fr = "L"
+
+[calendar.weekday_letter_saturday]
+en = "S"
+fr = "S"
+
+[calendar.weekday_letter_sunday]
+en = "S"
+fr = "D"
+
+[calendar.weekday_letter_thursday]
+en = "T"
+fr = "J"
+
+[calendar.weekday_letter_tuesday]
+en = "T"
+fr = "M"
+
+[calendar.weekday_letter_wednesday]
+en = "W"
+fr = "M"
+
+[calendar.weekday_monday]
+en = "Monday"
+fr = "lundi"
+
+[calendar.weekday_saturday]
+en = "Saturday"
+fr = "samedi"
+
+[calendar.weekday_sunday]
+en = "Sunday"
+fr = "dimanche"
+
+[calendar.weekday_thursday]
+en = "Thursday"
+fr = "jeudi"
+
+[calendar.weekday_tuesday]
+en = "Tuesday"
+fr = "mardi"
+
+[calendar.weekday_wednesday]
+en = "Wednesday"
+fr = "mercredi"
+
+[calendar.year_suffix]
+en = ", {year}"
+fr = " {year}"
+
+[carousel.next_slide]
+en = "Next slide"
+fr = "Diapositive suivante"
+
+[carousel.previous_slide]
+en = "Previous slide"
+fr = "Diapositive précédente"
+
+[carousel.slide]
+en = "Slide {number}"
+fr = "Diapositive {number}"
+
+[carousel.slide_named]
+en = "Slide {number}: {title}"
+fr = "Diapositive {number} : {title}"
+
+[carousel.slides]
+en = "Slides"
+fr = "Diapositives"
+
+[chrome.status]
+en = "Status"
+fr = "État"
+
+[code.collapse]
+en = "collapse ▾"
+fr = "Replier ▾"
+
+[code.expand]
+en = "Expand"
+fr = "Développer"
+
+[code.expand_2]
+en = "expand ▸"
+fr = "Déplier ▸"
+
+[code.line]
+en = "line {number}"
+fr = "ligne {number}"
+
+[code.line_range]
+en = "lines {from}{dash}{to}"
+fr = "lignes {from}{dash}{to}"
+
+[code.more_characters]
+en = "… {count, plural, one {{count} more character} other {{count} more characters}}"
+fr = "… {count, plural, one {{count} caractère de plus} other {{count} caractères de plus}}"
+
+[code.more_lines]
+en = "{count, plural, one {{count} more line} other {{count} more lines}}"
+fr = "{count, plural, one {{count} ligne de plus} other {{count} lignes de plus}}"
+
+[code.show_all_lines]
+en = "Show all lines"
+fr = "Afficher toutes les lignes"
+
+[code.show_fewer_lines]
+en = "Show fewer lines"
+fr = "Afficher moins de lignes"
+
+[code.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[data.clear]
+en = "Clear"
+fr = "Effacer"
+
+[data.clear_the_selection]
+en = "Clear the selection"
+fr = "Effacer la sélection"
+
+[data.copy_row]
+en = "Copy row"
+fr = "Copier la ligne"
+
+[data.select_all_rows]
+en = "Select all rows"
+fr = "Sélectionner toutes les lignes"
+
+[data.select_named]
+en = "Select {id}"
+fr = "Sélectionner {id}"
+
+[data.selection]
+en = "Selection"
+fr = "Sélection"
+
+[diff.no_changes]
+en = "No changes"
+fr = "Aucune modification"
+
+[diff.unchanged_lines]
+en = "⋯ {count, plural, other {{count} unchanged lines}}"
+fr = "⋯ {count, plural, other {{count} lignes inchangées}}"
+
+[doc.comment]
+en = "Comment"
+fr = "Commentaire"
+
+[doc.comments]
+en = "Comments"
+fr = "Commentaires"
+
+[doc.copy]
+en = "Copy"
+fr = "Copier"
+
+[doc.delete_comment]
+en = "Delete comment"
+fr = "Supprimer le commentaire"
+
+[doc.discard_comment]
+en = "Discard comment"
+fr = "Abandonner le commentaire"
+
+[doc.document]
+en = "Document"
+fr = "Document"
+
+[doc.edit_comment]
+en = "Edit comment"
+fr = "Modifier le commentaire"
+
+[editor.clear]
+en = "Clear"
+fr = "Effacer"
+
+[editor.decrement]
+en = "Decrement"
+fr = "Décrémenter"
+
+[editor.increment]
+en = "Increment"
+fr = "Incrémenter"
+
+[editor.message]
+en = "Message"
+fr = "Message"
+
+[editor.mode_named]
+en = "Mode: {label}"
+fr = "Mode : {label}"
+
+[editor.password]
+en = "Password"
+fr = "Mot de passe"
+
+[editor.search]
+en = "Search"
+fr = "Rechercher"
+
+[editor.show]
+en = "Show"
+fr = "Afficher"
+
+[effort.thinking_effort]
+en = "Thinking effort"
+fr = "Effort de raisonnement"
+
+[effort.thinking_level]
+en = "Thinking level"
+fr = "Niveau de raisonnement"
+
+[forms_phone.clear]
+en = "Clear"
+fr = "Effacer"
+
+[forms_phone.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[forms_phone.done]
+en = "Done"
+fr = "Terminer"
+
+[forms_phone.files]
+en = "Files"
+fr = "Fichiers"
+
+[forms_phone.insert]
+en = "Insert"
+fr = "Insérer"
+
+[forms_phone.save_changes]
+en = "Save changes"
+fr = "Enregistrer les modifications"
+
+[forms_phone.subject_length]
+en = "Subject {count}/{max}"
+fr = "Objet {count}/{max}"
+
+[layout.canceled]
+en = "Canceled"
+fr = "Annulé"
+
+[layout.done]
+en = "Done"
+fr = "Terminé"
+
+[layout.failed]
+en = "Failed"
+fr = "Échec"
+
+[layout.pending]
+en = "Pending"
+fr = "En attente"
+
+[layout.running]
+en = "Running"
+fr = "En cours"
+
+[layout.show_all]
+en = "Show all  {label}"
+fr = "Tout afficher :  {label}"
+
+[list.add_note]
+en = "Add note"
+fr = "Ajouter une note"
+
+[list.edit_note]
+en = "Edit note"
+fr = "Modifier la note"
+
+[list.fill]
+en = "Insert into prompt"
+fr = "Insérer dans le prompt"
+
+[list.more_actions]
+en = "More actions"
+fr = "Autres actions"
+
+[md.fleet_chip]
+en = "{name} · {state} · click to open"
+fr = "{name} · {state} · cliquer pour ouvrir"
+
+[md.fleet_chip_bare]
+en = "{name} · click to open"
+fr = "{name} · cliquer pour ouvrir"
+
+[md.source_number]
+en = "Source {number}"
+fr = "Source {number}"
+
+[md.step_repeats]
+en = "{count, plural, one {Said once} other {Said {count} times in a row}}"
+fr = "{count, plural, one {Dit une fois} many {Dit {count} fois de suite} other {Dit {count} fois de suite}}"
+
+[media.image_label]
+en = "{label} ({status})"
+fr = "{label} ({status})"
+
+[media.image_loading]
+en = "image loading"
+fr = "chargement de l’image"
+
+[media.image_loading_2]
+en = "Image loading"
+fr = "Chargement de l’image"
+
+[media.image_unavailable]
+en = "image unavailable"
+fr = "image indisponible"
+
+[media.image_unavailable_2]
+en = "Image unavailable"
+fr = "Image indisponible"
+
+[media.not_an_image_format_aiden_can]
+en = "Not an image format Aiden can show"
+fr = "Format d’image non pris en charge par Aiden"
+
+[media.the_image_data_has_not_arrived]
+en = "The image data has not arrived"
+fr = "Les données de l’image n’ont pas encore été reçues"
+
+[media.the_image_is_loading]
+en = "The image is loading"
+fr = "L’image est en cours de chargement"
+
+[mention_phone.file_preview]
+en = "File preview"
+fr = "Aperçu du fichier"
+
+[mention_phone.no_preview]
+en = "No preview"
+fr = "Aucun aperçu"
+
+[mention_phone.reading]
+en = "Reading…"
+fr = "Lecture en cours…"
+
+[menu.menu]
+en = "Menu"
+fr = "Menu"
+
+[message.message_actions]
+en = "Message actions"
+fr = "Actions du message"
+
+[message.reactions]
+en = "Reactions"
+fr = "Réactions"
+
+[motion.working]
+en = "Working"
+fr = "Traitement en cours"
+
+[otp.character_empty]
+en = "Character {number} of {length}"
+fr = "Caractère {number} sur {length}"
+
+[otp.character_filled]
+en = "Character {number} of {length}: filled"
+fr = "Caractère {number} sur {length} : saisi"
+
+[otp.character_visible]
+en = "Character {number} of {length}: {c}"
+fr = "Caractère {number} sur {length} : {c}"
+
+[otp.one_time_code]
+en = "One-time code"
+fr = "Code à usage unique"
+
+[pager.all_noun_shown]
+en = "All {count, plural, other {{digits}{noun} shown}}"
+fr = "{count, plural, other {Affichage complet : {digits}{noun}}}"
+
+[pager.all_shown]
+en = "All shown"
+fr = "Tout est affiché"
+
+[pager.items_left]
+en = "{count, plural, other {{digits} left}}"
+fr = "{count, plural, other {Encore {digits}}}"
+
+[pager.loading]
+en = "Loading…"
+fr = "Chargement…"
+
+[pager.next_page]
+en = "Next page"
+fr = "Page suivante"
+
+[pager.of_count]
+en = "of {digits}{noun}"
+fr = "sur {digits}{noun}"
+
+[pager.page]
+en = "Page"
+fr = "Page"
+
+[pager.page_number]
+en = "Page {number}"
+fr = "Page {number}"
+
+[pager.pages_left]
+en = "{count, plural, one {{digits} page left} other {{digits} pages left}}"
+fr = "{count, plural, one {Encore {digits} page} other {Encore {digits} pages}}"
+
+[pager.pagination]
+en = "Pagination"
+fr = "Pagination"
+
+[pager.previous_page]
+en = "Previous page"
+fr = "Page précédente"
+
+[pager.show_count]
+en = "Show {count, plural, other {{digits} more{noun}}}"
+fr = "Afficher {count, plural, other {encore {digits}{noun}}}"
+
+[pager.show_more]
+en = "Show more{noun}"
+fr = "Afficher plus{noun}"
+
+[panels_phone.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[panels_phone.continue]
+en = "Continue"
+fr = "Continuer"
+
+[panels_phone.copy]
+en = "Copy"
+fr = "Copier"
+
+[panels_phone.copy_open_code]
+en = "Copy code & open {site}"
+fr = "Copier le code et ouvrir {site}"
+
+[panels_phone.copy_plan]
+en = "Copy plan"
+fr = "Copier le plan"
+
+[panels_phone.later]
+en = "Later"
+fr = "Plus tard"
+
+[panels_phone.more]
+en = "More"
+fr = "Plus"
+
+[panels_phone.open_page]
+en = "Open page"
+fr = "Ouvrir la page"
+
+[panels_phone.open_sign_in_page]
+en = "Open sign-in page"
+fr = "Ouvrir la page de connexion"
+
+[panels_phone.paste]
+en = "Paste"
+fr = "Coller"
+
+[panels_phone.plan]
+en = "Plan"
+fr = "Plan"
+
+[panels_phone.plan_tokens]
+en = "{used} tokens"
+fr = "{used} jetons"
+
+[panels_phone.pull_to_refresh]
+en = "Pull to refresh"
+fr = "Tirez pour actualiser"
+
+[panels_phone.release_to_refresh]
+en = "Release to refresh"
+fr = "Relâchez pour actualiser"
+
+[panels_phone.sign_in]
+en = "Sign in"
+fr = "Se connecter"
+
+[panels_phone.usage]
+en = "Usage"
+fr = "Utilisation"
+
+[phone_sheet.all_commands]
+en = "All commands"
+fr = "Toutes les commandes"
+
+[phone_sheet.commands]
+en = "Commands"
+fr = "Commandes"
+
+[phone_sheet.done]
+en = "Done"
+fr = "Terminer"
+
+[picker.close]
+en = "Close"
+fr = "Fermer"
+
+[picker.nothing_to_preview]
+en = "Nothing to preview"
+fr = "Aucun aperçu disponible"
+
+[picker_bar.scopes]
+en = "Scopes"
+fr = "Périmètres"
+
+[picker_phone.add_fallback]
+en = "Add fallback"
+fr = "Ajouter une option de secours"
+
+[picker_phone.add_to_the_model_cycle]
+en = "Add to the model cycle"
+fr = "Ajouter au cycle des modèles"
+
+[picker_phone.behaviour]
+en = "Behaviour"
+fr = "Comportement"
+
+[picker_phone.clear_model]
+en = "Clear model"
+fr = "Désélectionner le modèle"
+
+[picker_phone.context]
+en = "Context"
+fr = "Contexte"
+
+[picker_phone.copy_id]
+en = "Copy id"
+fr = "Copier l’identifiant"
+
+[picker_phone.done]
+en = "Done"
+fr = "Terminer"
+
+[picker_phone.fallback_chain]
+en = "Fallback chain"
+fr = "Chaîne de repli"
+
+[picker_phone.fallback_number]
+en = "fallback {number}"
+fr = "repli {number}"
+
+[picker_phone.in_the_model_cycle]
+en = "In the model cycle"
+fr = "Dans le cycle des modèles"
+
+[picker_phone.intelligence]
+en = "Intelligence"
+fr = "Intelligence"
+
+[picker_phone.leave_the_model_cycle]
+en = "Leave the model cycle"
+fr = "Quitter le cycle des modèles"
+
+[picker_phone.model_and_fallbacks]
+en = "Model and fallbacks"
+fr = "Modèle et modèles de secours"
+
+[picker_phone.models]
+en = "Models"
+fr = "Modèles"
+
+[picker_phone.more_actions]
+en = "More actions"
+fr = "Autres actions"
+
+[picker_phone.move_down]
+en = "Move down"
+fr = "Descendre"
+
+[picker_phone.move_up]
+en = "Move up"
+fr = "Monter"
+
+[picker_phone.pick_model]
+en = "Pick model"
+fr = "Choisir un modèle"
+
+[picker_phone.primary]
+en = "primary"
+fr = "principal"
+
+[picker_phone.primary_thinking]
+en = "primary · thinking {level}"
+fr = "principal · raisonnement {level}"
+
+[picker_phone.protected]
+en = "protected"
+fr = "protégé"
+
+[picker_phone.protects_and_falls_back_to]
+en = "Protects and falls back to"
+fr = "Protège et bascule vers"
+
+[picker_phone.remove]
+en = "Remove"
+fr = "Retirer"
+
+[picker_phone.remove_chain]
+en = "Remove chain"
+fr = "Supprimer la chaîne"
+
+[picker_phone.removed_model]
+en = "Removed {model}"
+fr = "{model} supprimé"
+
+[picker_phone.reorder]
+en = "Reorder"
+fr = "Réorganiser"
+
+[picker_phone.replace]
+en = "Replace"
+fr = "Remplacer"
+
+[picker_phone.roles]
+en = "Roles"
+fr = "Rôles"
+
+[picker_phone.speed]
+en = "Speed"
+fr = "Vitesse"
+
+[picker_phone.thinking_for]
+en = "Thinking for "
+fr = "Raisonnement depuis "
+
+[picker_phone.thinking_level]
+en = "Thinking level"
+fr = "Niveau de raisonnement"
+
+[picker_phone.undo]
+en = "Undo"
+fr = "Annuler"
+
+[picker_render.clear_search]
+en = "Clear search"
+fr = "Effacer la recherche"
+
+[picker_render.close_esc]
+en = "Close  esc"
+fr = "Fermer  Échap"
+
+[picker_render.delete]
+en = "Delete"
+fr = "Supprimer"
+
+[picker_render.keep]
+en = "Keep"
+fr = "Conserver"
+
+[picker_render.keep_shortcut]
+en = "Keep  {keys}"
+fr = "Conserver  {keys}"
+
+[picker_render.no_items]
+en = "No {noun} yet"
+fr = "Pas encore de {noun}"
+
+[picker_render.no_matches]
+en = "No {noun} match “{query}”"
+fr = "Pas de {noun} correspondant à « {query} »"
+
+[picker_render.scope]
+en = "Scope"
+fr = "Portée"
+
+[picker_render.search_noun]
+en = "Search {noun}…"
+fr = "Rechercher : {noun}…"
+
+[prefs.close_settings]
+en = "Close settings"
+fr = "Fermer les paramètres"
+
+[prefs.close_settings_esc]
+en = "Close settings  esc"
+fr = "Fermer les paramètres  esc"
+
+[prefs.edit]
+en = "Edit…"
+fr = "Modifier…"
+
+[prefs.no_settings_match]
+en = "No settings match “{query}”"
+fr = "Aucun paramètre ne correspond à « {query} »"
+
+[prefs.not_set]
+en = "Not set"
+fr = "Non défini"
+
+[prefs.nothing_to_set_here]
+en = "Nothing to set here"
+fr = "Rien à configurer ici"
+
+[prefs.search_count]
+en = "Search · {total}"
+fr = "Recherche · {total}"
+
+[prefs.search_settings]
+en = "Search settings"
+fr = "Rechercher dans les paramètres"
+
+[prefs.settings]
+en = "Settings"
+fr = "Paramètres"
+
+[prefs.settings_matching]
+en = "Settings matching “{query}”"
+fr = "Paramètres correspondant à « {query} »"
+
+[prefs.this_page_has_no_settings_that]
+en = "This page has no settings that apply right now."
+fr = "Aucun paramètre de cette page ne s’applique pour le moment."
+
+[prefs.try_a_shorter_word_or_the]
+en = "Try a shorter word, or the name of a page."
+fr = "Essayez un mot plus court ou le nom d’une page."
+
+[prefs.type_to_search]
+en = "Type to search"
+fr = "Saisissez du texte pour lancer la recherche"
+
+[questions.answered]
+en = "Answered"
+fr = "Réponse donnée"
+
+[questions.back]
+en = "Back"
+fr = "Retour"
+
+[questions.next]
+en = "Next"
+fr = "Suivant"
+
+[questions.skip]
+en = "Skip"
+fr = "Passer"
+
+[questions.submit]
+en = "Submit"
+fr = "Envoyer"
+
+[run.clear_output]
+en = "Clear output"
+fr = "Effacer la sortie"
+
+[run.done]
+en = "Done"
+fr = "Terminé"
+
+[run.exit_code]
+en = "exit {code}"
+fr = "code de sortie {code}"
+
+[run.failed_to_start]
+en = "Couldn't start: {reason}"
+fr = "Impossible de démarrer : {reason}"
+
+[run.killed]
+en = "Killed"
+fr = "Arrêt forcé"
+
+[run.run]
+en = "Run"
+fr = "Exécution"
+
+[run.run_shell]
+en = "Run with {shell}"
+fr = "Exécuter avec {shell}"
+
+[run.running]
+en = "Running"
+fr = "En cours"
+
+[run.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[run.stop_interrupt_the_command]
+en = "Stop: interrupt the command"
+fr = "Arrêter : interrompre la commande"
+
+[run.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[run.stopping]
+en = "Stopping…"
+fr = "Arrêt en cours…"
+
+[run.stopping_command]
+en = "Stopping the command"
+fr = "Interruption de la commande"
+
+[scroll.jump_to_latest]
+en = "Jump to latest"
+fr = "Aller à la fin"
+
+[scroll.more]
+en = "more"
+fr = "Plus"
+
+[scroll.more_bare]
+en = "More"
+fr = "Plus"
+
+[scroll.more_below_count]
+en = "{count} {items} below, scroll down"
+fr = "{count} {items} plus bas, faites défiler vers le bas"
+
+[scroll.more_below_scroll_down]
+en = "More below, scroll down"
+fr = "La suite est plus bas, faites défiler vers le bas"
+
+[scroll.more_noun]
+en = "more {count, plural, one {{singular}} other {{plural}}}"
+fr = "Autres : {count, plural, one {{singular}} other {{plural}}}"
+
+[scroll.new]
+en = "new"
+fr = "Nouveau"
+
+[scroll.new_count]
+en = "{count} {items}, jump to latest"
+fr = "{count} {items}, aller à la fin"
+
+[scroll.new_noun]
+en = "new {count, plural, one {{singular}} other {{plural}}}"
+fr = "Nouveaux : {count, plural, one {{singular}} other {{plural}}}"
+
+[scroll.scroll_down]
+en = "Scroll down"
+fr = "Faire défiler vers le bas"
+
+[shell.expand]
+en = "Expand"
+fr = "Développer"
+
+[shell.failed_executable_part_inspect_for_exit]
+en = "Failed executable part; inspect for exit status"
+fr = "Échec d’une partie de la commande ; consultez le code de sortie"
+
+[shell.inspect_command]
+en = "Inspect command"
+fr = "Inspecter la commande"
+
+[shell.live]
+en = "Live"
+fr = "En direct"
+
+[shell.original]
+en = "Original"
+fr = "Original"
+
+[shell.pause]
+en = "Pause"
+fr = "Mettre en pause"
+
+[shell.play]
+en = "Play"
+fr = "Lire"
+
+[shell.pseudo]
+en = "Pseudo"
+fr = "Pseudo"
+
+[shell.raw]
+en = "Raw"
+fr = "Brut"
+
+[shell.replay_position_arrows_step_home_resets]
+en = "Replay position; arrows step, Home resets, End returns live"
+fr = "Position de lecture : les flèches déplacent le curseur pas à pas, Début revient au début et Fin ramène au direct"
+
+[shell.replay_unavailable_no_retained_execution_history]
+en = "Replay unavailable: no retained execution history"
+fr = "Lecture indisponible : aucun historique d’exécution conservé"
+
+[shell.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[shell.retained_execution_history_was_truncated]
+en = "Retained execution history was truncated"
+fr = "L’historique d’exécution conservé a été tronqué"
+
+[shell.shell_visualization]
+en = "Shell visualization"
+fr = "Visualisation du shell"
+
+[shell.shell_visualization_unavailable_presentation_is_required]
+en = "Shell visualization unavailable: presentation is required."
+fr = "Visualisation du shell indisponible : une présentation est requise."
+
+[shell.show_all_lines]
+en = "Show all lines"
+fr = "Afficher toutes les lignes"
+
+[shell.show_fewer_lines]
+en = "Show fewer lines"
+fr = "Afficher moins de lignes"
+
+[shell.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[shell.step]
+en = "Step"
+fr = "Étape"
+
+[shell.switch_to_pseudo]
+en = "Switch to Pseudo"
+fr = "Passer en mode Pseudo"
+
+[shell.switch_to_raw]
+en = "Switch to Raw"
+fr = "Passer en mode Brut"
+
+[shell.view_pseudo_switch_to_raw]
+en = "View: Pseudo; switch to Raw"
+fr = "Vue : Pseudo ; passer en mode Brut"
+
+[shell.view_raw_switch_to_pseudo]
+en = "View: Raw; switch to Pseudo"
+fr = "Vue : Brut ; passer en mode Pseudo"
+
+[shell.visible_output_at_replay_cursor]
+en = "Visible output at replay cursor"
+fr = "Sortie visible à la position du curseur de lecture"
+
+[shell.visualization]
+en = "Visualization"
+fr = "Visualisation"
+
+[skeleton.loading]
+en = "Loading"
+fr = "Chargement"
+
+[split.double_click_to_reset]
+en = "Double-click to reset"
+fr = "Double-cliquez pour réinitialiser"
+
+[split.resize_panes]
+en = "Resize panes"
+fr = "Redimensionner les volets"
+
+[stacktrace.copy_trace]
+en = "Copy trace"
+fr = "Copier la trace"
+
+[stacktrace.no_source_for_this_frame]
+en = "No source for this frame"
+fr = "Aucun code source pour ce niveau de la pile"
+
+[switch.off]
+en = "Off"
+fr = "Désactivé"
+
+[switch.on]
+en = "On"
+fr = "Activé"
+
+[term.collapse_the_output]
+en = "Collapse the output"
+fr = "Réduire la sortie"
+
+[term.earlier_lines]
+en = "{count, plural, one {{count} earlier line} other {{count} earlier lines}}"
+fr = "{count, plural, one {{count} ligne précédente} other {{count} lignes précédentes}}"
+
+[term.expand]
+en = "Expand"
+fr = "Développer"
+
+[term.fallback]
+en = "fallback"
+fr = "repli"
+
+[term.fallback_rows]
+en = "Fallback rows ({count})"
+fr = "Lignes de repli ({count})"
+
+[term.more_lines]
+en = "{count, plural, one {{count} more line} other {{count} more lines}}"
+fr = "{count, plural, one {{count} ligne de plus} other {{count} lignes de plus}}"
+
+[term.show_all_output]
+en = "Show all output"
+fr = "Afficher toute la sortie"
+
+[term.show_less]
+en = "Show less"
+fr = "Afficher moins"
+
+[tool.allow]
+en = "Allow"
+fr = "Autoriser"
+
+[tool.allow_this]
+en = "Allow this?"
+fr = "Autoriser cette action ?"
+
+[tool.allow_this_command]
+en = "Allow this command?"
+fr = "Autoriser cette commande ?"
+
+[tool.allowed_once]
+en = "Allowed once"
+fr = "Autorisé cette fois uniquement"
+
+[tool.allowed_this_session]
+en = "Allowed this session"
+fr = "Autorisé pour cette session"
+
+[tool.always_allowed]
+en = "Always allowed"
+fr = "Toujours autorisé"
+
+[tool.copy_command]
+en = "Copy command"
+fr = "Copier la commande"
+
+[tool.denied]
+en = "Denied"
+fr = "Refusé"
+
+[tool.deny]
+en = "Deny"
+fr = "Refuser"
+
+[tool.exit_code]
+en = "exit {code}"
+fr = "code de sortie {code}"
+
+[tool.needs_your_approval]
+en = "Needs your approval"
+fr = "Votre autorisation est requise"
+
+[tool.scope_always]
+en = "Always"
+fr = "Toujours"
+
+[tool.scope_once]
+en = "Only this time"
+fr = "Cette fois uniquement"
+
+[tool.scope_session]
+en = "For this session"
+fr = "Pour cette session"
+
+[tool.show_all]
+en = "Show all"
+fr = "Tout afficher"
+
+[tool.show_all_2]
+en = "Show all  {label}"
+fr = "Tout afficher  {label}"
+
+[trace.done]
+en = "Done"
+fr = "Terminé"
+
+[trace.failed]
+en = "Failed"
+fr = "Échec"
+
+[trace.failed_after]
+en = "Failed after {duration}"
+fr = "Échec après {duration}"
+
+[trace.open_named]
+en = "Open {name}"
+fr = "Ouvrir {name}"
+
+[trace.queued]
+en = "Queued"
+fr = "En file d’attente"
+
+[trace.reasoning]
+en = "Reasoning"
+fr = "Raisonnement"
+
+[trace.sources]
+en = "Sources"
+fr = "Sources"
+
+[trace.steps]
+en = "· {count, plural, one {{count} step} other {{count} steps}}"
+fr = "· {count, plural, one {{count} étape} other {{count} étapes}}"
+
+[trace.thought_for]
+en = "Thought for {duration}"
+fr = "Réflexion pendant {duration}"
+
+[trace.worked_for]
+en = "Worked for {duration}"
+fr = "Travail pendant {duration}"
+
+[trace.working]
+en = "Working"
+fr = "En cours"
+
+[web.click_to_load]
+en = "Click to load"
+fr = "Cliquez pour charger"
+
+[web.click_to_load_the_page]
+en = "Click to load the page"
+fr = "Cliquez pour charger la page"
+
+[web.click_to_use_the_page]
+en = "Click to use the page"
+fr = "Cliquez pour utiliser la page"
+
+[web.esc_returns_to_the_chat]
+en = "Esc returns to the chat"
+fr = "Échap permet de revenir à la conversation"
+
+[web.loading]
+en = "Loading…"
+fr = "Chargement…"
+
+[web.visit]
+en = "Visit"
+fr = "Visiter"
+
+[web.web_page]
+en = "Web page: {name}"
+fr = "Page web : {name}"
+
+[web.web_page_default]
+en = "Web page"
+fr = "Page web"
+
+[work.all_done]
+en = "All done"
+fr = "Tout est terminé"
+
+[work.completed_todos]
+en = "Todos, {done} of {total} done"
+fr = "Tâches : {done} sur {total} terminées"
+
+[work.kill_confirm]
+en = "Kill? press again"
+fr = "Forcer l’arrêt ? Appuyez à nouveau"
+
+[work.open_named]
+en = "Open {name}"
+fr = "Ouvrir {name}"
+
+[work.todos]
+en = "Todos"
+fr = "Tâches"

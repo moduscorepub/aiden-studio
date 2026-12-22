@@ -1,0 +1,823 @@
+[error.an_avif_box_overruns_its_parent]
+en = "an AVIF box overruns its parent"
+fr = "une boîte AVIF dépasse les limites de sa boîte parente"
+
+[error.an_avif_grid_tile_is_not_an_av1]
+en = "an AVIF grid tile is not an AV1 image"
+fr = "une tuile de la grille AVIF n’est pas une image AV1"
+
+[error.an_avif_image_has_no_av1_data]
+en = "an AVIF image has no AV1 data"
+fr = "une image AVIF ne contient pas de données AV1"
+
+[error.an_avif_item_has_no_data]
+en = "an AVIF item has no data"
+fr = "un élément AVIF ne contient pas de données"
+
+[error.an_avif_item_lies_in_a_missing_idat]
+en = "an AVIF item lies in a missing idat box"
+fr = "un élément AVIF se trouve dans une boîte idat manquante"
+
+[error.an_avif_sample_lies_in_a_missing_chunk]
+en = "an AVIF sample lies in a missing chunk"
+fr = "un échantillon AVIF se trouve dans un bloc manquant"
+
+[error.apng_frame_without_fctl]
+en = "APNG frame without fcTL"
+fr = "image APNG sans fcTL"
+
+[error.apng_without_actl]
+en = "APNG without acTL"
+fr = "APNG sans acTL"
+
+[error.astc_hdr_6_6_basis_files_are_not]
+en = "ASTC HDR 6×6 Basis files are not supported"
+fr = "les fichiers Basis ASTC HDR 6×6 ne sont pas pris en charge"
+
+[error.avif_item_data_lies_outside_the_file]
+en = "AVIF item data lies outside the file"
+fr = "les données de l’élément AVIF débordent du fichier"
+
+[error.avif_item_extents_overlap]
+en = "AVIF item extents overlap"
+fr = "les plages de données de l’élément AVIF se chevauchent"
+
+[error.avif_item_has_no_data_location]
+en = "AVIF item {id} has no data location"
+fr = "aucun emplacement de données pour l’élément AVIF {id}"
+
+[error.avif_item_is_not_declared]
+en = "AVIF item {id} is not declared"
+fr = "l’élément AVIF {id} n’est pas déclaré"
+
+[error.bad_astc]
+en = "bad ASTC"
+fr = "format ASTC non valide"
+
+[error.bad_astc_vkformat]
+en = "bad ASTC vkFormat"
+fr = "vkFormat ASTC non valide"
+
+[error.bad_dc_coefficient]
+en = "bad DC coefficient"
+fr = "coefficient DC non valide"
+
+[error.bad_dht_table]
+en = "bad DHT table"
+fr = "table DHT non valide"
+
+[error.bad_dqt_table]
+en = "bad DQT table"
+fr = "table DQT non valide"
+
+[error.bad_huffman_code]
+en = "bad Huffman code"
+fr = "code de Huffman non valide"
+
+[error.bad_huffman_table]
+en = "bad Huffman table"
+fr = "table de Huffman non valide"
+
+[error.bad_jpeg_frame_header]
+en = "bad JPEG frame header"
+fr = "en-tête d’image JPEG non valide"
+
+[error.bad_jpeg_scan_header]
+en = "bad JPEG scan header"
+fr = "en-tête de balayage JPEG non valide"
+
+[error.bad_psd_zlib_data]
+en = "bad PSD zlib data: {detail}"
+fr = "données zlib du PSD non valides : {detail}"
+
+[error.bad_radiance_resolution]
+en = "bad Radiance resolution"
+fr = "Résolution Radiance incorrecte"
+
+[error.bad_tiff_deflate_data]
+en = "bad TIFF Deflate data: {detail}"
+fr = "Données TIFF Deflate incorrectes : {detail}"
+
+[error.bad_tiff_lzw_code]
+en = "bad TIFF LZW code"
+fr = "Code TIFF LZW incorrect"
+
+[error.bad_tiff_strip_or_tile_size]
+en = "bad TIFF strip or tile size"
+fr = "Taille de bande ou de tuile TIFF incorrecte"
+
+[error.bad_vkformat]
+en = "bad vkFormat"
+fr = "vkFormat incorrect"
+
+[error.basis_alpha_slice_is_missing]
+en = "Basis alpha slice is missing"
+fr = "Tranche alpha Basis manquante"
+
+[error.basis_codebook_is_truncated]
+en = "Basis codebook is truncated"
+fr = "Dictionnaire de codes Basis tronqué"
+
+[error.basis_file_has_no_images]
+en = "Basis file has no images"
+fr = "Le fichier Basis ne contient aucune image"
+
+[error.basis_file_is_truncated]
+en = "Basis file is truncated"
+fr = "Le fichier Basis est tronqué"
+
+[error.basis_file_lacks_its_first_image]
+en = "Basis file lacks its first image"
+fr = "La première image du fichier Basis est manquante"
+
+[error.basis_files_with_global_codebooks_are_not_supported]
+en = "Basis files with global codebooks are not supported"
+fr = "Les fichiers Basis à dictionnaires de codes globaux ne sont pas pris en charge"
+
+[error.basis_header_flags_contradict_its_format]
+en = "Basis header flags contradict its format"
+fr = "Les indicateurs de l’en-tête Basis sont incompatibles avec son format"
+
+[error.basis_slice_data_is_truncated]
+en = "Basis slice data is truncated"
+fr = "Les données de la tranche Basis sont tronquées"
+
+[error.basislz_image_without_color_data]
+en = "BasisLZ image without color data"
+fr = "Image BasisLZ sans données de couleur"
+
+[error.basislz_slice_outside_the_level_data]
+en = "BasisLZ slice outside the level data"
+fr = "Tranche BasisLZ hors des données du niveau"
+
+[error.corrupt_etc1s_slice]
+en = "corrupt ETC1S slice"
+fr = "Tranche ETC1S corrompue"
+
+[error.dds_data_is_truncated]
+en = "DDS data is truncated"
+fr = "Les données DDS sont tronquées"
+
+[error.dds_palette_images_must_have_8_bit_indices]
+en = "DDS palette images must have 8-bit indices"
+fr = "Les images DDS à palette doivent utiliser des indices sur 8 bits"
+
+[error.decoded_pixels_do_not_match_the_image_size]
+en = "decoded pixels do not match the image size"
+fr = "Les pixels décodés ne correspondent pas aux dimensions de l’image"
+
+[error.duplicate_avif_item_ids]
+en = "duplicate AVIF item IDs"
+fr = "Identifiants d’éléments AVIF en double"
+
+[error.empty_etc1s_codebook]
+en = "empty ETC1S codebook"
+fr = "Dictionnaire de codes ETC1S vide"
+
+[error.empty_etc1s_huffman_table]
+en = "empty ETC1S Huffman table"
+fr = "Table de Huffman ETC1S vide"
+
+[error.empty_radiance_run]
+en = "empty Radiance run"
+fr = "Séquence Radiance vide"
+
+[error.etc1s_data_is_truncated]
+en = "ETC1S data is truncated"
+fr = "Les données ETC1S sont tronquées"
+
+[error.etc1s_global_selector_codebooks_are_not_supported]
+en = "ETC1S global selector codebooks are not supported"
+fr = "Les dictionnaires globaux de codes de sélecteurs ETC1S ne sont pas pris en charge"
+
+[error.gif_ended_before_its_last_frame]
+en = "GIF ended before its last frame"
+fr = "Le GIF se termine avant sa dernière image"
+
+[error.gif_without_frames]
+en = "GIF without frames"
+fr = "GIF sans images"
+
+[error.image_too_large]
+en = "image too large"
+fr = "Image trop grande"
+
+[error.inconsistent_webp_headers]
+en = "inconsistent WebP headers"
+fr = "En-têtes WebP incohérents"
+
+[error.invalid_avif_box_size]
+en = "invalid AVIF box size"
+fr = "Taille de boîte AVIF non valide"
+
+[error.invalid_avif_iloc_field_size]
+en = "invalid AVIF iloc field size"
+fr = "Taille du champ iloc AVIF non valide"
+
+[error.invalid_avif_stz2_field_size]
+en = "invalid AVIF stz2 field size"
+fr = "Taille du champ stz2 AVIF non valide"
+
+[error.invalid_basis_slice_size]
+en = "invalid Basis slice size"
+fr = "Taille de tranche Basis non valide"
+
+[error.invalid_basislz_image_descriptors]
+en = "invalid BasisLZ image descriptors"
+fr = "Descripteurs d’image BasisLZ non valides"
+
+[error.invalid_etc1s_huffman_code]
+en = "invalid ETC1S Huffman code"
+fr = "Code de Huffman ETC1S non valide"
+
+[error.invalid_etc1s_huffman_table]
+en = "invalid ETC1S Huffman table"
+fr = "Table de Huffman ETC1S non valide"
+
+[error.invalid_etc1s_selector_history_size]
+en = "invalid ETC1S selector history size"
+fr = "Taille de l’historique des sélecteurs ETC1S non valide"
+
+[error.invalid_ktx_endianness]
+en = "invalid KTX endianness"
+fr = "Ordre des octets KTX non valide"
+
+[error.invalid_texel_layout]
+en = "invalid texel layout"
+fr = "Disposition des texels non valide"
+
+[error.invalid_tga_color_map_type]
+en = "invalid TGA color map type"
+fr = "Type de palette TGA non valide"
+
+[error.jpeg_band_panicked]
+en = "JPEG band panicked"
+fr = "Erreur irrécupérable lors du traitement d’une bande JPEG"
+
+[error.jpeg_restart_band_does_not_match_the_image]
+en = "JPEG restart band does not match the image"
+fr = "La bande de redémarrage JPEG ne correspond pas à l’image"
+
+[error.jpeg_without_a_color_space]
+en = "JPEG without a color space"
+fr = "JPEG sans espace colorimétrique"
+
+[error.jpeg_without_a_frame_header]
+en = "JPEG without a frame header"
+fr = "JPEG sans en-tête de trame"
+
+[error.jpeg_without_a_scan]
+en = "JPEG without a scan"
+fr = "JPEG sans balayage"
+
+[error.jpeg_without_dimensions]
+en = "JPEG without dimensions"
+fr = "JPEG sans dimensions"
+
+[error.ktx2_basislz_supercompression_of_non_etc1s_data]
+en = "KTX2 BasisLZ supercompression of non-ETC1S data"
+fr = "Supercompression KTX2 BasisLZ appliquée à des données autres qu’ETC1S"
+
+[error.ktx2_etc1s_data_without_basislz_supercompression]
+en = "KTX2 ETC1S data without BasisLZ supercompression"
+fr = "Données ETC1S KTX2 sans supercompression BasisLZ"
+
+[error.ktx2_level_is_smaller_than_its_image]
+en = "KTX2 level is smaller than its image"
+fr = "Le niveau KTX2 est plus petit que son image"
+
+[error.ktx2_texture_has_no_faces]
+en = "KTX2 texture has no faces"
+fr = "La texture KTX2 n’a aucune face"
+
+[error.ktx2_vkformat_0_without_uastc_or_etc1s_data]
+en = "KTX2 vkFormat 0 without UASTC or ETC1S data"
+fr = "KTX2 avec vkFormat 0 sans données UASTC ni ETC1S"
+
+[error.ktx_data_is_truncated]
+en = "KTX data is truncated"
+fr = "Les données KTX sont tronquées"
+
+[error.ktx_packed_type_does_not_match_its_format]
+en = "KTX packed type does not match its format"
+fr = "Le type compacté KTX ne correspond pas à son format"
+
+[error.ktx_texture_has_no_faces]
+en = "KTX texture has no faces"
+fr = "La texture KTX n’a aucune face"
+
+[error.missing_ac_table]
+en = "missing AC table"
+fr = "Table AC manquante"
+
+[error.missing_dc_table]
+en = "missing DC table"
+fr = "Table DC manquante"
+
+[error.not_a_basis_file]
+en = "not a Basis file"
+fr = "Ce n’est pas un fichier Basis"
+
+[error.not_a_bmp_image]
+en = "not a BMP image"
+fr = "Ce n’est pas une image BMP"
+
+[error.not_a_dds_file]
+en = "not a DDS file"
+fr = "Ce n’est pas un fichier DDS"
+
+[error.not_a_jpeg]
+en = "not a JPEG"
+fr = "Ce n’est pas un JPEG"
+
+[error.not_a_ktx2_file]
+en = "not a KTX2 file"
+fr = "Ce n’est pas un fichier KTX2"
+
+[error.not_a_ktx_file]
+en = "not a KTX file"
+fr = "Ce n’est pas un fichier KTX"
+
+[error.not_a_psd_image]
+en = "not a PSD image"
+fr = "Ce n’est pas une image PSD"
+
+[error.not_a_radiance_hdr_image]
+en = "not a Radiance HDR image"
+fr = "Ce n’est pas une image Radiance HDR"
+
+[error.not_a_recognized_image_format]
+en = "not a recognized image format"
+fr = "Format d’image non reconnu"
+
+[error.not_a_tiff_image]
+en = "not a TIFF image"
+fr = "Ce n’est pas une image TIFF"
+
+[error.not_an_avif_file_no_meta_or_moov]
+en = "not an AVIF file: no meta or moov box"
+fr = "Ce n’est pas un fichier AVIF : aucune boîte meta ni moov"
+
+[error.not_an_ico_image]
+en = "not an ICO image"
+fr = "Ce n’est pas une image ICO"
+
+[error.psd_without_its_palette]
+en = "PSD without its palette"
+fr = "PSD sans sa palette"
+
+[error.pvrtc_textures_are_not_supported]
+en = "PVRTC textures are not supported"
+fr = "Les textures PVRTC ne sont pas prises en charge"
+
+[error.radiance_repeat_too_long]
+en = "Radiance repeat too long"
+fr = "Répétition Radiance trop longue"
+
+[error.radiance_repeat_without_a_pixel]
+en = "Radiance repeat without a pixel"
+fr = "Répétition Radiance sans pixel"
+
+[error.radiance_run_overflows]
+en = "Radiance run overflows"
+fr = "La séquence Radiance dépasse la longueur autorisée"
+
+[error.radiance_scanline_length_mismatch]
+en = "Radiance scanline length mismatch"
+fr = "Longueur de ligne de pixels Radiance incohérente"
+
+[error.scan_before_the_frame_header]
+en = "scan before the frame header"
+fr = "Balayage avant l’en-tête de trame"
+
+[error.short_dht]
+en = "short DHT"
+fr = "DHT trop court"
+
+[error.short_dqt]
+en = "short DQT"
+fr = "DQT trop court"
+
+[error.short_dri]
+en = "short DRI"
+fr = "DRI trop court"
+
+[error.texture_data_is_truncated]
+en = "texture data is truncated"
+fr = "Les données de texture sont tronquées"
+
+[error.the_av1_data_does_not_decode]
+en = "the AV1 data does not decode"
+fr = "Impossible de décoder les données AV1"
+
+[error.the_av1_data_holds_no_frame_to_show]
+en = "the AV1 data holds no frame to show"
+fr = "Les données AV1 ne contiennent aucune image à afficher"
+
+[error.the_av1_decoder_made_no_progress]
+en = "the AV1 decoder made no progress"
+fr = "Le décodeur AV1 n’a pas progressé"
+
+[error.the_av1_picture_s_plane_is_too_small]
+en = "the AV1 picture's plane is too small"
+fr = "Le plan de l’image AV1 est trop petit"
+
+[error.the_avif_alpha_image_differs_in_size_from]
+en = "the AVIF alpha image differs in size from the color image"
+fr = "L’image alpha AVIF n’a pas les mêmes dimensions que l’image couleur"
+
+[error.the_avif_file_has_no_primary_item]
+en = "the AVIF file has no primary item"
+fr = "Le fichier AVIF n’a pas d’élément principal"
+
+[error.the_avif_grid_has_no_tiles]
+en = "the AVIF grid has no tiles"
+fr = "La grille AVIF ne contient aucune tuile"
+
+[error.the_avif_grid_s_tiles_do_not_match]
+en = "the AVIF grid's tiles do not match its rows and columns"
+fr = "Les tuiles de la grille AVIF ne correspondent pas à ses lignes et colonnes"
+
+[error.the_avif_grid_tiles_differ_in_format]
+en = "the AVIF grid tiles differ in format"
+fr = "Les tuiles de la grille AVIF ont des formats différents"
+
+[error.the_avif_grid_tiles_differ_in_size]
+en = "the AVIF grid tiles differ in size"
+fr = "Les tuiles de la grille AVIF ont des dimensions différentes"
+
+[error.the_avif_grid_tiles_do_not_cover_its]
+en = "the AVIF grid tiles do not cover its canvas"
+fr = "Les tuiles de la grille AVIF ne couvrent pas toute la zone d’image"
+
+[error.the_avif_grid_tiles_split_chroma_samples]
+en = "the AVIF grid tiles split chroma samples"
+fr = "Les tuiles de la grille AVIF fractionnent des échantillons de chrominance"
+
+[error.the_avif_image_has_no_size_ispe]
+en = "the AVIF image has no size (ispe)"
+fr = "Les dimensions de l’image AVIF sont manquantes (ispe)"
+
+[error.the_avif_image_item_is_of_unsupported_type]
+en = "the AVIF image item is of unsupported type {detail}"
+fr = "L’élément d’image AVIF est de type non pris en charge : {detail}"
+
+[error.the_avif_metadata_is_not_a_picture_s]
+en = "the AVIF metadata is not a picture's (hdlr)"
+fr = "Les métadonnées AVIF ne correspondent pas à une image (hdlr)"
+
+[error.the_avif_sequence_has_no_av1_video_track]
+en = "the AVIF sequence has no AV1 video track"
+fr = "La séquence AVIF ne contient aucune piste vidéo AV1"
+
+[error.the_bmp_has_no_pixels]
+en = "the BMP has no pixels"
+fr = "Le BMP ne contient aucun pixel"
+
+[error.the_dds_header_is_truncated]
+en = "the DDS header is truncated"
+fr = "L’en-tête DDS est tronqué"
+
+[error.the_dds_palette_is_truncated]
+en = "the DDS palette is truncated"
+fr = "La palette DDS est tronquée"
+
+[error.the_dds_pixel_format_has_no_channel_masks]
+en = "the DDS pixel format has no channel masks"
+fr = "Le format de pixel DDS n’a pas de masques de canaux"
+
+[error.the_icon_has_no_images]
+en = "the icon has no images"
+fr = "L’icône ne contient aucune image"
+
+[error.the_image_has_no_pixels]
+en = "the image has no pixels"
+fr = "L’image ne contient aucun pixel"
+
+[error.the_psd_lacks_color_channels]
+en = "the PSD lacks color channels"
+fr = "Le PSD ne contient aucun canal de couleur"
+
+[error.the_tga_holds_no_image]
+en = "the TGA holds no image"
+fr = "Le TGA ne contient aucune image"
+
+[error.the_tiff_has_no_strips_or_tiles]
+en = "the TIFF has no strips or tiles"
+fr = "Le TIFF ne contient ni bandes ni tuiles"
+
+[error.too_many_avif_iloc_extents]
+en = "too many AVIF iloc extents"
+fr = "Trop de plages de données iloc AVIF"
+
+[error.truncated_avif_box]
+en = "truncated AVIF box"
+fr = "Boîte AVIF tronquée"
+
+[error.truncated_basis_header]
+en = "truncated Basis header"
+fr = "En-tête Basis tronqué"
+
+[error.truncated_basis_slice_table]
+en = "truncated Basis slice table"
+fr = "Table des tranches Basis tronquée"
+
+[error.truncated_basislz_global_data]
+en = "truncated BasisLZ global data"
+fr = "Données globales BasisLZ tronquées"
+
+[error.truncated_bmp_header]
+en = "truncated BMP header"
+fr = "En-tête BMP tronqué"
+
+[error.truncated_gif_header]
+en = "truncated GIF header"
+fr = "En-tête GIF tronqué"
+
+[error.truncated_jpeg_segment]
+en = "truncated JPEG segment"
+fr = "Segment JPEG tronqué"
+
+[error.truncated_psd]
+en = "truncated PSD"
+fr = "PSD tronqué"
+
+[error.truncated_psd_image_data]
+en = "truncated PSD image data"
+fr = "Données d’image PSD tronquées"
+
+[error.truncated_psd_run_length_row]
+en = "truncated PSD run-length row"
+fr = "Ligne PSD codée par plages tronquée"
+
+[error.truncated_radiance_header]
+en = "truncated Radiance header"
+fr = "En-tête Radiance tronqué"
+
+[error.truncated_radiance_pixel_data]
+en = "truncated Radiance pixel data"
+fr = "Données de pixels Radiance tronquées"
+
+[error.truncated_tga_color_map]
+en = "truncated TGA color map"
+fr = "Palette TGA tronquée"
+
+[error.truncated_tga_header]
+en = "truncated TGA header"
+fr = "En-tête TGA tronqué"
+
+[error.truncated_tga_image_data]
+en = "truncated TGA image data"
+fr = "Données d’image TGA tronquées"
+
+[error.truncated_tiff_header]
+en = "truncated TIFF header"
+fr = "En-tête TIFF tronqué"
+
+[error.uastc_hdr_4_4_basis_files_are_not]
+en = "UASTC HDR 4×4 Basis files are not supported"
+fr = "Les fichiers Basis UASTC HDR 4×4 ne sont pas pris en charge"
+
+[error.unexpanded_png_palette]
+en = "unexpanded PNG palette"
+fr = "Palette PNG non développée"
+
+[error.unknown_bmp_header]
+en = "unknown BMP header"
+fr = "En-tête BMP inconnu"
+
+[error.unsupported_av1_bit_depth]
+en = "unsupported AV1 bit depth"
+fr = "Profondeur de bits AV1 non prise en charge"
+
+[error.unsupported_avif_grid_version]
+en = "unsupported AVIF grid version"
+fr = "Version de grille AVIF non prise en charge"
+
+[error.unsupported_avif_iloc_version]
+en = "unsupported AVIF iloc version"
+fr = "Version iloc AVIF non prise en charge"
+
+[error.unsupported_bmp_compression]
+en = "unsupported BMP compression {other}"
+fr = "Compression BMP {other} non prise en charge"
+
+[error.unsupported_bmp_depth]
+en = "unsupported BMP depth {bpp}"
+fr = "Profondeur BMP {bpp} non prise en charge"
+
+[error.unsupported_dds_pixel_format]
+en = "unsupported DDS pixel format"
+fr = "Format de pixels DDS non pris en charge"
+
+[error.unsupported_old_style_tiff_lzw]
+en = "unsupported old-style TIFF LZW"
+fr = "Ancienne variante LZW de TIFF non prise en charge"
+
+[error.unsupported_radiance_pixel_format]
+en = "unsupported Radiance pixel format"
+fr = "Format de pixels Radiance non pris en charge"
+
+[error.unsupported_tiff_color_model]
+en = "unsupported TIFF color model {other}"
+fr = "Modèle colorimétrique TIFF {other} non pris en charge"
+
+[error.unsupported_tiff_compression]
+en = "unsupported TIFF compression {other}"
+fr = "Compression TIFF {other} non prise en charge"
+
+[error.unsupported_tiff_depth]
+en = "unsupported TIFF depth {bits}"
+fr = "Profondeur TIFF {bits} non prise en charge"
+
+[error.unsupported_tiff_palette_depth]
+en = "unsupported TIFF palette depth"
+fr = "Profondeur de palette TIFF non prise en charge"
+
+[error.unsupported_tiff_predictor]
+en = "unsupported TIFF predictor {predictor}"
+fr = "Prédicteur TIFF {predictor} non pris en charge"
+
+[error.unsupported_tiff_sample_format]
+en = "unsupported TIFF sample format"
+fr = "Format d’échantillon TIFF non pris en charge"
+
+[error.unsupported_tiff_samples_per_pixel]
+en = "unsupported TIFF samples per pixel"
+fr = "Nombre d’échantillons par pixel TIFF non pris en charge"
+
+[error.webp_frame_without_anmf]
+en = "WebP frame without ANMF"
+fr = "Trame WebP sans ANMF"
+
+[error.webp_without_an_image]
+en = "WebP without an image"
+fr = "Fichier WebP sans image"
+
+[error.xuastc_basis_files_are_not_supported]
+en = "XUASTC Basis files are not supported"
+fr = "Les fichiers Basis XUASTC ne sont pas pris en charge"
+
+[error.xubc7_basis_files_are_not_supported]
+en = "XUBC7 Basis files are not supported"
+fr = "Les fichiers Basis XUBC7 ne sont pas pris en charge"
+
+[error.a_bmp_has_at_least_one_pixel]
+en = "a BMP has at least one pixel"
+fr = "Un BMP doit contenir au moins un pixel"
+
+[error.a_bmp_is_at_most_4_gib]
+en = "a BMP is at most 4 GiB"
+fr = "Un BMP ne peut pas dépasser 4 Gio"
+
+[error.a_bmp_side_is_at_most_2147483647_px]
+en = "a BMP side is at most 2147483647 px"
+fr = "Chaque côté d’un BMP mesure au plus 2147483647 px"
+
+[error.a_jpeg_has_at_least_one_pixel]
+en = "a JPEG has at least one pixel"
+fr = "Un JPEG doit contenir au moins un pixel"
+
+[error.a_jpeg_side_is_at_most_65535_px]
+en = "a JPEG side is at most 65535 px"
+fr = "Chaque côté d’un JPEG mesure au plus 65535 px"
+
+[error.av1_decoding_failed]
+en = "AV1 decoding failed: {message}"
+fr = "Échec du décodage AV1 : {message}"
+
+[error.invalid_astc_block_size]
+en = "invalid ASTC block size {bw}×{bh}"
+fr = "Taille de bloc ASTC non valide : {bw}×{bh}"
+
+[error.ktx2_zlib_data]
+en = "KTX2 zlib data: {e}"
+fr = "Données KTX2 zlib : {e}"
+
+[error.ktx2_zstandard_data]
+en = "KTX2 Zstandard data: {e}"
+fr = "Données KTX2 Zstandard : {e}"
+
+[error.the_pixels_do_not_fill_the_image]
+en = "the pixels do not fill the image"
+fr = "Les pixels ne remplissent pas l’image"
+
+[error.unknown_basis_texture_format]
+en = "unknown Basis texture format {format}"
+fr = "Format de texture Basis inconnu : {format}"
+
+[error.unknown_ktx2_supercompression]
+en = "unknown KTX2 supercompression {other}"
+fr = "Supercompression KTX2 inconnue : {other}"
+
+[error.unsupported_dds_bit_count]
+en = "unsupported DDS bit count {bits}"
+fr = "Nombre de bits DDS {bits} non pris en charge"
+
+[error.unsupported_dds_fourcc]
+en = "unsupported DDS FourCC {detail}"
+fr = "FourCC DDS {detail} non pris en charge"
+
+[error.unsupported_dxgi_format]
+en = "unsupported DXGI format {format}"
+fr = "Format DXGI {format} non pris en charge"
+
+[error.unsupported_jpeg_color_space]
+en = "unsupported JPEG color space {space}"
+fr = "Espace colorimétrique JPEG {space} non pris en charge"
+
+[error.unsupported_jpeg_with_components]
+en = "unsupported JPEG with {count} components"
+fr = "JPEG à {count} composantes non pris en charge"
+
+[error.unsupported_ktx2_vkformat]
+en = "unsupported KTX2 vkFormat {vk}"
+fr = "vkFormat KTX2 {vk} non pris en charge"
+
+[error.unsupported_ktx_compressed_format]
+en = "unsupported KTX compressed format {internal}"
+fr = "Format compressé KTX {internal} non pris en charge"
+
+[error.unsupported_ktx_format]
+en = "unsupported KTX format {format}"
+fr = "Format KTX {format} non pris en charge"
+
+[error.unsupported_ktx_type]
+en = "unsupported KTX type {ty}"
+fr = "Type KTX {ty} non pris en charge"
+
+[error.unsupported_psd_color_mode]
+en = "unsupported PSD color mode {other}"
+fr = "Mode colorimétrique PSD {other} non pris en charge"
+
+[error.unsupported_psd_compression]
+en = "unsupported PSD compression {other}"
+fr = "Compression PSD {other} non prise en charge"
+
+[error.unsupported_psd_depth]
+en = "unsupported PSD depth {depth}"
+fr = "Profondeur PSD {depth} non prise en charge"
+
+[error.unsupported_tga_color_map_depth]
+en = "unsupported TGA color map depth {map_depth}"
+fr = "Profondeur de palette TGA {map_depth} non prise en charge"
+
+[error.unsupported_tga_image_type]
+en = "unsupported TGA image type {other}"
+fr = "Type d’image TGA {other} non pris en charge"
+
+[error.unsupported_tga_pixel_depth]
+en = "unsupported TGA pixel depth {depth}"
+fr = "Profondeur de pixel TGA {depth} non prise en charge"
+
+[error.image_page_out_of_range]
+en = "image page {page} does not exist"
+fr = "La page d’image {page} n’existe pas"
+
+[error.bad_tiff_jpeg_data]
+en = "bad TIFF JPEG data"
+fr = "Données TIFF JPEG incorrectes"
+
+[error.invalid_netpbm_header]
+en = "invalid Netpbm header"
+fr = "En-tête Netpbm invalide"
+
+[error.truncated_netpbm_data]
+en = "truncated Netpbm image data"
+fr = "Données d’image Netpbm tronquées"
+
+[error.invalid_netpbm_data]
+en = "invalid Netpbm image data"
+fr = "Données d’image Netpbm invalides"
+
+[error.unsupported_pam_tuple_type]
+en = "unsupported PAM tuple type"
+fr = "Type de tuple PAM non pris en charge"
+
+[error.invalid_pfm_header]
+en = "invalid PFM header"
+fr = "En-tête PFM invalide"
+
+[error.truncated_pfm_data]
+en = "truncated PFM image data"
+fr = "Données d’image PFM tronquées"
+
+[error.invalid_qoi_header]
+en = "invalid QOI header"
+fr = "En-tête QOI invalide"
+
+[error.truncated_qoi_data]
+en = "truncated QOI image data"
+fr = "Données d’image QOI tronquées"
+
+[error.invalid_qoi_data]
+en = "invalid QOI image data"
+fr = "Données d’image QOI invalides"
+
+[error.invalid_farbfeld_header]
+en = "invalid Farbfeld header"
+fr = "En-tête Farbfeld invalide"
+
+[error.truncated_farbfeld_data]
+en = "truncated Farbfeld image data"
+fr = "Données d’image Farbfeld tronquées"

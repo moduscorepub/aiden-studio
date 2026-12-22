@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 /private/tmp/jsv
+
+ ✓ str.test.js (1 test) 1ms
+ ❯ math.test.js (3 tests | 1 failed | 1 skipped) 4ms
+   ❯ math (3)
+     ✓ adds 1ms
+     × multiplies 2ms
+     ↓ divides
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  math.test.js > math > multiplies
+AssertionError: expected 6 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 6
+
+ ❯ math.test.js:4:44
+      2| describe('math', () => {
+      3|   test('adds', () => { expect(1 + 1).toBe(2); });
+      4|   test('multiplies', () => { expect(2 * 3).toBe(7); });
+       |                                            ^
+      5|   test.skip('divides', () => {});
+      6| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed | 1 skipped (4)
+   Start at  00:55:57
+   Duration  133ms (transform 69%, import 20%, tests 5%, worker 5%)
+

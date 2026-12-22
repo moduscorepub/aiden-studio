@@ -1,0 +1,12 @@
+<meta name="width" content="560">
+<style>.r { display: flex; align-items: center; gap: 16px; } .cap { flex: none; width: 76px; font: 12px var(--sans); color: var(--t3); }</style>
+<sf-col gap="md">
+<div class="r"><span class="cap">First</span><sf-pager id="main.first" :grow="1" :page="1" :total="312" :size="12" label="rows"></sf-pager></div>
+<div class="r"><span class="cap">Middle</span><sf-pager id="main.mid" :grow="1" :page="2" :total="312" :size="12"></sf-pager></div>
+<div class="r"><span class="cap">Last</span><sf-pager id="main.last" :grow="1" :page="26" :total="312" :size="12"></sf-pager></div>
+<div class="r"><span class="cap">Tiny</span><sf-pager id="main.tiny" :grow="1" :page="1" :total="3" :size="25" label="deployments"></sf-pager></div>
+<div class="r"><span class="cap">Huge</span><sf-pager id="main.huge" :grow="1" :page="9000" :total="1048576" :size="50"></sf-pager></div>
+<div class="r"><span class="cap">Pages only</span><sf-pager id="main.pages" :grow="1" :page="3" :pages="26"></sf-pager></div>
+<div class="r"><span class="cap">Loading</span><sf-pager id="main.loading" :grow="1" :page="3" :total="312" :size="12" loading></sf-pager></div>
+<div class="r"><span class="cap">Empty</span><sf-pager id="main.empty" :grow="1" :page="1" :total="0" :size="12" label="rows"></sf-pager></div>
+</sf-col>

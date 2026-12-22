@@ -1,0 +1,24 @@
+{
+	"src": "# Notifications module audit\n\nSecurity and correctness review of `src/notifications`, requested in run f684 (\"clean up the notifications module\"). Read-only; fixes land separately.\n\n## Summary\n\n| # | Severity | Finding | Location | Status |\n| --- | --- | --- | --- | --- |\n| 1 | High | Request bodies reach the service unvalidated | `notifications.controller.ts:5` | Open |\n| 2 | Medium | Write errors are swallowed | `store.ts:29` | Open |\n| 3 | Low | No guard against concurrent updates | `notifications.service.ts` | Open |\n\n## Entry points\n\nTraced by the Trace notifications entry points subagent (3 entry points · 2 public).\n\n- `GET /notifications/:id`: public\n- `POST /notifications`: authenticated\n- `jobs/notifications-sync.ts`: internal, runs nightly\n\n## Findings\n\n### 1. Unvalidated input\n\n`notifications.controller.ts` passes request bodies straight to the service with no validation.\n\n### 2. Swallowed write errors\n\n`store.ts` swallows write errors and returns `undefined`.\n\n### 3. Lost updates\n\n`notifications.service.ts` has no guard against concurrent updates to the same record.\n\n```ts\nexport async function put(key: string, value: unknown) {\n  try {\n    await db.put(key, value);\n  } catch {} // the caller never learns the write failed\n}\n```\n\n## Next steps\n\n- [ ] Validate bodies in `notifications.controller.ts` with the shared schema helpers\n- [ ] Rethrow from `store.ts` and map to a 503\n- [ ] Add a version column and compare-and-set in `notifications.service.ts`\n",
+	"skipTitle": false,
+	"html": "<h1 id=\"h-notifications-module-audit\">Notifications module audit</h1>\n<p>Security and correctness review of <code>src/notifications</code>, requested in run f684 (&quot;clean up the notifications module&quot;). Read-only; fixes land separately.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<div class=\"tbl\"><table><thead><tr><th>#</th><th>Severity</th><th>Finding</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td><span class=\"sev high\"><i></i>High</span></td><td>Request bodies reach the service unvalidated</td><td><code class=\"md-loc ref\" data-go=\"notifications.controller.ts#L5\" tabindex=\"0\"><svg class=\"ico md-loc-ic\"></svg>notifications.controller.ts:5</code></td><td>Open</td></tr><tr><td>2</td><td><span class=\"sev medium\"><i></i>Medium</span></td><td>Write errors are swallowed</td><td><code class=\"md-loc ref\" data-go=\"store.ts#L29\" tabindex=\"0\"><svg class=\"ico md-loc-ic\"></svg>store.ts:29</code></td><td>Open</td></tr><tr><td>3</td><td><span class=\"sev low\"><i></i>Low</span></td><td>No guard against concurrent updates</td><td><code>notifications.service.ts</code></td><td>Open</td></tr></tbody></table></div>\n<h2 id=\"h-entry-points\">Entry points</h2>\n<p>Traced by the Trace notifications entry points subagent (3 entry points · 2 public).</p>\n<ul><li><span class=\"li-t\"><code>GET /notifications/:id</code>: public</span></li><li><span class=\"li-t\"><code>POST /notifications</code>: authenticated</span></li><li><span class=\"li-t\"><code>jobs/notifications-sync.ts</code>: internal, runs nightly</span></li></ul>\n<h2 id=\"h-findings\">Findings</h2>\n<h3 id=\"h-1-unvalidated-input\">1. Unvalidated input</h3>\n<p><code>notifications.controller.ts</code> passes request bodies straight to the service with no validation.</p>\n<h3 id=\"h-2-swallowed-write-errors\">2. Swallowed write errors</h3>\n<p><code>store.ts</code> swallows write errors and returns <code>undefined</code>.</p>\n<h3 id=\"h-3-lost-updates\">3. Lost updates</h3>\n<p><code>notifications.service.ts</code> has no guard against concurrent updates to the same record.</p>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>export async function put(key: string, value: unknown) {\n  try {\n    await db.put(key, value);\n  } catch {} // the caller never learns the write failed\n}</code></pre></div>\n<h2 id=\"h-next-steps\">Next steps</h2>\n<ul class=\"tasks\"><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Validate bodies in <code>notifications.controller.ts</code> with the shared schema helpers</span></li><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Rethrow from <code>store.ts</code> and map to a 503</span></li><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Add a version column and compare-and-set in <code>notifications.service.ts</code></span></li></ul>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "entry-points",
+			"text": "Entry points"
+		},
+		{
+			"id": "findings",
+			"text": "Findings"
+		},
+		{
+			"id": "next-steps",
+			"text": "Next steps"
+		}
+	]
+}

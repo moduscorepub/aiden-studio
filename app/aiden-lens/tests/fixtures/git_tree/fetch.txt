@@ -1,0 +1,33 @@
+From file:///tmp/gt/r2
+ - [deleted]         (none)     -> origin/hotfix
+remote: Enumerating objects: 9, done.        
+remote: Counting objects:  11% (1/9)        
+remote: Counting objects:  22% (2/9)        
+remote: Counting objects:  33% (3/9)        
+remote: Counting objects:  44% (4/9)        
+remote: Counting objects:  55% (5/9)        
+remote: Counting objects:  66% (6/9)        
+remote: Counting objects:  77% (7/9)        
+remote: Counting objects:  88% (8/9)        
+remote: Counting objects: 100% (9/9)        
+remote: Counting objects: 100% (9/9), done.        
+remote: Compressing objects:  25% (1/4)        
+remote: Compressing objects:  50% (2/4)        
+remote: Compressing objects:  75% (3/4)        
+remote: Compressing objects: 100% (4/4)        
+remote: Compressing objects: 100% (4/4), done.        
+remote: Total 6 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)        
+Receiving objects:  16% (1/6)
+Receiving objects:  33% (2/6)
+Receiving objects:  50% (3/6)
+Receiving objects:  66% (4/6)
+Receiving objects:  83% (5/6)
+Receiving objects: 100% (6/6)
+Receiving objects: 100% (6/6), 911 bytes | 911.00 KiB/s, done.
+Resolving deltas:   0% (0/1)
+Resolving deltas: 100% (1/1)
+Resolving deltas: 100% (1/1), completed with 1 local object.
+   e3c96ac..e4db0d0  main       -> origin/main
+ + d9082d7...a88b7b4 feature    -> origin/feature  (forced update)
+ * [new branch]      topic      -> origin/topic
+ * [new tag]         v0.3.0     -> v0.3.0

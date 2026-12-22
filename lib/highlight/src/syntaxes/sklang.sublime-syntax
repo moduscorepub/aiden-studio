@@ -1,0 +1,128 @@
+%YAML 1.2
+---
+# Aiden's own grammar for sklang (`.sk`), the structured kernel language
+# that compiles to PTX. `kernel` and `fn` name functions, `role` and `pipe`
+# name blocks (they read as types), `const`, `let`, `var` and `shared` name
+# variables. Scalar types (`bf16`, `f8e4m3`), packed vectors (`bf16x2`) and the
+# generic parameter kinds (`int`, `dtype`) are types; `@name` is an
+# attribute (`@swizzle(128)`, `@defer(1)`), but `@` with a space after it is
+# the matmul operator (`a @ b`). The built-in namespaces (`warp.sum`,
+# `fast.exp2`, `cta.max`) and built-in functions are functions, `tid`,
+# `nthreads` and the like constants. `//` and `/* */` (not nested) are
+# comments; numbers take `_` separators and no suffix.
+name: sklang
+file_extensions:
+  - sk
+scope: source.sklang
+
+variables:
+  ident: '[A-Za-z_][A-Za-z0-9_]*'
+  # Where an identifier ends.
+  end: '(?![A-Za-z0-9_])'
+  scalar: '(?:bool|[iu](?:8|16|32|64)|f16|bf16|f32|f64|f8e4m3|f8e5m2|f4e2m1|ue4m3|ue8m0)'
+
+contexts:
+  main:
+    - include: comments
+    - include: declarations
+    - include: attributes
+    - include: numbers
+    - include: builtins
+    - include: keywords
+    - include: types
+    - include: calls
+    - include: operators
+
+  comments:
+    - match: '//.*'
+      scope: comment.line.double-slash.sklang
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.sklang
+      push: block-comment
+
+  block-comment:
+    - meta_scope: comment.block.sklang
+    - match: '\*/'
+      scope: punctuation.definition.comment.end.sklang
+      pop: true
+
+  declarations:
+    - match: '\b(kernel|fn)\s+({{ident}})'
+      captures:
+        1: keyword.declaration.function.sklang
+        2: entity.name.function.sklang
+    - match: '\b(role|pipe)\s+({{ident}})'
+      captures:
+        1: keyword.declaration.block.sklang
+        2: entity.name.type.sklang
+    - match: '\b(const|let|var|shared)\s+({{ident}})'
+      captures:
+        1: keyword.declaration.variable.sklang
+        2: variable.other.declaration.sklang
+
+  # `@` glued to a name; the matmul operator has a space after it.
+  attributes:
+    - match: '(@)({{ident}})'
+      captures:
+        1: punctuation.definition.annotation.sklang
+        2: variable.annotation.sklang
+
+  numbers:
+    - match: '\b0[xX][0-9a-fA-F_]*'
+      scope: constant.numeric.integer.hexadecimal.sklang
+    - match: '\b0[bB][01_]*'
+      scope: constant.numeric.integer.binary.sklang
+    - match: '\b\d[\d_]*(?:\.\d[\d_]*(?:[eE][+-]?\d+)?|[eE][+-]?\d+)'
+      scope: constant.numeric.float.sklang
+    - match: '\b\d[\d_]*'
+      scope: constant.numeric.integer.decimal.sklang
+
+  # Built-in values and functions, before the keywords: `cluster.rank` and
+  # `warp.sum(x)` start with a word that is also a keyword.
+  builtins:
+    - match: '\b(?:tid|nthreads|lane|sm_count){{end}}'
+      scope: support.constant.builtin.sklang
+    - match: '\b(?:cta|grid)\.[xyz]{{end}}'
+      scope: support.constant.builtin.sklang
+    - match: '\b(?:warp|warpgroup)\.id{{end}}'
+      scope: support.constant.builtin.sklang
+    - match: '\bcluster\.(?:rank|size){{end}}'
+      scope: support.constant.builtin.sklang
+    # `warp.sum(x)`, `fast.exp2(x)`, `quad.max(x)`, `cta.sum(x)`.
+    - match: '\b(?:warp|warpgroup|quad|cta|cluster|fast|sm)\.{{ident}}(?=\s*[\[(])'
+      scope: support.function.builtin.sklang
+    - match: '\b(?:exp2|exp|exp10|log2|log|log10|pow|sqrt|rsqrt|rcp|sin|cos|tanh|sigmoid|abs|min|max|floor|ceil|round|trunc|fma|clamp|where|cdiv|popc|clz|brev|ffs|fls|mulhi|mul24|rotl|rotr|fns|uniform|rowmax|rowmin|rowsum|rows|cols|partial_rowsum|partial_rowmax|partial_rowmin|permute_cols|permute_rows|bitcast|last)(?=\s*[\[(])'
+      scope: support.function.builtin.sklang
+
+  keywords:
+    - match: '\b(?:true|false|inf|nan){{end}}'
+      scope: constant.language.sklang
+    - match: '\b(?:if|else|for|in|step|while|break|continue|return|produce|consume){{end}}'
+      scope: keyword.control.sklang
+    - match: '\bas{{end}}'
+      scope: keyword.operator.word.sklang
+    # A kernel's attributes: keywords only in that position, so `grid(1)`
+    # and `threads(256)` here, `grid.x` in an expression (a built-in above),
+    # and `pdl` only as the word before a `{` or the next attribute.
+    - match: '\b(?:threads|grid|cluster|minblocks|maxregs)(?=\s*\()'
+      scope: keyword.other.attribute.sklang
+    - match: '\bpdl(?=\s*(?:\{|threads|grid|cluster|minblocks|maxregs|\Z))'
+      scope: keyword.other.attribute.sklang
+    - match: '\b(?:stages|warps|warpgroups|regs|sync|fence|atomic|barrier|arrive|wait|global|warp|warpgroup|thread|cluster){{end}}'
+      scope: keyword.other.sklang
+
+  types:
+    - match: '\b{{scalar}}(?:x(?:2|4|8|16|32))?{{end}}'
+      scope: support.type.scalar.sklang
+    - match: '\b(?:int|dtype){{end}}'
+      scope: support.type.generic.sklang
+
+  calls:
+    - match: '\b{{ident}}(?=\s*\()'
+      scope: meta.function-call.sklang variable.function.sklang
+
+  operators:
+    - match: '<<=|>>=|:\+|\.\.|->|<<|>>|<=|>=|==|!=|&&|\|\||[+\-*/%&|^]=|[+\-*/%&|^~!<>=@]'
+      scope: keyword.operator.sklang
+    - match: '[;,:.]'
+      scope: punctuation.separator.sklang

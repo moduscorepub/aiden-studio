@@ -1,0 +1,90 @@
+/* The GPU widget in the bar (view/widgets/skins/gpu.rs), over
+   widgets.css: `.wg[data-widget='gpu']`, classes `.wg-gpu-*`.
+
+   .wg-gpu-v      the percent, a reading in the room of `100%` so the gauge
+                  before it never shifts as it changes (the generic faces'
+                  .wg-v alike)
+   .wg-gpu-hist   history: a dozen 2px bars, oldest fading (inline
+                  opacity), each `.hot` (warn) or `.max` (bad) by its own
+                  sample, `.nil` before the samples arrive
+   .wg-gpu-chip   chip: the die (`.wg-gpu-die`), its pins, the core's well
+                  and the core filling from the bottom
+   .wg-gpu-mem    memory: the GPU memory in use after a hairline, its
+                  figure (.wg-gpu-mem-n) and unit (.wg-gpu-mem-u) readings
+                  in the room of `999` and `MB` */
+
+.wg[data-widget='gpu'] {
+	> .wg-v {
+		text-align: right;
+		&::before {
+			content: '100%';
+		}
+	}
+
+	.wg-gpu-hist {
+		display: inline-flex;
+		flex: none;
+		align-items: flex-end;
+		gap: 1px;
+		height: 12px;
+	}
+	.wg-gpu-b {
+		flex: none;
+		width: 2px;
+		min-height: 1px;
+		border-radius: 1px 1px 0 0;
+		background: var(--wg-fill);
+		transition: height 0.3s var(--out);
+		&.hot {
+			background: var(--warn-mark, var(--warn));
+		}
+		&.max {
+			background: var(--bad);
+		}
+		&.nil {
+			height: 1px;
+			background: var(--l2);
+		}
+	}
+
+	.wg-gpu-chip {
+		flex: none;
+		width: 14px;
+		height: 14px;
+		.wg-gpu-pins {
+			stroke: currentColor;
+			stroke-width: 1;
+			stroke-linecap: round;
+			opacity: 0.55;
+		}
+		.wg-gpu-die {
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.2;
+		}
+		.wg-gpu-well {
+			fill: var(--l2);
+		}
+		.wg-gpu-core {
+			fill: var(--wg-fill);
+		}
+	}
+
+	.wg-gpu-mem {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--t4);
+		white-space: nowrap;
+		&::before {
+			content: '';
+			flex: none;
+			width: 1px;
+			height: 10px;
+			background: var(--l3);
+		}
+	}
+	.wg-gpu-mem-u .wg-fig-v {
+		text-align: left;
+	}
+}

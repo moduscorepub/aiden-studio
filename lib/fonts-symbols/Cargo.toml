@@ -1,0 +1,11 @@
+[package]
+name = "aiden-fonts-symbols"
+description = "Symbols Nerd Font, the private-use icon face Aiden apps register as a fallback for icon glyphs."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

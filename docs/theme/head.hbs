@@ -1,0 +1,11 @@
+{{!-- A chapter's Markdown, published beside it (`just tern-sdk-site`); `page.js` copies and
+links it. Chapters have a previous or a next page; the print and 404 pages, which have no
+Markdown, have neither. --}}
+{{#if previous}}
+<link rel="alternate" type="text/markdown" href="{{ path_to_root }}{{ path }}">
+{{else if next}}
+<link rel="alternate" type="text/markdown" href="{{ path_to_root }}{{ path }}">
+{{/if}}
+{{!-- The navy canvas (`custom.css`) for the browser's toolbar; it precedes mdBook's white
+default, and the first theme-color wins. --}}
+<meta name="theme-color" content="#08090d">

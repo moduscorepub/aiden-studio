@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> Full: first request from IP
+  Full --> Draining: request, tokens -= 1
+  Draining --> Draining: request, tokens >= 1
+  Draining --> Empty: tokens < 1
+  Empty --> Empty: request → 429, Retry-After: 60
+  Empty --> Draining: refill, 10 per 60 s
+  Draining --> Full: idle 60 s

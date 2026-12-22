@@ -1,0 +1,289 @@
+/* ---------- inline citations (text.rs `cite` spans, kinds/text.rs `cite` look):
+   span.sf-cite = span.run (the cited words) + span.mk (span.cp, the "[1]" a copy
+   keeps, unseen; span.n chips; span.pill). The text's look shows one marker:
+   .cite-chip (default) numbered chips, .cite-pill a domain pill, .cite-note a
+   dotted underline with superscript numbers. */
+@scope (.sf-region, .sf-cite, .sf-cite-card, .sf-cite-list, .sf-fnref) {
+	.sf-cite {
+		position: relative;
+		cursor: pointer;
+		.mk {
+			white-space: nowrap;
+		}
+		/* the copy-only "[1]": laid out and selectable, never seen */
+		.cp {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			opacity: 0;
+		}
+		/* A: a small numbered accent chip */
+		.n {
+			display: inline-block;
+			box-sizing: border-box;
+			min-width: 16px;
+			height: 16px;
+			margin-left: 3px;
+			padding: 0 4px;
+			border-radius: 5px;
+			background: var(--accent-tint);
+			color: var(--accent-ink);
+			font: 600 11px/16px var(--sans);
+			font-variant-numeric: tabular-nums;
+			text-align: center;
+			vertical-align: 1px;
+			user-select: none;
+			transition:
+				background 0.14s var(--ease),
+				color 0.14s var(--ease);
+			&:hover,
+			&.sf-hc-open {
+				background: var(--accent-tint-strong);
+			}
+		}
+		.n + .n {
+			margin-left: 2px;
+		}
+		/* B: the source's domain in a pill, a colored dot, "+N" for more */
+		.pill {
+			display: none;
+			box-sizing: border-box;
+			height: 18px;
+			margin: 0 1px 0 4px;
+			padding: 0 7px 0 6px;
+			border-radius: 9px;
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px var(--l1);
+			color: var(--t2);
+			font: 500 11px/18px var(--sans);
+			white-space: nowrap;
+			vertical-align: 1px;
+			user-select: none;
+			transition:
+				background 0.14s var(--ease),
+				color 0.14s var(--ease);
+			&:hover,
+			&.sf-hc-open {
+				background: var(--fill-3);
+				color: var(--t1);
+			}
+			.dot {
+				display: inline-block;
+				width: 6px;
+				height: 6px;
+				margin-right: 5px;
+				border-radius: 3px;
+				background: var(--accent);
+				vertical-align: 1px;
+			}
+			.more {
+				margin-left: 5px;
+				color: var(--t3);
+				font: 500 10px/18px var(--sans);
+				font-variant-numeric: tabular-nums;
+			}
+		}
+		.dot[data-c='1'] {
+			background: var(--ok);
+		}
+		.dot[data-c='2'] {
+			background: var(--warn-mark, var(--warn));
+		}
+		.dot[data-c='3'] {
+			background: var(--live);
+		}
+	}
+	.cite-pill .sf-cite {
+		.n {
+			display: none;
+		}
+		.pill {
+			display: inline-block;
+		}
+	}
+	/* C: the cited words underlined in dots, the numbers raised after them */
+	.cite-note .sf-cite {
+		.run {
+			text-decoration-line: underline;
+			text-decoration-style: dotted;
+			text-decoration-color: rgb(from var(--t1) r g b / 30%);
+			transition: text-decoration-color 0.14s var(--ease);
+		}
+		&:hover .run,
+		&.sf-hc-open .run {
+			text-decoration-color: var(--accent);
+		}
+		.n {
+			min-width: 0;
+			height: auto;
+			margin-left: 1px;
+			padding: 0 1px;
+			border-radius: 3px;
+			background: none;
+			font: 600 10px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			vertical-align: 6px;
+			&:hover {
+				background: var(--accent-tint);
+			}
+		}
+		.n + .n {
+			margin-left: 0;
+			&::before {
+				content: ',';
+				color: var(--t3);
+			}
+		}
+	}
+
+	/* ---------- the sources' hover card (text.rs `cite_card`, in .sf-hovercard) */
+	.sf-hovercard.sf-cite-card {
+		width: 300px;
+		gap: 0;
+		padding: 10px 12px 11px;
+		.src {
+			display: flex;
+			flex-direction: column;
+			gap: 3px;
+			min-width: 0;
+		}
+		.src + .src {
+			margin-top: 9px;
+			padding-top: 9px;
+			border-top: 1px solid var(--l1);
+		}
+		.head {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			min-width: 0;
+		}
+		.dot {
+			flex: none;
+			width: 8px;
+			height: 8px;
+			border-radius: 4px;
+			background: var(--accent);
+			box-shadow: 0 0 0 3px var(--accent-border);
+		}
+		.dot[data-c='1'] {
+			background: var(--ok);
+			box-shadow: 0 0 0 3px var(--ok-border);
+		}
+		.dot[data-c='2'] {
+			background: var(--warn-mark, var(--warn));
+			box-shadow: 0 0 0 3px var(--warn-border);
+		}
+		.dot[data-c='3'] {
+			background: var(--live);
+			box-shadow: 0 0 0 3px var(--live-border);
+		}
+		.ttl {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			color: var(--t1);
+			font: 500 13px/1.35 var(--sans);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.url {
+			overflow: hidden;
+			padding-left: 15px;
+			color: var(--t3);
+			font: 12px/1.4 var(--sans);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		.snip {
+			max-height: 32px;
+			overflow: hidden;
+			margin-top: 3px;
+			padding-left: 15px;
+			color: var(--t2);
+			font: 12px/16px var(--sans);
+		}
+	}
+
+	/* ---------- the numbered sources under a text (kinds/text.rs `sources`) */
+	.sf-cite-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		margin-top: 10px;
+		padding-top: 7px;
+		border-top: 1px solid var(--l1);
+		white-space: nowrap;
+		.src {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			min-width: 0;
+			height: 22px;
+			margin: 0 -6px;
+			padding: 0 6px;
+			border-radius: var(--r-chip);
+			cursor: pointer;
+			transition: background 0.15s var(--ease);
+			&:hover {
+				background: var(--fill-2);
+				transition-duration: 0s;
+				.url {
+					color: var(--t1);
+				}
+			}
+			&:active {
+				background: var(--fill-3);
+			}
+		}
+		.n {
+			flex: none;
+			min-width: 14px;
+			color: var(--accent-ink);
+			font: 600 12px/22px var(--sans);
+			font-variant-numeric: tabular-nums;
+		}
+		.url {
+			flex: none;
+			max-width: 60%;
+			overflow: hidden;
+			color: var(--t2);
+			font: 12px/22px var(--sans);
+			text-overflow: ellipsis;
+			transition: color 0.14s var(--ease);
+		}
+		.ttl {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			color: var(--t3);
+			font: 12px/22px var(--sans);
+			text-overflow: ellipsis;
+		}
+	}
+
+	.sf-paused .sf-cite :is(.n, .pill, .run),
+	.sf-paused .sf-cite-list :is(.src, .url) {
+		transition: none;
+	}
+
+	/* a Markdown footnote reference (`[^n]`, kinds/md.rs): a small raised number chip, quiet ink on a faint pill */
+	.sf-fnref {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 16px;
+		height: 16px;
+		margin: 0 1px;
+		padding: 0 4px;
+		border-radius: 999px;
+		vertical-align: super;
+		font: 500 11px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		background: var(--fill-2);
+	}
+}

@@ -1,0 +1,7 @@
+/* Split view (`.sv`): the retained `Split` component sheet. The skin stays in
+   split.css for every caller of the class; this host exports its panes and
+   grip. */
+
+:host::part(grip) {
+	flex: none;
+}

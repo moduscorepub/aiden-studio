@@ -1,0 +1,30 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<style>
+.msg {
+	max-width: 80%;
+	padding: 7px 11px;
+	border-radius: 14px;
+	background: var(--l1);
+	color: var(--t1);
+	line-height: 18px;
+	align-self: flex-start;
+}
+.msg.me {
+	align-self: flex-end;
+	background: var(--accent-fill);
+	color: white;
+}
+</style>
+<sf-card head="Deploy chat">
+<sf-scroll stick="end" :pinned="false" gap="sm" :noun='["message","messages"]' :max='{"h":"12lines"}'>
+<div class="msg">The canary is green on all three regions.</div>
+<div class="msg me">Promote it to 25% and watch the p99 for ten minutes.</div>
+<div class="msg">Promoted. p99 is 182ms, flat against yesterday.</div>
+<div class="msg me">Good. Keep going to 50% if errors stay under 0.1%.</div>
+<div class="msg">Errors at 0.04%. Moving to 50% now.</div>
+<div class="msg">50% done, rollout healthy. Full promotion in 5 minutes unless you stop it.</div>
+<div class="msg me">Go ahead.</div>
+<div class="msg">Promoted to 100%. Old pods draining.</div>
+</sf-scroll>
+</sf-card>

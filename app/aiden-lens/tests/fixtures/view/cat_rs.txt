@@ -1,0 +1,31 @@
+//! Aiden Surface Protocol documents rendered natively.
+//!
+//! A program that speaks TSP (`crates/aiden/SURFACE_PROTOCOL.md`) describes
+//! its UI as a tree of semantic components; `aiden-term` keeps that tree as
+//! a [`aiden_term::Surface`] document, and this crate draws it: a [`View`]
+//! mounts three region elements into host elements (`main` flows in the
+//! pane, `dock` is pinned by the host, `layer` holds overlays), diffs the
+//! document into retained `aiden-ui` DOM on every [`View::sync`] (walking
+//! only the subtrees whose stamps moved), styles every v1 kind with the
+//! design system's tokens in both themes ([`SHEETS`]), clocks motion itself
+//! ([`View::tick`]) and hands pointer actions back as [`Output`]s.
+//!
+//! ```ignore
+//! aiden_surface::add_sheets(ui);
+//! let mut view = View::mount(ui, Hosts { main, dock, layer });
+//! // every frame:
+//! let env = Env { surfaces: screen.surfaces(), dark, reduce_motion, program_colors: false,
+//!     font: 13.0, cell: (7.8, 17.0), now: ui.now, viewport: Some((top, bottom)), visible: true,
+//!     sized_headings: false, split_diffs: false, fold_work: false, chat: Chat::Reader,
+//!     focused: true, caption: "" };
+//! if view.sync(ui, surface, &env) {
+//!     let height = view.height(ui); // re-measure the block
+//! }
+//! for out in view.take() {
+//!     match out {
+//!         Output::Event(ev) => screen.surface_event(&ev),
+//!         Output::Copy(text) => clipboard.write(text),
+//!         Output::Open(url) => system.open(url),
+//!         Output::Menu { .. } | Output::Reveal { .. } => { /* host UI */ },
+//!     }
+//! }

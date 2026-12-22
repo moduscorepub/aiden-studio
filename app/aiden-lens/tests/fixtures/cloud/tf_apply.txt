@@ -1,0 +1,16 @@
+aws_s3_bucket.logs: Creating...
+aws_security_group.web: Modifying... [id=sg-0123456789abcdef0]
+aws_security_group.web: Modifications complete after 2s [id=sg-0123456789abcdef0]
+aws_s3_bucket.logs: Still creating... [10s elapsed]
+aws_s3_bucket.logs: Creation complete after 12s [id=acme-logs]
+aws_iam_role.legacy: Destroying... [id=legacy]
+aws_instance.web: Creating...
+╷
+│ Error: creating EC2 Instance: InvalidAMIID.NotFound: The image id '[ami-0c55b159cbfafe1f0]' does not exist
+│ 
+│   with aws_instance.web,
+│   on main.tf line 12, in resource "aws_instance" "web":
+│   12: resource "aws_instance" "web" {
+│ 
+│ Check that the AMI exists in the selected region.
+╵

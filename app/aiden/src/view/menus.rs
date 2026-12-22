@@ -1,0 +1,2305 @@
+//! Context menus as kit popovers (pane, field and tab menus) and the rename
+//! field.
+//!
+//! One is open at a time; input outside it ([`dismissible`]), Esc, or a
+//! second click on the control that opened it ([`toggle_at`]) closes it.
+//!
+//! The tab menus' vCPU and RAM sliders ([`limit_rows`]) edit a draft of the
+//! tab's resource limits; the draft applies when the menu closes, through
+//! [`guard::limit`]. Under them, Send to cloud's size tiles ([`send_row`])
+//! send the tab at the size picked, the one the draft's limits call for
+//! ringed.
+
+use std::{
+	borrow::Cow,
+	num::{NonZeroU16, NonZeroU32},
+	rc::Rc,
+};
+
+use aiden_kit::{
+	InlineEdit, InlineEditAction, Kbds, Menu, MenuChild, MenuHandle, MenuItem, Slider, SliderAction,
+	place_at,
+};
+use aiden_math::Vec2;
+use aiden_termview::GridMenu;
+use aiden_ui::{
+	Document, Event, EventKind, Key, Modifiers, NodeId,
+	input::EditMenu,
+	placement::{Overflow, Side},
+	top_layer::{Anchor, AnchorPlacement, AnchorSizing},
+	ui,
+};
+use aiden_studio_icons::Icon;
+use aiden_surface::Misspelling;
+
+use super::{Aiden, ask, browser, commands::Command, file, guard, keys, tabbar};
+#[cfg(cloud)]
+use crate::settings::cloud::MachineSize;
+use crate::{
+	limits::{Limits, Room},
+	session::{
+		Pane, TabColor,
+		hosts::{LOCAL, host_of},
+	},
+	settings::LinkTarget,
+};
+
+/// Most spelling guesses the pane menu offers (as text fields do).
+const MAX_GUESSES: usize = 5;
+
+/// The RAM slider's steps after Off, in GiB (those the host has room for).
+const RAM_GIB: [u32; 16] = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256];
+
+/// The open menu or rename field.
+#[derive(Clone, Debug, Default)]
+pub struct Menus {
+	/// The open menu.
+	open:    Option<MenuHandle>,
+	/// Markdown under the pane menu when Copy acts on a whole block.
+	preview: Option<NodeId>,
+	/// The control the open menu was opened from ([`toggle_at`]).
+	invoker: Option<NodeId>,
+	/// The open menu is a secondary press's ([`at_pointer`]): it stands
+	/// over what had the keys.
+	pressed: bool,
+	/// The rename layer, which owns its target and input.
+	rename:  Option<NodeId>,
+	/// Where focus was when the popover opened (outside any popover): the
+	/// rename field returns focus there ([`super::stage::return_focus`]).
+	opener:  Option<NodeId>,
+	/// The open tab menu's limit sliders' values.
+	draft:   Option<Draft>,
+}
+
+/// What a tab menu's limit sliders ([`limit_rows`]) moved to, applied when
+/// the menu closes ([`settle`]).
+#[derive(Clone, Copy, Debug)]
+struct Draft {
+	/// The menu.
+	menu: MenuHandle,
+	/// The tab.
+	tab:  u64,
+	/// Its limits when the menu opened.
+	was:  Limits,
+	/// The sliders' values.
+	now:  Limits,
+}
+
+/// Copies SVG figure `source` as an image (Copy Image on a figure): drawn
+/// in the figure's `palette` at the device scale (at least 2×) over the
+/// page background.
+fn copy_figure(app: &mut Aiden, source: &str, palette: &aiden_diagram_view::figure::Palette) {
+	let page = app
+		.ui
+		.node(app.ui.body())
+		.style()
+		.computed
+		.var_color("--bg-2")
+		.map_or(aiden_ui::color::Rgba8([0, 0, 0, 255]), |c| c.to_rgba8());
+	let Some(picture) =
+		aiden_diagram_view::figure::picture(source, palette, app.ui.scale.max(2.0), page)
+	else {
+		return;
+	};
+	let [width, height] = picture.size;
+	let data = aiden_ui::ClipboardData::default();
+	aiden_ui::picture::copy(
+		&mut app.ui,
+		app.stage.root(),
+		picture,
+		1.0,
+		data,
+		move |doc, data| {
+			super::defer(doc, move |app| {
+				let Some(data) = data else {
+					aiden_kit::toast_level(
+						&mut app.ui,
+						aiden_kit::ToastLevel::Error,
+						&aiden_i18n::tr!("blocks.notebook.couldn_t_copy_the_image"),
+						&aiden_i18n::tr!("blocks.notebook.w_h_px", w = width, h = height),
+					);
+					return;
+				};
+				app.system.set_clipboard(data);
+				aiden_kit::toast(
+					&mut app.ui,
+					&aiden_i18n::tr!("core.menus.copied_image"),
+					&format!("{width} × {height}"),
+				);
+			});
+		},
+	);
+}
+
+/// The focused node when it is outside every popover, for
+/// [`Menus::opener`]; the last opener when focus is in one (a menu item
+/// opening the rename field).
+fn opener(app: &Aiden) -> Option<NodeId> {
+	match app.ui.focused() {
+		Some(f) if app.ui.closest(f, ".pop").is_none() => Some(f),
+		_ => app.menus.opener,
+	}
+}
+
+/// What the rename field names.
+enum Renaming {
+	/// The tab with this stable id.
+	Tab(u64),
+	/// Session (space) `id`.
+	Session(u64),
+	/// A new website data profile for browser block `id`
+	/// ([`super::webdata::new_profile`]).
+	Profile(u64),
+	/// A remote host in the window.
+	#[cfg(native)]
+	Host(crate::session::hosts::HostId),
+	/// A host in the hosts file, not in the window.
+	#[cfg(native)]
+	Saved(crate::daemon::remote::HostSpec),
+	/// A pull request's (`true`) or issue's title on GitHub.
+	GitHub(crate::github::Repo, u64, bool),
+}
+
+impl Menus {
+	/// The open popover's root (menu or rename field).
+	pub fn root(&self) -> Option<NodeId> {
+		self.open.map(|m| m.root).or(self.rename)
+	}
+}
+
+/// Opens `items` as a context menu with the top-left corner at viewport
+/// (`x`, `y`), kept on screen ([`place_at`]); replaces any open popover (a
+/// shortcut's, or the menu whose item opens this one).
+pub fn open_at(app: &mut Aiden, x: f32, y: f32, items: Vec<MenuItem>) -> MenuHandle {
+	open(app, x, y, None, items)
+}
+
+/// Opens `items` rising out of `from`'s top edge, as one body with it.
+///
+/// It stands
+/// where a finger held it at viewport (`x`, `y`) (the phone's composer:
+/// [`super::phone_rise::seat`]); where it can't stand there (off the phone,
+/// or taller than the room above), as [`open_at`] does.
+///
+/// The keys stay where
+/// they are ([`Menu::keep_focus`]): a composer being typed in keeps its
+/// keyboard, and stays open under the menu.
+pub fn rise(app: &mut Aiden, from: NodeId, x: f32, y: f32, items: Vec<MenuItem>) -> MenuHandle {
+	super::softkeys::held(app);
+	let menu = show(app, x, y, None, Menu::default().items(items).keep_focus());
+	super::phone_rise::seat(app, menu.root, from, x);
+	menu
+}
+
+/// Opens `items` at viewport (`x`, `y`) as [`open_at`] does, from toggle
+/// control `invoker` (the button whose click opens it).
+///
+/// A press on `invoker` leaves the menu open; its click closes it
+/// (returning `None`) instead of opening it again.
+pub fn toggle_at(
+	app: &mut Aiden,
+	invoker: NodeId,
+	x: f32,
+	y: f32,
+	items: Vec<MenuItem>,
+) -> Option<MenuHandle> {
+	if untoggle(app, invoker) {
+		return None;
+	}
+	Some(open(app, x, y, Some(invoker), items))
+}
+
+/// Closes the open menu when toggle control `invoker` opened it (its
+/// second click); whether it did. For toggles whose menu opens later
+/// ([`toggle_at`] once its items are known).
+pub fn untoggle(app: &mut Aiden, invoker: NodeId) -> bool {
+	let open =
+		app.menus.invoker == Some(invoker) && app.menus.open.is_some_and(|m| m.is_open(&app.ui));
+	if open {
+		close(app);
+	}
+	open
+}
+
+/// [`toggle_at`] under toggle control `anchor`, left-aligned with it.
+pub fn toggle_below(app: &mut Aiden, anchor: NodeId, items: Vec<MenuItem>) -> Option<MenuHandle> {
+	let r = app.ui.rect_now(anchor).raw();
+	let handle = toggle_at(app, anchor, r.x, r.bottom() + 4.0, items)?;
+	if super::shell::layout(app) != Some(crate::settings::Layout::Dock)
+		|| app.ui.closest(anchor, "#tabbar").is_none()
+	{
+		app.ui.set_layer_anchor_sizing(
+			handle.root,
+			Some(AnchorPlacement {
+				anchor: Anchor::Node(anchor),
+				prefer: Side::Below,
+				gap:    4.0,
+				margin: 6.0,
+			}),
+			AnchorSizing::Fixed(Overflow::Flip),
+		);
+	}
+	Some(handle)
+}
+
+/// Opens `menu` over toggle control `anchor` as [`toggle_at`] does,
+/// left-aligned with it and growing from it (`.pop.up`): for a control at
+/// the window's foot (the phone composer's +).
+///
+/// Under it where the window
+/// has no room above. The keys stay where they are
+/// ([`Menu::keep_focus`]): in the field the control stands by, so its
+/// keyboard, and the control on top of it, stay put under the menu.
+pub fn toggle_above(app: &mut Aiden, anchor: NodeId, menu: Menu) -> Option<MenuHandle> {
+	/// Between the control and its menu, and the menu and the window's
+	/// edges (px).
+	const GAP: f32 = 6.0;
+
+	if untoggle(app, anchor) {
+		return None;
+	}
+	let r = app.ui.rect_now(anchor).raw();
+	let menu = show(app, r.x, r.y, Some(anchor), menu.keep_focus());
+	app.ui.observe_layer_anchor(menu.root, |doc, node, at| {
+		doc.toggle_class(node, "up", at.side == Side::Above)
+	});
+	app.ui.set_layer_anchor_sizing(
+		menu.root,
+		Some(AnchorPlacement {
+			anchor: Anchor::Node(anchor),
+			prefer: Side::Above,
+			gap:    GAP,
+			margin: GAP,
+		}),
+		AnchorSizing::Fixed(Overflow::Flip),
+	);
+	Some(menu)
+}
+
+/// Opens `items` at viewport (`x`, `y`), from toggle control `invoker`
+/// when one opened it; replaces any open popover.
+fn open(
+	app: &mut Aiden,
+	x: f32,
+	y: f32,
+	invoker: Option<NodeId>,
+	items: Vec<MenuItem>,
+) -> MenuHandle {
+	show(app, x, y, invoker, Menu::default().items(items))
+}
+
+/// [`open`] for a menu already made.
+///
+/// The control that opened it reads as pressed for as long as it shows
+/// (`aria-expanded`, the kit's pressed state), so a control the pointer
+/// reveals stays while its menu hangs from it; one that keeps its own
+/// `aria-expanded` keeps it.
+fn show(app: &mut Aiden, x: f32, y: f32, invoker: Option<NodeId>, mut menu: Menu) -> MenuHandle {
+	close(app);
+	app.menus.opener = opener(app);
+	if let Some(invoker) = invoker {
+		menu = menu.invoker(invoker);
+	}
+	let marked = invoker.filter(|&n| app.ui.attr(n, "aria-expanded").is_none());
+	if let Some(n) = marked {
+		app.ui.set_attr(n, "aria-expanded", "true");
+	}
+	let handle = menu
+		// An item may have opened the next menu (a submenu) before this
+		// one closed: that one stays tracked.
+		.on_close(move |doc: &mut Document| {
+			if let Some(n) = marked.filter(|&n| doc.contains(n)) {
+				doc.remove_attr(n, "aria-expanded");
+			}
+			super::defer(doc, |app| {
+				app.menus.open = app.menus.open.filter(|m| m.is_open(&app.ui));
+				if app.menus.open.is_none() {
+					app.menus.invoker = None;
+				}
+				settle(app);
+			});
+		})
+		.open_at(&mut app.ui, x, y);
+	app.menus.open = Some(handle);
+	app.menus.invoker = invoker;
+	app.ui.set_layer_light_dismiss(handle.root, invoker);
+	super::dock::seat(app, handle.root, invoker, x, y);
+	handle
+}
+
+/// Marks `menu` as a secondary press's when no control (`invoker`) opened
+/// it: it is there at once, without the growth a button's menu makes from
+/// its control (`.pop.ctx`, overlays.css).
+fn at_pointer(app: &mut Aiden, menu: MenuHandle, invoker: Option<NodeId>) {
+	if invoker.is_none() {
+		app.ui.add_class(menu.root, "ctx");
+		app.menus.pressed = true;
+	}
+}
+
+/// Ends a widget's style preview, and applies the limit sliders' draft once
+/// its menu is closed (removed, or fading after a choice in it), when they
+/// moved ([`guard::limit`]).
+fn settle(app: &mut Aiden) {
+	if app.menus.open.is_none() {
+		if let Some(root) = app.menus.preview.take()
+			&& app.ui.contains(root)
+		{
+			app.ui.remove_class(root, "copy-target");
+		}
+		super::widgets::menu_closed(app);
+	}
+	let Some(draft) = app.menus.draft.filter(|d| !d.menu.is_open(&app.ui)) else {
+		return;
+	};
+	app.menus.draft = None;
+	if draft.now != draft.was {
+		guard::limit(app, draft.tab, draft.now);
+	}
+}
+
+/// Closes the open menu or rename field; returns whether one was open.
+pub fn close(app: &mut Aiden) -> bool {
+	let mut closed = false;
+	app.menus.invoker = None;
+	app.menus.pressed = false;
+	if let Some(menu) = app.menus.open.take() {
+		closed = menu.is_open(&app.ui);
+		menu.close(&mut app.ui);
+	}
+	if let Some(root) = app.menus.rename.take() {
+		if app.ui.contains(root) {
+			app.ui.take_state::<Renaming>(root);
+			app.ui.retire_top_layer(root);
+			aiden_kit::motion::leave(&mut app.ui, root, move |ui| {
+				if ui.contains(root) {
+					ui.remove(root);
+				}
+			});
+		}
+		closed = true;
+	}
+	settle(app);
+	closed
+}
+
+/// A key went down or text came in.
+///
+/// A menu that left the keys where they
+/// were ([`toggle_above`]) is not what they are for: it closes, as it does
+/// on a press outside it, instead of standing over the text being typed.
+/// Whether one did.
+pub fn typed(app: &mut Aiden) -> bool {
+	let Some(menu) = app.menus.open.filter(|menu| menu.is_open(&app.ui)) else {
+		return false;
+	};
+	let keys = app.ui.focused().is_none_or(|focused| {
+		app.ui
+			.inclusive_ancestors(focused)
+			.any(|node| node == menu.root)
+	});
+	!keys && close(app)
+}
+
+/// An editing command came in (Edit › Paste: what a dictation app sends
+/// with ⌘V; Cut, Copy, Select All, Undo) while a secondary press's menu
+/// ([`at_pointer`]) holds the keys, which it has no use for. It is for what
+/// had them before the press (the composer a stray right-click landed on or
+/// beside): the menu closes, which gives them back there, to take it.
+/// Typed letters stay the menu's (they pick its rows). Whether one closed.
+pub fn pressed_input(app: &mut Aiden) -> bool {
+	app.menus.pressed && app.menus.open.is_some_and(|menu| menu.is_open(&app.ui)) && close(app)
+}
+
+/// Whether a menu or the rename field is open.
+pub const fn is_open(app: &Aiden) -> bool {
+	app.menus.open.is_some() || app.menus.rename.is_some()
+}
+
+/// Whether the rename field is open (it holds keyboard focus).
+pub const fn editing(app: &Aiden) -> bool {
+	app.menus.rename.is_some()
+}
+
+/// A menu item running `command`, with its icon and shortcut.
+pub(super) fn item(command: Command) -> MenuItem {
+	MenuItem::new(command.label())
+		.lead(command.icon())
+		.sub(keycaps(command))
+		.on_click(move |doc: &mut Document| super::defer(doc, move |app| command.run(app)))
+}
+
+/// `command`'s chord for a menu row's trailing slot: the palette's keycaps
+/// at menu scale (`.mi > .sub .kbd`, the kit's base.css); nothing when no
+/// key runs it.
+pub(super) fn keycaps(command: Command) -> MenuChild {
+	chord_fragment(command.keys())
+}
+
+/// Keycaps `caps` (a chord's, `["⌘", "C"]`; [`super::keymap::caps`]) for a
+/// menu row's trailing slot, drawn as [`keycaps`] draws a command's; nothing
+/// when empty.
+pub(super) fn chord<S: AsRef<str>>(caps: &[S]) -> MenuChild {
+	chord_fragment(
+		caps
+			.iter()
+			.map(|cap| Cow::Owned(cap.as_ref().to_owned()))
+			.collect(),
+	)
+}
+
+/// Paints already-owned or static keycaps in a menu row.
+fn chord_fragment(caps: Vec<Cow<'static, str>>) -> MenuChild {
+	MenuChild::new(move |doc: &mut Document, slot: NodeId| {
+		if !caps.is_empty() {
+			doc.mount_component::<Kbds>(slot, Kbds::default().keys(&caps).plain(true));
+		}
+	})
+}
+
+/// A chord `written` as one label (a view's own `⇧⌘C`, `⇧Tab`, `esc`, or
+/// [`super::keymap::label`]'s `⌃⇧T`, `Ctrl+Shift+T`, `⌃B %`) as keycaps
+/// ([`chord`]), split as the kit splits a menu row's written shortcut
+/// ([`aiden_kit::written_caps`]).
+pub(super) fn glyphs(written: &str) -> MenuChild {
+	chord(&aiden_kit::written_caps(written))
+}
+
+/// A view's own fixed chord `spelled` as keybinds spell it (`cmd+shift+.`)
+/// as the keycaps ([`chord`]) of the keyboard in effect; the spelling itself
+/// where it does not parse ([`super::keymap::chord_label`]).
+pub(super) fn spelled(spelled: &str) -> MenuChild {
+	if let Ok(shortcut) = spelled.parse::<aiden_ui::Shortcut>() {
+		chord_fragment(super::keymap::caps(&[shortcut]))
+	} else {
+		let text = spelled.to_owned();
+		MenuChild::new(move |doc: &mut Document, slot: NodeId| {
+			doc.append_text(slot, &text);
+		})
+	}
+}
+
+/// The pane menu.
+///
+/// It offers spelling guesses for a misspelled word under the press (in a
+/// program's composer), the link under it, copy (a rendered table as TSV with
+/// its HTML, a formula's TeX), a reply quoting the selection into a program's
+/// docked composer ([`super::composer::reply_quote`]) and paste.
+///
+/// Also a link back to the omp chat it shows (`session_link`),
+/// splits, zoom, moving and parking the pane, find, clear, restart and
+/// close. It acts on pane `id`, which the press focused.
+///
+/// A browser or task-manager block gets only the splits, zoom and close (a
+/// browser block also Inspect page, a task-manager block its filter, a
+/// screen block its modes first).
+pub fn pane_menu(app: &mut Aiden, id: u64, menu: GridMenu) {
+	let (x, y) = (menu.x, menu.y);
+	// The phone previews the link a long press lands on instead.
+	if super::phone::on(app)
+		&& let Some(url) = &menu.link
+	{
+		super::path_preview::link(app, id, url.clone(), menu.hyperlink, x, y);
+		return;
+	}
+	open_pane_menu(app, id, Some(menu), None, x, y);
+}
+
+/// The text menu of pane `id`'s focused field at viewport (`x`, `y`).
+///
+/// The field is a block's `editor` or `input` a finger held still in
+/// ([`aiden_surface::Output::FieldMenu`]). It stands in place of the pane
+/// menu: the guesses for a word misspelled there ([`spelling_items`]), then Cut
+/// and Copy over a selection, Paste, and Select All, each where native editing
+/// takes it ([`super::composer::applies`]; Paste always, through the pane).
+/// Nothing once the pane's grid lost the keys. A row gives the keys back to the
+/// field ([`retype`]); Select All shows the menu again over the selection,
+/// to cut or copy it.
+///
+/// A host with an edit menu of its own (iOS, Android) shows that one
+/// instead, with the same items: its Paste is the one the system lets read
+/// the clipboard (iOS asks the user about any other read of what another
+/// app copied, and refuses it once the copy is no longer fresh).
+pub fn field_menu(app: &mut Aiden, id: u64, x: f32, y: f32) {
+	use aiden_ui::EditCommand as E;
+	if super::composer::focused_grid(app) != Some(id) {
+		return;
+	}
+	if app.ui.host_config().caps.edit_menus {
+		let applies = |command| super::composer::applies(app, command);
+		let menu = EditMenu {
+			rect:       aiden_ui::gfx::Rect::new(x, y, 0.0, 0.0),
+			copy:       applies(E::Copy),
+			cut:        applies(E::Cut),
+			paste:      true,
+			select_all: applies(E::SelectAll),
+		};
+		app.ui.show_edit_menu(menu);
+		return;
+	}
+	let row = |label: &str, icon: Icon, keys: &str, command: E| {
+		MenuItem::new(label)
+			.lead(icon)
+			.sub(spelled(keys))
+			.on_click(move |doc: &mut Document| {
+				super::defer(doc, move |app| {
+					close(app);
+					if command == E::Paste {
+						Command::Paste.run(app);
+					} else {
+						super::composer::run(app, command);
+					}
+					if command == E::SelectAll {
+						field_menu(app, id, x, y);
+					} else {
+						retype(app);
+					}
+				});
+			})
+	};
+	let applies = |command| super::composer::applies(app, command);
+	let mut items = spelling_items(app, id, x, y, true);
+	if applies(E::Cut) {
+		items.push(row(&aiden_i18n::tr!("core.menus.cut"), Icon::Scissors, "cmd+x", E::Cut));
+	}
+	if applies(E::Copy) {
+		items.push(row(
+			&aiden_i18n::tr!("core.menus.copy"),
+			Command::Copy.icon(),
+			"cmd+c",
+			E::Copy,
+		));
+	}
+	items.push(row(
+		&aiden_i18n::tr!("core.menus.paste"),
+		Command::Paste.icon(),
+		"cmd+v",
+		E::Paste,
+	));
+	if applies(E::SelectAll) {
+		items.push(row(
+			&aiden_i18n::tr!("core.menus.select_all"),
+			Icon::Selection,
+			"cmd+a",
+			E::SelectAll,
+		));
+	}
+	let menu = open(app, x, y, None, items);
+	at_pointer(app, menu, None);
+}
+
+/// Gives the keys back to the focused pane's field after what took them: a
+/// row of its text menu ([`field_menu`]), or a system picker its + opened
+/// ([`super::attach`]). Typing engaged again, the grid focused, and a touch
+/// client's keyboard brought back up.
+pub(super) fn retype(app: &mut Aiden) {
+	super::softkeys::resume(app, true);
+	super::stage::focus_grid(app);
+	app.ui.raise_keyboard();
+}
+
+/// Pane `id`'s menu from a click on its grip (`grip`, the `.tn-grip`
+/// handle), under the grip: the pane's own items, none about content. The
+/// grip toggles it.
+pub fn grip_menu(app: &mut Aiden, id: u64, grip: NodeId) {
+	if untoggle(app, grip) {
+		return;
+	}
+	let r = app.ui.rect(grip).raw();
+	open_pane_menu(app, id, None, Some(grip), r.x, r.y + r.h + 4.0);
+}
+
+/// Opens pane `id`'s menu at viewport (`x`, `y`), from toggle control
+/// `invoker` when one opened it; `press`, the press on the pane's content,
+/// adds the items about what lies under it.
+fn open_pane_menu(
+	app: &mut Aiden,
+	id: u64,
+	press: Option<GridMenu>,
+	invoker: Option<NodeId>,
+	x: f32,
+	y: f32,
+) {
+	// A picture in picture has its own menu (return to split, dock, corners).
+	if app.session.is_pip(id) {
+		super::pip::pip_menu(app, id, invoker, x, y);
+		return;
+	}
+	if app.session.focus_id() != Some(id) {
+		app.session.focus(id);
+		app.render();
+	}
+	if app.session.pane(id).and_then(|p| p.file()).is_some() {
+		super::file::menu(app, id, x, y, &aiden_code::MenuContext::Block);
+		return;
+	}
+	// A press in a text field gets the text field's menu (guesses, Cut, Copy,
+	// Paste, Select All), never the pane's: a native input or textarea the
+	// system way, a program's editor or composer through its own.
+	if let Some(p) = press.as_ref()
+		&& let Some(hit) = app.ui.hit_test(p.x, p.y)
+	{
+		let native = app.ui.inclusive_ancestors(hit).find(|&n| {
+			app.ui
+				.node(n)
+				.tag()
+				.is_some_and(aiden_ui::Tag::is_text_field)
+		});
+		if let Some(field) = native
+			&& aiden_spelling::text_field_menu(app, field, p.x, p.y)
+		{
+			return;
+		}
+		let editor = app
+			.ui
+			.inclusive_ancestors(hit)
+			.any(|n| app.ui.has_class(n, "sf-ed-scroll"));
+		// The right-click focuses the field first, as AppKit's does, so its rows
+		// act there; should the grid still not hold the keys, the pane menu
+		// shows.
+		if editor {
+			super::stage::focus_grid(app);
+			if super::composer::focused_grid(app) == Some(id) {
+				field_menu(app, id, p.x, p.y);
+				return;
+			}
+		}
+	}
+	// On the phone a press on a shell's content opens the Terminal Actions
+	// sheet instead (a link's preview aside).
+	if press.as_ref().is_some_and(|p| p.link.is_none()) && super::term_actions::routes(app, id) {
+		super::term_actions::open(app, id);
+		return;
+	}
+	let pane = app.session.pane(id);
+	let running = pane.is_some_and(|p| p.term.is_some());
+	let shell = running || pane.is_some_and(|p| p.ended.is_some());
+	// A chat (omp's, an agent's) stands over the terminal: its grid,
+	// scrollback and shell are out of sight, and so out of its menu.
+	let chat = pane.is_some_and(Pane::shows_chat);
+	let procs = pane.is_some_and(|p| p.procs().is_some());
+	let page = pane.is_some_and(|p| p.page().is_some());
+	let target = app.session.settings.link_target;
+	let mut items = press
+		.as_ref()
+		.map_or_default(|p| spelling_items(app, id, p.x, p.y, false));
+	// A SQLite block: write, revert and undo while they apply, then its
+	// Database submenu.
+	items.extend(super::sqlite::pane_items(app, id));
+	// A notebook block: its cell, run and kernel actions first.
+	items.extend(super::notebook::pane_items(app, id));
+	// A board block: the selected card's actions and the views first.
+	items.extend(super::board::pane_items(app, id));
+	// A canvas block: its exports.
+	items.extend(super::canvas::pane_items(app, id));
+	// A screen block: fit or actual size, control or view only, reconnect.
+	items.extend(super::screen::pane_items(app, id));
+	// A browser block: its page's Web Inspector.
+	if page {
+		items.push(item(Command::InspectPage));
+		items.push(MenuItem::separator());
+	}
+	let block = press.as_ref().and_then(|p| {
+		app.stage
+			.surfaces(id)
+			.and_then(|views| views.markdown_at(&app.ui, Vec2::new(p.x, p.y)))
+	});
+	let GridMenu { selected, link, hyperlink, selection_url, .. } = press.unwrap_or_default();
+	let copy_target = block.as_ref().filter(|_| !selected).map(|block| block.root);
+	// The link under the press, else the one the selection is.
+	let link = link
+		.map(|url| (url, hyperlink))
+		.or_else(|| selection_url.map(|url| (url, false)));
+	if let Some((url, hyperlink)) = link {
+		items.extend(link_items(app, id, url, hyperlink, target));
+	}
+	if selected {
+		items.push(item(Command::Copy));
+		// Copy gives the text as drawn; a selection in Markdown can copy
+		// its source instead.
+		let source = aiden_ui::input::selection_source(&app.ui);
+		if source != aiden_ui::input::selection_text(&app.ui) {
+			items.push(copy_item(&aiden_i18n::tr!("core.menus.copy_as_markdown"), source));
+		}
+	}
+	// A program's docked composer (omp's, an ACP chat's) takes the selection
+	// as a quote to reply under.
+	if selected && let Some(quoted) = super::composer::reply_quote(app, id) {
+		items.push(
+			MenuItem::new(aiden_i18n::tr!("core.menus.reply_with_selection"))
+				.lead(Icon::TextQuote)
+				.on_click(move |doc: &mut Document| {
+					let quoted = quoted.clone();
+					super::defer(doc, move |app| super::composer::reply(app, id, &quoted));
+				}),
+		);
+	}
+	if let Some(block) = block {
+		if !selected {
+			items.push(copy_item(&aiden_i18n::tr!("core.menus.copy"), block.markdown));
+		}
+		if let Some(table) = block.table {
+			items.push(
+				MenuItem::new(aiden_i18n::tr!("core.menus.copy_table"))
+					.lead(Icon::Copy)
+					.on_click(move |doc: &mut Document| {
+						let table = table.clone();
+						super::defer(doc, move |app| {
+							app.system.set_clipboard(aiden_window::ClipboardData {
+								text: Some(table.text),
+								html: Some(table.html),
+								..aiden_window::ClipboardData::default()
+							});
+						});
+					}),
+			);
+		}
+		if let Some(tex) = block.tex {
+			items.push(copy_item(&aiden_i18n::tr!("core.menus.copy_tex"), tex));
+		}
+		if let Some(diagram) = block.diagram {
+			let source = diagram.clone();
+			items.push(
+				MenuItem::new(aiden_i18n::tr!("core.menus.copy_image"))
+					.lead(Icon::Image)
+					.on_click(move |doc: &mut Document| {
+						let source = source.clone();
+						super::defer(doc, move |app| {
+							let owner = app.stage.pane_root(id).unwrap_or_else(|| app.ui.body());
+							aiden_editor::media::copy_diagram(&mut app.ui, owner, &source);
+						});
+					}),
+			);
+			items.push(copy_item(&aiden_i18n::tr!("core.menus.copy_mermaid_source"), diagram));
+		}
+		if let Some((source, palette)) = block.figure {
+			let image = source.clone();
+			items.push(
+				MenuItem::new(aiden_i18n::tr!("core.menus.copy_image"))
+					.lead(Icon::Image)
+					.on_click(move |doc: &mut Document| {
+						let image = image.clone();
+						let palette = palette.clone();
+						super::defer(doc, move |app| copy_figure(app, &image, &palette));
+					}),
+			);
+			items.push(copy_item(&aiden_i18n::tr!("core.menus.copy_svg_source"), source));
+		}
+	}
+	if shell {
+		items.push(item(Command::Paste));
+		if !chat {
+			items.push(item(Command::SelectAll));
+		}
+		// An omp chat: a link back to it (the press focused the pane).
+		#[cfg(desktop)]
+		if super::session_link::shows(app, id) {
+			items.push(item(Command::CopySessionLink));
+		}
+		// Its id for `aiden capture`/`process`/`wait` (the press focused the
+		// pane).
+		if running {
+			items.push(item(Command::CopyPaneId));
+		}
+		items.push(MenuItem::separator());
+	}
+	items.extend(layout_items(app));
+	items.push(MenuItem::separator());
+	let mut tools = Vec::new();
+	if shell {
+		if !chat {
+			tools.extend([Command::Find, Command::OpenScrollback, Command::Clear].map(item));
+		}
+		if super::record::offered(app, id) {
+			let (label, icon) = if super::record::recording(&app.session, id).is_some() {
+				(aiden_i18n::tr!("core.menus.stop_recording"), Icon::Stop)
+			} else {
+				(aiden_i18n::tr!("core.menus.record"), Command::RecordPane.icon())
+			};
+			tools.push(
+				MenuItem::new(label)
+					.lead(icon)
+					.sub(keycaps(Command::RecordPane))
+					.on_click(move |doc: &mut Document| {
+						super::defer(doc, move |app| {
+							close(app);
+							super::record::toggle(app, id);
+						});
+					}),
+			);
+		}
+		tools.extend(hibernate_items(app, id));
+		if !chat {
+			tools.push(item(Command::Restart));
+		}
+	} else if procs {
+		// Find in a task-manager block focuses its filter.
+		tools.push(
+			MenuItem::new(aiden_i18n::tr!("core.menus.filter_processes"))
+				.lead(Icon::Search)
+				.sub(keycaps(Command::Find))
+				.on_click(|doc: &mut Document| super::defer(doc, |app| Command::Find.run(app))),
+		);
+	}
+	if !tools.is_empty() {
+		items.extend(tools);
+		items.push(MenuItem::separator());
+	}
+	items.push(close_item());
+	let menu = open(app, x, y, invoker, items);
+	at_pointer(app, menu, invoker);
+	if let Some(root) = copy_target {
+		app.ui.add_class(root, "copy-target");
+		app.menus.preview = Some(root);
+	}
+}
+
+/// The focused block's place in its tab, for its menus (the pane menu, a
+/// file block's): Split right and down on one row ([`split_row`]), Picture
+/// in picture and Zoom in a split, then Move (to another tab, session or
+/// window) and Park. Rows name no noun: the menu is the block's own.
+pub(super) fn layout_items(app: &Aiden) -> Vec<MenuItem> {
+	let tab = app.session.tab();
+	let multi = tab.is_some_and(|t| t.root.leaves().len() > 1);
+	let mut items = vec![split_row()];
+	if multi {
+		items.push(item(Command::Pip));
+		let zoom = if tab.is_some_and(|t| t.zoomed) {
+			short(Command::Zoom, aiden_i18n::tr!("core.menus.restore")).lead(Icon::Shrink)
+		} else {
+			short(Command::Zoom, aiden_i18n::tr!("core.menus.zoom"))
+		};
+		items.push(zoom);
+	}
+	let moves: Vec<MenuItem> = [
+		(Command::MovePaneToTab, aiden_i18n::tr!("core.menus.to_tab")),
+		(Command::MovePaneToSession, aiden_i18n::tr!("core.menus.to_session")),
+		(Command::MovePaneToWindow, aiden_i18n::tr!("core.menus.to_window")),
+	]
+	.into_iter()
+	.filter(|(command, _)| command.available(app))
+	.map(|(command, label)| short(command, label))
+	.collect();
+	if !moves.is_empty() {
+		items.push(move_submenu(moves));
+	}
+	if Command::ParkPane.available(app) {
+		let park = short(Command::ParkPane, aiden_i18n::tr!("core.menus.park"));
+		// Notebooks and SQL editors keep its chord: no hint there.
+		items.push(if keys::runs(app, Command::ParkPane) {
+			park
+		} else {
+			park.sub(String::new())
+		});
+	}
+	items
+}
+
+/// A block menu's Close: closes the focused block.
+pub(super) fn close_item() -> MenuItem {
+	short(Command::ClosePane, aiden_i18n::tr!("core.menus.close"))
+}
+
+/// [`item`] under the menu's own `label`, for a menu whose target names
+/// itself: a block's Zoom, not the palette's Zoom block.
+pub(super) fn short(command: Command, label: Cow<'static, str>) -> MenuItem {
+	let mut row = item(command);
+	row.label = label.into_owned();
+	row
+}
+
+/// A menu's Move submenu of `moves`, the places its target can go.
+pub(super) fn move_submenu(moves: Vec<MenuItem>) -> MenuItem {
+	MenuItem::submenu(aiden_i18n::tr!("core.menus.move"), moves).lead(Icon::ArrowRight)
+}
+
+/// A block's Split row: Split right and Split down on one line.
+fn split_row() -> MenuItem {
+	icon_row(aiden_i18n::tr!("core.menus.split"), Icon::Columns, vec![
+		RowButton::command(Command::SplitRight),
+		RowButton::command(Command::SplitDown),
+	])
+}
+
+/// How long a press on an icon action with a [`IconAction::hold`] lasts
+/// before releasing it runs the held action instead (ms).
+const HOLD_MS: f64 = 600.0;
+
+/// One button of a menu's icon-only action group ([`icon_actions_row`],
+/// [`icon_row`]).
+pub(super) struct IconAction {
+	/// Its glyph.
+	icon:   Icon,
+	/// Its tooltip and accessible name.
+	title:  String,
+	/// The current choice (a neutral plate, `.on`).
+	on:     bool,
+	/// Destructive styling and highlight.
+	danger: bool,
+	/// What a click does (the menu closes).
+	run:    Rc<dyn Fn(&mut Aiden)>,
+	/// A held press's glyph and action: past [`HOLD_MS`] the button shows
+	/// that glyph, and releasing runs it instead of `run`.
+	hold:   Option<(Icon, Rc<dyn Fn(&mut Aiden)>)>,
+}
+
+impl IconAction {
+	/// An action.
+	pub fn new(icon: Icon, title: impl Into<String>, run: impl Fn(&mut Aiden) + 'static) -> Self {
+		Self { icon, title: title.into(), on: false, danger: false, run: Rc::new(run), hold: None }
+	}
+
+	/// Makes this action destructive.
+	pub const fn danger(mut self) -> Self {
+		self.danger = true;
+		self
+	}
+
+	/// Runs `run` instead when the press is held past [`HOLD_MS`], the
+	/// button showing `icon` from then on.
+	pub fn hold(mut self, icon: Icon, run: impl Fn(&mut Aiden) + 'static) -> Self {
+		self.hold = Some((icon, Rc::new(run)));
+		self
+	}
+}
+
+/// One button of an [`icon_row`].
+pub(super) struct RowButton {
+	/// Its glyph.
+	pub icon:  Icon,
+	/// Its tooltip and accessible name: what it does, with its chord.
+	pub title: String,
+	/// Whether it is the current choice (a neutral plate, `.on`).
+	pub on:    bool,
+	/// What a click does (the menu closes).
+	pub run:   Rc<dyn Fn(&mut Aiden)>,
+}
+
+impl RowButton {
+	/// A button running `command`, with its icon and [`Command::title`].
+	pub fn command(command: Command) -> Self {
+		Self {
+			icon:  command.icon(),
+			title: command.title(),
+			on:    false,
+			run:   Rc::new(move |app| command.run(app)),
+		}
+	}
+}
+
+/// A menu row of sibling choices as icon buttons on one line, after its
+/// `lead` icon and `label` (Split: right, down; a picture in picture's Dock
+/// and Corner): one row where a row each would repeat the label. Tooltips
+/// name the buttons; the current choice wears the neutral plate.
+pub(super) fn icon_row(label: impl Into<String>, lead: Icon, buttons: Vec<RowButton>) -> MenuItem {
+	let buttons = buttons
+		.into_iter()
+		.map(|RowButton { icon, title, on, run }| IconAction {
+			on,
+			run,
+			..IconAction::new(icon, title, |_| {})
+		})
+		.collect();
+	MenuItem::row(label, icon_buttons(buttons)).lead(lead)
+}
+
+/// An unlabeled menu row of icon-only actions, side by side. `label` names
+/// the group for assistive tech; each button's title names it.
+pub(super) fn icon_actions_row(label: impl Into<String>, actions: Vec<IconAction>) -> MenuItem {
+	MenuItem::bare_row(label, icon_buttons(actions))
+}
+
+/// The buttons of a menu's icon-only action group. A button with a hold
+/// action turns `.held` (its second glyph showing) once pressed for
+/// [`HOLD_MS`]; leaving it or lifting early keeps the plain action.
+fn icon_buttons(buttons: Vec<IconAction>) -> MenuChild {
+	MenuChild::new(move |ui, slot| {
+		let row = ui.create(aiden_ui::Tag::Span);
+		ui.add_class(row, "tn-mi-btns");
+		ui.append(slot, row);
+		for IconAction { icon, title, on, danger, run, hold } in buttons {
+			let btn = ui.create(aiden_ui::Tag::Button);
+			ui.add_class(btn, "tn-mi-btn");
+			ui.toggle_class(btn, "on", on);
+			ui.toggle_class(btn, "danger", danger);
+			ui.set_attr(btn, "role", "menuitem");
+			ui.set_attr(btn, "title", title.clone());
+			ui.set_attr(btn, "aria-label", title);
+			ui.append(row, btn);
+			let glyph = aiden_icons::IconHandle::mount(icon, ui, btn);
+			let held = hold.map(|(held_icon, held_run)| {
+				// Held past HOLD_MS: the glyph turns into the held action's.
+				let timer = Rc::new(std::cell::Cell::new(None::<aiden_ui::TimerId>));
+				let t = Rc::clone(&timer);
+				ui.on_event(btn, EventKind::PointerDown, move |doc: &mut Document, _: &mut Event| {
+					let id = doc.after_for(btn, HOLD_MS, move |doc| {
+						doc.add_class(btn, "held");
+						glyph.show(doc, held_icon);
+					});
+					t.set(Some(id));
+				});
+				let t = Rc::clone(&timer);
+				ui.on_event(btn, EventKind::PointerLeave, move |doc: &mut Document, _: &mut Event| {
+					if let Some(id) = t.take() {
+						doc.cancel_timer_for(btn, id);
+					}
+					if doc.has_class(btn, "held") {
+						doc.remove_class(btn, "held");
+						glyph.show(doc, icon);
+					}
+				});
+				(timer, held_run)
+			});
+			ui.on_event(btn, EventKind::Click, move |doc: &mut Document, _: &mut Event| {
+				let run = match &held {
+					Some((timer, held_run)) => {
+						if let Some(id) = timer.take() {
+							doc.cancel_timer_for(btn, id);
+						}
+						if doc.has_class(btn, "held") {
+							Rc::clone(held_run)
+						} else {
+							Rc::clone(&run)
+						}
+					},
+					None => Rc::clone(&run),
+				};
+				super::defer(doc, move |app| run(app));
+			});
+		}
+	})
+}
+
+/// The pane menu's sleep rows for program pane `id`: Wake pane on a
+/// hibernated one, Hibernate pane and Keep pane awake (checked while it
+/// is kept) on a live resumable program.
+fn hibernate_items(app: &Aiden, id: u64) -> Vec<MenuItem> {
+	let Some(pane) = app
+		.session
+		.pane(id)
+		.filter(|p| app.session.sleep_commands(p))
+	else {
+		return Vec::new();
+	};
+	let (command, wake) = if pane.hibernated {
+		(Command::WakePane, true)
+	} else {
+		(Command::HibernatePane, false)
+	};
+	let keep_awake = pane.keep_awake;
+	let mut items = vec![
+		MenuItem::new(command.label())
+			.lead(command.icon())
+			.sub(keycaps(command))
+			.on_click(move |doc: &mut Document| {
+				super::defer(doc, move |app| {
+					close(app);
+					if wake {
+						app.session.wake_pane(id);
+					} else {
+						app.session.hibernate_pane(id);
+					}
+				});
+			}),
+	];
+	if pane.can_sleep {
+		items.push(
+			MenuItem::new(Command::ToggleKeepAwake.label())
+				.lead(Command::ToggleKeepAwake.icon())
+				.sub(keycaps(Command::ToggleKeepAwake))
+				.checked(keep_awake)
+				.on_click(move |doc: &mut Document| {
+					super::defer(doc, move |app| {
+						close(app);
+						app.session.set_keep_awake(id, !keep_awake);
+					});
+				}),
+		);
+	}
+	items
+}
+
+/// The pane menu's guesses for the word misspelled under (`x`, `y`) in
+/// pane `id`'s composer, then a separator; none off a misspelled word or
+/// without guesses. A guess replaces the word through the program; in the
+/// field's menu (`field`, [`field_menu`]) the field then takes the keys
+/// back ([`retype`]).
+fn spelling_items(app: &Aiden, id: u64, x: f32, y: f32, field: bool) -> Vec<MenuItem> {
+	let typo = app
+		.session
+		.pane(id)
+		.and_then(|p| p.term.as_ref())
+		.and_then(|term| app.stage.surfaces(id)?.live(term))
+		.and_then(|view| view.misspelling_at(&app.ui, Vec2::new(x, y)));
+	let Some(typo) = typo.filter(|t| !t.guesses.is_empty()) else {
+		return Vec::new();
+	};
+	let mut items: Vec<MenuItem> = typo
+		.guesses
+		.iter()
+		.take(MAX_GUESSES)
+		.map(|guess| {
+			let (typo, guess) = (typo.clone(), guess.clone());
+			MenuItem::new(guess.clone()).on_click(move |doc: &mut Document| {
+				let (typo, guess) = (typo.clone(), guess.clone());
+				super::defer(doc, move |app| {
+					if field {
+						close(app);
+					}
+					correct(app, id, &typo, &guess);
+					if field {
+						retype(app);
+					}
+				});
+			})
+		})
+		.collect();
+	items.push(MenuItem::separator());
+	items
+}
+
+/// Replaces `typo` in pane `id`'s composer with `guess`: the program gets
+/// the `edit` event at once, in order with keys typed around it.
+fn correct(app: &mut Aiden, id: u64, typo: &Misspelling, guess: &str) {
+	let Aiden { session, stage, .. } = app;
+	let Some(term) = session.pane_mut(id).and_then(|p| p.term.as_mut()) else {
+		return;
+	};
+	let event = stage
+		.surfaces(id)
+		.and_then(|views| views.live(term))
+		.and_then(|view| view.replace(typo, guess));
+	if let Some(event) = event {
+		term.respond(|s| s.surface_event(&event));
+		app.render();
+	}
+}
+
+/// The pane menu's items for `url`, the link under the press in pane `id`,
+/// then a separator: a web link opens in a Aiden browser block or the
+/// default browser (`target` first), a `file://` link in a file block (as
+/// a click does; so is a link that is a path), anything else in its default
+/// app; the link (a file's path) copies. A file on this machine also opens
+/// in its default app and shows in Finder / Explorer. A `hyperlink` (OSC 8)
+/// opens through [`ask::hyperlink`].
+pub(super) fn link_items(
+	app: &Aiden,
+	id: u64,
+	url: String,
+	hyperlink: bool,
+	target: LinkTarget,
+) -> Vec<MenuItem> {
+	let mut items = Vec::new();
+	let host = host_of(id);
+	// The path as written (copied) and as a click resolves it (opened).
+	let path = match file::file_url(&url, host, file::pane_dir(app, id)) {
+		Some((path, ..)) => Some((path.display().to_string(), path)),
+		None => crate::pathlink::linked(&url)
+			.zip(file::link_path(app, id, &url))
+			.map(|((written, ..), (path, ..))| (written, path)),
+	};
+	let copy = if let Some((written, path)) = path {
+		items.push(open_item(
+			aiden_i18n::tr!("core.menus.open_file"),
+			Icon::File,
+			&url,
+			hyperlink,
+			move |app, url| {
+				super::open_url(app, id, &url, Modifiers::default());
+			},
+		));
+		if crate::session::hosts::on_this_machine(host) {
+			let shown = path.clone();
+			items.push(open_item(
+				aiden_i18n::tr!("core.menus.open_in_default_app"),
+				Icon::Open,
+				&url,
+				hyperlink,
+				move |app, _| {
+					app.system.open_path(path.clone());
+				},
+			));
+			items.push(
+				MenuItem::new(aiden_platform::reveal_label())
+					.lead(Icon::FolderGo)
+					.on_click(move |doc: &mut Document| {
+						let shown = shown.clone();
+						super::defer(doc, move |app| app.system.reveal_path(shown));
+					}),
+			);
+		}
+		copy_item(&aiden_i18n::tr!("core.menus.copy_path"), written)
+	} else if browser::is_web(&url) {
+		let outside = open_item(
+			aiden_i18n::tr!("core.menus.open_link_in_browser"),
+			Icon::Open,
+			&url,
+			hyperlink,
+			move |app, url| {
+				if !super::routed_link(app, id, &url, Modifiers::default()) {
+					app.system.open_url(url);
+				}
+			},
+		);
+		let inside = open_item(
+			aiden_i18n::tr!("core.menus.open_link_in_aiden"),
+			Icon::Globe,
+			&url,
+			hyperlink,
+			|app, url| {
+				browser::open(app, &url);
+			},
+		);
+		match target {
+			LinkTarget::Aiden => items.extend([inside, outside]),
+			LinkTarget::Browser => items.extend([outside, inside]),
+		}
+		copy_item(&aiden_i18n::tr!("core.menus.copy_link"), url)
+	} else {
+		items.push(open_item(
+			aiden_i18n::tr!("core.menus.open_link"),
+			Icon::Open,
+			&url,
+			hyperlink,
+			move |app, url| {
+				super::open_url(app, id, &url, Modifiers::default());
+			},
+		));
+		copy_item(&aiden_i18n::tr!("core.menus.copy_link"), url)
+	};
+	items.push(copy);
+	items.push(MenuItem::separator());
+	items
+}
+
+/// A menu item labeled `label` opening `url` with `open`; a `hyperlink`
+/// (OSC 8) goes through [`ask::hyperlink`].
+fn open_item(
+	label: impl Into<String>,
+	icon: Icon,
+	url: &str,
+	hyperlink: bool,
+	open: impl Fn(&mut Aiden, String) + Clone + 'static,
+) -> MenuItem {
+	let url = url.to_owned();
+	MenuItem::new(label)
+		.lead(icon)
+		.on_click(move |doc: &mut Document| {
+			let (open, target, url) = (open.clone(), url.clone(), url.clone());
+			super::defer(doc, move |app| {
+				if hyperlink {
+					ask::hyperlink(app, &url, move |app| open(app, target));
+				} else {
+					open(app, target);
+				}
+			});
+		})
+}
+
+/// A menu item labeled `label` putting `text` on the clipboard.
+fn copy_item(label: &str, text: String) -> MenuItem {
+	MenuItem::new(label)
+		.lead(Icon::Copy)
+		.on_click(move |doc: &mut Document| doc.copy(text.clone()))
+}
+
+/// The menu of tab `tab` (the active tab when `None`). A secondary press
+/// on another tab opens its menu without switching to it: choosing a row
+/// that runs a command on the active tab selects the tab first.
+///
+/// Rename (which offers the tidy title), Copy link to chat for a tab running
+/// an omp chat, color label, resource limits and Send to cloud, then new,
+/// Move ([`tab_moves`]), session lock and close. Toggle control `invoker`
+/// (the phone's title) opens and closes it.
+pub fn tab_menu(app: &mut Aiden, invoker: Option<NodeId>, tab: Option<u64>, x: f32, y: f32) {
+	if invoker.is_some_and(|i| untoggle(app, i)) {
+		return;
+	}
+	let s = &app.session;
+	let target = match tab {
+		Some(id) => s.tab_by_id(id),
+		None => s.tab(),
+	};
+	let Some((id, space, color, limits, leaves)) =
+		target.map(|t| (t.id, t.space, t.color, t.limits, t.root.leaves().len()))
+	else {
+		open(app, x, y, invoker, vec![item(Command::NewTab)]);
+		return;
+	};
+	let inactive = s.tab().is_none_or(|t| t.id != id);
+	// The phone shows one block of a split tab at a time, headerless: its
+	// Close block lives here, beside Close tab, which would end them all.
+	let split = super::phone::on(app) && leaves > 1;
+	let swatches = swatches(id, color);
+	let mut items = vec![item(Command::Rename)];
+	// A tab running an omp chat: a link back to it, as its block's menu
+	// offers (in another tab's menu the row opens the tab first).
+	#[cfg(desktop)]
+	if super::session_link::tab_shows(app, id) {
+		items.push(item(Command::CopySessionLink));
+	}
+	items.extend([
+		MenuItem::row(aiden_i18n::tr!("core.menus.color"), swatches).lead(Icon::Palette),
+		MenuItem::separator(),
+	]);
+	items.extend(limit_rows(app, id));
+	#[cfg(cloud)]
+	let send = send_row(app, limits);
+	#[cfg(not(cloud))]
+	let _ = limits;
+	#[cfg(cloud)]
+	{
+		// Unlabeled, the tiles stand apart from the limits above them.
+		items.extend([MenuItem::separator(), send]);
+		if super::cloud::back_machine(app).is_some() {
+			let row = item(Command::BringBackFromCloud);
+			items.push(match super::cloud::back_unavailable(app) {
+				Some(why) => row.disabled(true).title(why),
+				None => row,
+			});
+		}
+	}
+	items.extend([MenuItem::separator(), item(Command::NewTab)]);
+	items.extend(tab_moves(app, id, inactive));
+	let lock_at = items.len();
+	items.push(MenuItem::separator());
+	if split {
+		items.push(item(Command::ClosePane));
+	}
+	// Close tab closes the tabs picked together ([`super::tabbar::picked`]).
+	let mut close = item(Command::CloseTab);
+	let picked = super::tabbar::picked(app).len();
+	if picked > 0 {
+		close.label = aiden_i18n::tr!("core.menus.close_tabs", count = picked);
+	}
+	items.push(close);
+	if inactive {
+		items = items.into_iter().map(|row| opening(row, id)).collect();
+	}
+	// The horizontal strip has no session heading to right-click. Target
+	// this tab's session without switching tabs to change its lock.
+	items.insert(lock_at, session_lock(app, space));
+	let menu = open(app, x, y, invoker, items);
+	at_pointer(app, menu, invoker);
+	draft(app, menu, id);
+}
+
+/// Tab `id`'s Move submenu: a step left and right (up and down in a
+/// column, [`super::vtabs::column`]) among its session's tabs, then every
+/// other session on its host, then another window; nothing with nowhere to
+/// go. The steps and the window act on the open tab: in another tab's menu
+/// (`inactive`) they open it first ([`opening`]).
+fn tab_moves(app: &Aiden, id: u64, inactive: bool) -> Option<MenuItem> {
+	let space = app.session.tab_by_id(id)?.space;
+	let on_tab = |row: MenuItem| if inactive { opening(row, id) } else { row };
+	let mut moves = Vec::new();
+	if app.session.space_tabs(space).len() > 1 {
+		let (back, ahead) = if super::vtabs::column(app) {
+			(aiden_i18n::tr!("core.menus.up"), aiden_i18n::tr!("core.menus.down"))
+		} else {
+			(aiden_i18n::tr!("core.menus.left"), aiden_i18n::tr!("core.menus.right"))
+		};
+		moves.extend([
+			on_tab(short(Command::MoveTabLeft, back)),
+			on_tab(short(Command::MoveTabRight, ahead)),
+		]);
+	}
+	let sessions = session_destinations(app, id);
+	if !sessions.is_empty() {
+		if !moves.is_empty() {
+			moves.push(MenuItem::separator());
+		}
+		moves.push(MenuItem::section(aiden_i18n::tr!("core.menus.sessions")));
+		moves.extend(sessions);
+	}
+	if Command::MoveTabToWindow.available(app) {
+		if !moves.is_empty() {
+			moves.push(MenuItem::separator());
+		}
+		moves
+			.push(on_tab(short(Command::MoveTabToWindow, aiden_i18n::tr!("core.menus.to_window"))));
+	}
+	(!moves.is_empty()).then(|| move_submenu(moves))
+}
+
+/// `row` choosing on tab `id`: its command acts on the open tab, so a click
+/// opens tab `id` first.
+fn opening(mut row: MenuItem, id: u64) -> MenuItem {
+	if let Some(run) = row.on_click.take() {
+		row.on_click = Some(Rc::new(move |doc: &mut Document| {
+			super::defer(doc, move |app| {
+				if let Some(index) = app.session.tab_index(id) {
+					tabbar::select(app, index);
+				}
+			});
+			run(doc);
+		}));
+	}
+	row
+}
+
+fn session_lock(app: &Aiden, space: u64) -> MenuItem {
+	let label = if app.session.is_locked(space) {
+		aiden_i18n::tr!("core.menus.unlock_session")
+	} else {
+		aiden_i18n::tr!("core.menus.lock_session")
+	};
+	MenuItem::new(label)
+		.lead(Icon::Lock)
+		.on_click(move |doc: &mut Document| {
+			super::defer(doc, move |app| {
+				let locked = app.session.is_locked(space);
+				app.session.set_locked(space, !locked);
+				app.render();
+			});
+		})
+}
+
+/// The menu of session `space`'s head `head` in the vertical tab list:
+/// rename, a new tab in it, lock and close, about that session without
+/// switching to it (but for New tab, which shows the tab it makes).
+pub fn session_menu(app: &mut Aiden, space: u64, head: NodeId, x: f32, y: f32) {
+	if app.session.space_of(space).is_none() {
+		return;
+	}
+	let row = |command: Command| {
+		MenuItem::new(command.label_in(app))
+			.lead(command.icon())
+			.sub(keycaps(command))
+	};
+	let items = vec![
+		row(Command::RenameSession).on_click(move |doc: &mut Document| {
+			super::defer(doc, move |app| rename_session(app, space, head));
+		}),
+		row(Command::NewTab).on_click(move |doc: &mut Document| {
+			super::defer(doc, move |app| {
+				if space != app.session.space {
+					app.session.switch_space(space);
+				}
+				app.session.new_tab();
+				app.render();
+			});
+		}),
+		MenuItem::separator(),
+		session_lock(app, space),
+		row(Command::CloseSession).on_click(move |doc: &mut Document| {
+			super::defer(doc, move |app| {
+				guard::close(app, guard::Target::Space(space));
+			});
+		}),
+	];
+	open_at(app, x, y, items);
+}
+
+/// The Move to Session rows for tab `id`: every other session on its host.
+fn session_destinations(app: &Aiden, id: u64) -> Vec<MenuItem> {
+	let Some(from) = app.session.tab_by_id(id).map(|t| t.space) else {
+		return Vec::new();
+	};
+	app.session
+		.spaces
+		.iter()
+		.filter(|s| s.id != from && host_of(s.id) == host_of(from))
+		.map(|space| {
+			let to = space.id;
+			MenuItem::new(space.name.clone()).on_click(move |doc: &mut Document| {
+				super::defer(doc, move |app| {
+					app.session.move_tab_to_space(id, to);
+					app.render();
+				});
+			})
+		})
+		.collect()
+}
+
+/// The tab menus' resource limit rows for tab `id`: a vCPU slider (Off,
+/// then 1 up to the host's logical CPUs) and a RAM slider (Off, then
+/// [`RAM_GIB`] up to its memory), both disabled with the reason as their
+/// tooltip where the tab's host cannot limit it. The sliders move the menu's
+/// draft ([`draft`]). On this Mac, while Aiden's limits helper waits to be
+/// allowed, a row under them opens Login Items for it
+/// ([`crate::limits::allow_helper`]).
+fn limit_rows(app: &Aiden, id: u64) -> Vec<MenuItem> {
+	let s = &app.session;
+	let Some(tab) = s.tab_by_id(id) else {
+		return Vec::new();
+	};
+	let (limits, local) = (tab.limits, host_of(tab.space) == LOCAL);
+	let room = s.limits_room(id);
+	let (cpus, ram) = match room {
+		Ok(room) => (cpu_steps(room), ram_steps(room)),
+		// Only what it is now, which cannot change.
+		Err(_) => (vec![limits.cpus], vec![limits.memory_mib]),
+	};
+	let why = room.err();
+	let cpu = limit_slider("vCPU", cpus, limits.cpus, why.as_deref(), cpu_text, |l, v| l.cpus = v);
+	let ram = limit_slider("RAM", ram, limits.memory_mib, why.as_deref(), ram_text, |l, v| {
+		l.memory_mib = v;
+	});
+	let mut rows = vec![
+		limit_row("vCPU", Icon::Cpu, cpu, why.as_deref()),
+		limit_row("RAM", Icon::Ram, ram, why.as_deref()),
+	];
+	if local && why.is_none() && crate::limits::helper_held_back() {
+		rows.push(
+			MenuItem::new(aiden_i18n::tr!("core.menus.allow_the_limits_helper_in_login_items"))
+				.detail(aiden_i18n::tr!(
+					"core.menus.the_kernel_then_holds_limits_without_it_aiden_pauses"
+				))
+				.on_click(|_| crate::limits::allow_helper()),
+		);
+	}
+	rows
+}
+
+/// The tab menu's Send to cloud (the active tab): an unlabeled row of three
+/// tiles (`.tn-szs`), Small, Default and Large, each a rack of server units
+/// (one, two, four) over its vCPUs and memory; the size's name and the
+/// action are in its tooltip. A click (⏎ / Space on the focused one, ←/→
+/// between them) sends the tab at that size; the size Send would pick for
+/// tab `limits` ([`super::cloud::recommended`]) is ringed (`.rec`). Without
+/// a send possible, the row and its tiles are disabled with why as their
+/// tooltip.
+#[cfg(cloud)]
+fn send_row(app: &Aiden, limits: Limits) -> MenuItem {
+	let why = super::cloud::unavailable(app);
+	let initial = super::cloud::recommended(app, limits);
+	let hint = why.clone();
+	let tiles = MenuChild::new(move |ui, slot| {
+		let host = ui!(retain ui, slot => <span class="tn-szs"/>);
+		tab_menu_skin(ui, host);
+		ui.watch_context::<Recommended>(host, move |ui, host| {
+			let rec = ui.context::<Recommended>(host).map_or(initial, |r| r.0);
+			ui!(patch ui, host =>
+				<span class="tn-szs">
+					for size in MachineSize::ALL, key = size.wire() {
+						<button class="tn-sz" class:rec={size == rec} data-size={size.wire()} role="menuitem"
+							disabled={hint.is_some()} aria-label={size_label(size, size == rec)}
+							title={hint.clone().unwrap_or_else(|| aiden_i18n::tr!("core.menus.send_to_cloud_on_a_value1_machine", value1 = aiden_i18n::Arg::display(&(size_name(size)))))}
+							on:click={move |doc: &mut Document, _| super::defer(doc, move |app| send_at(app, size))}
+							on:keydown={move |doc: &mut Document, ev: &mut Event| {
+								if matches!(ev.key, Some(Key::Enter | Key::Space)) {
+									ev.prevent();
+									ev.stop();
+									super::defer(doc, move |app| send_at(app, size));
+								}
+							}}>
+							<span class="tn-sz-g" aria-hidden="true"><span/><span/><span/><span/></span>
+							<span class="tn-sz-c">{aiden_i18n::tr!("core.menus.value1_vcpu", value1 = aiden_i18n::Arg::display(&(size.vcpus())))}</span>
+							<span class="tn-sz-m">{tabbar::memory_text(size.memory_mib())}</span>
+						</button>
+					}
+				</span>
+			);
+		});
+		aiden_kit::focus::roving_manual(ui, host, aiden_kit::focus::Axis::Row);
+	});
+	let row = MenuItem::bare_row(aiden_i18n::tr!("core.menus.send_to_cloud"), tiles);
+	match why {
+		Some(why) => row.disabled(true).title(why),
+		None => row,
+	}
+}
+
+#[cfg(cloud)]
+#[derive(PartialEq)]
+struct Recommended(MachineSize);
+
+/// Size `size`'s name, as the tab menu's tile tooltips say it.
+#[cfg(cloud)]
+fn size_name(size: MachineSize) -> std::borrow::Cow<'static, str> {
+	match size {
+		MachineSize::Small => {
+			aiden_i18n::tr!("core.menus.small")
+		},
+		MachineSize::Default => {
+			aiden_i18n::tr!("core.menus.default")
+		},
+		MachineSize::Large => {
+			aiden_i18n::tr!("core.menus.large")
+		},
+	}
+}
+
+/// Names the tile and its recommendation for assistive tech.
+#[cfg(cloud)]
+fn size_label(size: MachineSize, rec: bool) -> String {
+	let cue = if rec {
+		aiden_i18n::tr!("core.menus.recommended")
+	} else {
+		"".into()
+	};
+	aiden_i18n::tr!(
+		"core.menus.send_to_cloud_on_a_value1_machine_value2_cue",
+		value1 = aiden_i18n::Arg::display(&(size_name(size))),
+		value2 = aiden_i18n::Arg::from(size.localized_label()),
+		cue = cue.as_ref()
+	)
+}
+
+/// Moves the tab menu's recommended size tile to the size the sliders'
+/// draft calls for.
+#[cfg(cloud)]
+fn recommend(app: &mut Aiden) {
+	let Some(Draft { menu, now, .. }) = app.menus.draft else {
+		return;
+	};
+	let rec = super::cloud::recommended(app, now);
+	app.ui.provide(menu.root, Recommended(rec));
+}
+
+/// A size tile chosen: the menu closes (its limits draft applying) and the
+/// active tab goes to the cloud on a `size` machine.
+#[cfg(cloud)]
+fn send_at(app: &mut Aiden, size: MachineSize) {
+	close(app);
+	super::cloud::start_sized(app, Some(size));
+}
+
+/// A limit slider's row, disabled with `why` as its tooltip.
+fn limit_row(label: &str, icon: Icon, slider: MenuChild, why: Option<&str>) -> MenuItem {
+	let row = MenuItem::row(label, slider).lead(icon);
+	match why {
+		Some(why) => row.disabled(true).title(why),
+		None => row,
+	}
+}
+
+/// A slider named `label` over `steps` (`None`: Off), on the last one not
+/// over `now`, labeling each with `text`; it writes the step into the
+/// draft with `set`. `why`: why it is disabled.
+fn limit_slider<T: Copy + Ord + 'static>(
+	label: &str,
+	steps: Vec<Option<T>>,
+	now: Option<T>,
+	why: Option<&str>,
+	text: fn(T) -> String,
+	set: fn(&mut Limits, Option<T>),
+) -> MenuChild {
+	let value = steps.iter().rposition(|&s| s <= now).unwrap_or(0);
+	let texts = steps
+		.iter()
+		.map(|s| s.map_or_else(|| String::from(aiden_i18n::tr!("core.menus.off")), text))
+		.collect();
+	let slider = Slider::new(label, texts)
+		.value(value)
+		.disabled(why.is_some());
+	MenuChild::new(move |doc: &mut Document, slot: NodeId| {
+		let root = doc.mount_component::<Slider>(slot, slider);
+		#[cfg(desktop)]
+		doc.attach_component_sheets(root, "slider", &[super::cloud::CLOUD]);
+		doc.on_action::<SliderAction>(root, move |doc, act| {
+			if let SliderAction::Input(i) = *act
+				&& let Some(&v) = steps.get(i)
+			{
+				super::defer(doc, move |app| {
+					let Some(d) = app.menus.draft.as_mut() else {
+						return;
+					};
+					if !app.ui.inclusive_ancestors(root).any(|n| n == d.menu.root) {
+						return;
+					}
+					set(&mut d.now, v);
+					#[cfg(cloud)]
+					recommend(app);
+				});
+			}
+			true
+		});
+	})
+}
+
+/// The vCPU slider's steps: Off, then 1 up to the host's logical CPUs.
+pub(super) fn cpu_steps(room: Room) -> Vec<Option<NonZeroU16>> {
+	std::iter::once(None)
+		.chain((1..=room.cpus).filter_map(NonZeroU16::new).map(Some))
+		.collect()
+}
+
+/// The RAM slider's steps: Off, then each of [`RAM_GIB`] the host's
+/// memory holds, in MiB.
+pub(super) fn ram_steps(room: Room) -> Vec<Option<NonZeroU32>> {
+	std::iter::once(None)
+		.chain(
+			RAM_GIB
+				.iter()
+				.map(|gib| gib * 1024)
+				.take_while(|&mib| mib <= room.memory_mib)
+				.filter_map(NonZeroU32::new)
+				.map(Some),
+		)
+		.collect()
+}
+
+/// A vCPU step's text: the count.
+fn cpu_text(cpus: NonZeroU16) -> String {
+	cpus.to_string()
+}
+
+/// A RAM step's text: `8 GB`.
+fn ram_text(mib: NonZeroU32) -> String {
+	tabbar::memory_text(mib.get())
+}
+
+/// Starts the limit sliders' draft for tab `id` in open menu `menu`.
+fn draft(app: &mut Aiden, menu: MenuHandle, id: u64) {
+	let Some(was) = app.session.tab_by_id(id).map(|t| t.limits) else {
+		return;
+	};
+	app.menus.draft = Some(Draft { menu, tab: id, was, now: was });
+}
+
+/// Opens an overview card's menu without activating its tab or session.
+pub fn overview_tab(app: &mut Aiden, id: u64, anchor: NodeId, x: f32, y: f32) {
+	if app.session.tab_by_id(id).is_none() {
+		return;
+	}
+	let sessions = session_destinations(app, id);
+	let mut items = vec![
+		MenuItem::new(aiden_i18n::tr!("core.menus.rename_tab"))
+			.lead(Icon::Pen)
+			.on_click(move |doc: &mut Document| {
+				super::defer(doc, move |app| rename_tab(app, id, anchor));
+			}),
+	];
+	if !sessions.is_empty() {
+		let mut moves = vec![MenuItem::section(aiden_i18n::tr!("core.menus.sessions"))];
+		moves.extend(sessions);
+		items.push(move_submenu(moves));
+	}
+	items.push(MenuItem::separator());
+	items.extend(limit_rows(app, id));
+	items.extend([
+		MenuItem::separator(),
+		MenuItem::new(aiden_i18n::tr!("core.menus.close_tab"))
+			.lead(Command::CloseTab.icon())
+			.on_click(move |doc: &mut Document| {
+				super::defer(doc, move |app| {
+					super::guard::close(app, super::guard::Target::Tab(id));
+				});
+			}),
+	]);
+	let menu = open_at(app, x, y, items);
+	draft(app, menu, id);
+}
+
+fn tab_menu_skin(ui: &mut Document, host: NodeId) {
+	ui.attach_component_sheets(host, "tn-tab-menu", &[
+		tabbar::TABS,
+		#[cfg(desktop)]
+		super::cloud::CLOUD,
+	]);
+}
+
+/// The tab menu's color swatches: every [`TabColor`], `current` checked. A
+/// click labels the tab that opened the menu; on the checked one it takes
+/// the color off (as Finder's tag colors do), its × showing under the
+/// pointer.
+fn swatches(id: u64, current: Option<TabColor>) -> MenuChild {
+	MenuChild::new(move |ui, slot| {
+		let label = |color| match color {
+			TabColor::Red => aiden_i18n::tr!("core.menus.swatch_red"),
+			TabColor::Orange => aiden_i18n::tr!("core.menus.swatch_orange"),
+			TabColor::Yellow => aiden_i18n::tr!("core.menus.swatch_yellow"),
+			TabColor::Green => aiden_i18n::tr!("core.menus.swatch_green"),
+			TabColor::Teal => aiden_i18n::tr!("core.menus.swatch_teal"),
+			TabColor::Blue => aiden_i18n::tr!("core.menus.swatch_blue"),
+			TabColor::Purple => aiden_i18n::tr!("core.menus.swatch_purple"),
+			TabColor::Pink => aiden_i18n::tr!("core.menus.swatch_pink"),
+		};
+		let remove = aiden_i18n::tr!("core.menus.remove_color");
+		let host = ui!(retain ui, slot =>
+			<span class="tn-tc-sws">
+				for color in TabColor::ALL, key = color.key() {
+					<button class="tn-tc-sw" class:on={Some(color) == current}
+						data-tc={color.key()} role="menuitemcheckbox"
+						aria-checked={(Some(color) == current).to_string()} aria-label={label(color)}
+						title={if Some(color) == current { remove.clone() } else { label(color) }}
+						on:click={move |doc: &mut Document, _| {
+							let pick = (Some(color) != current).then_some(color);
+							super::defer(doc, move |app| {
+								app.session.color_tab(id, pick);
+								app.render();
+							});
+						}}><i:x/></button>
+				}
+			</span>
+		);
+		tab_menu_skin(ui, host);
+	})
+}
+
+/// Opens the rename field under the tab switcher (or the active tab),
+/// holding the tab's name.
+pub fn rename(app: &mut Aiden) {
+	if let Some(id) = app.session.tab().map(|t| t.id) {
+		rename_tab(app, id, tabbar::anchor(app));
+	}
+}
+
+/// Opens the shared rename field for a tab, active or not, at its card,
+/// offering the name Tidy tab title would give it
+/// ([`crate::session::Session::tidy_name`]) when that is another.
+fn rename_tab(app: &mut Aiden, id: u64, anchor: NodeId) {
+	close(app);
+	let Some(tab) = app.session.tab_by_id(id) else {
+		return;
+	};
+	let current = app.session.tab_title(tab);
+	let blank = app.session.auto_title(tab);
+	let tidy = app.session.tidy_name(id);
+	open_rename(
+		app,
+		&aiden_i18n::tr!("core.menus.rename_tab_2"),
+		&current,
+		&blank,
+		anchor,
+		Renaming::Tab(id),
+		tidy,
+	);
+}
+
+/// Opens the rename field under `anchor` for session `id`, holding its name:
+/// under the session button for Rename session…, under its row in the
+/// session switcher ([`super::palette`]).
+pub fn rename_session(app: &mut Aiden, id: u64, anchor: NodeId) {
+	close(app);
+	let Some(current) = app.session.space_of(id).map(|s| s.name.clone()) else {
+		return;
+	};
+	open_rename(
+		app,
+		&aiden_i18n::tr!("core.menus.rename_session"),
+		&current,
+		&current,
+		anchor,
+		Renaming::Session(id),
+		None,
+	);
+}
+
+/// Opens the rename field under `anchor` for remote host `id`, holding
+/// `current`: the name Aiden shows for it. Cosmetic: no reconnect, the
+/// pinned key stays.
+#[cfg(native)]
+pub fn rename_host(
+	app: &mut Aiden,
+	anchor: NodeId,
+	id: crate::session::hosts::HostId,
+	current: &str,
+) {
+	close(app);
+	let blank = app
+		.session
+		.host(id)
+		.and_then(crate::session::hosts::Host::own_name)
+		.unwrap_or_default();
+	open_rename(
+		app,
+		&aiden_i18n::tr!("core.menus.rename_host"),
+		current,
+		&blank,
+		anchor,
+		Renaming::Host(id),
+		None,
+	);
+}
+
+/// Opens the rename field under `anchor` for saved host `spec` (in the
+/// hosts file, not in the window), holding `current`.
+#[cfg(native)]
+pub fn rename_saved_host(
+	app: &mut Aiden,
+	anchor: NodeId,
+	spec: crate::daemon::remote::HostSpec,
+	current: &str,
+) {
+	close(app);
+	let blank = spec.name();
+	open_rename(
+		app,
+		&aiden_i18n::tr!("core.menus.rename_host"),
+		current,
+		&blank,
+		anchor,
+		Renaming::Saved(spec),
+		None,
+	);
+}
+
+/// Opens the title field under `anchor` (a GitHub page's Edit title) for
+/// pull request (`pull`) or issue `number` of `repo`, holding `current`;
+/// ↵ retitles it on GitHub.
+pub fn rename_github(
+	app: &mut Aiden,
+	anchor: NodeId,
+	current: &str,
+	repo: crate::github::Repo,
+	number: u64,
+	pull: bool,
+) {
+	close(app);
+	open_rename(
+		app,
+		&aiden_i18n::tr!("github.more.save_title"),
+		current,
+		&aiden_i18n::tr!("github.more.title"),
+		anchor,
+		Renaming::GitHub(repo, number, pull),
+		None,
+	);
+	if let Some(pop) = app.menus.rename {
+		app.ui.add_class(pop, "wide");
+	}
+}
+
+/// Opens the name field under `anchor` (the block's profile chip) for a new
+/// website data profile, which browser block `id` moves to.
+pub fn new_profile(app: &mut Aiden, id: u64, anchor: NodeId) {
+	close(app);
+	open_rename(
+		app,
+		&aiden_i18n::tr!("core.menus.new_profile"),
+		"",
+		&aiden_i18n::tr!("core.menus.profile_name"),
+		anchor,
+		Renaming::Profile(id),
+		None,
+	);
+}
+
+/// The rename field under `anchor`, holding `current`: a menu whose first
+/// row is the field itself, borderless, `blank` (what a blank name gives)
+/// as its italic placeholder and `title` (what ↵ does) at its end; `tidy`,
+/// a name it offers (a tab's tidy title), is a row under it. ↓ and ↑ move
+/// the highlight between them, typing brings it back to the field, and ↵
+/// saves the highlighted one, as a click on the offer does. No title, no
+/// key legend, no buttons: ↵, Esc and a press outside say themselves.
+fn open_rename(
+	app: &mut Aiden,
+	title: &str,
+	current: &str,
+	blank: &str,
+	anchor: NodeId,
+	target: Renaming,
+	tidy: Option<String>,
+) {
+	app.menus.opener = opener(app);
+	let origin = if app.ui.contains(anchor) {
+		anchor
+	} else {
+		app.ui.body()
+	};
+	let body = aiden_extensions::replica::slots::resolve(
+		&app.ui,
+		origin,
+		aiden_extensions::replica::slots::Slot::Menu,
+	)
+	.expect("shell menu mount");
+	let ui = &mut app.ui;
+	let (mut row, mut field, mut offer) = (NodeId::default(), NodeId::default(), NodeId::default());
+	// Patch markup binds only a closure literal as a handler (any other
+	// expression is an action it emits): the offer's click takes its own copy.
+	let offered = tidy.clone().unwrap_or_default();
+	let pop = ui!(retain ui, body =>
+		<div class="pop tn-rename" role="dialog" aria-label={title.to_owned()}>
+			<div class="tn-rename-row sel" ref={&mut row}>
+				<i:pen/>
+				<div class="tn-rename-slot" ref={&mut field}></div>
+				<span class="tn-rename-act">{title.to_owned()}</span>
+			</div>
+			if let Some(name) = tidy.clone() {
+				<button class="tn-rename-offer" ref={&mut offer} tabindex="-1"
+					on:pointerdown={|_: &mut Document, ev: &mut Event| ev.prevent()}
+					on:click={move |doc: &mut Document, _: &mut Event| {
+						let name = offered.clone();
+						super::defer(doc, move |app| {
+							if let Some(pop) = app.menus.rename {
+								rename_commit(app, pop, &name);
+							}
+						});
+					}}>
+					<i:wand/>
+					<span class="tn-rename-name">{name}</span>
+					<span class="tn-rename-act">{aiden_i18n::tr!("core.menus.suggested")}</span>
+				</button>
+			}
+		</div>
+	);
+	ui.set_state(pop, target);
+	let edit_root = ui.mount_component::<InlineEdit>(
+		field,
+		InlineEdit::default()
+			.value(current)
+			.label(title)
+			.class("tn-rename-in"),
+	);
+	ui.set_attr(edit_root, "placeholder", blank.to_owned());
+	// The highlight: on the field (↵ saves what it holds) or on the offer.
+	let pick = move |doc: &mut Document, offered: bool| {
+		doc.toggle_class(row, "sel", !offered);
+		doc.toggle_class(offer, "sel", offered);
+	};
+	if tidy.is_some() {
+		ui.on_event(edit_root, EventKind::KeyDown, move |doc, ev| {
+			let offered = match ev.key {
+				Some(Key::Down) => true,
+				Some(Key::Up) => false,
+				_ => return,
+			};
+			ev.prevent();
+			pick(doc, offered);
+		});
+	}
+	ui.on_action::<InlineEditAction>(edit_root, move |doc, act| {
+		match act {
+			InlineEditAction::Commit(name) => {
+				let name = match &tidy {
+					Some(offered) if doc.has_class(offer, "sel") => offered.clone(),
+					_ => name.clone(),
+				};
+				super::defer(doc, move |app| rename_commit(app, pop, &name));
+			},
+			InlineEditAction::Blur(_) | InlineEditAction::Cancel => {
+				super::defer(doc, move |app| rename_cancel(app, pop));
+			},
+			InlineEditAction::Input(_) => pick(doc, false),
+			InlineEditAction::Move(..) => {},
+		}
+		true
+	});
+	let rect = app.ui.rect(origin).raw();
+	place_at(&mut app.ui, pop, rect.x, rect.y + rect.h + 6.0);
+	super::dock::seat(app, pop, Some(origin), rect.x, rect.y);
+	app.menus.rename = Some(pop);
+	app.ui.show_top_layer(
+		pop,
+		aiden_ui::top_layer::LayerTier::Popover,
+		aiden_ui::top_layer::InputTrap::None,
+	);
+	app.ui
+		.set_layer_key_scope(pop, aiden_ui::top_layer::KeyScope::Local);
+	app.ui.set_layer_light_dismiss(pop, None);
+	app.ui
+		.on_layer_dismiss(pop, move |doc| super::defer(doc, move |app| rename_cancel(app, pop)));
+}
+
+/// Saves the edited name through the target's own operation.
+fn rename_commit(app: &mut Aiden, pop: NodeId, name: &str) {
+	let Some(target) = app.ui.take_state::<Renaming>(pop) else {
+		return;
+	};
+	match target {
+		Renaming::Tab(id) => app.session.name_tab(id, Some(name)),
+		Renaming::Session(id) => app.session.rename_space(id, name.to_owned()),
+		Renaming::Profile(id) => super::webdata::new_profile(app, id, name),
+		// GitHub takes no blank title.
+		Renaming::GitHub(repo, number, pull) if !name.trim().is_empty() => {
+			super::github::act(app, crate::github::Act::Edit {
+				repo,
+				number,
+				pull,
+				edit: crate::github::query::Edit::Title(name.trim().to_owned()),
+			});
+		},
+		Renaming::GitHub(..) => {},
+		#[cfg(native)]
+		Renaming::Host(id) => app.session.rename_host(id, name),
+		#[cfg(native)]
+		Renaming::Saved(spec) => {
+			if let Err(error) = crate::daemon::remote::rename_host(&spec, Some(name)) {
+				aiden_kit::toast_level(
+					&mut app.ui,
+					aiden_kit::ToastLevel::Error,
+					&aiden_i18n::tr!("core.menus.could_not_save_the_host_s_name"),
+					&error.to_string(),
+				);
+			}
+		},
+	}
+	rename_cancel(app, pop);
+}
+
+/// A retiring editor's blur must not close its replacement.
+fn rename_cancel(app: &mut Aiden, pop: NodeId) {
+	if app.menus.rename != Some(pop) {
+		return;
+	}
+	let restore = app.menus.opener.take();
+	close(app);
+	app.render();
+	super::stage::return_focus(app, restore);
+}
+
+#[cfg(test)]
+mod tests {
+	use std::path::PathBuf;
+
+	use aiden_kit::{Menu, MenuItem};
+	use aiden_ui::{InputEvent, Modifiers, NodeId, Pointer, PointerButton, PointerType, Tag};
+
+	use super::super::{Paste, Aiden, phone, softkeys};
+	use crate::{session::Session, settings::Settings};
+
+	#[test]
+	fn markdown_menu_previews_only_whole_block_copy() {
+		let mut app = Aiden::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+		app.session.set_wake(aiden_thread::Wake::Noop);
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		let pane = app.session.focus_id().unwrap();
+		app.session.pane_mut(pane).unwrap().term = Some(super::super::surface::omp_chat(
+			serde_json::json!({}),
+			crate::session::tests::Played,
+		));
+		app.render();
+		for now in [0.0, 500.0, 1000.0] {
+			aiden_window::update(&mut app, now);
+		}
+		let (at, root) = app
+			.ui
+			.query_all(".md p")
+			.unwrap()
+			.into_iter()
+			.find_map(|p| {
+				let rect = app.ui.rect(p).raw();
+				let mut at = rect.center();
+				at.x = rect.x + 8.0;
+				let block = app.stage.surfaces(pane)?.markdown_at(&app.ui, at)?;
+				Some((at, block.root))
+			})
+			.expect("a visible Markdown paragraph");
+		let click = |app: &mut Aiden, button, clicks| {
+			let (x, y, pointer, mods) = (at.x, at.y, Pointer::MOUSE, Modifiers::default());
+			app.stage.lend_terms(&mut app.session);
+			app.ui
+				.handle_input(InputEvent::PointerDown { x, y, button, clicks, pointer, mods });
+			app.ui
+				.handle_input(InputEvent::PointerUp { x, y, button, pointer, mods });
+			app.stage.reclaim_terms(&mut app.session);
+			app.drain_deferred();
+		};
+		click(&mut app, PointerButton::Secondary, 1);
+		assert!(app.ui.has_class(root, "copy-target"));
+		assert!(super::close(&mut app));
+		assert!(!app.ui.has_class(root, "copy-target"));
+		app.ui.update(2000.0);
+		click(&mut app, PointerButton::Primary, 2);
+		assert!(!aiden_ui::input::selection_text(&app.ui).is_empty());
+		click(&mut app, PointerButton::Secondary, 1);
+		assert!(super::is_open(&app));
+		assert!(!app.ui.has_class(root, "copy-target"));
+	}
+
+	/// The phone client with its pane's field holding the keys, typing
+	/// engaged: the app, the pane and the field.
+	fn typing() -> (Aiden, u64, NodeId) {
+		let mut app = Aiden::new(Session::new(Settings::default(), PathBuf::from("/tmp"), true));
+		app.ui.set_viewport(390.0, 844.0, 1.0);
+		phone::Script::Phone(None)
+			.run(&mut app)
+			.expect("the phone client");
+		app.render();
+		app.ui.update(1000.0);
+		let id = app.session.focus_id().expect("a pane");
+		let input = app.stage.grid(&app.ui, id).expect("its grid").input();
+		softkeys::resume(&mut app, true);
+		app.ui.focus(input);
+		(app, id, input)
+	}
+
+	/// The menu a control at the window's foot opens (the composer's +)
+	/// stands clear above it and leaves the keys in the field being typed
+	/// in, whose keyboard would leave with them and take the control from
+	/// under the menu. Typing on puts it away; a menu holding the keys
+	/// stays for them.
+	#[test]
+	#[cfg(native)]
+	fn a_menu_over_its_control_leaves_the_keys_in_the_field() {
+		let (mut app, id, input) = typing();
+		let body = app.ui.body();
+		let plus = app.ui.create(Tag::Button);
+		app.ui.append(body, plus);
+		app.ui
+			.set_style(plus, "position:fixed;left:8px;bottom:8px;width:44px;height:44px");
+		app.ui.update(1100.0);
+		let rows = Menu::default()
+			.item(MenuItem::new("Photo Library"))
+			.item(MenuItem::new("Take Photo"));
+
+		let menu = super::toggle_above(&mut app, plus, rows).expect("it opens");
+		// Past its entrance: bounding rects include the growth.
+		app.ui.update(3000.0);
+		assert_eq!(app.ui.focused(), Some(input), "the field keeps the keys");
+		let (card, control) = (app.ui.rect(menu.root).raw(), app.ui.rect(plus).raw());
+		assert!(card.y + card.h <= control.y, "above the control: {card:?} {control:?}");
+		assert!((card.x - control.x).abs() < 0.5, "from its left edge: {card:?}");
+		assert!(super::typed(&mut app));
+		assert!(!super::is_open(&app), "typing on puts it away");
+
+		super::field_menu(&mut app, id, 100.0, 300.0);
+		assert_ne!(app.ui.focused(), Some(input), "this one has the keys");
+		assert!(!super::typed(&mut app));
+		assert!(super::is_open(&app), "and stays for them");
+	}
+
+	/// The text menu a finger held still in a block's focused field asks
+	/// for: Paste (no native editing here to cut, copy or select), none of
+	/// the pane menu's rows. A finger's tap on Paste, which would let go of
+	/// the field as a tap off it does, gives the field the keys back and
+	/// keeps typing engaged, so the phone's keyboard comes back up.
+	#[test]
+	#[cfg(native)]
+	fn a_fields_menu_offers_paste_and_gives_the_keys_back() {
+		let (mut app, id, input) = typing();
+
+		super::field_menu(&mut app, id, 100.0, 300.0);
+		app.ui.update(2000.0);
+		let rows = app.ui.query_all(".pop .mi").expect("selector");
+		let labels: Vec<String> = rows.iter().map(|&r| app.ui.text_content(r)).collect();
+		assert!(matches!(&labels[..], [paste] if paste.contains("Paste")), "{labels:?}");
+		assert_ne!(app.ui.focused(), Some(input), "the menu has the keys");
+
+		let pointer = Pointer {
+			kind: PointerType::Touch,
+			id: 1,
+			pressure: 0.5,
+			primary: true,
+			..Pointer::MOUSE
+		};
+		let (button, mods) = (PointerButton::Primary, Modifiers::default());
+		let c = app.ui.rect(rows[0]).raw().center();
+		app.ui.handle_input(InputEvent::PointerDown {
+			x: c.x,
+			y: c.y,
+			button,
+			clicks: 1,
+			pointer,
+			mods,
+		});
+		app.ui
+			.handle_input(InputEvent::PointerUp { x: c.x, y: c.y, button, pointer, mods });
+		app.drain_deferred();
+		assert_eq!(app.input.paste, Some(Paste::Pane), "Paste pastes into the pane");
+		assert!(!super::is_open(&app), "the menu closed");
+		assert_eq!(app.ui.focused(), Some(input), "the field has the keys again");
+		assert!(softkeys::engaged(&app), "typing stays engaged");
+	}
+
+	/// A paste arriving while a right-click's menu holds the keys (a
+	/// dictation app's ⌘V after a stray right-click on the composer) is the
+	/// field's: the menu goes and the field takes it. A control's menu stays.
+	#[test]
+	#[cfg(native)]
+	fn input_meant_for_the_field_puts_a_right_clicks_menu_away() {
+		let (mut app, id, input) = typing();
+		super::field_menu(&mut app, id, 100.0, 300.0);
+		assert_ne!(app.ui.focused(), Some(input), "the menu has the keys");
+		assert!(super::pressed_input(&mut app));
+		assert!(!super::is_open(&app), "the menu closed");
+		assert_eq!(app.ui.focused(), Some(input), "the field has the keys again");
+
+		super::open_at(&mut app, 100.0, 300.0, vec![MenuItem::new("Rename")]);
+		assert!(!super::pressed_input(&mut app));
+		assert!(super::is_open(&app), "a menu no right-click opened stays");
+	}
+}

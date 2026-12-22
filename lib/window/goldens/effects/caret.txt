@@ -1,0 +1,21 @@
+fx-reset
+fx-caret breathing
+wait 200
+shot caret-plateau
+wait 445
+shot caret-fade
+wait 80
+shot caret-off
+type "Typing holds the caret"
+wait 100
+shot caret-typing-hold
+reduce-motion on
+wait 800
+shot caret-reduced-steady
+reduce-motion off
+fx-caret steady
+wait 900
+shot caret-explicit-steady
+fx-reset
+fx-assert idle
+shot caret-unfocused-idle

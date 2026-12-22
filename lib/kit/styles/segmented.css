@@ -1,0 +1,8 @@
+/* Segmented controls (`.seg`): the retained `Segmented` component sheet. The
+   track and segment skin stays in base.css for every `.seg` caller; this host
+   exports the sliding thumb and each segment as `::part()` points (`thumb` is
+   never a pointer target). */
+
+:host::part(thumb) {
+	pointer-events: none;
+}

@@ -1,0 +1,232 @@
+/* TSP `field` (kinds/field.rs, docs/src/elements/input.md): a labelled form row whose children are
+   its control(s). Three looks by `data-variant`:
+   - stacked: the label, the control, then the help line (or the error/warning with its icon);
+   - row: a settings row (kit prefs.css .pf-row): label over the note at the left, the control at
+     the right, a hairline between consecutive rows;
+   - grid: a right-aligned label column (kit dialog.css .fm-*), the width the field's `labelWidth`
+     sets on the label (12ch by default), so consecutive fields line up; the note under the control.
+   `.bad` / `.warn` tint the note and ring whatever control kind sits inside (input, editor,
+   select, date, otp, switch, buttons, el checkboxes) from here: the controls take no prop. People's
+   text (label, note) is sans in a mono region too; the controls keep their own faces. */
+
+@scope (.sf-region, .sf-field) {
+	.sf-field {
+		/* the state's tone: the note, its icon and the control's ring */
+		--sf-field-tc: var(--bad);
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+		font-family: var(--sans);
+		letter-spacing: -0.003em;
+
+		&.warn {
+			--sf-field-tc: var(--warn);
+		}
+
+		> .sf-field-lbl {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			min-width: 0;
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 16px;
+			color: var(--t1);
+			overflow-wrap: anywhere;
+			/* a click on the label is a no-op: it keeps the program's focus, so no hand */
+			cursor: default;
+		}
+		&.nolbl > .sf-field-lbl {
+			display: none;
+		}
+		.sf-field-t {
+			min-width: 0;
+		}
+		/* required: a small mark hugging the label */
+		.sf-field-req {
+			margin-left: -3px;
+			font-weight: 500;
+			color: light-dark(var(--bad-ink), var(--bad-ink));
+		}
+
+		.sf-field-ic {
+			flex: none;
+			display: grid;
+			place-items: center;
+			width: 14px;
+			height: 16px;
+			color: var(--sf-field-tc);
+			.ico {
+				width: 13px;
+				height: 13px;
+			}
+		}
+		/* the label's own icon is the row look's */
+		> .sf-field-lbl > .sf-field-ic {
+			display: none;
+		}
+
+		> .sf-field-ctl {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 8px 10px;
+			min-width: 0;
+			/* text fields take the line, at the controls' 28px */
+			> .sf-input,
+			> .sf-editor {
+				flex: 1 1 140px;
+			}
+			/* a one-line input reads as a form field here (kit .fld): 28px, the well */
+			> .sf-input {
+				height: 28px;
+				padding: 0 10px;
+			}
+		}
+
+		> .sf-field-note {
+			display: flex;
+			align-items: flex-start;
+			gap: 5px;
+			min-width: 0;
+			font-size: 12px;
+			line-height: 16px;
+			color: var(--t3);
+			overflow-wrap: anywhere;
+			cursor: default;
+		}
+		&.bad > .sf-field-note,
+		&.warn > .sf-field-note {
+			color: var(--sf-field-tc);
+			animation: sf-field-note 0.22s var(--out);
+		}
+		.sf-field-msg {
+			min-width: 0;
+		}
+
+		/* ---------- B · row: a settings row */
+		&[data-variant='row'] {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: 24px;
+			row-gap: 2px;
+			align-items: center;
+			min-height: 52px;
+			padding: 10px 0;
+			> .sf-field-lbl {
+				grid-column: 1;
+				grid-row: 1;
+				font-size: 13px;
+				line-height: 18px;
+			}
+			> .sf-field-lbl > .sf-field-ic {
+				display: grid;
+				height: 18px;
+			}
+			> .sf-field-ctl {
+				grid-column: 2;
+				grid-row: 1 / 3;
+				justify-content: flex-end;
+				> .sf-input,
+				> .sf-editor {
+					flex: none;
+					width: 180px;
+				}
+			}
+			> .sf-field-note {
+				grid-column: 1;
+				grid-row: 2;
+				font-size: 12px;
+			}
+			/* the icon leads the label instead */
+			> .sf-field-note > .sf-field-ic {
+				display: none;
+			}
+			&.nolbl > .sf-field-note {
+				grid-row: 1 / 3;
+			}
+			/* nothing under the label: one row, the label centred on the control */
+			&.nonote > .sf-field-ctl {
+				grid-row: 1;
+			}
+		}
+
+		/* ---------- C · grid: a label column beside the control (kit dialog .fm-row) */
+		&[data-variant='grid'] {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: 14px;
+			row-gap: 4px;
+			> .sf-field-lbl {
+				grid-column: 1;
+				grid-row: 1;
+				align-self: start;
+				justify-content: flex-end;
+				width: calc(12 * var(--sf-cw, 7.8px));
+				min-height: 28px;
+				font-size: 13px;
+				font-weight: 400;
+				line-height: 18px;
+				text-align: right;
+				color: var(--t2);
+			}
+			/* a field without a label keeps the column, so its control lines up */
+			&.nolbl > .sf-field-lbl {
+				display: flex;
+				visibility: hidden;
+			}
+			> .sf-field-ctl {
+				grid-column: 2;
+				grid-row: 1;
+				min-height: 28px;
+			}
+			> .sf-field-note {
+				grid-column: 2;
+				grid-row: 2;
+			}
+		}
+
+		/* ---------- the ring on the control, any kind */
+		&:is(.bad, .warn) > .sf-field-ctl {
+			.sf-input,
+			.sf-editor,
+			.sf-select-btn,
+			.sf-date-box,
+			.sf-otp[data-variant='cells'] .sf-otp-cell,
+			.sf-otp[data-variant='joined'] .sf-otp-group,
+			.sf-switch-track,
+			.sf-button,
+			button.sf-el,
+			.sf-el[aria-checked] {
+				box-shadow: inset 0 0 0 1px
+					light-dark(
+						rgb(from var(--sf-field-tc) r g b/70%),
+						rgb(from var(--sf-field-tc) r g b/65%)
+					);
+			}
+			.sf-otp[data-variant='underline'] .sf-otp-cell::after {
+				background: var(--sf-field-tc);
+			}
+			/* while it has the keys or is open: the ring firms, in its tone and without a glow */
+			.sf-input.focused,
+			.sf-editor.focused,
+			.sf-select.open .sf-select-btn,
+			.sf-date.open .sf-date-box {
+				box-shadow: inset 0 0 0 1px var(--sf-field-tc);
+			}
+		}
+	}
+
+	/* consecutive rows read as one list: a hairline between, none above the first */
+	.sf-field[data-variant='row'] + .sf-field[data-variant='row'] {
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+}
+
+@keyframes sf-field-note {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+}

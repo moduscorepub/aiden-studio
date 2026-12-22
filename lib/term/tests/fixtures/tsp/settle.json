@@ -1,0 +1,217 @@
+{
+	"about": "settle is only a hint: a later op anywhere below clears it on the node and its ancestors, never rejects",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"m1",
+						"main",
+						null,
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "done"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"settle",
+						"c1"
+					],
+					[
+						"settle",
+						"m1"
+					],
+					[
+						"settle",
+						"main"
+					],
+					[
+						"settle",
+						"ghost"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"text",
+						"a1",
+						"append",
+						"README.md\n"
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 4,
+				"ops": [
+					[
+						"settle",
+						"a1"
+					],
+					[
+						"settle",
+						"h1"
+					],
+					[
+						"set",
+						"h1",
+						{
+							"text": "bash ✓"
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash ✓"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\nREADME.md\n",
+										"follow": true
+									}
+								}
+							]
+						},
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "done"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 3,
+				"msg": "unknown id ghost"
+			}
+		],
+		"settled": [
+			"a1",
+			"m1"
+		],
+		"focus": null,
+		"suspended": false
+	}
+}

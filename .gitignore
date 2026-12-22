@@ -1,0 +1,154 @@
+# Dependencies
+node_modules/
+
+# Production / bundler output
+**/dist/
+# Tern's remote-service install files (PAM, access policy, service units),
+# compiled in with include_str!.
+!/app/tern/dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Rust (Cargo workspace at the root)
+/target/
+/bench/target/
+/bench/perf/gpui/target/
+/bench/perf/rune/target/
+/bench/friend/results/*/*
+!/bench/friend/results/*/result.json
+!/bench/friend/results/*/report.md
+!/bench/friend/results/charts/*
+**/*.rs.bk
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+.repowise/
+
+app/tern/target/
+
+# Binary files: assets live on cdn.stencil.so (tools/assets/manifest.tsv,
+# `just assets` fetches them), never in Git.
+# Images and design files
+*.ai
+*.avif
+*.bmp
+*.fig
+*.gif
+*.heic
+*.ico
+*.jpeg
+*.jpg
+*.png
+*.psb
+*.psd
+*.sketch
+*.tif
+*.tiff
+*.webp
+*.xd
+# Audio and video
+*.aac
+*.avi
+*.flac
+*.m4a
+*.m4v
+*.mkv
+*.mov
+*.mp3
+*.mp4
+*.oga
+*.ogg
+*.ogv
+*.wav
+*.webm
+# Fonts
+*.eot
+*.otf
+*.ttc
+*.ttf
+*.woff
+*.woff2
+# Archives and installers
+*.7z
+*.bz2
+*.dmg
+*.gz
+*.iso
+*.pkg
+*.rar
+*.tar
+*.tgz
+*.xz
+*.zip
+# The tree digest's cross-implementation test vector (tools/build/tree-digest.ts, update::tree).
+!/app/tern/tests/fixtures/update/tree-vector.tar.gz
+!/app/tern/tests/fixtures/update/tree-vector.zip
+# Documents
+*.doc
+*.docx
+*.key
+*.numbers
+*.pages
+*.pdf
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+# Models, databases and other binary data
+*.bin
+*.blend
+*.ckpt
+*.db
+*.fbx
+*.glb
+*.gltf
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.obj
+*.onnx
+*.parquet
+*.pth
+*.pt
+*.safetensors
+*.sqlite
+*.sqlite3
+*.stl
+*.usdz
+# What Tern's builds embed, kept in Git: fonts, the app icons, the tray mark,
+# Clawdi's sounds, the thinking face of inference pills.
+!/lib/fonts-symbols/fonts/*.ttf
+!/lib/theme-geist/fonts/**/*.ttf
+!/lib/tex/fonts/*.otf
+!/lib/markdown-view/images/*.webp
+!/app/tern/assets/**
+!/app/tern-clawdi/assets/**

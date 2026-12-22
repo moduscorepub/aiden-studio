@@ -1,0 +1,16 @@
+# Keep rust-analyzer's builds (metadata, build scripts, proc macros, flychecks)
+# in target/rust-analyzer instead of the shared ./target build dir, so editor
+# checks never hold the build-dir lock that CLI cargo invocations queue behind.
+[cargo]
+targetDir = true
+
+# Flycheck only the saved package, not the whole workspace on every save;
+# workspace-wide diagnostics come from `just check` / CI.
+[check]
+workspace = false
+
+[imports]
+granularity = { enforce = true, group = "crate" }
+preferNoStd = false
+preferPrelude = true
+prefix = "crate"

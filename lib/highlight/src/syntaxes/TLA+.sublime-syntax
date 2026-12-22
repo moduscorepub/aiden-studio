@@ -1,0 +1,152 @@
+%YAML 1.2
+---
+# Aiden's own TLA+ grammar: module headers and footers, nesting `(* *)`
+# comments and `\*` line comments, keywords of the language and its proofs,
+# `\word` and symbolic operators, operator definitions (`Next ==`, `f(x) ==`,
+# `f[x \in S] ==`), record fields, strings, numbers in every base,
+# standard-module names (Naturals, Sequences, FiniteSets, TLC) and proof
+# step labels (`<1>2.`). PlusCal inside a comment reads as a comment.
+name: TLA+
+file_extensions:
+  - tla
+scope: source.tla
+
+variables:
+  ident: '[A-Za-z_][A-Za-z0-9_]*'
+
+contexts:
+  main:
+    - include: comments
+    - include: module-lines
+    - include: strings
+    - include: numbers
+    - include: proof-labels
+    - include: definitions
+    - include: record-fields
+    - include: keywords
+    - include: constants
+    - include: standard-names
+    - include: calls
+    - include: member-access
+    - include: operators
+    - include: punctuation
+
+  comments:
+    - match: \\\*.*$\n?
+      scope: comment.line.backslash.tla
+    - match: \(\*
+      push: block-comment
+
+  block-comment:
+    # Block comments nest.
+    - meta_scope: comment.block.tla
+    - match: \(\*
+      push: block-comment
+    - match: \*\)
+      pop: true
+
+  module-lines:
+    - match: '^(-{4,})\s*(MODULE)\s+({{ident}})\s*(-{4,})?'
+      captures:
+        1: punctuation.separator.module.tla
+        2: keyword.declaration.module.tla
+        3: entity.name.namespace.tla
+        4: punctuation.separator.module.tla
+    - match: '^(?:-{4,}|={4,})\s*$'
+      scope: punctuation.separator.module.tla
+    - match: \b(EXTENDS)\b
+      scope: keyword.declaration.extends.tla
+      push: module-list
+    - match: '\b(INSTANCE)\s+({{ident}})'
+      captures:
+        1: keyword.declaration.instance.tla
+        2: entity.name.namespace.tla
+
+  module-list:
+    # `EXTENDS A, B`, continued on the next line after a trailing comma.
+    - match: '{{ident}}'
+      scope: entity.name.namespace.tla
+    - match: ','
+      scope: punctuation.separator.tla
+    - match: '(?<=\w)[ \t]*$'
+      pop: true
+    - match: '(?=[^\w,\s])'
+      pop: true
+
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.tla
+      push: string
+
+  string:
+    - meta_include_prototype: false
+    - meta_scope: string.quoted.double.tla
+    - match: '\\[\\"tnfr]'
+      scope: constant.character.escape.tla
+    - match: '"'
+      scope: punctuation.definition.string.end.tla
+      pop: true
+    - match: $
+      pop: true
+
+  numbers:
+    # Radix literals are `\b101`, `\o17` and `\hFF`.
+    - match: '\\(?:[bB][01]+|[oO][0-7]+|[hH][0-9a-fA-F]+)\b|\b[0-9]+(?:\.[0-9]+)?\b'
+      scope: constant.numeric.tla
+
+  proof-labels:
+    # `<1>2.` and `<3>a.` at the start of a proof step.
+    - match: '^\s*(<[0-9]+>[A-Za-z0-9]*\.*)'
+      captures:
+        1: entity.name.label.tla
+
+  definitions:
+    # `==` only ever defines: `Next ==`, `Add(a, b) ==`, `f[x \in S] ==`.
+    - match: '\b({{ident}})(?=\s*(?:\([^()]*\)|\[[^\[\]]*\])?\s*==)'
+      scope: entity.name.function.tla
+
+  record-fields:
+    # `[a |-> 1, b |-> 2]`: names right after `[`, `,` or a line start.
+    - match: '(?:^|(?<=[\[,]))\s*({{ident}})\s*(?=\|->)'
+      captures:
+        1: variable.other.member.tla
+
+  keywords:
+    - match: '\b(?:CONSTANTS?|VARIABLES?|ASSUME|ASSUMPTION|AXIOM|THEOREM|LEMMA|COROLLARY|PROPOSITION|LOCAL|MODULE|RECURSIVE|DEFINE|DEFS|NEW)\b'
+      scope: keyword.declaration.tla
+    - match: '\b(?:IF|THEN|ELSE|CASE|OTHER|LET|IN|CHOOSE|WITH|EXCEPT|PICK|TAKE|WITNESS|HAVE)\b'
+      scope: keyword.control.tla
+    - match: '\b(?:DOMAIN|ENABLED|SUBSET|UNCHANGED|UNION|LAMBDA)\b'
+      scope: keyword.other.tla
+    - match: '\b(?:PROOF|QED|BY|OBVIOUS|OMITTED|ONLY|SUFFICES|PROVE|USE|HIDE|STATE|ACTION|TEMPORAL)\b'
+      scope: keyword.other.proof.tla
+    - match: '\b(?:WF|SF)_'
+      scope: keyword.other.fairness.tla
+
+  constants:
+    - match: '\b(?:TRUE|FALSE|BOOLEAN|STRING|Infinity)\b'
+      scope: constant.language.tla
+
+  standard-names:
+    - match: '\b(?:Nat|Int|Real)\b'
+      scope: support.type.tla
+    - match: '\b(?:Len|Append|Head|Tail|SubSeq|SelectSeq|Seq|Cardinality|IsFiniteSet|Print|PrintT|Assert|ToString|JavaTime|TLCGet|TLCSet|RandomElement|Permutations|SortSeq)\b'
+      scope: support.function.tla
+
+  calls:
+    - match: '\b{{ident}}(?=\s*\()'
+      scope: variable.function.tla
+
+  member-access:
+    # `r.field`, but not the range `1..N`.
+    - match: '(?<!\.)\.\s*({{ident}})'
+      captures:
+        1: variable.other.member.tla
+
+  operators:
+    - match: '<=>|-\+->|\|->|==|=>|~>|->|<-|<=|>=|/=|/\\|\\/|\[\]|<>|\.\.\.?|:>|:=|::|@@|\\[A-Za-z]+|[~=#<>+\-*/^|&!''@%]'
+      scope: keyword.operator.tla
+
+  punctuation:
+    - match: '<<|>>|[\[\](){},;:]'
+      scope: punctuation.tla

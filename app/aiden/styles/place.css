@@ -1,0 +1,147 @@
+/* Where a pane is (view/place.rs): its directory as a dim parent path and a
+   strong leaf, then the git part (branch icon, branch, counts in the ink of
+   what they mean, upstream distance), all in the sans; readable text is
+   --t3 at the faintest, status counts their --*-ink. In the pane headers
+   (stage.rs; studio.css adjusts the studio header) and the status line
+   (tabbar.rs). */
+
+@layer defaults;
+
+/* ---------- the directory: dim parents, strong leaf */
+@scope (.tn-cwd) {
+	:scope {
+		.dim {
+			color: var(--t3);
+		}
+		.leaf {
+			color: var(--t2);
+		}
+	}
+	.tn-pane.on :scope .leaf {
+		color: var(--t1);
+	}
+}
+
+/* ---------- the git part */
+@scope (.tn-git) {
+	:scope {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		/* its own line box, as the directory's and the size's beside it: a line of 1 set the branch a pixel
+	   above the title's and the status line's baseline */
+		font: 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		.ico {
+			flex: none;
+			width: 12px;
+			height: 12px;
+			color: var(--t3);
+		}
+		.br {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t2);
+			&.det {
+				color: var(--t3);
+			}
+		}
+		/* counts: the text is the number (it rolls when it changes), the mark
+	   before it is content; a count at 0 is [hidden] */
+		.n,
+		.ab {
+			flex: none;
+			-aiden-text-effect: numeric;
+			-aiden-text-offset: 0 7px;
+			-aiden-text-blur: 2px;
+			-aiden-text-duration: 240ms;
+			&[hidden] {
+				display: none;
+			}
+		}
+		.n {
+			&.mod {
+				color: var(--warn-ink);
+				/* a 5px dot: a ● glyph's disc outweighs the digit */
+				&::before {
+					content: '';
+					display: inline-block;
+					width: 5px;
+					height: 5px;
+					margin: 0 3px 1px 0;
+					border-radius: 50%;
+					background: currentColor;
+					vertical-align: middle;
+				}
+			}
+			&.stg {
+				color: var(--ok-ink);
+				&::before {
+					content: '+';
+				}
+			}
+			&.new {
+				color: var(--t3);
+				&::before {
+					content: '?';
+				}
+			}
+			&.bad {
+				color: var(--bad-ink);
+				&::before {
+					content: '!';
+				}
+			}
+		}
+		.ab {
+			color: var(--t3);
+			&.up::before {
+				content: '↑';
+			}
+			&.dn::before {
+				content: '↓';
+			}
+		}
+		/* after a shown directory: a quiet chevron joins them (`~/work/aiden › main`) */
+		&.sep::before {
+			content: '›';
+			flex: none;
+			margin-right: 1px;
+			color: var(--t3);
+		}
+	}
+}
+
+/* ---------- pane header of a tab's only pane: the tab pill names it, the
+   header leads with the place (title kept in the header's tooltip) — unless
+   the place lives in the widget bar, when the title is all it has to say */
+@scope (.tn-pane) {
+	:scope.lone .tn-head .tn-title {
+		display: none;
+		html.tn-w-cwd & {
+			display: block;
+		}
+	}
+	.tn-stage :scope.lone.on .tn-cwd .leaf {
+		color: var(--t1);
+	}
+
+	/* ---------- pane header: the branch lifts with the focused pane */
+	:scope .tn-head .tn-git {
+		flex-shrink: 2;
+	}
+	:scope.on .tn-head .tn-git {
+		.ico {
+			color: var(--t3);
+		}
+		.br {
+			color: var(--t1);
+		}
+	}
+}

@@ -1,0 +1,221 @@
+/* The recorded inspector mounts the Git review's .ki.gr grammar. These local
+   metrics also serve embedders that don't load Aiden's git-inspector sheet. */
+@scope (.sf-region, .sf-wr-inspector) {
+	.sf-wr-inspector {
+		--ki-row: 24px;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+		font: 13px var(--sans);
+		color: var(--t1);
+		.ki-head {
+			flex: none;
+			height: 36px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 0 6px 0 10px;
+			box-shadow: inset 0 -1px 0 var(--l1);
+		}
+		.gr-files {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			font: 500 12px var(--sans);
+			color: var(--t2);
+		}
+		.sf-wr-count {
+			padding: 2px 4px;
+			border-radius: 4px;
+			font: 500 11px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			background: var(--fill-2);
+			color: var(--t3);
+		}
+		.ki-seg {
+			display: flex;
+			flex: none;
+			height: 24px;
+			border-radius: var(--ctl-r-sm, 5px);
+			overflow: hidden;
+			box-shadow: inset 0 0 0 1px var(--l2);
+			button {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 24px;
+				height: 100%;
+				padding: 0;
+				color: var(--t3);
+				transition:
+					color 0.15s var(--ease),
+					background-color 0.15s var(--ease);
+				.ico {
+					width: 12px;
+					height: 12px;
+				}
+				&:hover {
+					color: var(--t2);
+					transition: none;
+				}
+				&:active,
+				&.on {
+					color: var(--t1);
+					background-color: var(--fill-2);
+				}
+				&:focus-visible {
+					box-shadow: inset 0 0 0 1px var(--accent);
+				}
+			}
+			> button:not(:first-of-type):not(:focus-visible) {
+				box-shadow: inset 1px 0 0 var(--l2);
+			}
+		}
+		.gr-sum {
+			flex: none;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 8px 12px;
+			border-bottom: 1px solid var(--l1);
+			.gr-read {
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				margin: 0;
+				min-width: 0;
+				font: 12px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t3);
+				.ico {
+					flex: none;
+					width: 11px;
+					height: 11px;
+					color: var(--t4);
+				}
+				&.all,
+				&.all .ico {
+					color: var(--ok-ink, var(--ok));
+				}
+			}
+		}
+		/* Inset by padding, not margin (and over the git sheet's .ki .ki-list margin): the scroller reaches the sheet's
+		   edge, and its right padding is the lane of the engine's overlay thumb (6px wide, 2px off the padding edge),
+		   so the thumb never lands on a row's counts or review mark. */
+		.sf-wr-list.ki-list {
+			margin: 0;
+			padding: 4px 8px 4px 6px;
+		}
+		.sf-wr-list {
+			position: relative;
+			flex: 1;
+			min-height: 0;
+			min-width: 0;
+			overflow-y: auto;
+			overflow-x: hidden;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+			&:focus,
+			&:focus-visible {
+				box-shadow: none;
+			}
+			&:focus-visible .ki-row.focus {
+				box-shadow: inset 0 0 0 1px var(--accent);
+			}
+		}
+		.ki-row {
+			position: relative;
+			display: flex;
+			align-items: center;
+			height: var(--ki-row);
+			gap: 7px;
+			padding: 0 6px 0 10px;
+			border-radius: 6px;
+			font-size: 13px;
+			white-space: nowrap;
+			cursor: default;
+			transition: background-color 0.15s var(--ease);
+			&:hover {
+				background-color: var(--fill-2);
+				transition: none;
+			}
+			&:active {
+				background-color: var(--row-press);
+			}
+			&.on {
+				background-color: var(--row-cur);
+			}
+			&.read .ki-name,
+			&.read .ki-dir {
+				color: var(--t3);
+			}
+		}
+		.ki-path {
+			display: flex;
+			align-items: baseline;
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+		}
+		.ki-name {
+			flex: none;
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t1);
+		}
+		.ki-dir {
+			flex: 0 1 auto;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--t3);
+		}
+		.ki-folder {
+			font-weight: 500;
+			.ki-name {
+				flex: 0 1 auto;
+				color: var(--t2);
+			}
+			.fchev {
+				width: 11px;
+				height: 11px;
+				flex: none;
+				color: var(--t4);
+				margin-right: -4px;
+				transition: transform 0.2s var(--out);
+			}
+			&.closed .fchev {
+				transform: rotate(-90deg);
+			}
+			.fic {
+				width: 13px;
+				height: 13px;
+				flex: none;
+				color: var(--t3);
+			}
+			.ki-count {
+				margin-left: auto;
+				font: 11px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t4);
+			}
+		}
+		.sf-work-review.touch & {
+			--ki-row: 48px;
+			.ki-head {
+				height: 48px;
+			}
+			.ki-seg {
+				height: 44px;
+				button {
+					width: 44px;
+				}
+			}
+		}
+	}
+}

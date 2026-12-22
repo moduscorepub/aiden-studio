@@ -1,0 +1,5 @@
+<sf-col gap="md">
+<sf-tool name="bash" title="Run" target="rm -rf dist build" targetKind="command" status="ask" confirm="card" :ask='{"scope":"once"}'></sf-tool>
+<sf-tool name="bash" title="Bash" target="rm -rf dist build" targetKind="command" status="ask" confirm="strip"></sf-tool>
+<sf-tool name="bash" title="Bash" target="rm -rf dist build" targetKind="command" status="ask" confirm="scopes" :ask='{"text":"Let bash run rm -rf?","scopes":[{"id":"once","label":"Only this time"},{"id":"session","label":"For this session"},{"id":"repo","label":"Always, in this repo"}]}'></sf-tool>
+</sf-col>

@@ -1,0 +1,107 @@
+[error.ambiguous_fraction]
+en = "ambiguous fraction: use `{command}`"
+fr = "Fraction ambiguë : utilisez `{command}`"
+
+[error.at_byte]
+en = "{reason} at byte {offset}"
+fr = "{reason} à l’octet {offset}"
+
+[error.double_subscript]
+en = "double subscript"
+fr = "Double indice"
+
+[error.double_superscript]
+en = "double superscript"
+fr = "Double exposant"
+
+[error.group_end]
+en = "unexpected end of group"
+fr = "Fin de groupe inattendue"
+
+[error.invalid_color]
+en = "invalid color `{color}`"
+fr = "Couleur non valide : `{color}`"
+
+[error.invalid_column_alignment]
+en = "invalid column alignment `{alignment}`"
+fr = "Alignement de colonne non valide : `{alignment}`"
+
+[error.invalid_column_count]
+en = "invalid column count `{count}`"
+fr = "Nombre de colonnes non valide : `{count}`"
+
+[error.invalid_column_spec]
+en = "invalid column specification `{spec}`"
+fr = "Spécification de colonne non valide : `{spec}`"
+
+[error.invalid_delimiter]
+en = "invalid delimiter"
+fr = "Délimiteur non valide"
+
+[error.invalid_dimension]
+en = "invalid dimension"
+fr = "Dimension non valide"
+
+[error.invalid_genfrac_style]
+en = "invalid `{command}` style"
+fr = "Style de `{command}` non valide"
+
+[error.invalid_smash_option]
+en = "invalid `{command}` option"
+fr = "Option de `{command}` non valide"
+
+[error.mismatched_environment]
+en = "`{end}{{{end_name}}}` does not match `{begin}{{{begin_name}}}`"
+fr = "`{end}{{{end_name}}}` ne correspond pas à `{begin}{{{begin_name}}}`"
+
+[error.misplaced_token]
+en = "misplaced `{token}`"
+fr = "`{token}` mal placé"
+
+[error.missing_argument]
+en = "missing argument for `{command}`"
+fr = "Argument manquant pour `{command}`"
+
+[error.missing_delimiter]
+en = "missing delimiter after `{command}`"
+fr = "Délimiteur manquant après `{command}`"
+
+[error.missing_end]
+en = "missing `{end}{{{name}}}`"
+fr = "`{end}{{{name}}}` manquant"
+
+[error.missing_token]
+en = "missing `{token}`"
+fr = "`{token}` manquant"
+
+[error.nesting]
+en = "formula nested too deeply"
+fr = "Formule trop profondément imbriquée"
+
+[error.unclosed_left]
+en = "`{left}` without matching `{right}`"
+fr = "`{left}` sans `{right}` correspondant"
+
+[error.unknown_environment]
+en = "unknown environment `{name}`"
+fr = "Environnement inconnu : `{name}`"
+
+[error.unmatched_end]
+en = "`{end}{{{name}}}` without `{begin}`"
+fr = "`{end}{{{name}}}` sans `{begin}`"
+
+[error.unmatched_middle]
+en = "`{middle}` without `{left}`"
+fr = "`{middle}` sans `{left}`"
+
+[error.unmatched_right]
+en = "`{right}` without `{left}`"
+fr = "`{right}` sans `{left}`"
+
+[error.unmatched_token]
+en = "unmatched `{token}`"
+fr = "`{token}` sans élément correspondant"
+
+[error.unterminated_math]
+en = "unterminated math in text"
+fr = "Expression mathématique non fermée dans le texte"

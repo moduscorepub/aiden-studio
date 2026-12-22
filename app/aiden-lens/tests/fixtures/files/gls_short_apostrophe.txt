@@ -1,0 +1,1 @@
+"Bob's notes"   'a"b'\''c'    [01;34mdocs[0m  $'tab\there'

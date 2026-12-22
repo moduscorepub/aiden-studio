@@ -1,0 +1,33 @@
+<meta name="width" content="1200">
+<meta name="font" content="sans">
+<sf-row id="main.head" justify="between" align="center">
+<sf-text id="main.head.t" :spans='[{"t": "Deploys", "s": "title"}, {"t": "   prod · eu-west-1 · updated 2 min ago", "s": "muted"}]'></sf-text>
+<sf-row id="main.head.end" gap="sm" align="center">
+<sf-badge tone="pending" text="Canary running"></sf-badge>
+<sf-badge tone="success" text="Connected"></sf-badge>
+<sf-button icon="repeat" :keys='["r"]' :actions='{"click":"refresh"}'>Refresh</sf-button>
+</sf-row>
+</sf-row>
+<sf-stats id="main.stats" :items='[{"label": "Services", "value": "6", "sub": "1 degraded · 1 down"}, {"label": "Error rate", "value": "0.42%", "tone": "warning", "sub": "last 15 min"}, {"label": "p95 latency", "value": "182 ms", "sub": "target 250 ms"}, {"label": "Awaiting promotion", "value": "2", "tone": "pending", "sub": "search, notifications"}]'></sf-stats>
+<sf-tabs id="main.nav" active="services" :items='[{"id": "services", "label": [{"t": "Services "}, {"t": "6", "s": "muted"}]}, {"id": "deploys", "label": [{"t": "Deploys "}, {"t": "41", "s": "muted"}]}, {"id": "alerts", "label": [{"t": "Alerts "}, {"t": "2", "s": "muted"}]}, {"id": "config", "label": "Config"}]'></sf-tabs>
+<sf-row id="main.view" gap="lg" align="stretch">
+<sf-col id="main.view.list" :grow="1" :basis="0">
+<sf-row id="main.view.list.bar" justify="between" align="center">
+<sf-text :spans='[{"t": "Canaries first, then by health", "s": "muted"}]'></sf-text>
+<sf-tabs id="main.view.list.bar.filter" variant="segmented" active="all" :items='[{"id": "all", "label": "All"}, {"id": "attention", "label": "Needs attention"}]'></sf-tabs>
+</sf-row>
+<sf-table id="main.view.list.table" selectable selected="search" :cols='[{"id": "name", "head": "Service", "grow": 1, "truncate": "middle", "priority": 9}, {"id": "state", "head": "State", "priority": 6}, {"id": "version", "head": "Version", "mono": true, "priority": 2}, {"id": "p95", "head": "p95", "align": "end", "mono": true, "priority": 8}, {"id": "err", "head": "Errors", "align": "end", "mono": true, "priority": 7}, {"id": "trend", "head": "Latency", "priority": 3}, {"id": "deployed", "head": "Deployed", "align": "end", "priority": 1}]' :rows='[{"id": "search", "cells": {"name": {"text": "search", "dot": "pending"}, "state": [{"t": "canary", "s": "pending"}], "version": "3.2.0-rc.1", "p95": "214 ms", "err": "0.40%", "trend": {"spark": {"values": [180, 184, 190, 201, 208, 214]}}, "deployed": [{"t": "25 min ago", "s": "muted"}]}}, {"id": "notifications", "cells": {"name": {"text": "notifications", "dot": "pending"}, "state": [{"t": "canary", "s": "pending"}], "version": "4.1.0-rc.2", "p95": "88 ms", "err": "0.02%", "trend": {"spark": {"values": [90, 86, 88, 91, 87, 88]}}, "deployed": [{"t": "1 h ago", "s": "muted"}]}}, {"id": "billing", "cells": {"name": {"text": "billing", "dot": "warning"}, "state": [{"t": "degraded", "s": "warning"}], "version": "1.9.3", "p95": "612 ms", "err": [{"t": "2.10%", "s": "warning"}], "trend": {"spark": {"values": [240, 260, 320, 410, 530, 612]}}, "deployed": [{"t": "3 h ago", "s": "muted"}]}}, {"id": "ingest", "cells": {"name": {"text": "ingest", "dot": "error"}, "state": [{"t": "down", "s": "error"}], "version": "0.8.7", "p95": "—", "err": [{"t": "100%", "s": "error"}], "trend": {"spark": {"values": [120, 118, 125, 0, 0, 0]}}, "deployed": [{"t": "6 h ago", "s": "muted"}]}}, {"id": "api-gateway", "cells": {"name": {"text": "api-gateway", "dot": "success"}, "state": [{"t": "live", "s": "muted"}], "version": "2.4.1", "p95": "182 ms", "err": "0.12%", "trend": {"spark": {"values": [176, 181, 179, 184, 180, 182]}}, "deployed": [{"t": "2 d ago", "s": "muted"}]}}, {"id": "auth", "cells": {"name": {"text": "auth", "dot": "success"}, "state": [{"t": "live", "s": "muted"}], "version": "5.0.2", "p95": "96 ms", "err": "0.01%", "trend": {"spark": {"values": [98, 95, 97, 94, 96, 96]}}, "deployed": [{"t": "5 d ago", "s": "muted"}]}}]'></sf-table>
+</sf-col>
+<sf-card id="main.view.detail" head="search" meta="3.2.0-rc.1" end="main.view.detail.end" :min='{"w": "44ch"}' :max='{"w": "56ch"}'>
+<sf-button id="main.view.detail.end" variant="primary" size="sm" :keys='["p"]' :actions='{"click":"promote"}'>Promote</sf-button>
+<sf-kv :items='[{"k": "State", "v": [{"t": "canary", "s": "pending"}, {"t": " · 10% of traffic for 25 min", "s": "muted"}]}, {"k": "Instances", "v": [{"t": "3/3", "s": "mono"}]}, {"k": "p95", "v": [{"t": "214 ms", "s": "mono"}, {"t": "  182 ms on 3.1.4", "s": "muted"}]}, {"k": "Errors", "v": [{"t": "0.40%", "s": "mono"}, {"t": "  0.38% on 3.1.4", "s": "muted"}]}, {"k": "Image", "v": [{"t": "ghcr.io/acme/search:3.2.0-rc.1", "s": "mono"}]}, {"k": "Deployed by", "v": [{"t": "maya"}, {"t": " · 25 min ago", "s": "muted"}]}]'></sf-kv>
+<sf-row id="main.view.detail.acts" gap="sm">
+<sf-button size="sm" :keys='["l"]' :actions='{"click":"logs"}'>Logs</sf-button>
+<sf-button size="sm" :keys='["shift","r"]' :actions='{"click":"restart"}'>Restart</sf-button>
+<sf-button variant="danger" size="sm" icon="history" :keys='["b"]' :actions='{"click":"rollback"}'>Roll back</sf-button>
+</sf-row>
+</sf-card>
+</sf-row>
+<sf-dock>
+<sf-text id="dock.keys" :spans='[{"t": "tab", "s": "key"}, {"t": " views  ", "s": "muted"}, {"t": "up", "s": "key"}, {"t": "down", "s": "key"}, {"t": " select  ", "s": "muted"}, {"t": "p", "s": "key"}, {"t": " promote  ", "s": "muted"}, {"t": "l", "s": "key"}, {"t": " logs  ", "s": "muted"}, {"t": "shift+r", "s": "key"}, {"t": " restart  ", "s": "muted"}, {"t": "b", "s": "key"}, {"t": " roll back  ", "s": "muted"}, {"t": "r", "s": "key"}, {"t": " refresh  ", "s": "muted"}, {"t": "q", "s": "key"}, {"t": " quit", "s": "muted"}]'></sf-text>
+</sf-dock>

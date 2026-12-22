@@ -1,0 +1,30 @@
+/* Replaces mdBook's Open Sans and Source Code Pro with the faces Aiden draws with: the served
+   subsets the web apps use, copies of the platform repo's `packages/ui/src/fonts`. Geist
+   (vercel/geist-font) and Ioskeley Mono Term (ahatem/IoskeleyMono, built on Iosevka) are under
+   the SIL Open Font License 1.1: `Geist-OFL.txt` and `IoskeleyMono-OFL.txt` here, which mdBook
+   copies into the book's `fonts/` with the faces. mdBook fingerprints the files; `resource`
+   names the result. */
+
+@font-face {
+	font-family: 'Geist';
+	src: url('{{ resource "fonts/Geist.woff2" }}') format('woff2');
+	font-display: swap;
+	font-style: normal;
+	font-weight: 400 600;
+}
+
+@font-face {
+	font-family: 'Ioskeley Mono Term';
+	src: url('{{ resource "fonts/IoskeleyMonoTerm-Regular.woff2" }}') format('woff2');
+	font-display: swap;
+	font-style: normal;
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: 'Ioskeley Mono Term';
+	src: url('{{ resource "fonts/IoskeleyMonoTerm-Medium.woff2" }}') format('woff2');
+	font-display: swap;
+	font-style: normal;
+	font-weight: 500;
+}

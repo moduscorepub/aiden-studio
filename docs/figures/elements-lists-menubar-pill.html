@@ -1,0 +1,18 @@
+<meta name="width" content="460">
+<meta name="font" content="sans">
+<style>.room { height: 170px }</style>
+<sf-menubar id="main.bar" variant="pill" icon="bolt" open="services" active="all"
+	:menus='[
+		{"id":"deploys","label":"Deploys","items":[{"id":"recent","label":"Recent deploys"}]},
+		{"id":"services","label":"Services","items":[
+			{"id":"all","label":"All services","icon":"list"},
+			{"id":"degraded","label":"Degraded","icon":"warn"},
+			{"id":"paused","label":"Paused","icon":"eye"},
+			"-",
+			{"id":"new","label":"New service…","icon":"plus","keys":["N"]}
+		]},
+		{"id":"logs","label":"Logs","items":[{"id":"tail","label":"Tail logs"}]},
+		{"id":"settings","label":"Settings","items":[{"id":"prefs","label":"Preferences…"}]}
+	]'
+></sf-menubar>
+<div class="room"></div>

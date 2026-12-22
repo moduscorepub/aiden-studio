@@ -1,0 +1,215 @@
+[export.input_prompt]
+en = "In [{count}]:"
+fr = "Entrée [{count}] :"
+
+[export.output_prompt]
+en = "Out[{count}]:"
+fr = "Sortie [{count}] :"
+
+[fields.a_cell_s_input]
+en = "a cell's input"
+fr = "l’entrée d’une cellule"
+
+[fields.a_cell_s_metadata]
+en = "a cell's metadata"
+fr = "les métadonnées d’une cellule"
+
+[fields.a_cell_s_source]
+en = "a cell's source"
+fr = "la source d’une cellule"
+
+[fields.a_heading_s_source]
+en = "a heading's source"
+fr = "la source d’un titre"
+
+[fields.a_stream_s_text]
+en = "a stream's text"
+fr = "le texte d’un flux"
+
+[fields.metadata]
+en = "the notebook metadata"
+fr = "les métadonnées du notebook"
+
+[fields.output_data]
+en = "an output's data"
+fr = "les données d’une sortie"
+
+[fields.output_metadata]
+en = "an output's metadata"
+fr = "les métadonnées d’une sortie"
+
+[fields.output_text]
+en = "an output's text"
+fr = "le texte d’une sortie"
+
+[format.expected_object]
+en = "{what} is not an object"
+fr = "{what} n’est pas un objet"
+
+[format.expected_string_line]
+en = "{what} holds a non-string line"
+fr = "{what} contient une ligne qui n’est pas une chaîne de caractères"
+
+[format.expected_text]
+en = "{what} is not text"
+fr = "{what} n’est pas du texte"
+
+[format.invalid_attachment]
+en = "attachment {name} is not a MIME bundle"
+fr = "la pièce jointe {name} n’est pas un ensemble de données MIME"
+
+[format.invalid_cells]
+en = "cells is not a list"
+fr = "cells n’est pas une liste"
+
+[format.invalid_count]
+en = "an execution count is not a count"
+fr = "un compteur d’exécution n’est pas un nombre entier"
+
+[format.invalid_output]
+en = "an output is not an object"
+fr = "une sortie n’est pas un objet"
+
+[format.invalid_root]
+en = "the top level is not an object"
+fr = "l’élément racine n’est pas un objet"
+
+[format.invalid_version]
+en = "nbformat is not a version number"
+fr = "nbformat n’est pas un numéro de version"
+
+[format.invalid_worksheets]
+en = "worksheets is not a list"
+fr = "worksheets n’est pas une liste"
+
+[format.missing_output_type]
+en = "an output has no output_type"
+fr = "une sortie n’a pas de champ output_type"
+
+[format.missing_version]
+en = "no nbformat version"
+fr = "version de nbformat manquante"
+
+[format.not_json]
+en = "not JSON: {error}"
+fr = "JSON invalide : {error}"
+
+[format.not_notebook]
+en = "not a notebook: {message}"
+fr = "ce n’est pas un notebook : {message}"
+
+[format.unknown_cell_type]
+en = "unknown cell type {kind}"
+fr = "type de cellule inconnu : {kind}"
+
+[format.unknown_output_type]
+en = "unknown output type {kind}"
+fr = "type de sortie inconnu : {kind}"
+
+[format.unsupported_version]
+en = "unsupported notebook format version {version}"
+fr = "version {version} du format de notebook non prise en charge"
+
+[interpreter.conda]
+en = "conda: {name}"
+fr = "conda : {name}"
+
+[interpreter.conda_base]
+en = "conda: base"
+fr = "conda : base"
+
+[interpreter.exited]
+en = "exited with {status}"
+fr = "s’est arrêté avec le statut {status}"
+
+[interpreter.homebrew]
+en = "Homebrew {version}"
+fr = "Homebrew {version}"
+
+[interpreter.launcher]
+en = "py launcher"
+fr = "lanceur py"
+
+[interpreter.missing_pipes]
+en = "its output pipes are missing"
+fr = "ses tubes de sortie sont manquants"
+
+[interpreter.probe]
+en = "{python}: {message}"
+fr = "{python} : {message}"
+
+[interpreter.pyenv]
+en = "pyenv {version}"
+fr = "pyenv {version}"
+
+[interpreter.python_org]
+en = "python.org {version}"
+fr = "python.org {version}"
+
+[interpreter.python_version]
+en = "Python {major}.{minor}"
+fr = "Python {major}.{minor}"
+
+[interpreter.timeout]
+en = "didn't answer within {seconds} s"
+fr = "aucune réponse dans les {seconds} s"
+
+[interpreter.unexpected_output]
+en = "unexpected output ({error})"
+fr = "sortie inattendue ({error})"
+
+[interpreter.unreadable]
+en = "cannot read its output ({error})"
+fr = "impossible de lire sa sortie ({error})"
+
+[interpreter.uv]
+en = "uv {version}"
+fr = "uv {version}"
+
+[interpreter.uv_implementation]
+en = "uv {implementation} {version}"
+fr = "uv {implementation} {version}"
+
+[interpreter.venv_parent]
+en = "{name} ({parent})"
+fr = "{name} ({parent})"
+
+[kernel.closed_output]
+en = "The kernel closed its output and stopped responding."
+fr = "Le noyau a fermé sa sortie et ne répond plus."
+
+[kernel.exit_signal]
+en = "The kernel was killed by signal {signal}."
+fr = "Le noyau a été interrompu par le signal {signal}."
+
+[kernel.exit_status]
+en = "The kernel exited with status {code}."
+fr = "Le noyau s’est arrêté avec le code {code}."
+
+[kernel.exited]
+en = "The kernel exited."
+fr = "Le noyau s’est arrêté."
+
+[kernel.install]
+en = "couldn't install the notebook kernel into {path}: {source}"
+fr = "impossible d’installer le noyau du notebook dans {path} : {source}"
+
+[kernel.missing_directory]
+en = "the working directory {path} doesn't exist"
+fr = "le répertoire de travail {path} n’existe pas"
+
+[kernel.missing_pipes]
+en = "the kernel's pipes are missing"
+fr = "les tubes du noyau sont manquants"
+
+[kernel.name_version]
+en = "{name} {version}"
+fr = "{name} {version}"
+
+[kernel.name_version_environment]
+en = "{name} {version} · {env}"
+fr = "{name} {version} · {env}"
+
+[kernel.spawn]
+en = "couldn't run {python}: {source}"
+fr = "impossible d’exécuter {python} : {source}"

@@ -1,0 +1,9 @@
+<meta name="width" content="460">
+<sf-col gap="sm">
+<sf-meter :value="0.84" :thresholds='{"warn":0.8,"bad":0.95}' label="84%" total="512G" :marks='[{"at":0.9,"tone":"warning","title":"quota"}]'></sf-meter>
+<sf-row gap="lg">
+<sf-meter style="ring" size="md" :parts='[{"value":0.42,"token":"info","label":"used"},{"value":0.08,"token":"muted","label":"cache","hatch":true}]' label="50%"></sf-meter>
+<sf-meter style="blocks" :value="0.6" label="60%"></sf-meter>
+<sf-meter style="blocks" :steps="5" :value="0.6"></sf-meter>
+</sf-row>
+</sf-col>

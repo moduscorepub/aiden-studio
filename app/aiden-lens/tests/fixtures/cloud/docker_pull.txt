@@ -1,0 +1,8 @@
+1.27: Pulling from library/nginx
+a2318d6c47ec: Pull complete
+095d327c79ae: Downloading [=========================>                         ]  21.4MB/41.88MB
+bbfaa25db775: Download complete
+7bb6fb0cfb2b: Waiting
+Digest: sha256:4c0fdaa8b6341bfdeca5f18f7837462c80cff90527ee35ef185571e1c327beac
+Status: Downloaded newer image for nginx:1.27
+docker.io/library/nginx:1.27

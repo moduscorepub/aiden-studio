@@ -1,0 +1,13 @@
+[0m[35mcrates/term/src/cell.rs[0m
+[0m[32m111[0m-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+[0m[32m112[0m:[0m[1m[31mpub struct[0m Pen {
+[0m[32m113[0m-	/// Foreground color.
+--
+[0m[32m136[0m-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+[0m[32m137[0m:[0m[1m[31mpub struct[0m Multicell(NonZeroU32);
+[0m[32m138[0m-
+
+[0m[35mcrates/term/src/lib.rs[0m
+[0m[32m40[0m-#[cfg(not(target_arch = "wasm32"))]
+[0m[32m41[0m:[0m[1m[31mpub use[0m self::[0m[1m[31mpub[0mty::{ShellIntegration, SpawnOptions, TermError};
+[0m[32m42[0m-pub use self::{

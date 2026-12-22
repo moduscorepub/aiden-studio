@@ -1,0 +1,96 @@
+/* Aiden's page: the panel holding the active tab's panes, the vertical tab
+   column (#sidebar, tabs.css) and the tab bar (layouts.css) around it. */
+
+@layer defaults;
+
+@scope (html) {
+	:scope,
+	:scope body {
+		height: 100%;
+		overflow: hidden;
+	}
+	:scope body {
+		font-size: 14px;
+		container-type: inline-size;
+		container-name: tn-win;
+	}
+
+	/* Embedded TSP panes use the entire canvas. */
+	:scope.tn-embed {
+		#tabbar,
+		#widgetbar,
+		#sidebar,
+		#tn-band,
+		#ambient,
+		#tn-ph-top,
+		#statusline,
+		.tn-head {
+			display: none;
+		}
+		#panel,
+		.tn-stage {
+			inset: 0;
+		}
+	}
+}
+
+/* ---------- panel */
+@scope (#panel) {
+	:scope {
+		position: fixed;
+		inset: 0;
+		z-index: 10;
+		background: var(--bg-3);
+		/* clip, not hidden: as a scroll container, the parked pile hanging below
+		   the edge gave it room to scroll, and scrollIntoView (omp's rewind page)
+		   shifted the whole stage up */
+		overflow: clip;
+	}
+}
+
+/* ---------- the vertical tab column */
+@scope (#sidebar) {
+	#sidebar {
+		gap: 10px;
+		padding-top: 4px;
+		.nav-row {
+			height: 30px;
+			font-size: 14px;
+			> .ico {
+				width: 15px;
+				height: 15px;
+			}
+		}
+	}
+}
+
+/* A needs-you card locates its source across the pane and both tab strips. */
+@scope (.tn-nd-locate) {
+	:scope {
+		outline: 1.5px solid var(--accent-ring);
+		outline-offset: -1.5px;
+	}
+}
+
+@scope (.tn-pane) {
+	/* Browser and file toolbars live in separate components. Close from
+	   the pane header when present, or from the block sheet on a phone. */
+	:scope:is(.headed, .pip) .tn-bar-x,
+	html.tn-phone .tn-bar-x {
+		display: none;
+	}
+
+	/* A pane's exit status in its header (stage.rs). */
+	.tn-exit {
+		height: 18px;
+		padding: 0 6px;
+		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		font: 500 11px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+		box-shadow: inset 0 0 0 1px var(--bad-border);
+	}
+}

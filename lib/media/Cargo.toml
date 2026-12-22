@@ -1,0 +1,24 @@
+[package]
+name = "aiden-media"
+description = "App-facing SVG loading, fonts, and a lazily prepared GPU drawing."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+parking_lot.workspace = true
+aiden-color.workspace = true
+aiden-css.workspace = true
+aiden-gfx.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-path.workspace = true
+aiden-svg.workspace = true
+aiden-svg-gfx.workspace = true
+aiden-text.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+Add dark mode toggle #128
+Open • octocat wants to merge 3 commits into main from feat/dark-mode • about 2 hours ago
++214 -37 • ✓ Checks passing
+Reviewers: hubot (Approved), monalisa (Requested)
+Assignees: octocat
+Labels: enhancement, ui
+Milestone: v2.0
+
+
+  ## Summary
+
+  Adds a **dark mode** toggle to settings.
+
+  - persists the choice
+  - follows the system by default
+
+
+———————— Not showing 2 comments ————————
+
+
+View this pull request on GitHub: https://github.com/acme/widgets/pull/128

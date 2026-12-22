@@ -1,0 +1,11 @@
+--- FAIL: TestAddWrong (0.00s)
+    calc_test.go:13: computing 4
+    calc_test.go:15: Add(2, 2) = 4; want 5
+--- FAIL: TestSub (0.00s)
+    --- FAIL: TestSub/two (0.00s)
+        calc_test.go:23: sub failed
+FAIL
+FAIL	example.com/demo/calc	0.005s
+?   	example.com/demo/cmd/app	[no test files]
+ok  	example.com/demo/util	0.006s
+FAIL

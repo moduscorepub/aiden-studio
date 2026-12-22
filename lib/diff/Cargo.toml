@@ -1,0 +1,16 @@
+[package]
+name = "aiden-diff"
+description = "jsdiff-compatible diff primitives: the Myers O(ND) core, line and word changes and unified-diff hunks over UTF-8 text and raw bytes."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[lints]
+workspace = true

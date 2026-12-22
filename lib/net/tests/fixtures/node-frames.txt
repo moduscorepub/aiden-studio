@@ -1,0 +1,109 @@
+# The node relay's wire format (`GET /node`, WebSocket subprotocols
+# `aiden-relay.v1` through `aiden-relay.v4`) as test vectors, read by both
+# implementations' tests: aiden-net's client
+# (crates/net/src/relay/proto.rs) and this service
+# (node_frames_test.go). Change the format here first; both suites then fail
+# until they agree with it. The v4 registration proofs, with real keys, are
+# in node-proofs.txt.
+#
+# Each binary WebSocket message holds frames back to back: a type byte, the
+# body's length as a little-endian u16, the body. Integers are little-endian.
+#
+# One vector a line, six fields separated by " | ":
+#   name | use | version | message hex | what it reads as | description
+# use: "both" (encoding the frames gives the message bytes exactly, and
+# reading the bytes gives the frames), "read" (reading only: what a reader
+# must accept or refuse), "proof" (no message: a registration signature).
+# version: the layout the message is in, "1" for v1–v3 links (32-byte
+# Ed25519 ids) or "4" for v4 links (33-byte ids: a tag, 00 an Ed25519 key
+# or 01 the SHA-256 of a hybrid key's SubjectPublicKeyInfo, then 32 bytes).
+# What it reads as: the frames in order, separated by "; ", each
+# "<kind> <field>=<value> ...", then optionally the error the reader stops
+# with: "!truncated" (a header or body runs past the message) or
+# "!body=<type byte, hex>" (a body too short for its type, or malformed).
+# Values: bytes as hex ("-": none), ids as the bytes the version carries
+# (64 hex digits in version 1, 66 in version 4), unsigned integers in
+# decimal, socket addresses as 203.0.113.9:4433 or [2001:db8::1]:443.
+#
+# Frame kinds and their type bytes: auth 01 (node, sig; v4: spki, sig,
+# alias), connect 02 (peer), send 03 (route, datagram), ping 04 (n), release
+# 05 (route), send-to 06 (peer, datagram; v2 and later), signal 07 (peer,
+# payload; v3 and later), key 08 (peer; v4 only), challenge 81 (nonce),
+# welcome 82 (observed), route 83 (peer, route, observed), no-peer 84
+# (peer), recv 85 (route, datagram), pong 86 (n), gone 87 (route), closing
+# 88 (reason, retry_ms), signal-from 89 (peer, observed, payload; v3 and
+# later), no-signal 8a (peer; v3 and later), peer-key 8b (peer, spki; v4
+# only). Closing reasons: 1 replaced, 2 restarting, 3 limited, 4 protocol,
+# 5 refused.
+#
+# A v4 auth body is spki_len u16, spki, sig_len u16, sig, then either
+# nothing or an alias of exactly 96 bytes (an Ed25519 key and its signature
+# over the v1 challenge); any other remainder is a body error, unlike other
+# kinds, whose longer bodies are read. A peer-key's spki is the rest of its
+# body. Codec vectors use short fake spki and sig bytes: the codec does not
+# check them. An id tag other than 00 or 01 is a body error. A v1–v3 reader
+# does not know key or peer-key and skips them.
+auth | both | 1 | 016000070707070707070707070707070707070707070707070707070707070707070709090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909 | auth node=0707070707070707070707070707070707070707070707070707070707070707 sig=09090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909 | node → relay: its id and its signature over the challenge
+connect | both | 1 | 0220000707070707070707070707070707070707070707070707070707070707070707 | connect peer=0707070707070707070707070707070707070707070707070707070707070707 | node → relay: a route to peer, please
+send | both | 1 | 03080003000000deadbeef | send route=3 datagram=deadbeef | node → relay: a datagram for route 3's peer
+send-empty | both | 1 | 03040003000000 | send route=3 datagram=- | node → relay: an empty datagram is a datagram
+send-to | both | 1 | 0624000707070707070707070707070707070707070707070707070707070707070707deadbeef | send-to peer=0707070707070707070707070707070707070707070707070707070707070707 datagram=deadbeef | node → relay (v2 links): a datagram for peer, over the route the node's connect asked for, before the route's answer arrives
+send-to-empty | both | 1 | 0620000707070707070707070707070707070707070707070707070707070707070707 | send-to peer=0707070707070707070707070707070707070707070707070707070707070707 datagram=- | node → relay (v2 links): an empty datagram is a datagram
+connect-send-to | both | 1 | 02200007070707070707070707070707070707070707070707070707070707070707070624000707070707070707070707070707070707070707070707070707070707070707deadbeef | connect peer=0707070707070707070707070707070707070707070707070707070707070707; send-to peer=0707070707070707070707070707070707070707070707070707070707070707 datagram=deadbeef | node → relay (v2 links): a dial's first message, the route's request and the datagram behind it
+ping | both | 1 | 040800ffffffffffffffff | ping n=18446744073709551615 | node → relay: is the link alive?
+release | both | 1 | 05040004000000 | release route=4 | node → relay: the node no longer needs route 4
+challenge | both | 1 | 8120000101010101010101010101010101010101010101010101010101010101010101 | challenge nonce=0101010101010101010101010101010101010101010101010101010101010101 | relay → node: prove your id over this nonce
+welcome-v4 | both | 1 | 82070004cb0071095111 | welcome observed=203.0.113.9:4433 | relay → node: registered; its address as the relay sees it (family 4, address, port LE)
+welcome-v6 | both | 1 | 8213000620010db8000000000000000000000001bb01 | welcome observed=[2001:db8::1]:443 | relay → node: registered, seen over IPv6 (family 6)
+welcome-port-0 | both | 1 | 82070004c63364070000 | welcome observed=198.51.100.7:0 | relay → node: behind a TLS terminator the relay knows no port
+route | both | 1 | 8337000707070707070707070707070707070707070707070707070707070707070707ffffffff0620010db8000000000000000000000001bb01 | route peer=0707070707070707070707070707070707070707070707070707070707070707 route=4294967295 observed=[2001:db8::1]:443 | relay → node: route 4294967295 leads to peer, seen at that address
+no-peer | both | 1 | 8420000707070707070707070707070707070707070707070707070707070707070707 | no-peer peer=0707070707070707070707070707070707070707070707070707070707070707 | relay → node: peer has no link to this relay
+recv | both | 1 | 850600050000000102 | recv route=5 datagram=0102 | relay → node: a datagram from route 5's peer
+pong | both | 1 | 8608000100000000000000 | pong n=1 | relay → node: the answer to ping 1
+gone | both | 1 | 87040006000000 | gone route=6 | relay → node: route 6 ended
+closing-replaced | both | 1 | 8805000130750000 | closing reason=1 retry_ms=30000 | relay → node: a newer link registered the node; come back in 30 s
+closing-restarting | both | 1 | 88050002dc050000 | closing reason=2 retry_ms=1500 | relay → node: the relay is restarting; come back in 1.5 s
+closing-limited | both | 1 | 8805000360ea0000 | closing reason=3 retry_ms=60000 | relay → node: over the network's limits
+closing-protocol | both | 1 | 8805000400000000 | closing reason=4 retry_ms=0 | relay → node: the node broke the protocol or failed its proof
+closing-unknown | both | 1 | 880500c800000000 | closing reason=200 retry_ms=0 | relay → node: a reason a later version added
+batch | both | 1 | 860800020000000000000085050005000000aa87040006000000 | pong n=2; recv route=5 datagram=aa; gone route=6 | several frames back to back in one message
+read-unknown-skipped | read | 1 | 7f0200aabb0408000500000000000000 | ping n=5 | a frame type the reader does not know is skipped
+read-longer-body | read | 1 | 0409000500000000000000ff | ping n=5 | a body longer than its type needs (a later version's additions) is read
+read-truncated-header | read | 1 | 04080001000000000000000220 | ping n=1 !truncated | a frame header cut short ends the message
+read-truncated-body | read | 1 | 02200007070707070707070707070707070707070707070707070707070707070707 | !truncated | a body shorter than its length field ends the message
+read-short-body | read | 1 | 021f00070707070707070707070707070707070707070707070707070707070707070408000100000000000000 | !body=02 | a body too short for its type is an error, and nothing after it is read
+read-bad-family | read | 1 | 82070005010203040000 | !body=82 | an address family other than 4 or 6 is an error
+read-short-send-to | read | 1 | 061f0007070707070707070707070707070707070707070707070707070707070707 | !body=06 | a send-to body shorter than its peer is an error
+proof | proof | 1 | - | proof seed=2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a node=197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61 nonce=0505050505050505050505050505050505050505050505050505050505050505 sig=492ceb9db20d52b93fb799e183c3ddc4872e59ecc5bb67e59a93371e1694fd98d37a6a9eb465f77d264cc9206e173d4fed084095c41068f5346a2feaa8a5c403 | the Ed25519 node of seed, and its Auth signature over "aiden-relay v1 challenge" || nonce
+signal | both | 1 | 0724000707070707070707070707070707070707070707070707070707070707070707deadbeef | signal peer=0707070707070707070707070707070707070707070707070707070707070707 payload=deadbeef | node → relay (v3 links): an opaque signaling payload for peer
+signal-empty | both | 1 | 0720000707070707070707070707070707070707070707070707070707070707070707 | signal peer=0707070707070707070707070707070707070707070707070707070707070707 payload=- | node → relay (v3 links): an empty signaling payload
+signal-from-v4 | both | 1 | 892900070707070707070707070707070707070707070707070707070707070707070704cb0071095111cafe | signal-from peer=0707070707070707070707070707070707070707070707070707070707070707 observed=203.0.113.9:4433 payload=cafe | relay → node (v3 links): a signaling payload from peer, with its relay-observed IPv4 address
+signal-from-v6 | both | 1 | 89350007070707070707070707070707070707070707070707070707070707070707070620010db8000000000000000000000001bb010102 | signal-from peer=0707070707070707070707070707070707070707070707070707070707070707 observed=[2001:db8::1]:443 payload=0102 | relay → node (v3 links): a signaling payload from peer, with its relay-observed IPv6 address
+no-signal | both | 1 | 8a20000707070707070707070707070707070707070707070707070707070707070707 | no-signal peer=0707070707070707070707070707070707070707070707070707070707070707 | relay → node (v3 links): peer is linked but does not speak v3 signaling
+read-short-signal | read | 1 | 071f0007070707070707070707070707070707070707070707070707070707070707 | !body=07 | a signal body shorter than its peer is an error
+read-short-signal-from | read | 1 | 8920000707070707070707070707070707070707070707070707070707070707070707 | !body=89 | a signal-from body missing its observed address is an error
+read-short-no-signal | read | 1 | 8a1f0007070707070707070707070707070707070707070707070707070707070707 | !body=8a | a no-signal body shorter than its peer is an error
+v4-auth | both | 4 | 0108000300aabbcc0100dd | auth spki=aabbcc sig=dd alias=- | node → relay (v4 links): its hybrid key's SubjectPublicKeyInfo and its hybrid signature over the v4 challenge; no alias
+v4-auth-alias | both | 4 | 0168000300aabbcc0100dd070707070707070707070707070707070707070707070707070707070707070709090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909 | auth spki=aabbcc sig=dd alias=070707070707070707070707070707070707070707070707070707070707070709090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909 | node → relay (v4 links): an upgraded node's auth with its alias, the Ed25519 key it had and that key's signature over the v1 challenge
+v4-connect | both | 4 | 022100010707070707070707070707070707070707070707070707070707070707070707 | connect peer=010707070707070707070707070707070707070707070707070707070707070707 | node → relay (v4 links): a route to the hybrid node peer, please
+v4-connect-ed25519 | both | 4 | 022100000707070707070707070707070707070707070707070707070707070707070707 | connect peer=000707070707070707070707070707070707070707070707070707070707070707 | node → relay (v4 links): a route to the Ed25519 node peer (tag 00), please
+v4-send-to | both | 4 | 062500010707070707070707070707070707070707070707070707070707070707070707deadbeef | send-to peer=010707070707070707070707070707070707070707070707070707070707070707 datagram=deadbeef | node → relay (v4 links): a datagram for peer, over the route the node's connect asked for
+v4-connect-send-to | both | 4 | 022100010707070707070707070707070707070707070707070707070707070707070707062500010707070707070707070707070707070707070707070707070707070707070707deadbeef | connect peer=010707070707070707070707070707070707070707070707070707070707070707; send-to peer=010707070707070707070707070707070707070707070707070707070707070707 datagram=deadbeef | node → relay (v4 links): a dial's first message, the route's request and the datagram behind it
+v4-signal | both | 4 | 072500010707070707070707070707070707070707070707070707070707070707070707deadbeef | signal peer=010707070707070707070707070707070707070707070707070707070707070707 payload=deadbeef | node → relay (v4 links): an opaque signaling payload for peer
+v4-key | both | 4 | 082100010707070707070707070707070707070707070707070707070707070707070707 | key peer=010707070707070707070707070707070707070707070707070707070707070707 | node → relay (v4 links): the SubjectPublicKeyInfo of the hybrid node peer, please
+v4-route | both | 4 | 833800010707070707070707070707070707070707070707070707070707070707070707ffffffff0620010db8000000000000000000000001bb01 | route peer=010707070707070707070707070707070707070707070707070707070707070707 route=4294967295 observed=[2001:db8::1]:443 | relay → node (v4 links): route 4294967295 leads to peer, seen at that address
+v4-route-ed25519 | both | 4 | 832c000007070707070707070707070707070707070707070707070707070707070707070300000004cb0071095111 | route peer=000707070707070707070707070707070707070707070707070707070707070707 route=3 observed=203.0.113.9:4433 | relay → node (v4 links): a route to the Ed25519 node peer, which named this node by its alias
+v4-no-peer | both | 4 | 842100010707070707070707070707070707070707070707070707070707070707070707 | no-peer peer=010707070707070707070707070707070707070707070707070707070707070707 | relay → node (v4 links): peer has no link to this relay, or this node has no id of peer's kind
+v4-signal-from | both | 4 | 892a0001070707070707070707070707070707070707070707070707070707070707070704cb0071095111cafe | signal-from peer=010707070707070707070707070707070707070707070707070707070707070707 observed=203.0.113.9:4433 payload=cafe | relay → node (v4 links): a signaling payload from peer, with its relay-observed address
+v4-no-signal | both | 4 | 8a2100000707070707070707070707070707070707070707070707070707070707070707 | no-signal peer=000707070707070707070707070707070707070707070707070707070707070707 | relay → node (v4 links): peer is linked but does not speak signaling
+v4-peer-key | both | 4 | 8b2400010707070707070707070707070707070707070707070707070707070707070707aabbcc | peer-key peer=010707070707070707070707070707070707070707070707070707070707070707 spki=aabbcc | relay → node (v4 links): the SubjectPublicKeyInfo peer proved (rest of the body)
+v4-batch | both | 4 | 8608000200000000000000832c000107070707070707070707070707070707070707070707070707070707070707070500000004cb007109511187040006000000 | pong n=2; route peer=010707070707070707070707070707070707070707070707070707070707070707 route=5 observed=203.0.113.9:4433; gone route=6 | relay → node (v4 links): frames whose layout v4 keeps, back to back with a route
+v4-read-unknown-tag | read | 4 | 022100020707070707070707070707070707070707070707070707070707070707070707 | !body=02 | an id tag other than 00 or 01 is an error
+v4-read-truncated-id | read | 4 | 0220000107070707070707070707070707070707070707070707070707070707070707 | !body=02 | a 32-byte id on a v4 link is an error
+v4-read-longer-connect | read | 4 | 022200010707070707070707070707070707070707070707070707070707070707070707ff | connect peer=010707070707070707070707070707070707070707070707070707070707070707 | a body longer than its type needs is read
+v4-read-auth-remainder | read | 4 | 0109000300aabbcc0100ddff | !body=01 | a v4 auth with bytes after its signature that are not a 96-byte alias is an error
+v4-read-auth-short-alias | read | 4 | 0167000300aabbcc0100dd0707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707 | !body=01 | a v4 auth whose alias is short of 96 bytes is an error
+v4-read-auth-short-spki | read | 4 | 0105000400aabbcc | !body=01 | a v4 auth whose spki runs past its body is an error
+v4-read-short-peer-key | read | 4 | 8b20000107070707070707070707070707070707070707070707070707070707070707 | !body=8b | a peer-key body shorter than its peer is an error
+v4-read-short-route | read | 4 | 8323000107070707070707070707070707070707070707070707070707070707070707070500 | !body=83 | a route body missing its route id is an error
+read-v1-skips-key | read | 1 | 0821000107070707070707070707070707070707070707070707070707070707070707078b2400010707070707070707070707070707070707070707070707070707070707070707aabbcc0408000500000000000000 | ping n=5 | a v1–v3 reader does not know key and peer-key: it skips them

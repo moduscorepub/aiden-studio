@@ -1,0 +1,237 @@
+{
+	"about": "set: shallow merge, null deletes, non-object props and unknown ids rejected",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"c1",
+						{
+							"tone": "success",
+							"status": "done",
+							"took": 1840
+						}
+					],
+					[
+						"set",
+						"c1",
+						{
+							"role": null,
+							"collapsed": true,
+							"preview": {
+								"lines": 10
+							}
+						}
+					],
+					[
+						"set",
+						"c1",
+						[]
+					],
+					[
+						"set",
+						"c1",
+						"x"
+					],
+					[
+						"set",
+						"c1",
+						null
+					],
+					[
+						"set",
+						"ghost",
+						{
+							"a": 1
+						}
+					],
+					[
+						"set",
+						"h1",
+						{
+							"spans": [
+								{
+									"t": "Edited ",
+									"s": "muted"
+								},
+								{
+									"t": "cell.rs",
+									"s": "path"
+								}
+							]
+						}
+					],
+					[
+						"set",
+						"c1",
+						{
+							"preview": {
+								"lines": 3
+							}
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "success",
+								"status": "done",
+								"took": 1840,
+								"collapsed": true,
+								"preview": {
+									"lines": 3
+								}
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash",
+										"spans": [
+											{
+												"t": "Edited ",
+												"s": "muted"
+											},
+											{
+												"t": "cell.rs",
+												"s": "path"
+											}
+										]
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 2,
+				"msg": "set props must be an object"
+			},
+			{
+				"s": 2,
+				"op": 3,
+				"msg": "set props must be an object"
+			},
+			{
+				"s": 2,
+				"op": 4,
+				"msg": "set props must be an object"
+			},
+			{
+				"s": 2,
+				"op": 5,
+				"msg": "unknown id ghost"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

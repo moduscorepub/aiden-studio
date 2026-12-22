@@ -1,0 +1,203 @@
+[bundle.executable]
+en = "{path} names no executable"
+fr = "{path} ne désigne aucun exécutable"
+
+[bundle.helper]
+en = "{helper} needs its executable: --helper PATH"
+fr = "{helper} nécessite son exécutable : --helper PATH"
+
+[bundle.icon]
+en = "document icon {path}: {error}"
+fr = "Icône de document {path} : {error}"
+
+[bundle.not_a_bundle]
+en = "{path} exists and is not an app bundle"
+fr = "{path} existe, mais n’est pas un paquet d’application"
+
+[bundle.not_a_file]
+en = "not a file"
+fr = "Ce n’est pas un fichier"
+
+[bundle.write]
+en = "{path}: {error}"
+fr = "{path} : {error}"
+
+[cli.associate_arguments]
+en = "{verb} takes no arguments"
+fr = "{verb} n’accepte aucun argument"
+
+[cli.associate_done]
+en = "{app}: {done} {name} ({id}) for this user:\n{associations}"
+fr = "{app} : {name} ({id}) {done} pour cet utilisateur :\n{associations}"
+
+[cli.associate_failure]
+en = "{verb}: {error}"
+fr = "{verb} : {error}"
+
+[cli.associate_folders]
+en = "  folders"
+fr = "  dossiers"
+
+[cli.associate_handler]
+en = "  default handler of {scheme}://: {answer}"
+fr = "  gestionnaire par défaut pour {scheme}:// : {answer}"
+
+[cli.associate_nothing]
+en = "{app}: nothing to {verb}"
+fr = "{app} : aucune association à modifier avec {verb}"
+
+[cli.associate_terminal]
+en = "  terminal emulator"
+fr = "  émulateur de terminal"
+
+[cli.associate_unavailable]
+en = "{verb}: built without the `associations` feature"
+fr = "{verb} : compilé sans la fonctionnalité `associations`"
+
+[cli.bundle_argument]
+en = "bundle: unexpected argument {other}"
+fr = "bundle : argument inattendu : {other}"
+
+[cli.bundle_error]
+en = "bundle: {error}"
+fr = "bundle : {error}"
+
+[cli.bundle_executable]
+en = "bundle: cannot find this executable: {error}"
+fr = "bundle : impossible de trouver cet exécutable : {error}"
+
+[cli.bundle_file]
+en = "bundle: {file}: {error}"
+fr = "bundle : {file} : {error}"
+
+[cli.bundle_icon]
+en = "bundle: only macOS builds embed the app icon; pass its .icns with --icns FILE"
+fr = "bundle : seules les versions compilées pour macOS intègrent l’icône de l’application ; indiquez son fichier .icns avec --icns FILE"
+
+[cli.bundle_macos_only]
+en = "bundle: app bundles hold a macOS executable; name the macOS build with --exe PATH"
+fr = "bundle : les paquets d’application contiennent un exécutable macOS ; indiquez cet exécutable avec --exe PATH"
+
+[cli.bundle_written]
+en = "{app}: wrote {path} ({id} {version})"
+fr = "{app} : {path} écrit ({id} {version})"
+
+[cli.current_handler]
+en = "this app"
+fr = "cette application"
+
+[cli.failure]
+en = "{app}: {error}"
+fr = "{app} : {error}"
+
+[cli.help_arguments]
+en = "help takes nothing, not {arguments}"
+fr = "help n’accepte aucun argument ; reçu : {arguments}"
+
+[cli.missing_flag_value]
+en = "{flag} needs a value"
+fr = "{flag} nécessite une valeur"
+
+[cli.other_handler]
+en = "another app (or none)"
+fr = "une autre application (ou aucune)"
+
+[cli.registered]
+en = "registered"
+fr = "enregistré"
+
+[cli.unregistered]
+en = "unregistered"
+fr = "désenregistré"
+
+[cli.usage]
+en = "usage: {name} [{exit_flag}] [ARGS]\n       {name} register | unregister\n       {name} bundle [--out DIR] [--version V] [--exe PATH] [--helper PATH] [--icns FILE]\n       {name} help"
+fr = "Utilisation : {name} [{exit_flag}] [ARGS]\n       {name} register | unregister\n       {name} bundle [--out DIR] [--version V] [--exe PATH] [--helper PATH] [--icns FILE]\n       {name} help"
+
+[cli.usage_failure]
+en = "{name}: {msg}\nsee `{name} {topic}`"
+fr = "{name} : {msg}\nConsultez `{name} {topic}`"
+
+[control.no_channel]
+en = "{line}: this window has no control channel"
+fr = "{line} : cette fenêtre n’a pas de canal de commande"
+
+[control.no_extension]
+en = "no extension runs `{set}` on this window"
+fr = "Aucune extension n’exécute `{set}` dans cette fenêtre"
+
+[control.no_other_window]
+en = "this host has no other window"
+fr = "Cet hôte n’a pas d’autre fenêtre"
+
+[control.unknown_extension_command]
+en = "{head}: not a command of this extension"
+fr = "{head} : cette commande n’appartient pas à cette extension"
+
+[gpu.preference]
+en = "AIDEN_GPU={value}: expected `high-performance`, `low-power` or `cpu`"
+fr = "AIDEN_GPU={value} : valeur attendue : `high-performance`, `low-power` ou `cpu`"
+
+[gpu.rendering_on]
+en = "aiden-window: rendering on {gpu}"
+fr = "aiden-window : rendu sur {gpu}"
+
+[gpu.timestamps_unavailable]
+en = "aiden-window: GPU timestamps unavailable; reporting CPU only"
+fr = "aiden-window : horodatages GPU indisponibles ; seules les mesures CPU sont rapportées"
+
+[gpu.unavailable]
+en = "no GPU: {error}"
+fr = "Aucun GPU : {error}"
+
+[grammar.argument_missing]
+en = "{command}: missing argument"
+fr = "{command} : argument manquant"
+
+[grammar.arity]
+en = "{command}: expected {n} argument(s), got {count}"
+fr = "{command} : {n} argument(s) attendu(s), {count} reçu(s)"
+
+[grammar.bad_number]
+en = "{command}: bad number {text}"
+fr = "{command} : nombre non valide : {text}"
+
+[grammar.expected_alternatives]
+en = "expected {rest} or {last}"
+fr = "{rest} ou {last} attendu"
+
+[grammar.expected_nothing]
+en = "expected nothing"
+fr = "aucune valeur attendue"
+
+[grammar.expected_number]
+en = "{command}: expected number for {what}, got {got}"
+fr = "{command} : un nombre est attendu pour {what}, mais {got} a été reçu"
+
+[grammar.expected_one]
+en = "expected {last}"
+fr = "{last} attendu"
+
+[grammar.expected_switch]
+en = "{command}: expected on|off, got {value}"
+fr = "{command} : on|off attendu, {value} reçu"
+
+[grammar.invalid_argument]
+en = "{command}<{name}>: {error} (got {text})"
+fr = "{command}<{name}> : {error} ({text} reçu)"
+
+[grammar.nothing]
+en = "nothing"
+fr = "rien"
+
+[grammar.unterminated_string]
+en = "unterminated string"
+fr = "chaîne non terminée"
+
+[hung_gpu.invalid_list]
+en = "`hung` is not a list"
+fr = "`hung` n’est pas une liste"
+
+[hung_gpu.invalid_name]
+en = "not a name"
+fr = "ce n’est pas un nom"

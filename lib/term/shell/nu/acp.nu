@@ -1,0 +1,45 @@
+# ACP agent CLIs for the nushell integration: with AIDEN_ACP set (Aiden's
+# executable), `claude`, `codex`, `copilot`, `agy` and `vibe` open as ACP chats through
+# `aiden acp`. The terminal has nu read this file after aiden-integration.nu
+# only while AIDEN_ACP is set, so the commands stand in for ones the user's
+# own files define. A AIDEN_ACP that no longer runs leaves the CLI itself.
+
+def --wrapped claude [...args] {
+	if (which ($env.AIDEN_ACP? | default "") | is-not-empty) {
+		^$env.AIDEN_ACP acp --typed=claude ...$args
+	} else {
+		^claude ...$args
+	}
+}
+
+def --wrapped codex [...args] {
+	if (which ($env.AIDEN_ACP? | default "") | is-not-empty) {
+		^$env.AIDEN_ACP acp --typed=codex ...$args
+	} else {
+		^codex ...$args
+	}
+}
+
+def --wrapped copilot [...args] {
+	if (which ($env.AIDEN_ACP? | default "") | is-not-empty) {
+		^$env.AIDEN_ACP acp --typed=copilot ...$args
+	} else {
+		^copilot ...$args
+	}
+}
+
+def --wrapped agy [...args] {
+	if (which ($env.AIDEN_ACP? | default "") | is-not-empty) {
+		^$env.AIDEN_ACP acp --typed=agy ...$args
+	} else {
+		^agy ...$args
+	}
+}
+
+def --wrapped vibe [...args] {
+	if (which ($env.AIDEN_ACP? | default "") | is-not-empty) {
+		^$env.AIDEN_ACP acp --typed=vibe ...$args
+	} else {
+		^vibe ...$args
+	}
+}

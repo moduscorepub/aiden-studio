@@ -1,0 +1,225 @@
+/* avatar / avatars: initials marks (circle), tinted squircle tiles (square)
+   and overlapping stacks; one box shared by `.sf-avatar` and a stack's `.av` */
+
+@scope (.sf-region, .sf-avatar, .sf-avatars) {
+	.sf-avatar,
+	.sf-avatars {
+		--av-ring: var(--bg-3);
+	}
+
+	.sf-avatar,
+	.sf-avatars .av {
+		--av: 28px;
+		--av-fs: 11px;
+		--av-dot: 9px;
+		--av-r: 50%;
+		position: relative;
+		flex: none;
+		display: inline-flex;
+		width: var(--av);
+		height: var(--av);
+		vertical-align: middle;
+
+		&.s-xs {
+			--av: 16px;
+			--av-fs: 7px;
+			--av-dot: 6px;
+		}
+		&.s-sm {
+			--av: 20px;
+			--av-fs: 8.5px;
+			--av-dot: 7px;
+		}
+		&.s-lg {
+			--av: 36px;
+			--av-fs: 13.5px;
+			--av-dot: 11px;
+		}
+		&.square {
+			--av-r: calc(var(--av) * 0.3);
+		}
+
+		.av-face {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			border-radius: var(--av-r);
+			font: 600 var(--av-fs) / 1 var(--sans);
+			letter-spacing: 0.02em;
+			color: #fff;
+			text-transform: uppercase;
+			box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+			transition:
+				box-shadow 160ms var(--ease),
+				transform 160ms var(--ease);
+		}
+		.av-face {
+			position: relative;
+		}
+		/* a blob picture covers the face; the initials stay under it until it lands */
+		.av-face .sf-thumb {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+		.av-face.sf-thumb-ready {
+			background: var(--bg-1);
+			box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+		}
+		.av-face svg:not(.sf-thumb) {
+			width: 62% !important;
+			height: 62% !important;
+		}
+
+		/* a provider logo: its own colors on a quiet well */
+		&.logo .av-face {
+			background: var(--fill-2);
+			color: var(--t1);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+		/* no name, no icon: a person glyph */
+		&.blank .av-face {
+			background: var(--fill-2);
+			color: var(--t3);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+
+		/* square: the seed's hue as a tint, the initials in its ink */
+		&.square .av-face {
+			background: hsl(var(--av-h) 70% 55% / 18%);
+			color: light-dark(hsl(var(--av-h) 62% 36%), hsl(var(--av-h) 78% 76%));
+			text-transform: none;
+			font-family: var(--sans);
+			font-weight: 600;
+			box-shadow: inset 0 0 0 1px hsl(var(--av-h) 60% 50% / 14%);
+		}
+		&.square.blank .av-face {
+			background: var(--fill-2);
+			color: var(--t3);
+			box-shadow: inset 0 0 0 1px var(--l1);
+		}
+
+		/* the status dot, ringed in the surface color */
+		.av-dot {
+			position: absolute;
+			right: calc(var(--av-dot) * -0.15);
+			bottom: calc(var(--av-dot) * -0.15);
+			width: var(--av-dot);
+			height: var(--av-dot);
+			border: 2px solid var(--av-ring);
+			border-radius: 50%;
+			background: var(--t3);
+		}
+		.av-dot[data-tone='success'] {
+			background: var(--ok);
+		}
+		.av-dot[data-tone='warning'] {
+			background: var(--warn-mark, var(--warn));
+		}
+		.av-dot[data-tone='error'] {
+			background: var(--bad);
+		}
+		.av-dot[data-tone='accent'],
+		.av-dot[data-tone='info'],
+		.av-dot[data-tone='user'] {
+			background: var(--accent);
+		}
+		.av-dot[data-tone='pending'] {
+			background: var(--live);
+		}
+		&.square .av-dot {
+			right: calc(var(--av-dot) * -0.3);
+			bottom: calc(var(--av-dot) * -0.3);
+		}
+	}
+
+	.sf-avatars {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		max-width: 100%;
+		vertical-align: middle;
+
+		.av-stack {
+			display: inline-flex;
+			align-items: center;
+			flex: none;
+		}
+		/* each avatar sits on a 2px ring of the surface, so overlaps stay crisp */
+		.av {
+			width: calc(var(--av) + 4px);
+			height: calc(var(--av) + 4px);
+			padding: 2px;
+			box-sizing: border-box;
+			border-radius: 50%;
+			background: var(--av-ring);
+		}
+		.av.square {
+			border-radius: calc(var(--av) * 0.3 + 2px);
+		}
+		.av + .av {
+			margin-left: calc(var(--av) * -0.3);
+		}
+		.av.square + .av,
+		.av + .av.square {
+			margin-left: calc(var(--av) * -0.16);
+		}
+		/* the next avatar would cover a status dot: stacks show none */
+		.av .av-dot {
+			display: none;
+		}
+		.av:hover {
+			z-index: 1;
+		}
+		.av:hover .av-face {
+			transform: translateY(-1px);
+		}
+
+		/* the overflow chip */
+		.av.more {
+			width: auto;
+			min-width: calc(var(--av) + 4px);
+			border-radius: calc(var(--av) / 2 + 2px);
+		}
+		.av.more .av-face {
+			width: auto;
+			min-width: var(--av);
+			padding: 0 calc(var(--av) * 0.2);
+			box-sizing: border-box;
+			border-radius: calc(var(--av) / 2);
+			background: var(--fill-2);
+			color: var(--t2);
+			font-weight: 550;
+			font-variant-numeric: tabular-nums;
+			letter-spacing: 0;
+			box-shadow: inset 0 0 0 1px var(--l1);
+			transition:
+				background 160ms var(--ease),
+				color 160ms var(--ease);
+		}
+		.av.more:hover .av-face {
+			background: var(--fill-3);
+			color: var(--t1);
+			transform: none;
+		}
+
+		.av-label {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			color: var(--t2);
+		}
+	}
+
+	.sf-paused .sf-avatars {
+		.av-face {
+			transition: none;
+		}
+	}
+}

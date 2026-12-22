@@ -1,0 +1,6 @@
+src/a.rs-1-fn main() {
+src/a.rs:2:	let x = 1;
+src/a.rs-3-}
+--
+src/a.rs:9:let x = 2;
+src/b.rs:4:let x = 3;

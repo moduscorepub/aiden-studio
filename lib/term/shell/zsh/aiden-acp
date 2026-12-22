@@ -1,0 +1,299 @@
+# Intercepts typed ACP agent CLIs (`claude`, `codex`, `copilot`, `agy`, `vibe`) at
+# Enter so aliases, `command <cli>`, leading `VAR=val` / `env` prefixes, simple
+# wrapper functions and absolute paths open in Aiden's ACP chat instead of
+# bypassing the shell functions in kitty-integration. Sourced by
+# kitty-integration when `AIDEN_ACP` is set.
+#
+# On Enter, `_aiden_acp_resolve` tokenizes `$BUFFER` with zsh's own lexer,
+# expands aliases (tracking already-expanded names so self-referential aliases
+# expand once) and simple single-command wrapper functions, skips leading
+# `VAR=val`, `env`, `command [--]` and `nocorrect`, and checks whether the
+# resolved command is a built-in agent CLI. Compound lines, pipes, redirects,
+# `command -v`/`-p`, `env -*` and `AIDEN_TSP=0` are left untouched.
+#
+# When a line needs rewriting, the original line stays on screen (in
+# PREDISPLAY, keeping its syntax highlighting) and goes to history and OSC
+# 133;C verbatim — so alias expansions and secrets like API keys never appear
+# on screen or in history — and the rewritten command runs at the start of the
+# next precmd with the user's shell options intact (only `no_aliases` set) and
+# a local INT trap so Ctrl+C still lets `_ksi_precmd` emit OSC 133;D.
+
+[[ -o interactive && -n ${AIDEN_ACP-} ]] || 'builtin' 'return' 0
+
+# Aliases are off until the end of this file, so none of the user's rewrites it
+# as zsh reads it, and then restored.
+'builtin' 'typeset' -g _aiden_acp_aliases=${options[aliases]}
+'builtin' 'setopt' no_aliases
+
+# True (0) when any shell-lexed token in `$@` is a control operator or
+# redirection, meaning the line is not a single simple foreground command.
+_aiden_acp_has_op() {
+	'builtin' 'local' tok
+	for tok in "$@"; do
+		case $tok in
+			('|'|'||'|'|&'|'&'|'&&'|'&|'|'&!'|';'|';;'|';&'|';|'|'('|')'|'{'|'}'|'[['|']]')
+				'builtin' 'return' 0 ;;
+			([0-9]#('<'|'>')*|'&>'*)
+				'builtin' 'return' 0 ;;
+		esac
+	done
+	'builtin' 'return' 1
+}
+
+# Resolves command line `$1` (`$2` is `interactive_comments`: `on`/`off`).
+# Returns 0 with `REPLY` set to the rewritten command when `$1` invokes a
+# built-in agent CLI and would otherwise bypass `_ksi_acp`; returns 1 to leave
+# the line untouched.
+_aiden_acp_resolve() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases -o no_warn_create_global
+	[[ -n ${AIDEN_ACP-} ]] && { [[ -x $AIDEN_ACP ]] || (( $+commands[$AIDEN_ACP] )); } ||
+		'builtin' 'return' 1
+	[[ -n $1 && $1 != *$'\n'* ]] || 'builtin' 'return' 1
+	'builtin' 'local' -a words
+	if [[ $2 == on ]]; then
+		words=(${(Z+C+)1})
+	else
+		words=(${(z)1})
+	fi
+	(( $#words )) || 'builtin' 'return' 1
+	_aiden_acp_has_op "${words[@]}" && 'builtin' 'return' 1
+
+	'builtin' 'local' -a envs seen exp
+	envs=()
+	seen=()
+	'builtin' 'local' -i no_alias=0 no_func=0 rewrote=0 depth=0
+	'builtin' 'local' tok body cmd cli=''
+	while (( $#words )); do
+		while (( $#words )) && [[ ${words[1]} == [A-Za-z_][A-Za-z0-9_]#=* ]]; do
+			case ${words[1]} in
+				('AIDEN_TSP=0'|'AIDEN_TSP="0"'|"AIDEN_TSP='0'") 'builtin' 'return' 1 ;;
+			esac
+			envs+=("${words[1]}")
+			shift words
+			rewrote=1
+		done
+		(( $#words )) || 'builtin' 'return' 1
+		tok=${words[1]}
+
+		if [[ $tok == command ]] && ! (( ! no_alias && $+aliases[command] )); then
+			shift words
+			(( $#words )) || 'builtin' 'return' 1
+			if [[ ${words[1]} == '--' ]]; then
+				shift words
+				(( $#words )) || 'builtin' 'return' 1
+			elif [[ ${words[1]} == -* ]]; then
+				'builtin' 'return' 1
+			fi
+			no_alias=1
+			no_func=1
+			rewrote=1
+			continue
+		fi
+
+		if [[ $tok == env ]] && ! (( ! no_alias && $+aliases[env] )) &&
+		   ! (( ! no_func && $+functions[env] )); then
+			shift words
+			(( $#words )) || 'builtin' 'return' 1
+			[[ ${words[1]} == -* ]] && 'builtin' 'return' 1
+			no_alias=1
+			no_func=1
+			rewrote=1
+			continue
+		fi
+
+		if [[ $tok == nocorrect ]] && ! (( ! no_alias && $+aliases[nocorrect] )); then
+			shift words
+			rewrote=1
+			continue
+		fi
+
+		if (( ! no_alias && depth < 8 )) && [[ $tok != *[\'\"\\]* ]] &&
+		   (( $+aliases[$tok] )) && (( ${seen[(I)$tok]:-0} == 0 )); then
+			body=${aliases[$tok]}
+			[[ $body != *$'\n'* ]] || 'builtin' 'return' 1
+			exp=(${(z)body})
+			(( $#exp )) || 'builtin' 'return' 1
+			_aiden_acp_has_op "${exp[@]}" && 'builtin' 'return' 1
+			seen+=("$tok")
+			(( depth++ ))
+			words=("${exp[@]}" "${words[@]:1}")
+			rewrote=1
+			continue
+		fi
+
+		if (( ! no_func && depth < 8 )) && [[ $tok != *[\'\"\\]* ]] &&
+		   (( $+functions[$tok] )) && (( ${seen[(I)$tok]:-0} == 0 )); then
+			body=${functions[$tok]}
+			if [[ $body == "_ksi_acp $tok \"\$@\"" ]]; then
+				(( rewrote )) || 'builtin' 'return' 1
+				cli=$tok
+				shift words
+				break
+			fi
+			body=${body##[[:space:]]#}
+			body=${body%%[[:space:]]#}
+			[[ -n $body && $body != *$'\n'* ]] || 'builtin' 'return' 1
+			exp=(${(z)body})
+			(( $#exp )) || 'builtin' 'return' 1
+			_aiden_acp_has_op "${exp[@]}" && 'builtin' 'return' 1
+			case ${exp[-1]} in
+				('"$@"'|'$@'|'"${@}"'|'${@}')
+					exp=("${exp[@]:0:-1}")
+					(( $#exp )) || 'builtin' 'return' 1
+					[[ "${exp[*]}" == *('$'[0-9*@#]|'${'[0-9*@#]|'argv')* ]] &&
+						'builtin' 'return' 1
+					words=("${exp[@]}" "${words[@]:1}")
+					;;
+				(*)
+					(( $#words == 1 )) || 'builtin' 'return' 1
+					[[ "${exp[*]}" == *('$'[0-9*@#]|'${'[0-9*@#]|'argv')* ]] &&
+						'builtin' 'return' 1
+					words=("${exp[@]}")
+					;;
+			esac
+			seen+=("$tok")
+			(( depth++ ))
+			rewrote=1
+			continue
+		fi
+
+		cmd=${(Q)tok}
+		case $cmd in
+			(claude|codex|copilot|agy|vibe)
+				cli=$cmd
+				;;
+			# No `vibe` by path: the fallback would run the bare name PATH
+			# resolves, not the binary an explicit path names.
+			(/*/(claude|codex|copilot|agy))
+				cli=${cmd:t}
+				rewrote=1
+				;;
+			(*)
+				'builtin' 'return' 1
+				;;
+		esac
+		shift words
+		break
+	done
+
+	[[ -n $cli ]] || 'builtin' 'return' 1
+	if (( ! rewrote )) && [[ ${functions[$cli]-} == "_ksi_acp $cli \"\$@\"" ]]; then
+		'builtin' 'return' 1
+	fi
+	'builtin' 'local' -a out
+	out=("${envs[@]}" command "${(q)AIDEN_ACP}" acp "--typed=$cli" "${words[@]}")
+	REPLY="${(j: :)out}"
+	'builtin' 'return' 0
+}
+
+# Shifts existing `region_highlight` entries for `$BUFFER` into `PREDISPLAY`
+# coordinates (offset `$1`, length `$2`) into `reply`, preserving syntax
+# highlighting when the typed line moves into `PREDISPLAY`.
+_aiden_acp_shift_highlight() {
+	'builtin' 'emulate' -L zsh -o extended_glob -o no_aliases -o no_warn_create_global
+	'builtin' 'local' -i offset=$1 len=$2 s e
+	'builtin' 'local' entry rest
+	reply=()
+	for entry in $region_highlight; do
+		if [[ $entry == P* ]]; then
+			reply+=("$entry")
+		elif [[ $entry == (#b)([0-9]##)' '([0-9]##)' '(*) ]]; then
+			s=$match[1] e=$match[2] rest=$match[3]
+			if (( s < len )); then
+				(( e > len )) && e=$len
+				reply+=("P$(( offset + s )) $(( offset + e )) $rest")
+			fi
+		fi
+	done
+}
+
+# As the line ends: restore the shifted highlights if a highlighter cleared
+# `region_highlight` on line finish.
+_aiden_acp_finish() {
+	(( ${+_aiden_acp_shown} )) || 'builtin' 'return' 0
+	region_highlight=("${_aiden_acp_shown[@]}")
+	'builtin' 'unset' _aiden_acp_shown
+	'builtin' 'return' 0
+}
+
+# Enter: holds a resolved ACP command for the next precmd; any other goes on.
+_aiden_acp_accept() {
+	'builtin' 'local' ic=${options[interactive_comments]}
+	'builtin' 'local' his=${options[hist_ignore_space]}
+	'builtin' 'local' REPLY=''
+	if [[ -z $PREBUFFER ]] && _aiden_acp_resolve "$BUFFER" "$ic"; then
+		'builtin' 'typeset' -g _aiden_acp_line=$BUFFER
+		'builtin' 'typeset' -g _aiden_acp_cmd=$REPLY
+		if [[ $his != on || $BUFFER != [[:space:]]* ]]; then
+			'builtin' 'print' -rs -- "$BUFFER"
+		fi
+		'builtin' 'local' -a reply
+		_aiden_acp_shift_highlight $#PREDISPLAY $#BUFFER
+		'builtin' 'typeset' -ga _aiden_acp_shown
+		_aiden_acp_shown=("${reply[@]}")
+		PREDISPLAY+=$BUFFER
+		BUFFER=''
+		POSTDISPLAY=''
+		region_highlight=("${reply[@]}")
+		'builtin' 'zle' .accept-line
+		'builtin' 'return'
+	fi
+	_aiden_acp_orig "$@"
+}
+
+# Runs the held ACP command at the front of `precmd_functions`, before prompt
+# themes compute git/status state, and saves its exit status for `_ksi_precmd`.
+_aiden_acp_precmd() {
+	(( ${+_aiden_acp_cmd} )) || 'builtin' 'return' 0
+	'builtin' 'local' line="$_aiden_acp_line" cmd="$_aiden_acp_cmd"
+	'builtin' 'unset' _aiden_acp_line _aiden_acp_cmd
+	(( ! ${+_aiden_ask_last} )) || _aiden_ask_last=$line
+	_ksi_preexec "$line"
+	'builtin' 'local' -i ret
+	# Run with user's shell options intact, disabling only aliases so the
+	# resolved command cannot re-expand, and trapping INT locally so Ctrl+C
+	# returns 130 without aborting `_ksi_precmd` (and OSC 133;D).
+	() {
+		'builtin' 'setopt' local_options local_traps no_aliases
+		'builtin' 'trap' ':' INT
+		'builtin' 'eval' -- "$cmd"
+	}
+	ret=$?
+	'builtin' 'typeset' -gi _aiden_acp_status=$ret
+	'builtin' 'return' $ret
+}
+
+# Runs function `$2` after the ZLE hook `$1` (`line-finish`), composing with
+# `add-zle-hook-widget` or a plugin wrapper just like `_aiden_ask_hook`.
+_aiden_acp_hook() {
+	case ${widgets[zle-$1]-} in
+		''|user:azhw:zle-$1)
+			'builtin' 'zle' -N $2
+			add-zle-hook-widget $1 $2 2>/dev/null ;;
+		*)
+			'builtin' 'eval' "_aiden_acp_wrap_$1() { ${(q)${widgets[zle-$1]#user:}} \"\$@\"; $2 }"
+			'builtin' 'zle' -N zle-$1 _aiden_acp_wrap_$1 ;;
+	esac
+}
+
+# Takes over Enter and `line-finish` at the first prompt, once the user's
+# startup files and `aiden-ask` have bound them, and places `_aiden_acp_precmd`
+# first in `precmd_functions`.
+_aiden_acp_install() {
+	'builtin' 'emulate' -L zsh -o no_aliases
+	precmd_functions=(_aiden_acp_precmd ${${precmd_functions:#_aiden_acp_install}:#_aiden_acp_precmd})
+	'builtin' 'unfunction' _aiden_acp_install
+	if [[ ${widgets[accept-line]-} == user:* ]]; then
+		functions[_aiden_acp_orig]="${(q)${widgets[accept-line]#user:}} \"\$@\""
+	else
+		_aiden_acp_orig() { 'builtin' 'zle' .accept-line -- "$@" }
+	fi
+	'builtin' 'zle' -N accept-line _aiden_acp_accept
+	'builtin' 'autoload' -Uz add-zle-hook-widget
+	_aiden_acp_hook line-finish _aiden_acp_finish
+}
+
+'builtin' 'typeset' -ga precmd_functions
+precmd_functions=(${precmd_functions:#_aiden_acp_install} _aiden_acp_install)
+options[aliases]=$_aiden_acp_aliases
+'builtin' 'unset' _aiden_acp_aliases

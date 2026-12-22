@@ -1,0 +1,52 @@
+[package]
+name = "aiden-player"
+description = "Aiden's pane renderer as a small WebAssembly module: plays `.aidencast` v2 pane recordings (the pane's VT and TSP output) on a `<canvas>` with WebGPU, for the live clip viewer."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+# The replay core (`Player`, its pane glue) builds on every target: natively
+# the examples render recordings with it headlessly.
+[dependencies]
+aiden-effects.workspace = true
+aiden-i18n.workspace = true
+aiden-kit.workspace = true
+aiden-markdown-view.workspace = true
+aiden-math.workspace = true
+aiden-surface.workspace = true
+aiden-term.workspace = true
+aiden-termview.workspace = true
+aiden-theme-rbc.workspace = true
+aiden-ui.workspace = true
+aiden-window.workspace = true
+
+# The page's API (`mount`, `AidenPlayer`).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+aiden-color.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys.workspace = true
+
+# `examples/fixture.rs` writes the live viewer's mock recording,
+# `examples/render.rs` replays one to PNGs.
+[dev-dependencies]
+aiden-checkout.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+aiden-image.workspace = true
+
+# `just aiden-player` builds with the `wasm-player` cargo profile, which
+# wasm-pack configures as its custom profile: wasm-opt optimizes for size.
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-Oz", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals", "--enable-reference-types", "--enable-multivalue", "--enable-simd"]
+
+[lints]
+workspace = true

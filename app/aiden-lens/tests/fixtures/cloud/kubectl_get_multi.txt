@@ -1,0 +1,7 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/web-7d4b9c6f8d-2xkqp          1/1     Running   0          3d4h
+pod/web-7d4b9c6f8d-9zmtl          1/1     Running   0          3d4h
+
+NAME                 TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)                      AGE
+service/kubernetes   ClusterIP      10.96.0.1       <none>         443/TCP                      12d
+service/web          LoadBalancer   10.96.184.201   203.0.113.10   80:31380/TCP,443:31390/TCP   3d4h

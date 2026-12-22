@@ -1,0 +1,22 @@
+--- a/src/benchmark/TerminalStream.zig
++++ b/src/benchmark/TerminalStream.zig
+@@ -37,6 +37,10 @@
+     @"terminal-rows": u16 = 80,
+     @"terminal-cols": u16 = 120,
+ 
++    /// Scrollback rows to keep (the terminal's `max_scrollback_lines`,
++    /// whole pages). Unset keeps the terminal's default byte limit.
++    scrollback: ?usize = null,
++
+     /// Enable opt-in continuation tracking on the stream.
+     @"continuation-enabled": bool = false,
+ 
+@@ -71,6 +75,8 @@
+         .terminal = try .init(global.io(), alloc, .{
+             .rows = opts.@"terminal-rows",
+             .cols = opts.@"terminal-cols",
++            .max_scrollback_bytes = if (opts.scrollback == null) 10_000 else null,
++            .max_scrollback_lines = opts.scrollback,
+         }),
+         .stream = undefined,
+     };

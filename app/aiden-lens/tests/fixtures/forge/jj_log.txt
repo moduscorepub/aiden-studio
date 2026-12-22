@@ -1,0 +1,8 @@
+@  qpvuntsm alice@example.com 2026-09-29 10:00:00 feature* 1a2b3c4d
+│  (no description set)
+○  rlvkpnrz alice@example.com 2026-09-28 09:00:00 main 5e6f7a8b
+│  Add parser
+○  kmkuslsw bob@example.com 2026-09-27 16:42:10 9c0d1e2f
+│  Initial tokenizer
+~  (elided revisions)
+◆  zzzzzzzz root() 00000000

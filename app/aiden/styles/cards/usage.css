@@ -1,0 +1,333 @@
+/* The AI usage widget's card (view/widgets/cards/usage.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-usage-*`.
+
+   .wgc-name .wgc-sub              the head's sub: one line, cut at its end
+   .wgc-usage-when                 how old the report is
+   .wgc-usage-refresh(.busy)       refresh, spinning while omp answers
+   .wgc-usage-pool > .wgc-usage-win  a pooled window: name · reset · share,
+     .wgc-usage-track > .wgc-usage-fill + .wgc-usage-tick (pooled: the share of the account
+       that resets first)
+   .wgc-usage-accts > .wgc-usage-acct  an account: .wgc-usage-who, then a
+     .wgc-usage-cell per window (`.bind`: the one that stops it first; `.none`:
+     no limit there, its column's label line kept unseen to size it)
+   .wgc-usage-others > .wgc-usage-other  an account without a window
+   `data-level` ok/warn/bad on windows and cells sets `--u`. */
+
+.wgc[data-widget^='usage:'] {
+	width: 352px;
+	/* --u tints fills and cells; --u-ink is the same tone as readable text */
+	--u: var(--t2);
+	--u-ink: var(--t1);
+	[data-level='warn'] {
+		--u: var(--warn);
+		--u-ink: var(--warn-ink);
+	}
+	[data-level='bad'] {
+		--u: var(--bad);
+		--u-ink: var(--bad-ink);
+	}
+
+	.wgc-ico svg {
+		width: 15px;
+		height: 15px;
+	}
+	.wgc-name {
+		.wgc-sub {
+			overflow: hidden;
+			line-height: 15px;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			&.none {
+				display: none;
+			}
+		}
+	}
+	.wgc-usage-when {
+		font: 11.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.wgc-usage-refresh.busy svg {
+		animation: wgcUsageSpin 0.9s linear infinite;
+	}
+
+	.wgc-usage-main {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* ---------- pooled windows */
+	.wgc-usage-win {
+		padding: 2px 0 3px;
+	}
+	.wgc-usage-wl {
+		display: flex;
+		align-items: baseline;
+		gap: 6px;
+		height: 20px;
+		line-height: 20px;
+		white-space: nowrap;
+	}
+	.wgc-usage-wn {
+		font-weight: 500;
+		color: var(--t1);
+	}
+	.wgc-usage-wr,
+	.wgc-usage-wa {
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		&.none {
+			display: none;
+		}
+	}
+	.wgc-usage-wr {
+		margin-right: auto;
+	}
+	.wgc-usage-wa {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.wgc-usage-wp {
+		min-width: 34px;
+		text-align: right;
+		font: 500 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+	}
+	[data-level='warn'] > .wgc-usage-wl .wgc-usage-wp,
+	[data-level='bad'] > .wgc-usage-wl .wgc-usage-wp {
+		color: var(--u-ink);
+	}
+	.wgc-usage-track {
+		position: relative;
+		height: 4px;
+		margin: 4px 0 5px;
+		border-radius: 999px;
+		background: var(--fill-3);
+	}
+	.wgc-usage-fill {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: 999px;
+		background: rgb(from var(--u) r g b / 45%);
+		width: 100%;
+		/* a meter reveals by clip (paint only, no relayout); --v is its share, 0–1 */
+		clip-path: inset(0 calc(100% - var(--v, 0) * 100%) 0 0 round 999px);
+		transition: clip-path 0.4s spring(400ms, 0);
+	}
+	/* the one mark, quiet (the fill carries the level). It rides the bar by
+	   transform: a track-wide box whose right end draws the mark, slid left by
+	   the unspent share (--v, 0–1), so it moves without layout and never
+	   overflows the card to the right. */
+	.wgc-usage-tick {
+		position: absolute;
+		top: -3px;
+		left: 0;
+		width: 100%;
+		height: 10px;
+		pointer-events: none;
+		translate: calc((var(--v, 0) - 1) * 100%) 0;
+		transition: translate 0.4s spring(400ms, 0);
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			right: -1px;
+			width: 2px;
+			height: 100%;
+			border-radius: 1px;
+			background: var(--t3);
+		}
+	}
+
+	/* ---------- accounts */
+	.wgc-usage-accts {
+		max-height: 336px;
+		overflow-y: auto;
+		scrollbar-width: none;
+	}
+	.wgc-usage-acct {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		min-height: 40px;
+		& + .wgc-usage-acct {
+			border-top: 1px solid var(--l1);
+		}
+	}
+	.wgc-usage-who {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.wgc-usage-local,
+	.wgc-usage-dom {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-usage-local {
+		line-height: 16px;
+		color: var(--t1);
+	}
+	.wgc-usage-dom {
+		font-size: 11px;
+		line-height: 14px;
+		color: var(--t3);
+	}
+	.wgc-usage-cell {
+		/* as wide as its column's label beside a full share, 68–120px: every row's
+		   cell in a column carries the same label, so the column lines up; a longer
+		   label, or a row too narrow for its cells, ends the label in an ellipsis */
+		flex: 0 1 auto;
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		min-width: 68px;
+		max-width: 120px;
+		padding: 3px 6px 2px;
+		border-radius: 6px;
+		/* the binding window: a tint, no outline; its figure stays ink */
+		&.bind {
+			background: rgb(from var(--u) r g b / 8%);
+		}
+		&.bind[data-level='warn'],
+		&.bind[data-level='bad'] {
+			background: rgb(from var(--u) r g b / 12%);
+		}
+		&.none {
+			align-items: center;
+			justify-content: center;
+			align-self: stretch;
+			font: 11px var(--sans);
+			color: var(--t4);
+			> .wgc-usage-cl {
+				visibility: hidden;
+				height: 0;
+			}
+		}
+		.wgc-meter {
+			height: 3px;
+			margin: 2px 0 3px;
+		}
+	}
+	.wgc-usage-cl {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 4px;
+		line-height: 14px;
+		white-space: nowrap;
+	}
+	.wgc-usage-clab {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: 11px;
+		color: var(--t3);
+	}
+	.wgc-usage-cp {
+		flex: none;
+		/* as wide as `100%`, the widest share, so a column's cells match */
+		min-width: 2.64em;
+		text-align: right;
+		font: 500 12px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+	}
+	:not(.bind)[data-level='warn'] > .wgc-usage-cl .wgc-usage-cp,
+	:not(.bind)[data-level='bad'] > .wgc-usage-cl .wgc-usage-cp {
+		color: var(--u-ink);
+	}
+	.wgc-usage-cr {
+		font: 11px/13px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--t3);
+	}
+
+	/* ---------- other accounts */
+	.wgc-usage-other {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		min-height: 22px;
+		line-height: 22px;
+		.wgc-usage-who {
+			flex-direction: row;
+			align-items: baseline;
+		}
+		.wgc-usage-local {
+			flex: none;
+			max-width: 60%;
+			line-height: 22px;
+			color: var(--t2);
+		}
+		.wgc-usage-dom {
+			line-height: 22px;
+		}
+	}
+	.wgc-usage-note {
+		flex: none;
+		font-size: 11.5px;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--t3);
+		&[data-tone='warn'] {
+			color: var(--warn-ink);
+		}
+	}
+
+	/* ---------- loading, empty, failed */
+	.wgc-usage-loading {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 4px 12px 12px;
+	}
+	.wgc-usage-skel {
+		height: 8px;
+		border-radius: 4px;
+		background: var(--fill-2);
+		animation: wgcUsagePulse 1.6s var(--ease) infinite alternate;
+		&.short {
+			width: 58%;
+		}
+	}
+	.wgc-usage-say {
+		font-size: 11.5px;
+		color: var(--t3);
+	}
+	.wgc-usage-empty {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.wgc-usage-why {
+		font: 11px/15px var(--sans);
+		color: var(--t2);
+		user-select: text;
+	}
+	.wgc-usage-failed {
+		color: var(--bad-ink);
+	}
+}
+
+@keyframes wgcUsageSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes wgcUsagePulse {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0.45;
+	}
+}

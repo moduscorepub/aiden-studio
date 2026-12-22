@@ -1,0 +1,12 @@
+/* Buttons (`.btn`, `.icon-btn`): the retained `Button`/`IconButton` component
+   sheets. The skin stays in base.css for every caller of the classes; this
+   host exports the leading icon, the rich label container and the keys slot
+   as `::part()` points an app restyles without reaching into the subtree. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(keys) {
+	flex: none;
+}

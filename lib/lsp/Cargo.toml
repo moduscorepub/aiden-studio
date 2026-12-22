@@ -1,0 +1,36 @@
+[package]
+name = "aiden-lsp"
+description = "Language Server Protocol (LSP 3.17) client, JSON-RPC 2.0 stdio transport, UTF-16 position conversion, server registry, and multi-workspace manager."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aiden-textbuf.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+aiden-hash.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+tracing.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tempfile.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[[test]]
+name = "integration"
+harness = false
+
+[lints]
+workspace = true

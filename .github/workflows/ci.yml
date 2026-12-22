@@ -1,0 +1,345 @@
+name: CI
+
+# The gate every commit passes before Aiden ships it: `just ci` (justfile) on
+# trusted runners. Runs on each push to main (PRs use pr.yml), and is
+# called by .github/workflows/aiden.yml, whose publishing jobs (`publish`,
+# `testflight-upload`) wait for it, so a release tag never ships a commit
+# whose formatting, lints or tests fail. Installed Terns update themselves to
+# each published build, so a broken one would reach every user. A release
+# pushes main and its tag together: main's run then skips its jobs (`tagged`),
+# so the gate runs once, inside the release's run.
+#
+# - `fmt`: `just fmt-check` and `bun run lint` (oxlint, oxfmt and the
+#   tools/css design linters) on their own runner, so a formatting or
+#   stylesheet slip fails in a minute instead of after `linux` builds.
+# - `linux`: `just clippy` and `just test` (nextest's `ci`
+#   profile, then the doctests) on 16 vCPU, 32 GiB (the release's gate waits
+#   on this job, the slowest).
+# - `macos-clippy`: `just check-macos`, clippy for aarch64-apple-darwin on
+#   Linux, against the macOS SDK and with the clang package-aiden.sh's macOS
+#   legs build with. Checking links nothing, so the lints need no Mac.
+# - `macos-test-build`, `macos-test`: `just test`'s workspace tests on macOS,
+#   the platform Aiden is written on and the only one with Metal. Linux
+#   cross-builds them into a nextest archive as package-aiden.sh links Aiden,
+#   and a Mac only runs it. The archive holds no doctests and no proc macros'
+#   tests (built for the build host); those run in `linux`.
+# - `windows`: `just check-windows`'s clippy for x86_64-pc-windows-msvc,
+#   through the image's cargo-xwin and MSVC sysroot.
+# - `windows-test`: renderer and FXC tests on Direct3D 11's software
+#   rasterizer (WARP), on main pushes and release tags.
+#
+# Every job but `tagged` runs on Namespace runners. The Linux ones boot the
+# image of tools/ci/namespace/Dockerfile, which holds the toolchains, SDKs,
+# mold and Mesa.
+#
+# `linux` links with mold: the compilers run the `ld` in $COMPILER_PATH ahead
+# of the system's. Unlike linker rustflags, $COMPILER_PATH leaves the cached
+# target/ fresh.
+#
+# Tests that draw open a device with `Gpu::new()`, which without an adapter
+# returns `Error::Adapter` and fails the test (`.expect("GPU device")`); a
+# few (lib/code, lib/effects) skip instead. The Linux runners have no GPU, so
+# the image has Mesa's software Vulkan (lavapipe) and GL (llvmpipe), as
+# tools/linux/Dockerfile does: every such test draws on the CPU,
+# deterministically, rather than depending on the host. macOS draws on the
+# host's Metal device.
+#
+# Clippy runs at the workspace's lint levels, as `just clippy` does: denied
+# lints and compile errors fail the gate, warnings do not.
+#
+# Except for `windows-test` (rust-cache), each job keeps target/ and Cargo's
+# downloads on a Namespace cache volume of its own (its `cache-tag`), with the
+# source mtimes of the build in it (tools/build/cache-mtimes.py). Only runs on
+# main commit a volume (the profiles' setting). `just test` propagates
+# nextest's exit 100 for a failed test (not a failed build, 101).
+on:
+   push:
+      branches: [main]
+   workflow_call:
+
+permissions:
+   contents: read
+
+defaults:
+   run:
+      shell: bash
+
+env:
+   CARGO_TERM_COLOR: always
+   # Incremental artifacts only grow the saved cache: CI builds each
+   # commit once.
+   CARGO_INCREMENTAL: "0"
+   # .config/nextest.toml: no retries, every failure reported.
+   NEXTEST_PROFILE: ci
+
+jobs:
+   # Whether this is main's run on a commit whose release runs the gate:
+   # skipped jobs leave the commit green, while jobs the release cancelled
+   # would show it as failed. A release that skips the gate (`CI: skip` in
+   # its tag) leaves it to main's run. Don't share a concurrency group with
+   # the tag: it could cancel this lookup before main has a chance to skip.
+   tagged:
+      name: Release tag
+      if: github.repository == 'rbc/aiden-studio'
+      runs-on: ubuntu-24.04
+      outputs:
+         release: ${{ steps.tag.outputs.release }}
+      steps:
+         - &checkout
+           uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+           with:
+              persist-credentials: false
+
+         - id: tag
+           run: |
+              release=false
+              if [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF == refs/heads/main ]]; then
+                 # An annotated tag lists its commit on a second line, `<tag>^{}`.
+                 tag=$(git ls-remote --tags origin 'v[0-9]*.[0-9]*.[0-9]*' |
+                    awk -v commit="$GITHUB_SHA" '$1 == commit { tag = $2 } END { sub(/\^\{\}$/, "", tag); print tag }')
+                 if [[ -n $tag ]]; then
+                    release=true
+                    git fetch --quiet --depth=1 origin "+$tag:$tag"
+                    if [[ $(git cat-file -t "$tag") == tag ]] && grep -qx 'CI: skip' <<<"$(git cat-file tag "$tag")"; then
+                       release=false
+                    fi
+                 fi
+              fi
+              echo "release=$release" >>"$GITHUB_OUTPUT"
+
+   # workflow_call inherits the caller's event. Never dispatch a PR caller
+   # (or a fork's own pushes) to the private runner fleet.
+   fmt:
+      name: Formatting
+      needs: tagged
+      if: &trusted >-
+         github.repository == 'rbc/aiden-studio' &&
+         needs.tagged.outputs.release != 'true' &&
+         (github.event_name == 'workflow_dispatch' ||
+         (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))))
+      runs-on: namespace-profile-aiden-linux-large;overrides.cache-tag=aiden-fmt
+      steps:
+         - *checkout
+
+         - &image
+           name: Check the runner image
+           run: tools/ci/namespace/check.sh
+
+         - name: Check formatting
+           run: just fmt-check
+
+         - name: Lint the stylesheets and the TypeScript SDK
+           run: |
+              bun install --frozen-lockfile
+              bun run lint
+
+   linux:
+      name: Linux (clippy, tests)
+      needs: tagged
+      if: *trusted
+      # aiden's library and its unit-test crate take ~6 GB of rustc each, more
+      # on -Zthreads=8 (see Cargo.toml), beside the rest of the test build: the
+      # profile's 32 GiB of swap takes any overflow.
+      runs-on: namespace-profile-aiden-linux-xlarge;overrides.cache-tag=aiden-linux
+      env:
+         COMPILER_PATH: /usr/libexec/mold
+      steps:
+         - *checkout
+         - *image
+
+         # The crates' test fixtures and the Chrome captures svg-gfx's tests
+         # compare against (tools/oracle/native), from cdn.aiden.rbc.com
+         # (tools/assets): clippy's and the tests' test targets embed them.
+         - name: Fetch assets
+           run: python3 tools/assets/assets.py fetch lib app tools/oracle/native
+
+         - &cache
+           name: Mount the build cache
+           uses: namespacelabs/nscloud-cache-action@1124a6f3ce44e5cf84cc22111530961f4d2a15f9 # v1
+           with:
+              path: |
+                 target
+                 ~/.cargo/registry
+                 ~/.cargo/git
+
+         - &mtimes
+           name: Restore unchanged files' mtimes
+           if: hashFiles('target/source-tree.json') != ''
+           run: tools/build/cache-mtimes.py apply
+
+         - name: Clippy
+           run: just clippy
+
+         - name: Test
+           id: test
+           run: |
+              just test || {
+                 status=$?
+                 echo "status=$status" >>"$GITHUB_OUTPUT"
+                 exit "$status"
+              }
+
+         - name: Record the cache's source tree
+           if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (success() || steps.test.outputs.status == '100') }}
+           run: |
+              rm -rf target/debug/incremental
+              tools/build/cache-mtimes.py record
+
+   macos-clippy:
+      name: macOS (clippy)
+      needs: tagged
+      if: *trusted
+      runs-on: namespace-profile-aiden-linux-large;overrides.cache-tag=aiden-macos-clippy
+      env:
+         AIDEN_MACOS_SDK: /opt/macos-sdk/MacOSX15.5.sdk
+      steps:
+         - *checkout
+
+         # The test fixtures clippy's test targets embed, as the linux job.
+         - name: Fetch assets
+           run: python3 tools/assets/assets.py fetch lib app tools/oracle/native
+
+         - *image
+         - *cache
+         - *mtimes
+
+         - name: Clippy for aarch64-apple-darwin
+           run: just check-macos
+
+         - &record
+           name: Record the cache's source tree
+           if: github.ref == 'refs/heads/main'
+           run: tools/build/cache-mtimes.py record
+
+   macos-test-build:
+      name: macOS (build tests)
+      needs: tagged
+      if: *trusted
+      # rustc needs the memory, as in `linux`.
+      runs-on: namespace-profile-aiden-linux-xlarge;overrides.cache-tag=aiden-macos-test
+      env:
+         AIDEN_MACOS_SDK: /opt/macos-sdk/MacOSX15.5.sdk
+      steps:
+         - *checkout
+
+         # The test fixtures the tests embed, as the linux job.
+         - name: Fetch assets
+           run: python3 tools/assets/assets.py fetch lib app tools/oracle/native
+
+         - *image
+         - *cache
+         - *mtimes
+
+         # Tests find their fixtures through the CARGO_MANIFEST_DIR compiled
+         # into them, so they build at the path `macos-test` checks out to.
+         - name: Build the tests
+           run: |
+              workspace=/Users/runner/work/aiden/aiden
+              sudo mkdir -p "$workspace"
+              sudo mount --bind "$GITHUB_WORKSPACE" "$workspace"
+              # The cache volume is a mount of its own: bind it too.
+              sudo mkdir -p "$workspace/target"
+              sudo mount --bind "$GITHUB_WORKSPACE/target" "$workspace/target"
+              cd "$workspace"
+              just archive-macos-tests "$RUNNER_TEMP/macos-tests.tar.zst"
+
+         - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+           with:
+              name: macos-tests
+              path: ${{ runner.temp }}/macos-tests.tar.zst
+              if-no-files-found: error
+              retention-days: 1
+              compression-level: 0
+
+         - *record
+
+   macos-test:
+      name: macOS (tests)
+      needs: [tagged, macos-test-build]
+      if: *trusted
+      runs-on: namespace-profile-macos-large
+      steps:
+         - *checkout
+
+         # The archive's tests hold the paths `macos-test-build` built at.
+         - name: Check the workspace path
+           run: |
+              [[ $GITHUB_WORKSPACE == /Users/runner/work/aiden/aiden ]] ||
+                 { echo "::error::the tests were built for /Users/runner/work/aiden/aiden, not $GITHUB_WORKSPACE"; exit 1; }
+
+         # The test fixtures the tests read, as the linux job.
+         - name: Fetch assets
+           run: python3 tools/assets/assets.py fetch lib app tools/oracle/native
+
+         - name: Install cargo-nextest
+           uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2
+           with:
+              fallback: none
+              tool: cargo-nextest
+
+         - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+           with:
+              name: macos-tests
+              path: ${{ runner.temp }}
+
+         # Run directly, not through cargo, which would install the toolchain.
+         - name: Test
+           run: cargo-nextest nextest run --archive-file "$RUNNER_TEMP/macos-tests.tar.zst"
+
+   windows-test:
+      name: Windows (D3D11 WARP tests)
+      needs: tagged
+      if: *trusted
+      runs-on: namespace-profile-windows-large
+      steps:
+         - *checkout
+
+         - name: Install Rust
+           run: rustup toolchain install
+
+         - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+           with:
+              save-if: ${{ github.ref == 'refs/heads/main' }}
+
+         - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+           with:
+              version: latest-known
+              python-version: "3.13"
+              enable-cache: false
+
+         - name: Install just and cargo-nextest
+           uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2
+           with:
+              fallback: none
+              tool: just,cargo-nextest
+
+         - name: Test
+           run: just test-windows-gpu
+
+   windows:
+      name: Windows (clippy)
+      needs: tagged
+      if: *trusted
+      runs-on: namespace-profile-aiden-linux-large;overrides.cache-tag=aiden-windows-clippy
+      steps:
+         - *checkout
+
+         # The test fixtures clippy's test targets embed, as the linux job.
+         - name: Fetch assets
+           run: python3 tools/assets/assets.py fetch lib app tools/oracle/native
+
+         # As aiden.yml's Windows legs: the MSVC STL Luau (mlua-sys) compiles
+         # against rejects the Clang 18 Ubuntu 24.04 ships as `clang`.
+         - name: Put LLVM 20 first
+           run: echo /usr/lib/llvm-20/bin >>"$GITHUB_PATH"
+
+         - *image
+         - *cache
+         - *mtimes
+
+         # `just check-windows` through the image's cargo-xwin, whose clang-cl
+         # and MSVC sysroot compile the C and C++ the build scripts hold.
+         - name: Clippy for x86_64-pc-windows-msvc
+           run: PATH=/opt/aiden/cross/cargo-xwin-0.23.1:$PATH cargo xwin clippy --workspace --all-targets --locked --target x86_64-pc-windows-msvc
+
+         - *record

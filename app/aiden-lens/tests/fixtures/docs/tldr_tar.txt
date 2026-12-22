@@ -1,0 +1,23 @@
+
+  [1mtar[22m
+
+  Archiving utility.
+  Often combined with a compression method, such as `gzip` or `bzip2`.
+  More information: https://www.gnu.org/software/tar.
+
+  [32m- [c]reate an archive and write it to a [f]ile:[39m
+
+    [31mtar cf [4mpath/to/target.tar[24m [4mpath/to/file1 path/to/file2 ...[24m[39m
+
+  [32m- [c]reate a g[z]ipped archive and write it to a [f]ile:[39m
+
+    [31mtar czf [4mpath/to/target.tar.gz[24m [4mpath/to/file1 path/to/file2 ...[24m[39m
+
+  [32m- E[x]tract a (compressed) archive [f]ile into the current directory [v]erbosely:[39m
+
+    [31mtar xvf [4mpath/to/source.tar[.gz|.bz2|.xz][24m[39m
+
+  [32m- Lis[t] the contents of a tar [f]ile [v]erbosely:[39m
+
+    [31mtar tvf [4mpath/to/source.tar[24m[39m
+

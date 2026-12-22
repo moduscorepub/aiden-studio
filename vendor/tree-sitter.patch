@@ -1,0 +1,34 @@
+Stencil's patch on tree-sitter 0.26.13 (crates.io), vendored as
+vendor/tree-sitter.
+
+The `wasm` feature links wasmtime's C API statically, but the C library's
+build did not define `LIBWASM_STATIC`, so on Windows `wasm.h` declares that
+API `__declspec(dllimport)` and wasm_store.c calls it through `__imp_`
+pointers. MSVC's link.exe patches those up (warning LNK4217); lld-link, which
+the Windows release builds link with, leaves them pointing at the image base,
+so the first `WasmStore::new` jumped there and crashed Tern with an access
+violation whenever a downloaded (WebAssembly) grammar loaded. The build now
+defines `LIBWASM_STATIC`, as upstream's master does since tree-sitter#6155
+(no release has it yet; 0.27.3 does not).
+
+Reapply on a fresh copy of a newer tree-sitter:
+`patch -p1 -d vendor/tree-sitter < vendor/tree-sitter.patch`; drop it once
+the release in use defines `LIBWASM_STATIC` itself.
+
+--- a/binding_rust/build.rs
++++ b/binding_rust/build.rs
+@@ -17,8 +17,14 @@
+ 
+     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_WASM");
+     if env::var("CARGO_FEATURE_WASM").is_ok() {
++        // stencil patch: wasmtime's C API is linked statically. Without
++        // LIBWASM_STATIC, `wasm.h` declares it `__declspec(dllimport)` on
++        // Windows, so wasm_store.c calls it through `__imp_` pointers, and
++        // lld-link leaves those pointing at the image base: the first
++        // `WasmStore::new` jumps there and crashes.
+         config
+             .define("TREE_SITTER_FEATURE_WASM", "")
++            .define("LIBWASM_STATIC", None)
+             .define("static_assert(...)", "")
+             .include(env::var("DEP_WASMTIME_C_API_INCLUDE").unwrap());
+     }

@@ -1,0 +1,50 @@
+[package]
+name = "aiden-av"
+description = "Native audio and video decoding and playback: Symphonia + Opus audio through aiden-platform, hardware-accelerated OS video (AVFoundation / Media Foundation), pure-Rust AV1/MJPEG fallback, and optional FFmpeg fallback."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+flume.workspace = true
+parking_lot.workspace = true
+rav1d.workspace = true
+aiden-color.workspace = true
+aiden-filetype.workspace = true
+aiden-gfx.workspace = true
+aiden-hash.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-platform = { workspace = true, features = ["audio"] }
+aiden-thread.workspace = true
+symphonia.workspace = true
+symphonia-opus.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+zune-jpeg.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+aiden-os.workspace = true
+tokio.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+block2.workspace = true
+objc2.workspace = true
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-core-media.workspace = true
+objc2-core-video.workspace = true
+objc2-foundation.workspace = true
+objc2-io-surface.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+libloading.workspace = true
+windows.workspace = true
+
+[lints]
+workspace = true

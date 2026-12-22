@@ -1,0 +1,19 @@
+[package]
+name = "aiden-tikz"
+description = "TikZ pictures drawn natively: a TikZ subset (paths, nodes, styles, foreach, calc) interpreted into SVG, labels typeset by aiden-tex."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-color.workspace = true
+aiden-hash.workspace = true
+aiden-math.workspace = true
+aiden-tex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

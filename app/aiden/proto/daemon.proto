@@ -1,0 +1,2321 @@
+// The session daemon's protocol: what a window or script asks the daemon
+// (`Request`) and what the daemon tells it (`Reply`), plus the daemon's
+// state file (`State`). `app/aiden/src/daemon/wire.rs` is the Rust side:
+// its enums are the API, this schema the bytes between builds.
+//
+// Compatibility. Every frame is one `Request` or `Reply`, and a build never
+// refuses another build's: fields it does not know are skipped, fields the
+// sender does not know read as their defaults, and a message kind it does
+// not know is ignored (`DecodeError::Unknown`). So:
+//
+// - Add a field: a new number, never a reused or renumbered one, and a
+//   default (0, empty, false, unset) that means what an older sender meant.
+// - Add a message kind: a new `oneof` number. An older peer ignores it, so
+//   whoever sends one that expects an answer first checks the peer's
+//   protocol level (`Hello.version`, `Welcome.version`).
+// - Add an enum value: an older peer ignores the whole message, as for an
+//   unknown kind.
+// - Never change a field's type or meaning; retire a field by reserving
+//   its number instead.
+//
+// `wire::VERSION` is the protocol level: bump it with each such addition,
+// so a window can tell the user its daemon is behind.
+syntax = "proto3";
+
+package aiden.daemon;
+
+import "canvas.proto";
+import "files.proto";
+
+// What connects to the daemon.
+enum ClientKind {
+  CLIENT_KIND_UNSPECIFIED = 0;
+  // A window showing panes: gets every pane's screen and output.
+  CLIENT_KIND_WINDOW = 1;
+  // A script or command line: gets answers and the events it subscribed
+  // to, no screens or output.
+  CLIENT_KIND_CLI = 2;
+  // A client on another machine, through the network service (the daemon
+  // says so; a hello cannot claim it).
+  CLIENT_KIND_REMOTE = 3;
+  // The tray icon's helper on the daemon's machine (level 49): gets
+  // answers and what it follows, no screens or output. Only a hello
+  // carries it: the daemon lists no tray among its clients.
+  CLIENT_KIND_TRAY = 4;
+}
+
+// A pane program's live audio query (TSP `live-offer`, `live-answer`,
+// `live-mute`, `live-close`; level 82).
+enum LiveOp {
+  LIVE_OP_UNSPECIFIED = 0;
+  LIVE_OP_OFFER = 1;
+  LIVE_OP_ANSWER = 2;
+  LIVE_OP_MUTE = 3;
+  LIVE_OP_CLOSE = 4;
+}
+
+// What a tray asks a window on the daemon's machine to show
+// (`Request.Show`, `Reply.Show`; level 49).
+message Show {
+  // Bring Aiden to the front.
+  message Front {}
+  // Bring Aiden to the front, or hide it while it is in front.
+  message Toggle {}
+  // Bring Aiden to the front on a pane (switching tab and session).
+  message Pane {
+    uint64 pane = 1;
+  }
+  // Open a new window.
+  message NewWindow {}
+  // Reopen the window of a key whose sessions the daemon keeps.
+  message Window {
+    string key = 1;
+  }
+  // Open the settings.
+  message Settings {}
+  // Open Connect from mobile.
+  message Pairing {}
+  // Show the quick terminal, or hide it while it has focus (level 52).
+  message Quick {}
+
+  oneof what {
+    Front front = 1;
+    Toggle toggle = 2;
+    Pane pane = 3;
+    NewWindow new_window = 4;
+    Window window = 5;
+    Settings settings = 6;
+    Pairing pairing = 7;
+    Quick quick = 8;
+  }
+}
+
+// What a pane's program is doing, as far as its user is concerned (level
+// 48).
+enum AttentionState {
+  ATTENTION_STATE_UNSPECIFIED = 0;
+  // At rest, or it never said.
+  ATTENTION_STATE_IDLE = 1;
+  // It says it works (OSC 7501 `working`).
+  ATTENTION_STATE_WORKING = 2;
+  // It waits on the user: it says it is blocked (OSC 7501 `blocked`), or,
+  // not reporting its status, sent a notification (OSC 9/99/777).
+  ATTENTION_STATE_WAITING = 3;
+  // It says it finished a piece of work (OSC 7501 `done`).
+  ATTENTION_STATE_FINISHED = 4;
+  // It says it failed and stopped (OSC 7501 `error`).
+  ATTENTION_STATE_FAILED = 5;
+}
+
+// How a hop's principal proved who it is.
+enum Method {
+  METHOD_UNSPECIFIED = 0;
+  // The local user at a window on the machine itself.
+  METHOD_LOCAL = 1;
+  // A signature by an SSH key the acting user's `authorized_keys` lists.
+  METHOD_SSH_KEY = 2;
+  // The Tailscale login of the connecting node, from Tailscale's `whois`.
+  METHOD_TAILSCALE = 3;
+}
+
+// One link of an identity chain: a principal authenticated one way, from
+// one place, acting as a user on a host.
+message Hop {
+  // Who: a Tailscale login, an SSH key fingerprint and comment, or the
+  // local user name.
+  string principal = 1;
+  // How it was verified.
+  Method method = 2;
+  // Where from: the peer's address (empty for `METHOD_LOCAL`).
+  string from = 3;
+  // The host it reached.
+  string host = 4;
+  // The local user it acts as there.
+  string user = 5;
+}
+
+// Who a client is: the chain of hops, origin first; the last hop is the
+// one acting here. A chain has at least one hop and at most eight.
+message Identity {
+  repeated Hop hops = 1;
+}
+
+// The colors programs see (answers to color queries, color-scheme
+// reports). Colors are `0xRRGGBB`; the rest of the theme is the default.
+message Theme {
+  // The 256-color palette as 768 bytes, each entry's red, green and blue.
+  bytes palette = 1;
+  fixed32 foreground = 2;
+  fixed32 background = 3;
+  // Unset: reverse video.
+  optional fixed32 cursor = 4;
+  // Unset: the cell's own background.
+  optional fixed32 cursor_text = 5;
+  // Unset: reverse video.
+  optional fixed32 selection_foreground = 6;
+  // Unset: reverse video.
+  optional fixed32 selection_background = 7;
+}
+
+// What the daemon's screens tell programs in the surface `hello`: the
+// "Native program surfaces" setting and the window's appearance.
+message SurfaceEnv {
+  // Answer `hello` and model surfaces.
+  bool enabled = 1;
+  // The appearance is dark.
+  bool dark = 2;
+  // Reduce Motion is on.
+  bool reduce_motion = 3;
+  // Show recognized commands' output as native blocks.
+  bool lenses = 4;
+  // The window shows native completion: shells start with
+  // `AIDEN_COMPLETE=1`.
+  bool complete = 5;
+  // The window's system reads a 12-hour clock (`hour12` in the `hello`
+  // reply); unset (an older window): 24-hour.
+  bool hour12 = 6;
+  // Keep shell commands' long output whole: no budget in the scrollback,
+  // no folds ("Fold output longer than" set to Never); unset (an older
+  // window): fold.
+  bool whole_output = 7;
+  // Shell commands' output longer than this many lines folds once
+  // finished, and one command keeps at least as many in the scrollback
+  // (protocol 41); unset (an older window): 100,000. Ignored while
+  // `whole_output` is set.
+  uint32 fold_lines = 8;
+  // The "Agents tray" setting is off: `hello` leaves out the `tray`
+  // feature; unset (an older window): the tray.
+  bool no_tray = 9;
+}
+
+// A plugin block type a pane runs in place of a program (protocol 14).
+message PluginLaunch {
+  // The block type (`plugin.block`).
+  string kind = 1;
+  // Its arguments.
+  repeated string args = 2;
+  // The state its `save` last returned (JSON); unset: a fresh block.
+  optional string state = 3;
+}
+
+// A tab's resource ceilings for a pane it starts (protocol 35): the pane
+// runs under `aiden sandbox`, in the sandbox the tab's panes share. Zero:
+// no ceiling of that kind.
+message TabLimits {
+  // The tab (its id on the daemon's host).
+  uint64 tab = 1;
+  // Logical CPUs.
+  uint32 cpus = 2;
+  // Memory in MiB.
+  uint32 memory_mib = 3;
+}
+
+// How to start a pane's program.
+message Spawn {
+  // The pane id (the window allocates it from its id block).
+  uint64 pane = 1;
+  // Working directory.
+  string cwd = 2;
+  // The program; empty for the daemon user's login shell.
+  string program = 3;
+  // Its arguments.
+  repeated string args = 4;
+  // Initial columns.
+  uint32 cols = 5;
+  // Initial rows.
+  uint32 rows = 6;
+  // The colors it starts with; unset: the daemon's current colors (a
+  // restored or script-started pane).
+  Theme theme = 7;
+  // The pane stays after its program exits.
+  bool keep_open = 8;
+  // A native prompt style by name (`PromptStyle::name`); unset: p10k draws
+  // as usual. A name this build does not know is the default style.
+  optional string prompt = 9;
+  // A plugin block type to run instead of a program; when set, `program`
+  // and `args` are ignored.
+  PluginLaunch plugin = 10;
+  // Its tab's resource ceilings (protocol 35); unset: none. A daemon
+  // before level 35 skips it and starts the program unconfined, so a window
+  // sends it only to one at that level or later.
+  TabLimits limits = 11;
+  // The block closed with its tab that this one reopens (protocol 81): the
+  // daemon starts it as a restart would bring that block back, resuming the
+  // chat or program it ran. Unset, or a block the daemon no longer keeps:
+  // the program afresh, as a daemon before level 81 starts it.
+  optional uint64 reopens = 12;
+}
+
+// What a window asks the daemon.
+message Request {
+  // The first message: the window's protocol level.
+  message Hello {
+    // `wire::VERSION` as the client knows it.
+    uint32 version = 1;
+    // Who is connecting, as the network service verified it; unset from a
+    // local window (the daemon's own user).
+    Identity identity = 2;
+    // What is connecting.
+    ClientKind kind = 3;
+    // The window whose structure and panes it shows or scripts (empty:
+    // the first window).
+    string window = 4;
+    // A window opening afresh (a launch, New Window), not reconnecting:
+    // when another of the daemon's machine's windows already shows `window`
+    // (or, for a numbered key, its structure waits to reopen) it gets a key
+    // of its own, which the welcome names (level 16); another machine's
+    // window showing it is mirrored.
+    bool fresh = 5;
+    // A window that shows every window's sessions at once (a phone; level
+    // 70): it is welcomed with every window key's structure together, hears
+    // every window key's panes, and its edits go back into each key's
+    // structure. An older daemon skips it and shows the window `window`.
+    bool every = 6;
+  }
+  // Input for a pane's program.
+  message Input {
+    uint64 pane = 1;
+    // Bytes to write.
+    bytes bytes = 2;
+  }
+  // Resize a pane's pseudoterminal.
+  message Resize {
+    uint64 pane = 1;
+    uint32 cols = 2;
+    uint32 rows = 3;
+    // Pixel width of the grid.
+    uint32 width = 4;
+    // Pixel height of the grid.
+    uint32 height = 5;
+  }
+  // End a pane's program and forget it.
+  message Kill {
+    uint64 pane = 1;
+  }
+  // Clear a pane's screen and scrollback and have its program redraw.
+  message Clear {
+    uint64 pane = 1;
+  }
+  // Show window `@window` of the tmux session the tmux client running in
+  // pane `pane` shows, as a click on its status line would (level 32).
+  message TmuxWindow {
+    uint64 pane = 1;
+    uint32 window = 2;
+  }
+  // Make the tmux pane daemon pane `pane` mirrors (a `Reply.TmuxOverlay`)
+  // the active pane of its window, as a click into it would (level 32).
+  message TmuxPane {
+    uint64 pane = 1;
+  }
+  // The sessions, tabs and splits as the window now has them (JSON,
+  // opaque to the daemon but for its `panes` ids).
+  message Layout {
+    string json = 1;
+  }
+  // The structure as a script or window edited it from the one it took at
+  // revision `base` (level 62: `Reply.Inspect`, a relayed `Reply.Layout`),
+  // answered by `Reply.LayoutSwapped`: kept and relayed as a `Layout` is
+  // only while the client's window key's structure is still at that
+  // revision, or at the one the client's own last kept edit got, so no
+  // client writes its edit over another's it has not taken. A client sends
+  // it only to daemons at level 62 or later.
+  message SwapLayout {
+    // The client's id for the answer.
+    uint64 id = 1;
+    uint64 base = 2;
+    string json = 3;
+  }
+  // The window gained focus: sizes follow it from now on.
+  message Focus {}
+  // The window closes for good, not as the app quits (level 16): unless
+  // another window shows its key, the key's programs end and its structure
+  // goes, so no launch reopens it.
+  message CloseWindow {}
+  // How much of a directory a listing wants.
+  enum Depth {
+    DEPTH_UNSPECIFIED = 0;
+    // The tree below it, breadth-first, as `browse::Walk` bounds it.
+    DEPTH_TREE = 1;
+    // Its children, directories first.
+    DEPTH_CHILDREN = 2;
+  }
+  // List a directory on the daemon's machine; answered by `Reply.Dir`
+  // batches carrying the same `id`.
+  message ListDir {
+    // The window's id for this listing.
+    uint64 id = 1;
+    // Absolute, or `~`/`~/…`/relative to the daemon user's home.
+    string path = 2;
+    Depth depth = 3;
+    // With `DEPTH_CHILDREN`: hidden entries too.
+    bool hidden = 4;
+    // Directories only.
+    bool dirs_only = 5;
+  }
+  // Stop a listing.
+  message CancelList {
+    uint64 id = 1;
+  }
+  // Who started a pane (`aiden whoami`); allowed before `Hello`, answered
+  // by `Reply.Identity`.
+  message Whoami {
+    uint64 pane = 1;
+  }
+  // Keep a pane after its program exits, or let it go as usual.
+  message SetKeepOpen {
+    uint64 pane = 1;
+    bool on = 2;
+  }
+  // The structure, every pane and every client; answered by
+  // `Reply.Inspect`.
+  message Inspect {
+    // The client's id for the answer.
+    uint64 id = 1;
+  }
+  // A pane's program and the job in front of its terminal; answered by
+  // `Reply.Process`.
+  message Process {
+    uint64 id = 1;
+    uint64 pane = 2;
+  }
+  // How a capture is written.
+  enum CaptureFormat {
+    CAPTURE_FORMAT_UNSPECIFIED = 0;
+    CAPTURE_FORMAT_TEXT = 1;
+    CAPTURE_FORMAT_HTML = 2;
+    CAPTURE_FORMAT_ANSI = 3;
+  }
+  // A pane's screen as the daemon has it; answered by `Reply.Capture`.
+  message Capture {
+    uint64 id = 1;
+    uint64 pane = 2;
+    CaptureFormat format = 3;
+    // Its scrollback too.
+    bool scrollback = 4;
+    // Surface main-region text for text and HTML (absent means false).
+    bool surfaces = 5;
+  }
+  // A key press for a pane, encoded as its program's keyboard modes ask.
+  message Key {
+    uint64 pane = 1;
+    // The key (`wire::key_named`).
+    string key = 2;
+    // The modifiers held (`aiden_term::Mods` bits).
+    uint32 mods = 3;
+  }
+  enum MouseAction {
+    MOUSE_ACTION_UNSPECIFIED = 0;
+    MOUSE_ACTION_PRESS = 1;
+    MOUSE_ACTION_RELEASE = 2;
+    MOUSE_ACTION_MOTION = 3;
+  }
+  enum MouseButton {
+    // No button (motion with none held).
+    MOUSE_BUTTON_NONE = 0;
+    MOUSE_BUTTON_LEFT = 1;
+    MOUSE_BUTTON_MIDDLE = 2;
+    MOUSE_BUTTON_RIGHT = 3;
+    MOUSE_BUTTON_WHEEL_UP = 4;
+    MOUSE_BUTTON_WHEEL_DOWN = 5;
+    MOUSE_BUTTON_WHEEL_LEFT = 6;
+    MOUSE_BUTTON_WHEEL_RIGHT = 7;
+    MOUSE_BUTTON_8 = 8;
+    MOUSE_BUTTON_9 = 9;
+    MOUSE_BUTTON_10 = 10;
+    MOUSE_BUTTON_11 = 11;
+  }
+  // A pointer event for a pane, reported in its program's mouse tracking
+  // mode and encoding.
+  message Mouse {
+    uint64 pane = 1;
+    MouseAction action = 2;
+    // The button pressed or released, or held during motion.
+    MouseButton button = 3;
+    // 0-based column.
+    uint32 col = 4;
+    // 0-based row.
+    uint32 row = 5;
+    // The modifiers held (`aiden_term::Mods` bits).
+    uint32 mods = 6;
+  }
+  // Text pasted into a pane (bracketed when its program asked).
+  message Paste {
+    uint64 pane = 1;
+    string text = 2;
+    // The clipboard's other flavors, offered beside the text to a program
+    // that reads pastes (mode 5522); without text, another program gets the
+    // `image/png` one saved on the daemon's host, by its path (level 26; an
+    // older daemon pastes the text alone).
+    repeated Flavor flavors = 3;
+  }
+  // One clipboard flavor: its MIME type (`image/png`) and bytes.
+  message Flavor {
+    string mime = 1;
+    bytes data = 2;
+  }
+  // The events this client wants from now on, as `Reply.Event` (none:
+  // stop).
+  message Subscribe {
+    // The kinds (`wire::Events` bits).
+    uint32 events = 1;
+  }
+  // When a `Wait` is answered.
+  enum Until {
+    UNTIL_UNSPECIFIED = 0;
+    // The program exited (the answer carries its status).
+    UNTIL_EXIT = 1;
+    // The shell shows its prompt (shell integration marks it).
+    UNTIL_PROMPT = 2;
+    // The program wrote nothing for `idle_ms`.
+    UNTIL_IDLE = 3;
+  }
+  // Answer `Reply.Waited` once a pane meets `until`.
+  message Wait {
+    uint64 id = 1;
+    uint64 pane = 2;
+    Until until = 3;
+    // With `UNTIL_IDLE`: the quiet time, in milliseconds.
+    uint32 idle_ms = 4;
+  }
+  // A message for a Files tree session of this client: the first starts
+  // the session's engine on the daemon's machine, `Close` ends it.
+  message Fs {
+    // The session (the client allocates it).
+    uint64 id = 1;
+    // What the engine is asked: a `aiden.files.Request` protobuf
+    // (`aiden_files::proto::Request`).
+    bytes request = 2;
+  }
+  // A browser automation op for a window's browser block (from a CLI
+  // client only): the daemon relays `json` to a local window, else (level
+  // 71) to a remote client showing the script's session, as
+  // `Reply.BrowserCall` and its answer back as `Reply.Browser` carrying
+  // `id`.
+  message Browser {
+    uint64 id = 1;
+    // The op (JSON, `{"op": …}`).
+    string json = 2;
+  }
+  // A window's answer to `Reply.BrowserCall`.
+  message BrowserAnswer {
+    // The daemon's call id.
+    uint64 call = 1;
+    // The answer (JSON, `{"ok": …}` or `{"error": {"kind", "message"}}`).
+    string json = 2;
+  }
+  // This window runs browser ops (right after its hello): only windows
+  // that said so get `Reply.BrowserCall`s. A remote client says it to its
+  // host from level 71 on; an older daemon ignores it from a remote
+  // client.
+  message Browsers {}
+  // Stop the daemon as a stop signal would: every program ends and the
+  // state stays for the next daemon to restore. Only a local window may.
+  message Stop {}
+  // A message for a screen sharing session of this client: `Open` starts
+  // sharing the daemon machine's display, `Close` ends the session.
+  message Screen {
+    // The session (the client allocates it).
+    uint64 id = 1;
+    // What the host is asked: a `aiden.screen.Request` protobuf
+    // (`aiden_screen::proto::Request`).
+    bytes request = 2;
+  }
+  // Every pane keeps at most `lines` lines of scrollback, those started
+  // later too.
+  message Scrollback {
+    uint64 lines = 1;
+  }
+  // Built-in command lenses every pane's screen leaves off from now on
+  // (the `lenses_disabled` setting): their commands print cells.
+  message Lenses {
+    // The lenses' ids (`git.log`).
+    repeated string off = 1;
+  }
+  // Whether shells draw native prompt bars (the window's `native_prompt`
+  // setting, level 43): off, a shell's fork starts without one.
+  message NativePrompt {
+    bool on = 1;
+  }
+  // This machine's host preferences (`settings::side`, level 43), answered
+  // by `Reply.HostSettings`: read when `patch` is unset, else after applying
+  // `patch` (JSON, `settings.json`'s shape, host preferences only) and
+  // saving.
+  message HostSettings {
+    optional string patch = 1;
+  }
+  // Send pane `pane`'s screen to this window (level 42: a window of this
+  // level gets no screen unasked but those of panes started after its
+  // hello). `have` is the last `Reply.Output.seq` its mirror applied, set
+  // only when `epoch` is the `Reply.Panes.epoch` that mirror came from:
+  // the daemon then replays what the window missed since, when it still
+  // holds all of it and that costs less than the screen, else sends a
+  // fresh `Reply.Snapshot`. Either way `Reply.Synced` follows, and from
+  // then on the pane's output reaches this window.
+  message Sync {
+    uint64 pane = 1;
+    uint64 epoch = 2;
+    optional uint64 have = 3;
+  }
+  // Send pane `pane`'s scrollback lines older than absolute line `before`,
+  // the newest of them that fit in `max` bytes, as a `Reply.History`
+  // (level 42).
+  message HistoryPage {
+    uint64 pane = 1;
+    uint64 before = 2;
+    uint32 max = 3;
+    // The scrollback numbering `before` counts in: the `generation` of the
+    // `Synced` or `History` it came from. When the daemon has renumbered the
+    // lines below `before` since (a resize rewrapped them, output folded),
+    // it answers with a fresh `Snapshot` and `Synced` instead of a page.
+    uint64 generation = 4;
+  }
+  // The panes this window shows now, the focused one first (level 42): the
+  // network service sends their streams ahead of the others, and the daemon
+  // says so of each in its `Reply.Attention` (level 48; older ones ignore
+  // it).
+  message Shown {
+    repeated uint64 panes = 1;
+  }
+  // Whether this window reads pane `pane`'s checkout and shows it itself
+  // (level 74): the daemon tells the pane's live surface (TSP `checkout`)
+  // what the window whose sizes apply said last, and windows send no
+  // `checkout` of their own.
+  message Checkout {
+    uint64 pane = 1;
+    bool shown = 2;
+  }
+  // Replace the daemon with the build at `exe`, handing it every running
+  // program with its screen and scrollback (`Handoff`): nothing ends. In
+  // place (Unix `exec`), or with `successor` set through a daemon process
+  // of that build it starts and passes the descriptors to (protocol 67; an
+  // older daemon ignores it and goes in place). Only a local window may
+  // (protocol 13). When it cannot, `Reply.Error` answers with `id`; when it
+  // did, the connection closes and the socket answers as the new build.
+  message Upgrade {
+    uint64 id = 1;
+    string exe = 2;
+    bool successor = 3;
+  }
+  // Reload every plugin, or only `plugin` when set; answered by
+  // `Reply.Plugins` carrying `id` (and broadcast with id 0). An older
+  // daemon ignores `plugin` and reloads them all.
+  message PluginReload {
+    uint64 id = 1;
+    string plugin = 2;
+  }
+  // A window's resolved locale for the daemon's host plugins (level 69,
+  // fire-and-forget).
+  message PluginLocale {
+    string tag = 1;
+  }
+  // A direct, keyed event addressed to one pane's current UI instance.
+  message PluginUiInput {
+    uint64 pane = 1;
+    uint64 epoch = 2;
+    bool headless = 3;
+    // `aiden_extensions::replica::UiEvent` (postcard): key, name, value,
+    // target, modifiers, button, clicks, coordinates, field selection.
+    bytes event = 4;
+  }
+  message PluginUiSync {
+    uint64 pane = 1;
+    bool headless = 2;
+  }
+  // One step (open with a built-in bundle's hash and model, model, input,
+  // close) of a window's private view, as postcard; level 77.
+  message BundledView {
+    uint64 view = 1;
+    bytes packet = 2;
+  }
+  // A plugin UI instance in this window asks for a directory capability of
+  // pane `pane` on this daemon (level 78): `query` is one
+  // `aiden::caps::Query` (JSON) for entry `entry` of plugin `plugin`. The
+  // daemon authorizes it itself against its own catalog and approvals and
+  // answers `Reply.CapAnswer` with `ticket`.
+  message CapCall {
+    uint64 ticket = 1;
+    string plugin = 2;
+    string entry = 3;
+    uint64 pane = 4;
+    string query = 5;
+  }
+  // The window's own settings a plugin UI's `settings` capability reads
+  // (level 78): JSON of the allowed keys only, sent as the window joins and
+  // whenever they change, so a VM the daemon runs for this window reads the
+  // window's values, not the host's.
+  message ViewerSettings {
+    string settings = 1;
+  }
+  // An event from a lens block's native surface (fire-and-forget).
+  message BlockEvent {
+    uint64 pane = 1;
+    // The block's surface id.
+    uint32 block = 2;
+    // The event (JSON).
+    string event = 3;
+  }
+  // Open something in a window (from a CLI client): relayed to a window
+  // that said `Opens` as `Reply.OpenCall`, answered by `Reply.Open`.
+  message Open {
+    uint64 id = 1;
+    // The request (`open::Request` JSON).
+    string request = 2;
+  }
+  // A window's answer to `Reply.OpenCall`.
+  message OpenAnswer {
+    // The daemon's call id.
+    uint64 call = 1;
+    // The answer (`open::Reply` JSON).
+    string reply = 2;
+  }
+  // This window takes relayed opens: only windows that said so get
+  // `Reply.OpenCall`s.
+  message Opens {}
+  // A control-protocol command line from a CLI client for the window
+  // showing its window key (level 34): relayed to a local window that said
+  // `Controls` as `Reply.ControlCall`, answered by `Reply.Control`.
+  message Control {
+    uint64 id = 1;
+    // The command line.
+    string line = 2;
+  }
+  // A window's reply line to `Reply.ControlCall`.
+  message ControlAnswer {
+    // The daemon's call id.
+    uint64 call = 1;
+    // The reply line (control-protocol JSON).
+    string reply = 2;
+  }
+  // This window runs relayed control lines: only windows that said so get
+  // `Reply.ControlCall`s.
+  message Controls {}
+  // Restart Aiden on this machine as it is installed now (from a CLI client,
+  // level 39): every local window that said `Relaunches` hears
+  // `Reply.Relaunch`, and `Reply.Restart` answers once those windows left
+  // or the wait passed, the daemon having ended the processes of those
+  // still there (at once to a client before level 58). When the daemon's
+  // executable changed on disk since it started (the answer's `kept`
+  // unset), the daemon then becomes that build in place, as `Upgrade`
+  // does: the connection closes, or `Reply.Error` with `id` says why it
+  // could not.
+  message Restart {
+    uint64 id = 1;
+  }
+  // This window starts Aiden again when a restart asks: only windows that
+  // said so get `Reply.Relaunch`s.
+  message Relaunches {}
+  // Write bytes into a file on the daemon's host (level 15): offset 0
+  // starts `<path>.part` afresh, later chunks continue it at `offset`,
+  // `done` moves it to `path`; files are the daemon user's alone (0600)
+  // unless `mode` (level 55) gives their Unix permission bits, which the
+  // daemon's umask narrows as for any new file (an older daemon ignores it
+  // and keeps 0600). `path` is absolute, or `~`/`~/…`/relative to the
+  // daemon user's home.
+  message Put {
+    uint64 id = 1;
+    string path = 2;
+    uint64 offset = 3;
+    bytes bytes = 4;
+    bool done = 5;
+    optional uint32 mode = 6;
+  }
+  // A message for git session `id` of this client (level 17): `request` is
+  // `daemon::git::GitRequest` JSON (find a worktree, open a repository's
+  // engine, a job for it, close it).
+  message Git {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // How every pane's Aiden-rendered prompt looks from now on (level 20):
+  // `json` is a `aiden_term::PromptConfig` (the preset style and the
+  // parts picked over it; a style, part value or field a build does not
+  // know reads as the preset's). Every native prompt takes it at once
+  // (its shell's width at its next prompt, through its control file), and
+  // so do panes started later; windows send it on attach and when settings
+  // change.
+  message PromptConfig {
+    string json = 1;
+  }
+  // Show every native prompt as `json` (a `aiden_term::PromptConfig`)
+  // says without it being the config — the user hovers a choice — or, unset,
+  // as the config again (level 20). A `PromptConfig` ends it too.
+  message PromptPreview {
+    optional string json = 1;
+  }
+  // A message for process session `id` of this client (level 21): `request`
+  // is `daemon::procs::ProcsRequest` JSON (sample the daemon machine's
+  // processes, from level 56 its meters, or from level 66 what panes'
+  // processes use, every so often or pause, sample now, signal a process,
+  // end).
+  message Procs {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // A message for profile session `id` of this client (level 28): `request`
+  // is `daemon::profile::ProfileRequest` JSON (record a process on the
+  // daemon's machine, follow a recording, stop, cancel, end).
+  message Profile {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // Put a pane to sleep: stop its program and page its surface to disk
+  // (level 84).
+  message Hibernate {
+    uint64 pane = 1;
+    uint64 id = 2;
+  }
+  // Wake a sleeping pane: run its program again (level 84).
+  message Wake {
+    uint64 pane = 1;
+    uint64 id = 2;
+  }
+  // Pin a pane awake (`on`) or let hibernation take it again (level 84).
+  message SetKeepAwake {
+    uint64 pane = 1;
+    bool on = 2;
+    uint64 id = 3;
+  }
+  // Replace a pane's program atomically, asleep or awake (level 84).
+  message RestartPane {
+    Spawn spawn = 1;
+    uint64 id = 2;
+  }
+  // Ask for one cold chunk of a sleeping pane's surface (level 84).
+  message SurfaceChunk {
+    uint64 pane = 1;
+    uint32 chunk = 2;
+    uint64 snapshot = 3;
+  }
+  // Search a sleeping pane's surface on disk; answered by
+  // `Reply.SurfaceSearch` with the same `id` (level 84).
+  message SurfaceSearch {
+    uint64 id = 1;
+    uint64 pane = 2;
+    string query = 3;
+    bool case_sensitive = 4;
+    uint64 snapshot = 5;
+    // Chunks the window already searched locally.
+    repeated uint32 loaded = 6;
+  }
+  // A message for omp session `id` of this client (level 29): `request` is
+  // `daemon::omp::OmpRequest` JSON (post to the host's omp gateway, cancel a
+  // post, end).
+  message Omp {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // A message for notebook session `id` of this client (level 30): `request`
+  // is `daemon::notebook::NotebookRequest` JSON (attach to a parked kernel,
+  // start one, a kernel request, interrupt, shut down, interpreters, export,
+  // remove, untitled, end).
+  message Notebook {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // A message for SQLite session `id` of this client (level 33): `request`
+  // is `daemon::sqlite::SqliteRequest` JSON (open, an op, interrupt,
+  // cancel, stale, resume a parked engine, end).
+  message Sqlite {
+    uint64 id = 1;
+    string request = 2;
+  }
+  // Whether this client follows what the daemon's panes ask of their user
+  // (level 48): with `on`, a `Reply.Attention` at once, then one after each
+  // change, the changes of a quarter second in one; without, no more. A
+  // client sends it only to daemons at level 48 or later.
+  message Attention {
+    bool on = 1;
+  }
+  // Stop the daemon, keeping its sessions for the next one (level 49; from
+  // the tray, a command line or a window on its machine). The daemon
+  // decides and answers `Reply.Shutdown`: while programs run it stops only
+  // when `confirmed` (their user was asked a question that named them, or
+  // typed `aiden daemon stop`), and it refuses when it could not make the
+  // stop hold. Stopping, it marks its sessions held, so that nothing but
+  // its user starts a daemon again, answers, tells its machine's windows
+  // and the tray `Reply.Quit`, and stops as `Stop` does once those windows
+  // left. `Reply.Error` with `id` when anyone else asks.
+  message Shutdown {
+    uint64 id = 1;
+    bool confirmed = 2;
+  }
+  // Have a window on the daemon's machine show `what` (level 49; from the
+  // tray or a command line on its machine): the daemon tells one
+  // `Reply.Show` and answers `Reply.Shown`. `Reply.Error` with `id` when
+  // anyone else asks.
+  message Show {
+    uint64 id = 1;
+    aiden.daemon.Show what = 2;
+  }
+  // A phone hands the host `grant`, with which the daemon pushes what its
+  // panes ask of their user through the grant's gateway while nobody looks
+  // (level 50); a grant of the same id replaces the earlier one. Answered
+  // by a `Reply.PushGrant` under `id`. Only a client the network service
+  // authenticated may say it; a client sends it only to daemons at level
+  // 50 or later.
+  message PushGrant {
+    uint64 id = 1;
+    aiden.daemon.PushGrant grant = 2;
+  }
+  // The daemon forgets grant `grant` (its id) and pushes with it no more
+  // (level 50). Only a client the network service authenticated may say
+  // it.
+  message PushRevoke {
+    string grant = 1;
+  }
+  // A phone's app came to the front (`active`) or left it (level 50): one
+  // that left looks at nothing, so what its host's panes ask is pushed to
+  // it. A client that never says it counts as active while attached.
+  message Presence {
+    bool active = 1;
+  }
+  // Pane `pane`'s mirror names blobs `ids` (sha256, lowercase hex) in its
+  // `image` nodes but neither holds them nor finds them in the window
+  // machine's blob cache (level 25): the daemon answers each it holds or
+  // finds in its own blob cache with a `Reply.Blob` to this window alone,
+  // and ignores the rest. A window sends it only to daemons at level 25 or
+  // later.
+  message Blobs {
+    uint64 pane = 1;
+    repeated string ids = 2;
+  }
+  // The hosts this machine saved and shares with the devices that connect
+  // to it (level 54), answered by `Reply.SharedHosts`. Windows only.
+  message SharedHosts {}
+  // A click on a button of a plugin's widget card (level 59), or the value
+  // its slider was let go at (`value`, level 89): to the plugin's host
+  // half, whose `widget_action` hooks hear the widget's id, the row's, the
+  // button's (`change` for a slider) and the value (fire-and-forget).
+  // Windows only; a window sends it only to daemons at level 59 or later,
+  // and a slider's only to those at level 89 or later (an older one would
+  // drop `value`).
+  message WidgetAction {
+    string plugin = 1;
+    string widget = 2;
+    string row = 3;
+    string act = 4;
+    optional double value = 5;
+  }
+  // A message from a plugin's window half to its host half here (level
+  // 85, `cx.hosts:send`): `data` is JSON, answered by
+  // `Reply.PluginAnswer` with `ticket`. Windows only; a window sends it
+  // only to daemons at level 87 or later.
+  message PluginMessage {
+    uint64 ticket = 1;
+    string plugin = 2;
+    string data = 3;
+  }
+  // Pane `pane`'s screen and whole scrollback as the daemon keeps them
+  // (level 60), answered by `Reply.PaneSaved` (`aiden record` starts from
+  // them). A window sends it only to daemons at level 60 or later.
+  message PaneSave {
+    uint64 id = 1;
+    uint64 pane = 2;
+  }
+  // Returns `bytes` of parsed pane-stream credit for `pane` (level 63): the
+  // daemon bounds unacknowledged pane output per viewer and pauses a pane
+  // whose credit runs out instead of disconnecting the window; when credit
+  // returns, the daemon replays or checkpoints that pane.
+  message PaneCredit {
+    uint64 pane = 1;
+    uint64 bytes = 2;
+  }
+  // What to do with a recording of a pane's output (level 65).
+  enum RecordAction {
+    RECORD_ACTION_UNSPECIFIED = 0;
+    // Start one (its `title` goes in the clip's header); refused while
+    // the pane is recorded already.
+    RECORD_ACTION_START = 1;
+    // Stop taking output and the clock.
+    RECORD_ACTION_PAUSE = 2;
+    // Take them again, from a fresh keyframe.
+    RECORD_ACTION_RESUME = 3;
+    // End it: the asking window gets the clip (`Reply.Recorded`).
+    RECORD_ACTION_STOP = 4;
+    // End it, throwing it away.
+    RECORD_ACTION_DISCARD = 5;
+  }
+  // Records pane `pane`'s output as an `.aidencast` v2 clip (level 65,
+  // fire-and-forget): windows of its key hear the recording's state
+  // (`Reply.Recording`), the window that stops it (or started it, when the
+  // pane ends it) the clip or why there is none (`Reply.Recorded`). A
+  // window sends it only to daemons at level 65 or later.
+  message Record {
+    uint64 pane = 1;
+    RecordAction action = 2;
+    string title = 3;
+  }
+  // This client hosts the live audio of the panes it shows for their
+  // programs (level 82, right after its hello): a desktop Aiden on another
+  // machine. Only a remote client's counts.
+  message LiveAudio {}
+  // The hosting viewer's answer to `Reply.LiveCall` `op` of pane `pane`'s
+  // call `call` (level 82), written to the program as the query's `r`.
+  message LiveReply {
+    uint64 pane = 1;
+    // The program's token for the call.
+    string call = 2;
+    LiveOp op = 3;
+    // The SDP offer (`LIVE_OP_OFFER` only).
+    optional string sdp = 4;
+    // Why it failed.
+    optional string error = 5;
+  }
+  // What the hosting viewer of pane `pane`'s call `call` tells its program
+  // (level 82); dropped from any other client.
+  message LiveEvent {
+    // The microphone's and speaker's RMS levels in [0, 1], at most 20 a
+    // second.
+    message Levels {
+      float input = 1;
+      float output = 2;
+    }
+    // The call's media ended on its own (its peer failed).
+    message Ended {
+      optional string error = 1;
+    }
+    uint64 pane = 1;
+    string call = 2;
+    oneof event {
+      Levels levels = 3;
+      Ended ended = 4;
+    }
+  }
+
+  oneof kind {
+    Hello hello = 1;
+    Spawn spawn = 2;
+    Input input = 3;
+    Resize resize = 4;
+    Kill kill = 5;
+    Clear clear = 6;
+    Layout layout = 7;
+    // Programs should get these colors.
+    Theme theme = 8;
+    Focus focus = 9;
+    ListDir list_dir = 10;
+    CancelList cancel_list = 11;
+    Whoami whoami = 12;
+    // What the daemon's screens tell programs from now on.
+    SurfaceEnv surfaces = 13;
+    SetKeepOpen set_keep_open = 14;
+    Inspect inspect = 15;
+    Process process = 16;
+    Capture capture = 17;
+    Key key = 18;
+    Mouse mouse = 19;
+    Paste paste = 20;
+    Subscribe subscribe = 21;
+    Wait wait = 22;
+    aiden.files.Request file = 24;
+    Browser browser = 25;
+    BrowserAnswer browser_answer = 26;
+    Browsers browsers = 27;
+    Stop stop = 28;
+    Scrollback scrollback = 30;
+    Upgrade upgrade = 31;
+    // Protobuf payloads since level 13 (23 and 29 carried the previous
+    // encodings; a level-12 peer ignores these).
+    Fs fs = 32;
+    Screen screen = 33;
+    // Plugins since level 14.
+    PluginReload plugin_reload = 34;
+    BlockEvent block_event = 35;
+    Open open = 36;
+    OpenAnswer open_answer = 37;
+    Opens opens = 38;
+    // Level 15.
+    Put put = 39;
+    // Level 16.
+    CloseWindow close_window = 40;
+    // Level 17.
+    Git git = 41;
+    // Level 20.
+    PromptConfig prompt_config = 42;
+    PromptPreview prompt_preview = 43;
+    // Level 21.
+    Procs procs = 44;
+    // Level 22.
+    aiden.canvas.Request canvas = 45;
+    // Level 25.
+    Blobs blobs = 46;
+    // Level 28.
+    Profile profile = 47;
+    // Level 29.
+    Omp omp = 48;
+    // Level 30.
+    Notebook notebook = 49;
+    // Level 32.
+    TmuxWindow tmux_window = 50;
+    TmuxPane tmux_pane = 51;
+    // Level 33.
+    Sqlite sqlite = 52;
+    // Level 34.
+    Control control = 53;
+    ControlAnswer control_answer = 54;
+    Controls controls = 55;
+    // Level 39.
+    Restart restart = 56;
+    Relaunches relaunches = 57;
+    // Level 40.
+    Lenses lenses = 58;
+    // Level 42.
+    Sync sync = 59;
+    HistoryPage history_page = 60;
+    Shown shown = 61;
+    // Level 43.
+    NativePrompt native_prompt = 62;
+    HostSettings host_settings = 63;
+    // Level 48.
+    Attention attention = 64;
+    // Level 49.
+    Shutdown shutdown = 65;
+    Show show = 66;
+    // Level 50.
+    PushGrant push_grant = 67;
+    PushRevoke push_revoke = 68;
+    Presence presence = 69;
+    // Level 54.
+    SharedHosts shared_hosts = 70;
+    // Level 59.
+    WidgetAction widget_action = 72;
+    // Level 60.
+    PaneSave pane_save = 73;
+    // Level 62.
+    SwapLayout swap_layout = 74;
+    // Level 63.
+    PaneCredit pane_credit = 75;
+    // Level 65.
+    Record record = 76;
+    // Level 69.
+    PluginLocale plugin_locale = 77;
+    // Level 74.
+    Checkout checkout = 78;
+    // Level 77: keyed UI input and private browser VM checkpoints.
+    PluginUiInput plugin_ui_input = 79;
+    PluginUiSync plugin_ui_sync = 80;
+    BundledView bundled_view = 81;
+    // Level 78.
+    CapCall cap_call = 82;
+    ViewerSettings viewer_settings = 83;
+    // Level 82.
+    LiveAudio live_audio = 84;
+    LiveReply live_reply = 85;
+    LiveEvent live_event = 86;
+    // Level 84: pane hibernation.
+    Hibernate hibernate = 87;
+    Wake wake = 88;
+    SetKeepAwake set_keep_awake = 89;
+    SurfaceChunk surface_chunk = 90;
+    SurfaceSearch surface_search = 91;
+    // Stop the current program in any sleep phase and spawn its replacement.
+    RestartPane restart_pane = 92;
+    // Level 85.
+    PluginMessage plugin_message = 93;
+  }
+  // 71: `Permissions` (level 57), retired: the daemon runs as Aiden on macOS.
+  reserved 23, 29, 71;
+}
+
+// What a phone gives a host to push notifications to it (level 50): the
+// push gateway's URL, the grant's id and secret there (the gateway's
+// encodings: 16 and 32 random bytes, base64url without padding), the
+// 32-byte AES-256-GCM `key` the phone opens the sealed text with, the
+// phone's name (`device`, for logs and listings), and what to push: a pane
+// that starts waiting (`needs`), finished and failed turns (`turns`).
+// `activity` (level 51): the host also posts what its agents do to the
+// phone's live surface (a Live Activity, a Live Update) through the same
+// gateway and takes the answers given there. A phone before level 51 never
+// sets it and a daemon before level 51 ignores it, so a phone sets it only
+// for daemons at level 51 or later.
+message PushGrant {
+  string gateway = 1;
+  string grant = 2;
+  string secret = 3;
+  bytes key = 4;
+  string device = 5;
+  bool needs = 6;
+  bool turns = 7;
+  bool activity = 8;
+}
+
+// A structured approval a pane's program waits on (an omp tool asking):
+// node `node` of its surface `surface`, which answers to an `action` event;
+// `scopes` when it offers scopes (once, this session, always).
+message Approval {
+  string surface = 1;
+  string node = 2;
+  bool scopes = 3;
+}
+
+// One pane in a `Reply.Attention`.
+message PaneSummary {
+  uint64 pane = 1;
+  // The window key whose windows show it.
+  string window = 2;
+  // What to call it: the title its program set, else its program's name.
+  string label = 3;
+  // The program it runs.
+  string program = 4;
+  // Its working directory, as `PaneInfo.cwd`.
+  string cwd = 5;
+  AttentionState state = 6;
+  // What its program said of that state: its status report's `msg` (OSC
+  // 7501), or the notification it waits with; empty when it said nothing.
+  string message = 7;
+  // Milliseconds since it entered `state`.
+  uint64 state_ms = 8;
+  // The approval it waits on, while it waits on one.
+  Approval approval = 9;
+  // An attached window shows it now (`Request.Shown`).
+  bool shown = 10;
+}
+
+// One attached window in a `Reply.Attention`.
+message ClientSummary {
+  // Its connection id.
+  uint64 conn = 1;
+  // A window on the daemon's machine, or a remote one.
+  ClientKind kind = 2;
+  // The window key it shows.
+  string window = 3;
+  // It is the window focused last (`Request.Focus`).
+  bool focused = 4;
+  // Who a remote one is, as the network service verified it; unset for a
+  // window on the daemon's machine.
+  optional string label = 5;
+}
+
+// One client that said hello.
+message ClientInfo {
+  // Its connection id.
+  uint64 conn = 1;
+  Identity identity = 2;
+  ClientKind kind = 3;
+  // When it said hello, in milliseconds since the Unix epoch.
+  uint64 since = 4;
+  // The window key it shows or scripts (empty: the first window), what
+  // `--window` takes; unset from daemons before it was told.
+  optional string window = 5;
+  // Whether the connection can take relayed control lines at inspection.
+  bool controls = 6;
+}
+
+// One pane in an inspection.
+message PaneInfo {
+  uint64 pane = 1;
+  // The program it runs.
+  string program = 2;
+  repeated string args = 3;
+  // Its working directory: the last its shell reported, else where it
+  // started.
+  string cwd = 4;
+  uint32 cols = 5;
+  uint32 rows = 6;
+  // Pixel width of its grid (0: never reported).
+  uint32 width = 7;
+  // Pixel height of its grid (0: never reported).
+  uint32 height = 8;
+  // Its program's exit status, once it exited.
+  optional sint32 exited = 9;
+  // Who started it.
+  Identity identity = 10;
+  // It stays after its program exits.
+  bool keep_open = 11;
+  // The title its program set.
+  string title = 12;
+  // `cwd` is where the tmux pane a tmux client in front of it shows works,
+  // which its shell cannot report: windows take it over the shell's.
+  bool followed = 13;
+  // The session file the omp it runs reported (`omp_session_file`).
+  optional string omp_session_file = 14;
+  // Milliseconds since its program last wrote output.
+  uint64 quiet_ms = 15;
+  // Its program says it is mid-work (OSC 7501 working or blocked).
+  bool working = 16;
+  // It sleeps: its program stopped and its surface lives on disk.
+  bool hibernated = 17;
+  // It is pinned awake: hibernation passes it by.
+  bool keep_awake = 18;
+  // The daemon can stop and resume this program (level 84).
+  bool can_sleep = 19;
+}
+
+// One process of a pane.
+message Proc {
+  uint32 pid = 1;
+  // Its name (the executable's).
+  string name = 2;
+  // Its arguments, the program first (empty when unreadable).
+  repeated string argv = 3;
+  // Its working directory, when readable.
+  optional string cwd = 4;
+}
+
+// News a subscribed client hears.
+message Event {
+  message ClientConnected {
+    ClientInfo client = 1;
+  }
+  message ClientLeft {
+    ClientInfo client = 1;
+  }
+  // Client `by` started a pane.
+  message PaneSpawned {
+    uint64 pane = 1;
+    // The client's connection id.
+    uint64 by = 2;
+  }
+  message PaneResized {
+    uint64 pane = 1;
+    uint32 cols = 2;
+    uint32 rows = 3;
+  }
+  // Client `by` killed a pane.
+  message PaneClosed {
+    uint64 pane = 1;
+    uint64 by = 2;
+  }
+  message PaneExited {
+    uint64 pane = 1;
+    sint32 status = 2;
+  }
+  // Client `by` published a new structure.
+  message LayoutChanged {
+    uint64 by = 1;
+  }
+  message TitleChanged {
+    uint64 pane = 1;
+    string title = 2;
+  }
+  // A pane's shell reported its directory (empty: cleared), or the program
+  // of a pane running a command, whose shell reports none (an agent), moved
+  // to another.
+  message CwdChanged {
+    uint64 pane = 1;
+    string cwd = 2;
+    // The daemon followed a tmux client in front of the shell into the
+    // directory of the tmux pane it shows, or back to the shell's own
+    // once it left: windows take it over the shell's report.
+    bool followed = 3;
+  }
+  message Bell {
+    uint64 pane = 1;
+  }
+  // A pane went to sleep (level 84).
+  message PaneHibernated {
+    uint64 pane = 1;
+  }
+  // A sleeping pane woke (level 84).
+  message PaneWoke {
+    uint64 pane = 1;
+  }
+
+  oneof kind {
+    ClientConnected client_connected = 1;
+    ClientLeft client_left = 2;
+    PaneSpawned pane_spawned = 3;
+    PaneResized pane_resized = 4;
+    PaneClosed pane_closed = 5;
+    PaneExited pane_exited = 6;
+    LayoutChanged layout_changed = 7;
+    TitleChanged title_changed = 8;
+    CwdChanged cwd_changed = 9;
+    Bell bell = 10;
+    PaneHibernated pane_hibernated = 11;
+    PaneWoke pane_woke = 12;
+  }
+}
+
+// What the daemon tells a window.
+message Reply {
+  // The answer to `Request.Hello`: ids from `ids` on are the window's to
+  // allocate; a `Snapshot` follows for each of `panes` panes (the window
+  // key's), then their `History`, then (since level 19) their
+  // `PasswordInput`.
+  message Welcome {
+    // First id of the window's block.
+    uint64 ids = 1;
+    // The saved structure (JSON) of the window's key, if any.
+    optional string layout = 2;
+    // How many snapshots follow.
+    uint32 panes = 3;
+    // Who the daemon takes the window for.
+    Identity identity = 4;
+    // The connection's id at the daemon: the `conn` its `ClientInfo` and
+    // client events carry.
+    uint64 conn = 5;
+    // The commit the daemon's build was made from (unset: a development
+    // build), so a window of another build can offer to restart it.
+    optional string build = 6;
+    // `wire::VERSION` as the daemon knows it: a window of a higher level
+    // tells the user to restart the daemon.
+    uint32 version = 7;
+    // The plugin catalog (JSON); unset from a daemon before level 14.
+    optional string plugins = 8;
+    // The window key the window attached as (`Hello.fresh` may give another
+    // than it asked for); unset from a daemon before level 16.
+    optional string window = 9;
+    // The daemon's machine: its logical CPUs and physical memory in MiB,
+    // the most a tab's resource ceilings can be (unset from a daemon before
+    // level 35).
+    optional uint32 cpus = 10;
+    optional uint32 memory_mib = 11;
+  }
+  // A pane's screen for a fresh `cols`×`rows` screen.
+  message Snapshot {
+    uint64 pane = 1;
+    uint32 cols = 2;
+    uint32 rows = 3;
+    // The program's exit status, if it has exited.
+    optional sint32 exited = 4;
+    // The pane stays after its program exits: windows keep showing it.
+    bool keep_open = 5;
+    // The screen: a `aiden.term.Screen` protobuf
+    // (`aiden_term::Screen::save`) since level 13; a level-12 daemon's
+    // `TSS5` bytes, which `aiden_term::Screen::restore` also reads.
+    bytes screen = 6;
+    // Monotonic per-pane lifecycle instance (level 84).
+    uint64 instance = 7;
+    // Correlates an atomic `Request.RestartPane` reply (level 84).
+    uint64 restart_id = 8;
+  }
+  // A pane's scrollback at width `cols`.
+  message History {
+    uint64 pane = 1;
+    uint32 cols = 2;
+    // A `aiden.term.History` protobuf
+    // (`aiden_term::Screen::save_history`) since level 13; a level-12
+    // daemon's `TSH3` bytes, which `aiden_term::Screen::restore_history`
+    // also reads.
+    bytes bytes = 3;
+    // The absolute line of the page's oldest line, where the next
+    // `Request.HistoryPage` starts (level 42; 0 from older daemons).
+    uint64 top = 4;
+    // Older lines remain above `top` (level 42).
+    bool more = 5;
+    // The scrollback numbering `top` counts in, for the next
+    // `Request.HistoryPage` (level 42; 0 from older daemons).
+    uint64 generation = 6;
+  }
+  // Program output of a pane, raw as the program wrote it.
+  message Output {
+    uint64 pane = 1;
+    bytes bytes = 2;
+    // The pane's output count after this output (level 42; 0 from older
+    // daemons): one more than its previous `Output`'s, which a
+    // `Request.Sync` resumes from.
+    uint64 seq = 3;
+    // These records travel on Output's pane lane even through older relays.
+    uint64 receipt = 4;
+    bool checkpoint_part = 5;
+    // Level 64 live output: return this reservation only after parsing bytes.
+    // Replayed output has no embedded credit; its batch receipt follows it.
+    uint64 credit = 6;
+  }
+  // The panes of the window's key it may sync (level 42), right after the
+  // `Welcome` (whose `panes` is then 0), and `epoch`, this daemon's run: a
+  // `Request.Sync`'s `have` counts only within one epoch.
+  message Panes {
+    uint64 epoch = 1;
+    repeated uint64 panes = 2;
+  }
+  // What the daemon's panes ask of their user and who looks at them, for a
+  // client that said `Request.Attention` (level 48): every pane of every
+  // window key by id, how many programs still run and how many panes work
+  // and wait, the window keys a window shows (`attached`) and those whose
+  // structure is kept while none does (`kept`), and the windows attached
+  // (no scripts) by connection id.
+  message Attention {
+    repeated PaneSummary panes = 1;
+    uint32 running = 2;
+    uint32 working = 3;
+    uint32 waiting = 4;
+    repeated string attached = 5;
+    repeated string kept = 6;
+    repeated ClientSummary clients = 7;
+    // The executable the daemon started from changed on disk since: an
+    // update is installed, which `Request.Restart` has it become (level
+    // 49).
+    bool outdated = 8;
+  }
+  // The answer to `Request.PushGrant` `id` (level 50): the daemon keeps
+  // the grant, or `error` says why not.
+  message PushGrant {
+    uint64 id = 1;
+    optional string error = 2;
+  }
+  // Pane `pane` is in sync (level 42): its `Snapshot`, or the output the
+  // window missed (`replayed`), came just before on its stream. `seq` is
+  // its output count now; `lines` the absolute line just past the newest
+  // scrollback line the snapshot leaves out, where `Request.HistoryPage`
+  // starts (0 when replayed), counted in scrollback numbering `generation`
+  // (0 when replayed). `gone`: the daemon has no such pane.
+  // The answer to `Request.HostSettings` (level 43): `settings` the
+  // machine's host preferences as JSON (`settings.json`'s shape) after the
+  // patch, if any; `error` why the patch was refused or did not save
+  // (empty: it did).
+  message HostSettings {
+    string settings = 1;
+    string error = 2;
+  }
+  message Synced {
+    uint64 pane = 1;
+    uint64 seq = 2;
+    uint64 lines = 3;
+    bool replayed = 4;
+    bool gone = 5;
+    uint64 generation = 6;
+    // Live PTY child on this machine, sent only to local windows (level 92).
+    optional uint32 child_pid = 7;
+  }
+  // A pane's program exited.
+  message Exited {
+    uint64 pane = 1;
+    sint32 status = 2;
+  }
+  // Another client changed the structure (JSON).
+  message Layout {
+    string json = 1;
+    // Its revision (level 62; see `Reply.Inspect`): the `base` of the
+    // window's next `Request.SwapLayout`. 0 from an older daemon.
+    uint64 revision = 2;
+  }
+  // A pane's program could not start.
+  message Failed {
+    uint64 pane = 1;
+    string error = 2;
+    // The failed replacement retired the previous pane (level 84).
+    bool terminal = 3;
+    // Correlates an atomic `Request.RestartPane` reply (level 84).
+    uint64 restart_id = 4;
+  }
+  // One entry of a directory listing.
+  message Entry {
+    // Its path relative to the listed directory, `/`-separated.
+    string rel = 1;
+    // It is a directory.
+    bool dir = 2;
+  }
+  // A batch of a listing (`Request.ListDir`).
+  message Dir {
+    uint64 id = 1;
+    // The absolute directory listed.
+    string root = 2;
+    repeated Entry entries = 3;
+    // The last batch.
+    bool done = 4;
+    // Why the listing failed (with `done`).
+    optional string error = 5;
+  }
+  // A pane now stays after its program exits, or no longer does.
+  message KeepOpen {
+    uint64 pane = 1;
+    bool on = 2;
+  }
+  // The answer to `Request.Inspect`.
+  message Inspect {
+    uint64 id = 1;
+    // The sessions, tabs and splits as a window last published them.
+    optional string layout = 2;
+    repeated PaneInfo panes = 3;
+    repeated ClientInfo clients = 4;
+    // The revision of `layout` (level 62), which changes with each
+    // structure the daemon keeps for the window key: the `base` of a
+    // `Request.SwapLayout` editing it. 0: none kept, or an older daemon.
+    uint64 revision = 5;
+  }
+  // The answer to `Request.SwapLayout` (level 62).
+  message LayoutSwapped {
+    uint64 id = 1;
+    // The daemon kept the structure; false: another client's came in
+    // since revision `base`, and nothing changed.
+    bool swapped = 2;
+    // The revision of the window key's structure now.
+    uint64 revision = 3;
+  }
+  // The answer to `Request.Process`.
+  message Process {
+    uint64 id = 1;
+    uint64 pane = 2;
+    // The program the pane started (unset once it exited).
+    Proc child = 3;
+    // The terminal's foreground process group.
+    optional uint32 group = 4;
+    // That group's leader: the job running in front, or the shell itself
+    // at its prompt.
+    Proc foreground = 5;
+  }
+  // The answer to `Request.Capture`.
+  message Capture {
+    uint64 id = 1;
+    // The screen in the format asked for.
+    string text = 2;
+  }
+  // The answer to `Request.Wait`: the condition holds.
+  message Waited {
+    uint64 id = 1;
+    // The program's exit status, when it exited.
+    optional sint32 status = 2;
+  }
+  // A request cannot be answered (no such pane, it was killed).
+  message Error {
+    uint64 id = 1;
+    string error = 2;
+  }
+  // The answer to `Request.PaneSave`: the pane's grid, its program's exit
+  // status if it exited, whether it stays open, its screen
+  // (`aiden.term.Screen`) and its whole scrollback (`aiden.term.History`).
+  message PaneSaved {
+    uint64 id = 1;
+    uint32 cols = 2;
+    uint32 rows = 3;
+    optional sint32 exited = 4;
+    bool keep_open = 5;
+    bytes screen = 6;
+    bytes history = 7;
+  }
+  // What a Files tree session (`Request.Fs`) reports.
+  message Fs {
+    uint64 id = 1;
+    // The engine's event: a `aiden.files.Event` protobuf
+    // (`aiden_files::proto::Event`).
+    bytes event = 2;
+  }
+  // The answer to `Request.Browser`.
+  message Browser {
+    uint64 id = 1;
+    // The answer (JSON, `{"ok": …}` or `{"error": {"kind", "message"}}`).
+    string json = 2;
+  }
+  // Pane `pane`'s program asks this viewer, which hosts its call `call`, to
+  // act on the call's media (level 82; only to a client that said
+  // `Request.LiveAudio`): answer with `Request.LiveReply`.
+  message LiveCall {
+    uint64 pane = 1;
+    // The program's token for the call.
+    string call = 2;
+    LiveOp op = 3;
+    // The SDP answer (`LIVE_OP_ANSWER`).
+    string sdp = 4;
+    // Muted (`LIVE_OP_MUTE`).
+    bool muted = 5;
+  }
+  // A browser automation op for this window to run and answer with
+  // `Request.BrowserAnswer` carrying `call`.
+  message BrowserCall {
+    uint64 call = 1;
+    // The op (JSON), as the script sent it.
+    string json = 2;
+  }
+  // What a screen sharing session (`Request.Screen`) reports.
+  message Screen {
+    uint64 id = 1;
+    // The host's event: a `aiden.screen.Event` protobuf
+    // (`aiden_screen::proto::Event`).
+    bytes event = 2;
+  }
+  // The plugin catalog (JSON): the answer to `Request.PluginReload`, or
+  // with id 0 the broadcast after any reload; `plugin` names the one
+  // plugin reloaded (empty: all of them).
+  message Plugins {
+    uint64 id = 1;
+    string catalog = 2;
+    string plugin = 3;
+  }
+  // Restricted plugin UI model and binary keyed operations; base 0 is a checkpoint.
+  message UiFrame {
+    uint64 pane = 1;
+    bytes packet = 2;
+  }
+  // A bundled view's keyed operations and provider events (postcard).
+  message BundledFrame {
+    uint64 view = 1;
+    bytes packet = 2;
+  }
+  // The answer to `Request.CapCall` (level 78): `value` the JSON result
+  // when `ok`, else why it was refused or failed.
+  message CapAnswer {
+    uint64 ticket = 1;
+    bool ok = 2;
+    string value = 3;
+  }
+  // The answer to `Request.PluginMessage` (level 87): `value` the JSON a
+  // `message` hook answered with when `ok`, else why none did.
+  message PluginAnswer {
+    uint64 ticket = 1;
+    bool ok = 2;
+    string value = 3;
+  }
+  // A lens block's native view after a block event (unset: none).
+  message LensView {
+    uint64 pane = 1;
+    uint32 block = 2;
+    optional string view = 3;
+  }
+  // Effects a plugin asks of this window (JSON list).
+  message Effects {
+    string effects = 1;
+  }
+  // The widgets the daemon's plugins' host halves offer the widget bar,
+  // each with what it shows now (JSON list): after the welcome when there
+  // are some, then to every window whenever they change.
+  message Widgets {
+    string widgets = 1;
+  }
+  // An open for this window to run and answer with `Request.OpenAnswer`
+  // carrying `call`.
+  message OpenCall {
+    uint64 call = 1;
+    // The request (`open::Request` JSON).
+    string request = 2;
+  }
+  // The answer to `Request.Open`.
+  message Open {
+    uint64 id = 1;
+    // The answer (`open::Reply` JSON).
+    string reply = 2;
+  }
+  // A control line for this window to run and answer with
+  // `Request.ControlAnswer` carrying `call`.
+  message ControlCall {
+    uint64 call = 1;
+    // The command line.
+    string line = 2;
+  }
+  // The answer to `Request.Control`.
+  message Control {
+    uint64 id = 1;
+    // The reply line (control-protocol JSON).
+    string reply = 2;
+  }
+  // Aiden restarts (`Request.Restart`): quit and start again as installed,
+  // as Restart Aiden does.
+  message Relaunch {}
+  // The answer to `Request.Restart`: how many windows told to start again
+  // left to do so (before level 58: were told), how many were still there
+  // once the wait passed, their processes ended (level 58), and why the
+  // daemon keeps running its build (unset: it becomes the build installed
+  // now).
+  message Restart {
+    uint64 id = 1;
+    uint32 windows = 2;
+    optional string kept = 3;
+    uint32 failed = 4;
+  }
+  // The restart a `Relaunch` announced failed, with why: the window stays,
+  // on the daemon running its build (level 45).
+  message RestartFailed {
+    string error = 1;
+  }
+  // The answer to `Request.Shutdown`: what became of it (level 49).
+  message Shutdown {
+    // It stops, said before any window is told to quit: how many programs
+    // that ends, `working` of them agents mid-turn.
+    message Stopping {
+      uint32 programs = 1;
+      uint32 working = 2;
+    }
+    // Programs run and the request was not confirmed: nothing changed.
+    // Ask the user, naming these, then ask again confirmed.
+    message Confirm {
+      uint32 programs = 1;
+      uint32 working = 2;
+    }
+    // It will not stop and nothing changed: why, and what to do, in
+    // words for the user.
+    message Refused {
+      string reason = 1;
+    }
+
+    uint64 id = 1;
+    oneof outcome {
+      Stopping stopping = 2;
+      Confirm confirm = 3;
+      Refused refused = 4;
+    }
+  }
+  // The daemon stops for its user (`Request.Shutdown`), or its tray is no
+  // longer wanted: a window quits as its Quit command does, every window
+  // of its process, and neither starts Aiden again nor a daemon; the tray
+  // exits (level 49).
+  message Quit {}
+  // Show `what` (`Request.Show`), told to one window on the daemon's
+  // machine (level 49).
+  message Show {
+    aiden.daemon.Show what = 1;
+  }
+  // The answer to `Request.Show`: whether a window was told (false: none
+  // is attached on the daemon's machine).
+  message Shown {
+    uint64 id = 1;
+    bool window = 2;
+  }
+  // The answer to `Request.Put`: the chunk is written; with `done` the
+  // file is in place.
+  message Put {
+    uint64 id = 1;
+  }
+  // What git session `id` (`Request.Git`) reports (level 17): `reply` is
+  // `daemon::git::GitReply` JSON.
+  message Git {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // Whether a pane's program now waits for a password (its terminal reads
+  // a line without echoing it), so windows protect the keystrokes.
+  message PasswordInput {
+    uint64 pane = 1;
+    bool on = 2;
+  }
+  // What the tmux client running in pane `pane` shows (level 32); without a
+  // `view`, no tmux client runs there any more.
+  message Tmux {
+    uint64 pane = 1;
+    TmuxView view = 2;
+  }
+  // The session a tmux client shows: its windows, the client's size and
+  // status line, and where the visible tmux panes whose programs speak TSP
+  // sit in the client, each mirrored by a daemon pane of its own.
+  message TmuxView {
+    string session = 1;
+    repeated TmuxWindow windows = 2;
+    uint32 cols = 3;
+    uint32 rows = 4;
+    uint32 status_rows = 5;
+    bool status_top = 6;
+    repeated TmuxOverlay overlays = 7;
+    // Every daemon pane mirroring a TSP program's tmux pane in the session,
+    // shown or not: windows keep their mirrors while they are listed.
+    repeated uint64 mirrors = 8;
+  }
+  // A tmux window as a status line lists it: `id` is its `@` number,
+  // `flags` tmux's `window_flags`.
+  message TmuxWindow {
+    uint32 id = 1;
+    uint32 index = 2;
+    string name = 3;
+    bool active = 4;
+    string flags = 5;
+  }
+  // A tmux pane mirrored by daemon pane `pane`, at cell `col`,`row` of the
+  // client, `cols`×`rows` cells; `active`: its window's active pane, where
+  // the client's keys go.
+  message TmuxOverlay {
+    uint64 pane = 1;
+    uint32 col = 2;
+    uint32 row = 3;
+    uint32 cols = 4;
+    uint32 rows = 5;
+    bool active = 6;
+  }
+  // The tmux session a `tmux -CC` client in pane `pane` controls (level 80):
+  // `view` is its windows and their panes, each a daemon pane of its own
+  // (`TmuxCcView` JSON); empty once control mode ended.
+  message TmuxCc {
+    uint64 pane = 1;
+    string view = 2;
+  }
+  // What the daemon's prompt engine computed for a pane's bar (level 20):
+  // `values` is a `aiden_term::Values` (JSON); windows apply it to their
+  // mirror of the pane's screen. Snapshots already carry the values the
+  // screen had.
+  message PromptValues {
+    uint64 pane = 1;
+    string values = 2;
+  }
+  // How a pane's Aiden-rendered prompt looks now (level 20), after a
+  // `Request.PromptConfig`: `json` is a `aiden_term::PromptConfig`;
+  // windows apply it to their mirror of the pane's screen, whose bars
+  // re-render.
+  message PromptConfig {
+    uint64 pane = 1;
+    string json = 2;
+  }
+  // What process session `id` (`Request.Procs`) reports (level 21): `reply`
+  // is `daemon::procs::ProcsReply` JSON.
+  message Procs {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // What profile session `id` (`Request.Profile`) reports (level 28):
+  // `reply` is `daemon::profile::ProfileReply` JSON.
+  message Profile {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // What omp session `id` (`Request.Omp`) reports (level 29): `reply` is
+  // `daemon::omp::OmpReply` JSON.
+  message Omp {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // What notebook session `id` (`Request.Notebook`) reports (level 30):
+  // `reply` is `daemon::notebook::NotebookReply` JSON.
+  message Notebook {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // What SQLite session `id` (`Request.Sqlite`) reports (level 33): `reply`
+  // is `daemon::sqlite::SqliteReply` JSON.
+  message Sqlite {
+    uint64 id = 1;
+    string reply = 2;
+  }
+  // A surface image pane `pane`'s program handed the daemon (a TSP `b`
+  // message, or one a `blobs` query or an `image` node loaded from the blob
+  // cache), sent to windows at level 23 or later ahead of the `Output` that
+  // would have carried it: their `Output` leaves TSP `b` messages out, so a
+  // window stores `bytes` (sha256 `id`, of type `mime`) instead of decoding
+  // them again. An older window ignores it and gets the raw output instead.
+  // Also the answer to a `Request.Blobs` (level 25), to the asking window.
+  message Blob {
+    uint64 pane = 1;
+    string id = 2;
+    string mime = 3;
+    bytes bytes = 4;
+  }
+  // A kitty graphics image pane `pane`'s screen decoded from a direct upload
+  // (`aiden_term::RelayedImage`), sent to windows at level 24 or later
+  // ahead of the `Output` whose escape codes carried it: their `Output`
+  // has `ESC _ aiden;img;<serial> ESC \` where the upload ended instead, so
+  // a window stores `pixels` (RGBA8, `width`×`height`) as the upload that
+  // began with the keys `command` instead of receiving and decoding it. An
+  // older window ignores it and gets an `Output` with the upload instead.
+  message Image {
+    uint64 pane = 1;
+    uint64 serial = 2;
+    bytes command = 3;
+    uint32 width = 4;
+    uint32 height = 5;
+    // Sent as RGB: no transparency, three bytes a pixel of the quota.
+    bool opaque = 6;
+    bytes pixels = 7;
+  }
+
+  // Where pane `pane`'s recording is (`Request.Record`, level 65), sent to
+  // the windows of its key as it starts, pauses, resumes, fills or ends,
+  // and to each window joining while it runs. `elapsed_ms` is the
+  // recording's length (paused time left out) as this was sent: while
+  // recording it grows with the window's own clock from then.
+  message Recording {
+    enum Phase {
+      // Not recorded (any more).
+      PHASE_NONE = 0;
+      PHASE_RECORDING = 1;
+      PHASE_PAUSED = 2;
+      // It reached the clip's limits and takes nothing more.
+      PHASE_FULL = 3;
+    }
+    uint64 pane = 1;
+    Phase phase = 2;
+    uint64 elapsed_ms = 3;
+  }
+  // A recording of pane `pane` ended (`Request.Record`, level 65): its
+  // clip (gzipped `.aidencast` v2 JSON lines), or why there is none
+  // (`error`, `cast` empty).
+  message Recorded {
+    uint64 pane = 1;
+    bytes cast = 2;
+    optional string error = 3;
+  }
+
+  // The answer to `Request.SharedHosts` (level 54): the machine's saved
+  // hosts, in its order, but those it keeps to itself (its
+  // `private_hosts` setting). No keys or secrets: a device connecting to
+  // one pins its key and logs in on its own.
+  // A pane went to sleep (level 84): what a window needs to show it without
+  // its program — its look, its last screen, and its newest cold chunks.
+  message Hibernated {
+    uint64 pane = 1;
+    string title = 2;
+    string cwd = 3;
+    uint32 cols = 4;
+    uint32 rows = 5;
+    optional string omp_session_file = 6;
+    bool keep_awake = 7;
+    // The surface snapshot's header.
+    bytes header = 8;
+    // Its last visible screen.
+    bytes tail_screen = 9;
+    // How many cold chunks the snapshot holds.
+    uint32 tail_chunks = 10;
+    // Chunk indices already preloaded into the header/tail or sent ahead.
+    repeated uint32 loaded_chunks = 11;
+    // Why the last wake failed, if it did.
+    optional string wake_error = 12;
+    // Identifies this snapshot across chunk and search requests.
+    uint64 snapshot = 13;
+    // Monotonic per-pane lifecycle instance (level 84).
+    uint64 instance = 14;
+    // Number of scrollback history lines available on disk (level 84).
+    uint64 history_lines = 15;
+  }
+  // A sleeping pane started waking (level 84).
+  message Waking {
+    uint64 pane = 1;
+    // Monotonic per-pane lifecycle instance (level 84).
+    uint64 instance = 2;
+  }
+  // One cold chunk of a sleeping pane's surface (level 84).
+  message SurfaceChunk {
+    uint64 pane = 1;
+    uint32 chunk = 2;
+    bytes bytes = 3;
+    uint64 snapshot = 4;
+  }
+  // One chunk matching a `SurfaceSearch`.
+  message SurfaceSearchHit {
+    uint32 chunk = 1;
+    string block_id = 2;
+    uint32 count = 3;
+  }
+  // The answer to `Request.SurfaceSearch` (level 84).
+  message SurfaceSearch {
+    uint64 id = 1;
+    uint64 pane = 2;
+    repeated SurfaceSearchHit hits = 3;
+    uint64 snapshot = 4;
+  }
+  // Result of Hibernate, Wake or SetKeepAwake for the requester (level 84).
+  message SleepAnswer {
+    uint64 pane = 1;
+    optional string error = 2;
+    uint64 id = 3;
+    bool input = 4;
+  }
+  // Initial sleep eligibility and pin, and changes to either (level 84).
+  message SleepState {
+    uint64 pane = 1;
+    bool can_sleep = 2;
+    bool keep_awake = 3;
+  }
+  message SharedHosts {
+    // One saved host: its address (`user@host:port` or
+    // `user@<endpoint id>`) and the display name the machine gave it.
+    message Host {
+      string address = 1;
+      optional string name = 2;
+    }
+    repeated Host hosts = 1;
+  }
+
+  oneof kind {
+    Welcome welcome = 1;
+    Snapshot snapshot = 2;
+    History history = 3;
+    Output output = 4;
+    Exited exited = 5;
+    Layout layout = 6;
+    Failed failed = 7;
+    Dir dir = 8;
+    // The chain `Request.Whoami` asked for.
+    Identity identity = 9;
+    KeepOpen keep_open = 10;
+    Inspect inspect = 11;
+    Process process = 12;
+    Capture capture = 13;
+    Waited waited = 14;
+    Error error = 15;
+    Event event = 16;
+    aiden.files.Reply file = 18;
+    Browser browser = 19;
+    BrowserCall browser_call = 20;
+    // Protobuf payloads since level 13 (17 and 21 carried the previous
+    // encodings; a level-12 peer ignores these).
+    Fs fs = 22;
+    Screen screen = 23;
+    // Plugins since level 14.
+    Plugins plugins = 24;
+    LensView lens_view = 25;
+    Effects effects = 26;
+    OpenCall open_call = 27;
+    Open open = 28;
+    // Level 15.
+    Put put = 29;
+    // Level 17.
+    Git git = 30;
+    // Level 19.
+    PasswordInput password_input = 31;
+    // Level 20.
+    PromptValues prompt_values = 32;
+    PromptConfig prompt_config = 33;
+    // Level 21.
+    Procs procs = 34;
+    // Level 22.
+    aiden.canvas.Reply canvas = 35;
+    // Level 23.
+    Blob blob = 36;
+    // Level 24.
+    Image image = 37;
+    // Level 28.
+    Profile profile = 38;
+    // Level 29.
+    Omp omp = 39;
+    // Level 30.
+    Notebook notebook = 40;
+    // Level 32.
+    Tmux tmux = 41;
+    // Level 33.
+    Sqlite sqlite = 42;
+    // Level 34.
+    ControlCall control_call = 43;
+    Control control = 44;
+    // Level 39.
+    Relaunch relaunch = 45;
+    Restart restart = 46;
+    // Level 42.
+    Panes panes = 47;
+    Synced synced = 48;
+    // Level 43.
+    HostSettings host_settings = 49;
+    // Level 45.
+    RestartFailed restart_failed = 50;
+    // Level 48.
+    Attention attention = 51;
+    // Level 49.
+    Shutdown shutdown = 52;
+    Quit quit = 53;
+    Show show = 54;
+    Shown shown = 55;
+    // Level 50.
+    PushGrant push_grant = 56;
+    // Level 53.
+    Widgets widgets = 57;
+    // Level 54.
+    SharedHosts shared_hosts = 58;
+    // Level 60.
+    PaneSaved pane_saved = 60;
+    // Level 62.
+    LayoutSwapped layout_swapped = 61;
+    // Level 65.
+    Recording recording = 62;
+    Recorded recorded = 63;
+    // Level 77.
+    UiFrame ui_frame = 64;
+    BundledFrame bundled_frame = 65;
+    // Level 78.
+    CapAnswer cap_answer = 66;
+    // Level 80.
+    TmuxCc tmux_cc = 67;
+    // Level 82.
+    LiveCall live_call = 68;
+    // Level 84: pane hibernation.
+    Hibernated hibernated = 69;
+    Waking waking = 70;
+    SurfaceChunk surface_chunk = 71;
+    SurfaceSearch surface_search = 72;
+    SleepAnswer sleep_answer = 73;
+    SleepState sleep_state = 74;
+    // Level 85.
+    PluginAnswer plugin_answer = 75;
+  }
+  // 59: `Permissions` (level 57), retired: the daemon runs as Aiden on macOS.
+  reserved 17, 21, 59;
+}
+
+// One pane in the daemon's state file.
+message PaneState {
+  uint64 pane = 1;
+  // The program it ran (a restart runs it again: as a login shell, or
+  // relaunching the omp session it had).
+  string program = 2;
+  // The program's arguments (an agent pane's login shell `-c` command).
+  repeated string args = 3;
+  // The session file the omp it runs reported, which a restart resumes.
+  optional string omp_session_file = 4;
+  // Its working directory: the last one its shell reported, else where it
+  // started.
+  string cwd = 5;
+  // Pixel width of its grid (0: never reported).
+  uint32 width = 6;
+  // Pixel height of its grid (0: never reported).
+  uint32 height = 7;
+  // Who started it.
+  Identity identity = 8;
+  uint32 cols = 9;
+  uint32 rows = 10;
+  // Its program's exit status, if it had exited.
+  optional sint32 exited = 11;
+  // It stays after its program exits.
+  bool keep_open = 12;
+  // Its native prompt style, kept when it restarts.
+  optional string prompt = 13;
+  // Its screen: a `aiden.term.Screen` protobuf
+  // (`aiden_term::Screen::save`); a level-12 daemon wrote `TSS5`, which
+  // `aiden_term::Screen::restore` also reads.
+  bytes screen = 14;
+  // Its scrollback at `cols` (empty: none): a `aiden.term.History`
+  // protobuf (`aiden_term::Screen::save_history`); a level-12 daemon
+  // wrote `TSH3`, which `aiden_term::Screen::restore_history` also reads.
+  bytes history = 15;
+  // The plugin block type it runs instead of a program, with its state.
+  PluginLaunch plugin = 16;
+  // The `<agent>:<session>` the `aiden acp` chat it runs reported, which a
+  // restart resumes with `aiden acp`.
+  optional string acp_session = 17;
+  // Its tab's resource ceilings it was started with, kept when it restarts.
+  TabLimits limits = 18;
+  // 19: `omp_restore`, retired: omp reports `--restore` via OSC 7577 (`resume`).
+  reserved 19;
+  // The command line its shell was running (`OSC 133;C`), which a restart
+  // runs again at the new shell's first prompt when it is an interactive
+  // program safe to start again (an agent CLI, an editor, a monitor).
+  optional string command = 20;
+  // `command` ended without its user quitting it (an exit status other than
+  // 0 or 130: a shutdown's SIGTERM, a crash) and its shell sat at its prompt
+  // since: a restart brings it back, with the chat it reported, as though it
+  // still ran.
+  bool cut_off = 21;
+  // Active OSC 7577 program resume records for this pane, newest last.
+  repeated ResumeRecord resume = 22;
+  // Unix milliseconds when this pane state was snapshotted, used to decide
+  // whether a recently-exited resume record is within the shutdown grace window.
+  optional uint64 saved_at_ms = 23;
+  // It sleeps: a restart keeps it asleep instead of running its program.
+  bool hibernated = 24;
+  // It is pinned awake: hibernation passes it by.
+  bool keep_awake = 25;
+  // The path of its hibernated surface snapshot on disk.
+  optional string hibernate_snapshot = 26;
+  // The unsent prompt draft it had when it went to sleep.
+  optional string hibernate_draft = 27;
+}
+
+// One accepted OSC 7577 program resume record for a pane.
+message ResumeRecord {
+  // Owning process id.
+  uint32 pid = 1;
+  // Command and arguments to execute on resume (`argv[0]` is a bare non-`-`
+  // name or an absolute path).
+  repeated string argv = 2;
+  // Explicit absolute working directory reported via the `cwd` key, if any.
+  optional string cwd = 3;
+  // Working directory of the owning process read from the OS at acceptance.
+  optional string process_cwd = 4;
+  // Whether the owning process was the first process on the pseudoterminal.
+  bool first_process = 5;
+  // Ancestor pids up to the pane's initial child, for preferring ancestors
+  // over descendants when selecting which record to resume.
+  repeated uint32 ancestors = 6;
+  // OS user identity (`uid:<euid>` on Unix, `sid:<SID>` on Windows) that
+  // accepted the report; discarded on restore if the user differs.
+  string user = 7;
+  // OS-specific process start stamp captured at acceptance to detect pid reuse.
+  optional uint64 started = 8;
+  // Unix milliseconds when the owning process was first observed dead; unset
+  // while still running.
+  optional uint64 exited_at_ms = 9;
+}
+
+// What the daemon keeps on disk so that a daemon started after it crashed
+// can offer its sessions again, in each `Saved` record of its state file
+// with the panes' screens and scrollbacks in chunks beside it (builds
+// before wrote it whole, after the magic `TDS8`).
+message State {
+  // The next window's id block (past every saved id).
+  uint64 next_block = 1;
+  // The structure the last window of each window key sent (JSON), by key
+  // (empty: the first window).
+  map<string, string> layouts = 2;
+  // The colors programs had.
+  Theme theme = 3;
+  // What the last window said about surfaces, lenses and completion: the
+  // restored panes' environment. Unset: no window said.
+  SurfaceEnv surfaces = 4;
+  repeated PaneState panes = 5;
+}
+
+// `len` bytes at `at` in the daemon's state file.
+message Chunk {
+  uint64 at = 1;
+  uint64 len = 2;
+}
+
+// A pane's scrollback in the state file (`aiden_term::split_history`):
+// each cold page a chunk of its own, which every save holding the page
+// shares.
+message SavedHistory {
+  // Everything but the cold pages.
+  bytes rest = 1;
+  // The cold pages, oldest first.
+  repeated Chunk pages = 2;
+}
+
+// Where a pane of `Saved.state` keeps its screen and scrollback.
+message SavedPane {
+  // `PaneState.screen` in pieces its content cuts, in order (a build before
+  // wrote it as one).
+  repeated Chunk screen = 1;
+  // A `SavedHistory`.
+  Chunk history = 2;
+}
+
+// One save in the daemon's state file (`TDS9`).
+message Saved {
+  // The state, without the panes' screens and scrollbacks.
+  State state = 1;
+  // One per pane of `state`, in its order.
+  repeated SavedPane panes = 2;
+}
+
+// What a daemon replacing itself (`Request.Upgrade`) hands the build after
+// it: its state with every scrollback whole, and the descriptors it passes
+// on. In place, a file after the magic `TDH1`, the descriptors kept open
+// across `exec` by number; to a successor process, sent after them over a
+// socket, each descriptor by its place in the order they were sent.
+message Handoff {
+  State state = 1;
+  // One per pane of `state`, by `pane`.
+  repeated HandoffPane panes = 2;
+  // The listening socket.
+  int32 listener = 3;
+  // The socket's lock file, still locked.
+  int32 lock = 4;
+  // The lines of scrollback each pane keeps.
+  uint64 scrollback = 5;
+  // The soft open-file limit programs get: the one the daemon found before
+  // it raised its own, which the `exec` keeps. Unset: none recorded (or a
+  // build before it).
+  optional uint64 open_files = 6;
+  // The plugins' `aiden.process.run` children, running or ended unheard.
+  repeated HandoffChild children = 7;
+}
+
+// A plugin's `aiden.process.run` child as it crosses an `exec`: running (its
+// pipes and the time left before its `timeout_ms`) or ended (`status` set)
+// with no plugin VM there to hear it.
+message HandoffChild {
+  // The plugin that started it.
+  string plugin = 1;
+  // Its process, still the daemon's child while it runs.
+  uint32 pid = 2;
+  // The read end of its standard output's pipe, while it runs.
+  optional int32 stdout = 3;
+  // The read end of its standard error's pipe, while it runs.
+  optional int32 stderr = 4;
+  // Milliseconds left before its `timeout_ms` kills it. Unset: none.
+  optional uint64 timeout_ms = 5;
+  // The last bytes it wrote to standard output.
+  bytes stdout_tail = 6;
+  // The last bytes it wrote to standard error.
+  bytes stderr_tail = 7;
+  // Its exit status once it ended. Unset: it runs.
+  optional int32 status = 8;
+  // Whether its `timeout_ms` killed it.
+  bool timed_out = 9;
+}
+
+// A pane's program as it crosses an `exec` or goes to a successor process.
+message HandoffPane {
+  uint64 pane = 1;
+  // The pseudoterminal's controlling side.
+  int32 master = 2;
+  // The program's process, still the daemon's child.
+  uint32 pid = 3;
+  // The window key whose windows show it.
+  string window = 4;
+  // Per-pane OSC 7577 authentication token so still-running processes can
+  // continue reporting across a daemon upgrade handover.
+  optional string resume_token = 5;
+}

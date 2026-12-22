@@ -1,0 +1,23 @@
+[book]
+title = "Aiden Plugin SDK"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+# Published at https://aiden-docs.rbc.com/ (`just aiden-sdk-site`); `site-url` is the path the
+# 404 page loads its assets from.
+[output.html]
+site-url = "/aiden/"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid.js", "theme/page.js"]
+no-section-label = true
+
+# Every page's Markdown with its includes expanded, which `just aiden-sdk-site` publishes next to the
+# page (`protocol/surfaces.html` → `protocol/surfaces.md`) for agents; each page's head links it
+# (`theme/head.hbs`).
+[output.markdown]

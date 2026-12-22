@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=1280, initial-scale=1">
+	<title>Northwind — design-system</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app">
+		<header class="topbar">
+			<div class="search">Search Northwind</div>
+			<div class="avatar avatar-self">
+				MK
+				<span class="presence presence-online"></span>
+			</div>
+		</header>
+
+		<aside class="rail" aria-label="Workspaces">
+			<div class="workspace workspace-n">N</div>
+			<div class="workspace workspace-d">D</div>
+			<div class="workspace workspace-add">+</div>
+		</aside>
+
+		<aside class="sidebar" aria-label="Channels and direct messages">
+			<div class="sidebar-head">
+				<span class="workspace-name">Northwind</span>
+				<span class="add-workspace">+</span>
+			</div>
+
+			<div class="sidebar-body">
+				<div class="side-row">Threads</div>
+				<div class="side-row">
+					Mentions &amp; reactions
+					<span class="badge">2</span>
+				</div>
+				<div class="side-row">Drafts &amp; sent</div>
+
+				<div class="side-gap"></div>
+				<div class="side-row side-label">Channels</div>
+
+				<div class="side-row channel-row">
+					<span class="channel-hash">#</span><span>general</span>
+				</div>
+				<div class="side-row channel-row selected">
+					<span class="channel-hash">#</span><span>design-system</span>
+				</div>
+				<div class="side-row channel-row unread">
+					<span class="channel-hash">#</span><span>engineering</span>
+				</div>
+				<div class="side-row channel-row">
+					<span class="channel-hash">#</span><span>launches</span>
+				</div>
+				<div class="side-row channel-row">
+					<span class="channel-hash">#</span><span>random</span>
+				</div>
+
+				<div class="side-gap"></div>
+				<div class="side-row side-label">Direct messages</div>
+
+				<div class="side-row person-row">
+					<span class="avatar avatar-sm" style="background:#0B7A75">
+						PR
+						<span class="presence presence-online"></span>
+					</span>
+					<span class="person-name">Priya Raman</span>
+				</div>
+				<div class="side-row person-row">
+					<span class="avatar avatar-sm" style="background:#C2410C">
+						TO
+						<span class="presence presence-away"></span>
+					</span>
+					<span class="person-name">Tomás Ortega</span>
+				</div>
+				<div class="side-row person-row unread">
+					<span class="avatar avatar-sm" style="background:#9D174D">
+						LF
+						<span class="presence presence-online"></span>
+					</span>
+					<span class="person-name">Lena Fischer</span>
+					<span class="badge">1</span>
+				</div>
+				<div class="side-row person-row">
+					<span class="avatar avatar-sm" style="background:#1D4ED8">
+						MK
+						<span class="presence presence-online"></span>
+					</span>
+					<span class="person-name">Mira Kowalski</span>
+					<span class="you">you</span>
+				</div>
+			</div>
+		</aside>
+
+		<main class="main">
+			<header class="channel-head">
+				<h1 class="channel-title"># design-system</h1>
+				<div class="members">
+					<div class="member-stack">
+						<span class="member-avatar member-1"></span>
+						<span class="member-avatar member-2"></span>
+						<span class="member-avatar member-3"></span>
+					</div>
+					<span class="member-count">24</span>
+				</div>
+			</header>
+
+			<nav class="tabs" aria-label="Channel views">
+				<span class="tabs-line"></span>
+				<span class="tab active">Messages</span>
+				<span class="tab">Files</span>
+				<span class="tab">Pins</span>
+			</nav>
+
+			<section class="messages" aria-label="Messages">
+				<div class="day-divider"><span class="day-pill">Today</span></div>
+
+				<article class="message first-message">
+					<span class="avatar avatar-lg" style="background:#0B7A75">PR</span>
+					<div class="message-col">
+						<div class="message-head">
+							<span class="message-name">Priya Raman</span>
+							<span class="message-time">10:02 AM</span>
+						</div>
+						<p class="message-text">Morning! The new token pipeline is live on staging: every color, radius and spacing value now comes from one source, and the Figma variables sync on each merge to main. Shout if anything looks off.</p>
+						<div class="reactions">
+							<span class="reaction reaction-mine">
+								<span class="emoji emoji-amber"></span>
+								<span class="reaction-count">3</span>
+							</span>
+							<span class="reaction reaction-other">
+								<span class="emoji emoji-green"></span>
+								<span class="reaction-count">2</span>
+							</span>
+						</div>
+					</div>
+				</article>
+
+				<article class="message">
+					<span class="avatar avatar-lg" style="background:#C2410C">TO</span>
+					<div class="message-col">
+						<div class="message-head">
+							<span class="message-name">Tomás Ortega</span>
+							<span class="message-time">10:14 AM</span>
+						</div>
+						<p class="message-text">Ported the button and input specs to the new tokens. <span class="mention">@Priya Raman</span> can you check the focus states before Thursday?</p>
+						<div class="thread">
+							<div class="thread-avatars">
+								<span class="avatar avatar-sm" style="background:#0B7A75">PR</span>
+								<span class="avatar avatar-sm" style="background:#9D174D">LF</span>
+							</div>
+							<span class="thread-replies">3 replies</span>
+							<span class="thread-last">Last reply 12 minutes ago</span>
+						</div>
+					</div>
+				</article>
+
+				<div class="new-divider">
+					<span class="new-line"></span>
+					<span class="new-label">New</span>
+				</div>
+
+				<article class="message">
+					<span class="avatar avatar-lg" style="background:#9D174D">LF</span>
+					<div class="message-col">
+						<div class="message-head">
+							<span class="message-name">Lena Fischer</span>
+							<span class="message-time">10:31 AM</span>
+						</div>
+						<p class="message-text">Uploaded the component audit for the dashboard:</p>
+						<div class="file-card">
+							<span class="file-icon">PDF</span>
+							<div class="file-info">
+								<span class="file-name">dashboard-audit.pdf</span>
+								<span class="file-meta">PDF · 2.4 MB</span>
+							</div>
+						</div>
+						<p class="message-text continuation">Biggest gaps are empty states and the table density toggle.</p>
+					</div>
+				</article>
+
+				<article class="message">
+					<span class="avatar avatar-lg" style="background:#1D4ED8">MK</span>
+					<div class="message-col">
+						<div class="message-head">
+							<span class="message-name">Mira Kowalski</span>
+							<span class="message-time">10:40 AM</span>
+						</div>
+						<p class="message-text">Thanks both, I'll pair with Priya on focus rings tomorrow and post the before and after here.</p>
+					</div>
+				</article>
+			</section>
+		</main>
+
+		<div class="composer">
+			<div class="composer-placeholder">Message #design-system</div>
+			<div class="composer-toolbar">
+				<span class="tool-plus">+</span>
+				<span class="tool-aa">Aa</span>
+				<span class="tool-at">@</span>
+				<span class="send-button">Send</span>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

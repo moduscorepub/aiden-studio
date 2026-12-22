@@ -1,0 +1,16 @@
+{
+	"src": "\n**Status:** implemented in run eaef. Design note for `inputValidation()`.\n\n## Summary\n\n`inputValidation()` lives in `src/checkout/inputValidation.ts`. `checkout.controller.ts` now routes writes through it instead of calling `checkoutService.save` directly.\n\n## Design\n\n```ts\n// src/checkout/inputValidation.ts\nimport { checkoutService } from './checkout.service';\nimport type { CheckoutOptions } from './types';\n\nexport async function inputValidation(opts: CheckoutOptions) {\n  const current = await checkoutService.load(opts.id);\n  if (!current) throw new Error('checkout not found: ' + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return checkoutService.save(next);\n}\n```\n\n| Aspect | Before | After |\n| --- | --- | --- |\n| Write path | `checkoutService.save(body)` | `inputValidation(body)` |\n| Missing record | silent insert | throws `checkout not found` |",
+	"skipTitle": false,
+	"html": "<p><strong>Status:</strong> implemented in run eaef. Design note for <code>inputValidation()</code>.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<p><code>inputValidation()</code> lives in <code>src/checkout/inputValidation.ts</code>. <code>checkout.controller.ts</code> now routes writes through it instead of calling <code>checkoutService.save</code> directly.</p>\n<h2 id=\"h-design\">Design</h2>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>// src/checkout/inputValidation.ts\nimport { checkoutService } from &#39;./checkout.service&#39;;\nimport type { CheckoutOptions } from &#39;./types&#39;;\n\nexport async function inputValidation(opts: CheckoutOptions) {\n  const current = await checkoutService.load(opts.id);\n  if (!current) throw new Error(&#39;checkout not found: &#39; + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return checkoutService.save(next);\n}</code></pre></div>\n<div class=\"tbl\"><table><thead><tr><th>Aspect</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Write path</td><td><code>checkoutService.save(body)</code></td><td><code>inputValidation(body)</code></td></tr><tr><td>Missing record</td><td>silent insert</td><td>throws <code>checkout not found</code></td></tr></tbody></table></div>",
+	"mermaid": [],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "design",
+			"text": "Design"
+		}
+	]
+}

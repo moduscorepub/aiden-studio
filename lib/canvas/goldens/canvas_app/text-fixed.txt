@@ -1,0 +1,25 @@
+# The text tool dragged across makes a box that wraps at the dragged
+# width; typing wraps inside it and grows it down. Then the same in the
+# sketch look while editing, to compare the editor with the drawn text.
+size 900 500
+seed empty
+look clean
+run tool_text
+down 200 150
+move 260 150
+move 480 150
+up 480 150
+type "A fixed width box wraps its words as they are typed"
+wait 300
+shot text-fixed
+key Escape
+look sketch
+select none
+run tool_text
+click 200 330
+type "Sketch text"
+wait 300
+shot text-fixed-sketch-editing
+key Escape
+wait 300
+shot text-fixed-sketch-done

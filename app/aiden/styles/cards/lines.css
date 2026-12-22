@@ -1,0 +1,151 @@
+/* The Scrollback widget's card (view/widgets/cards/lines.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-lines-*`.
+
+   .wgc-lines-limit   the hero's share of the limit, a button to Settings
+   .wgc-lines-gauge   the gauge under the hero
+   .wgc-lines-map     the whole scrollback, oldest left: command ticks
+                      (svg) and the view's window (.wgc-lines-win)
+   .wgc-lines-bad     failed commands, a button to the last one
+   .wgc-lines-acts    the foot's commands: shared .wgc-btn's, the shortcut
+                      in .wgc-lines-key, `.off` where one has nowhere to go,
+                      Clear (.wgc-lines-clear) apart at the right */
+
+.wgc[data-widget='lines'] {
+	.wgc-lines-gone {
+		display: none;
+	}
+
+	.wgc-hero {
+		padding-bottom: 8px;
+	}
+	.wgc-lines-limit {
+		height: 20px;
+		margin-right: -6px;
+		padding: 0 6px;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		&:hover {
+			color: var(--t1);
+			background: var(--fill-2);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	.wgc-lines-gauge {
+		padding: 0 12px 12px;
+	}
+
+	.wgc-lines-pos {
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+	}
+
+	.wgc-lines-map {
+		position: relative;
+		height: 24px;
+		margin: 4px 0 0;
+		overflow: hidden;
+		border-radius: 6px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		cursor: ew-resize;
+		&.alt {
+			opacity: 0.45;
+		}
+	}
+	.wgc-lines-ticks {
+		position: absolute;
+		left: 0;
+		top: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.wgc-lines-ok {
+		color: var(--t3);
+	}
+	.wgc-lines-failed {
+		color: var(--bad);
+	}
+	.wgc-lines-running {
+		color: var(--live-ink);
+	}
+	.wgc-lines-win {
+		position: absolute;
+		top: 1px;
+		bottom: 1px;
+		min-width: 4px;
+		box-sizing: border-box;
+		border-radius: 5px;
+		background: var(--accent-tint);
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+		transition:
+			left 0.25s var(--out),
+			width 0.25s var(--out);
+	}
+	.wgc-lines-ends {
+		display: flex;
+		justify-content: space-between;
+		padding-top: 3px;
+		font-size: 11px;
+		line-height: 14px;
+		color: var(--t4);
+	}
+	.wgc-lines-note {
+		padding-top: 4px;
+		font-size: 11.5px;
+		line-height: 15px;
+		color: var(--t3);
+	}
+
+	.wgc-v {
+		display: flex;
+		align-items: baseline;
+		gap: 6px;
+	}
+	.wgc-lines-dim {
+		font-family: var(--sans);
+		color: var(--t4);
+	}
+	.wgc-lines-bad {
+		height: 18px;
+		margin: 0 -5px 0 -1px;
+		padding: 0 5px;
+		border: 0;
+		border-radius: 5px;
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+		&:hover {
+			background: var(--bad-tint-strong);
+		}
+	}
+	.wgc-lines-live {
+		color: var(--live-ink);
+	}
+
+	/* A row of actions without a hint: flush with the padding at both
+	   ends, side by side between. */
+	.wgc-lines-acts {
+		gap: 2px;
+		.wgc-btn.off {
+			color: var(--t4);
+			pointer-events: none;
+		}
+		.wgc-lines-find {
+			margin-left: -6px;
+		}
+		.wgc-lines-clear {
+			margin-left: auto;
+			margin-right: -6px;
+		}
+	}
+	.wgc-lines-key {
+		font: 400 11px var(--sans);
+		color: var(--t4);
+	}
+}

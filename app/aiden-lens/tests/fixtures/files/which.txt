@@ -1,0 +1,4 @@
+/opt/homebrew/bin/git
+/usr/bin/git
+/opt/homebrew/bin/git
+/bin/ls

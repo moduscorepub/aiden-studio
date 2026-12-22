@@ -1,0 +1,23 @@
+[profile.not_initialized]
+en = "diagnostics are not set up (`aiden_trace::init`)"
+fr = "les diagnostics ne sont pas configurés (`aiden_trace::init`)"
+
+[profile.no_log_directory]
+en = "no log directory (set {variable})"
+fr = "aucun répertoire de journaux (définissez {variable})"
+
+[profile.already_recording]
+en = "already recording to {path}"
+fr = "enregistrement déjà en cours dans {path}"
+
+[profile.finishing]
+en = "the last profile is still being written"
+fr = "l’écriture du dernier profil est toujours en cours"
+
+[profile.no_writer]
+en = "no writer thread: {detail}"
+fr = "aucun thread d’écriture : {detail}"
+
+[profile.summary_already_recording]
+en = "a profile is already recording"
+fr = "un profil est déjà en cours d’enregistrement"

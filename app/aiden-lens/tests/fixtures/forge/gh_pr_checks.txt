@@ -1,0 +1,8 @@
+Some checks were not successful
+0 cancelled, 1 failing, 2 successful, 0 skipped, and 1 pending checks
+
+   NAME                  DESCRIPTION           ELAPSED  URL
+X  CI/test (ubuntu)      Process completed     1m42s    https://github.com/acme/widgets/actions/runs/1/job/11
+✓  CI/build (ubuntu)                           2m3s     https://github.com/acme/widgets/actions/runs/1/job/12
+✓  CI/lint                                     31s      https://github.com/acme/widgets/actions/runs/1/job/13
+*  Deploy preview        Waiting for build     0        https://vercel.com/acme/widgets/abc

@@ -1,0 +1,23 @@
+# A mouse rotates a box from just outside its corner, as in tldraw (the
+# corners' unseen rotate zones show the rotate cursor, turned to the corner
+# and the box; the cursor itself is not in shots). Mid-drag a third of the
+# way to a quarter turn: the box has turned 30° about its middle and the
+# pill reads the angle.
+size 900 600
+seed empty
+run tool_rect
+down 300 200
+move 450 275
+move 600 350
+up 600 350
+wait 300
+# Just outside the bottom-right corner (600, 350), then round the middle
+# (450, 275) by 10°, 20° and 30°.
+move 610 360
+down 610 360
+move 593 387
+move 571 410
+move 546 429
+wait 50
+shot rotate-corner
+up 546 429

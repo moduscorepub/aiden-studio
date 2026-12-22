@@ -1,0 +1,237 @@
+// The network service's authentication handshake: what a remote client
+// says on its control stream before it is authenticated (`ClientMsg`) and
+// what the server answers (`ServerMsg`). From `Accepted` on the stream
+// carries the daemon protocol (`daemon.proto`), unless the hello asked to
+// update the service: then the client sends `Update` or `Fetch` and the
+// server answers `UpdateProgress`es and one `Updated`.
+// `app/aiden/src/daemon/remote/proto.rs` is the Rust side: its enums are
+// the API, this schema the bytes between builds.
+//
+// Compatibility. Every frame is one `ClientMsg` or `ServerMsg`, and a
+// build never refuses another build's: fields it does not know are
+// skipped, fields the sender does not know read as their defaults, and a
+// message kind it does not know is ignored. So:
+//
+// - Add a field: a new number, never a reused or renumbered one, and a
+//   default (0, empty, false, unset) that means what an older sender meant.
+// - Add a message kind: a new `oneof` number. An older peer ignores it, so
+//   whoever sends one that expects an answer first checks the peer's
+//   version (`Hello.version`).
+// - Add an enum value: an older peer ignores the whole message, as for an
+//   unknown kind.
+// - Never change a field's type or meaning; retire a field by reserving
+//   its number instead.
+//
+// `remote::proto::VERSION` is the handshake's version: bump it with each
+// such addition. The signed transcript
+// (`aiden_net::proof::ssh::transcript`) does not depend on this encoding.
+syntax = "proto3";
+
+package aiden.remote;
+
+import "daemon.proto";
+
+// What a client says before it is authenticated.
+message ClientMsg {
+  // The opening.
+  message Hello {
+    // `remote::proto::VERSION` as the client knows it.
+    uint32 version = 1;
+    // The local user to act as; the policy's default when unset.
+    optional string user = 2;
+    // Try the peer's Tailscale identity first.
+    bool tailscale = 3;
+    // SSH public keys (OpenSSH format) the client can sign with.
+    repeated string keys = 4;
+    // The chain the client already carries (claimed).
+    repeated aiden.daemon.Hop prior = 5;
+    // This connection updates the service (`Update` or `Fetch` follows
+    // `Accepted`) rather than reaching a session: the host starts none.
+    // Sent only to a service whose `Accepted.service` said it takes one
+    // (`updates`, `fetches`).
+    bool update = 6;
+    // A one-time pairing secret (base64url) the host's "Connect from
+    // mobile" code carried: a user-mode service that still holds the offer
+    // authorizes the first key in `keys` before challenging it. Unset on
+    // every other connection, and from builds before pairing.
+    optional string pair = 7;
+    // The login proof sent ahead, without waiting for a challenge: an
+    // SSHSIG in PEM by the first of `keys`, over the bound transcript
+    // (`remote::profile::BOUND`: the connection's TLS exporter under its
+    // own label, no host nonce, `user` as sent here, the key). Sent only
+    // on a connection whose ALPN is `remote::profile::ALPN_BOUND`, so only
+    // to hosts that read it. A host that lets the first key in checks it
+    // and answers `Accepted` (or `Denied`) at once; one that would let
+    // another key in challenges that key as before. Unset: the host
+    // challenges, as with builds before it.
+    optional string proof = 8;
+    // The daemon's hello frame (`daemon.proto`'s `Request`, encoded), sent
+    // inside this hello so it reaches the host in the same flight as the
+    // proof. The host holds it and hands it to the session ahead of
+    // anything the stream carries after `Accepted`, whichever way the login
+    // went (a challenge included). Sent only with `proof`; unset, the
+    // client writes the daemon's hello on the stream as before.
+    optional bytes greeting = 9;
+    // The codecs the client reads what the host sends after `Accepted` in
+    // (`"zstd"`), for the host to pick one (`Accepted.compress`). Empty, as
+    // from builds before it: the host sends it raw.
+    repeated string compress = 10;
+  }
+  // The signature the challenge asked for (over the challenged
+  // transcript, `remote::profile::DOMAIN`).
+  message Proof {
+    // An SSHSIG in PEM.
+    string signature = 1;
+  }
+
+  // Install this build and restart (after `Accepted`, on a connection
+  // whose hello said `update`, to a service that said `updates`).
+  message Update {
+    Build build = 1;
+  }
+  // Install the newest build of the service's target, as the build
+  // service names it, and restart (after `Accepted`, on a connection
+  // whose hello said `update`, to a service that said `fetches`): how the
+  // system service updates, installing as root no build a client names.
+  message Fetch {
+    // Was `string token`, a Aiden access token for the build service,
+    // which answers anyone now. Older services read it as empty and ask
+    // with an empty bearer, which the build service answers as signed out;
+    // older clients still send it, skipped unread. Never reuse it.
+    reserved 1;
+    reserved "token";
+  }
+
+  oneof kind {
+    Hello hello = 1;
+    Proof proof = 2;
+    Update update = 3;
+    Fetch fetch = 4;
+  }
+}
+
+// A build on the build service, as the client resolved it for the
+// service's target: what `Update` installs.
+message Build {
+  // The build id (`YYYYMMDD-HHMMSS-<sha7>`).
+  string id = 1;
+  // The workspace version it carries.
+  string version = 2;
+  // The commit it was built from.
+  string commit = 3;
+  // When CI made it (RFC 3339).
+  string created_at = 4;
+  // The archive's file name.
+  string name = 5;
+  // Its size in bytes.
+  uint64 size = 6;
+  // Its SHA-256, lowercase hex.
+  string sha256 = 7;
+  // A short-lived link to it.
+  string download = 8;
+}
+
+// What the network service is: told with every acceptance.
+message Service {
+  // The Aiden version it runs (`0.5.2`).
+  string version = 1;
+  // The commit it was built from; empty for a development build.
+  string commit = 2;
+  // Its target on the build service (`linux-x86_64`).
+  string target = 3;
+  // It is the system service (root), not a user's own.
+  bool system = 4;
+  // It takes `Update` over the link (a user's own service).
+  bool updates = 5;
+  // It connects to addresses for this login (`Open.Dial` streams): the
+  // access policy's `forward` lets it.
+  bool forward = 6;
+  // It takes `Fetch` over the link (the system service).
+  bool fetches = 7;
+}
+
+// The first frame of a bidirectional stream the client opens beside the
+// control stream once accepted, saying what the stream carries; raw,
+// whatever codec the acceptance named. The client opens one only where
+// the acceptance's `Service.forward` said so (a host before handshake 7
+// takes none).
+message Open {
+  // Connect to `host` (a name, or an IP address) on TCP `port` from the
+  // host, where its access policy's `forward` allows, then carry that
+  // connection's bytes both ways.
+  message Dial {
+    string host = 1;
+    uint32 port = 2;
+  }
+
+  oneof kind {
+    Dial dial = 1;
+  }
+}
+
+// The host's answer to an `Open`: the first frame it sends on that
+// stream.
+message Opened {
+  // Why it did not open (the policy refused, the name did not resolve,
+  // nothing answered); empty when it did: the stream carries the
+  // connection's bytes from the next byte on, each way until that side
+  // finishes.
+  string error = 1;
+}
+
+// What the server answers before the client is authenticated.
+message ServerMsg {
+  // Sign the transcript with offered key `key`.
+  message Challenge {
+    // Fresh random bytes, exactly 32.
+    bytes nonce = 1;
+    // Index into the hello's `keys`.
+    uint32 key = 2;
+    // The user the proof is for (the default when the hello named none).
+    string user = 3;
+  }
+  // Authenticated: the daemon protocol starts.
+  message Accepted {
+    // The chain, as the daemon records it.
+    aiden.daemon.Identity identity = 1;
+    // What the service is; unset from a build before updates over the link.
+    Service service = 2;
+    // The codec of everything the host sends after this message, one of the
+    // hello's `compress` (empty: none, as from builds before it): the
+    // control stream from the next frame on, and each stream the host
+    // opens after its `u64` header. `"zstd"`: one Zstandard stream per
+    // QUIC stream, flushed at the end of every frame.
+    string compress = 3;
+  }
+  // Not authenticated; the connection closes.
+  message Denied {
+    // A reason safe to tell an unauthenticated peer.
+    string reason = 1;
+    // Why the session could not start, told only a peer that
+    // authenticated (with `reason` "the session could not start");
+    // empty otherwise.
+    string detail = 2;
+  }
+
+  // An update under way: bytes of the build downloaded so far.
+  message UpdateProgress {
+    uint64 downloaded = 1;
+    uint64 size = 2;
+  }
+  // The update's end: the service restarts as the new build once this
+  // went out, unless `error` says why it installed nothing.
+  message Updated {
+    // Why it failed; empty when it did not.
+    string error = 1;
+    // The service runs that build already: nothing was installed.
+    bool current = 2;
+  }
+
+  oneof kind {
+    Challenge challenge = 1;
+    Accepted accepted = 2;
+    Denied denied = 3;
+    UpdateProgress update_progress = 4;
+    Updated updated = 5;
+  }
+}

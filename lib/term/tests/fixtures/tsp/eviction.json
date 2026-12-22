@@ -1,0 +1,122 @@
+{
+	"about": "evicting the anchor row past the scrollback limit drops the surface and reports gone",
+	"config": {
+		"cols": 20,
+		"rows": 3,
+		"scrollback": 5
+	},
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					]
+				]
+			}
+		},
+		{
+			"bytes": "l0\r\nl1\r\nl2\r\nl3\r\nl4\r\nl5\r\nl6\r\nl7\r\nl8\r\nl9\r\nl10\r\nl11\r\n",
+			"drops": true
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"c1",
+						{
+							"a": 1
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"state": null,
+		"events": [
+			{
+				"ev": "gone",
+				"sf": "s1",
+				"ids": [
+					"s1"
+				]
+			},
+			{
+				"ev": "error",
+				"sf": "s1",
+				"s": 2,
+				"msg": "unknown surface s1"
+			}
+		],
+		"doc": null,
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

@@ -1,0 +1,559 @@
+[media_image.image]
+en = "Image"
+fr = "Image"
+
+[media_image.animation]
+en = "Animation"
+fr = "Animation"
+
+[media_image.zoom]
+en = "Zoom"
+fr = "Zoom"
+
+[media_image.info]
+en = "Info"
+fr = "Infos"
+
+[media_image.zoom_hint]
+en = "Zoom  ⌘+ · ⌘− · ⌘0"
+fr = "Zoom  ⌘+ · ⌘− · ⌘0"
+
+[media_image.previous_frame]
+en = "Previous frame  ←"
+fr = "Image précédente  ←"
+
+[media_image.next_frame]
+en = "Next frame  →"
+fr = "Image suivante  →"
+
+[media_image.play_pause]
+en = "Play or pause  Space"
+fr = "Lire ou mettre en pause  Espace"
+
+[media_image.loop]
+en = "Loop"
+fr = "Lire en boucle"
+
+[media_image.fit]
+en = "Fit"
+fr = "Ajuster à la fenêtre"
+
+[media_image.actual_pixels]
+en = "Actual pixels"
+fr = "Taille réelle"
+
+[media_image.hundred_percent]
+en = "100%"
+fr = "100 %"
+
+[media_image.zoom_value]
+en = "Zoom {text}"
+fr = "Zoom {text}"
+
+[media_image.animated_stage]
+en = "{name}, {width} by {height}, animated"
+fr = "{name}, {width} sur {height}, animé"
+
+[media_image.stage]
+en = "{name}, {width} by {height}"
+fr = "{name}, {width} sur {height}"
+
+[media_image.svg_error]
+en = "SVG error: {error}"
+fr = "Erreur SVG : {error}"
+
+[media_image.copied_image]
+en = "Copied image"
+fr = "Image copiée"
+
+[media_image.copy_failed]
+en = "Couldn't copy the image"
+fr = "Impossible de copier l’image"
+
+[media_image.copied_color]
+en = "Copied color"
+fr = "Couleur copiée"
+
+[media_image.kind]
+en = "{format} · {depth}-bit {color}"
+fr = "{format} · {color} sur {depth} bits"
+
+[media_image.dense_dimensions]
+en = "{width} × {height} px · {points_w} × {points_h} pt"
+fr = "{width} × {height} px · {points_w} × {points_h} pt"
+
+[media_image.pixel_dimensions]
+en = "{width} × {height} px"
+fr = "{width} × {height} px"
+
+[media_image.depth_color]
+en = "{depth}-bit {color}"
+fr = "{color} sur {depth} bits"
+
+[media_image.dpi_scale]
+en = "{dpi} dpi · {density}×"
+fr = "{dpi} ppp · {density}×"
+
+[media_image.dpi]
+en = "{dpi} dpi"
+fr = "{dpi} ppp"
+
+[media_image.named_density]
+en = "{density}× (from the name)"
+fr = "{density}× (d’après le nom)"
+
+[media_image.loops_forever]
+en = "loops forever"
+fr = "lecture en boucle"
+
+[media_image.plays_once]
+en = "plays once"
+fr = "une seule lecture"
+
+[media_image.plays]
+en = "{count, plural, one {plays {number} time} other {plays {number} times}}"
+fr = "{count, plural, one {lecture {number} fois} many {lecture {number} fois} other {lecture {number} fois}}"
+
+[media_image.animation_summary]
+en = "{frames, plural, one {{number} frame} other {{number} frames}} · {seconds} s · {plays}"
+fr = "{frames, plural, one {{number} image} many {{number} images} other {{number} images}} · {seconds} s · {plays}"
+
+[media_image.profile_not_applied]
+en = "{name} (not applied)"
+fr = "{name} (non appliqué)"
+
+[media_image.embedded_profile]
+en = "Embedded (not applied)"
+fr = "Intégré (non appliqué)"
+
+[media_image.orientation_applied]
+en = "{orientation} (applied)"
+fr = "{orientation} (appliquée)"
+
+[media_image.point_dimensions]
+en = "{width} × {height} pt"
+fr = "{width} × {height} pt"
+
+[media_image.dimensions_label]
+en = "Dimensions"
+fr = "Dimensions"
+
+[media_image.color]
+en = "Color"
+fr = "Couleur"
+
+[media_image.density]
+en = "Density"
+fr = "Densité"
+
+[media_image.profile]
+en = "Color profile"
+fr = "Profil colorimétrique"
+
+[media_image.orientation]
+en = "Orientation"
+fr = "Orientation"
+
+[media_image.info_dialog]
+en = "Image info"
+fr = "Informations sur l’image"
+
+[media_image.grayscale]
+en = "Grayscale"
+fr = "Niveaux de gris"
+
+[media_image.grayscale_alpha]
+en = "Grayscale + alpha"
+fr = "Niveaux de gris + alpha"
+
+[media_image.indexed]
+en = "Indexed"
+fr = "Couleurs indexées"
+
+[media_image.camera]
+en = "Camera"
+fr = "Appareil photo"
+
+[media_image.lens]
+en = "Lens"
+fr = "Objectif"
+
+[media_image.taken]
+en = "Taken"
+fr = "Prise de vue"
+
+[media_image.date]
+en = "Date"
+fr = "Date"
+
+[media_image.exposure]
+en = "Exposure"
+fr = "Exposition"
+
+[media_image.aperture]
+en = "Aperture"
+fr = "Ouverture"
+
+[media_image.iso]
+en = "ISO"
+fr = "ISO"
+
+[media_image.focal_length]
+en = "Focal length"
+fr = "Distance focale"
+
+[media_image.orientation_normal]
+en = "Normal"
+fr = "Normale"
+
+[media_image.orientation_fliphorizontal]
+en = "Mirrored horizontally"
+fr = "Symétrie horizontale"
+
+[media_image.orientation_rotate180]
+en = "Rotated 180°"
+fr = "Rotation de 180°"
+
+[media_image.orientation_flipvertical]
+en = "Mirrored vertically"
+fr = "Symétrie verticale"
+
+[media_image.orientation_transpose]
+en = "Mirrored, rotated 90° counterclockwise"
+fr = "Symétrie, puis rotation de 90° dans le sens antihoraire"
+
+[media_image.orientation_rotate90]
+en = "Rotated 90° clockwise"
+fr = "Rotation de 90° dans le sens horaire"
+
+[media_image.orientation_transverse]
+en = "Mirrored, rotated 90° clockwise"
+fr = "Symétrie, puis rotation de 90° dans le sens horaire"
+
+[media_image.orientation_rotate270]
+en = "Rotated 90° counterclockwise"
+fr = "Rotation de 90° dans le sens antihoraire"
+
+[media_image.no_frames]
+en = "the animation has no frames"
+fr = "l’animation ne contient aucune image"
+
+[media_image.megapixel_limit]
+en = "{width} × {height} px is over the {limit}-megapixel limit"
+fr = "{width} × {height} px dépasse la limite de {limit} mégapixels"
+
+[media_image.pixel_readout]
+en = "{x}, {y}  {color}"
+fr = "{x}, {y}  {color}"
+
+[media_image.frame_counter]
+en = "{frame} / {total}"
+fr = "{frame} / {total}"
+
+[media_image.percent]
+en = "{value}%"
+fr = "{value} %"
+
+[media_common.info_hint]
+en = "Info  I"
+fr = "Infos  I"
+
+[media_common.dimensions]
+en = "{width} × {height}"
+fr = "{width} × {height}"
+
+[media_common.format]
+en = "Format"
+fr = "Format"
+
+[media_common.file_size]
+en = "File size"
+fr = "Taille du fichier"
+
+[media_common.size]
+en = "Size"
+fr = "Taille"
+
+[media_external.file]
+en = "File"
+fr = "Fichier"
+
+[media_model.hollow]
+en = "Nothing to show: the files this model pulls in did not load"
+fr = "Rien à afficher : les fichiers dont dépend ce modèle n’ont pas pu être chargés"
+
+[media_model.vertices]
+en = "{count, plural, one {{number} vertex} other {{number} vertices}}"
+fr = "{count, plural, one {{number} sommet} other {{number} sommets}}"
+
+[media_model.records]
+en = "{count, plural, one {{number} record} other {{number} records}}"
+fr = "{count, plural, one {{number} enregistrement} other {{number} enregistrements}}"
+
+[media_model.lights]
+en = "{count, plural, one {{number} light} other {{number} lights}}"
+fr = "{count, plural, one {{number} source lumineuse} other {{number} sources lumineuses}}"
+
+[media_model.triangles]
+en = "{count, plural, one {{number} triangle} other {{number} triangles}}"
+fr = "{count, plural, one {{number} triangle} other {{number} triangles}}"
+
+[media_model.lines]
+en = "{count, plural, one {{number} line} other {{number} lines}}"
+fr = "{count, plural, one {{number} ligne} other {{number} lignes}}"
+
+[media_model.points]
+en = "{count, plural, one {{number} point} other {{number} points}}"
+fr = "{count, plural, one {{number} point} other {{number} points}}"
+
+[media_model.scripts]
+en = "{count, plural, one {{number} script} other {{number} scripts}}"
+fr = "{count, plural, one {{number} script} other {{number} scripts}}"
+
+[media_model.movie_textures]
+en = "{count, plural, one {{number} movie texture} other {{number} movie textures}}"
+fr = "{count, plural, one {{number} texture vidéo} other {{number} textures vidéo}}"
+
+[media_model.sounds]
+en = "{count, plural, one {{number} sound} other {{number} sounds}}"
+fr = "{count, plural, one {{number} son} other {{number} sons}}"
+
+[media_model.stage]
+en = "3D model"
+fr = "Modèle 3D"
+
+[media_model.home]
+en = "Home"
+fr = "Vue initiale"
+
+[media_model.info_dialog]
+en = "Model info"
+fr = "Informations sur le modèle"
+
+[media_model.reset]
+en = "Reset view"
+fr = "Réinitialiser la vue"
+
+[media_model.reset_hint]
+en = "Reset view  0 · Double-click"
+fr = "Réinitialiser la vue  0 · Double-clic"
+
+[media_model.remote_files]
+en = "remote files are not loaded"
+fr = "les fichiers distants ne sont pas chargés"
+
+[media_model.remote_images]
+en = "remote images are not loaded"
+fr = "les images distantes ne sont pas chargées"
+
+[media_model.remote_scenes]
+en = "remote scenes are not loaded"
+fr = "les scènes distantes ne sont pas chargées"
+
+[media_model.remote_links]
+en = "remote links are not opened"
+fr = "les liens distants ne sont pas ouverts"
+
+[media_model.self_inline]
+en = "inlines itself"
+fr = "s’inclut lui-même"
+
+[media_model.not_parsed]
+en = "not parsed"
+fr = "non analysé"
+
+[media_model.not_decoded]
+en = "not decoded"
+fr = "non décodé"
+
+[media_model.not_defined]
+en = "not defined"
+fr = "non défini"
+
+[media_model.embedded_image]
+en = "embedded image"
+fr = "image intégrée"
+
+[media_model.unlit]
+en = "unlit"
+fr = "sans éclairage"
+
+[media_model.text]
+en = "Text"
+fr = "Texte"
+
+[media_model.missing_characters]
+en = "no font has its characters"
+fr = "aucune police ne contient ces caractères"
+
+[media_model.file_bytes]
+en = "more than {limit} of files"
+fr = "plus de {limit} de données dans les fichiers"
+
+[media_model.file_count]
+en = "more than {limit} files"
+fr = "plus de {limit} fichiers"
+
+[media_model.file_depth]
+en = "nested more than {limit} files deep"
+fr = "plus de {limit} niveaux d’imbrication de fichiers"
+
+[media_model.inline_depth]
+en = "inlined more than {limit} deep"
+fr = "plus de {limit} niveaux d’inclusion"
+
+[media_model.inline_count]
+en = "more than {limit} inlined files"
+fr = "plus de {limit} fichiers inclus"
+
+[media_model.stage_detail]
+en = "{name}, 3D model, {vertices}"
+fr = "{name}, modèle 3D, {vertices}"
+
+[media_model.parse_error]
+en = "Cannot read this model: {reason}"
+fr = "Impossible de lire ce modèle : {reason}"
+
+[media_model.image_missing]
+en = "{name} missing"
+fr = "{name} introuvable"
+
+[media_model.unlit_detail]
+en = "unlit · {note}"
+fr = "sans éclairage · {note}"
+
+[media_model.light_limit]
+en = "more than {limit} lights"
+fr = "plus de {limit} sources lumineuses"
+
+[media_model.viewpoints]
+en = "Viewpoints"
+fr = "Points de vue"
+
+[media_model.materials]
+en = "Materials"
+fr = "Matériaux"
+
+[media_model.navigation]
+en = "Navigation"
+fr = "Navigation"
+
+[media_model.not_loaded]
+en = "Not loaded"
+fr = "Non chargé"
+
+[media_model.not_shown]
+en = "Not shown"
+fr = "Non affiché"
+
+[media_model.not_run]
+en = "not run"
+fr = "non exécuté"
+
+[media_model.not_played]
+en = "not played"
+fr = "non lu"
+
+[media_model.no_audio]
+en = "no audio"
+fr = "sans son"
+
+[media_model.vertices_label]
+en = "Vertices"
+fr = "Sommets"
+
+[media_model.faces]
+en = "Faces"
+fr = "Faces"
+
+[media_model.triangles_label]
+en = "Triangles"
+fr = "Triangles"
+
+[media_model.lines_label]
+en = "Lines"
+fr = "Lignes"
+
+[media_model.points_label]
+en = "Points"
+fr = "Points"
+
+[media_model.skipped]
+en = "Skipped"
+fr = "Ignoré"
+
+[media_model.navigation_mode]
+en = "Navigation: {mode}"
+fr = "Navigation : {mode}"
+
+[media_model.nav_examine]
+en = "Examine  N"
+fr = "Examiner  N"
+
+[media_model.nav_walk]
+en = "Walk  N"
+fr = "Marche  N"
+
+[media_model.nav_fly]
+en = "Fly  N"
+fr = "Vol  N"
+
+[media_model.nav_fixed]
+en = "Fixed view  N"
+fr = "Vue fixe  N"
+
+[media_model.extent]
+en = "{x} × {y} × {z}"
+fr = "{x} × {y} × {z}"
+
+[media_model.three_primitives]
+en = "{first} · {second} · {third}"
+fr = "{first} · {second} · {third}"
+
+[media_model.two_primitives]
+en = "{first} · {second}"
+fr = "{first} · {second}"
+
+[media_preview.not_local]
+en = "No local copy of this file to open"
+fr = "Aucune copie locale de ce fichier à ouvrir"
+
+[media_preview.text]
+en = "Text file"
+fr = "Fichier texte"
+
+[media_preview.binary]
+en = "Binary file"
+fr = "Fichier binaire"
+
+[media_preview.word]
+en = "Word document"
+fr = "Document Word"
+
+[media_preview.unsupported]
+en = "No viewer here reads this format"
+fr = "Aucune visionneuse disponible ne prend en charge ce format"
+
+[media_preview.title]
+en = "No preview"
+fr = "Aucun aperçu"
+
+[media_preview.card_aria]
+en = "{title}: {detail}"
+fr = "{title} : {detail}"
+
+[media_image.previous_page]
+en = "Previous page  ["
+fr = "Page précédente  ["
+
+[media_image.next_page]
+en = "Next page  ]"
+fr = "Page suivante  ]"
+
+[media_image.page_of]
+en = "{page} / {total}"
+fr = "{page} / {total}"
+
+[media_image.pages]
+en = "Pages"
+fr = "Pages"

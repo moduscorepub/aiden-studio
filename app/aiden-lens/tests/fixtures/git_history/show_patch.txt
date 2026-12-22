@@ -1,0 +1,19 @@
+[33mcommit 179e31741ca4c8351f269c8fcd89c4af13ad4b93[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    build(toolchain): removed unused cranelift toolchain component
+    
+    - Remove rustc-codegen-cranelift-preview from toolchain components.
+    - Simplify build environment requirements by eliminating an unused codegen backend.
+
+[1mdiff --git a/rust-toolchain.toml b/rust-toolchain.toml[m
+[1mindex f02941c6..d6ab9569 100644[m
+[1m--- a/rust-toolchain.toml[m
+[1m+++ b/rust-toolchain.toml[m
+[36m@@ -1,4 +1,4 @@[m
+ [toolchain][m
+ channel = "nightly-2026-09-14"[m
+[31m-components = ["rustfmt", "clippy", "rust-analyzer", "rustc-codegen-cranelift-preview"][m
+[32m+[m[32mcomponents = ["rustfmt", "clippy", "rust-analyzer"][m
+ targets = ["wasm32-unknown-unknown", "x86_64-pc-windows-msvc"][m

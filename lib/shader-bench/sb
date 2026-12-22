@@ -1,0 +1,229 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# ///
+"""Time shader edits in this tree against the original shaders.
+
+  sb compare --module M --shader PATH [--shader PATH ...] [--filter S] [--frames N] [--warmup N]
+  sb gpu [--timeout S] -- CMD ...   run CMD holding the GPU lock
+  sb status                         who holds the GPU lock
+
+`compare` copies lib/shader-bench/src/cases/M.rs into the build checkout
+(BUILD: the repo with its original shaders) and builds shader-bench there,
+so shader edits never trigger a rebuild. Each --shader file that differs
+from BUILD's copy is swapped in at module creation (SHADER_BENCH_PATCH,
+gfx's `shader-patch` hook); only the listed files, so other people's edits
+in this tree stay out of the measurement. Holding the machine-wide GPU
+lock, it runs the binary twice as `shader-bench serve`, unpatched (base)
+and patched (work), alternates their frames (ABBA, so both share the GPU's
+clock state) and captures every case's frame once. It prints per case the
+median GPU ms, the speedup, the p25-p75 of adjacent-frame ratios (the
+noise) and pixel parity.
+
+Anything that times the GPU goes through the lock: others share it.
+"""
+
+import argparse
+import fcntl
+import json
+import os
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+LOCK = Path("/tmp/shader-bench-gpu.lock")
+HOLDER = Path("/tmp/shader-bench-gpu.holder")
+WORK = Path(__file__).resolve().parents[2]
+CASES = Path("lib/shader-bench/src/cases")
+# A checkout of the repo with the original shaders: shader-bench is built
+# there (so shader edits never rebuild gfx) and its files are the baseline.
+BUILD = Path(os.environ.get("SHADER_BENCH_BUILD", "/work/.tree/agents/sb-build"))
+# Builds share the machine with other agents.
+JOBS = "2"
+
+
+@contextmanager
+def gpu_lock(label: str):
+    with open(LOCK, "a+") as fd:
+        waited = time.monotonic()
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        waited = time.monotonic() - waited
+        if waited > 1:
+            print(f"(waited {waited:.0f}s for the GPU)", file=sys.stderr)
+        HOLDER.write_text(json.dumps({"pid": os.getpid(), "who": label, "since": time.time()}))
+        try:
+            yield
+        finally:
+            HOLDER.write_text("")
+            fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+def build(root: Path) -> subprocess.Popen:
+    return subprocess.Popen(
+        ["cargo", "build", "-p", "shader-bench", "--message-format", "short", "--jobs", JOBS],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+
+
+class Server:
+    """A `shader-bench serve` process: one reply line per command."""
+
+    def __init__(self, binary: Path, log: Path, env: dict[str, str]):
+        self.log = log
+        self.proc = subprocess.Popen(
+            [str(binary), "serve"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=open(log, "w"),
+            text=True,
+            env={**os.environ, **env},
+        )
+
+    def ask(self, line: str) -> str:
+        self.proc.stdin.write(line + "\n")
+        self.proc.stdin.flush()
+        reply = self.proc.stdout.readline()
+        if not reply:
+            sys.exit(f"shader-bench serve died on {line!r}:\n{self.log.read_text()[-4000:]}")
+        return reply.strip()
+
+    def close(self) -> None:
+        self.proc.stdin.close()
+        self.proc.wait(timeout=30)
+
+
+def quantile(xs: list[float], q: float) -> float:
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(q * len(xs)))]
+
+
+def compare(a: argparse.Namespace) -> None:
+    case = WORK / CASES / f"{a.module}.rs"
+    if not case.exists():
+        sys.exit(f"no case module {case}")
+    # The build checkout keeps every module's last good case file: a module
+    # whose build fails gets its previous version back.
+    built = BUILD / CASES / case.name
+    previous = built.read_bytes() if built.exists() else None
+    if previous != case.read_bytes():
+        shutil.copyfile(case, built)
+    proc = build(BUILD)
+    log, _ = proc.communicate()
+    if proc.returncode != 0:
+        if previous is not None and previous != case.read_bytes():
+            built.write_bytes(previous)
+        errors = [l for l in log.splitlines() if "error" in l or l.startswith(" ")]
+        sys.exit("build failed:\n" + "\n".join(errors[-60:]))
+    swaps = []
+    for rel in a.shader:
+        old, new = BUILD / rel, WORK / rel
+        if not old.exists() or not new.exists():
+            sys.exit(f"--shader {rel}: no such shader file")
+        if old.read_bytes() != new.read_bytes():
+            swaps.append({"path": rel, "from": old.read_text(), "to": new.read_text()})
+    tmp = Path(tempfile.mkdtemp(prefix="shader-bench-"))
+    binary = tmp / "shader-bench"
+    shutil.copy2(BUILD / "target/debug/shader-bench", binary)
+    patch = tmp / "patch.json"
+    patch.write_text(json.dumps(swaps))
+    print("edited: " + (", ".join(s["path"] for s in swaps) or "nothing (noise check)"))
+    for name in ("base", "work"):
+        (tmp / name).mkdir()
+    listed = subprocess.run([str(binary), "list"], capture_output=True, text=True, check=True)
+    prefix = f"{a.module}."
+    cases = [c for c in listed.stdout.split() if c.startswith(prefix) and a.filter in c]
+    if not cases:
+        sys.exit(f"no case of {a.module} matches {a.filter!r}")
+    rows = []
+    with gpu_lock(f"compare {a.module}"):
+        servers = {
+            "base": Server(binary, tmp / "base.log", {}),
+            "work": Server(binary, tmp / "work.log", {"SHADER_BENCH_PATCH": str(patch)}),
+        }
+        for name_ in cases:
+            for s in servers.values():
+                if s.ask(f"setup {name_}") != "ok":
+                    sys.exit(f"{name_} missing")
+            ms: dict[str, list[float]] = {"base": [], "work": []}
+            for i in range(a.warmup + a.frames):
+                for name in ("base", "work") if i % 2 == 0 else ("work", "base"):
+                    t = float(servers[name].ask("frame"))
+                    if i >= a.warmup:
+                        ms[name].append(t)
+            for name, s in servers.items():
+                s.ask(f"dump {tmp / name / name_}.frame")
+            rows.append({"case": name_, "base_ms": ms["base"], "work_ms": ms["work"]})
+        applied = set(json.loads(servers["work"].ask("patched")))
+        for s in servers.values():
+            s.close()
+    diff = subprocess.run([str(binary), "diff", str(tmp / "base"), str(tmp / "work")], capture_output=True, text=True)
+    parity = {r["case"]: r for r in map(json.loads, diff.stdout.splitlines())}
+    print(f"{'case':40} {'base ms':>9} {'work ms':>9} {'speedup':>8} {'pair p25-p75':>13}  parity")
+    for row in rows:
+        name_, b_ms, w_ms = row["case"], row["base_ms"], row["work_ms"]
+        ratios = [b / w for b, w in zip(b_ms, w_ms) if w > 0]
+        b, w = statistics.median(b_ms), statistics.median(w_ms)
+        p = parity.get(name_, {})
+        if "error" in p:
+            verdict = p["error"]
+        elif p.get("identical"):
+            verdict = "identical"
+        else:
+            verdict = f"DIFF max {p.get('max_diff')} on {p.get('pixels_differ')}/{p.get('pixels')} px"
+        print(
+            f"{name_:40} {b:9.4f} {w:9.4f} {b / w:7.3f}x {quantile(ratios, 0.25):6.3f}-{quantile(ratios, 0.75):5.3f}  {verdict}"
+        )
+        row.update(speedup=b / w, parity=p)
+    unused = [s["path"] for s in swaps if s["path"] not in applied]
+    if unused:
+        print(
+            "WARNING: no module these cases created contains the original text of: "
+            + ", ".join(unused)
+            + " (not exercised, or a raw case builds its module without aiden_gfx::patch_wgsl): those edits were NOT measured"
+        )
+    out = WORK / f"target/shader-bench/{a.module}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rows, indent=1))
+    print(f"frames: {tmp}/base, {tmp}/work (<case>.frame: u32 w, u32 h, pixels)")
+
+
+def gpu(a: argparse.Namespace) -> None:
+    cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+    with gpu_lock(" ".join(cmd)[:120]):
+        sys.exit(subprocess.run(cmd, timeout=a.timeout).returncode)
+
+
+def status(_: argparse.Namespace) -> None:
+    held = HOLDER.read_text() if HOLDER.exists() else ""
+    print(held or "free")
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(required=True)
+    c = sub.add_parser("compare")
+    c.add_argument("--module", required=True, help="case module (lib/shader-bench/src/cases/<module>.rs)")
+    c.add_argument("--shader", action="append", default=[], help="repo-relative shader file to swap in (repeat)")
+    c.add_argument("--filter", default="", help="substring of the module's case names")
+    c.add_argument("--frames", type=int, default=64)
+    c.add_argument("--warmup", type=int, default=16)
+    c.set_defaults(fn=compare)
+    g = sub.add_parser("gpu")
+    g.add_argument("--timeout", type=int, default=60)
+    g.add_argument("cmd", nargs=argparse.REMAINDER)
+    g.set_defaults(fn=gpu)
+    sub.add_parser("status").set_defaults(fn=status)
+    a = p.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

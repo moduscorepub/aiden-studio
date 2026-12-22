@@ -1,0 +1,62 @@
+[package]
+name = "aiden-ast"
+description = "Tree-sitter structural engine: linked core grammars, on-demand WebAssembly grammars from rbc/aiden-grammars, incremental background parsing, AST folding, smart expand selection, outlines, sticky-scroll scopes, and runnable target detection."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-filetype.workspace = true
+flume.workspace = true
+parking_lot.workspace = true
+phf.workspace = true
+serde.workspace = true
+aiden-hash.workspace = true
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ruzstd.workspace = true
+sha2.workspace = true
+aiden-encoding.workspace = true
+aiden-thread = { workspace = true, features = ["ureq"] }
+tree-sitter.workspace = true
+tree-sitter-bash.workspace = true
+tree-sitter-c.workspace = true
+tree-sitter-cpp.workspace = true
+tree-sitter-css.workspace = true
+tree-sitter-diff.workspace = true
+tree-sitter-go.workspace = true
+tree-sitter-html.workspace = true
+tree-sitter-java.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-json.workspace = true
+tree-sitter-md.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-regex.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-toml-ng.workspace = true
+tree-sitter-typescript.workspace = true
+tree-sitter-yaml.workspace = true
+ureq.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+tree-sitter = { workspace = true, features = ["wasm"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Enable the interpreter in tree-sitter's re-exported Wasmtime.
+wasmtime = { version = "36", default-features = false, features = ["pulley"] }
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

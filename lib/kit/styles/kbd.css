@@ -1,0 +1,15 @@
+/* Keycaps: the retained `Kbd` component sheet. This host exports each key and
+   the chord separator as `::part()` points. */
+
+:host {
+	display: inline-flex;
+	align-items: center;
+}
+
+:host::part(key) {
+	flex: none;
+}
+
+:host::part(then) {
+	flex: none;
+}

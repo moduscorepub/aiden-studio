@@ -1,0 +1,2566 @@
+# Command line and daemon messages.
+
+[cli.account_tcp.connection_refused]
+en = "Connection refused"
+fr = "Connexion refusée"
+
+[cli.acp_args.usage]
+en = "usage: aiden acp <agent> [--resume <session> | --fork <session> | --continue | --sessions] [--model <model>] [--effort <level>] [--mode <mode>] [--prompt <text>] [--add-dir <path>]… [--handoff <token>]"
+fr = "utilisation : aiden acp <agent> [--resume <session> | --fork <session> | --continue | --sessions] [--model <model>] [--effort <level>] [--mode <mode>] [--prompt <text>] [--add-dir <path>]… [--handoff <token>]"
+
+[cli.acp_args.typed_needs_command]
+en = "--typed= needs the command typed"
+fr = "--typed= attend la commande saisie"
+
+[cli.acp_args.handoff_requires_fork]
+en = "--handoff goes with --fork"
+fr = "--handoff s’utilise avec --fork"
+
+[cli.acp_args.needs_a_value]
+en = "{flag} needs a value"
+fr = "{flag} attend une valeur"
+
+[cli.acp_args.is_no_handoff_token]
+en = "{token} is no handoff token"
+fr = "{token} n’est pas un jeton de transfert"
+
+[cli.acp_args.unknown_option]
+en = "unknown option {arg}"
+fr = "option inconnue : {arg}"
+
+[cli.acp_args.unexpected_argument]
+en = "unexpected argument {arg}"
+fr = "argument inattendu : {arg}"
+
+[cli.acp_args.which_agent_s_session_is_agent_session]
+en = "which agent's session is {token}? (<agent>:<session>)"
+fr = "à quel agent appartient la session {token} ? (<agent>:<session>)"
+
+[cli.acp_args.only_one_of_resume_fork_continue_and]
+en = "only one of --resume, --fork, --continue and --sessions"
+fr = "utiliser une seule option parmi --resume, --fork, --continue et --sessions"
+
+[cli.acp_fork.fork_rejected]
+en = "The fork failed"
+fr = "La duplication de la session a échoué"
+
+[cli.acp_fork.handoff_file_has_no_name]
+en = "Can't hand the fork over: its file has no usable name"
+fr = "Impossible de transférer la session dupliquée : son fichier n’a pas de nom utilisable"
+
+[cli.acp_fork.fork_needs_mac_or_linux]
+en = "Forking needs macOS or Linux"
+fr = "La duplication de session nécessite macOS ou Linux"
+
+[cli.acp_fork.outside_aiden_pane]
+en = "Not inside a Aiden pane"
+fr = "Hors d’un volet Aiden"
+
+[cli.acp_fork.can_t_hand_the_fork_over]
+en = "Can't hand the fork over: {error}"
+fr = "Impossible de transférer la session dupliquée : {error}"
+
+[cli.acp_fork.can_t_reach_aiden]
+en = "Can't reach Aiden: {error}"
+fr = "Impossible de joindre Aiden : {error}"
+
+[cli.acp_fork.can_t_reach_aiden_2]
+en = "Can't reach Aiden: {value_1}"
+fr = "Impossible de joindre Aiden : {value_1}"
+
+[cli.acp_fork.aiden_didn_t_answer]
+en = "Aiden didn't answer: {value_1}"
+fr = "Aiden n’a pas répondu : {value_1}"
+
+[cli.acp_fork.aiden_didn_t_answer_the_fork]
+en = "Aiden didn't answer the fork: {value_1}"
+fr = "Aiden n’a pas répondu à la demande de duplication : {value_1}"
+
+[cli.acp_fork.not_a_json_object]
+en = "not a JSON object"
+fr = "ce n’est pas un objet JSON"
+
+[cli.acp_mod.arguments_must_be_utf8]
+en = "aiden acp: arguments must be UTF-8"
+fr = "aiden acp : les arguments doivent être encodés en UTF-8"
+
+[cli.acp_mod.no_home_directory]
+en = "aiden acp: no home directory to keep agents in"
+fr = "aiden acp : aucun répertoire personnel où stocker les agents"
+
+[cli.acp_mod.handoff_gone]
+en = "aiden acp: this fork's handoff is gone; fork again"
+fr = "aiden acp : le transfert de cette session dupliquée n’est plus disponible ; dupliquez à nouveau la session"
+
+[cli.acp_mod.aiden_acp]
+en = "aiden acp: {error}"
+fr = "aiden acp : {error}"
+
+[cli.acp_mod.aiden_acp_no_agent_named_settings_agents]
+en = "aiden acp: no agent named {id} (Settings › Agents)"
+fr = "aiden acp : aucun agent nommé {id} (Paramètres › Agents)"
+
+[cli.acp_mod.aiden_acp_s_chat_needs_a_aiden]
+en = "aiden acp: {name}'s chat needs a Aiden pane (not inside tmux, screen or zellij)"
+fr = "aiden acp : la conversation avec {name} nécessite un volet Aiden (hors de tmux, screen ou zellij)"
+
+[cli.acp_mod.aiden_acp_has_no_interface_of_its]
+en = "aiden acp: {name} has no interface of its own"
+fr = "aiden acp : {name} n’a pas d’interface propre"
+
+[cli.acp_mod.aiden_acp_no_working_directory]
+en = "aiden acp: no working directory: {error}"
+fr = "aiden acp : aucun répertoire de travail : {error}"
+
+[cli.acp_mod.aiden_acp_cannot_find_aiden_itself]
+en = "aiden acp: cannot find aiden itself: {error}"
+fr = "aiden acp : impossible de trouver l’exécutable aiden : {error}"
+
+[cli.acp_typed.aiden_node_js_or_bun_is_needed]
+en = "aiden: Node.js or Bun is needed to open {value_1} in Aiden's chat; running its own interface"
+fr = "aiden : Node.js ou Bun est nécessaire pour ouvrir {value_1} dans la conversation de Aiden ; lancement de son interface propre"
+
+[cli.agents.aiden_acp]
+en = "aiden acp {id}"
+fr = "aiden acp {id}"
+
+[cli.agents.installing]
+en = "Installing {value_1}…"
+fr = "Installation de {value_1}…"
+
+[cli.agents.no_state_directory_for_agents]
+en = "No state directory for agents"
+fr = "Aucun répertoire pour stocker l’état des agents"
+
+[cli.ask.aiden_ask]
+en = "aiden ask: {error}"
+fr = "aiden ask : {error}"
+
+[cli.ask.needs_a_value]
+en = "{flag} needs a value"
+fr = "{flag} attend une valeur"
+
+[cli.ask.unknown_flag]
+en = "unknown flag {flag}"
+fr = "option inconnue : {flag}"
+
+[cli.canvas_client.the_host_s_aiden_is_too_old]
+en = "the host's Aiden is too old for canvases (protocol level {CANVAS_LEVEL} needed)"
+fr = "la version de Aiden sur l’hôte est trop ancienne pour les canevas (niveau de protocole {CANVAS_LEVEL} requis)"
+
+[cli.canvas_store.format_is_newer_than_this_version_reads]
+en = "format {value_1} is newer than this version reads ({FORMAT})"
+fr = "le format {value_1} est plus récent que le format pris en charge par cette version ({FORMAT})"
+
+[cli.crashlog.the_details_were_written_to]
+en = "\n\nThe details were written to {value_1}."
+fr = "\n\nLes détails ont été enregistrés dans {value_1}."
+
+[cli.crashlog.aiden_stopped_unexpectedly]
+en = "Aiden stopped unexpectedly: {info}{report}"
+fr = "Aiden s’est arrêté de façon inattendue : {info}{report}"
+
+[cli.device.this_device_s_key_is_in_a]
+en = "This device's key is in a keychain that is locked here ({error}). Run this in a Aiden pane or a terminal on the machine itself: an SSH session can't unlock it"
+fr = "La clé de cet appareil se trouve dans un trousseau verrouillé dans cette session ({error}). Exécutez cette commande dans un volet Aiden ou dans un terminal sur la machine elle-même : une session SSH ne peut pas déverrouiller le trousseau"
+
+[cli.device.this_device_s_key_is_unavailable]
+en = "This device's key is unavailable: {error}"
+fr = "La clé de cet appareil est indisponible : {error}"
+
+[cli.device.is_encrypted]
+en = "{value_1} is encrypted"
+fr = "{value_1} est chiffré"
+
+[cli.docs.usage]
+en = "usage: aiden docs [--json]\n       aiden docs PAGE [--json]\n       aiden docs search WORD… [--limit N] [--json]\n       aiden docs --pane [PAGE | search WORD…]"
+fr = "usage: aiden docs [--json]\n       aiden docs PAGE [--json]\n       aiden docs search WORD… [--limit N] [--json]\n       aiden docs --pane [PAGE | search WORD…]"
+
+[cli.docs.help]
+en = "Aiden's manual, built in. `aiden docs` lists its pages, `aiden docs PAGE` prints one (a path such as guide/remote, or a title), and `aiden docs search WORD…` finds the sections holding every word (at most 20 unless --limit says). --json prints each as JSON. --pane opens the contents, the page or the search's best hit in a Aiden pane instead.\n\n{usage}"
+fr = "Le manuel de Aiden, intégré. `aiden docs` liste ses pages, `aiden docs PAGE` en affiche une (un chemin tel que guide/remote, ou un titre), et `aiden docs search WORD…` trouve les sections contenant tous les mots (20 au maximum, sauf indication contraire de --limit). --json affiche chacun au format JSON. --pane ouvre plutôt la table des matières, la page ou le meilleur résultat de la recherche dans un panneau de Aiden.\n\n{usage}"
+
+[cli.docs.usage_error]
+en = "aiden docs: {why}\n{usage}"
+fr = "aiden docs : {why}\n{usage}"
+
+[cli.docs.unknown_flag]
+en = "unknown flag {flag}"
+fr = "option inconnue {flag}"
+
+[cli.docs.needs_a_value]
+en = "{flag} needs a value"
+fr = "{flag} nécessite une valeur"
+
+[cli.docs.not_a_count]
+en = "--limit takes a count of 1 or more, not {value}"
+fr = "--limit attend un nombre supérieur ou égal à 1, pas {value}"
+
+[cli.docs.search_needs_words]
+en = "search needs words to look for"
+fr = "search nécessite des mots à rechercher"
+
+[cli.docs.no_page]
+en = "aiden docs: no page {name}"
+fr = "aiden docs: aucune page {name}"
+
+[cli.docs.did_you_mean]
+en = "Did you mean:"
+fr = "Vouliez-vous dire :"
+
+[cli.docs.list_hint]
+en = "`aiden docs` lists every page."
+fr = "`aiden docs` liste toutes les pages."
+
+[cli.docs.nothing_matches]
+en = "aiden docs: nothing matches {query}"
+fr = "aiden docs: rien ne correspond à {query}"
+
+[cli.docs.pane_or_json]
+en = "--pane opens a pane and prints no --json"
+fr = "--pane ouvre un panneau et n'affiche pas de --json"
+
+[cli.docs.pane_failed]
+en = "aiden docs: cannot open the manual in Aiden: {error}"
+fr = "aiden docs : impossible d'ouvrir le manuel dans Aiden : {error}"
+
+[cli.exec.aiden_command_not_found]
+en = "aiden: {cli}: command not found"
+fr = "aiden : {cli} : commande introuvable"
+
+[cli.files_client.the_host_s_link_is_down]
+en = "the host's link is down"
+fr = "la liaison avec l’hôte est coupée"
+
+[cli.files_client.the_host_is_not_connected]
+en = "the host is not connected"
+fr = "l’hôte n’est pas connecté"
+
+[cli.files_disk.too_many_levels_of_symbolic_links]
+en = "too many levels of symbolic links"
+fr = "trop de niveaux de liens symboliques"
+
+[cli.files_disk.not_a_regular_file]
+en = "not a regular file"
+fr = "ce n’est pas un fichier ordinaire"
+
+[cli.files_disk.no_directory]
+en = "no directory"
+fr = "aucun répertoire"
+
+[cli.files_git.not_in_a_git_repository]
+en = "not in a git repository"
+fr = "hors d’un dépôt Git"
+
+[cli.files_git.outside_the_repository_s_checkout]
+en = "outside the repository's checkout"
+fr = "hors de l’arbre de travail du dépôt"
+
+[cli.files_hub.this_host_lets_you_only_view_files]
+en = "this host lets you only view files"
+fr = "cet hôte autorise uniquement la consultation des fichiers"
+
+[cli.files_hub.unknown_encoding]
+en = "unknown encoding {encoding_formatted}"
+fr = "encodage inconnu : {encoding_formatted}"
+
+[cli.files_hub.does_not_name_a_note]
+en = "{path_formatted} does not name a note"
+fr = "{path_formatted} ne désigne pas une note"
+
+[cli.files_hub.change_out_of_step_with_the_file]
+en = "change out of step with the file: {error}"
+fr = "modification incompatible avec l’état du fichier : {error}"
+
+[cli.files_journal.deflate_failed]
+en = "deflate failed: {error_formatted}"
+fr = "échec de la compression : {error_formatted}"
+
+[cli.files_journal.deflate_made_no_progress]
+en = "deflate made no progress"
+fr = "la compression n’a pas progressé"
+
+[cli.files_journal.inflate_failed]
+en = "inflate failed: {error_formatted}"
+fr = "échec de la décompression : {error_formatted}"
+
+[cli.files_journal.journal_is_not_utf]
+en = "journal is not UTF-8"
+fr = "le journal n’est pas encodé en UTF-8"
+
+[cli.files_journal.journal_ends_mid_character]
+en = "journal ends mid-character"
+fr = "le journal se termine au milieu d’un caractère"
+
+[cli.filetree_mod.with_errors]
+en = "{value_1} (with errors)"
+fr = "{value_1} (avec des erreurs)"
+
+[cli.inbox.finished]
+en = "Finished"
+fr = "Terminé"
+
+[cli.inbox.failed]
+en = "Failed"
+fr = "Échec"
+
+[cli.inbox.exit]
+en = "exit {status}"
+fr = "code de sortie {status}"
+
+[cli.inbox.exit_2]
+en = "{line} · exit {status}"
+fr = "{line} · code de sortie {status}"
+
+[cli.inbox.exit_3]
+en = "exit {status} · {place}"
+fr = "code de sortie {status} · {place}"
+
+[cli.inbox.rang_the_bell]
+en = "Rang the bell"
+fr = "A émis un signal sonore"
+
+[cli.inbox.failed_with]
+en = "Failed with {status}"
+fr = "Échec avec le code {status}"
+
+[cli.inbox.exited_with]
+en = "Exited with {status}"
+fr = "Terminé avec le code {status}"
+
+[cli.inbox.waiting_for_you]
+en = "Waiting for you"
+fr = "En attente de votre intervention"
+
+[cli.lib.development_build]
+en = "{VERSION} · Development build"
+fr = "{VERSION} · Version de développement"
+
+[cli.limits.cannot_find_aiden_to_start_the_tab]
+en = "cannot find aiden to start the tab's sandbox: {e}"
+fr = "Impossible de trouver aiden pour démarrer le bac à sable de l’onglet : {e}"
+
+[cli.managed.the_build_service_s_answer_is_not]
+en = "The build service's answer is not an {name} build: {e}"
+fr = "La réponse du service de compilation ne correspond pas à une version compilée de {name} : {e}"
+
+[cli.managed.the_build_service_named_an_version_aiden]
+en = "The build service named an {name} version Aiden won't write."
+fr = "Le service de compilation a indiqué une version de {name} que Aiden refuse d’écrire."
+
+[cli.managed.the_build_service_sent_no_sha_for]
+en = "The build service sent no SHA-256 for {name}."
+fr = "Le service de compilation n’a fourni aucune somme SHA-256 pour {name}."
+
+[cli.managed.could_not_reach]
+en = "Could not reach {base}: {e}"
+fr = "Impossible de joindre {base} : {e}"
+
+[cli.managed.could_not_read_the_answer_from]
+en = "Could not read the answer from {base}: {e}"
+fr = "Impossible de lire la réponse de {base} : {e}"
+
+[cli.managed.the_build_service_answered]
+en = "The build service answered {status}."
+fr = "Le service de compilation a répondu avec le code {status}."
+
+[cli.managed.the_executable_made_doesn_t_match_its]
+en = "the executable made doesn't match its checksum"
+fr = "La somme de contrôle de l’exécutable produit ne correspond pas à celle attendue"
+
+[cli.managed.isn_t_signed_by_aiden]
+en = "{name} {version} isn't signed by Aiden ({why}); Aiden won't install it"
+fr = "{name} {version} n’est pas signé par Aiden ({why}) ; Aiden ne l’installera pas"
+
+[cli.managed.version_can_t_be_installed]
+en = "{tool} version {version_formatted} can't be installed"
+fr = "Impossible d’installer la version {version_formatted} de {tool}"
+
+[cli.managed.has_no_build_for]
+en = "{tool} {version} has no build for {target}"
+fr = "Aucune version compilée de {tool} {version} pour {target}"
+
+[cli.managed.the_at_hand_isn_t_the_patch]
+en = "the {value_1} at hand isn't the patch's base"
+fr = "{value_1} ne correspond pas à la base du correctif"
+
+[cli.managed_global.the_path_is_too_long]
+en = "the Path is too long"
+fr = "La variable Path est trop longue"
+
+[cli.managed_unpack.error_corrupt]
+en = "the archive is corrupt: {detail}"
+fr = "L’archive est corrompue : {detail}"
+
+[cli.managed_unpack.error_unsafe]
+en = "the archive holds {detail}, which Aiden won't unpack"
+fr = "L’archive contient {detail}, que Aiden refuse d’extraire"
+
+[cli.managed_unpack.error_too_big]
+en = "the archive is larger than an engine"
+fr = "L’archive dépasse la taille maximale d’un moteur"
+
+[cli.managed_unpack.error_no_host]
+en = "the archive holds no abkit/{detail}"
+fr = "L’archive ne contient pas abkit/{detail}"
+
+[cli.managed_unpack.the_build_is_larger_than_aiden_installs]
+en = "The {title} build is larger than Aiden installs."
+fr = "La version compilée de {title} dépasse la taille maximale autorisée par Aiden."
+
+[cli.managed_unpack.the_build_can_t_be_installed]
+en = "The {title} build can't be installed: {e}"
+fr = "Impossible d’installer la version compilée de {title} : {e}"
+
+[cli.notebook_host.no_python_interpreter_found_install_python_or]
+en = "No Python interpreter found: install Python 3, or choose one from the kernel menu."
+fr = "Aucun interpréteur Python trouvé : installer Python 3 ou choisir un interpréteur dans le menu du noyau."
+
+[cli.omp.omp_not_found_companion_runs_on_omp]
+en = "omp not found: Companion runs on omp, install it from omp.sh"
+fr = "omp introuvable : Companion utilise omp. L’installer depuis omp.sh"
+
+[cli.omp.omp_not_found_on_companion_runs_on]
+en = "omp not found on {value_1}: Companion runs on omp there, install it from omp.sh"
+fr = "omp introuvable sur {value_1} : Companion y utilise omp. L’installer depuis omp.sh"
+
+[cli.plain.usage]
+en = "usage: aiden plain COMMAND [ARGS…]"
+fr = "utilisation : aiden plain COMMANDE [ARGUMENTS…]"
+
+[cli.plugins_cli.catalog_head]
+en = "{id} {version} {name} — {blocks, plural, one {{blocks} blocks} other {{blocks} blocks}}, {lenses, plural, one {{lenses} lenses} other {{lenses} lenses}}{window}  "
+fr = "{id} {version} {name} — {blocks, plural, one {{blocks} bloc} many {{blocks} de blocs} other {{blocks} blocs}}, {lenses, plural, one {{lenses} lentille} many {{lenses} de lentilles} other {{lenses} lentilles}}{window}  "
+
+[cli.plugins_cli.apply_next_start]
+en = "no daemon running; changes apply at next start"
+fr = "Aucun démon en cours d’exécution ; les modifications s’appliqueront au prochain démarrage"
+
+[cli.plugins_cli.ready]
+en = "ready"
+fr = "Prêt"
+
+[cli.plugins_cli.disabled]
+en = "disabled"
+fr = "Désactivé"
+
+[cli.plugins_cli.window_suffix]
+en = ", window"
+fr = ", fenêtre"
+
+[cli.plugins_cli.plain_http]
+en = "{url} is plain http, which anyone on the network can alter; prefer https://"
+fr = "{url} utilise HTTP sans chiffrement : n’importe qui sur le réseau peut modifier les données échangées. Préférer https://"
+
+[cli.plugins_cli.no_config_directory_for_plugins]
+en = "no config directory for plugins"
+fr = "Aucun répertoire de configuration pour les extensions"
+
+[cli.plugins_cli.no_daemon_running]
+en = "no daemon running"
+fr = "Aucun démon en cours d’exécution"
+
+[cli.plugins_cli.the_daemon_did_not_reload_its_plugins]
+en = "the daemon did not reload its plugins: {error}"
+fr = "Le démon n’a pas rechargé ses extensions : {error}"
+
+[cli.plugins_cli.no_plugins]
+en = "no plugins"
+fr = "Aucune extension"
+
+[cli.plugins_cli.problem]
+en = "problem {value_1}: {value_2}"
+fr = "Problème {value_1} : {value_2}"
+
+[cli.plugins_cli.paused_over_budget]
+en = "{value_1}{status}, paused over budget: {value_3}"
+fr = "{value_1}{status}, en pause pour dépassement du budget : {value_3}"
+
+[cli.plugins_cli.is_linked_use_unlink_first]
+en = "{id} is linked ({at}); use unlink first"
+fr = "{id} est lié ({at}) ; utiliser d’abord unlink"
+
+[cli.plugins_cli.is_already_installed_force_replaces_it]
+en = "{id} is already installed ({at}); --force replaces it"
+fr = "{id} est déjà installé ({at}) ; le remplacer avec --force"
+
+[cli.plugins_cli.is_linked_use_unlink]
+en = "{id} is linked; use unlink"
+fr = "{id} est lié ; utiliser unlink"
+
+[cli.plugins_cli.is_already_installed]
+en = "{id} is already installed ({value_2})"
+fr = "{id} est déjà installé ({value_2})"
+
+[cli.plugins_cli.is_not_utf]
+en = "{value_1} is not UTF-8"
+fr = "{value_1} n’est pas en UTF-8"
+
+[cli.plugins_cli.is_installed_not_linked_use_remove]
+en = "{id} is installed, not linked; use remove"
+fr = "{id} est installé et non lié ; utiliser remove"
+
+[cli.plugins_cli.no_directory_in]
+en = "no directory {dir} in {url}"
+fr = "Aucun répertoire {dir} dans {url}"
+
+[cli.plugins_cli.is_not_a_directory_in]
+en = "{dir} is not a directory in {url}"
+fr = "{dir} n’est pas un répertoire dans {url}"
+
+[cli.plugins_cli.installing_from_git_needs_git]
+en = "installing from git needs git"
+fr = "L’installation depuis un dépôt Git nécessite git"
+
+[cli.plugins_cli.no_directory]
+en = "no directory {path}: {e}"
+fr = "Répertoire {path} introuvable : {e}"
+
+[cli.plugins_cli.is_not_a_directory]
+en = "{path} is not a directory"
+fr = "{path} n’est pas un répertoire"
+
+[cli.plugins_cli.is_not_a_plugin]
+en = "{value_1} is not a plugin: {why}"
+fr = "{value_1} n’est pas une extension : {why}"
+
+[cli.plugins_cli.no_plugin_id]
+en = "no plugin id {id}"
+fr = "Aucune extension avec l’identifiant {id}"
+
+[cli.plugins_cli.no_plugin_in]
+en = "no plugin {id} in {value_2}"
+fr = "Aucune extension {id} dans {value_2}"
+
+[cli.plugins_cli.no_scenarios]
+en = "no scenarios in {path}"
+
+[cli.plugins_cx_actions.unknown_action]
+en = "Unknown action `{id}`."
+fr = "Action inconnue : `{id}`."
+
+[cli.plugins_cx_agents.agent_must_be_a_pane_id_resolve]
+en = "agent must be a pane id, resolve spec or cx.agents:get handle"
+fr = "L’agent doit être un identifiant de volet, une spécification de résolution ou une référence renvoyée par cx.agents:get"
+
+[cli.plugins_cx_agents.agent_not_found]
+en = "agent not found"
+fr = "Agent introuvable"
+
+[cli.plugins_cx_agents.pane_runs_no_agent]
+en = "pane runs no agent"
+fr = "Aucun agent ne s’exécute dans ce volet"
+
+[cli.plugins_cx_agents.tocarly_unknown_event_finished]
+en = "tocarly: unknown event `{event}` (finished)"
+fr = "tocarly : événement `{event}` inconnu (finished)"
+
+[cli.plugins_cx_agents.tocarly_message_must_not_be_blank]
+en = "tocarly: message must not be blank"
+fr = "tocarly : le message ne doit pas être vide"
+
+[cli.plugins_cx_agents.agent_runs_no_program]
+en = "agent runs no program"
+fr = "L’agent n’exécute aucun programme"
+
+[cli.plugins_cx_agents.timeout_is_too_large]
+en = "timeout is too large"
+fr = "Le délai d’attente est trop long"
+
+[cli.plugins_cx_agents.agent_is_gone]
+en = "agent is gone"
+fr = "L’agent n’est plus disponible"
+
+[cli.plugins_cx_agents.agent_exited_before_becoming_idle]
+en = "agent exited before becoming idle"
+fr = "L’agent s’est arrêté avant de passer à l’état inactif"
+
+[cli.plugins_cx_ask.cx_pick_items_is_missing]
+en = "cx:pick: items is missing"
+fr = "cx:pick : items est manquant"
+
+[cli.plugins_cx_ask.cx_pick_item_is_not_a_table]
+en = "cx:pick: item {value_1} is not a table"
+fr = "cx:pick : l’élément {value_1} n’est pas une table"
+
+[cli.plugins_cx_ask.cx_pick_item_has_no_label]
+en = "cx:pick: item {value_1} has no label"
+fr = "cx:pick: l’élément {value_1} n’a pas de libellé"
+
+[cli.plugins_cx_ask.cx_pick_items_is_empty]
+en = "cx:pick: items is empty"
+fr = "cx:pick: la liste items est vide"
+
+[cli.plugins_cx_board.how_must_be_default_beside_below_tab]
+en = "how must be default, beside, below, tab, pip or preview"
+fr = "how doit valoir default, beside, below, tab, pip ou preview"
+
+[cli.plugins_cx_board.this_machine_is_not_attached]
+en = "this machine is not attached"
+fr = "Cette machine n’est pas connectée"
+
+[cli.plugins_cx_board.no_focused_pane_for_relative_board_path]
+en = "no focused pane for relative board path"
+fr = "Aucun volet n’a le focus : impossible de résoudre le chemin relatif du tableau"
+
+[cli.plugins_cx_board.use_an_absolute_local_board_path_from]
+en = "use an absolute local board path from a remote pane"
+fr = "Utiliser un chemin absolu local vers le tableau depuis un volet distant"
+
+[cli.plugins_cx_board.no_such_board_pane]
+en = "no such board pane"
+fr = "Aucun volet de tableau correspondant"
+
+[cli.plugins_cx_board.board_must_be_a_path_or_board]
+en = "board must be a path or board pane id"
+fr = "board doit être un chemin ou un identifiant de volet de tableau"
+
+[cli.plugins_cx_board.board_pane_closed]
+en = "board pane closed"
+fr = "Volet de tableau fermé"
+
+[cli.plugins_cx_browser.browser_op_names_the_operation]
+en = "browser: `op` names the operation"
+fr = "browser: `op` indique l’opération"
+
+[cli.plugins_cx_canvas.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[cli.plugins_cx_canvas.canvas_specification_must_be_a_table_of]
+en = "canvas specification must be a table of fields"
+fr = "La spécification du canevas doit être une table de champs"
+
+[cli.plugins_cx_canvas.canvas_change_has_no_field]
+en = "canvas change has no field `{key}` ({value_2})"
+fr = "La modification du canevas ne contient pas de champ `{key}` ({value_2})"
+
+[cli.plugins_cx_canvas.unknown_canvas_placement]
+en = "unknown canvas placement"
+fr = "Emplacement du canevas inconnu"
+
+[cli.plugins_cx_canvas.this_host_s_aiden_has_no_canvas]
+en = "this host's Aiden has no canvas blocks"
+fr = "Aiden ne propose aucun bloc de canevas sur cet hôte"
+
+[cli.plugins_cx_canvas.canvas_change_is_empty_give_title_about]
+en = "canvas change is empty: give title, about, view, md, dock or set"
+fr = "La modification du canevas est vide : renseigner title, about, view, md, dock ou set"
+
+[cli.plugins_cx_canvas.only_the_canvas_owner_may_set_it]
+en = "only the canvas owner may set it"
+fr = "Seul le propriétaire du canevas peut le modifier"
+
+[cli.plugins_cx_canvas.pane_is_not_a_canvas]
+en = "pane is not a canvas"
+fr = "Ce volet n’est pas un canevas"
+
+[cli.plugins_cx_canvas.the_canvas_shows_no_heading]
+en = "the canvas shows no heading #{fragment}"
+fr = "Aucun titre #{fragment} dans le canevas"
+
+[cli.plugins_cx_canvas.canvas_reveal_has_no_field_heading_anchor]
+en = "canvas reveal has no field `{key}` (heading, anchor)"
+fr = "Champ `{key}` non reconnu pour l’affichage dans le canevas (heading, anchor)"
+
+[cli.plugins_cx_canvas.canvas_reveal_takes_a_heading_or_an]
+en = "canvas reveal takes a heading or an anchor"
+fr = "Pour afficher un élément dans le canevas, indiquer un titre ou une ancre"
+
+[cli.plugins_cx_companion.id_expected_an_integer_from_to]
+en = "id: expected an integer from 0 to 4294967295"
+fr = "id: entier attendu entre 0 et 4294967295"
+
+[cli.plugins_cx_companion.cx_ask_companion_needs_a_question]
+en = "cx:ask_companion needs a question"
+fr = "cx:ask_companion nécessite une question"
+
+[cli.plugins_cx_companion.missing_plugin_id]
+en = "missing plugin id"
+fr = "Identifiant de l’extension manquant"
+
+[cli.plugins_cx_companion.missing_export_name]
+en = "missing export name"
+fr = "Nom d’export manquant"
+
+[cli.plugins_cx_companion.plugin_id_and_export_name_must_be]
+en = "plugin id and export name must be strings"
+fr = "L’identifiant de l’extension et le nom d’export doivent être des chaînes"
+
+[cli.plugins_cx_db.db_unknown_connection_in_this_vm]
+en = "db: unknown connection in this VM"
+fr = "db: connexion inconnue dans cette machine virtuelle"
+
+[cli.plugins_cx_db.db_connection_ids_exhausted]
+en = "db: connection ids exhausted"
+fr = "db: plus aucun identifiant de connexion disponible"
+
+[cli.plugins_cx_db.db_the_engine_answered_something_else]
+en = "db: the engine answered something else"
+fr = "db: réponse inattendue du moteur"
+
+[cli.plugins_cx_db.db_no_table_or_view]
+en = "db: no table or view `{table}`"
+fr = "db: aucune table ni vue nommée `{table}`"
+
+[cli.plugins_cx_db.return_cx_db_exec_create_table_t]
+en = "return cx.db:exec({id}, 'CREATE TABLE t(a); INSERT INTO t VALUES (7)')"
+fr = "return cx.db:exec({id}, 'CREATE TABLE t(a); INSERT INTO t VALUES (7)')"
+
+[cli.plugins_cx_db.return_cx_db_query_select_a_from]
+en = "return cx.db:query({id}, 'SELECT a FROM t')"
+fr = "return cx.db:query({id}, 'SELECT a FROM t')"
+
+[cli.plugins_cx_lsp.not_granted]
+en = "lsp capability not granted"
+
+[cli.plugins_cx_lsp.absolute_path]
+en = "path must be an absolute path"
+
+[cli.plugins_cx_lsp.position]
+en = "line and col must be integers starting at 1"
+
+[cli.plugins_cx_lsp.timeout]
+en = "timeout: language server query timed out"
+
+[cli.plugins_cx_docs.line_is_one_based]
+en = "line is one-based"
+fr = "La numérotation de line commence à 1"
+
+[cli.plugins_cx_docs.unknown_document_placement]
+en = "unknown document placement"
+fr = "Emplacement du document inconnu"
+
+[cli.plugins_cx_docs.document_did_not_open]
+en = "document did not open"
+fr = "Impossible d’ouvrir le document"
+
+[cli.plugins_cx_docs.note_title_must_be_one_nonempty_line]
+en = "note title must be one nonempty line"
+fr = "Le titre de la note doit tenir sur une seule ligne non vide"
+
+[cli.plugins_cx_docs.current_host_is_not_attached]
+en = "current host is not attached"
+fr = "L’hôte actuel n’est pas connecté"
+
+[cli.plugins_cx_docs.from_is_one_based]
+en = "from is one-based"
+fr = "La numérotation de from commence à 1"
+
+[cli.plugins_cx_docs.query_must_not_be_empty]
+en = "query must not be empty"
+fr = "query ne doit pas être vide"
+
+[cli.plugins_cx_docs.choose_find_line_or_heading]
+en = "choose find, line or heading"
+fr = "Choisir find, line ou heading"
+
+[cli.plugins_cx_docs.find_must_not_be_empty]
+en = "find must not be empty"
+fr = "find ne doit pas être vide"
+
+[cli.plugins_cx_docs.document_path_must_not_be_empty]
+en = "document path must not be empty"
+fr = "Le chemin du document ne doit pas être vide"
+
+[cli.plugins_cx_docs.document_changed_on_disk_retry_the_edit]
+en = "document changed on disk; retry the edit"
+fr = "Le document a changé sur le disque ; réessayer la modification"
+
+[cli.plugins_cx_docs.document_was_closed]
+en = "document was closed"
+fr = "Le document a été fermé"
+
+[cli.plugins_cx_docs.line_is_past_document_end]
+en = "line is past document end"
+fr = "Le numéro de ligne dépasse la fin du document"
+
+[cli.plugins_cx_docs.find_text_was_not_found]
+en = "find text was not found"
+fr = "Texte recherché introuvable"
+
+[cli.plugins_cx_docs.heading_was_not_found]
+en = "heading was not found"
+fr = "Titre introuvable"
+
+[cli.plugins_cx_docs.heading_is_ambiguous]
+en = "heading is ambiguous"
+fr = "Plusieurs titres correspondent"
+
+[cli.plugins_cx_docs.document_is_binary_not_text]
+en = "document is binary, not text"
+fr = "Le document est binaire, pas textuel"
+
+[cli.plugins_cx_docs.document_is_read_only]
+en = "document is read-only"
+fr = "Le document est en lecture seule"
+
+[cli.plugins_cx_git.git_log_limit_must_be_at_most]
+en = "git log limit must be at most 100000"
+fr = "La limite de git log ne doit pas dépasser 100000"
+
+[cli.plugins_cx_git.git_diff_takes_staged_or_rev_not]
+en = "git diff takes staged or rev, not both"
+fr = "git diff accepte staged ou rev, mais pas les deux"
+
+[cli.plugins_cx_git.unknown_git_block_placement]
+en = "unknown git block placement"
+fr = "Emplacement du bloc Git inconnu"
+
+[cli.plugins_cx_git.git_operates_on_local_repositories]
+en = "git operates on local repositories"
+fr = "Git ne fonctionne que sur les dépôts locaux"
+
+[cli.plugins_cx_git.git_no_such_pane]
+en = "git: no such pane"
+fr = "git: volet introuvable"
+
+[cli.plugins_cx_git.git_no_repository_or_pane]
+en = "git: no repository or pane `{text}`"
+fr = "git: aucun dépôt ni volet correspondant à `{text}`"
+
+[cli.plugins_cx_git.relative_git_paths_need_a_local_pane]
+en = "relative git paths need a local pane; use an absolute local path"
+fr = "Les chemins Git relatifs nécessitent un volet local ; utiliser un chemin absolu local"
+
+[cli.plugins_cx_git.git_expects_a_repository_path_pane_id]
+en = "git expects a repository, path, pane id or pane spec"
+fr = "Git attend un dépôt, un chemin, un identifiant de volet ou une spécification de volet"
+
+[cli.plugins_cx_git.unknown_revision]
+en = "unknown revision `{rev}`"
+fr = "Révision inconnue : `{rev}`"
+
+[cli.plugins_cx_git.git_repository_discovery_timed_out]
+en = "git repository discovery timed out"
+fr = "Délai dépassé lors de la recherche du dépôt Git"
+
+[cli.plugins_cx_git.git_repository_loading_timed_out]
+en = "git repository loading timed out"
+fr = "Délai dépassé lors du chargement du dépôt Git"
+
+[cli.plugins_cx_layout.cells_must_be_a_finite_number]
+en = "cells must be a finite number"
+
+[cli.plugins_cx_layout.could_not_start]
+en = "could not start {value_1}"
+fr = "Impossible de démarrer {value_1}"
+
+[cli.plugins_cx_layout.the_focused_directory_is_on_which_is]
+en = "The focused directory is on {name}, which is not attached to Aiden. Attach that host before opening a terminal there."
+fr = "Le dossier actif se trouve sur {name}, qui n’est pas connecté à Aiden. Connecter cet hôte avant d’y ouvrir un terminal."
+
+[cli.plugins_cx_layout.unknown_direction_right_down_left_or_up]
+en = "unknown direction `{name}` (right, down, left or up)"
+fr = "Direction inconnue : `{name}` (right, down, left ou up)"
+
+[cli.plugins_cx_layout_ext.ratio_must_be_between_and]
+en = "ratio must be between 0 and 1"
+fr = "ratio doit être compris entre 0 et 1"
+
+[cli.plugins_cx_layout_ext.no_focused_pane_to_open_beside]
+en = "no focused pane to open beside"
+fr = "Aucun volet actif à côté duquel ouvrir un volet"
+
+[cli.plugins_cx_layout_ext.no_pane_in_any_tab]
+en = "no pane {value_1} in any tab"
+fr = "Aucun volet {value_1} dans les onglets"
+
+[cli.plugins_cx_layout_ext.target_and_dir_open_a_split_beside]
+en = "target and dir open a split beside a pane: use them with how beside (or target alone with over)"
+fr = "target et dir ouvrent un volet à côté d’un autre : les utiliser avec how réglé sur beside (ou utiliser target seul avec over)"
+
+[cli.plugins_cx_layout_ext.unknown_block_session_sole_block_already_there]
+en = "unknown block/session, sole block already there, or another host"
+fr = "Bloc ou session inconnus, bloc unique déjà en place ou autre hôte"
+
+[cli.plugins_cx_layout_ext.unknown_corner_tl_tr_bl_br]
+en = "unknown corner `{name}` (tl, tr, bl, br)"
+fr = "Coin inconnu `{name}` (tl, tr, bl, br)"
+
+[cli.plugins_cx_layout_ext.unknown_session]
+en = "unknown session"
+fr = "Session inconnue"
+
+[cli.plugins_cx_layout_ext.session_must_be_an_id_or_name]
+en = "session must be an id or name"
+fr = "session doit être un identifiant ou un nom"
+
+[cli.plugins_cx_layout_ext.rest_must_be_keep_or_last]
+en = "rest must be keep or last"
+fr = "rest doit valoir keep ou last"
+
+[cli.plugins_cx_layout_ext.tab_must_be_an_id_or_tab]
+en = "tab must be an id or tab spec"
+fr = "tab doit être un identifiant ou une spécification d’onglet"
+
+[cli.plugins_cx_layout_ext.blocks_must_contain_ids_or_block_specs]
+en = "blocks must contain ids or block specs"
+fr = "blocks doit contenir des identifiants ou des spécifications de bloc"
+
+[cli.plugins_cx_mod.no_cx_namespace]
+en = "no cx namespace `{name}`"
+fr = "Aucun espace de noms cx `{name}`"
+
+[cli.plugins_cx_mod.aiden_companion_needs_a_scoped_window_callback]
+en = "aiden.companion: needs a scoped window callback"
+fr = "aiden.companion : nécessite une fonction de rappel liée à une fenêtre"
+
+[cli.plugins_cx_mod.cx_is_already_in_use]
+en = "cx is already in use"
+fr = "cx est déjà utilisé"
+
+[cli.plugins_cx_mod.cx_notify_title_is_missing]
+en = "cx:notify: title is missing"
+fr = "cx:notify : title manquant"
+
+[cli.plugins_cx_mod.cx_notify_is_for_plugins]
+en = "cx:notify: only plugins post notifications"
+fr = "cx:notify : seuls les plugins publient des notifications"
+
+[cli.plugins_cx_mod.unknown_toast_level_success_info_or_error]
+en = "unknown toast level `{name}` (success, info, warning or error)"
+fr = "Niveau de notification inconnu `{name}` (success, info, warning ou error)"
+
+[cli.plugins_cx_mod.no_program_runs_in_that_pane]
+en = "no program runs in that pane"
+fr = "Aucun programme ne s’exécute dans ce volet"
+
+[cli.plugins_cx_mod.unknown_command]
+en = "unknown command `{id}`"
+fr = "Commande inconnue `{id}`"
+
+[cli.plugins_cx_mod.unknown_how]
+en = "unknown how `{name}`"
+fr = "Valeur inconnue pour how : `{name}`"
+
+[cli.plugins_cx_notebook.could_not_open_notebook]
+en = "could not open notebook"
+fr = "Impossible d’ouvrir le notebook"
+
+[cli.plugins_cx_notebook.notebook_run_needs_exactly_one_of_cell]
+en = "notebook.run needs exactly one of cell or all=true"
+fr = "notebook.run exige exactement l’un de cell ou all=true"
+
+[cli.plugins_cx_notebook.cell_kinds_code_markdown_raw]
+en = "cell kinds: code, markdown, raw"
+fr = "Types de cellules : code, markdown, raw"
+
+[cli.plugins_cx_places.host_disconnected]
+en = "host disconnected"
+fr = "Hôte déconnecté"
+
+[cli.plugins_cx_places.session_needs_an_id_name_or_current]
+en = "session needs an id, name or @current"
+fr = "session doit être un identifiant, un nom ou @current"
+
+[cli.plugins_cx_places.unknown_host_use_cx_hosts_list]
+en = "unknown host; use cx.hosts:list()"
+fr = "Hôte inconnu ; utiliser cx.hosts:list()"
+
+[cli.plugins_cx_places.fingerprint_does_not_match]
+en = "fingerprint does not match"
+fr = "L’empreinte ne correspond pas"
+
+[cli.plugins_cx_places.host_is_not_waiting_for_key_verification]
+en = "host is not waiting for key verification"
+fr = "L’hôte n’est pas en attente d’une vérification de clé"
+
+[cli.plugins_cx_places.cannot_disconnect_local_host]
+en = "cannot disconnect local host"
+fr = "Impossible de déconnecter l’hôte local"
+
+[cli.plugins_cx_places.could_not_open_terminal]
+en = "could not open terminal"
+fr = "Impossible d’ouvrir le terminal"
+
+[cli.plugins_cx_procs.port_filtering_is_unavailable_the_sampler_has]
+en = "port filtering is unavailable: the sampler has no ports"
+fr = "Filtrage par port indisponible : la collecte ne fournit aucun port"
+
+[cli.plugins_cx_procs.unknown_process_sort]
+en = "unknown process sort `{sort}`"
+fr = "Critère de tri des processus inconnu `{sort}`"
+
+[cli.plugins_cx_procs.process_limit_must_be]
+en = "process limit must be 1..5000"
+fr = "La limite de processus doit être comprise entre 1 et 5000"
+
+[cli.plugins_cx_procs.process_sampling_is_unavailable_on_this_platform]
+en = "Process sampling is unavailable on this platform."
+fr = "L’échantillonnage des processus n’est pas disponible sur cette plateforme."
+
+[cli.plugins_cx_procs.requires_a_positive_u32_process_id]
+en = "requires a positive u32 process id"
+fr = "L’identifiant du processus doit être un u32 strictement positif"
+
+[cli.plugins_cx_procs.find_takes_a_process_name_or_positive]
+en = "find takes a process name or positive PID"
+fr = "find accepte un nom de processus ou un PID strictement positif"
+
+[cli.plugins_cx_procs.profile_seconds_must_be]
+en = "profile seconds must be 1..3600"
+fr = "La durée du profilage doit être comprise entre 1 et 3600 secondes"
+
+[cli.plugins_cx_procs.process]
+en = "Process {pid}"
+fr = "Processus {pid}"
+
+[cli.plugins_cx_procs.profile_block_closed]
+en = "profile block {pane} closed"
+fr = "Bloc de profilage {pane} fermé"
+
+[cli.plugins_cx_procs.profile_recording_interrupted]
+en = "profile recording interrupted"
+fr = "Enregistrement du profil interrompu"
+
+[cli.plugins_cx_read.pane_must_be_an_id_or_resolve]
+en = "pane must be an id or resolve spec"
+fr = "pane doit être un identifiant ou une spécification de résolution"
+
+[cli.plugins_cx_read.pane_not_found]
+en = "pane not found"
+fr = "Volet introuvable"
+
+[cli.plugins_cx_read.no_program_runs_in_that_pane]
+en = "no program runs in that pane"
+fr = "Aucun programme ne s’exécute dans ce volet"
+
+[cli.plugins_cx_screen.screen_pane_not_found]
+en = "screen pane not found"
+fr = "Volet d’écran introuvable"
+
+[cli.plugins_cx_screen.how_must_be_view_or_control]
+en = "how must be view or control"
+fr = "how doit valoir view ou control"
+
+[cli.plugins_cx_screen.display_discovery_unavailable]
+en = "display discovery unavailable"
+fr = "Détection des écrans indisponible"
+
+[cli.plugins_cx_settings.expected_a_table]
+en = "expected a table"
+fr = "Une table est attendue"
+
+[cli.plugins_cx_whiteboard.unknown_whiteboard_placement]
+en = "unknown whiteboard placement"
+fr = "Emplacement du tableau blanc inconnu"
+
+[cli.plugins_cx_whiteboard.this_host_is_not_attached]
+en = "this host is not attached"
+fr = "Cet hôte n’est pas rattaché"
+
+[cli.plugins_cx_whiteboard.read_options_are_a_table_of_fields]
+en = "read options are a table of fields"
+fr = "Les options de lecture doivent former une table de champs"
+
+[cli.plugins_cx_whiteboard.edits_are_a_list_of_edit_tables]
+en = "edits are a list of edit tables"
+fr = "Les modifications doivent former une liste de tables de modification"
+
+[cli.plugins_cx_whiteboard.pane_not_found]
+en = "pane not found"
+fr = "Volet introuvable"
+
+[cli.plugins_cx_workspace.ratio_must_be_between_zero_and_one]
+en = "ratio must be between zero and one"
+fr = "ratio doit être compris entre zéro et un"
+
+[cli.plugins_mod.nothing_handles_here]
+en = "Nothing handles “{act}” here"
+fr = "Rien ne prend en charge « {act} » ici"
+
+[cli.plugins_mod.canvas_action_must_be_an_object]
+en = "canvas action must be an object"
+fr = "L’action de la zone de travail doit être un objet"
+
+[cli.plugins_mod.nothing_handles_here_2]
+en = "Nothing handles “{value_1}” here"
+fr = "Rien ne prend en charge « {value_1} » ici"
+
+[cli.plugins_ops_actions.new_block]
+en = "New {value_1} block"
+fr = "Nouveau bloc {value_1}"
+
+[cli.plugins_ops_actions.ran]
+en = "Ran {action}."
+fr = "Action exécutée : {action}."
+
+[cli.plugins_ops_actions.unknown_action_actions_lists_action_ids]
+en = "Unknown action `{action}`. actions lists action ids."
+fr = "Action inconnue `{action}`. La commande actions liste les identifiants d’action."
+
+[cli.plugins_ops_actions.ambiguous_action_label_use_its_id]
+en = "Ambiguous action label `{action}`; use its id."
+fr = "Libellé d’action ambigu `{action}` ; utiliser son identifiant."
+
+[cli.plugins_ops_actions.ran_2]
+en = "Ran {value_1}."
+fr = "Action exécutée : {value_1}."
+
+[cli.plugins_ops_actions.no_ready_plugin_here_defines_block_type]
+en = "No Ready plugin here defines block type `{kind}`."
+fr = "Aucun plugin à l’état Ready ne définit le type de bloc `{kind}` ici."
+
+[cli.plugins_ops_actions.action_is_no_longer_registered]
+en = "Action `{id}` is no longer registered."
+fr = "L’action `{id}` n’est plus enregistrée."
+
+[cli.plugins_ops_actions.unknown_command_commands]
+en = "Unknown command `{id}`. Commands: {value_2}"
+fr = "Commande inconnue `{id}`. Commandes : {value_2}"
+
+[cli.plugins_ops_agents.agent_gone]
+en = "agent is gone"
+fr = "L’agent n’est plus disponible"
+
+[cli.plugins_ops_agents.how_must_be_split_tab_or_replace]
+en = "how must be split, tab or replace_if_alone"
+fr = "how doit valoir split, tab ou replace_if_alone"
+
+[cli.plugins_ops_agents.agent_command_cwd_and_prompt_must_not]
+en = "agent command, cwd and prompt must not be blank"
+fr = "La commande de l’agent, cwd et prompt ne doivent pas être vides"
+
+[cli.plugins_ops_agents.agent_prompt_must_not_be_blank]
+en = "agent prompt must not be blank"
+fr = "Le prompt de l’agent ne doit pas être vide"
+
+[cli.plugins_ops_agents.agent_has_exited]
+en = "agent has exited"
+fr = "L’agent s’est arrêté"
+
+[cli.plugins_ops_agents.agent_already_has_a_pending_prompt]
+en = "agent already has a pending prompt"
+fr = "L’agent a déjà un prompt en attente"
+
+[cli.plugins_ops_agents.block_is_no_workplane]
+en = "block {id} is no Workplane"
+fr = "le bloc {id} n’est pas un Workplane"
+
+[cli.plugins_ops_layout.unknown_how]
+en = "unknown how `{name}`"
+fr = "Valeur de how inconnue : `{name}`"
+
+[cli.plugins_ops_layout.no_tab]
+en = "no tab {id}"
+fr = "Aucun onglet {id}"
+
+[cli.plugins_ops_layout.unknown_tab_color]
+en = "unknown tab color `{name}`"
+fr = "Couleur d’onglet inconnue : `{name}`"
+
+[cli.plugins_ops_layout.unknown_grouping]
+en = "unknown grouping `{name}`"
+fr = "Regroupement inconnu : `{name}`"
+
+[cli.plugins_ops_places.session_name_cannot_be_blank]
+en = "Session name cannot be blank."
+fr = "Le nom de session ne peut pas être vide."
+
+[cli.plugins_ops_places.rename_requires_a_nonblank_name]
+en = "rename requires a nonblank name."
+fr = "Un nom non vide est requis pour renommer la session."
+
+[cli.plugins_ops_places.unknown_session_operation]
+en = "Unknown session operation `{operation}`."
+fr = "Opération de session inconnue : `{operation}`."
+
+[cli.plugins_ops_places.unknown_session]
+en = "Unknown session {value}."
+fr = "Session inconnue : {value}."
+
+[cli.plugins_ops_procs.signal_requires_a_positive_u32_process_id]
+en = "signal requires a positive u32 process id."
+fr = "signal exige un identifiant de processus u32 strictement positif."
+
+[cli.plugins_ops_procs.unknown_process_signal]
+en = "Unknown process signal `{name}`."
+fr = "Signal de processus inconnu : `{name}`."
+
+[cli.plugins_ops_procs.process_signaling_is_unavailable_on_this_platform]
+en = "Process signaling is unavailable on this platform."
+fr = "L’envoi de signaux aux processus n’est pas disponible sur cette plateforme."
+
+[cli.plugins_ops_settings.unknown_preference]
+en = "Unknown preference `{key}`."
+fr = "Préférence inconnue : `{key}`."
+
+[cli.plugins_ops_settings.settings_must_serialize_as_an_object]
+en = "settings must serialize as an object"
+fr = "Les paramètres doivent être sérialisés sous forme d’objet"
+
+[cli.plugins_ops_settings.no_setting_starts_with]
+en = "No setting starts with `{prefix}`."
+fr = "Aucun paramètre ne commence par `{prefix}`."
+
+[cli.plugins_ops_settings.prompt_parts_collapse_must_be_a_boolean]
+en = "prompt_parts.collapse must be a boolean"
+fr = "prompt_parts.collapse doit être un booléen"
+
+[cli.plugins_ops_settings.is_null_or_a_boolean]
+en = "{key} is null or a boolean"
+fr = "{key} doit être null ou un booléen"
+
+[cli.plugins_ops_settings.unknown_describe_lists_its_values_or_custom]
+en = "Unknown {key}; describe lists its values (or custom:<one or two columns>)."
+fr = "Valeur inconnue pour {key} ; describe indique les valeurs possibles (ou custom:<une ou deux colonnes>)."
+
+[cli.plugins_ops_settings.unknown_describe_lists_its_values]
+en = "Unknown {key}; describe lists its values."
+fr = "Valeur inconnue pour {key} ; describe indique les valeurs possibles."
+
+[cli.plugins_ops_settings.unknown_prompt_segment_describe_prompt_parts_layout]
+en = "Unknown prompt segment `{name}`; describe prompt_parts.layout lists them."
+fr = "Segment d’invite inconnu : `{name}` ; describe prompt_parts.layout indique les segments disponibles."
+
+[cli.plugins_ops_settings.unknown_layout]
+en = "Unknown layout `{layout}`."
+fr = "Disposition inconnue : `{layout}`."
+
+[cli.plugins_ops_settings.unknown_keymap]
+en = "Unknown keymap `{keymap}`."
+fr = "Jeu de raccourcis inconnu : `{keymap}`."
+
+[cli.plugins_ops_settings.unknown_cloud_size]
+en = "Unknown cloud size `{size}`."
+fr = "Taille cloud inconnue : `{size}`."
+
+[cli.plugins_ops_settings.each_widget_needs_a_non_empty_string]
+en = "Each widget needs a non-empty string `id`."
+fr = "Chaque widget doit avoir une chaîne `id` non vide."
+
+[cli.plugins_ops_settings.a_widget_s_style_is_the_word]
+en = "A widget's `style` is the word of one it offers (\"graph\"), not {style}."
+fr = "Le champ `style` d’un widget doit contenir le nom d’un style qu’il propose (\"graph\"), et non {style}."
+
+[cli.plugins_ops_settings.takes_whole_px_or_a_percentage]
+en = "{key} takes whole px (2, -1) or a percentage (\"20%\")."
+fr = "{key} accepte un nombre entier de px (2, -1) ou un pourcentage (\"20%\")."
+
+[cli.plugins_ops_settings.unknown_prompt_style_describe_lists_its_values]
+en = "Unknown prompt_style; describe lists its values."
+fr = "Valeur inconnue pour prompt_style ; describe indique les valeurs possibles."
+
+[cli.plugins_ops_settings.unknown_theme_inspect_object_settings_and_cx]
+en = "Unknown theme `{name}`. inspect object=settings and cx.settings:themes() list themes."
+fr = "Thème inconnu : `{name}`. inspect object=settings et cx.settings:themes() listent les thèmes."
+
+[cli.plugins_ops_settings.overlapping_preference]
+en = "Overlapping preference `{key}`."
+fr = "Préférence en conflit : `{key}`."
+
+[cli.plugins_ops_settings.overlapping_preference_2]
+en = "Overlapping preference `{value_1}`."
+fr = "Préférence en conflit : `{value_1}`."
+
+[cli.plugins_ops_settings.must_be]
+en = "{key} must be {value_2}–{value_3}."
+fr = "{key} doit être dans l’intervalle {value_2}–{value_3}."
+
+[cli.plugins_ops_settings.is_the_window_s_setting_not_the]
+en = "`{key}` is the window's setting, not the host's: configure it without host."
+fr = "`{key}` est un paramètre de la fenêtre, pas de l’hôte : le configurer sans host."
+
+[cli.plugins_ops_settings.lost_its_connection_before_it_answered]
+en = "{value_1} lost its connection before it answered."
+fr = "{value_1} a perdu la connexion avant de répondre."
+
+[cli.plugins_ops_settings.did_not_answer_within_seconds]
+en = "{value_1} did not answer within {value_2} seconds."
+fr = "{value_1} n’a pas répondu dans les {value_2} secondes."
+
+[cli.plugins_ops_settings.did_not_say_its_settings]
+en = "{name} did not say its settings."
+fr = "{name} n’a pas communiqué ses paramètres."
+
+[cli.plugins_ops_settings.kept_at_its_aiden_may_not_know]
+en = "{name} kept `{key}` at {value}: its Aiden may not know it."
+fr = "{name} a conservé `{key}` à {value} : sa version de Aiden ne reconnaît peut-être pas ce paramètre."
+
+[cli.plugins_pending.lua_state_reset]
+en = "Lua state reset"
+fr = "État Lua réinitialisé"
+
+[cli.plugins_pending.timed_out]
+en = "{value_1} timed out"
+fr = "Délai dépassé pour {value_1}"
+
+[cli.plugins_window.widget]
+en = "widget {widget}"
+fr = "Widget {widget}"
+
+[cli.plugins_window.aiden_command_bad_id_letters_digits_and]
+en = "aiden.command: bad id `{cmd}` (letters, digits, `_` and `-`; not `bind`)"
+fr = "aiden.command : identifiant `{cmd}` non valide (lettres, chiffres, `_` et `-` ; `bind` est réservé)"
+
+[cli.plugins_window.aiden_bind_the_action_is_a_name]
+en = "aiden.bind: the action is a name or a function"
+fr = "aiden.bind : l’action doit être un nom ou une fonction"
+
+[cli.plugins_window.aiden_override_unknown_command]
+en = "aiden.override: unknown command `{command}`"
+fr = "aiden.override : commande inconnue `{command}`"
+
+[cli.plugins_window.aiden_chrome_program_icon_empty_program]
+en = "aiden.chrome.program_icon: empty program"
+fr = "aiden.chrome.program_icon : nom de programme vide"
+
+[cli.plugins_window.aiden_chrome_program_icon_unknown_icon]
+en = "aiden.chrome.program_icon: unknown icon `{name}`"
+fr = "aiden.chrome.program_icon : icône inconnue `{name}`"
+
+[cli.plugins_window.aiden_chrome_refresh_not_from_a_formatter]
+en = "aiden.chrome.refresh: not from a formatter"
+fr = "aiden.chrome.refresh : appel interdit depuis une fonction de formatage"
+
+[cli.plugins_window.button_bad_id_letters_digits]
+en = "{api}: bad id `{id}` (letters, digits, `_` and `-`)"
+fr = "{api} : identifiant `{id}` non valide (lettres, chiffres, `_` et `-`)"
+
+[cli.plugins_window.aiden_css_bad_name_letters_digits_and]
+en = "aiden.css: bad name `{sheet}` (letters, digits, `_` and `-`; not `styles`)"
+fr = "aiden.css : nom `{sheet}` non valide (lettres, chiffres, `_` et `-` ; `styles` est réservé)"
+
+[cli.plugins_window.aiden_on_unknown_window_event]
+en = "aiden.on: unknown window event `{event}`"
+fr = "aiden.on : événement de fenêtre inconnu `{event}`"
+
+[cli.plugins_window.a_title_formatter_returns_a_string_or]
+en = "a title formatter returns a string or nil"
+fr = "Une fonction de formatage du titre doit renvoyer une chaîne ou nil"
+
+[cli.plugins_window.a_status_formatter_returns_a_list_of]
+en = "a status formatter returns a list of segments or nil"
+fr = "Une fonction de formatage de l’état doit renvoyer une liste de segments ou nil"
+
+[cli.plugins_window.a_route_returns_a_decision_table_or]
+en = "a route returns a decision table or nil"
+fr = "Une route doit renvoyer une table de décision ou nil"
+
+[cli.plugins_window.a_route_decision_has_an_unknown_how]
+en = "a route decision has an unknown how `{how}`"
+fr = "La décision de routage contient une valeur de how inconnue : `{how}`"
+
+[cli.plugins_window.a_route_decision_sets_block_url_path]
+en = "a route decision sets block, url, path or handled = true"
+fr = "Une décision de routage doit définir block, url, path ou handled = true"
+
+[cli.plugins_window.pane_information_is_not_a_table]
+en = "pane information is not a table"
+fr = "Les informations du volet ne sont pas dans une table"
+
+[cli.plugins_window.plugin_failed_to_load]
+en = "Plugin {value_1} failed to load"
+fr = "Impossible de charger l’extension {value_1}"
+
+[cli.plugins_window.bind]
+en = "bind {n}"
+fr = "Raccourci {n}"
+
+[cli.plugins_window.command_block]
+en = "block must name one of this plugin's blocks as \"{plugin}.<block>\", not {value}"
+
+[cli.plugins_window.command]
+en = "command {what}"
+fr = "Commande {what}"
+
+[cli.plugins_window.files_button]
+en = "files button {id}"
+fr = "Bouton de fichiers {id}"
+
+[cli.plugins_window.override]
+en = "override {id}"
+fr = "Redéfinition {id}"
+
+[cli.plugins_window.available]
+en = "available {value_1}"
+fr = "Disponible : {value_1}"
+
+[cli.plugins_window_companion.plugin_export_timed_out]
+en = "plugin export timed out"
+fr = "Délai d’exportation de l’extension dépassé"
+
+[cli.plugins_window_companion.export_value_exceeds_mib]
+en = "export value exceeds 1 MiB"
+fr = "La valeur exportée dépasse 1 Mio"
+
+[cli.plugins_window_companion.bytes_cut]
+en = "\n[… {cut} bytes cut]"
+fr = "\n[… {cut} octets tronqués]"
+
+[cli.plugins_window_companion.aiden_companion_export_sig_and_doc_need]
+en = "aiden.companion.export: sig and doc need 1–1024 bytes"
+fr = "aiden.companion.export : sig et doc doivent chacun faire entre 1 et 1 024 octets"
+
+[cli.plugins_window_companion.aiden_companion_export_at_most_exports_per]
+en = "aiden.companion.export: at most 16 exports per plugin"
+fr = "aiden.companion.export : 16 exports maximum par extension"
+
+[cli.plugins_window_companion.plugin_is_not_loaded]
+en = "plugin `{id}` is not loaded"
+fr = "L’extension `{id}` n’est pas chargée"
+
+[cli.plugins_window_companion.no_export_plugins]
+en = "no export plugins.{id}.{name}"
+fr = "Aucun export plugins.{id}.{name}"
+
+[cli.plugins_window_companion.plugins_too_many_arguments]
+en = "plugins.{id}.{name}: too many arguments"
+fr = "plugins.{id}.{name} : trop d’arguments"
+
+[cli.plugins_window_companion.export]
+en = "export {name}"
+fr = "Export {name}"
+
+[cli.plugins_window_companion.plugin_export_returned_no_answer]
+en = "plugin export returned no answer"
+fr = "L’export de l’extension n’a renvoyé aucune réponse"
+
+[cli.plugins_window_companion.lua_call_cancelled]
+en = "Lua call cancelled"
+fr = "Appel Lua annulé"
+
+[cli.plugins_window_companion.plugin_reloaded_before_answering]
+en = "plugin `{value_1}` reloaded before answering"
+fr = "L’extension `{value_1}` a été rechargée avant de répondre"
+
+[cli.plugins_window_secrets.aiden_secrets_set_the_value_is_bytes]
+en = "aiden.secrets.set: the value is {value_1} bytes, more than {MAX_VALUE}"
+fr = "aiden.secrets.set : la valeur fait {value_1} octets, au-delà de la limite de {MAX_VALUE}"
+
+[cli.profiling_cpuprofile.invalid_cpu_profile]
+en = "Invalid CPU profile: {message}"
+fr = "Profil CPU invalide : {message}"
+
+[cli.profiling_cpuprofile.no_nodes]
+en = "no nodes"
+fr = "Aucun nœud"
+
+[cli.profiling_cpuprofile.duplicate_node_id]
+en = "duplicate node id"
+fr = "Identifiant de nœud en double"
+
+[cli.profiling_cpuprofile.unknown_child_node]
+en = "unknown child node"
+fr = "Nœud enfant inconnu"
+
+[cli.profiling_cpuprofile.node_has_multiple_parents]
+en = "node has multiple parents"
+fr = "Le nœud a plusieurs parents"
+
+[cli.profiling_cpuprofile.no_root_node]
+en = "no root node"
+fr = "Aucun nœud racine"
+
+[cli.profiling_cpuprofile.multiple_root_nodes]
+en = "multiple root nodes"
+fr = "Plusieurs nœuds racines"
+
+[cli.profiling_cpuprofile.tree_too_deep]
+en = "tree too deep"
+fr = "Arbre trop profond"
+
+[cli.profiling_cpuprofile.disconnected_or_cyclic_nodes]
+en = "disconnected or cyclic nodes"
+fr = "Nœuds déconnectés ou cycliques"
+
+[cli.profiling_cpuprofile.sample_and_time_delta_counts_differ]
+en = "sample and time delta counts differ"
+fr = "Le nombre d’échantillons diffère du nombre d’intervalles de temps"
+
+[cli.profiling_cpuprofile.unknown_sampled_node]
+en = "unknown sampled node"
+fr = "Nœud échantillonné inconnu"
+
+[cli.profiling_cpuprofile.sample_weight_overflow]
+en = "sample weight overflow"
+fr = "Dépassement de capacité du poids de l’échantillon"
+
+[cli.profiling_cpuprofile.total_weight_overflow]
+en = "total weight overflow"
+fr = "Dépassement de capacité du poids total"
+
+[cli.profiling_cpuprofile.invalid_recording_times]
+en = "invalid recording times"
+fr = "Horodatages d’enregistrement invalides"
+
+[cli.profiling_cpuprofile.profile_too_large]
+en = "profile too large"
+fr = "Profil trop volumineux"
+
+[cli.profiling_folded.line_is_not_folded_stacks]
+en = "Line {value_1} is not folded stacks: “{line}”"
+fr = "La ligne {value_1} n’est pas au format des piles repliées : « {line} »"
+
+[cli.profiling_linux.perf_record]
+en = "perf record: {err}"
+fr = "perf record : {err}"
+
+[cli.profiling_linux.cannot_read_perf_script]
+en = "Cannot read perf script: {err}"
+fr = "Impossible de lire la sortie de perf script : {err}"
+
+[cli.profiling_linux.perf_script]
+en = "perf script: {err}"
+fr = "perf script : {err}"
+
+[cli.profiling_linux.perf_is_not_allowed_to_watch_this]
+en = "perf is not allowed to watch this process."
+fr = "perf n’est pas autorisé à surveiller ce processus."
+
+[cli.profiling_linux.perf_failed]
+en = "perf failed ({status})."
+fr = "Échec de perf ({status})."
+
+[cli.profiling_linux.cannot_run]
+en = "Cannot run {what}: {err}"
+fr = "Impossible d’exécuter {what} : {err}"
+
+[cli.profiling_linux.cannot_start]
+en = "Cannot start {what}: {err}"
+fr = "Impossible de démarrer {what} : {err}"
+
+[cli.profiling_mac.is_missing_it_comes_with_macos]
+en = "{value_1} is missing; it comes with macOS."
+fr = "{value_1} est introuvable alors qu’il est fourni avec macOS."
+
+[cli.profiling_mac.cannot_start]
+en = "Cannot start {value_1}: {err}"
+fr = "Impossible de démarrer {value_1} : {err}"
+
+[cli.profiling_mac.sample_wrote_no_report]
+en = "sample wrote no report."
+fr = "sample n’a produit aucun rapport."
+
+[cli.profiling_mac.sample_exited_with_status]
+en = "sample exited with status {value_1}."
+fr = "sample s’est terminé avec le code de sortie {value_1}."
+
+[cli.profiling_record.cannot_start_the_recording_thread]
+en = "Cannot start the recording thread: {err}"
+fr = "Impossible de démarrer le thread d’enregistrement : {err}"
+
+[cli.profiling_record.this_system_has_no_process_profiler]
+en = "This system has no process profiler."
+fr = "Ce système ne dispose d’aucun profileur de processus."
+
+[cli.profiling_sample.the_sample_report_has_no_call_graph]
+en = "The sample report has no call graph."
+fr = "Le rapport de sample ne contient aucun graphe d’appels."
+
+[cli.profiling_sample.main_thread]
+en = "Main thread"
+fr = "Thread principal"
+
+[cli.profiling_sample.several_threads]
+en = "Several threads"
+fr = "Plusieurs threads"
+
+[cli.profiling_sample.thread]
+en = "Thread {id}"
+fr = "Thread {id}"
+
+[cli.profiling_win.aiden_can_t_sample_itself_on_windows]
+en = "Aiden can't sample itself on Windows."
+fr = "Aiden ne peut pas s’échantillonner lui-même sous Windows."
+
+[cli.profiling_win.process]
+en = "Process {value_1}"
+fr = "Processus {value_1}"
+
+[cli.profiling_win.it_runs_as_another_user_or_elevated]
+en = "It runs as another user or elevated; run Aiden as administrator to profile it."
+fr = "Ce processus s’exécute sous un autre compte ou avec des privilèges élevés. Lancer Aiden en tant qu’administrateur pour le profiler."
+
+[cli.profiling_win.cannot_open_the_process]
+en = "Cannot open the process: {value_1}"
+fr = "Impossible d’ouvrir le processus : {value_1}"
+
+[cli.profiling_win.it_is_a_bit_process_aiden_can]
+en = "It is a 32-bit process; Aiden can only profile 64-bit processes on Windows."
+fr = "Ce processus est en 32 bits. Sous Windows, Aiden ne peut profiler que les processus 64 bits."
+
+[cli.profiling_win.cannot_load_the_process_s_symbols]
+en = "Cannot load the process's symbols: {value_1}"
+fr = "Impossible de charger les symboles du processus : {value_1}"
+
+[cli.profiling_win.thread]
+en = "Thread {tid}"
+fr = "Thread {tid}"
+
+[cli.pulls.fix_flaky_park_tests]
+en = "Fix flaky park tests"
+fr = "Corriger les tests instables de mise en veille des threads"
+
+[cli.push_gateway.error_gone]
+en = "the push gateway no longer knows this device"
+fr = "La passerelle push ne reconnaît plus cet appareil"
+
+[cli.push_gateway.error_not_url]
+en = "the push gateway `{detail}` is not a URL"
+fr = "La passerelle push `{detail}` n’est pas une URL"
+
+[cli.push_gateway.error_insecure]
+en = "the push gateway must be https:// (http:// only for 127.0.0.1 or localhost)"
+fr = "La passerelle push doit utiliser https:// (http:// uniquement pour 127.0.0.1 ou localhost)"
+
+[cli.push_gateway.error_not_origin]
+en = "the push gateway is an origin, with at most a path"
+fr = "L’URL de la passerelle push doit se limiter à une origine, éventuellement suivie d’un chemin"
+
+[cli.push_gateway.the_push_gateway_answered]
+en = "the push gateway answered {status}{value_2}"
+fr = "La passerelle push a répondu : {status}{value_2}"
+
+[cli.push_gateway.the_push_gateway_s_answer_names_no]
+en = "the push gateway's answer names no {key}"
+fr = "La réponse de la passerelle push ne mentionne pas {key}"
+
+[cli.push_gateway.could_not_reach_the_push_gateway]
+en = "could not reach the push gateway: {e}"
+fr = "Impossible de joindre la passerelle push : {e}"
+
+[cli.push_gateway.could_not_read_the_push_gateway_s]
+en = "could not read the push gateway's answer: {e}"
+fr = "Impossible de lire la réponse de la passerelle push : {e}"
+
+[cli.push_mod.error_not_an_answer]
+en = "`{detail}` does not answer an approval"
+fr = "`{detail}` ne répond à aucune demande d’approbation"
+
+[cli.push_mod.error_unheld]
+en = "this phone holds no such grant"
+fr = "Ce téléphone ne dispose pas de cette autorisation"
+
+[cli.push_mod.error_seal]
+en = "cannot seal the answer: {detail}"
+fr = "Impossible de sceller la réponse : {detail}"
+
+[cli.push_mod.the_push_gateway_forgot_the_device_it]
+en = "the push gateway forgot the device it just registered"
+fr = "La passerelle push a oublié l’appareil qu’elle vient d’enregistrer"
+
+[cli.push_mod.cannot_read_the_push_state]
+en = "cannot read the push state: {e}"
+fr = "Impossible de lire l’état des notifications push : {e}"
+
+[cli.push_mod.cannot_keep_the_push_state]
+en = "cannot keep the push state: {e}"
+fr = "Impossible d’enregistrer l’état des notifications push : {e}"
+
+[cli.push_mod.cannot_make_a_push_key]
+en = "cannot make a push key: {e}"
+fr = "Impossible de créer une clé push : {e}"
+
+[cli.push_mod.did_not_take_its_push_grant]
+en = "{value_1} did not take its push grant: {error}"
+fr = "{value_1} n’a pas accepté son autorisation de push : {error}"
+
+[cli.record.error_recording]
+en = "already recording into {detail}"
+fr = "enregistrement déjà en cours dans {detail}"
+
+[cli.record.error_idle]
+en = "not recording"
+fr = "aucun enregistrement en cours"
+
+[cli.record.error_thread]
+en = "cannot start the recording's writer: {detail}"
+fr = "impossible de démarrer l’écriture de l’enregistrement : {detail}"
+
+[cli.record.a_recording_is_there_already]
+en = "a recording is there already"
+fr = "un enregistrement existe déjà"
+
+[cli.record.a_recording_thread_panicked]
+en = "a recording thread panicked"
+fr = "un thread d’enregistrement a paniqué"
+
+[cli.report.aiden_keeps_no_logs_on_this_machine]
+en = "Aiden keeps no logs on this machine"
+fr = "Aiden ne conserve aucun journal sur cette machine"
+
+[cli.report.the_report_has_no_fields]
+en = "the report has no fields"
+fr = "le rapport ne contient aucun champ"
+
+[cli.report.answered]
+en = "{value_1} answered {status}"
+fr = "{value_1} a répondu {status}"
+
+[cli.reviews.line]
+en = "Line {end}"
+fr = "Ligne {end}"
+
+[cli.reviews.lines]
+en = "Lines {start}–{end}"
+fr = "Lignes {start}–{end}"
+
+[cli.sandbox_helper.aiden_sandbox_helper]
+en = "aiden sandbox --helper: {error}"
+fr = "aiden sandbox --helper : {error}"
+
+[cli.sandbox_helper.aiden_sandbox_helper_can_t_serve_a]
+en = "aiden sandbox --helper: can't serve a governor: {error}"
+fr = "aiden sandbox --helper : impossible de gérer un régulateur de ressources : {error}"
+
+[cli.sandbox_helper.unknown_request]
+en = "unknown request"
+fr = "requête inconnue"
+
+[cli.sandbox_helper.no_such_process]
+en = "no such process"
+fr = "processus introuvable"
+
+[cli.sandbox_helper.not_your_process]
+en = "not your process"
+fr = "ce processus ne vous appartient pas"
+
+[cli.sandbox_helper.a_system_process_or_one_that_changed]
+en = "a system process, or one that changed its credentials"
+fr = "processus système ou processus ayant changé d’identifiants de sécurité"
+
+[cli.sandbox_helper.another_process_has_that_id_now]
+en = "another process has that id now"
+fr = "un autre processus utilise désormais cet identifiant"
+
+[cli.sandbox_linux.error_no_systemd]
+en = "tab limits run the tab in a systemd user scope, and {detail} isn't installed"
+fr = "pour limiter les ressources de l’onglet, il faut l’exécuter dans un scope utilisateur systemd, mais {detail} n’est pas installé"
+
+[cli.sandbox_linux.error_no_manager]
+en = "tab limits need your systemd user manager, which isn't reachable: {detail}"
+fr = "les limites de l’onglet nécessitent le gestionnaire systemd de votre session, qui est inaccessible : {detail}"
+
+[cli.sandbox_linux.error_no_cache]
+en = "no cache directory for the sandbox's lock"
+fr = "aucun répertoire de cache pour le verrou du bac à sable"
+
+[cli.sandbox_linux.error_not_in_scope]
+en = "this pane isn't in the sandbox's scope (its cgroup is {detail})"
+fr = "ce volet ne fait pas partie du scope du bac à sable (son cgroup est {detail})"
+
+[cli.sandbox_linux.aiden_sandbox_this_system_doesn_t_let]
+en = "aiden sandbox: this system doesn't let your user cap CPU (systemd doesn't delegate the cpu controller); the tab's {cpus} vCPU limit isn't enforced"
+fr = "aiden sandbox: votre compte ne peut pas limiter l’utilisation du processeur sur ce système (systemd ne délègue pas le contrôleur cpu) ; la limite de {cpus} vCPU de l’onglet n’est pas appliquée"
+
+[cli.sandbox_linux.aiden_sandbox_this_system_doesn_t_let_2]
+en = "aiden sandbox: this system doesn't let your user cap memory (systemd doesn't delegate the memory controller); the tab's {memory} MiB limit isn't enforced"
+fr = "aiden sandbox: votre compte ne peut pas limiter l’utilisation de la mémoire sur ce système (systemd ne délègue pas le contrôleur memory) ; la limite de {memory} Mio de l’onglet n’est pas appliquée"
+
+[cli.sandbox_macos.error_no_cache]
+en = "no cache directory for the sandbox's state"
+fr = "aucun répertoire de cache pour l’état du bac à sable"
+
+[cli.sandbox_macos.error_governor]
+en = "the sandbox's governor didn't start: {detail}"
+fr = "le régulateur de ressources du bac à sable n’a pas démarré : {detail}"
+
+[cli.sandbox_macos.error_program]
+en = "the program didn't start: {program}: {source}"
+fr = "le programme n’a pas démarré : {program} : {source}"
+
+[cli.sandbox_macos.it_exited_at_once]
+en = "it exited at once"
+fr = "il s’est arrêté immédiatement"
+
+[cli.sandbox_mod.error_unknown]
+en = "unknown option {detail}"
+fr = "option inconnue : {detail}"
+
+[cli.sandbox_mod.error_no_value]
+en = "{detail} needs a value"
+fr = "{detail} nécessite une valeur"
+
+[cli.sandbox_mod.error_twice]
+en = "{detail} is given twice"
+fr = "{detail} est indiqué deux fois"
+
+[cli.sandbox_mod.error_number]
+en = "{flag} wants a whole number from 1, not {value}"
+fr = "{flag} attend un entier supérieur ou égal à 1, pas {value}"
+
+[cli.sandbox_mod.error_name]
+en = "--name wants letters, digits and -, not {detail}"
+fr = "--name n’accepte que des lettres, des chiffres et le caractère -, pas {detail}"
+
+[cli.sandbox_mod.error_no_name]
+en = "--name is missing"
+fr = "--name est manquant"
+
+[cli.sandbox_mod.error_no_program]
+en = "-- and the program to run are missing"
+fr = "-- et le programme à exécuter sont manquants"
+
+[cli.sandbox_mod.usage]
+en = "usage: aiden sandbox --name NAME [--cpus N] [--memory MIB] -- PROGRAM [ARG…]"
+fr = "utilisation : aiden sandbox --name NAME [--cpus N] [--memory MIB] -- PROGRAM [ARG…]"
+
+[cli.sandbox_mod.unsupported]
+en = "aiden sandbox: tab limits aren't supported on this system"
+fr = "aiden sandbox: les limites de ressources par onglet ne sont pas prises en charge sur ce système"
+
+[cli.sandbox_mod.aiden_sandbox]
+en = "aiden sandbox: {usage}\n{USAGE}"
+fr = "aiden sandbox: {usage}\n{USAGE}"
+
+[cli.sandbox_mod.aiden_sandbox_2]
+en = "aiden sandbox: {error}"
+fr = "aiden sandbox: {error}"
+
+[cli.session.command]
+en = "Command"
+fr = "Commande"
+
+[cli.session.not_connected_to]
+en = "Not connected to {name}"
+fr = "Pas de connexion à {name}"
+
+[cli.session.this_tab_s_resource_limits_need_a]
+en = "This tab's resource limits need a newer session daemon: run Restart session daemon"
+fr = "Les limites de ressources de cet onglet nécessitent un démon de session plus récent : lancer « Redémarrer le démon de session »"
+
+[cli.session.could_not_start_the_shell]
+en = "Could not start the shell"
+fr = "Impossible de démarrer le shell"
+
+[cli.session.runs_no_programs]
+en = "{name} runs no programs"
+fr = "{name} n’exécute aucun programme"
+
+[cli.session.needs_a_newer_session_daemon_run_restart]
+en = "Needs a newer session daemon: run Restart session daemon"
+fr = "Un démon de session plus récent est nécessaire : lancer « Redémarrer le démon de session »"
+
+[cli.session.aiden_runs_no_programs_here]
+en = "Aiden runs no programs here"
+fr = "Aiden n’exécute aucun programme ici"
+
+[cli.session.panes_can_t_move_to_another_host]
+en = "Panes can't move to another host"
+fr = "Impossible de déplacer des volets vers un autre hôte"
+
+[cli.session.ignoring_notification_filter]
+en = "Ignoring notification filter {rule_formatted}"
+fr = "Filtre de notifications ignoré : {rule_formatted}"
+
+[cli.session.could_not_save_settings]
+en = "Could not save settings"
+fr = "Impossible d’enregistrer les paramètres"
+
+[cli.session.exit]
+en = "exit {status} · {value_2}"
+fr = "code de sortie {status} · {value_2}"
+
+[cli.session_arrangement.unknown_tab_in_session]
+en = "unknown tab {spec} in session {space}"
+fr = "onglet {spec} inconnu dans la session {space}"
+
+[cli.session_arrangement.is_a_block_in_tab]
+en = "{why}: {spec} is a block, in tab {value_3}"
+fr = "{why} : {spec} est un bloc dans l’onglet {value_3}"
+
+[cli.session_arrangement.it_is_a_tab_of_session]
+en = "{why}: it is a tab of session {value_2}"
+fr = "{why} : il s’agit d’un onglet de la session {value_2}"
+
+[cli.session_arrangement.its_tabs]
+en = "{why}; its tabs: {value_2}"
+fr = "{why} ; ses onglets : {value_2}"
+
+[cli.session_arrangement.unknown_block]
+en = "unknown block {spec}"
+fr = "bloc {spec} inconnu"
+
+[cli.session_arrangement.is_a_tab_holding_blocks]
+en = "{why}: {spec} is a tab, holding blocks {value_3}"
+fr = "{why} : {spec} est un onglet qui contient les blocs {value_3}"
+
+[cli.session_arrangement.unknown_session]
+en = "unknown session"
+fr = "session inconnue"
+
+[cli.session_arrangement.unknown_session_2]
+en = "unknown session {space}"
+fr = "session {space} inconnue"
+
+[cli.session_arrangement.tab_occurs_in_two_groups]
+en = "tab {id} occurs in two groups"
+fr = "l’onglet {id} figure dans deux groupes"
+
+[cli.session_arrangement.block_occurs_in_two_groups]
+en = "block {id} occurs in two groups"
+fr = "le bloc {id} figure dans deux groupes"
+
+[cli.session_arrangement.block_is_on_another_host]
+en = "block {id} is on another host"
+fr = "le bloc {id} se trouve sur un autre hôte"
+
+[cli.session_arrangement.block_has_its_tab_to_itself]
+en = "block {id} has its tab to itself"
+fr = "le bloc {id} occupe seul son onglet"
+
+[cli.session_arrangement.an_empty_group_needs_an_existing_tab]
+en = "an empty group needs an existing tab"
+fr = "un groupe vide nécessite un onglet existant"
+
+[cli.session_arrangement.block]
+en = "block `{value_1}`"
+fr = "bloc `{value_1}`"
+
+[cli.session_attach.restore_skipped]
+en = "{count, plural, one {Couldn't restore a block} other {Couldn't restore {count} blocks}}"
+fr = "{count, plural, one {Impossible de restaurer un bloc} other {Impossible de restaurer {count} blocs}}"
+
+[cli.session_attach.ephemeral]
+en = "Ephemeral:"
+fr = "Éphémère :"
+
+[cli.session_attach.reconnected]
+en = "Reconnected"
+fr = "Connexion rétablie"
+
+[cli.session_attach.waiting_for_the_session_daemon]
+en = "Waiting for the session daemon"
+fr = "En attente du démon de session"
+
+[cli.session_attach.it_is_busy_this_window_s_sessions]
+en = "It is busy · this window's sessions open once it answers"
+fr = "Le démon de session est occupé · les sessions de cette fenêtre s’ouvriront dès qu’il répondra"
+
+[cli.session_attach.restarted_the_session_daemon]
+en = "Restarted the session daemon"
+fr = "Démon de session redémarré"
+
+[cli.session_attach.the_session_daemon_couldn_t_switch_to]
+en = "The session daemon couldn't switch to this build"
+fr = "Le démon de session n’a pas pu basculer vers cette version"
+
+[cli.session_attach.every_program_kept_running]
+en = "{why} · every program kept running"
+fr = "{why} · tous les programmes ont continué à tourner"
+
+[cli.session_attach.couldn_t_restart_the_session_daemon]
+en = "Couldn't restart the session daemon"
+fr = "Impossible de redémarrer le démon de session"
+
+[cli.session_attach.only_one_saved_window_was_opened]
+en = "Only one saved window was opened"
+fr = "Une seule fenêtre enregistrée a été rouverte"
+
+[cli.session_attach.your_other_sessions_are_kept_use_aiden]
+en = "Your other sessions are kept. Use `aiden reopen KEY` to open one."
+fr = "Vos autres sessions sont conservées. Utilisez `aiden reopen KEY` pour en ouvrir une."
+
+[cli.session_attach.could_not_start_the]
+en = "Could not start the {what}"
+fr = "Impossible de démarrer : {what}"
+
+[cli.session_attach.couldn_t_restart_aiden]
+en = "Couldn't restart Aiden"
+fr = "Impossible de redémarrer Aiden"
+
+[cli.session_attach.the_session_daemon_stopped]
+en = "The session daemon stopped"
+fr = "Le démon de session s’est arrêté"
+
+[cli.session_attach.lost_the_connection_to]
+en = "Lost the connection to {name}"
+fr = "Connexion à {name} perdue"
+
+[cli.session_attach.lost_the_session_daemon]
+en = "Lost the session daemon"
+fr = "Connexion au démon de session perdue"
+
+[cli.session_attach.lost]
+en = "Lost {name}"
+fr = "Connexion à {name} perdue"
+
+[cli.session_attach.its_programs_keep_running_there_retry_from]
+en = "Its programs keep running there · retry from the host's menu"
+fr = "Les programmes continuent de tourner sur l’hôte · réessayez depuis le menu de l’hôte"
+
+[cli.session_attach.the_session_daemon_is_back]
+en = "The session daemon is back"
+fr = "Le démon de session est de nouveau disponible"
+
+[cli.session_attach.the_session_daemon_answered]
+en = "The session daemon answered"
+fr = "Le démon de session a répondu"
+
+[cli.session_attach.this_window_s_sessions_are_open]
+en = "This window's sessions are open"
+fr = "Les sessions de cette fenêtre sont ouvertes"
+
+[cli.session_attach.the_session_daemon_did_not_answer_within]
+en = "the session daemon did not answer within {value_1} s"
+fr = "le démon de session n’a pas répondu dans un délai de {value_1} s"
+
+[cli.session_attach.browser_block]
+en = "Browser block {url}"
+fr = "Bloc web {url}"
+
+[cli.session_attach.file_block]
+en = "File block {value_1}"
+fr = "Bloc de fichier {value_1}"
+
+[cli.session_attach.git_block]
+en = "Git block {value_1}"
+fr = "Bloc Git {value_1}"
+
+[cli.session_attach.in]
+en = "{kind} in {value_2}"
+fr = "{kind} dans {value_2}"
+
+[cli.session_control.the_window_could_not_take_the_command]
+en = "the window could not take the command: {error}"
+fr = "la fenêtre n’a pas pu accepter la commande : {error}"
+
+[cli.session_file.not_a_request]
+en = "not a request: {error}"
+fr = "ceci n’est pas une requête : {error}"
+
+[cli.session_host_prefs.no_remote_host]
+en = "No such remote host; inspect object=hosts lists them."
+fr = "Hôte distant introuvable ; inspect object=hosts affiche la liste des hôtes."
+
+[cli.session_host_prefs.is_not_connected]
+en = "{value_1} is not connected."
+fr = "{value_1} n’est pas connecté."
+
+[cli.session_host_prefs.runs_a_aiden_too_old_to_share]
+en = "{value_1} runs a Aiden too old to share its settings."
+fr = "{value_1} utilise une version de Aiden trop ancienne pour partager ses paramètres."
+
+[cli.session_host_prefs.its_settings_did_not_decode]
+en = "Its settings did not decode: {error}"
+fr = "Impossible de décoder ses paramètres : {error}"
+
+[cli.session_hosts.connected]
+en = "Connected"
+fr = "Connecté"
+
+[cli.session_hosts.connecting]
+en = "Connecting…"
+fr = "Connexion en cours…"
+
+[cli.session_hosts.resuming]
+en = "Resuming…"
+fr = "Reprise en cours…"
+
+[cli.session_hosts.disconnected]
+en = "Disconnected: {error}"
+fr = "Déconnecté : {error}"
+
+[cli.session_hosts.waiting_for_you_to_verify_its_key]
+en = "Waiting for you to verify its key"
+fr = "En attente de la vérification de la clé de l’hôte"
+
+[cli.session_hosts.no_answer_for_a_few_seconds_typing]
+en = "No answer for a few seconds; typing is kept"
+fr = "Pas de réponse depuis quelques secondes ; votre saisie est conservée"
+
+[cli.session_hosts.reconnecting_attempt]
+en = "Reconnecting (attempt {attempt})…"
+fr = "Reconnexion (tentative {attempt})…"
+
+[cli.session_hosts.the_connection_closed]
+en = "the connection closed"
+fr = "la connexion a été fermée"
+
+[cli.session_hosts.the_host_is_not_connected]
+en = "the host is not connected"
+fr = "l’hôte n’est pas connecté"
+
+[cli.session_hosts.is_not_connected]
+en = "{name} is not connected"
+fr = "{name} n’est pas connecté"
+
+[cli.session_hosts.paired_with]
+en = "Paired with {name}"
+fr = "Associé à {name}"
+
+[cli.session_hosts.could_not_save_the_host_s_name]
+en = "Could not save the host's name"
+fr = "Impossible d’enregistrer le nom de l’hôte"
+
+[cli.session_hosts.too_many_hosts]
+en = "too many hosts"
+fr = "trop d’hôtes"
+
+[cli.session_hosts.not_a_saved_host]
+en = "{address} isn't a saved host: add it with Add remote host… or aiden remote setup first"
+fr = "{address} n’est pas un hôte enregistré : ajoutez-le d’abord avec Ajouter un hôte distant… ou aiden remote setup"
+
+[cli.session_hosts.permission_denied]
+en = "permission denied"
+fr = "autorisation refusée"
+
+[cli.session_hosts.could_not_pin_its_key]
+en = "could not pin its key: {error}"
+fr = "impossible d’épingler sa clé : {error}"
+
+[cli.session_hosts.could_not_trust]
+en = "Could not trust {name}"
+fr = "Impossible de marquer {name} comme hôte de confiance"
+
+[cli.session_hosts.could_not_trust_s_new_key]
+en = "Could not trust {name}'s new key"
+fr = "Impossible de marquer la nouvelle clé de {name} comme fiable"
+
+[cli.session_hosts.could_not_remember_the_host]
+en = "Could not remember the host"
+fr = "Impossible de mémoriser l’hôte"
+
+[cli.session_hosts.is_gone_its_cloud_machine_was_discarded]
+en = "{name} is gone; its cloud machine was discarded"
+fr = "{name} n’est plus disponible ; sa machine dans le cloud a été supprimée"
+
+[cli.session_hosts.could_not_forget]
+en = "Could not forget {value_1}"
+fr = "Impossible d’oublier {value_1}"
+
+[cli.session_hosts.could_not_move]
+en = "Could not move {value_1}"
+fr = "Impossible de déplacer {value_1}"
+
+[cli.session_hosts.the_computer_refused_the_pairing_code]
+en = "the computer refused the pairing code"
+fr = "l’ordinateur a refusé le code d’association"
+
+[cli.session_hosts.your_computer_refused_this_code]
+en = "Your computer refused this code"
+fr = "Votre ordinateur a refusé ce code"
+
+[cli.session_hosts.codes_work_once_for_minutes_if_a]
+en = "Codes work once, for 10 minutes. If a new one is refused too, update Aiden on your computer and show a new code."
+fr = "Les codes sont valables 10 minutes et ne servent qu’une fois. Si un nouveau code est également refusé, mettez Aiden à jour sur votre ordinateur et affichez un autre code."
+
+[cli.session_hosts.this_machine_s_cloud_provider_no_longer]
+en = "This machine's cloud provider no longer matches your settings"
+fr = "Le fournisseur cloud de cette machine ne correspond plus à vos paramètres"
+
+[cli.session_hosts.could_not_connect_to]
+en = "Could not connect to {name}"
+fr = "Impossible de se connecter à {name}"
+
+[cli.session_pip.they_collapse_into_decks]
+en = "They collapse into decks"
+fr = "Les incrustations se regroupent en piles"
+
+[cli.session_pip.they_collapse_into_decks_hides_them_all]
+en = "They collapse into decks; {keys} hides them all"
+fr = "Les incrustations se regroupent en piles ; {keys} les masque toutes"
+
+[cli.session_pip.pictures_in_picture_over]
+en = "{n} pictures in picture over {name}"
+fr = "{n} incrustations par-dessus {name}"
+
+[cli.session_pip.kept_as_a_block]
+en = "Kept {name} as a block"
+fr = "{name} a été conservé sous forme de bloc"
+
+[cli.session_pip.kept_a_block_as_a_picture_in]
+en = "Kept a block as a picture in picture"
+fr = "Un bloc a été conservé sous forme d’incrustation"
+
+[cli.session_pip.kept_blocks_as_pictures_in_picture]
+en = "Kept {n} blocks as pictures in picture"
+fr = "{n} blocs ont été conservés sous forme d’incrustations"
+
+[cli.session_pip.another_window_left_them_in_no_tab]
+en = "Another window left them in no tab"
+fr = "Une autre fenêtre les a laissés sans onglet"
+
+[cli.session_plugin.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[cli.session_plugin.catalog_problems]
+en = "{count, plural, one {{count} plugin has problems} other {{count} plugins have problems}}"
+fr = "{count, plural, one {Une extension présente des problèmes} other {{count} extensions présentent des problèmes}}"
+
+[cli.session_plugin.no_plugin_on_defines_block_type]
+en = "No plugin on {name} defines block type {kind}"
+fr = "Aucune extension sur {name} ne définit le type de bloc {kind}"
+
+[cli.session_plugin.could_not_open_the_block]
+en = "Could not open the block"
+fr = "Impossible d’ouvrir le bloc"
+
+[cli.session_plugin.no_block_type_on_this_host]
+en = "no block type {value_1} on this host"
+fr = "Aucun type de bloc {value_1} sur cet hôte"
+
+[cli.session_plugin.could_not_start_the_block]
+en = "Could not start the block"
+fr = "Impossible de démarrer le bloc"
+
+[cli.session_poll.exited_with]
+en = "{what} exited with {status}"
+fr = "{what} s’est arrêté avec le statut {status}"
+
+[cli.snippet.the_directory_doesn_t_exist]
+en = "the directory {value_1} doesn't exist"
+fr = "Le dossier {value_1} n’existe pas"
+
+[cli.snippet.couldn_t_start]
+en = "couldn't start {program}: {e}"
+fr = "Impossible de démarrer {program} : {e}"
+
+[cli.snippet.lost_the_program]
+en = "lost the program: {error}"
+fr = "Communication perdue avec le programme : {error}"
+
+[cli.update_tree.the_update_s_patch]
+en = "The update's patch: {e}"
+fr = "Correctif de mise à jour : {e}"
+
+[cli.update_tree.it_doesn_t_match_its_checksum]
+en = "it doesn't match its checksum"
+fr = "La somme de contrôle ne correspond pas"
+
+[cli.update_tree.it_doesn_t_make_the_package_aiden_signed]
+en = "it doesn't make the package Aiden signed"
+fr = "Cela ne produit pas le paquet Aiden signé"
+
+[cli.update_tree.couldn_t_make_from_the_patch]
+en = "Couldn't make {path} from the patch: {e}"
+fr = "Impossible de créer {path} à partir du correctif : {e}"
+
+[cli.update_tree.too_short]
+en = "too short"
+fr = "Trop court"
+
+[cli.update_tree.not_a_tree_patch]
+en = "not a tree patch"
+fr = "Ce n’est pas un correctif d’arborescence"
+
+[cli.update_tree.its_manifest_overruns_it]
+en = "its manifest overruns it"
+fr = "Le manifeste dépasse la taille du correctif"
+
+[cli.update_tree.its_manifest_is_invalid]
+en = "its manifest is invalid: {e}"
+fr = "Le manifeste est invalide : {e}"
+
+[cli.update_tree.it_names_a_path_aiden_won_t]
+en = "it names a path Aiden won't write: {path_formatted}"
+fr = "Le correctif indique un chemin où Aiden refuse d’écrire : {path_formatted}"
+
+[cli.update_tree.comes_before_its_folder]
+en = "{path} comes before its folder"
+fr = "{path} apparaît avant son dossier parent"
+
+[cli.update_tree.it_lists_twice]
+en = "it lists {path} twice"
+fr = "Le correctif liste {path} deux fois"
+
+[cli.update_tree.links_to_nothing]
+en = "{path} links to nothing"
+fr = "{path} ne pointe vers rien"
+
+[cli.update_tree.has_no_sha]
+en = "{path} has no SHA-256"
+fr = "{path} n’a pas d’empreinte SHA-256"
+
+[cli.update_tree.starts_from_a_path_aiden_won_t]
+en = "{path} starts from a path Aiden won't read: {value_2_formatted}"
+fr = "{path} utilise comme source un chemin que Aiden refuse de lire : {value_2_formatted}"
+
+[cli.update_tree.s_blob_overruns_the_patch]
+en = "{path}'s blob overruns the patch"
+fr = "Les données de {path} dépassent les limites du correctif"
+
+[cli.update_tree.has_no_contents]
+en = "{path} has no contents"
+fr = "{path} est vide"
+
+[cli.update_tree.isn_t_installed_here]
+en = "{value_1} isn't installed here"
+fr = "{value_1} n’est pas installé ici"
+
+[cli.update_tree.isn_t_the_file_the_patch_starts]
+en = "{value_1} isn't the file the patch starts from"
+fr = "{value_1} n’est pas le fichier source du correctif"
+
+[cli.update_tree.it_has_no_contents]
+en = "it has no contents"
+fr = "Aucun contenu"
+
+[cli.update_tree.seek_before_the_start]
+en = "seek before the start"
+fr = "Position de lecture avant le début"
+
+[cli.usage.error_json]
+en = "not JSON: {detail}"
+fr = "Format JSON invalide : {detail}"
+
+[cli.usage.error_not_object]
+en = "not a usage report: not a JSON object"
+fr = "Rapport d’utilisation invalide : ce n’est pas un objet JSON"
+
+[cli.usage.omp_disabled_its_credentials]
+en = "omp disabled its credentials"
+fr = "omp a désactivé ses identifiants"
+
+[cli.usage.can_t_run_omp]
+en = "can't run omp"
+fr = "Impossible d’exécuter omp"
+
+[cli.usage.omp_usage_stopped]
+en = "omp usage stopped"
+fr = "Le suivi de l’utilisation par omp s’est arrêté"
+
+[cli.usage.omp_s_usage_report_didn_t_read]
+en = "omp's usage report didn't read"
+fr = "Impossible de lire le rapport d’utilisation d’omp"
+
+[cli.usage.can_t_run_omp_2]
+en = "can't run omp: {error}"
+fr = "Impossible d’exécuter omp : {error}"
+
+[cli.usage.omp_didn_t_answer]
+en = "omp didn't answer"
+fr = "omp n’a pas répondu"
+
+[cli.usage.omp_failed]
+en = "omp failed ({status})"
+fr = "Échec d’omp ({status})"
+
+[cli.web_fonts.no_window]
+en = "no window"
+fr = "Aucune fenêtre"
+
+[cli.web_fonts.status]
+en = "status {value_1}"
+fr = "Statut {value_1}"
+
+[cli.session_pane.untitled_note]
+en = "Untitled note"
+fr = "Note sans titre"
+
+[cli.session_pane.processes]
+en = "Processes"
+fr = "Processus"
+
+[cli.session_pane.canvas]
+en = "Canvas"
+fr = "Canevas"
+
+[cli.session_pane.screen]
+en = "Screen"
+fr = "Écran"
+
+[cli.session_pane.companion]
+en = "Companion"
+fr = "Companion"
+
+[cli.session_pane.workplane]
+en = "Workplane"
+fr = "Workplane"
+
+[cli.session_pane.new_block]
+en = "New block"
+fr = "Nouveau bloc"
+
+[cli.sealed.error_random]
+en = "no random nonce"
+fr = "Aucun nonce aléatoire"
+
+[cli.sealed.error_too_long]
+en = "the text is too long to seal"
+fr = "Le texte est trop long pour être scellé"
+
+[cli.themes_css.error_import]
+en = "@import must name a theme as a string: @import \"dark-nord\";"
+fr = "@import doit indiquer le nom d’un thème sous forme de chaîne : @import \"dark-nord\";"
+
+[cli.themes_import.usage]
+en = "usage: aiden themes import SOURCE [--name NAME]"
+fr = "utilisation : aiden themes import SOURCE [--name NOM]"
+
+[cli.themes_import.help]
+en = "Imports a terminal color scheme as a Aiden theme. SOURCE is a artifactory.rbc.com/artifactory/aiden-themes theme page (https://artifactory.rbc.com/artifactory/aiden-themes/themes/tomorrow/night-eighties/), the URL of a Ghostty or Alacritty color scheme, or such a file. The theme is saved in Aiden's theme folder, named after its source unless --name says; importing again replaces it. Choose it in Settings › Appearance or with Change theme….\n\n{usage}"
+fr = "Importe un jeu de couleurs de terminal comme thème Aiden. SOURCE est une page de thème artifactory.rbc.com/artifactory/aiden-themes (https://artifactory.rbc.com/artifactory/aiden-themes/themes/tomorrow/night-eighties/), l’URL d’un jeu de couleurs Ghostty ou Alacritty, ou un tel fichier. Le thème est enregistré dans le dossier des thèmes de Aiden, nommé d’après sa source sauf indication contraire de --name ; un nouvel import le remplace. Choisissez-le dans Réglages › Apparence ou avec Changer de thème….\n\n{usage}"
+
+[cli.themes_import.usage_error]
+en = "aiden themes import: {why}\n{usage}"
+fr = "aiden themes import : {why}\n{usage}"
+
+[cli.themes_import.name_needs_a_value]
+en = "--name needs a value"
+fr = "--name nécessite une valeur"
+
+[cli.themes_import.unknown_flag]
+en = "unknown flag {flag}"
+fr = "option inconnue {flag}"
+
+[cli.themes_import.one_source]
+en = "one source at a time: {arg}"
+fr = "une seule source à la fois : {arg}"
+
+[cli.themes_import.needs_a_source]
+en = "name a artifactory.rbc.com/artifactory/aiden-themes page, a URL or a file"
+fr = "indiquez une page artifactory.rbc.com/artifactory/aiden-themes, une URL ou un fichier"
+
+[cli.themes_import.imported]
+en = "Imported {name} into {path}"
+fr = "{name} importé dans {path}"
+
+[cli.themes_import.failed]
+en = "aiden themes import: {error}"
+fr = "aiden themes import : {error}"
+
+[cli.themes_import.fetch]
+en = "cannot fetch {url}: {why}"
+fr = "impossible de récupérer {url} : {why}"
+
+[cli.themes_import.no_download]
+en = "{url} offers no Ghostty download"
+fr = "{url} ne propose aucun téléchargement Ghostty"
+
+[cli.themes_import.read]
+en = "cannot read {path}: {why}"
+fr = "impossible de lire {path} : {why}"
+
+[cli.themes_import.format]
+en = "not a Ghostty or Alacritty color scheme"
+fr = "pas un jeu de couleurs Ghostty ou Alacritty"
+
+[cli.themes_import.missing]
+en = "the color scheme leaves out {colors}"
+fr = "le jeu de couleurs omet {colors}"
+
+[cli.themes_import.name]
+en = "a theme name needs a letter or digit"
+fr = "un nom de thème doit contenir une lettre ou un chiffre"
+
+[cli.themes_import.taken]
+en = "{name} is a built-in theme: choose another name"
+fr = "{name} est un thème intégré : choisissez un autre nom"
+
+[cli.themes_import.no_folder]
+en = "Aiden has no theme folder here"
+fr = "Aiden n’a pas de dossier de thèmes ici"
+
+[cli.themes_import.write]
+en = "cannot write {path}: {why}"
+fr = "impossible d’écrire {path} : {why}"
+
+[cli.session_webdata.shared]
+en = "Shared"
+fr = "Partagé"
+
+[cli.session_webdata.agents]
+en = "Agents"
+fr = "Agents"
+
+[cli.session_webdata.private]
+en = "Private"
+fr = "Privé"
+
+[cli.session_webdata.session]
+en = "Session"
+fr = "Session"
+
+[cli.plugins_ops_procs.the_host_s_latest_sample_doesn_t_show_process]
+en = "The host's latest sample doesn't show process {pid}, so which process it is can't be confirmed"
+fr = "Le dernier échantillon de l’hôte n’indique pas le processus {pid} ; impossible de confirmer de quel processus il s’agit"
+
+[cli.webext.no_config_dir]
+en = "There is no config folder to keep browser extensions in"
+fr = "Aucun dossier de configuration où conserver les extensions du navigateur"
+
+[cli.webext.bad_manifest]
+en = "The extension's manifest.json doesn't parse: {why}"
+fr = "Le fichier manifest.json de l’extension est illisible : {why}"
+
+[cli.webext.no_manifest]
+en = "{path} holds no manifest.json: give an unpacked extension's folder, or a .zip of one"
+fr = "{path} ne contient aucun manifest.json : indiquez le dossier d’une extension non empaquetée, ou un .zip de ce dossier"
+
+[cli.webext.no_such_extension]
+en = "No browser extension {id} (`aiden browser extension list` names them)"
+fr = "Aucune extension de navigateur {id} (`aiden browser extension list` les liste)"
+
+[cli.webext.copy_failed]
+en = "Couldn't copy {path}: {why}"
+fr = "Impossible de copier {path} : {why}"
+
+[cli.perf.usage]
+en = "usage: aiden perf [DAYS]"
+fr = "usage : aiden perf [JOURS]"
+
+[cli.perf.help]
+en = "Where Aiden's time went, from background profiling (Settings › Advanced › Background profiling): a Markdown report of the last DAYS days (1 to 30, 7 unless given) — frames, threads, main-thread spans and functions, hot paths.\n\n{usage}"
+fr = "Où est passé le temps de Aiden, d’après le profilage en arrière-plan (Réglages › Avancé › Profilage en arrière-plan) : un rapport Markdown des JOURS derniers jours (1 à 30, 7 par défaut) — images, threads, spans et fonctions du thread principal, chemins critiques.\n\n{usage}"
+
+[cli.perf.usage_error]
+en = "aiden perf: {why}\n{usage}"
+fr = "aiden perf : {why}\n{usage}"
+
+[cli.perf.unknown_flag]
+en = "unknown flag {flag}"
+fr = "option inconnue {flag}"
+
+[cli.perf.extra_word]
+en = "unexpected {word}"
+fr = "{word} inattendu"
+
+[cli.perf.not_days]
+en = "{value} is not a number of days from 1 to 30"
+fr = "{value} n’est pas un nombre de jours de 1 à 30"
+
+[cli.perf.cannot_read]
+en = "aiden perf: cannot read the profile store: {error}"
+fr = "aiden perf : impossible de lire le magasin de profils : {error}"
+
+[cli.perf.off]
+en = "Background profiling is off, so there is nothing to report. Turn it on in Settings › Advanced › Background profiling (or set {env}=1), use Aiden for a while, then run `aiden perf` again."
+fr = "Le profilage en arrière-plan est désactivé, il n’y a donc rien à signaler. Activez-le dans Réglages › Avancé › Profilage en arrière-plan (ou définissez {env}=1), utilisez Aiden un moment, puis relancez `aiden perf`."
+
+[cli.perf.no_windows_yet]
+en = "Background profiling is on but has recorded nothing in these days yet. Use Aiden for a while, then run `aiden perf` again."
+fr = "Le profilage en arrière-plan est activé, mais rien n’a encore été enregistré sur ces jours. Utilisez Aiden un moment, puis relancez `aiden perf`."
+
+[cli.perf.title]
+en = "Aiden performance, last {days} days"
+fr = "Performances de Aiden, {days} derniers jours"
+
+[cli.perf.summary]
+en = "{windows} windows, {seconds} s sampled, {from} to {to}; builds: {builds}."
+fr = "{windows} fenêtres, {seconds} s échantillonnées, du {from} au {to} ; versions : {builds}."
+
+[cli.perf.frames]
+en = "Frames"
+fr = "Images"
+
+[cli.perf.no_frames]
+en = "No frames drawn while profiling."
+fr = "Aucune image dessinée pendant le profilage."
+
+[cli.perf.threads]
+en = "Threads"
+fr = "Threads"
+
+[cli.perf.main_spans]
+en = "Main-thread spans by self time"
+fr = "Spans du thread principal par temps propre"
+
+[cli.perf.main_functions]
+en = "Main-thread functions by self time"
+fr = "Fonctions du thread principal par temps propre"
+
+[cli.perf.attributed]
+en = "Main-thread functions by attributed self time"
+fr = "Fonctions du thread principal par temps propre attribué"
+
+[cli.perf.hot_paths]
+en = "Hot paths"
+fr = "Chemins critiques"
+
+[cli.perf.other_spans]
+en = "Other threads' spans by self time"
+fr = "Spans des autres threads par temps propre"

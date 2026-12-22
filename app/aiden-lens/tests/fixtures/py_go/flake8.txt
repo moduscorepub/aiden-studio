@@ -1,0 +1,6 @@
+app.py:1:1: F401 'os' imported but unused
+app.py:1:1: F401 'sys' imported but unused
+app.py:1:10: E401 multiple imports on one line
+app.py:2:1: E302 expected 2 blank lines, found 0
+app.py:4:1: E741 ambiguous variable name 'l'
+app.py:4:1: E305 expected 2 blank lines after class or function definition, found 0

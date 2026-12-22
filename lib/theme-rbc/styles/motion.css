@@ -1,0 +1,62 @@
+/* glass materializes rather than fading the card: the card stays at opacity 1 while its glass forms
+   (from `none`, `glass()` ramps from 0% formed) and its shadow builds from nothing, and its content
+   fades in over the first part of that (faceIn, on the card's children). Surfaces pair it with
+   their own travel (cmdkMove, toastMove, mdlMove, popMove) */
+@keyframes glassIn {
+	from {
+		background-color: transparent;
+		backdrop-filter: none;
+		box-shadow: none;
+	}
+}
+@keyframes faceIn {
+	from {
+		opacity: 0.4;
+	}
+}
+/* the content of every card arriving on glassIn: in by 40% of the material's ramp, from a first
+   frame that already shows it (a card never shows empty). A context menu, a submenu and the
+   palette (a key's answer, there on the frame the key lands) take no fade at all */
+:root :is(.pop:not(.ctx, .mi-subpop), .toast, .tooltip:not(.warm), .mdl):not(.closing) > * {
+	animation: faceIn 0.1s var(--out) backwards;
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+/* every transient's exit (kit::motion::leave marks it `.closing` for its `--leave`): a plain fade
+   with a slight defocus while the glass dematerializes. `:root` outranks a surface's own arrival */
+:root .closing {
+	animation: leaveOut var(--leave, var(--leave-pop)) var(--ease) both;
+}
+@keyframes leaveOut {
+	to {
+		opacity: 0;
+		filter: blur(2px);
+		backdrop-filter: none;
+	}
+}
+@media (prefers-contrast: more) {
+	:root {
+		--t1: light-dark(#000, #fff) !important;
+		--t2: light-dark(#303030, #ddd) !important;
+		--t3: light-dark(#505050, #bbb) !important;
+		--t4: light-dark(#606060, #aaa) !important;
+		--l1: light-dark(rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.3)) !important;
+		--l2: light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.4)) !important;
+		--l3: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.55)) !important;
+		/* small glass's inks (theme.css), which it sets as its --t* and --l* */
+		--glass-t1: var(--t1) !important;
+		--glass-t2: var(--t2) !important;
+		--glass-t3: var(--t3) !important;
+		--glass-t4: var(--t4) !important;
+		--glass-l1: var(--l1) !important;
+		--glass-l2: var(--l2) !important;
+		/* floats turn opaque: the popover color, no glass */
+		--pop-fill: var(--bg-6) !important;
+		--pop-filter: none !important;
+		--modal-fill: var(--bg-6) !important;
+		--modal-filter: none !important;
+	}
+}

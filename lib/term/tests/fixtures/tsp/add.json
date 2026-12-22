@@ -1,0 +1,215 @@
+{
+	"about": "add: regions, a full subtree, insertion before a sibling, null props dropped, unknown fields ignored",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"add",
+						"c1",
+						"main",
+						null,
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"t0",
+						"main",
+						"c1",
+						{
+							"id": "t0",
+							"k": "text",
+							"p": {
+								"text": "first",
+								"gone": null
+							},
+							"x-unknown": 1
+						}
+					],
+					[
+						"add",
+						"m1",
+						"main",
+						null,
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "# hi",
+								"stream": true
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"add",
+						"e1",
+						"dock",
+						null,
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "",
+								"cursor": 0
+							}
+						}
+					]
+				],
+				"extra": {
+					"ignored": true
+				}
+			},
+			"note": "unknown frame fields are ignored"
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "t0",
+							"k": "text",
+							"p": {
+								"text": "first"
+							}
+						},
+						{
+							"id": "c1",
+							"k": "card",
+							"p": {
+								"tone": "accent",
+								"role": "omp.tool.bash",
+								"status": "running"
+							},
+							"c": [
+								{
+									"id": "h1",
+									"k": "text",
+									"p": {
+										"text": "bash"
+									}
+								},
+								{
+									"id": "a1",
+									"k": "ansi",
+									"p": {
+										"text": "$ ls\n",
+										"follow": true
+									}
+								}
+							]
+						},
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "# hi",
+								"stream": true
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col",
+					"c": [
+						{
+							"id": "e1",
+							"k": "editor",
+							"p": {
+								"text": "",
+								"cursor": 0
+							}
+						}
+					]
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

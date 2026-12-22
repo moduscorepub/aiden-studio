@@ -1,0 +1,134 @@
+// The canvas messages of the daemon protocol (level 22): what a window
+// asks the canvas hub of a host (`Request`) and what the hub tells it
+// (`Reply`). They travel inside the daemon's frames as
+// `aiden.daemon.Request.canvas` and `aiden.daemon.Reply.canvas`;
+// `app/aiden/src/canvas/wire.rs` is the Rust side and documents the
+// conversation. The compatibility rules of `daemon.proto` apply.
+//
+// A canvas is named `canvas:<32 hex digits>`. Changes and snapshots are
+// `aiden_canvas::model::{Change, Snapshot}` JSON.
+syntax = "proto3";
+
+package aiden.canvas;
+
+// Why a request failed.
+message Error {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    // Reading or writing the canvas's files failed (`message` says how).
+    KIND_IO = 1;
+    // The stored canvas does not decode, or a newer build wrote it.
+    KIND_UNREADABLE = 2;
+    // A pushed change is not a change.
+    KIND_MALFORMED = 3;
+    // The canvas was deleted.
+    KIND_DELETED = 4;
+    // The canvas is not open on this connection.
+    KIND_NOT_OPEN = 5;
+    // This connection may only look.
+    KIND_READ_ONLY = 6;
+    // The name is not `canvas:<32 hex digits>`.
+    KIND_BAD_NAME = 7;
+  }
+  Kind kind = 1;
+  // The details, for `KIND_IO`, `KIND_UNREADABLE` and `KIND_MALFORMED`.
+  string message = 2;
+}
+
+// What a window asks.
+message Request {
+  // Open `canvas` (created when missing), answered by `Reply.Snapshot` or
+  // `Reply.Failed` with the same `id`, the window's id for this open (the
+  // same when it opens again to resync: held once). `client` is that
+  // document's identity (one per open, not per window: a window's documents
+  // send their changes independently): the snapshot says how many of its
+  // changes the canvas holds.
+  message Open {
+    uint64 id = 1;
+    string canvas = 2;
+    uint64 client = 3;
+  }
+  // Apply `change` (a `Change` as JSON), change `number` (counting up per
+  // client) of the window's document `client`, to `canvas`.
+  message Push {
+    string canvas = 1;
+    uint64 client = 2;
+    uint64 number = 3;
+    bytes change = 4;
+  }
+  // Open `id` of `canvas` is over.
+  message Close {
+    string canvas = 1;
+    uint64 id = 2;
+  }
+  // Delete `canvas` and its files for good.
+  message Delete {
+    string canvas = 1;
+  }
+
+  oneof kind {
+    Open open = 1;
+    Push push = 2;
+    Close close = 3;
+    Delete delete = 4;
+  }
+}
+
+// What the hub tells a window.
+message Reply {
+  // The answer to `Request.Open` `id`: the whole canvas (a `Snapshot` as
+  // JSON) after change `seq`, holding the opening client's changes up to
+  // its number `applied`. One too large for a frame comes as `Piece`s
+  // instead.
+  message Snapshot {
+    uint64 id = 1;
+    string canvas = 2;
+    uint64 seq = 3;
+    uint64 applied = 4;
+    bytes snapshot = 5;
+  }
+  // `canvas` took change `seq`: change `number` of `client`, `change` as
+  // pushed. Its origin takes it as the acknowledgement.
+  message Changed {
+    string canvas = 1;
+    uint64 seq = 2;
+    uint64 client = 3;
+    uint64 number = 4;
+    bytes change = 5;
+  }
+  // The window's change `number` to `canvas` was not applied.
+  message Refused {
+    string canvas = 1;
+    uint64 number = 2;
+    Error error = 3;
+  }
+  // Open `id` failed, or (`id` 0) `canvas` is gone for every window
+  // holding it.
+  message Failed {
+    uint64 id = 1;
+    string canvas = 2;
+    Error error = 3;
+  }
+  // Bytes `at` to `at` + the length of `piece` of the `size` bytes of
+  // snapshot JSON answering `Request.Open` `id` (the rest as `Snapshot`
+  // says), when the whole would not fit a frame. The pieces of one
+  // snapshot come back to back, in order, from `at` 0 on; the window puts
+  // them together into the `Snapshot`.
+  message Piece {
+    uint64 id = 1;
+    string canvas = 2;
+    uint64 seq = 3;
+    uint64 applied = 4;
+    uint64 size = 5;
+    uint64 at = 6;
+    bytes piece = 7;
+  }
+
+  oneof kind {
+    Snapshot snapshot = 1;
+    Changed changed = 2;
+    Refused refused = 3;
+    Failed failed = 4;
+    Piece piece = 5;
+  }
+}

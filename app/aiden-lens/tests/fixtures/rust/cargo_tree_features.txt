@@ -1,0 +1,61 @@
+aiden-thread v0.1.0 (/work/aiden/crates/thread)
+├── flume feature "async"
+│   ├── flume v0.12.0
+│   ├── flume feature "futures-core"
+│   └── flume feature "futures-sink"
+├── flume feature "select"
+│   └── flume v0.12.0 (*)
+├── libc feature "default"
+│   ├── libc v0.2.191
+│   └── libc feature "std"
+├── libc feature "extra_traits"
+│   └── libc v0.2.191
+├── parking_lot feature "default"
+│   └── parking_lot v0.12.5
+├── rayon feature "default"
+│   └── rayon v1.12.0
+├── tokio feature "default"
+│   └── tokio v1.54.1
+├── tokio feature "io-util"
+│   ├── tokio v1.54.1 (*)
+│   └── tokio feature "bytes"
+├── tokio feature "macros"
+│   ├── tokio v1.54.1 (*)
+│   └── tokio feature "tokio-macros"
+├── tokio feature "net"
+│   ├── tokio v1.54.1 (*)
+│   ├── tokio feature "libc"
+│   ├── tokio feature "mio"
+│   ├── tokio feature "socket2"
+│   ├── mio feature "net"
+│   ├── mio feature "os-ext"
+│   └── mio feature "os-poll"
+├── tokio feature "process"
+│   ├── tokio v1.54.1 (*)
+│   ├── tokio feature "bytes" (*)
+│   ├── tokio feature "libc" (*)
+│   ├── tokio feature "mio" (*)
+│   ├── tokio feature "signal-hook-registry"
+│   ├── mio feature "net" (*)
+│   ├── mio feature "os-ext" (*)
+│   └── mio feature "os-poll" (*)
+├── tokio feature "rt"
+│   └── tokio v1.54.1 (*)
+├── tokio feature "signal"
+│   ├── tokio v1.54.1 (*)
+│   ├── tokio feature "libc" (*)
+│   ├── tokio feature "mio" (*)
+│   ├── tokio feature "signal-hook-registry" (*)
+│   ├── mio feature "net" (*)
+│   ├── mio feature "os-ext" (*)
+│   └── mio feature "os-poll" (*)
+├── tokio feature "sync"
+│   └── tokio v1.54.1 (*)
+├── tokio feature "time"
+│   └── tokio v1.54.1 (*)
+├── tracing feature "attributes"
+│   ├── tracing v0.1.44
+│   └── tracing feature "tracing-attributes"
+└── tracing feature "std"
+    ├── tracing v0.1.44 (*)
+    └── tracing-core feature "std"

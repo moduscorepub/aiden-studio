@@ -1,0 +1,5 @@
+2026-09-30T00:10:00.000Z level=info msg="starting worker" queue=jobs
+2026-09-30T00:10:01.512Z level=warning msg="retrying" attempt=2
+{"time":"2026-09-30T00:10:02.914Z","level":"error","msg":"redis dial failed"}
+I0930 00:10:03.000123       1 main.go:42] shutting down
+panic: runtime error: invalid memory address or nil pointer dereference

@@ -1,0 +1,12 @@
+/* JSON trees (`.dt-json`): the retained `JsonTree` component sheet. The skin
+   stays in json-tree.css for every caller of the classes; this host exports
+   each row as `::part(row)`. */
+
+:host {
+	min-width: 0;
+}
+
+:host::part(row) {
+	display: flex;
+	align-items: center;
+}

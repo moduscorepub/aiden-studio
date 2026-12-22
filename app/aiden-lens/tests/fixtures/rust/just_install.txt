@@ -1,0 +1,10 @@
+   Compiling aiden-term v0.1.0 (/work/aiden/crates/term)
+   Compiling aiden-lens v0.1.0 (/work/aiden/crates/lens)
+   Compiling aiden-surface v0.1.0 (/work/aiden/crates/surface)
+   Compiling aiden-aiden v0.1.0 (/work/aiden/crates/aiden)
+    Finished `release` profile [optimized] target(s) in 1m 17s
+warning: the following packages contain code that will be rejected by a future version of Rust: nix v0.28.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+aiden: wrote /var/folders/06/v170cl6d5gjftkvfr7hzxynw0000gn/T/tmp.Xk2vQ1/Aiden Studio.app (ca.rbc.aidenstudio 0.1.0)
+/var/folders/06/v170cl6d5gjftkvfr7hzxynw0000gn/T/tmp.Xk2vQ1/Aiden Studio.app: replacing existing signature
+installed /Applications/Aiden Studio.app

@@ -1,0 +1,66 @@
+# Platform and text-stack names that doc comments use as prose; `..` keeps
+# clippy's built-in list (macOS, WebGPU, OpenType, TrueType, sRGB, …).
+doc-valid-idents = ["..", "ABKit", "AppKit", "AppleDouble", "ClassicVRML", "CommonMark", "CoreAnimation", "CoreGraphics", "CoreText", "FreeType", "GLib", "GObject", "GTK", "HarfBuzz", "MeshLab", "QoS", "QuartzCore", "AidenKit", "TikZ", "WebKit", "WebKitGTK", "ZBrush"]
+
+disallowed-methods = [
+	# These UI entry points are deliberately absent. Keep the bans in place
+	# so restoring one, even for tests, cannot bring its call sites back.
+	{ path = "aiden_ui::Document::clear_children", reason = "use `Document::reconcile_children` or `ui!(patch ...)` to preserve retained children", allow-invalid = true },
+	{ path = "aiden_ui::Document::after", reason = "use `Document::after_for` or `Document::debounce` with the owning node", allow-invalid = true },
+	{ path = "aiden_ui::Document::cancel_timer", reason = "use `Document::cancel_timer_for` with the owning node", allow-invalid = true },
+	{ path = "aiden_ui::Document::add_image", reason = "use `Document::add_image_for` with the owning node", allow-invalid = true },
+	{ path = "aiden_ui::Document::add_mipmapped_image", reason = "use `Document::add_mipmapped_image_for` with the owning node", allow-invalid = true },
+	{ path = "std::sync::Mutex::new", reason = "use `parking_lot::Mutex::new` instead" },
+	{ path = "std::sync::Mutex::lock", reason = "use `parking_lot::Mutex` instead" },
+	{ path = "std::sync::Mutex::try_lock", reason = "use `parking_lot::Mutex` instead" },
+	{ path = "std::sync::mpsc::channel", reason = "use `flume::unbounded` instead" },
+	{ path = "std::sync::mpsc::sync_channel", reason = "use `flume::bounded` instead" },
+	{ path = "std::thread::spawn", reason = "use `aiden_thread::Builder` (long-lived, blocking), `aiden_thread::blocking` (one-off blocking calls) or `aiden_thread::pool` (short jobs): each sets a QoS class" },
+	{ path = "std::thread::Builder::spawn", reason = "use `aiden_thread::Builder`: it sets a QoS class" },
+	{ path = "std::thread::Builder::spawn_scoped", reason = "use `aiden_thread::Builder::spawn_scoped`: it sets a QoS class" },
+	{ path = "std::thread::Builder::spawn_unchecked", reason = "use `aiden_thread::Builder`: it sets a QoS class" },
+	{ path = "std::thread::Scope::spawn", reason = "use `aiden_thread::Builder::spawn_scoped` or `aiden_thread::pool(..).scope`: both set a QoS class" },
+	{ path = "rayon::ThreadPoolBuilder::new", reason = "use `aiden_thread::pool`: its threads set a QoS class" },
+	{ path = "tokio::task::spawn_blocking", reason = "use `aiden_os::unblock`: its pool reuses threads, where tokio's panics when the OS refuses one" },
+	{ path = "tokio::runtime::Handle::spawn_blocking", reason = "use `aiden_os::unblock`: its pool reuses threads, where tokio's panics when the OS refuses one" },
+	{ path = "tokio::net::lookup_host", reason = "use `aiden_os::lookup`: tokio's looks up on a blocking thread that panics when the OS refuses it" },
+	# Not workspace deps — paths only resolve if the crate sneaks in.
+	{ path = "chrono::Utc::now", reason = "use `jiff::Timestamp::now` instead", allow-invalid = true },
+	{ path = "crossbeam_channel::unbounded", reason = "use `flume::unbounded` instead", allow-invalid = true },
+	{ path = "crossbeam_channel::bounded", reason = "use `flume::bounded` instead", allow-invalid = true },
+]
+# Not workspace deps — paths only resolve if the crate sneaks in.
+disallowed-macros = [
+	{ path = "anyhow::anyhow", reason = "use `thiserror` error enums", allow-invalid = true },
+	{ path = "anyhow::bail", reason = "use `thiserror` error enums", allow-invalid = true },
+	{ path = "anyhow::ensure", reason = "use `thiserror` error enums", allow-invalid = true },
+]
+
+disallowed-types = [
+	{ path = "std::sync::Mutex", reason = "use `parking_lot::Mutex` instead" },
+	{ path = "std::sync::MutexGuard", reason = "use `parking_lot::MutexGuard` instead" },
+	{ path = "std::sync::mpsc::Sender", reason = "use `flume::Sender` instead" },
+	{ path = "std::sync::mpsc::SyncSender", reason = "use `flume::Sender` instead" },
+	{ path = "std::sync::mpsc::Receiver", reason = "use `flume::Receiver` instead" },
+	{ path = "std::sync::mpsc::SendError", reason = "use `flume::SendError` instead" },
+	{ path = "std::sync::mpsc::TrySendError", reason = "use `flume::TrySendError` instead" },
+	{ path = "std::sync::mpsc::RecvError", reason = "use `flume::RecvError` instead" },
+	{ path = "std::sync::mpsc::TryRecvError", reason = "use `flume::TryRecvError` instead" },
+	{ path = "std::sync::mpsc::RecvTimeoutError", reason = "use `flume::RecvTimeoutError` instead" },
+	{ path = "std::sync::mpsc::Iter", reason = "iterate a `flume::Receiver` instead" },
+	{ path = "std::sync::mpsc::TryIter", reason = "iterate a `flume::Receiver` instead" },
+	{ path = "std::sync::mpsc::IntoIter", reason = "iterate a `flume::Receiver` instead" },
+
+	# Not workspace deps — paths only resolve if the crate sneaks in.
+	{ path = "crossbeam_channel::Sender", reason = "use `flume::Sender` instead", allow-invalid = true },
+	{ path = "crossbeam_channel::Receiver", reason = "use `flume::Receiver` instead", allow-invalid = true },
+	{ path = "anyhow::Error", reason = "use `thiserror` error enums", allow-invalid = true },
+	{ path = "chrono::DateTime", reason = "use `jiff` instead", allow-invalid = true },
+	{ path = "chrono::NaiveDateTime", reason = "use `jiff` instead", allow-invalid = true },
+	{ path = "chrono::Utc", reason = "use `jiff` instead", allow-invalid = true },
+	{ path = "chrono::Local", reason = "use `jiff` instead", allow-invalid = true },
+	{ path = "rustc_hash::FxHashMap", reason = "use `aiden_hash::HashMap`", allow-invalid = true },
+	{ path = "rustc_hash::FxHashSet", reason = "use `aiden_hash::HashSet`", allow-invalid = true },
+	{ path = "rustc_hash::FxHasher", reason = "use `aiden_hash::hasher` (in memory) or `aiden_hash::StableHasher` (stored or sent)", allow-invalid = true },
+	{ path = "std::hash::DefaultHasher", reason = "use `aiden_hash::hasher` (in memory) or `aiden_hash::StableHasher` (stored or sent)" },
+]

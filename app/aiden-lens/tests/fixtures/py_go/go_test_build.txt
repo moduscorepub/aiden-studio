@@ -1,0 +1,15 @@
+# example.com/demo/broken
+broken/broken.go:6:6: declared and not used: unused
+broken/broken.go:7:9: cannot use "x" (untyped string constant) as int value in return statement
+FAIL	example.com/demo/broken [build failed]
+--- FAIL: TestAddWrong (0.00s)
+    calc_test.go:13: computing 4
+    calc_test.go:15: Add(2, 2) = 4; want 5
+--- FAIL: TestSub (0.00s)
+    --- FAIL: TestSub/two (0.00s)
+        calc_test.go:23: sub failed
+FAIL
+FAIL	example.com/demo/calc	0.005s
+?   	example.com/demo/cmd/app	[no test files]
+ok  	example.com/demo/util	(cached)
+FAIL

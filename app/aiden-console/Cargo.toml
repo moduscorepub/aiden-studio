@@ -1,0 +1,28 @@
+[package]
+name = "aiden-console"
+description = "Aiden's Windows console launcher, installed as `aiden.com` beside the GUI-subsystem `aiden.exe`: a `aiden` typed in a console runs it, and it runs `aiden.exe` in that console and waits; typed anywhere else, it starts `aiden.exe` without a console."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Not `aiden`: that is aiden's binary, and both land in one target
+# directory. Packaging renames it `aiden.com` (tools/build/package-aiden.sh).
+[[bin]]
+name = "aiden-console"
+path = "src/main.rs"
+
+[dependencies]
+aiden-i18n.workspace = true
+
+# The native launcher only exists on Windows.
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+# Embeds the manifest (build.rs); a no-op on other targets.
+[build-dependencies]
+embed-resource.workspace = true
+
+[lints]
+workspace = true

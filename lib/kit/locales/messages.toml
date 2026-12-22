@@ -1,0 +1,587 @@
+[action.cancel]
+en = "Cancel"
+fr = "Annuler"
+
+[action.done]
+en = "Done"
+fr = "OK"
+
+[action.close]
+en = "Close"
+fr = "Fermer"
+
+[avatar.account]
+en = "Account"
+fr = "Compte"
+
+[breadcrumbs.label]
+en = "Breadcrumb"
+fr = "Fil d’Ariane"
+
+[breadcrumbs.options_for]
+en = "Options for {item}"
+fr = "Options pour {item}"
+
+[breadcrumbs.overflow]
+en = "More breadcrumbs"
+fr = "Autres éléments du fil d’Ariane"
+
+[browser.address]
+en = "Address"
+fr = "Adresse"
+
+[browser.address_prompt]
+en = "Search or enter an address"
+fr = "Rechercher ou saisir une adresse"
+
+[browser.blank_help]
+en = "Type an address or a search above"
+fr = "Saisissez une adresse ou une recherche ci-dessus"
+
+[browser.close_tab]
+en = "Close tab"
+fr = "Fermer l'onglet"
+
+[browser.loading]
+en = "Loading…"
+fr = "Chargement…"
+
+[browser.loads_from]
+en = "Loads from {via}"
+fr = "Chargement via {via}"
+
+[browser.new_page]
+en = "New page"
+fr = "Nouvelle page"
+
+[browser.new_tab]
+en = "New tab"
+fr = "Nouvel onglet"
+
+[browser.open_default]
+en = "Open in default browser"
+fr = "Ouvrir dans le navigateur par défaut"
+
+[browser.open_external]
+en = "Open in the default browser"
+fr = "Ouvrir dans le navigateur par défaut"
+
+[browser.predictions]
+en = "Predicted searches"
+fr = "Suggestions de recherche"
+
+[browser.reload]
+en = "Reload"
+fr = "Recharger"
+
+[browser.reloading]
+en = "{error} Reloading…"
+fr = "{error} Rechargement…"
+
+[browser.security_key]
+en = "This page asked for a security key or passkey, which can't be used here."
+fr = "Cette page a demandé une clé de sécurité ou une clé d’accès, mais ces clés ne peuvent pas être utilisées ici."
+
+[browser.stop]
+en = "Stop"
+fr = "Arrêter"
+
+[browser.tab_count]
+en = "{count, plural, one {# Tab} other {# Tabs}}"
+fr = "{count, plural, one {# onglet} other {# onglets}}"
+
+[browser.tabs]
+en = "Tabs"
+fr = "Onglets"
+
+[browser.toolbar]
+en = "Browser"
+fr = "Navigateur"
+
+[browser.website_data]
+en = "Website data: {label}"
+fr = "Données du site web : {label}"
+
+[caret.bar]
+en = "Bar"
+fr = "Barre"
+
+[caret.blaze]
+en = "Blaze"
+fr = "Flamme"
+
+[caret.block]
+en = "Block"
+fr = "Bloc"
+
+[caret.boom]
+en = "Boom"
+fr = "Explosion"
+
+[caret.box_boom]
+en = "Box boom"
+fr = "Explosion carrée"
+
+[caret.box_ripple]
+en = "Box ripple"
+fr = "Onde carrée"
+
+[caret.comet]
+en = "Comet"
+fr = "Comète"
+
+[caret.echo]
+en = "Echo"
+fr = "Écho"
+
+[caret.off]
+en = "Off"
+fr = "Désactivé"
+
+[caret.ripple]
+en = "Ripple"
+fr = "Onde"
+
+[caret.soft]
+en = "Soft"
+fr = "Doux"
+
+[caret.sparks]
+en = "Sparks"
+fr = "Étincelles"
+
+[caret.underline]
+en = "Underline"
+fr = "Soulignement"
+
+[caret.warp]
+en = "Warp"
+fr = "Distorsion"
+
+[cell.expected]
+en = "px (2, -1) or a percentage (\"20%\")"
+fr = "px (2, -1) ou un pourcentage (\"20%\")"
+
+[cell.invalid]
+en = "expected whole px (2, -1) or a percentage (20%)"
+fr = "valeur entière en px (2, -1) ou pourcentage (20%) attendu"
+
+[color.colors]
+en = "Colors"
+fr = "Couleurs"
+
+[color.custom]
+en = "Custom color"
+fr = "Couleur personnalisée"
+
+[color.custom_help]
+en = "Custom color  {horizontal} hue · {vertical} shade"
+fr = "Couleur personnalisée  {horizontal} teinte · {vertical} nuance"
+
+[color.hex]
+en = "Hex color"
+fr = "Couleur hexadécimale"
+
+[color.none]
+en = "None"
+fr = "Aucune"
+
+[color.picker]
+en = "Color"
+fr = "Couleur"
+
+[color.recent]
+en = "Recent"
+fr = "Récentes"
+
+[color.recent_colors]
+en = "Recent colors"
+fr = "Couleurs récentes"
+
+[color.swatches]
+en = "Swatches"
+fr = "Échantillons"
+
+[completion.more]
+en = "{count} more · type to narrow"
+fr = "{count} de plus · tapez pour affiner"
+
+[controls.close]
+en = "Close"
+fr = "Fermer"
+
+[controls.full_screen]
+en = "Enter full screen"
+fr = "Passer en plein écran"
+
+[controls.maximize]
+en = "Maximize"
+fr = "Agrandir"
+
+[controls.minimize]
+en = "Minimize"
+fr = "Réduire"
+
+[controls.window]
+en = "Window"
+fr = "Fenêtre"
+
+[drag.canceled]
+en = "Drag canceled"
+fr = "Glissement annulé"
+
+[drag.complete]
+en = "Drop complete"
+fr = "Dépôt terminé"
+
+[field.clear]
+en = "Clear"
+fr = "Effacer"
+
+[field.decrease]
+en = "Decrease"
+fr = "Diminuer"
+
+[field.filter]
+en = "Filter"
+fr = "Filtrer"
+
+[field.increase]
+en = "Increase"
+fr = "Augmenter"
+
+[font.built_in]
+en = "Built in"
+fr = "Intégrée"
+
+[font.monospaced]
+en = "Monospaced"
+fr = "Chasse fixe"
+
+[font.other_fonts]
+en = "Other fonts"
+fr = "Autres polices"
+
+[font.show_fonts]
+en = "Show fonts"
+fr = "Afficher les polices"
+
+[font.specimen_text]
+en = "The quick brown fox jumps over the lazy dog"
+fr = "Portez ce vieux whisky au juge blond qui fume"
+
+[form.required]
+en = "Required"
+fr = "Obligatoire"
+
+[grid.cell_value]
+en = "Cell value"
+fr = "Valeur de la cellule"
+
+[grid.select_all]
+en = "Select all"
+fr = "Tout sélectionner"
+
+[json_tree.array]
+en = "Array({count})"
+fr = "Tableau({count})"
+
+[json_tree.copy_path]
+en = "Copy path"
+fr = "Copier le chemin"
+
+[json_tree.copy_value]
+en = "Copy value"
+fr = "Copier la valeur"
+
+[json_tree.show_more]
+en = "Show {count} more ({left} left)"
+fr = "Afficher {count} de plus (reste : {left})"
+
+[key.command]
+en = "Command"
+fr = "Commande"
+
+[key.control]
+en = "Control"
+fr = "Contrôle"
+
+[key.escape]
+en = "Escape"
+fr = "Échap"
+
+[key.option]
+en = "Option"
+fr = "Option"
+
+[key.return]
+en = "Return"
+fr = "Retour"
+
+[key.shift]
+en = "Shift"
+fr = "Maj"
+
+[navigation.back]
+en = "Back"
+fr = "Précédent"
+
+[navigation.forward]
+en = "Forward"
+fr = "Suivant"
+
+[pager.first]
+en = "First page"
+fr = "Première page"
+
+[pager.last]
+en = "Last page"
+fr = "Dernière page"
+
+[pager.next]
+en = "Next page"
+fr = "Page suivante"
+
+[pager.numbered]
+en = "{label} {number}"
+fr = "{label} {number}"
+
+[pager.page]
+en = "Page"
+fr = "Page"
+
+[pager.previous]
+en = "Previous page"
+fr = "Page précédente"
+
+[pager.range]
+en = "{first, number} – {last, number} of {total, number}"
+fr = "{first, number} – {last, number} sur {total, number}"
+
+[palette.name]
+en = "Command palette"
+fr = "Palette de commandes"
+
+[prefs.add_shortcut]
+en = "Add a shortcut"
+fr = "Ajouter un raccourci"
+
+[prefs.add_shortcut_for]
+en = "Add a shortcut for {label}"
+fr = "Ajouter un raccourci pour {label}"
+
+[prefs.back_to]
+en = "Back to {title}"
+fr = "Revenir à {title}"
+
+[prefs.changed]
+en = "Changed from default"
+fr = "Valeur par défaut modifiée"
+
+[prefs.changed_count]
+en = "{count} changed from default"
+fr = "Paramètres différents des valeurs par défaut : {count}"
+
+[prefs.changed_default]
+en = "Changed from default: {default}"
+fr = "Valeur par défaut modifiée : {default}"
+
+[prefs.close]
+en = "Close {title}"
+fr = "Fermer {title}"
+
+[prefs.decrease]
+en = "Decrease {label}"
+fr = "Diminuer {label}"
+
+[prefs.disabled_page]
+en = "{title} · {reason}"
+fr = "{title} · {reason}"
+
+[prefs.done]
+en = "Done"
+fr = "Terminé"
+
+[prefs.hidden]
+en = "Hidden"
+fr = "Masqué"
+
+[prefs.increase]
+en = "Increase {label}"
+fr = "Augmenter : {label}"
+
+[prefs.label_value]
+en = "{label}: {value}"
+fr = "{label} : {value}"
+
+[prefs.open_section]
+en = "Open {page} at {section}"
+fr = "Ouvrir {page} à la section {section}"
+
+[prefs.pages]
+en = "Pages"
+fr = "Pages"
+
+[prefs.remove_shortcut]
+en = "Remove {name}"
+fr = "Supprimer {name}"
+
+[prefs.remove_shortcut_from]
+en = "Remove {name} from {label}"
+fr = "Supprimer {name} de {label}"
+
+[prefs.reorder]
+en = "Drag to reorder"
+fr = "Faites glisser pour réorganiser"
+
+[prefs.reset]
+en = "Reset"
+fr = "Réinitialiser"
+
+[prefs.reset_default]
+en = "Reset to default"
+fr = "Rétablir la valeur par défaut"
+
+[prefs.search]
+en = "Search settings"
+fr = "Rechercher dans les paramètres"
+
+[prefs.search_count]
+en = "Search · {count} {count, plural, one {setting} other {settings}}"
+fr = "Recherche · {count} {count, plural, one {paramètre} other {paramètres}}"
+
+[prefs.search_hint]
+en = "Try a shorter word, or the name of a page."
+fr = "Essayez un mot plus court ou le nom d’une page."
+
+[prefs.search_matches]
+en = "Settings matching “{query}”"
+fr = "Paramètres correspondant à « {query} »"
+
+[prefs.search_none]
+en = "No settings match “{query}”"
+fr = "Aucun paramètre ne correspond à « {query} »"
+
+[prefs.shortcut_prompt]
+en = "Type a shortcut"
+fr = "Saisissez un raccourci"
+
+[prefs.shortcuts_changed]
+en = "Changed from the defaults"
+fr = "Raccourcis par défaut modifiés"
+
+[prefs.shortcuts_restore]
+en = "Restore the default shortcuts"
+fr = "Rétablir les raccourcis par défaut"
+
+[prefs.shortcuts_restore_for]
+en = "Restore the default shortcuts of {label}"
+fr = "Rétablir les raccourcis par défaut pour {label}"
+
+[prefs.suggestions]
+en = "Suggestions"
+fr = "Suggestions"
+
+[prefs.suggestions_for]
+en = "{label} suggestions"
+fr = "Suggestions pour {label}"
+
+[prefs.type_value]
+en = "Type {label}"
+fr = "Saisir : {label}"
+
+[search.label]
+en = "Search"
+fr = "Rechercher"
+
+[search.no_matches]
+en = "No matches"
+fr = "Aucun résultat"
+
+[search.prompt]
+en = "Search…"
+fr = "Rechercher…"
+
+[select.no_options]
+en = "No options"
+fr = "Aucune option"
+
+[select.prompt]
+en = "Select…"
+fr = "Sélectionner…"
+
+[select.show_suggestions]
+en = "Show suggestions"
+fr = "Afficher les suggestions"
+
+[slider.labeled_maximum]
+en = "{label}, maximum"
+fr = "{label}, maximum"
+
+[slider.labeled_minimum]
+en = "{label}, minimum"
+fr = "{label}, minimum"
+
+[slider.maximum]
+en = "Maximum"
+fr = "Maximum"
+
+[slider.milliseconds]
+en = "{value} ms"
+fr = "{value} ms"
+
+[slider.minimum]
+en = "Minimum"
+fr = "Minimum"
+
+[slider.minutes]
+en = "{value} min"
+fr = "{value} min"
+
+[slider.minutes_seconds]
+en = "{minutes} min {seconds} s"
+fr = "{minutes} min {seconds} s"
+
+[slider.range]
+en = "{min} – {max}"
+fr = "{min} – {max}"
+
+[slider.seconds]
+en = "{value} s"
+fr = "{value} s"
+
+[split.reset]
+en = "{label}  Double-click to reset"
+fr = "{label}  Double-cliquez pour réinitialiser"
+
+[split.resize]
+en = "Resize"
+fr = "Redimensionner"
+
+[status.done]
+en = "Done"
+fr = "Terminé"
+
+[status.idle]
+en = "Idle"
+fr = "Inactif"
+
+[status.live]
+en = "Live"
+fr = "En direct"
+
+[status.status]
+en = "Status"
+fr = "État"
+
+[tabs.close]
+en = "Close {tab}"
+fr = "Fermer {tab}"
+
+[tree.collapse]
+en = "Collapse"
+fr = "Replier"
+
+[tree.expand]
+en = "Expand"
+fr = "Développer"

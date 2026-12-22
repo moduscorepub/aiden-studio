@@ -1,0 +1,20 @@
+/* Data grid (`.gr`): the retained `Grid` component sheet. The skin stays in
+   grid.css for every caller of the classes; this host exports its header,
+   scroller and body as `::part()` points. */
+
+:host {
+	position: relative;
+}
+
+:host::part(head) {
+	flex: none;
+}
+
+:host::part(scroller) {
+	flex: 1;
+	min-height: 0;
+}
+
+:host::part(body) {
+	position: relative;
+}

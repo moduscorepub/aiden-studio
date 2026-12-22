@@ -1,0 +1,13 @@
+<meta name="width" content="560">
+<sf-col gap="md">
+<sf-card id="main.services" icon="server" head="Services" meta="24 · 2 degraded" end="main.services.end">
+<sf-row id="main.services.end" gap="sm">
+<sf-tabs variant="segmented" active="all" :items='[{"id": "all", "label": "All"}, {"id": "degraded", "label": "Degraded"}]'></sf-tabs>
+<sf-button icon="repeat" :keys='["r"]' :actions='{"click":"refresh"}'>Refresh</sf-button>
+</sf-row>
+<sf-text :spans='[{"t":"api-gateway, billing, search and 21 more","s":"muted"}]'></sf-text>
+</sf-card>
+<sf-card id="main.notes" head="Notes" meta="no icon: the body lines up with the head">
+<sf-text>Body text starts under the head text.</sf-text>
+</sf-card>
+</sf-col>

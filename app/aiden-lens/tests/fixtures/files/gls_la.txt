@@ -1,0 +1,14 @@
+total 316
+drwxr-xr-x   13 can  wheel    416 Sep 30 00:53 [0m[01;34m.[0m
+drwxrwxrwt 1828 root wheel  58496 Sep 30 00:53 [30;42m..[0m
+-rw-r--r--    1 can  wheel      0 Sep 30 00:53 .hidden
+-rw-r--r--    1 can  wheel      0 Sep 30 00:53 Cargo.toml
+-rw-r--r--    1 can  wheel     10 Sep 30 00:53 README.md
+-rw-r--r--    1 can  wheel 307200 Sep 30 00:53 big.bin
+drwxr-xr-x    3 can  wheel     96 Sep 30 00:53 [01;34mdocs[0m
+-rw-r--r--    1 can  wheel      4 Sep 30 00:53 my notes.txt
+-rw-r--r--    1 can  wheel      2 Sep 30 00:53 package.json
+-rw-r--r--    1 can  wheel      0 Sep 30 00:53 photo.png
+lrwxr-xr-x    1 can  wheel      9 Sep 30 00:53 [01;36mreadme-link[0m -> README.md
+-rwxr-xr-x    1 can  wheel     10 Sep 30 00:53 [01;32mrun.sh[0m
+drwxr-xr-x    4 can  wheel    128 Sep 30 00:53 [01;34msrc[0m

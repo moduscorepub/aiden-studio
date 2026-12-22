@@ -1,0 +1,12 @@
+{
+	"state": "working",
+	"working": 2,
+	"waiting": 0,
+	"age_s": 300,
+	"stale_s": 120,
+	"text": {
+		"host": "studio",
+		"label": "omp · api",
+		"message": "Running the test suite"
+	}
+}

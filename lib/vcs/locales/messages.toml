@@ -1,0 +1,227 @@
+[error.not_a_repository]
+en = "not a repository: {path}"
+fr = "ce chemin ne désigne pas un dépôt : {path}"
+
+[error.conflict]
+en = "merge conflict in {count} file(s)"
+fr = "conflit de fusion dans {count} fichier(s)"
+
+[error.patch_failed]
+en = "patch does not apply: {message}"
+fr = "impossible d’appliquer le patch : {message}"
+
+[error.cli_timeout]
+en = "timed out: {command}"
+fr = "délai d’exécution dépassé : {command}"
+
+[error.backend]
+en = "{context}: {message}"
+fr = "{context} : {message}"
+
+[error.output_too_large]
+en = "`{operation}` output exceeds the {limit}-byte cap"
+fr = "la sortie de `{operation}` dépasse la limite de {limit} octets"
+
+[git.not_installed]
+en = "git is not installed."
+fr = "Git n’est pas installé."
+
+[git.missing_working_directory]
+en = "working directory does not exist: {path}"
+fr = "le répertoire de travail n’existe pas : {path}"
+
+[git.reftable_fallback]
+en = "reftable repository cannot be opened in-process; use the CLI fallback"
+fr = "impossible d’ouvrir le dépôt reftable dans le processus courant ; utilisez la CLI en solution de repli"
+
+[git.exited]
+en = "exited with {status}"
+fr = "s’est terminé avec le statut {status}"
+
+[git.probe_failed]
+en = "{path}: {message}"
+fr = "{path} : {message}"
+
+[git.no_git_on_path]
+en = "git is not installed (no git on PATH)"
+fr = "Git n’est pas installé (git introuvable dans PATH)"
+
+[git.no_working_git]
+en = "no git on PATH runs ({failures})"
+fr = "aucun exécutable git dans PATH ne fonctionne ({failures})"
+
+[git.probe_timed_out]
+en = "timed out"
+fr = "délai d’attente dépassé"
+
+[diff.unexpected_copy_tracking]
+en = "unexpected copy tracking"
+fr = "suivi de copie inattendu"
+
+[diff.budget_exceeded]
+en = "diff render output exceeded the byte budget"
+fr = "le rendu du diff dépasse la limite d’octets"
+
+[diff.missing_file_mode]
+en = "change has no file mode"
+fr = "aucun mode de fichier pour cette modification"
+
+[diff.external_driver]
+en = "external diff drivers cannot be rendered in-process"
+fr = "impossible d’effectuer le rendu des pilotes de diff externes dans le processus courant"
+
+[diff.invalid_index_mode]
+en = "invalid index entry mode"
+fr = "mode d’entrée d’index invalide"
+
+[patch.missing_diff_header]
+en = "patch has no diff --git header"
+fr = "le patch ne contient pas d’en-tête diff --git"
+
+[patch.invalid_diff_header]
+en = "invalid diff header"
+fr = "en-tête de diff invalide"
+
+[patch.no_change]
+en = "patch contains no change"
+fr = "le patch ne contient aucune modification"
+
+[patch.quoted_diff_paths]
+en = "quoted paths in diff headers are unsupported"
+fr = "les chemins entre guillemets dans les en-têtes de diff ne sont pas pris en charge"
+
+[patch.invalid_diff_paths]
+en = "invalid diff paths"
+fr = "chemins de diff invalides"
+
+[patch.orphan_no_newline_marker]
+en = "orphan no-newline marker"
+fr = "marqueur d’absence de saut de ligne orphelin"
+
+[patch.hunk_count_mismatch]
+en = "hunk count mismatch in {header}"
+fr = "nombre de lignes du bloc incohérent dans {header}"
+
+[patch.invalid_hunk_header]
+en = "invalid hunk header: {header}"
+fr = "en-tête de bloc invalide : {header}"
+
+[patch.invalid_hunk_range]
+en = "invalid hunk range: {header}"
+fr = "plage de lignes du bloc invalide : {header}"
+
+[patch.path_exists]
+en = "{path} already exists"
+fr = "{path} existe déjà"
+
+[patch.path_not_found]
+en = "{path} does not exist"
+fr = "{path} n’existe pas"
+
+[patch.mode_mismatch]
+en = "mode does not match for {path}"
+fr = "le mode ne correspond pas pour {path}"
+
+[patch.missing_binary_data]
+en = "binary patch has no data block"
+fr = "le patch binaire ne contient aucun bloc de données"
+
+[patch.hunk_before_file]
+en = "hunk position precedes file"
+fr = "le bloc est placé avant le début du fichier"
+
+[patch.hunk_does_not_apply]
+en = "hunk at line {line} does not apply"
+fr = "impossible d’appliquer le bloc à la ligne {line}"
+
+[patch.empty_binary_line]
+en = "empty binary data line"
+fr = "ligne de données binaires vide"
+
+[patch.invalid_binary_line_length]
+en = "invalid binary line length"
+fr = "longueur de ligne binaire invalide"
+
+[patch.truncated_base85_group]
+en = "truncated base85 group"
+fr = "groupe base85 tronqué"
+
+[patch.base85_overflow]
+en = "base85 overflow"
+fr = "dépassement de capacité en base85"
+
+[patch.binary_line_exceeds_payload]
+en = "binary line length exceeds payload"
+fr = "la longueur de la ligne binaire dépasse la taille des données utiles"
+
+[patch.invalid_zlib]
+en = "invalid zlib stream: {error}"
+fr = "flux zlib invalide : {error}"
+
+[patch.incomplete_zlib]
+en = "incomplete zlib stream"
+fr = "flux zlib incomplet"
+
+[patch.binary_payload_size]
+en = "binary payload size {actual} != {expected}"
+fr = "taille des données binaires utiles : {actual} != {expected}"
+
+[patch.invalid_base85_byte]
+en = "invalid base85 byte {byte}"
+fr = "octet base85 invalide : {byte}"
+
+[patch.delta_base_size_mismatch]
+en = "binary delta base size mismatch"
+fr = "taille de la base du delta binaire incohérente"
+
+[patch.truncated_delta_copy_offset]
+en = "truncated delta copy offset"
+fr = "décalage de copie du delta tronqué"
+
+[patch.truncated_delta_copy_size]
+en = "truncated delta copy size"
+fr = "taille de copie du delta tronquée"
+
+[patch.delta_copy_overflow]
+en = "delta copy overflow"
+fr = "dépassement de capacité lors de la copie du delta"
+
+[patch.delta_copy_exceeds_base]
+en = "delta copy exceeds base"
+fr = "la copie du delta dépasse les limites de la base"
+
+[patch.delta_insert_overflow]
+en = "delta insert overflow"
+fr = "dépassement de capacité lors de l’insertion du delta"
+
+[patch.truncated_delta_insert]
+en = "truncated delta insert"
+fr = "insertion du delta tronquée"
+
+[patch.invalid_zero_delta_opcode]
+en = "invalid zero delta opcode"
+fr = "code d’opération zéro invalide dans le delta"
+
+[patch.delta_result_length_mismatch]
+en = "delta result length mismatch"
+fr = "longueur du résultat du delta incohérente"
+
+[patch.truncated_delta_header]
+en = "truncated delta header"
+fr = "en-tête du delta tronqué"
+
+[patch.delta_varint_overflow]
+en = "delta varint overflow"
+fr = "dépassement de capacité du varint du delta"
+
+[patch.missing_index_base]
+en = "3-way patch lacks an index base object"
+fr = "le patch à trois voies ne contient pas d’objet de base dans l’index"
+
+[patch.missing_applied_path]
+en = "missing applied path {path}"
+fr = "chemin d’application manquant : {path}"
+
+[patch.unsafe_path]
+en = "unsafe patch path: {path}"
+fr = "chemin non sûr dans le patch : {path}"

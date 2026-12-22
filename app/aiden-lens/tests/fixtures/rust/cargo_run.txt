@@ -1,0 +1,5 @@
+[1m[92m   Compiling[0m lensfix v0.1.0 (/private/tmp/lensfix)
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`dev` profile [unoptimized + debuginfo]]8;;\ target(s) in 0.09s
+[1m[92m     Running[0m `target/debug/lensfix`
+hello from lensfix
+sum is 5

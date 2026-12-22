@@ -1,0 +1,9 @@
+==> old.txt <==
+alpha
+beta
+gamma
+
+==> new.txt <==
+alpha
+BETA
+gamma

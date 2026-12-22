@@ -1,0 +1,32 @@
+# devtools-animations: DevTools Animations drawer (Esc → Animations) recording the ⌘K palette's exit (Aiden's palette opens without one: its dim and card fading out as one group), held 60 ms in with the inspected timeline frozen; then the group scrubbed to its middle through the ruler.
+size 1440 900
+ready
+wait 600
+devtools
+target devtools
+size 1440 900
+wait 300
+click .dt-tabs > .dt-tab:nth-child(1)
+key Escape
+click .dt-drawer .dt-subtabs > .dt-subtab:nth-child(2)
+wait 300
+target main
+key Meta+k
+wait 400
+freeze-anims
+key Escape
+motion-at 60
+target devtools
+wait 400
+click .an-groups > .an-card:first-child
+# The frozen app serves the selection on a frame: one that keeps its clock (the leave timer due at
+# 140 ms must not fire), then the hold again.
+target main
+motion-at 0
+motion-at 60
+target devtools
+wait 300
+shot devtools-animations
+click .an-ruler
+wait 400
+shot devtools-animations-scrubbed

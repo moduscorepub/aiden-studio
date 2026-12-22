@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="app">
+		<section class="card">
+			<header class="header">
+				<div class="mark">
+					<svg class="spinner" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="2">
+						<circle cx="10" cy="10" r="9" stroke="#EAEAEA"/>
+						<path d="M3.636 3.636A9 9 0 0 1 16.364 3.636" stroke="#171717"/>
+					</svg>
+					<span class="done-mark"></span>
+				</div>
+				<h1 class="title"><span class="t-run">Deploying web</span><span class="t-done">Deployed web</span></h1>
+				<span class="counter"></span>
+			</header>
+			<div class="bar"><div class="fill"></div></div>
+			<ul class="steps">
+				<li class="step" style="--i:0"><span class="dot"></span>Cloning repository</li>
+				<li class="step" style="--i:1"><span class="dot"></span>Installing dependencies</li>
+				<li class="step" style="--i:2"><span class="dot"></span>Building</li>
+				<li class="step" style="--i:3"><span class="dot"></span>Deploying to edge</li>
+			</ul>
+		</section>
+	</main>
+</body>
+</html>

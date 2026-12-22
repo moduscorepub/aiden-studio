@@ -1,0 +1,7 @@
+[hello]
+en = "Hello {name}, {count}!"
+de = "Hallo {name}, {count}!"
+
+[title]
+en = "Title"
+de = "Titel"

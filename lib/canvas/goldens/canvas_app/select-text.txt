@@ -1,0 +1,25 @@
+# A short text box selected: corners only, nothing crowding the words.
+# Its corner scales the font with the box; its side rewraps the text and
+# the height follows.
+size 900 600
+seed empty
+run tool_text
+click 300 200
+type "Short note to resize"
+key Escape
+wait 300
+select all
+wait 300
+shot select-text
+down 461 211
+move 520 220
+move 622 232
+up 622 232
+wait 300
+shot select-text-scaled
+down 622 210
+move 560 210
+move 480 210
+up 480 210
+wait 300
+shot select-text-wrapped

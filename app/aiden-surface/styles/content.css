@@ -1,0 +1,1946 @@
+/* Aiden Surface Protocol (aiden-surface): content kinds — md, code, diff,
+   math, image. Text is the terminal's mono face at --sf-fs/--sf-lh
+   (surface.css); gutters, markers and headers opt out of selection. Code
+   and output lines (code, diff and shell rows, md fences) take Aiden's
+   Thicken text (--tv-thicken) and Cell width (--sf-ls: the face spaced to
+   --sf-cw); their heads, folds and chrome keep the plain face. */
+
+/* ---------- md: kit markdown, prose kept mono */
+@scope (.sf-region, .sf-text, .sf-md, .sf-code, .sf-diff, .sf-ansi, .sf-rows, .sf-math, .sf-image, .sf-media) {
+	.sf-md {
+		display: flex;
+		flex-direction: column;
+		gap: calc(0.5 * var(--sf-lh));
+		min-width: 0;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-md .md {
+		min-width: 0;
+		font: inherit;
+		color: var(--t1);
+		overflow-wrap: anywhere;
+	}
+	.sf-md .md > *:last-child {
+		margin-bottom: 0;
+	}
+	.sf-md .md p {
+		margin: 0 0 10px;
+	}
+	/* a pasted text's label (a mark with an `expansion`): a click shows the text */
+	.sf-md .sf-pasted {
+		cursor: pointer;
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+	.sf-md .md h1,
+	.sf-md .md h2,
+	.sf-md .md h3,
+	.sf-md .md h4 {
+		margin: calc(0.5 * var(--sf-lh)) 0 calc(0.25 * var(--sf-lh));
+		font-family: inherit;
+		font-weight: 600;
+		line-height: var(--sf-lh);
+		letter-spacing: 0;
+		color: var(--t1);
+	}
+	.sf-md .md > h1:first-child,
+	.sf-md .md > h2:first-child,
+	.sf-md .md > h3:first-child,
+	.sf-md .md > h4:first-child {
+		margin-top: 0;
+	}
+	.sf-md .md h1 {
+		font-size: 1.25em;
+	}
+	.sf-md .md h2 {
+		font-size: 1.15em;
+	}
+	.sf-md .md h3 {
+		font-size: 1.05em;
+	}
+	.sf-md .md h4,
+	.sf-md .md h4.h5 {
+		font-size: 1em;
+	}
+	.sf-md .md h4.h6 {
+		font-size: 1em;
+		font-weight: 500;
+		color: var(--t2);
+	}
+	/* Aiden's "Heading style". Annotated (the default,
+	   .sf-h-annotated on the regions): body size, 600, omp's mdHeading color,
+	   led by a quiet `#`…`######` marker in --t4, 14px above and 6px below.
+	   Sized: Geist titles a step above their prose, in em so a 12px shared
+	   context's stay as quiet as a 14px bubble's. */
+	.sf-h-annotated .sf-md .md :is(h1, h2, h3, h4) {
+		margin: 14px 0 6px;
+		font-size: 1em;
+		font-weight: 600;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	.sf-h-annotated .sf-md .md > :is(h1, h2, h3, h4):first-child {
+		margin-top: 0;
+	}
+	.sf-h-annotated .sf-md .md :is(h1, h2, h3, h4)::before {
+		font-weight: 400;
+		color: var(--t4);
+	}
+	.sf-h-annotated .sf-md .md h1::before {
+		content: '# ';
+	}
+	.sf-h-annotated .sf-md .md h2::before {
+		content: '## ';
+	}
+	.sf-h-annotated .sf-md .md h3::before {
+		content: '### ';
+	}
+	.sf-h-annotated .sf-md .md h4::before {
+		content: '#### ';
+	}
+	.sf-h-annotated .sf-md .md h4.h5::before {
+		content: '##### ';
+	}
+	.sf-h-annotated .sf-md .md h4.h6::before {
+		content: '###### ';
+	}
+	.sf-region:not(.sf-h-annotated) .sf-md .md :is(h1, h2, h3) {
+		margin: 14px 0 6px;
+		font-family: var(--sans);
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		color: var(--omp-mdHeading, var(--t1));
+	}
+	.sf-region:not(.sf-h-annotated) .sf-md .md h1 {
+		font-size: 1.2em;
+	}
+	.sf-region:not(.sf-h-annotated) .sf-md .md h2 {
+		font-size: 1.08em;
+	}
+	.sf-region:not(.sf-h-annotated) .sf-md .md h3 {
+		font-size: 1em;
+	}
+	.sf-md .md strong {
+		font-weight: 600;
+	}
+	.sf-md .md code {
+		font-family: inherit;
+		font-size: inherit;
+		padding: 0 0.3em;
+		border-radius: 4px;
+	}
+	.sf-md .md pre code {
+		padding: 0;
+		border-radius: 0;
+	}
+	/* the Reader and Spine chat styles draw omp's mono regions in the interface face: the family only
+	   (the region keeps the size and line the view measures by); code, output and the spinner's
+	   frames keep the terminal's, at the least specificity so the role sheets' looks win */
+	.sf-region:is(.sf-chat-reader, .sf-chat-spine) {
+		font-family: var(--sans);
+	}
+	:where(.sf-chat-reader, .sf-chat-spine)
+		:is(
+			.sf-code,
+			.sf-diff,
+			.sf-shell,
+			.sf-ansi,
+			.sf-rows,
+			.sf-editor,
+			.sf-input,
+			.sf-json,
+			.sf-math,
+			.sf-spin,
+			.sf-t-code
+		),
+	:where(.sf-chat-reader, .sf-chat-spine) .md pre,
+	:where(.sf-chat-reader, .sf-chat-spine) .sf-md .md code {
+		font-family: var(--tv-font, var(--mono)), 'Ioskeley Mono Term', monospace;
+	}
+	/* Aiden's "Markdown colors": Plain (no .sf-md-theme, Reader's and Spine's default) draws a chat's
+	   headings, inline code and bullets in ink, omp's terminal hues staying for code syntax, diff signs
+	   and status tones; Theme leaves them the theme's --omp-md* colors */
+	.sf-region:is(.sf-chat-reader, .sf-chat-spine, .sf-chat-console):not(.sf-md-theme) {
+		--omp-mdHeading: var(--t1);
+		--omp-mdListBullet: var(--t3);
+		--omp-mdCode: var(--t1);
+	}
+	/* a file path in prose or a whole code span (md.rs): the tool head's file badge — directory and
+	   position quiet, name strong — opening the file at its line like any link */
+	.sf-md .md .sf-t-path.sf-link {
+		color: var(--t1);
+		font-weight: 550;
+	}
+	.sf-md .md .sf-t-path.sf-link :is(.dir, .ln) {
+		color: var(--t3);
+		font-weight: 400;
+	}
+	/* a link to a file or folder the host found (files.rs): the Files pane's icon before its text, in
+	   the quiet ink, on the text's middle */
+	.sf-file-ic {
+		display: inline-block;
+		width: 1em;
+		height: 1em;
+		margin-right: 0.3em;
+		vertical-align: middle;
+		color: var(--t3);
+		> svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+	/* a generic file or folder icon (files.rs mark_entry) before a link in a row, list item, tree row
+	   or table cell, or a location chip's file glyph (`src/foo.ts:42`), until the link wears its
+	   file's own; status icons stay */
+	.sf-row:has(> .sf-text .sf-file-ic) > .sf-entry-icon:first-child,
+	.sf-item:has(> .sf-item-label .sf-file-ic) > .sf-entry-icon,
+	.sf-tree-row:has(> .sf-tree-lbl .sf-file-ic) > .sf-entry-icon,
+	.sf-tbl-c:has(> .sf-tbl-t .sf-file-ic) > .sf-entry-icon,
+	code.md-loc:has(.sf-file-ic) > .md-loc-ic {
+		display: none;
+	}
+	/* a commit chip's hash in the face code spans take here */
+	.sf-md .md a.md-commit {
+		font-family: var(--tv-font, var(--mono));
+	}
+	.sf-md .md ul,
+	.sf-md .md ol {
+		margin: 0 0 calc(0.5 * var(--sf-lh));
+		padding-left: calc(2 * var(--sf-cw));
+	}
+	.sf-md .md li {
+		margin: 0 0 4px;
+		padding-left: 2px;
+	}
+	.sf-md .md li::marker {
+		color: var(--omp-mdListBullet, var(--t3));
+	}
+	.sf-md .md ol li::marker {
+		font: inherit;
+		color: var(--t3);
+	}
+	.sf-md .md li > .li-t > ul,
+	.sf-md .md li > .li-t > ol {
+		margin: 0;
+	}
+	.sf-md .md .li-t > p {
+		margin: 0 0 calc(0.25 * var(--sf-lh));
+	}
+	.sf-md .md blockquote {
+		margin: 0 0 10px;
+		padding: 0 0 0 calc(1.5 * var(--sf-cw));
+		border-left: 2px solid var(--omp-mdQuoteBorder, var(--l3));
+		color: var(--omp-mdQuote, var(--t2));
+	}
+	.sf-md .md hr {
+		margin: calc(0.5 * var(--sf-lh)) 0;
+	}
+	/* a table wider than the text scrolls sideways under its first column, which stays: once anything
+	   is under it, it covers it with the pane's fill (at rest the pane shows through, whatever paints
+	   it); while columns hide past the right edge, that edge fades. Both timelines are inactive while
+	   everything fits */
+	.sf-md .md .tbl {
+		--tbl-bg: var(--bg-3);
+		margin: 12px 0;
+		/* Keep the pinned column above its neighbours, inside the table. */
+		isolation: isolate;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		border-radius: 0;
+		box-shadow: none;
+		background: none;
+		scroll-timeline-name: --tbl;
+		scroll-timeline-axis: inline;
+		animation: sf-tbl-edge linear both;
+		animation-timeline: scroll(self inline);
+	}
+	.sf-md .md tr:not(.md-det) > :is(th, td):first-child {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		animation: sf-tbl-pin linear both;
+		animation-timeline: --tbl;
+	}
+}
+@keyframes sf-tbl-pin {
+	1%,
+	to {
+		background-color: var(--tbl-bg);
+		box-shadow: 1px 0 0 var(--l1);
+	}
+}
+
+@keyframes sf-tbl-edge {
+	from,
+	96% {
+		mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+	}
+}
+
+/* Standalone Markdown and Spine overlay controls; Reader and Console reserve a row. */
+@scope (:root, .sf-chat-spine) to (.sf-chat-reader, .sf-chat-console) {
+	.sf-md .md .code.head-shown > .code-head {
+		margin: 4px 4px 0;
+	}
+	.sf-md .md .code:not(.head-shown) {
+		display: flex;
+		flex-direction: column;
+		& > .code-head {
+			top: 4px;
+			align-self: flex-end;
+			margin: 0 4px calc(-1 * var(--head-height)) 0;
+		}
+	}
+}
+
+/* tables share the surrounding prose's line box: a cell-height pitch under sans prose is shorter than
+   an inline code chip's padded background, so chips on wrapped lines overlap their neighbours */
+@scope (.sf-region, .sf-text, .sf-md, .sf-code, .sf-diff, .sf-ansi, .sf-rows, .sf-math, .sf-image, .sf-media) {
+	.sf-md .md table {
+		width: auto;
+		font-size: inherit;
+		line-height: inherit;
+		-aiden-table-break: 16em;
+		-aiden-table-floor: min(14em, 45%);
+	}
+	/* cells keep their words whole: `anywhere` (from .md) drops a column's min-content to one letter, so auto
+	   layout split "Before" to fund the wide column. `break-word` breaks only a word longer than 16em (an
+	   identifier, a path), and only when the table is short of room, rather than let it widen its column
+	   while the prose beside it is squeezed to a word a line and the table scrolls */
+	.sf-md .md th,
+	.sf-md .md td {
+		padding: 3px 16px 3px 0;
+		background: none;
+		border-bottom: 1px solid var(--l1);
+		overflow-wrap: break-word;
+	}
+	.sf-md .md th {
+		border-bottom-color: var(--l2);
+		font-weight: 550;
+		color: var(--t2);
+	}
+	.sf-md .md tr:last-child td {
+		border-bottom: 0;
+	}
+	.sf-md .md td {
+		font-variant-numeric: tabular-nums;
+	}
+	.sf-md .md th {
+		font-size: inherit;
+	}
+	/* in a cell a chip flows with the text: as an atomic box it wraps into a block of its own, its lines at
+	   the chip's tight line-height and the punctuation after it pushed onto a line of its own */
+	.sf-md .md td code {
+		display: inline;
+		font-size: inherit;
+	}
+	.sf-md .md .callout {
+		margin: 0 0 calc(0.5 * var(--sf-lh));
+		.co-body > :last-child {
+			margin-bottom: 0;
+		}
+	}
+	.sf-md .md .math-display {
+		margin: calc(0.25 * var(--sf-lh)) 0 calc(0.5 * var(--sf-lh));
+	}
+	.sf-md .md.copy-target,
+	.sf-md .md.copy-target .code {
+		background-image: linear-gradient(var(--fill-2), var(--fill-2));
+	}
+	.sf-md .md .code {
+		position: relative;
+		overflow: clip;
+		margin: 12px 0;
+		border-radius: 10px;
+		box-shadow: none;
+		background: var(--bg-4);
+	}
+	.sf-md .md .code-head {
+		--head-height: 22px;
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		gap: 6px;
+		height: var(--head-height);
+		padding: 0 0 0 8px;
+		border: 0;
+		border-radius: 6px;
+		font-size: 11px;
+		background: var(--bg-4);
+		opacity: 0;
+		transition: opacity 0.15s var(--ease);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-md .md .code:hover > .code-head,
+	.sf-md .md .code-head:focus-within,
+	.sf-md .md .code.head-shown > .code-head {
+		opacity: 1;
+	}
+	/* an icon head (an `md` node's icons): square buttons, their words in title and aria-label */
+	.sf-md .md .code-head > .code-icon {
+		justify-content: center;
+		width: 22px;
+		padding: 0;
+	}
+	.sf-md .md .code-head > .code-icon .ico {
+		width: 12px;
+		height: 12px;
+	}
+	/* fences, diffs and diagram sources take the user's Tab width (Env::tab_width) */
+	.sf-md .md .code pre,
+	.sf-md .md .mfig-src {
+		tab-size: var(--sf-tab);
+	}
+	/* diff fences measure their rows by it (markdown.css draws them in --md-tab) and use the same
+	   split breakpoint as `diff` nodes (kinds/diff) */
+	.sf-md .md .md-diff {
+		--md-tab: var(--sf-tab);
+		--md-split-at: calc(112 * var(--sf-cw));
+	}
+	/* and are code: the terminal's thickening and cell width (a sheet setting its own size resets the
+	   spacing, which fits --sf-fs only) */
+	.sf-md .md .code pre,
+	.sf-md .md :is(.mfig-src, .mmd-fallback) {
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+	}
+	.sf-md .md .code pre {
+		padding: 10px 12px;
+		font: inherit;
+		line-height: var(--sf-lh);
+		scrollbar-width: thin;
+		mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+		-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+	}
+	/* Wrap code (Env::wrap_code: .sf-wrap-code on the regions): a fence's long lines wrap at the
+	   block's width, so nothing scrolls sideways under an edge fade */
+	.sf-region.sf-wrap-code .sf-md .md .code pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		overflow-x: hidden;
+		mask-image: none;
+		-webkit-mask-image: none;
+	}
+	/* runs (kinds::run): Run sits before Copy and stays up while its command runs; the output under the
+	   code is a mini terminal over a quiet foot line (state · time · clear) */
+	.sf-md .md .code-head > .code-run {
+		gap: 5px;
+	}
+	/* Copy → Copied (and back) changes in place: the button's own text dissolves into the new
+	   word out of a small blur, nothing slides */
+	.sf-md .md .code-head > .code-copy {
+		-aiden-text-effect: morph;
+		-aiden-text-scale: 0.96 0.96;
+		-aiden-text-blur: 2px;
+		-aiden-text-duration: 180ms;
+	}
+	.sf-md .md .code-head > .code-run .ico,
+	.sf-md .md .code-out-clear .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-md .md .code-head > .code-run[aria-disabled='true'] {
+		opacity: 0.6;
+		pointer-events: none;
+	}
+	.sf-md .md .code.running > .code-head {
+		opacity: 1;
+	}
+	.sf-md .md .code-out {
+		padding: 8px 12px 2px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-md .md .code-out-foot {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 26px;
+		font: 500 12px/1 var(--sans);
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-md .md .code-out-state {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.sf-md .md .code-out-state[data-tone='ok'] {
+		color: var(--ok-ink);
+	}
+	.sf-md .md .code-out-state[data-tone='bad'] {
+		color: var(--bad-ink);
+	}
+	.sf-md .md .code-out-state[data-tone='live']::before {
+		content: '';
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--live);
+		animation: sf-pulse 1.2s var(--ease) infinite;
+	}
+	.sf-md .md .code-out-time {
+		flex: none;
+		font: 12px/1 var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.sf-md .md .code-out-clear {
+		flex: none;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		margin-left: auto;
+		padding: 0;
+		color: var(--t3);
+	}
+	.sf-md .md .code-out-clear.sf-hidden {
+		display: none;
+	}
+	/* figures: a fence-like --bg-4 block instead of kit's page card (no dot grid, no 120px floor), a
+	   head row naming the kind over it: a 3D model's stage, a drawing's code (Source pressed, a diagram
+	   mermaid rejects), and in the Console chat every figure; wide drawings shrink to the column */
+	.sf-md .md .mfig {
+		margin: 12px 0;
+		border-radius: 10px;
+		background: var(--bg-4);
+		box-shadow: none;
+		overflow: hidden;
+	}
+	.sf-md .md .mfig-head {
+		gap: 6px;
+		height: 28px;
+		padding: 0 6px 0 12px;
+		border-bottom: 0;
+		font: 11px/1 var(--sans);
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-md .md .mfig-head .ico {
+		width: 12px;
+		height: 12px;
+	}
+	/* its actions (Source, Copy, Open) as quiet as a fence's Copy, short enough to clear the head's rule */
+	.sf-md .md .mfig-head > .btn {
+		height: 22px;
+		padding: 0 8px;
+		gap: 5px;
+		border-radius: var(--ctl-r-sm);
+		font: inherit;
+		color: var(--t3);
+	}
+	.sf-md .md .mfig-head > .btn:hover {
+		color: var(--t1);
+	}
+	.sf-md .md .mfig-head > .btn.on {
+		background: var(--fill-2);
+		--btn-shadow: 0 0 0 0 transparent;
+		color: var(--t1);
+	}
+	.sf-md .md .mfig-body {
+		min-height: 0;
+		padding: 4px 12px 12px;
+		background: none;
+		scrollbar-width: thin;
+	}
+	/* drawings (SVG figures, mermaid diagrams, SVG images' var(--fg) …) color through the host theme's
+	   omp tokens (--omp-*), Aiden's own tokens where it has none, on the paper of the figure card they
+	   sit in. Set on the markdown, not the figure: a diagram reads its colors from its nearest styled
+	   ancestor while its figure is still being built (diagram.rs) */
+	.sf-md,
+	.sf-image {
+		--fig-paper: var(--bg-4);
+		--fig-fg: var(--omp-text, var(--tv-fg, var(--t1)));
+		--fig-muted: var(--omp-muted, var(--sf-c-muted));
+		--fig-surface: var(--l1);
+		--fig-border: var(--l3);
+		--fig-accent: var(--omp-accent, var(--sf-c-accent));
+		--fig-success: var(--omp-success, var(--sf-c-success));
+		--fig-warning: var(--omp-warning, var(--sf-c-warning));
+		--fig-error: var(--omp-error, var(--sf-c-error));
+		/* the series take the keyword's hue and turn as mermaid.css's do (set again: they resolve
+		   against this keyword) */
+		--fig-c1: light-dark(
+			oklch(from var(--omp-syntaxKeyword, var(--tk-keyword)) 0.65 clamp(0.12, c, 0.17) h),
+			oklch(from var(--omp-syntaxKeyword, var(--tk-keyword)) 0.68 clamp(0.11, c, 0.14) h)
+		);
+		--fig-c2: oklch(from var(--fig-c1) l c calc(h + 120));
+		--fig-c3: oklch(from var(--fig-c1) l c calc(h + 240));
+		--fig-c4: oklch(from var(--fig-c1) l c calc(h + 60));
+		--fig-c5: oklch(from var(--fig-c1) l c calc(h + 180));
+		--fig-c6: oklch(from var(--fig-c1) l c calc(h + 300));
+	}
+	.sf-md .md .mfig-body .mmd-fallback {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font: inherit;
+		line-height: var(--sf-lh);
+		color: var(--omp-mdCodeBlock, var(--t2));
+	}
+	:where(.sf-chat-reader, .sf-chat-spine) .sf-md {
+		--fig-paper: var(--bg-4);
+	}
+	/* drawings (mermaid diagrams, SVG figures) in the Reader and Spine chats are pictures, as a reply's
+	   images are: centered at their own size on the paper they are drawn on (--fig-paper), lifted by a
+	   hairline ring and a soft shadow. The head's kind goes, the picture names
+	   itself; its tools (Source, Copy, Open) float in the corner as icons on glass while the pointer is
+	   over the figure or focus is in it, their words their tooltips (hooks.sources) */
+	:where(.sf-chat-reader, .sf-chat-spine)
+		.sf-md
+		.md
+		.mfig:is([data-m], .sfig):not(.source, :has(> .failed)) {
+		position: relative;
+		justify-self: center;
+		max-width: 100%;
+		margin: 8px 0 14px;
+		background: none;
+		overflow: visible;
+		> .mfig-body {
+			padding: 14px 16px;
+			border-radius: inherit;
+			background: var(--fig-paper);
+			box-shadow:
+				0 0 0 1px var(--l1),
+				var(--sf-lift);
+			transition: box-shadow 0.15s var(--ease);
+			/* a diagram still being laid out holds a line of the column */
+			> .mmd-wait {
+				width: 240px;
+			}
+		}
+		> .mfig-body.mfig-zoom:hover {
+			box-shadow:
+				0 0 0 1px var(--l3),
+				var(--sf-lift);
+		}
+		/* the figure's tools: clear glass over the figure under a local dim, bold white glyphs; the
+		   glass forms as they show */
+		> .mfig-head {
+			position: absolute;
+			top: 6px;
+			right: 6px;
+			z-index: 1;
+			gap: 0;
+			height: 28px;
+			padding: 0 2px;
+			border-radius: 8px;
+			background: rgb(0 0 0 / 35%);
+			backdrop-filter: none;
+			box-shadow: var(--pop-shadow);
+			color-scheme: dark;
+			color: #fff;
+			--t1: var(--glass-t1);
+			--t2: var(--glass-t1);
+			--t3: var(--glass-t2);
+			--l1: var(--glass-l1);
+			--l2: var(--glass-l2);
+			opacity: 0;
+			pointer-events: none;
+			transition:
+				opacity 0.15s var(--ease),
+				backdrop-filter 0.15s var(--ease);
+			> :is(.ico, span) {
+				display: none;
+			}
+			/* each tool its icon: the word, its name, is drawn at no size */
+			> .btn {
+				justify-content: center;
+				width: 24px;
+				height: 24px;
+				padding: 0;
+				gap: 0;
+				font-size: 0;
+				.ico {
+					width: 14px;
+					height: 14px;
+				}
+			}
+		}
+		/* a figure still being written has no tools */
+		> .mfig-head:not(:has(> .btn)) {
+			display: none;
+		}
+		&:hover > .mfig-head,
+		&:focus-within > .mfig-head {
+			opacity: 1;
+			backdrop-filter: glass(clear);
+			pointer-events: auto;
+		}
+	}
+	/* a figure's source (its Source toggle) set like the fences around it, in the figure's body room */
+	.sf-md .md .mfig-src {
+		padding: 4px 12px 12px;
+		font: inherit;
+		line-height: var(--sf-lh);
+		color: var(--omp-mdCodeBlock, var(--t2));
+		scrollbar-width: thin;
+	}
+	/* the tail of a streaming document is provisional */
+	.sf-md .md.streaming > *:last-child {
+		opacity: 0.86;
+	}
+	/* streaming caret: a 2px accent bar after the last glyph, pulsing */
+	.sf-md .md.streaming > :is(p, h1, h2, h3, h4):last-child::after,
+	.sf-md .md.streaming > :is(ul, ol):last-child > li:last-child > .li-t::after {
+		content: '';
+		display: inline-block;
+		width: 2px;
+		height: 1.15em;
+		margin-left: 2px;
+		vertical-align: -0.2em;
+		border-radius: 1px;
+		background: var(--accent);
+		animation: sf-pulse 1.2s var(--ease) infinite;
+	}
+
+	/* ---------- math */
+	.sf-math {
+		min-width: 0;
+		user-select: text;
+		-webkit-user-select: text;
+	}
+	.sf-math .md {
+		font: inherit;
+		color: var(--t1);
+	}
+	.sf-math .md p {
+		margin: 0;
+	}
+	.sf-math .md .math-display {
+		margin: calc(0.25 * var(--sf-lh)) 0;
+	}
+
+	/* ---------- code */
+	.sf-code,
+	.sf-diff {
+		min-width: 0;
+		border-radius: 8px;
+		background: var(--bg-4);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		overflow: hidden;
+		user-select: text;
+		-webkit-user-select: text;
+		/* the user's Tab width (Env::tab_width) */
+		tab-size: var(--sf-tab);
+	}
+	/* The source's full height belongs to its enclosing scroller, including
+	   its unmounted lines; clipping must not make it shrink to the viewport. */
+	.sf-code {
+		flex-shrink: 0;
+	}
+	.sf-code-head {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: 26px;
+		padding: 0 10px;
+		border-bottom: 1px solid var(--l1);
+		font: 500 12px/1 var(--sans);
+		color: var(--t1);
+		white-space: nowrap;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-code-head .ico {
+		flex: none;
+		width: 13px;
+		height: 13px;
+		color: var(--t3);
+	}
+	.sf-code-path {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-code-path .dir {
+		color: var(--t3);
+	}
+	.sf-code-body {
+		padding: 4px 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+	}
+	/* a preview: the first N drawn lines (--sf-clamp, inline on the body) under a bottom fade; the body stays the
+	   rows' clip, so the engine mounts only the rows it reaches. Content-box: the clamp is the lines' height, the
+	   body keeps its padding around them. */
+	.sf-code.clamped > .sf-code-body {
+		box-sizing: content-box;
+		max-height: var(--sf-clamp);
+		mask-image: linear-gradient(180deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(
+			180deg,
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+	}
+	/* its button (looks: data.css, with .sf-ansi-more): inside the block's rounded well */
+	.sf-code > .sf-code-more {
+		margin: 0 0 4px 4px;
+	}
+	.sf-code-lines {
+		min-width: 0;
+	}
+	/* the source lines, numbers included, in the terminal's thickening and cell width; a fold row's
+	   label, note and action are chrome */
+	.sf-code-lines > .sf-ln:not(.sf-fold) {
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+	}
+	.sf-ln {
+		display: flex;
+		min-height: var(--sf-lh);
+		white-space: pre;
+	}
+	.sf-code.wrap .sf-ln {
+		white-space: pre-wrap;
+	}
+	.sf-code.wrap .sf-lt {
+		overflow-wrap: anywhere;
+	}
+	.sf-code:not(.wrap) .sf-ln {
+		height: var(--sf-lh);
+		min-height: 0;
+	}
+	.sf-gut {
+		display: none;
+		flex: none;
+		width: calc(var(--sf-gw) + 20px);
+		padding: 0 10px;
+		text-align: right;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-code.numbers .sf-gut {
+		display: block;
+	}
+	/* where the numbers jump (`nums`): a `…` in the gutter, in line with the numbers */
+	.sf-ln.sf-gap > .sf-gut {
+		display: block;
+	}
+	.sf-lt {
+		flex: 1;
+		min-width: 0;
+		padding: 0 12px;
+	}
+	.sf-code.numbers .sf-lt {
+		padding-left: 2px;
+	}
+	/* a marked line: a bar at its edge and its number in the mark color (--mk). Status tones also
+	   tint the row; `accent` marks (search matches) stay in the gutter with their chroma capped,
+	   whatever the theme's accent, so a run of them never reads as a diff */
+	.sf-ln.mk {
+		--mk: var(--tc);
+		box-shadow: inset 2px 0 0 rgb(from var(--mk) r g b/70%);
+	}
+	.sf-ln.mk[data-tone='accent'] {
+		--mk: oklch(from var(--tc) l min(c, 0.06) h);
+	}
+	.sf-ln.mk:not([data-tone='accent']) {
+		background: light-dark(rgb(from var(--tc) r g b/8%), rgb(from var(--tc) r g b/11%));
+	}
+	/* the heat ramp (code.rs HEAT_LEVELS): level N (--sf-wash-N) a wash from untinted to strong whose
+	   hue warms from amber to red as it rises (--sf-heat-lo/-hi) */
+	.sf-code {
+		--sf-wash-0: transparent;
+		--sf-wash-1: color-mix(in srgb, var(--sf-heat-lo) 5%, transparent);
+		--sf-wash-2: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 11%, var(--sf-heat-lo)) 7%,
+			transparent
+		);
+		--sf-wash-3: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 22%, var(--sf-heat-lo)) 9%,
+			transparent
+		);
+		--sf-wash-4: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 33%, var(--sf-heat-lo)) 11%,
+			transparent
+		);
+		--sf-wash-5: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 44%, var(--sf-heat-lo)) 14%,
+			transparent
+		);
+		--sf-wash-6: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 56%, var(--sf-heat-lo)) 17%,
+			transparent
+		);
+		--sf-wash-7: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 67%, var(--sf-heat-lo)) 20%,
+			transparent
+		);
+		--sf-wash-8: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 78%, var(--sf-heat-lo)) 23%,
+			transparent
+		);
+		--sf-wash-9: color-mix(
+			in srgb,
+			color-mix(in oklch, var(--sf-heat-hi) 89%, var(--sf-heat-lo)) 27%,
+			transparent
+		);
+		--sf-wash-10: color-mix(in srgb, var(--sf-heat-hi) 32%, transparent);
+	}
+	/* A wash replaces the tone tint, even under a translucent gradient.
+	   The row binds just its background color or image to the ramp above. */
+	.sf-code-lines > .sf-ln.wash {
+		background: none;
+	}
+	/* with no tint of their own, search matches stand out by fading the lines around them; a
+	   toneless line with a heat or a wash keeps its wash and fades only its text */
+	.sf-code.matches .sf-ln:not(.mk):not([data-heat]):not(.wash):not(.sf-fold) {
+		opacity: 0.5;
+	}
+	.sf-code.matches .sf-ln:is([data-heat], .wash):not(.mk) > :is(.sf-gut, .sf-lt) {
+		opacity: 0.5;
+	}
+	.sf-ln.mk .sf-gut {
+		color: var(--mk);
+	}
+	.sf-ln.mk .sf-em {
+		background: light-dark(rgb(from var(--mk) r g b/24%), rgb(from var(--mk) r g b/30%));
+		border-radius: 3px;
+	}
+	/* a line cut at its drawn length: what was left out (code and diff rows) */
+	.sf-elided {
+		margin-left: 8px;
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* an open fold's lines: what the model did not see, dimmed under their head */
+	.sf-ln.folded > .sf-lt {
+		opacity: 0.55;
+	}
+	/* a fold (code.rs `folds`): a run of lines drawn as one row until opened — its label in mono, a
+	   sparkline of its lines' heat (cut-though-hot ones in their tone), a note and an action. Muted
+	   when untoned; a tone tints it faintly, `error` more and with an edge. Open, its head says what
+	   the model saw in place of the lines under it. */
+	.sf-code .sf-ln.sf-fold {
+		align-items: center;
+		border-radius: 4px;
+		background: var(--fill-2);
+		color: var(--t3);
+		white-space: nowrap;
+		overflow: hidden;
+		cursor: pointer;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-code .sf-ln.sf-fold[data-tone] {
+		background: light-dark(rgb(from var(--tc) r g b/6%), rgb(from var(--tc) r g b/9%));
+	}
+	.sf-code .sf-ln.sf-fold[data-tone='error'] {
+		background: light-dark(rgb(from var(--tc) r g b/10%), rgb(from var(--tc) r g b/14%));
+		box-shadow: inset 2px 0 0 rgb(from var(--tc) r g b/70%);
+	}
+	/* a row: the tint lands at once and eases away */
+	.sf-code .sf-ln.sf-fold {
+		transition: background-color 0.15s var(--ease);
+	}
+	.sf-code .sf-ln.sf-fold:hover {
+		background: var(--fill-3);
+		transition-duration: 0s;
+	}
+	.sf-code .sf-ln.sf-fold[data-tone]:hover {
+		background: light-dark(rgb(from var(--tc) r g b/13%), rgb(from var(--tc) r g b/18%));
+	}
+	.sf-code .sf-ln.sf-fold:focus-visible {
+		outline: 1px solid var(--accent);
+		outline-offset: -1px;
+	}
+	.sf-code .sf-ln.sf-fold.open {
+		background: none;
+		box-shadow: inset 0 -1px 0 var(--l1);
+	}
+	.sf-fold-label {
+		flex: 0 1 auto;
+		min-width: 0;
+		margin-left: 12px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--t3);
+	}
+	.sf-code.numbers .sf-fold-label {
+		margin-left: 2px;
+	}
+	.sf-fold-says {
+		font-family: var(--sans);
+	}
+	.sf-fold-seen {
+		color: var(--t2);
+	}
+	.sf-fold-spark {
+		display: flex;
+		flex: none;
+		align-items: flex-end;
+		gap: 1px;
+		height: 10px;
+		margin-left: 10px;
+	}
+	.sf-fold.open > .sf-fold-spark {
+		display: none;
+	}
+	.sf-fold-spark > i {
+		flex: none;
+		width: 2px;
+		height: calc(var(--h) * 100%);
+		min-height: 1px;
+		border-radius: 1px;
+		background: var(--t4);
+	}
+	.sf-fold-spark > i[data-tone] {
+		background: var(--tc);
+	}
+	.sf-fold-note {
+		flex: 0 1 auto;
+		min-width: 0;
+		margin-left: 10px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-family: var(--sans);
+		color: var(--t3);
+	}
+	.sf-fold[data-tone] > .sf-fold-note {
+		color: var(--tc);
+	}
+	.sf-fold-act {
+		flex: none;
+		margin-left: auto;
+		padding: 0 12px 0 10px;
+		font-family: var(--sans);
+		color: var(--t3);
+	}
+	.sf-fold:hover > .sf-fold-act {
+		color: var(--t1);
+	}
+
+	/* ---------- code overview: the strip above a code element's lines (kinds/code/overview.rs) —
+	   one bar per line or bucket of lines (height = heat, colour = the line's tone), a band under
+	   the runs of lines outside folds, and a bracket over the lines in view; click/drag scrolls */
+	.sf-code-map {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		box-sizing: border-box;
+		width: 100%;
+		height: 56px;
+		padding: 2px 0;
+		margin: 0 0 6px;
+		cursor: pointer;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	/* bars are at most 4px wide: few lines draw thin bars, each centered in its line's share of the
+	   strip (where the band and the bracket place that line), not slabs */
+	.sf-map-bars {
+		display: flex;
+		flex: none;
+		align-items: flex-end;
+		justify-content: space-around;
+		gap: 1px;
+		height: 42px;
+	}
+	.sf-map-bars > .b {
+		flex: 1 1 0;
+		min-width: 0;
+		max-width: 4px;
+		height: calc(var(--h) * 100%);
+		min-height: 2px;
+		border-radius: 1px 1px 0 0;
+		background: var(--tc);
+	}
+	.sf-map-bars > .b:not([data-tone]) {
+		background: var(--fill-4);
+	}
+	/* folded lines draw faint unless toned: a toned one (cut though hot) keeps its colour */
+	.sf-map-bars > .b.f:not([data-tone]) {
+		background: var(--t3);
+		opacity: 0.35;
+	}
+	.sf-map-band {
+		position: relative;
+		flex: none;
+		height: 6px;
+	}
+	.sf-map-band > .r {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--a) * 100%);
+		width: calc(var(--w) * 100%);
+		border-radius: 2px;
+		background: var(--accent);
+		opacity: 0.55;
+	}
+	/* the lines in view: a soft lens over their bars and band, not an outline floating over them */
+	.sf-map-view {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--a) * 100%);
+		width: calc(var(--w) * 100%);
+		min-width: 3px;
+		box-sizing: border-box;
+		border-radius: 4px;
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px
+			light-dark(rgb(from var(--t1) r g b/16%), rgb(from var(--t1) r g b/22%));
+		pointer-events: none;
+	}
+
+	/* ---------- shell: host-produced semantic presentation, never a second shell parser.
+	   In a run box (omp.run, omp-tools.css) the shell is the command segment, exactly where the plain
+	   command code sat: no fill, ring, padding or output of its own; the box's segment padding and
+	   hairlines frame it and the box's own output segment and foot follow. Its only chrome is the
+	   Raw/Pseudo switch, on the first line's right edge (the first line leaves it room,
+	   --sv-tools-w); markers hang in the segment's left padding, so code starts at the same edge the
+	   plain command did. */
+	.sf-shell {
+		--sv-tools-w: 56px;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		color: var(--t1);
+		user-select: text;
+		-webkit-user-select: text;
+		tab-size: var(--sf-tab);
+	}
+	.sf-shell-main {
+		position: relative;
+		min-width: 0;
+		min-height: var(--sf-lh);
+	}
+	.sf-shell-toolbar {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		/* exactly the corner the first row reserves (.sf-shell-tools-gap) */
+		box-sizing: border-box;
+		width: var(--sv-tools-w);
+		padding-left: 6px;
+		height: var(--sf-lh);
+		font: 500 11px/1 var(--sans);
+		letter-spacing: 0.01em;
+	}
+	.sf-shell-toolbar,
+	.sf-shell-g,
+	.sf-shell-effects,
+	.sf-shell-m,
+	.sf-shell-annotations,
+	.sf-shell-pane-title,
+	.sf-shell-replay {
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-shell-view-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 16px;
+		padding: 0 5px;
+		border: none;
+		border-radius: 4px;
+		background: transparent;
+		color: var(--t4);
+		font: inherit;
+		white-space: nowrap;
+		cursor: pointer;
+		box-shadow: inset 0 0 0 1px var(--l2);
+	}
+	.sf-shell-view-toggle:hover,
+	.sf-shell-view-toggle:focus-visible {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	.sf-shell-view-toggle:focus-visible {
+		outline: 1px solid var(--accent);
+		outline-offset: 1px;
+	}
+	/* Panes keep their natural height (flex-start) so a clamp measures what it hides. */
+	.sf-shell-panes {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 4px 16px;
+		min-width: 0;
+	}
+	/* the folded command preview (shell.rs fit): N drawn lines, each pane scrolled (--sv-off) to keep
+	   the cursor in sight, the scope heads enclosing the first line pinned above (.sf-shell-pins).
+	   Only the panes clip, the controls stay on the first visible line; an edge fades only where lines
+	   hide past it, and under pins their hairline marks it instead */
+	.sf-shell.clamped .sf-shell-panes {
+		max-height: var(--sf-clamp);
+		overflow: hidden;
+		/* the clip reaches into the segment's left padding, where the playhead and × hang */
+		margin-left: calc(-1 * var(--sf-cw, 7.2px) - 3px);
+		padding-left: calc(var(--sf-cw, 7.2px) + 3px);
+	}
+	/* a clamped command lays out only the rows near its clip: the panes hold their height, so the
+	   rows far past it stand in at a line (shell.rs render clamps a long one before it lays out) */
+	.sf-shell.clamped .sf-shell-panes > :is(.sf-shell-original, .sf-shell-visual) > .sf-shell-row {
+		content-visibility: auto;
+		contain-intrinsic-height: auto var(--sf-lh);
+	}
+	.sf-shell.clamped.sv-below .sf-shell-panes {
+		mask-image: linear-gradient(180deg, #000 calc(100% - 2.2 * var(--sf-lh)), transparent);
+		-webkit-mask-image: linear-gradient(
+			180deg,
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+	}
+	.sf-shell.clamped.sv-above:not(.sv-pinned) .sf-shell-panes {
+		mask-image: linear-gradient(180deg, transparent, #000 calc(1.6 * var(--sf-lh)));
+		-webkit-mask-image: linear-gradient(180deg, transparent, #000 calc(1.6 * var(--sf-lh)));
+	}
+	.sf-shell.clamped.sv-above.sv-below:not(.sv-pinned) .sf-shell-panes {
+		mask-image: linear-gradient(
+			180deg,
+			transparent,
+			#000 calc(1.6 * var(--sf-lh)),
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+		-webkit-mask-image: linear-gradient(
+			180deg,
+			transparent,
+			#000 calc(1.6 * var(--sf-lh)),
+			#000 calc(100% - 2.2 * var(--sf-lh)),
+			transparent
+		);
+	}
+	.sf-shell-original,
+	.sf-shell-visual {
+		margin-top: var(--sv-off, 0px);
+	}
+	/* it glides after the playhead; the write head of a streaming command it keeps at once */
+	.sf-shell.sv-glide .sf-shell-panes > :is(.sf-shell-original, .sf-shell-visual) {
+		transition: margin-top 0.2s var(--out);
+	}
+	/* scrolled split panes: the visual pane's first visible line runs under the controls */
+	.sf-shell.clamped.sv-above .sf-shell-panes.split > .sf-shell-visual {
+		padding-right: var(--sv-tools-w);
+	}
+	/* the pinned scope heads: copies of the rows, one line each, never wrapping or taking input */
+	.sf-shell-pins {
+		pointer-events: none;
+	}
+	.sf-shell.sv-pinned .sf-shell-pins {
+		box-shadow: 0 1px 0 var(--l1);
+	}
+	.sf-shell-pins > .sf-shell-row {
+		height: var(--sf-lh);
+		overflow: hidden;
+		white-space: pre;
+	}
+	.sf-shell-pins .sf-shell-line {
+		flex-wrap: nowrap;
+		overflow: hidden;
+	}
+	.sf-shell-pins .sf-shell-t {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* a command still streaming in: its last line is provisional and the caret marks the write head,
+	   as in streaming Markdown */
+	.sf-shell.sv-stream .sf-shell-visual > .sf-shell-row:last-child .sf-shell-segment {
+		opacity: 0.86;
+	}
+	.sf-shell.sv-stream .sf-shell-visual > .sf-shell-row:last-child .sf-shell-t::after {
+		content: '';
+		display: inline-block;
+		width: 2px;
+		height: 1.15em;
+		margin-left: 2px;
+		vertical-align: -0.2em;
+		border-radius: 1px;
+		background: var(--accent);
+		animation: sf-pulse 1.2s var(--ease) infinite;
+	}
+	/* its button (looks: data.css .sf-code-more) */
+	.sf-shell > .sf-shell-more {
+		align-self: flex-start;
+	}
+	.sf-shell-original,
+	.sf-shell-visual {
+		min-width: 0;
+		flex: 1 1 280px;
+	}
+	.sf-shell-original {
+		padding-right: 12px;
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	/* The controls' corner: the first visual row ends in a flex spacer (shell.rs reserve_tools), so its
+	   code, notes and meta all stop before the controls; split panes reserve it on their titles. */
+	.sf-shell-tools-gap {
+		flex: none;
+		width: var(--sv-tools-w);
+	}
+	.sf-shell-pane-title {
+		padding-right: var(--sv-tools-w);
+	}
+	.sf-shell-pane-title {
+		height: var(--sf-lh);
+		font: 500 11px/1 var(--sans);
+		line-height: var(--sf-lh);
+		color: var(--t4);
+	}
+	/* one source line per row; a long line wraps under its own indent like the plain command. Rows
+	   are the command's text: the terminal's thickening and cell width (the pane titles and controls
+	   beside them keep the UI face) */
+	.sf-shell-row {
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+		display: flex;
+		align-items: baseline;
+		min-height: var(--sf-lh);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	/* failure × and the playhead hang in the segment's left padding: no gutter column */
+	.sf-shell-g {
+		flex: none;
+		display: inline-flex;
+		justify-content: flex-end;
+		width: var(--sf-cw, 7.2px);
+		margin-left: calc(-1 * var(--sf-cw, 7.2px) - 3px);
+		margin-right: 3px;
+		color: var(--sf-c-error);
+		white-space: pre;
+	}
+	.sf-shell.sv-inspector .sf-shell-g {
+		width: 1.4em;
+		margin: 0;
+	}
+	.sf-shell-effects {
+		flex: none;
+		color: var(--t3);
+	}
+	.sf-shell-part-g {
+		color: var(--sf-c-error);
+		margin-right: 3px;
+	}
+	.sf-shell-effect {
+		padding-right: 4px;
+		cursor: help;
+	}
+	/* The code and its notes, indented to the row's depth: a line wraps the notes under the code
+	   (flush with it, column-gap only parts neighbors) instead of narrowing the code for them. */
+	.sf-shell-line {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 1.4em;
+		min-width: 0;
+		padding-left: calc(2 * var(--sf-shell-d, 0) * var(--sf-cw, 7.2px));
+	}
+	.sf-shell-t {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+	.sf-shell-m {
+		flex: none;
+		padding-left: 1.4em;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+		white-space: pre;
+	}
+	.sf-shell-row.st-fail > .sf-shell-m {
+		color: var(--sf-c-error);
+	}
+	/* Dim only leaf spans: never a parent row as well, so nested code retains
+	   the same syntax hues without compounded opacity. Scope scaffolding stays quiet. */
+	.sf-shell-row.head .sf-shell-segment:not(.active),
+	.sf-shell-row.mid .sf-shell-segment:not(.active),
+	.sf-shell-row.tail .sf-shell-segment:not(.active) {
+		opacity: 0.65;
+	}
+	.sf-shell-row.st-skipped .sf-shell-segment,
+	.sf-shell-segment.st-skipped {
+		opacity: 0.32;
+	}
+	.sf-shell:is(.sv-running, .sv-trailing)
+		.sf-shell-row:not(.active)
+		.sf-shell-segment:not(.active),
+	.sf-shell:is(.sv-running, .sv-trailing)
+		.sf-shell-row.has-active-segment
+		.sf-shell-segment:not(.active) {
+		opacity: 0.45;
+	}
+	.sf-shell.sv-running .sf-shell-segment.active {
+		opacity: 1;
+		font-weight: 600;
+	}
+}
+/* One actual completion identity, one linear 500ms trail. Negative delay
+   resumes an existing execution when a live row's spans are patched. */
+@keyframes sf-shell-executed {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0.45;
+	}
+}
+
+@scope (.sf-region, .sf-text, .sf-md, .sf-code, .sf-diff, .sf-ansi, .sf-rows, .sf-math, .sf-image, .sf-media) {
+	.sf-shell .sf-shell-segment.sf-shell-trail {
+		animation: sf-shell-executed 500ms linear both;
+		animation-delay: var(--sv-trail-delay, 0ms);
+	}
+	.sf-shell-playhead {
+		color: var(--accent-ink);
+		font-weight: 700;
+	}
+	.sf-shell-row.mid > .sf-shell-m,
+	.sf-shell-row.tail > .sf-shell-m {
+		display: none;
+	}
+	.sf-shell-row.head > .sf-shell-m {
+		opacity: 0.65;
+	}
+	.sf-shell-segment.linked {
+		background: var(--accent-tint);
+	}
+	/* step mode (`steps`, shell.rs step): the command picks the output its host shows. A step reads
+	   as clickable without reading as a link (no underline or ink of its own): a pointer, and on
+	   hover one soft wash across every segment the same command runs (.sv-step-hover), so a pipeline
+	   stage lights as one piece. The shown step (.sv-focus) keeps a calm accent tint and a thin
+	   underline, both in the ink's own alpha so they hold in light and dark; they layer under the
+	   running weight (.active), dimming and the failure × rather than replacing them, though a
+	   focused step stays readable while the rest of a running command dims. Notes and effects are
+	   only tooltips here. */
+	.sf-shell.sv-steps .sv-step {
+		cursor: pointer;
+	}
+	.sf-shell.sv-steps .sf-shell-segment.sv-step-hover {
+		background: var(--fill-2);
+	}
+	.sf-shell.sv-steps .sf-shell-segment.sv-focus {
+		background: var(--accent-tint);
+		text-decoration-line: underline;
+		text-decoration-color: var(--accent-ring);
+	}
+	.sf-shell.sv-steps .sf-shell-segment.sv-focus.sv-step-hover {
+		background: var(--accent-tint-strong);
+	}
+	.sf-shell.sv-steps:is(.sv-running, .sv-trailing)
+		.sf-shell-row
+		.sf-shell-segment.sv-focus:not(.active) {
+		opacity: 0.8;
+	}
+	.sf-shell.sv-steps :is(.sf-shell-annotation, .sf-shell-effect) {
+		cursor: default;
+	}
+	@media (prefers-contrast: more) {
+		.sf-shell.sv-steps .sf-shell-segment.sv-focus {
+			text-decoration-color: var(--accent);
+		}
+	}
+	.sf-shell [tabindex]:focus-visible {
+		outline: 1px solid var(--accent);
+		outline-offset: 1px;
+	}
+	.sf-shell .sv-chip,
+	.sf-shell .sv-badge {
+		display: inline;
+		border-radius: 4px;
+		padding: 0 3px;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		cursor: pointer;
+	}
+	.sf-shell .sv-badge {
+		color: var(--t3);
+	}
+	/* a `/dev/null` redirect badge's icon, in place of omp's 🔇 label (shell.rs discard) */
+	.sf-shell .sv-badge > .ico {
+		display: inline-block;
+		width: 1em;
+		height: 1em;
+		vertical-align: -0.15em;
+	}
+	/* Latest-setter notes are adjacent to their code, never a detached watch strip.
+	   The notes box grows into the line's free width beside the code while the first note's measured
+	   name/value prefix (--sv-note-min) fits there, else it wraps under the code. Values come cut to
+	   16 cells (shell.rs note_value; the title has all of it). The notes share the box's one line:
+	   each starts at its name and one value cell (--sv-name-min) and grows to its whole width
+	   (--sv-note-max), so crowded values end in an ellipsis too, and a note whose name no longer fits
+	   wraps out of sight instead of being cut. One opacity on the annotation preserves its syntax
+	   hues. */
+	.sf-shell-annotations {
+		display: inline-flex;
+		flex-grow: 1;
+		flex-basis: var(--sv-note-min, 0px);
+		flex-wrap: wrap;
+		min-width: 0;
+		height: var(--sf-lh);
+		overflow: hidden;
+		column-gap: 8px;
+		white-space: pre;
+	}
+	.sf-shell-annotations:empty {
+		display: none;
+	}
+	.sf-shell-annotation {
+		display: inline-flex;
+		flex-grow: 1;
+		flex-basis: var(--sv-name-min, 0px);
+		min-width: 0;
+		max-width: var(--sv-note-max, none);
+		opacity: 0.48;
+		cursor: pointer;
+	}
+	.sf-shell-annotation > :not(.tk-string) {
+		flex: none;
+	}
+	.sf-shell-annotation > .tk-string {
+		min-width: 1ch;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-shell-annotation:hover,
+	.sf-shell-annotation:focus-visible {
+		opacity: 0.85;
+	}
+	.sf-shell.sv-no-color .sf-shell-annotation > span {
+		color: inherit;
+	}
+	.sf-shell-details {
+		display: none;
+	}
+	.sf-shell-details.open {
+		display: block;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		box-shadow: inset 0 1px 0 var(--l1);
+		padding-top: 6px;
+		margin-top: 6px;
+		color: var(--t2);
+	}
+	/* ---------- inspector only (the `inspector` prop mounts these): replay, its message, its output */
+	.sf-shell-node-select {
+		display: none;
+		border: none;
+		padding: 0;
+		background: transparent;
+		color: var(--t3);
+		cursor: pointer;
+		font: inherit;
+	}
+	.sf-shell.sv-inspector .sf-shell-node-select {
+		display: inline;
+	}
+	.sf-shell.sv-inspector .sf-shell-node-select::before {
+		content: '›';
+	}
+	.sf-shell-node-select.selected {
+		color: var(--accent-ink);
+	}
+	.sf-shell-replay {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		padding-top: 8px;
+		margin-top: 6px;
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-shell-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 3px;
+	}
+	.sf-shell-control {
+		padding: 2px 7px;
+		border: none;
+		border-radius: 5px;
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--l2);
+		color: var(--t3);
+		font: 500 11px/1.3 var(--sans);
+		cursor: pointer;
+		white-space: nowrap;
+	}
+	.sf-shell-control:hover,
+	.sf-shell-control:focus-visible {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	.sf-shell-control.pressed {
+		color: var(--accent-ink);
+		box-shadow: inset 0 0 0 1px var(--accent-ring);
+	}
+	.sf-shell-control.disabled {
+		color: var(--t4);
+		cursor: default;
+	}
+	.sf-shell-seek {
+		border-radius: 4px;
+		height: 6px;
+		min-height: 6px;
+		cursor: pointer;
+		background: linear-gradient(
+			90deg,
+			var(--accent-ring) var(--sv-progress, 0%),
+			var(--l1) var(--sv-progress, 0%)
+		);
+	}
+	.sf-shell-message {
+		color: var(--t3);
+		font: 11px/1.4 var(--sans);
+		padding-top: 4px;
+	}
+	.sf-shell-message:empty,
+	.sf-shell-output:empty {
+		display: none;
+	}
+	.sf-shell-output {
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		box-shadow: inset 0 1px 0 var(--l1);
+		margin-top: 6px;
+		padding-top: 6px;
+		color: var(--omp-toolOutput, var(--t2));
+	}
+	/* Execution playback stays host-owned; only the 500ms presentation decay is local. */
+
+	/* ---------- diff */
+	/* inside a card the card is the frame: the diff sits flush in its body */
+	.sf-card .sf-diff {
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	.sf-diff.auto {
+		container: sf-diff / inline-size;
+	}
+	.sf-diff-body {
+		padding: 0 0 2px;
+		--sf-diff-layout: unified;
+	}
+	/* Side by side from a 120-column pane less a tool frame's insets, when each half holds the widest
+	   row unwrapped (--sf-diff-cells: its number, marker and text; 26px: the gutter's and the text's
+	   padding) and the diff is complete (a `stream`ing one settles once, as it ends). The virtual list
+	   pairs old and new lines into one item only in the split layout. */
+	@container sf-diff (width > max(calc(112 * var(--sf-cw)), calc(2 * (var(--sf-diff-cells, 0) * var(--sf-cw) + 26px)))) {
+		.sf-diff.auto:not(.streaming) > .sf-diff-body {
+			--sf-diff-layout: split;
+		}
+	}
+	.sf-diff-empty {
+		padding: 6px 12px;
+		font: 12px/1.4 var(--sans);
+		color: var(--t3);
+	}
+	/* a long line wraps inside its row (unwrapped, see .nowrap below: its text alone scrolls sideways, the
+	   numbers and tints stay), continuing under its text; rows are code: the
+	   terminal's thickening and cell width (the fold rows between hunks are not) */
+	.sf-dl {
+		letter-spacing: var(--sf-ls, 0);
+		-aiden-font-thicken: var(--tv-thicken, none);
+		display: flex;
+		min-height: var(--sf-lh);
+		white-space: pre-wrap;
+	}
+	.sf-dg {
+		flex: none;
+		width: calc(var(--sf-gw) + 14px);
+		padding: 0 6px 0 8px;
+		text-align: right;
+		color: var(--t4);
+		font-variant-numeric: tabular-nums;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-dm {
+		flex: none;
+		width: calc(2 * var(--sf-cw));
+		text-align: center;
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-dt {
+		flex: 1;
+		min-width: 0;
+		padding-right: 12px;
+		overflow-wrap: anywhere;
+	}
+	.sf-dl.add {
+		background: var(--ok-tint);
+	}
+	.sf-dl.add > .sf-dg {
+		box-shadow: inset 2px 0 0 var(--ok-ring);
+	}
+	.sf-dl.add .sf-dm {
+		color: var(--ok-ink);
+	}
+	.sf-dl.add .sf-em {
+		background: var(--ok-tint-strong);
+		border-radius: 3px;
+	}
+	.sf-dl.del {
+		background: var(--bad-tint);
+	}
+	.sf-dl.del > .sf-dg {
+		box-shadow: inset 2px 0 0 var(--bad-ring);
+	}
+	.sf-dl.del .sf-dm {
+		color: var(--bad-ink);
+	}
+	.sf-dl.del .sf-em {
+		background: var(--bad-tint-strong);
+		border-radius: 3px;
+	}
+	/* between hunks: a quiet fold marker, the line numbers carry the position */
+	.sf-dsep {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: var(--sf-lh);
+		margin: 3px 0;
+		padding-left: calc(var(--sf-gw) + 14px);
+		white-space: pre;
+		font-size: 0.92em;
+		color: var(--t4);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-dsep::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--l1);
+	}
+	/* split: old | new, each side inside its half */
+	.sf-dr {
+		display: flex;
+	}
+	.sf-dl.half {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	.sf-dr > .sf-dl.half:first-child {
+		box-shadow: inset -1px 0 0 var(--l1);
+	}
+	.sf-dl.nil {
+		background: var(--sf-shade);
+	}
+	/* `actions.line`: a click on a line reports it */
+	.sf-diff.sf-line-act .sf-dl:not(.nil) {
+		cursor: pointer;
+	}
+	/* unwrapped (`wrap: false`): a line per row; each text box clips its line, and every row's text (both
+	   halves) shifts by the block's one sideways offset while the numbers and markers stay */
+	.sf-diff.nowrap .sf-dl {
+		height: var(--sf-lh);
+		min-height: 0;
+		white-space: pre;
+	}
+	.sf-diff.nowrap .sf-dt {
+		overflow: hidden;
+		overflow-wrap: normal;
+	}
+	.sf-dx {
+		display: inline-block;
+		transform: translateX(calc(0px - var(--sf-dx, 0px)));
+	}
+	/* changed lines: faint indent guides through the leading whitespace (unwrapped, on the shifted text) */
+	:is(.sf-dt, .sf-dx).ind {
+		background-image: repeating-linear-gradient(
+			90deg,
+			var(--l2) 0 1px,
+			transparent 1px calc(var(--ind-unit) * var(--sf-cw))
+		);
+		background-size: calc(var(--ind) * var(--sf-cw)) var(--sf-lh);
+		background-repeat: no-repeat;
+	}
+
+	/* ---------- image */
+	.sf-image {
+		position: relative;
+		display: block;
+		min-width: 0;
+		/* the frame inherits it: pixels never stretch unless a sheet says so */
+		object-fit: contain;
+	}
+	.sf-img-frame {
+		display: block;
+		max-width: 100%;
+		border-radius: 6px;
+		box-shadow: 0 0 0 1px var(--l1);
+		object-fit: inherit;
+	}
+	/* an SVG's figure tokens (var(--fg) …) are the image's figure palette (--fig-*), as a figure's
+	   are; a retained drawing reads --fig-* itself (media.rs, SvgPicture) */
+	.sf-img-svg {
+		--fg: var(--fig-fg);
+		--muted: var(--fig-muted);
+		--surface: var(--fig-surface);
+		--border: var(--fig-border);
+		--accent: var(--fig-accent);
+		--success: var(--fig-success);
+		--warning: var(--fig-warning);
+		--error: var(--fig-error);
+		--c1: var(--fig-c1);
+		--c2: var(--fig-c2);
+		--c3: var(--fig-c3);
+		--c4: var(--fig-c4);
+		--c5: var(--fig-c5);
+		--c6: var(--fig-c6);
+		/* a transparent SVG drawn for one ground (media/plate.rs), image or thumbnail: once
+		   measured, on that ground where the theme's would hide it, as the image viewer shows it */
+		&.sf-plate-light,
+		&.sf-plate-dark {
+			border-radius: 6px;
+			transition:
+				background-color 0.15s var(--ease),
+				filter 0.15s var(--ease);
+		}
+		&.sf-plate-light {
+			background: light-dark(transparent, var(--plate-light));
+		}
+		&.sf-plate-dark {
+			background: light-dark(var(--plate-dark), transparent);
+		}
+	}
+	/* an image on white dims a little in dark */
+	[data-theme='dark'] .sf-img-svg.sf-plate-light {
+		filter: brightness(0.9);
+	}
+	/* the node's children, drawn over the picture; only they take the pointer */
+	.sf-img-over {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		pointer-events: none;
+	}
+	.sf-img-over > * {
+		pointer-events: auto;
+	}
+	/* a click zooms it (Output::Zoom): the frame brightens its ring on hover */
+	.sf-image.sf-zoom {
+		cursor: zoom-in;
+	}
+	.sf-image.sf-zoom .sf-img-frame {
+		transition:
+			box-shadow 0.15s var(--ease),
+			opacity 0.15s var(--ease);
+	}
+	.sf-image.sf-zoom:hover .sf-img-frame {
+		box-shadow: 0 0 0 1px var(--l3);
+	}
+	.sf-image.sf-zoom:active .sf-img-frame {
+		opacity: 0.85;
+	}
+	/* a click annotates it (Output::Annotate): the hand of every click action, and on hover
+	   the picture dims under a pen (media.rs show_click) */
+	.sf-img-edit {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		border-radius: 6px;
+		background: rgb(0 0 0 / 40%);
+		color: #fff;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.15s var(--ease);
+	}
+	.sf-img-edit > .ico {
+		width: 16px;
+		height: 16px;
+	}
+	.sf-image.sf-annotate:hover > .sf-img-edit {
+		opacity: 1;
+	}
+	.sf-image.sf-annotate:active > .sf-img-edit {
+		opacity: 0.8;
+	}
+	.sf-img-card {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		max-width: 100%;
+		height: calc(2 * var(--sf-lh));
+		padding: 0 12px 0 10px;
+		border-radius: 8px;
+		border: 1px dashed var(--l3);
+		background: var(--sf-shade);
+		font: 12px/1.3 var(--sans);
+		color: var(--t3);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.sf-img-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+	}
+	.sf-img-ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	.sf-img-alt {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* ---------- media: a file the host shows in its media viewer (kinds/viewer.rs), mounted
+	   inside this slot. Twenty lines tall where its parent sizes it by its content (a chat
+	   transcript); in a flex column with room (a screen surface's `main`, a `col` given a height)
+	   it grows to fill and shrinks to six lines. A `max.h` (common prop: inline max-height and
+	   `.sf-clip`) caps it, the floor giving way. */
+	.sf-media {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		min-width: 0;
+		height: calc(20 * var(--sf-lh));
+		min-height: calc(6 * var(--sf-lh));
+		overflow: hidden;
+		border-radius: 6px;
+		box-shadow: 0 0 0 1px var(--l1);
+	}
+	.sf-media.sf-clip {
+		min-height: 0;
+	}
+	/* side by side (a before/after pair), slots share the row's width equally */
+	.sf-row > .sf-media {
+		flex-basis: 0;
+	}
+}

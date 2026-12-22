@@ -1,0 +1,652 @@
+//! Where the widgets' data comes from, and only while a widget shows it:
+//! the meters of the focused pane's host (every [`EVERY`], paused while the
+//! window is out of sight), the providers' usage (`omp usage --json`
+//! through [`crate::usage`], every [`STALE`] and on its card's refresh
+//! button) and the clock (a timer at each minute's turn). The editor wants
+//! all of them for its previews.
+//!
+//! The meters follow focus across hosts ([`Feeds::host`]): this machine's
+//! come from a [`aiden_procs::VitalsMonitor`], a remote host's from a
+//! session with its daemon ([`VitalsSession`]), and their history starts
+//! over at each change of host. A host too old to report them, or out of
+//! reach before its first sample, leaves them empty. Cards that list the
+//! host's processes sample them the same way ([`ProcFeed`]). Usage and the
+//! clock stay this machine's.
+//!
+//! `widgets fixture` ([`Feeds::fixture`]) stops them and lays out fixed
+//! data instead, so scenarios shoot the same pixels every run.
+
+use std::{collections::VecDeque, time::Duration};
+
+use jiff::Timestamp;
+#[cfg(desktop)]
+use aiden_i18n::tr;
+use aiden_procs::Vitals;
+use aiden_ui::{Document, NodeId, TimerId};
+
+use super::{Aiden, draw::SPAN};
+use crate::{
+	daemon::client::{Client, VitalsSession},
+	session::hosts::{self, HostId},
+	usage::Report,
+	widgets::{Builtin, Kind},
+};
+
+/// How often the meters sample.
+pub(super) const EVERY: Duration = Duration::from_secs(2);
+/// How old a usage report may get before it is fetched again.
+const STALE: Duration = Duration::from_mins(5);
+
+/// The widgets' data and the samplers behind it.
+#[derive(Default)]
+pub struct Feeds {
+	/// The window's wake, tagged for the widgets.
+	wake:       aiden_thread::Wake,
+	/// The host whose meters show: the focused pane's ([`follow`]).
+	host:       HostId,
+	/// This machine's meters' sampler, once one of its meters showed.
+	#[cfg(desktop)]
+	monitor:    Option<aiden_procs::VitalsMonitor>,
+	/// Whether this machine's sampler was last told to run.
+	sampling:   bool,
+	/// A remote host's meters' session, while they show that host.
+	remote:     Option<VitalsSession>,
+	/// The sample [`Self::vitals`] starts after: the one this machine's
+	/// sampler already held when the meters came back to it.
+	after:      u64,
+	/// The meters' last [`SPAN`] samples, oldest first.
+	pub vitals: VecDeque<Vitals>,
+	/// The usage runner, once a usage widget showed.
+	#[cfg(desktop)]
+	fetcher:    Option<crate::usage::Fetcher>,
+	/// The last usage report.
+	pub usage:  Option<Report>,
+	/// Why the last usage run brought no report.
+	pub failed: Option<String>,
+	/// When the last usage run ended.
+	#[cfg(desktop)]
+	fetched:    Option<web_time::Instant>,
+	/// The timer that fetches usage again once it is [`STALE`].
+	#[cfg(desktop)]
+	due:        Option<TimerId>,
+	/// The timer at the next minute's turn, while the clock shows.
+	tick:       Option<TimerId>,
+	/// Fixed data stands in ([`Self::fixture`]).
+	fixture:    bool,
+	/// The window was out of sight at the last [`tick`].
+	hidden:     bool,
+}
+
+/// What the widgets shown need fed.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Needs {
+	/// The meters.
+	vitals: bool,
+	/// The providers' usage.
+	usage:  bool,
+	/// The time.
+	clock:  bool,
+}
+
+impl Feeds {
+	/// Hands the samplers the window's wake.
+	pub fn set_wake(&mut self, wake: aiden_thread::Wake) {
+		self.wake = wake;
+	}
+
+	/// The window's wake, tagged for the widgets: a card's background job
+	/// wakes the window with it to have the card read again
+	/// ([`super::poll`]).
+	pub const fn wake(&self) -> &aiden_thread::Wake {
+		&self.wake
+	}
+
+	/// Whether fixed data stands in ([`Self::fixture`]): cards show fixed
+	/// data too, sampling nothing.
+	pub const fn fixed(&self) -> bool {
+		self.fixture
+	}
+
+	/// The host whose meters show: the focused pane's.
+	pub const fn host(&self) -> HostId {
+		self.host
+	}
+
+	/// The newest meters' sample.
+	pub fn latest(&self) -> Option<&Vitals> {
+		self.vitals.back()
+	}
+
+	/// Whether a usage run is under way.
+	#[cfg_attr(
+		not(desktop),
+		expect(
+			clippy::missing_const_for_fn,
+			reason = "the desktop body reads the fetcher, which is not const"
+		)
+	)]
+	pub fn fetching(&self) -> bool {
+		#[cfg(desktop)]
+		return self
+			.fetcher
+			.as_ref()
+			.is_some_and(crate::usage::Fetcher::busy);
+		#[cfg(not(desktop))]
+		false
+	}
+
+	/// Lays out fixed meters, usage and history for scenarios (the clock is
+	/// the harness's pinned one), stopping the samplers.
+	pub fn fixture(&mut self, now: Timestamp) {
+		const GB: u64 = 1 << 30;
+		// Traffic in bursts and lulls, ending at 742 KB/s down and 138 KB/s
+		// up: a base and three waves (amplitude, frequency, phase), in kB/s.
+		const RX: (f64, [(f64, f64, f64); 3]) =
+			(520.0, [(330.0, 8.0, 5.6), (210.0, 19.0, 3.6), (90.0, 41.0, 4.0)]);
+		const TX: (f64, [(f64, f64, f64); 3]) =
+			(150.0, [(95.0, 6.0, 3.3), (60.0, 23.0, 2.2), (25.0, 47.0, 1.8)]);
+		#[expect(
+			clippy::cast_possible_truncation,
+			clippy::cast_sign_loss,
+			reason = "a fixture's curve, kept positive"
+		)]
+		let traffic = |u: f64, (base, waves): (f64, [(f64, f64, f64); 3])| {
+			let k = waves
+				.iter()
+				.fold(base, |s, &(a, f, p)| a.mul_add(u.mul_add(f, p).sin(), s));
+			(k.max(1.0) * 1000.0) as u64
+		};
+		self.fixture = true;
+		self.sampling = false;
+		self.remote = None;
+		#[cfg(desktop)]
+		{
+			self.monitor = None;
+			self.fetcher = None;
+		}
+		self.vitals = (0..SPAN as u64)
+			.map(|i| {
+				#[expect(clippy::cast_precision_loss, reason = "a fixture's curve")]
+				let t = i as f32 / SPAN as f32;
+				// The load climbs with a wobble to its last sample's 3.21.
+				#[expect(clippy::cast_precision_loss, reason = "a fixture's curve")]
+				let u = i as f64 / (SPAN - 1) as f64;
+				let wobble = 0.3 * (u * std::f64::consts::PI * 3.0).sin();
+				Vitals {
+					seq:          i + 1,
+					cpu:          18.0 + 30.0 * (t * 9.0).sin().abs() * t,
+					cores:        12,
+					memory_used:  21 * GB + i * GB / 8,
+					memory_total: 36 * GB,
+					memory_parts: Some(aiden_procs::MemoryParts {
+						app:        15 * GB + i * GB / 8 + GB / 3,
+						wired:      3 * GB + GB / 2,
+						compressed: 2 * GB + GB / 6,
+						cached:     6 * GB + GB / 5,
+					}),
+					pressure:     Some(aiden_procs::Pressure::Normal),
+					swap_used:    GB + GB / 5,
+					swap_total:   2 * GB,
+					gpu:          Some(8.0 + 24.0 * (t * 5.0).cos().abs()),
+					gpu_memory:   Some(3 * GB + i * GB / 64),
+					gpu_cores:    Some(18),
+					disk_used:    612 * GB,
+					disk_total:   994 * GB,
+					net_rx:       traffic(u, RX),
+					net_tx:       traffic(u, TX),
+					load:         Some([2.4 + 0.81 * u + wobble, 2.70 + 0.17 * u + wobble / 6.0, 2.40]),
+					tasks:        Some(aiden_procs::Tasks {
+						processes: Some(684),
+						threads:   3_412,
+						running:   None,
+					}),
+				}
+			})
+			.collect();
+		self.usage = Some(crate::usage::fixture(now));
+		self.failed = None;
+	}
+}
+
+/// What the bar (and the editor, for its previews) needs fed now.
+fn needs(app: &Aiden) -> Needs {
+	if !super::has_bar(app) {
+		return Needs::default();
+	}
+	if super::editing(app) {
+		return Needs { vitals: true, usage: true, clock: true };
+	}
+	// Put away, the bar shows nothing to feed.
+	if app.session.settings.widgets_hidden {
+		return Needs::default();
+	}
+	let mut needs = Needs::default();
+	for w in &app.session.settings.widgets {
+		match w.kind() {
+			Some(Kind::Builtin(Builtin::Clock)) => needs.clock = true,
+			Some(Kind::Builtin(b)) if b.metered() => needs.vitals = true,
+			Some(Kind::Usage(_)) => {
+				needs.usage = true;
+				// Count down the existing report in place, independently of
+				// both the next fetch and a separate Clock widget.
+				needs.clock = true;
+			},
+			_ => {},
+		}
+	}
+	needs
+}
+
+/// The remote host whose meters show, by name: `None` for this machine and
+/// under fixed data. Cards name it in place of this machine's facts.
+pub fn remote(app: &Aiden) -> Option<&str> {
+	let feeds = &app.widgets.feeds;
+	if feeds.fixture || hosts::on_this_machine(feeds.host) {
+		return None;
+	}
+	app.session.host(feeds.host).map(|h| h.name.as_str())
+}
+
+#[derive(Clone, Copy)]
+enum FeedsTimerAction {
+	Tick,
+	#[cfg(desktop)]
+	Due,
+}
+
+fn ensure_feeds_actions(doc: &mut Document) -> NodeId {
+	struct FeedsWired;
+	let body = doc.body();
+	if doc.state::<FeedsWired>(body).is_none() {
+		doc.set_state(body, FeedsWired);
+		doc.on_action::<FeedsTimerAction>(body, |doc, act| {
+			let act = *act;
+			crate::view::defer(doc, move |app| {
+				match act {
+					FeedsTimerAction::Tick => app.widgets.feeds.tick = None,
+					#[cfg(desktop)]
+					FeedsTimerAction::Due => app.widgets.feeds.due = None,
+				}
+				super::sync(app);
+			});
+			true
+		});
+	}
+	body
+}
+
+/// Runs the samplers the widgets shown need, and only those: the meters
+/// (of the focused pane's host) while the window is in sight, usage once
+/// its report is [`STALE`], the clock's timer.
+pub fn sync(app: &mut Aiden) {
+	let needs = needs(app);
+	let fixture = app.widgets.feeds.fixture;
+	if !fixture {
+		follow(app);
+	}
+	sample(app, needs.vitals && !fixture && !app.ui.occluded());
+	if needs.usage && !fixture {
+		fetch(app, false);
+	}
+	let body = ensure_feeds_actions(&mut app.ui);
+	if needs.clock && app.widgets.feeds.tick.is_none() {
+		let ms = aiden_time::clock::now()
+			.as_millisecond()
+			.rem_euclid(60_000);
+		#[expect(clippy::cast_precision_loss, reason = "ms within a minute")]
+		let left = (60_000 - ms) as f64 + 20.0;
+		app.widgets.feeds.tick = Some(app.ui.after_for(body, left, move |doc| {
+			doc.emit(body, FeedsTimerAction::Tick);
+		}));
+	} else if !needs.clock
+		&& let Some(timer) = app.widgets.feeds.tick.take()
+	{
+		app.ui.cancel_timer_for(body, timer);
+	}
+}
+
+/// Occlusion changes cause app frames so the meters can follow.
+pub fn tick(app: &mut Aiden) {
+	let hidden = app.ui.occluded();
+	if hidden != app.widgets.feeds.hidden {
+		app.widgets.feeds.hidden = hidden;
+		sync(app);
+	}
+}
+
+/// Points the meters at the focused pane's host (the current space's
+/// without one), starting their history over when that is another host.
+fn follow(app: &mut Aiden) {
+	let session = &app.session;
+	let host = session
+		.focus_id()
+		.map_or_else(|| session.current_host(), hosts::host_of);
+	let feeds = &mut app.widgets.feeds;
+	if host == feeds.host {
+		return;
+	}
+	tracing::debug!(from = feeds.host, to = host, "meters follow the focused host");
+	feeds.host = host;
+	feeds.remote = None;
+	feeds.vitals.clear();
+	// This machine's sampler still holds the sample from before it paused.
+	#[cfg(desktop)]
+	let held = feeds
+		.monitor
+		.as_ref()
+		.and_then(aiden_procs::VitalsMonitor::latest)
+		.map_or(0, |v| v.seq);
+	#[cfg(not(desktop))]
+	let held = 0;
+	feeds.after = if hosts::on_this_machine(host) {
+		held
+	} else {
+		0
+	};
+}
+
+/// Runs (`on`) or pauses the sampler of the host the meters show; this
+/// machine's pauses while they show another.
+fn sample(app: &mut Aiden, on: bool) {
+	let host = app.widgets.feeds.host;
+	let here = hosts::on_this_machine(host);
+	sample_here(&mut app.widgets.feeds, on && here);
+	if !here {
+		sample_remote(app, host, on);
+	}
+}
+
+/// Starts or pauses this machine's meters' sampler.
+#[cfg(desktop)]
+fn sample_here(feeds: &mut Feeds, on: bool) {
+	if feeds.sampling == on {
+		return;
+	}
+	feeds.sampling = on;
+	match &feeds.monitor {
+		Some(monitor) => {
+			monitor.set_paused(!on);
+			if on {
+				monitor.refresh();
+			}
+		},
+		None if on => {
+			match aiden_procs::VitalsMonitor::start(EVERY, feeds.wake.clone()) {
+				Ok(monitor) => feeds.monitor = Some(monitor),
+				Err(error) => {
+					tracing::warn!(%error, "cannot start the vitals sampler");
+					// Tried again the next time the meters show.
+					feeds.sampling = false;
+				},
+			}
+		},
+		None => {},
+	}
+}
+
+/// This platform samples no meters of its own.
+#[cfg(not(desktop))]
+const fn sample_here(_: &mut Feeds, _: bool) {}
+
+/// Moves the meters' session to `host`'s new connection `client` when
+/// they show that host ([`crate::view::reconnect`]).
+pub fn reattach(app: &mut Aiden, host: HostId, client: &Client) {
+	let feeds = &mut app.widgets.feeds;
+	if feeds.host == host
+		&& let Some(remote) = &mut feeds.remote
+	{
+		remote.reattach(client);
+	}
+}
+
+/// Runs (`on`) or pauses remote host `host`'s meters' session, opening it
+/// while the host's daemon reports them.
+fn sample_remote(app: &mut Aiden, host: HostId, on: bool) {
+	let Aiden { session, widgets, .. } = app;
+	let feeds = &mut widgets.feeds;
+	match session.screen_client(host) {
+		Some(client) if client.runs_vitals() => match &mut feeds.remote {
+			Some(_) => {},
+			None if on => {
+				tracing::debug!(host, "meters session opening");
+				feeds.remote = Some(client.vitals_session());
+			},
+			None => {},
+		},
+		// A daemon too old to report its meters.
+		Some(_) => feeds.remote = None,
+		// Out of reach: the session keeps its last sample until the link is
+		// back.
+		None => {},
+	}
+	if let Some(remote) = &feeds.remote {
+		remote.run(on, EVERY);
+	}
+}
+
+/// Fetches the providers' usage when its report is missing or [`STALE`]
+/// (`fresh`: at once, dropping omp's cached reports), then again once it
+/// goes stale. A headless session never runs omp: its shots and tests
+/// would depend on the accounts of the machine they run on.
+#[cfg(desktop)]
+pub fn fetch(app: &mut Aiden, fresh: bool) {
+	let ephemeral = app.session.ephemeral();
+	let feeds = &mut app.widgets.feeds;
+	if feeds.fixture {
+		return;
+	}
+	if ephemeral {
+		feeds
+			.failed
+			.get_or_insert_with(|| tr!("widgets.feeds.headless_sessions_don_t_run_omp").into_owned());
+		return;
+	}
+	let wake = feeds.wake.clone();
+	let fetcher = feeds
+		.fetcher
+		.get_or_insert_with(|| crate::usage::Fetcher::new(wake));
+	if fetcher.busy() {
+		return;
+	}
+	let age = feeds.fetched.map(|at| at.elapsed());
+	if !fresh && age.is_some_and(|age| age < STALE) {
+		if feeds.due.is_none() {
+			let left = STALE.saturating_sub(age.unwrap_or_default());
+			let ms = left.as_secs_f64() * 1000.0 + 50.0;
+			let body = ensure_feeds_actions(&mut app.ui);
+			app.widgets.feeds.due = Some(app.ui.after_for(body, ms, move |doc| {
+				doc.emit(body, FeedsTimerAction::Due);
+			}));
+		}
+		return;
+	}
+	if let Some(timer) = feeds.due.take() {
+		let body = app.ui.body();
+		app.ui.cancel_timer_for(body, timer);
+	}
+	fetcher.fetch(fresh);
+}
+
+/// This platform runs no omp.
+#[cfg(not(desktop))]
+pub const fn fetch(app: &mut Aiden, fresh: bool) {
+	let _ = (app, fresh, STALE);
+}
+
+/// A card's process sampler on the host the meters show ([`Feeds::host`]):
+/// a lease on this process's one sampler of this machine
+/// ([`aiden_procs::Hub::shared`], which task-manager blocks lease too),
+/// else a session with the
+/// host's daemon. Cards run one only while they show, and start another
+/// once the meters move to another host ([`ProcFeed::follows`]).
+#[cfg(desktop)]
+pub struct ProcFeed {
+	/// The host it samples.
+	host:   HostId,
+	/// Where its samples come from.
+	source: ProcSource,
+	/// Its interval.
+	every:  Duration,
+	/// Paused.
+	paused: bool,
+}
+
+/// Where a [`ProcFeed`]'s samples come from.
+#[cfg(desktop)]
+enum ProcSource {
+	/// A lease on this machine's shared sampler.
+	Here(aiden_procs::Lease),
+	/// A remote host's daemon.
+	Daemon(crate::daemon::client::ProcsSession),
+}
+
+#[cfg(desktop)]
+impl ProcFeed {
+	/// Samples the processes of the host `app`'s meters show every `every`,
+	/// at once first; `None` where they can't be read: this machine can't
+	/// list its processes, or the host is out of reach or too old to.
+	pub fn start(app: &Aiden, every: Duration) -> Option<Self> {
+		let feeds = &app.widgets.feeds;
+		let host = feeds.host;
+		let source = if hosts::on_this_machine(host) {
+			if !aiden_procs::SUPPORTED {
+				return None;
+			}
+			let lease = aiden_procs::Hub::shared().lease(feeds.wake.clone());
+			match lease.run(true, every) {
+				Ok(()) => ProcSource::Here(lease),
+				Err(error) => {
+					tracing::warn!(%error, "cannot start the process sampler");
+					return None;
+				},
+			}
+		} else {
+			let client = app.session.screen_client(host).filter(|c| c.runs_procs())?;
+			let session = client.procs_session();
+			session.run(true, every);
+			ProcSource::Daemon(session)
+		};
+		Some(Self { host, source, every, paused: false })
+	}
+
+	/// Whether it samples the host `app`'s meters show.
+	pub const fn follows(&self, app: &Aiden) -> bool {
+		self.host == app.widgets.feeds.host
+	}
+
+	/// Whether it samples this machine, whose processes include Aiden's own.
+	pub const fn here(&self) -> bool {
+		matches!(self.source, ProcSource::Here(_))
+	}
+
+	/// The newest sample (numbered from 1: the first measures no process's
+	/// share yet).
+	pub fn latest(&self) -> Option<std::sync::Arc<aiden_procs::Snapshot>> {
+		match &self.source {
+			ProcSource::Here(lease) => lease.latest(),
+			ProcSource::Daemon(session) => session.latest(),
+		}
+	}
+
+	/// Samples every `every` from now on.
+	pub fn set_interval(&mut self, every: Duration) {
+		self.every = every;
+		self.apply();
+	}
+
+	/// Pauses or resumes sampling; while paused the newest sample stays.
+	pub fn set_paused(&mut self, paused: bool) {
+		self.paused = paused;
+		self.apply();
+	}
+
+	/// Tells the sampler its interval and whether it runs.
+	fn apply(&self) {
+		match &self.source {
+			ProcSource::Here(lease) => {
+				if let Err(error) = lease.run(!self.paused, self.every) {
+					tracing::warn!(%error, "cannot start the process sampler");
+				}
+			},
+			ProcSource::Daemon(session) => session.run(!self.paused, self.every),
+		}
+	}
+}
+
+/// Takes what the samplers brought since the last poll; whether anything
+/// did.
+pub fn poll(app: &mut Aiden) -> bool {
+	let feeds = &mut app.widgets.feeds;
+	let after = feeds.vitals.back().map_or(feeds.after, |last| last.seq);
+	let sample = latest(feeds).filter(|sample| sample.seq > after);
+	let news = sample.is_some();
+	if let Some(sample) = sample {
+		crate::record::vitals(feeds.host, &sample);
+		if feeds.vitals.len() == SPAN {
+			feeds.vitals.pop_front();
+		}
+		feeds.vitals.push_back(sample);
+	}
+	news | poll_usage(feeds)
+}
+
+/// The newest sample of the host the meters show.
+fn latest(feeds: &Feeds) -> Option<Vitals> {
+	if !hosts::on_this_machine(feeds.host) {
+		return feeds.remote.as_ref().and_then(VitalsSession::latest);
+	}
+	#[cfg(desktop)]
+	return feeds
+		.monitor
+		.as_ref()
+		.and_then(aiden_procs::VitalsMonitor::latest);
+	#[cfg(not(desktop))]
+	None
+}
+
+/// Takes the usage run's outcome, if it ended; whether one did.
+#[cfg(desktop)]
+fn poll_usage(feeds: &mut Feeds) -> bool {
+	let Some(outcome) = feeds.fetcher.as_mut().and_then(crate::usage::Fetcher::take) else {
+		return false;
+	};
+	feeds.fetched = Some(web_time::Instant::now());
+	crate::record::usage(&outcome);
+	match outcome {
+		Ok(mut report) => {
+			if let Some(last) = &feeds.usage {
+				report.hold(last, jiff::Timestamp::now());
+			}
+			feeds.usage = Some(report);
+			feeds.failed = None;
+		},
+		Err(why) => feeds.failed = Some(why),
+	}
+	true
+}
+
+/// This platform runs no omp.
+#[cfg(not(desktop))]
+const fn poll_usage(_: &mut Feeds) -> bool {
+	false
+}
+
+#[cfg(test)]
+mod tests {
+	use std::path::PathBuf;
+
+	use crate::{session::Session, settings::Settings, view::Aiden, widgets::Placed};
+
+	/// A usage widget's time to reset counts down each minute even without
+	/// a Clock widget, instead of freezing until the next fetch.
+	#[test]
+	fn a_usage_widget_alone_ticks_each_minute() {
+		let settings =
+			Settings { widgets: vec![Placed::new("usage:anthropic")], ..Settings::default() };
+		let mut app = Aiden::new(Session::new(settings, PathBuf::from("/tmp"), true));
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		app.render();
+		super::super::sync(&mut app);
+		assert!(app.widgets.feeds.tick.is_some());
+	}
+}

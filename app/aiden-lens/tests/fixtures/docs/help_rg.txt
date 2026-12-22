@@ -1,0 +1,115 @@
+ripgrep recursively searches the current directory for lines matching a regex pattern.
+
+Usage: rg [OPTIONS] [ARGS]...
+
+Arguments:
+  [ARGS]...  Arguments: PATTERN followed by PATHs unless -e/-f/--files is used
+
+Options:
+  -e, --regexp <PATTERN>            A pattern to search for. May be repeated
+  -f, --file <PATTERNFILE>          Read patterns from a file, one pattern per line
+  -z, --search-zip                  Search supported compressed files through external decompressors
+      --no-search-zip               Disable compressed-file searching
+      --engine <ENGINE>             Select the regular expression engine [possible values: default,
+                                    pcre2, auto]
+  -P, --pcre2                       Use the PCRE2 regular expression engine
+      --no-pcre2                    Restore the default regular expression engine
+  -E, --encoding <ENCODING>         Decode input using ENCODING before searching
+      --no-encoding                 Restore automatic BOM-based encoding detection
+      --crlf                        Treat CRLF as a single line terminator
+      --no-crlf                     Restore LF line terminators
+      --no-unicode                  Disable Unicode regex mode
+  -F, --fixed-strings               Treat patterns as literals instead of regular expressions
+      --no-fixed-strings            Re-enable regex parsing after --fixed-strings
+  -i, --ignore-case                 Search case-insensitively
+  -s, --case-sensitive              Search case-sensitively
+  -S, --smart-case                  Search case-insensitively when the pattern is all lowercase
+  -v, --invert-match                Invert matching
+  -w, --word-regexp                 Match only whole words
+  -x, --line-regexp                 Match only whole lines
+  -m, --max-count <NUM>             Limit matching lines per searched file
+  -U, --multiline                   Enable multiline search
+      --multiline-dotall            Make . match line terminators in multiline mode
+  -a, --text                        Search binary files as text
+      --binary                      Search binary files
+  -u, --unrestricted...             Reduce smart filtering. Repeating includes hidden and binary files
+  -L, --follow                      Follow symbolic links
+      --no-follow                   Do not follow symbolic links
+      --glob-case-insensitive       Apply -g/--glob patterns case insensitively
+  -g, --glob <GLOB>                 Include or exclude paths with a gitignore-style glob
+      --iglob <GLOB>                Case-insensitive include/exclude glob
+  -., --hidden                      Search hidden files and directories
+      --no-hidden                   Do not search hidden files and directories
+      --no-ignore                   Ignore .gitignore, .ignore and .rgignore files
+      --ignore                      Respect ignore files
+      --ignore-file <PATH>          Apply additional gitignore-formatted rules from PATH
+      --no-ignore-dot               Ignore .ignore and .rgignore files
+      --ignore-dot                  Respect .ignore and .rgignore files
+      --no-ignore-exclude           Ignore repository exclude files
+      --ignore-exclude              Respect repository exclude files
+      --no-ignore-global            Ignore global gitignore files
+      --ignore-global               Respect global gitignore files
+      --no-ignore-parent            Ignore parent ignore files
+      --ignore-parent               Respect parent ignore files
+      --no-ignore-vcs               Ignore VCS ignore files
+      --ignore-vcs                  Respect VCS ignore files
+      --no-require-git              Respect VCS ignores even outside a repository
+      --require-git                 Require a repository for VCS ignore files
+      --one-file-system             Do not cross filesystem boundaries while traversing a root
+  -d, --max-depth <NUM>             Limit directory traversal depth
+      --max-filesize <NUM>          Ignore files larger than this size
+  -t, --type <TYPE>                 Search only files matching a type
+  -T, --type-not <TYPE>             Do not search files matching a type
+      --type-add <TYPESPEC>         Add a file type glob
+      --type-clear <TYPE>           Clear a file type definition
+  -A, --after-context <NUM>         Show NUM lines after each match
+  -B, --before-context <NUM>        Show NUM lines before each match
+  -C, --context <NUM>               Show NUM lines before and after each match
+  -n, --line-number                 Show line numbers
+  -N, --no-line-number              Suppress line numbers
+      --column                      Show column numbers
+      --no-column                   Do not show column numbers
+  -b, --byte-offset                 Show the zero-based byte offset for each result
+  -H, --with-filename               Print file paths with matches
+  -I, --no-filename                 Suppress file paths with matches
+  -l, --files-with-matches          Print only files containing matches
+      --files-without-match         Print only files containing no matches
+  -c, --count                       Print matching-line counts per file
+      --count-matches               Print individual match counts per file
+  -o, --only-matching               Print only matching spans
+  -r, --replace <REPLACEMENT>       Replace each printed match with REPLACEMENT
+      --json                        Emit ripgrep-compatible JSON Lines messages
+  -q, --quiet                       Suppress normal output and exit on the first match
+      --vimgrep                     Print every match in vimgrep format
+  -0, --null                        Print path names followed by NUL
+      --null-data                   Use NUL as a line terminator
+      --line-buffered               Flush output after every result record
+      --files                       Print files that would be searched
+      --type-list                   Print all supported file types
+      --no-messages                 Suppress file-open/read diagnostics
+      --messages                    Re-enable diagnostics
+      --sort <SORTBY>               Sort paths before searching
+      --sortr <SORTBY>              Sort paths descending before searching
+      --sort-files                  Deprecated alias for --sort=path
+      --no-sort-files               Disable --sort-files
+      --passthru                    Print both matching and non-matching lines
+      --trim                        Trim leading ASCII whitespace from printed lines
+      --no-trim                     Disable --trim
+  -M, --max-columns <NUM>           Omit matching lines longer than this many bytes
+      --max-columns-preview         Preview lines omitted by --max-columns
+      --no-max-columns-preview      Disable --max-columns-preview
+      --color <WHEN>                Disable colors (accepted for CLI compatibility; output is plain
+                                    text)
+      --colors <COLOR_SPEC>         Color style (accepted for CLI compatibility; output is plain text)
+      --heading                     Heading mode (accepted; non-TTY builtin output remains grep-like)
+      --no-heading                  Disable heading mode
+  -p, --pretty                      Pretty output alias (accepted; colors/headings are not emitted)
+      --stats                       Output aggregate stats (accepted; not emitted by this builtin)
+      --no-stats                    Disable aggregate stats
+      --no-config                   Never read configuration files (accepted; this builtin never reads
+                                    any)
+  -j, --threads <NUM>               Number of search threads (accepted; this builtin searches
+                                    in-process, serially)
+      --path-separator <SEPARATOR>  Print SEPARATOR instead of '/' in printed file paths
+  -h, --help                        Print help
+  -V, --version                     Print version

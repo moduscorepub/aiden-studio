@@ -1,0 +1,7 @@
+/* Empty/loading/presentation states (`.kit-empty`): the retained `Empty`
+   component sheet. `.kit-empty` stays in base.css for hand-built states; this
+   host exposes its slots as `::part()` points an app may restyle. */
+
+:host::part(icon) {
+	flex: none;
+}

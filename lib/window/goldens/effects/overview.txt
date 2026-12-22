@@ -1,0 +1,18 @@
+# Run with --theme both and --size 1440x900, then --size 1280x800.
+fx-reset
+wait 32
+fx-assert idle
+shot overview-joined
+click "#shape-toggle"
+wait 750
+shot overview-separated
+click "#shape-toggle"
+wait 750
+click "#colors-start"
+freeze-anims
+motion-at 420
+shot color-field-mesh-perimeter
+fx-cancel
+wait 16
+fx-assert released
+shot overview-idle

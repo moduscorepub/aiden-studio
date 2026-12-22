@@ -1,0 +1,7 @@
+{
+	"src": "| Left | Center | Right | None |\n| :--- | :---: | ---: | --- |\n| a | b | c | d |\n| `code` | **bold** | [l](docs/a.md) | e |\n\nno | pipes | edge\n--- | --- | ---\n1 | 2 | 3\n\n| Missing | Cells | Here |\n| --- | --- | --- |\n| only one |\n| x | y | z | extra |\n| | empty first | |",
+	"skipTitle": false,
+	"html": "<div class=\"tbl\"><table><thead><tr><th>Left</th><th style=\"text-align:center\">Center</th><th style=\"text-align:right\">Right</th><th>None</th></tr></thead><tbody><tr><td>a</td><td style=\"text-align:center\">b</td><td style=\"text-align:right\">c</td><td>d</td></tr><tr><td><code>code</code></td><td style=\"text-align:center\"><strong>bold</strong></td><td style=\"text-align:right\"><span class=\"ilink\" data-go=\"docs/a.md\">l</span></td><td>e</td></tr></tbody></table></div>\n<div class=\"tbl\"><table><thead><tr><th>no</th><th>pipes</th><th>edge</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table></div>\n<div class=\"tbl\"><table><thead><tr><th>Missing</th><th>Cells</th><th>Here</th></tr></thead><tbody><tr><td>only one</td><td></td><td></td></tr><tr><td>x</td><td>y</td><td>z</td></tr><tr><td></td><td>empty first</td><td></td></tr></tbody></table></div>",
+	"mermaid": [],
+	"heads": []
+}

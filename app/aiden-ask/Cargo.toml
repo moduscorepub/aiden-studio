@@ -1,0 +1,21 @@
+[package]
+name = "aiden-ask"
+description = "`aiden ask`: a `?` line at the shell prompt answered by omp through one host tool, `drive` (a question back, a reply, or a command for the next prompt), drawn over the Aiden Surface Protocol or as plain text."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+flume.workspace = true
+serde_json.workspace = true
+aiden-docs.workspace = true
+aiden-i18n.workspace = true
+aiden-thread.workspace = true
+aiden-sdk.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

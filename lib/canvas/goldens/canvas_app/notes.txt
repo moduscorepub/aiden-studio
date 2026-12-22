@@ -1,0 +1,136 @@
+# Sticky notes. N places a 200×200 note centered on a click and types on
+# it at once; lines it cannot hold grow it down. Selected, it shows a +
+# beside each edge: a click there makes the note next to it and types on
+# that one, and Tab goes on to the note on its right.
+size 1400 1000
+seed empty
+key n
+click 400 560
+type "Plan the launch"
+key Enter
+type "Draft the post"
+key Enter
+type "Book the room"
+key Enter
+type "Send the invites"
+key Enter
+type "Order snacks"
+key Enter
+type "Rehearse"
+key Enter
+type "Celebrate"
+wait 300
+shot notes-typing
+key Escape
+wait 300
+shot notes-handles
+click 400 440
+type "Ideas"
+key Tab
+type "Right of it"
+key Escape
+select none
+wait 300
+shot notes
+# A note in every color: the note tool keeps its own color (yellow until
+# one is picked with it).
+seed empty
+select none
+key n
+click ".cv-sw[aria-label=Ink]"
+click 140 140
+type "Ink"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Red]"
+click 360 140
+type "Red"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Orange]"
+click 580 140
+type "Orange"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Yellow]"
+click 800 140
+type "Yellow"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Green]"
+click 140 360
+type "Green"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Emerald]"
+click 360 360
+type "Emerald"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Cyan]"
+click 580 360
+type "Cyan"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Sky]"
+click 800 360
+type "Sky"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Blue]"
+click 140 580
+type "Blue"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Violet]"
+click 360 580
+type "Violet"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Pink]"
+click 580 580
+type "Pink"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Indigo]"
+click 800 580
+type "Indigo"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Slate]"
+click 140 800
+type "Slate"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label='Light slate']"
+click 360 800
+type "Light slate"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label='Pale slate']"
+click 580 800
+type "Pale slate"
+key Escape
+select none
+key n
+click ".cv-sw[aria-label=Paper]"
+click 800 800
+type "Paper"
+key Escape
+select none
+wait 300
+shot notes-colors

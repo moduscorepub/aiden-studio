@@ -1,0 +1,1367 @@
+[alignment.center]
+en = "Center"
+fr = "Centrer"
+
+[alignment.justify]
+en = "Justify"
+fr = "Justifier"
+
+[alignment.left]
+en = "Left"
+fr = "À gauche"
+
+[alignment.right]
+en = "Right"
+fr = "À droite"
+
+[alter.autoincrement]
+en = "There is at least one row with a non-integer value in this field. This makes it impossible to set the AI flag. Please change the table data first."
+fr = "Au moins une ligne contient une valeur non entière dans ce champ. Impossible d’activer l’option AI. Modifiez d’abord les données de la table."
+
+[alter.copy_table]
+en = "Copying data to new table failed. DB says:\n{error}"
+fr = "Échec de la copie des données vers la nouvelle table. Message de la base de données :\n{error}"
+
+[alter.create_savepoint]
+en = "Creating savepoint failed. DB says: {error}"
+fr = "Échec de la création du point de sauvegarde. Message de la base de données : {error}"
+
+[alter.create_table]
+en = "Creating new table failed. DB says: {error}"
+fr = "Échec de la création de la nouvelle table. Message de la base de données : {error}"
+
+[alter.delete_table]
+en = "Deleting old table failed. DB says: {error}"
+fr = "Échec de la suppression de l’ancienne table. Message de la base de données : {error}"
+
+[alter.duplicate_data]
+en = "Column '{column}' has duplicate data.\nThis makes it impossible to enable the 'Unique' flag. Please remove the duplicate data, which will allow the 'Unique' flag to then be enabled."
+fr = "La colonne « {column} » contient des doublons.\nSupprimez-les pour pouvoir activer l’option « Unique »."
+
+[alter.fk_check]
+en = "This table did not pass a foreign-key check. You should run 'Tools ▸ Foreign-Key Check' and fix the reported issues."
+fr = "La vérification des clés étrangères a échoué pour cette table. Lancez « Outils ▸ Vérifier les clés étrangères » et corrigez les problèmes signalés."
+
+[alter.fk_reverted]
+en = "Error checking foreign keys after table modification. The changes will be reverted."
+fr = "Erreur lors de la vérification des clés étrangères après la modification de la table. Les modifications seront annulées."
+
+[alter.missing_column]
+en = "Cannot find column {column}."
+fr = "Colonne {column} introuvable."
+
+[alter.not_null]
+en = "There is at least one row with this field set to NULL. This makes it impossible to set this flag. Please change the table data first."
+fr = "Ce champ vaut NULL dans au moins une ligne. Impossible d’activer cette option. Modifiez d’abord les données de la table."
+
+[alter.release_savepoint]
+en = "Releasing savepoint failed. DB says: {error}"
+fr = "Échec de la libération du point de sauvegarde. Message de la base de données : {error}"
+
+[alter.rename_column]
+en = "Renaming the column failed. DB says:\n{error}"
+fr = "Échec du renommage de la colonne. Message de la base de données :\n{error}"
+
+[alter.rename_table]
+en = "Error renaming table '{from}' to '{to}'.\nMessage from database engine:\n{error}"
+fr = "Impossible de renommer la table « {from} » en « {to} ».\nMessage du moteur de base de données :\n{error}"
+
+[alter.restore_objects]
+en = "Restoring some of the objects associated with this table failed. This is most likely because some column names changed. Here's the SQL statement which you might want to fix and execute manually:\n\n"
+fr = "Certains objets associés à cette table n’ont pas pu être restaurés, probablement parce que des noms de colonnes ont changé. Vous pouvez corriger l’instruction SQL suivante et l’exécuter manuellement :\n\n"
+
+[alter.table_exists]
+en = "A table with the name '{table}' already exists in schema '{schema}'."
+fr = "Une table nommée « {table} » existe déjà dans le schéma « {schema} »."
+
+[csv.empty]
+en = "it holds no rows"
+fr = "Aucune ligne"
+
+[csv.invalid_header]
+en = "header={value}: give yes or no"
+fr = "header={value} : indiquez yes ou no"
+
+[csv.invalid_option]
+en = "the csv module takes separator and header, not `{name}`"
+fr = "Le module csv accepte separator et header, mais pas `{name}`"
+
+[csv.invalid_separator]
+en = "separator={value}: give one ASCII character or tab"
+fr = "separator={value} : indiquez un seul caractère ASCII ou une tabulation"
+
+[csv.utf16]
+en = "it is UTF-16 text; save it as UTF-8"
+fr = "Le texte est en UTF-16 ; enregistrez-le en UTF-8"
+
+[data.binary]
+en = "Binary"
+fr = "Binaire"
+
+[data.bytes]
+en = "{count, plural, one {{count} byte} other {{count} bytes}}"
+fr = "{count, plural, one {{count} octet} other {{count} octets}}"
+
+[data.characters]
+en = "{count, plural, one {{count} character} other {{count} characters}}"
+fr = "{count, plural, one {{count} caractère} other {{count} caractères}}"
+
+[data.image_size]
+en = "{width}x{height} pixel(s), {bytes}"
+fr = "{width}x{height} pixel(s), {bytes}"
+
+[data.image_type]
+en = "{format} Image"
+fr = "Image {format}"
+
+[data.info]
+en = "Type: {ty}; Size: {size}"
+fr = "Type : {ty} ; taille : {size}"
+
+[data.invalid_position]
+en = "line {line}, column {column}: {message}"
+fr = "Ligne {line}, colonne {column} : {message}"
+
+[data.invalid_real]
+en = "not a real: {other}"
+fr = "Nombre réel non valide : {other}"
+
+[data.json]
+en = "Valid JSON"
+fr = "JSON valide"
+
+[data.svg]
+en = "SVG Image"
+fr = "Image SVG"
+
+[data.text]
+en = "Text / Numeric"
+fr = "Texte / numérique"
+
+[database.bad_pattern]
+en = "Bad pattern: {error}"
+fr = "Motif non valide : {error}"
+
+[database.cannot_delete]
+en = "Cannot delete this object"
+fr = "Impossible de supprimer cet objet"
+
+[database.cannot_duplicate]
+en = "Cannot duplicate this object"
+fr = "Impossible de dupliquer cet objet"
+
+[database.cannot_set_data]
+en = "Cannot set data on this object"
+fr = "Impossible de définir les données de cet objet"
+
+[database.closed]
+en = "no database is open"
+fr = "Aucune base de données ouverte"
+
+[database.create_index]
+en = "Creating the index failed:\n{error}"
+fr = "Échec de la création de l’index :\n{error}"
+
+[database.create_table]
+en = "Error creating table. Message from database engine:\n{error}"
+fr = "Erreur lors de la création de la table. Message du moteur de base de données :\n{error}"
+
+[database.delete_index]
+en = "Deleting the old index failed:\n{error}"
+fr = "Échec de la suppression de l’ancien index :\n{error}"
+
+[database.file_not_found]
+en = "File not found."
+fr = "Fichier introuvable."
+
+[database.interrupted]
+en = "interrupted"
+fr = "interrompu"
+
+[database.invalid_operand]
+en = "invalid operand"
+fr = "opérande non valide"
+
+[database.invalid_pragma]
+en = "'{name}' is not a pragma"
+fr = "« {name} » n’est pas un pragma"
+
+[database.missing_collation]
+en = "no such collation sequence: {name}"
+fr = "séquence de collation introuvable : {name}"
+
+[database.missing_row]
+en = "no row has rowid {rowid}"
+fr = "aucune ligne n’a pour rowid {rowid}"
+
+[database.missing_table]
+en = "No table with name '{table}' exists in schema '{schema}'."
+fr = "Aucune table nommée « {table} » n’existe dans le schéma « {schema} »."
+
+[database.no_match]
+en = "No match"
+fr = "Aucune correspondance"
+
+[database.read_only]
+en = "the database is read-only"
+fr = "la base de données est en lecture seule"
+
+[database.record_gone]
+en = "The record to duplicate is gone."
+fr = "L’enregistrement à dupliquer n’existe plus."
+
+[database.replaced]
+en = "{table} · {count, plural, one {{count} cell} other {{count} cells}}"
+fr = "{table} · {count, plural, one {{count} cellule} other {{count} cellules}}"
+
+[database.requires_result]
+en = "query requires a read-only statement that returns columns"
+fr = "la requête nécessite une instruction en lecture seule qui renvoie des colonnes"
+
+[database.save_dirty]
+en = "Write or revert your changes before saving the database under a new name."
+fr = "Enregistrez ou annulez vos modifications avant d’enregistrer la base de données sous un nouveau nom."
+
+[database.saving_as]
+en = "-- Saving the database as {path}"
+fr = "-- Enregistrement de la base de données sous {path}"
+
+[database.startup_sql]
+en = "Startup SQL: {error}"
+fr = "SQL au démarrage : {error}"
+
+[database.write_read_only]
+en = "database is read-only"
+fr = "la base de données est en lecture seule"
+
+[display.column_count]
+en = "Custom display format must return only one column but it returned {columns}."
+fr = "Le format d’affichage personnalisé doit renvoyer une seule colonne, mais il en a renvoyé {columns}."
+
+[display.custom]
+en = "Custom"
+fr = "Personnalisé"
+
+[display.default]
+en = "Default"
+fr = "Par défaut"
+
+[display.invalid_sql]
+en = "Error in custom display format. Message from database engine:\n\n{error}"
+fr = "Erreur dans le format d’affichage personnalisé. Message du moteur de base de données :\n\n{error}"
+
+[display.missing_function]
+en = "Custom display format must contain a function call applied to {column}"
+fr = "Le format d’affichage personnalisé doit contenir un appel de fonction appliqué à {column}"
+
+[display_preset.apple_nsdate_to_date]
+en = "Apple NSDate to date"
+fr = "NSDate (Apple) en date"
+
+[display_preset.binary_guid_to_text]
+en = "Binary GUID to text"
+fr = "GUID binaire en texte"
+
+[display_preset.date_as_dd_mm_yyyy]
+en = "Date as dd/mm/yyyy"
+fr = "Date au format jj/mm/aaaa"
+
+[display_preset.decimal_number]
+en = "Decimal number"
+fr = "Nombre décimal"
+
+[display_preset.exponent_notation]
+en = "Exponent notation"
+fr = "Notation exponentielle"
+
+[display_preset.hex_blob]
+en = "Hex blob"
+fr = "BLOB en hexadécimal"
+
+[display_preset.hex_number]
+en = "Hex number"
+fr = "Nombre hexadécimal"
+
+[display_preset.java_epoch_milliseconds_to_date]
+en = "Java epoch (milliseconds) to date"
+fr = "Horodatage Java (en millisecondes) en date"
+
+[display_preset.json]
+en = "JSON"
+fr = "JSON"
+
+[display_preset.julian_day_to_date]
+en = "Julian day to date"
+fr = "Jour julien en date"
+
+[display_preset.lower_case]
+en = "Lower case"
+fr = "Minuscules"
+
+[display_preset.net_datetime_ticks_to_date]
+en = ".NET DateTime.Ticks to date"
+fr = ".NET DateTime.Ticks en date"
+
+[display_preset.octal_number]
+en = "Octal number"
+fr = "Nombre octal"
+
+[display_preset.round_number]
+en = "Round number"
+fr = "Nombre arrondi"
+
+[display_preset.spatialite_geometry_to_svg]
+en = "SpatiaLite Geometry to SVG"
+fr = "SpatiaLite Geometry en SVG"
+
+[display_preset.unix_epoch_to_date]
+en = "Unix epoch to date"
+fr = "Horodatage Unix en date"
+
+[display_preset.unix_epoch_to_local_time]
+en = "Unix epoch to local time"
+fr = "Horodatage Unix en heure locale"
+
+[display_preset.upper_case]
+en = "Upper case"
+fr = "Majuscules"
+
+[display_preset.webkit_chromium_epoch_to_date]
+en = "WebKit / Chromium epoch to date"
+fr = "Horodatage WebKit / Chromium en date"
+
+[display_preset.webkit_chromium_epoch_to_local_time]
+en = "WebKit / Chromium epoch to local time"
+fr = "Horodatage WebKit / Chromium en heure locale"
+
+[display_preset.windows_date_to_date]
+en = "Windows DATE to date"
+fr = "DATE Windows en date"
+
+[export.unstaged]
+en = "The export's destination isn't on this host."
+fr = "La destination de l’exportation ne se trouve pas sur cet hôte."
+
+[file_format.arrow_ipc_file]
+en = "Arrow IPC file"
+fr = "Fichier Arrow IPC"
+
+[file_format.avro_file]
+en = "Avro file"
+fr = "Fichier Avro"
+
+[file_format.csv_or_tsv_file]
+en = "CSV or TSV file"
+fr = "Fichier CSV ou TSV"
+
+[file_format.excel_workbook]
+en = "Excel workbook"
+fr = "Classeur Excel"
+
+[file_format.har_file]
+en = "HAR file"
+fr = "Fichier HAR"
+
+[file_format.json_table]
+en = "JSON table"
+fr = "Table JSON"
+
+[file_format.jsonl_file]
+en = "JSONL file"
+fr = "Fichier JSONL"
+
+[file_format.ods_spreadsheet]
+en = "OpenDocument spreadsheet"
+fr = "Feuille de calcul OpenDocument"
+
+[file_format.parquet_file]
+en = "Parquet file"
+fr = "Fichier Parquet"
+
+[file_format.pcap_file]
+en = "Packet capture file"
+fr = "Fichier de capture de paquets"
+
+[file_format.sqlite_database]
+en = "SQLite database"
+fr = "Base de données SQLite"
+
+[file_format.subtitle_file]
+en = "Subtitle file"
+fr = "Fichier de sous-titres"
+
+[file_format.xls_file]
+en = "Excel 97–2003 workbook"
+fr = "Classeur Excel 97–2003"
+
+[filter.help]
+en = "These input fields allow you to perform quick filters in the currently selected table.\nBy default, the rows containing the input text are filtered out.\nThe following operators are also supported:\n%\tWildcard\n>\tGreater than\n<\tLess than\n>=\tEqual to or greater\n<=\tEqual to or less\n=\tEqual to: exact match\n<>\tUnequal: exact inverse match\nx~y\tRange: values between x and y\n/regexp/\tValues matching the regular expression"
+fr = "Ces champs permettent de filtrer rapidement la table sélectionnée.\nPar défaut, seules les lignes contenant le texte saisi sont conservées.\nLes opérateurs suivants sont également pris en charge :\n% Caractère générique\n> Supérieur à\n< Inférieur à\n>= Supérieur ou égal à\n<= Inférieur ou égal à\n= Égal à : correspondance exacte\n<> Différent de : inverse de la correspondance exacte\nx~y Intervalle : valeurs comprises entre x et y\n/regexp/ Valeurs correspondant à l’expression régulière"
+
+[filter_cell.between_this_and]
+en = "Between this and…"
+fr = "Entre cette valeur et…"
+
+[filter_cell.containing]
+en = "Containing"
+fr = "Contenant"
+
+[filter_cell.greater_or_equal]
+en = "Greater or equal"
+fr = "Supérieur ou égal à"
+
+[filter_cell.greater_than]
+en = "Greater than"
+fr = "Supérieur à"
+
+[filter_cell.less_or_equal]
+en = "Less or equal"
+fr = "Inférieur ou égal à"
+
+[filter_cell.less_than]
+en = "Less than"
+fr = "Inférieur à"
+
+[filter_cell.not_containing]
+en = "Not containing"
+fr = "Ne contenant pas"
+
+[filter_cell.not_equal_to]
+en = "Not equal to"
+fr = "Différent de"
+
+[filter_cell.regular_expression]
+en = "Regular expression"
+fr = "Expression régulière"
+
+[filter_cell.use_as_exact_filter]
+en = "Use as Exact Filter"
+fr = "Utiliser comme filtre exact"
+
+[filter_template.equal_to]
+en = "Equal to…"
+fr = "Égal à…"
+
+[filter_template.greater_or_equal]
+en = "Greater or equal…"
+fr = "Supérieur ou égal à…"
+
+[filter_template.greater_than]
+en = "Greater than…"
+fr = "Supérieur à…"
+
+[filter_template.in_range]
+en = "In range…"
+fr = "Dans l’intervalle…"
+
+[filter_template.is_empty]
+en = "Is empty"
+fr = "Est vide"
+
+[filter_template.is_not_empty]
+en = "Is not empty"
+fr = "N’est pas vide"
+
+[filter_template.is_not_null]
+en = "Is not NULL"
+fr = "N’est pas NULL"
+
+[filter_template.is_null]
+en = "Is NULL"
+fr = "Est NULL"
+
+[filter_template.less_or_equal]
+en = "Less or equal…"
+fr = "Inférieur ou égal à…"
+
+[filter_template.less_than]
+en = "Less than…"
+fr = "Inférieur à…"
+
+[filter_template.not_containing]
+en = "Not containing…"
+fr = "Ne contenant pas…"
+
+[filter_template.not_equal_to]
+en = "Not equal to…"
+fr = "Différent de…"
+
+[filter_template.regular_expression]
+en = "Regular expression…"
+fr = "Expression régulière…"
+
+[import.column_mismatch]
+en = "There is already a table named '{table}' and an import into an existing table is only possible if the number of columns match."
+fr = "Une table nommée « {table} » existe déjà. L’importation dans une table existante n’est possible que si le nombre de colonnes est identique."
+
+[import.create_table]
+en = "Creating the table failed: {error}"
+fr = "Échec de la création de la table : {error}"
+
+[import.failed]
+en = "Error importing data.\n{message}"
+fr = "Erreur lors de l’importation des données.\n{message}"
+
+[import.failed_record]
+en = "Error importing data from record number {record}.\n{message}"
+fr = "Erreur lors de l’importation de l’enregistrement n° {record}.\n{message}"
+
+[import.insert_row]
+en = "Inserting row failed: {error}"
+fr = "Échec de l’insertion de la ligne : {error}"
+
+[import.restore_failed]
+en = "Error importing data.\nCreating restore point failed: {error}"
+fr = "Erreur lors de l’importation des données.\nÉchec de la création du point de restauration : {error}"
+
+[import.unexpected_eof]
+en = "Unexpected end of file. Please make sure that you have configured the correct quote characters and the file is not malformed."
+fr = "Fin de fichier inattendue. Vérifiez que les caractères de citation sont correctement configurés et que le fichier est bien formé."
+
+[import.unknown_encoding]
+en = "Unknown text encoding '{label}'."
+fr = "Encodage de texte inconnu : « {label} »."
+
+[import.unstaged]
+en = "The uploaded file isn't on this host."
+fr = "Le fichier téléversé ne se trouve pas sur cet hôte."
+
+[json.control_character_in_string_must_be_escaped]
+en = "control character in string must be escaped"
+fr = "le caractère de contrôle dans la chaîne doit être échappé"
+
+[json.expected_a_string_as_object_key]
+en = "expected a string as object key"
+fr = "chaîne attendue comme clé d’objet"
+
+[json.expected_after_the_object_key]
+en = "expected ':' after the object key"
+fr = "« : » attendu après la clé de l’objet"
+
+[json.expected_four_hex_digits_after_u]
+en = "expected four hex digits after \\u"
+fr = "quatre chiffres hexadécimaux attendus après \\u"
+
+[json.expected_or_after_an_array_element]
+en = "expected ',' or ']' after an array element"
+fr = "« , » ou « ] » attendu après un élément du tableau"
+
+[json.expected_or_after_an_object_member]
+en = "expected ',' or '{brace}' after an object member"
+fr = "« , » ou '{brace}' attendu après un membre de l’objet"
+
+[json.invalid_escape_sequence_in_string]
+en = "invalid escape sequence in string"
+fr = "séquence d’échappement non valide dans la chaîne"
+
+[json.invalid_literal_expected_a_value]
+en = "invalid literal; expected a value"
+fr = "littéral non valide ; valeur attendue"
+
+[json.invalid_low_surrogate]
+en = "invalid low surrogate"
+fr = "demi-codet bas non valide"
+
+[json.invalid_number_expected_a_digit]
+en = "invalid number; expected a digit"
+fr = "nombre non valide ; chiffre attendu"
+
+[json.invalid_number_expected_a_digit_after]
+en = "invalid number; expected a digit after '.'"
+fr = "nombre non valide ; chiffre attendu après « . »"
+
+[json.invalid_number_expected_a_digit_in_the_exponent]
+en = "invalid number; expected a digit in the exponent"
+fr = "nombre non valide ; chiffre attendu dans l’exposant"
+
+[json.invalid_unicode_escape]
+en = "invalid unicode escape"
+fr = "séquence d’échappement Unicode non valide"
+
+[json.missing_low_surrogate_after_a_high_surrogate]
+en = "missing low surrogate after a high surrogate"
+fr = "demi-codet bas manquant après un demi-codet haut"
+
+[json.nesting_too_deep]
+en = "nesting too deep"
+fr = "imbrication trop profonde"
+
+[json.unexpected_content_after_the_json_value]
+en = "unexpected content after the JSON value"
+fr = "contenu inattendu après la valeur JSON"
+
+[json.unexpected_end_of_input_expected_a_value]
+en = "unexpected end of input; expected a value"
+fr = "fin d’entrée inattendue ; valeur attendue"
+
+[json.unpaired_low_surrogate]
+en = "unpaired low surrogate"
+fr = "demi-codet bas non apparié"
+
+[json.unterminated_string]
+en = "unterminated string"
+fr = "chaîne non terminée"
+
+[project.invalid]
+en = "not a valid project file: {error}"
+fr = "fichier de projet non valide : {error}"
+
+[project.missing_root]
+en = "not a project file (no sqlb_project root)"
+fr = "ce n’est pas un fichier de projet (racine sqlb_project absente)"
+
+[project.unbalanced]
+en = "unbalanced"
+fr = "non équilibré"
+
+[project.unexpected_eof]
+en = "unexpected end of file"
+fr = "fin de fichier inattendue"
+
+[project.unknown_entity]
+en = "unknown entity &{other};"
+fr = "entité inconnue &{other};"
+
+[run.aborted]
+en = "Execution aborted by user"
+fr = "Exécution interrompue par l’utilisateur"
+
+[run.changed]
+en = "query executed successfully. Took {ms}ms, {rows} rows affected"
+fr = "requête exécutée avec succès en {ms} ms ; {rows} lignes affectées"
+
+[run.finished]
+en = "Execution finished without errors."
+fr = "Exécution terminée sans erreur."
+
+[run.finished_with_errors]
+en = "Execution finished with errors."
+fr = "Exécution terminée avec des erreurs."
+
+[run.log]
+en = "-- At line {line}:\n{sql}\n-- Result: {status}"
+fr = "-- À la ligne {line} :\n{sql}\n-- Résultat : {status}"
+
+[run.ok]
+en = "query executed successfully. Took {ms}ms"
+fr = "requête exécutée avec succès en {ms} ms"
+
+[run.result]
+en = "Result: {status}\nAt line {line}:\n{sql}"
+fr = "Résultat : {status}\nÀ la ligne {line} :\n{sql}"
+
+[run.returned]
+en = "{rows} rows returned in {ms}ms"
+fr = "{rows} lignes renvoyées en {ms} ms"
+
+[run.statement_failure]
+en = "Error in statement #{number}: {error}.\n{dirty, select, true {Aborting execution and rolling back.} other {Aborting execution.}}"
+fr = "Erreur dans l’instruction n° {number} : {error}.\n{dirty, select, true {Interruption de l’exécution et annulation des modifications.} other {Interruption de l’exécution.}}"
+
+[sql_expected.a_column]
+en = "a column"
+fr = "une colonne"
+
+[sql_expected.a_column_constraint]
+en = "a column constraint"
+fr = "une contrainte de colonne"
+
+[sql_expected.a_conflict_action]
+en = "a conflict action"
+fr = "une action en cas de conflit"
+
+[sql_expected.a_default_value]
+en = "a default value"
+fr = "une valeur par défaut"
+
+[sql_expected.a_foreign_key_action]
+en = "a foreign key action"
+fr = "une action de clé étrangère"
+
+[sql_expected.a_name]
+en = "a name"
+fr = "un nom"
+
+[sql_expected.a_number]
+en = "a number"
+fr = "un nombre"
+
+[sql_expected.a_select]
+en = "a SELECT"
+fr = "un SELECT"
+
+[sql_expected.a_table_constraint]
+en = "a table constraint"
+fr = "une contrainte de table"
+
+[sql_expected.an_expression]
+en = "an expression"
+fr = "une expression"
+
+[sql_expected.deferred_or_immediate]
+en = "DEFERRED or IMMEDIATE"
+fr = "DEFERRED ou IMMEDIATE"
+
+[sql_expected.delete_insert_or_update]
+en = "DELETE, INSERT or UPDATE"
+fr = "DELETE, INSERT ou UPDATE"
+
+[sql_expected.delete_or_update]
+en = "DELETE or UPDATE"
+fr = "DELETE ou UPDATE"
+
+[sql_expected.incomplete]
+en = "incomplete input (expected {expected})"
+fr = "Saisie incomplète ({expected} attendu)"
+
+[sql_expected.near]
+en = "near \"{token}\": syntax error (expected {expected})"
+fr = "Erreur de syntaxe près de \"{token}\" ({expected} attendu)"
+
+[sql_expected.null_or_default]
+en = "NULL or DEFAULT"
+fr = "NULL ou DEFAULT"
+
+[sql_expected.rollback_abort_fail_ignore_or_replace]
+en = "ROLLBACK, ABORT, FAIL, IGNORE or REPLACE"
+fr = "ROLLBACK, ABORT, FAIL, IGNORE ou REPLACE"
+
+[sql_expected.table_index_view_or_trigger]
+en = "TABLE, INDEX, VIEW or TRIGGER"
+fr = "TABLE, INDEX, VIEW ou TRIGGER"
+
+[sql_expected.the_end_of_the_statement]
+en = "the end of the statement"
+fr = "la fin de l’instruction"
+
+[sql_function.abs]
+en = "The abs(X) function returns the absolute value of the numeric argument X."
+fr = "La fonction abs(X) renvoie la valeur absolue de l’argument numérique X."
+
+[sql_function.acos]
+en = "Return the arccosine of X. The result is in radians."
+fr = "Renvoie l’arc cosinus de X en radians."
+
+[sql_function.acosh]
+en = "Return the hyperbolic arccosine of X."
+fr = "Renvoie l’argument cosinus hyperbolique de X."
+
+[sql_function.asin]
+en = "Return the arcsine of X. The result is in radians."
+fr = "Renvoie l’arc sinus de X en radians."
+
+[sql_function.asinh]
+en = "Return the hyperbolic arcsine of X."
+fr = "Renvoie l’argument sinus hyperbolique de X."
+
+[sql_function.atan]
+en = "Return the arctangent of X. The result is in radians."
+fr = "Renvoie l’arc tangente de X en radians."
+
+[sql_function.atan2]
+en = "Return the arctangent of Y/X. The result is in radians. The result is placed into correct quadrant depending on the signs of X and Y."
+fr = "Renvoie l’arc tangente de Y/X en radians. Le quadrant du résultat dépend des signes de X et de Y."
+
+[sql_function.atanh]
+en = "Return the hyperbolic arctangent of X."
+fr = "Renvoie l’argument tangente hyperbolique de X."
+
+[sql_function.avg]
+en = "The avg() function returns the average value of all non-NULL X within a group."
+fr = "La fonction avg() renvoie la moyenne des valeurs de X différentes de NULL dans le groupe."
+
+[sql_function.ceil]
+en = "Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero."
+fr = "Renvoie le plus petit entier représentable supérieur ou égal à X. Si X est positif, l’arrondi s’éloigne de zéro. Si X est négatif, l’arrondi se rapproche de zéro."
+
+[sql_function.ceiling]
+en = "Return the first representable integer value greater than or equal to X. For positive values of X, this routine rounds away from zero. For negative values of X, this routine rounds toward zero."
+fr = "Renvoie le plus petit entier représentable supérieur ou égal à X. Si X est positif, l’arrondi s’éloigne de zéro. Si X est négatif, l’arrondi se rapproche de zéro."
+
+[sql_function.changes]
+en = "The changes() function returns the number of database rows that were changed or inserted or deleted by the most recently completed INSERT, DELETE, or UPDATE statement."
+fr = "La fonction changes() renvoie le nombre de lignes modifiées, insérées ou supprimées par la dernière instruction INSERT, DELETE ou UPDATE terminée."
+
+[sql_function.char]
+en = "The char(X1,X2,...,XN) function returns a string composed of characters having the unicode code point values of integers X1 through XN, respectively."
+fr = "La fonction char(X1,X2,...,XN) renvoie la chaîne formée des caractères dont les points de code Unicode correspondent respectivement aux entiers X1 à XN."
+
+[sql_function.coalesce]
+en = "The coalesce() function returns a copy of its first non-NULL argument, or NULL if all arguments are NULL"
+fr = "La fonction coalesce() renvoie une copie du premier argument différent de NULL, ou NULL si tous les arguments valent NULL"
+
+[sql_function.concat]
+en = "The concat(...) function returns a string which is the concatenation of the string representation of all of its non-NULL arguments. If all arguments are NULL, then concat() returns an empty string."
+fr = "La fonction concat(...) concatène les représentations textuelles de tous ses arguments différents de NULL. Si tous les arguments valent NULL, concat() renvoie une chaîne vide."
+
+[sql_function.concat_ws]
+en = "The concat_ws(SEP,...) function returns a string that is the concatenation of all non-null arguments beyond the first argument, using the text value of the first argument as a separator."
+fr = "La fonction concat_ws(SEP,...) concatène les arguments différents de NULL à partir du deuxième, en utilisant la valeur textuelle du premier argument comme séparateur."
+
+[sql_function.cos]
+en = "Return the cosine of X. X is in radians."
+fr = "Renvoie le cosinus de X, exprimé en radians."
+
+[sql_function.cosh]
+en = "Return the hyperbolic cosine of X."
+fr = "Renvoie le cosinus hyperbolique de X."
+
+[sql_function.count]
+en = "The count(X) function returns a count of the number of times that X is not NULL in a group."
+fr = "La fonction count(X) compte les lignes du groupe pour lesquelles X ne vaut pas NULL."
+
+[sql_function.cume_dist]
+en = "The cumulative distribution. Calculated as row-number/partition-rows, where row-number is the value returned by row_number() for the last peer in the group and partition-rows the number of rows in the partition."
+fr = "Distribution cumulée, calculée selon row-number/partition-rows, où row-number est la valeur renvoyée par row_number() pour la dernière ligne du groupe d’ex æquo et partition-rows le nombre de lignes de la partition."
+
+[sql_function.date]
+en = "The date() function returns the date as text in this format: YYYY-MM-DD."
+fr = "La fonction date() renvoie la date sous forme de texte au format YYYY-MM-DD."
+
+[sql_function.datetime]
+en = "The datetime() function returns the date and time as text in this format: YYYY-MM-DD HH:MM:SS."
+fr = "La fonction datetime() renvoie la date et l’heure sous forme de texte au format YYYY-MM-DD HH:MM:SS."
+
+[sql_function.degrees]
+en = "Convert value X from radians into degrees."
+fr = "Convertit la valeur X de radians en degrés."
+
+[sql_function.dense_rank]
+en = "The number of the current row's peer group within its partition - the rank of the current row without gaps. Partitions are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1."
+fr = "Renvoie le numéro du groupe d’ex æquo de la ligne courante dans sa partition, autrement dit son rang sans saut. La numérotation dans la partition commence à 1 et suit l’ordre défini par la clause ORDER BY de la fenêtre. En l’absence de clause ORDER BY, toutes les lignes sont considérées comme ex æquo et la fonction renvoie toujours 1."
+
+[sql_function.exp]
+en = "Compute e (Euler's number, approximately 2.71828182845905) raised to the power X."
+fr = "Calcule e (le nombre d’Euler, environ 2,71828182845905) élevé à la puissance X."
+
+[sql_function.first_value]
+en = "This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the first row in the window frame for each row."
+fr = "Cette fonction de fenêtrage intégrée détermine, pour chaque ligne, le cadre de la fenêtre comme le ferait une fonction d’agrégation fenêtrée. Elle renvoie la valeur de expr évaluée sur la première ligne de ce cadre."
+
+[sql_function.floor]
+en = "Return the first representable integer value less than or equal to X. For positive numbers, this function rounds toward zero. For negative numbers, this function rounds away from zero."
+fr = "Renvoie le plus grand entier représentable inférieur ou égal à X. Pour un X positif, l’arrondi se rapproche de zéro ; pour un X négatif, il s’en éloigne."
+
+[sql_function.format]
+en = "The format(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library."
+fr = "La fonction SQL format(FORMAT,...) fonctionne comme la fonction C sqlite3_mprintf() et la fonction printf() de la bibliothèque standard du C."
+
+[sql_function.glob]
+en = "The glob(X,Y) function is equivalent to the expression \"Y GLOB X\"."
+fr = "La fonction glob(X,Y) équivaut à l’expression \"Y GLOB X\"."
+
+[sql_function.group_concat]
+en = "The group_concat() function returns a string which is the concatenation of all non-NULL values of X."
+fr = "La fonction group_concat() renvoie la chaîne obtenue en concaténant toutes les valeurs de X différentes de NULL."
+
+[sql_function.group_concat_2]
+en = "The group_concat() function returns a string which is the concatenation of all non-NULL values of X. If parameter Y is present then it is used as the separator between instances of X."
+fr = "La fonction group_concat() renvoie la chaîne obtenue en concaténant toutes les valeurs de X différentes de NULL. Si le paramètre Y est fourni, il sert de séparateur entre les valeurs de X."
+
+[sql_function.hex]
+en = "The hex() function interprets its argument as a BLOB and returns a string which is the upper-case hexadecimal rendering of the content of that blob."
+fr = "La fonction hex() interprète son argument comme un BLOB et renvoie son contenu sous forme de chaîne hexadécimale en majuscules."
+
+[sql_function.ifnull]
+en = "The ifnull() function returns a copy of its first non-NULL argument, or NULL if both arguments are NULL."
+fr = "La fonction ifnull() renvoie une copie du premier argument différent de NULL, ou NULL si les deux arguments valent NULL."
+
+[sql_function.iif]
+en = "The iif(X,Y,Z) function returns the value Y if X is true, and Z otherwise."
+fr = "La fonction iif(X,Y,Z) renvoie Y si X est vrai, et Z sinon."
+
+[sql_function.instr]
+en = "The instr(X,Y) function finds the first occurrence of string Y within string X and returns the number of prior characters plus 1, or 0 if Y is nowhere found within X."
+fr = "La fonction instr(X,Y) renvoie la position de la première occurrence de la chaîne Y dans X, en comptant à partir de 1, ou 0 si X ne contient pas Y."
+
+[sql_function.json]
+en = "The json(X) function verifies that its argument X is a valid JSON string or JSONB blob and returns a minified version of that JSON string."
+fr = "La fonction json(X) vérifie que X est une chaîne JSON ou un BLOB JSONB valide et renvoie une version minifiée de la chaîne JSON."
+
+[sql_function.json_array]
+en = "The json_array() function accepts zero or more arguments and returns a well-formed JSON array that is composed from those arguments."
+fr = "La fonction json_array() accepte zéro ou plusieurs arguments et renvoie un tableau JSON bien formé contenant ces arguments."
+
+[sql_function.json_array_length]
+en = "The json_array_length(X) function returns the number of elements in the JSON array X, or 0 if X is some kind of JSON value other than an array."
+fr = "La fonction json_array_length(X) renvoie le nombre d’éléments du tableau JSON X, ou 0 si X est une valeur JSON d’un autre type."
+
+[sql_function.json_array_length_2]
+en = "The json_array_length(X,P) function locates the array at path P within X and returns the length of that array, or 0 if path P locates an element in X that is not a JSON array, and NULL if path P does not locate any element of X."
+fr = "La fonction json_array_length(X,P) renvoie la longueur du tableau situé au chemin P dans X, 0 si P désigne un élément qui n’est pas un tableau JSON, ou NULL si P ne désigne aucun élément de X."
+
+[sql_function.json_each]
+en = "The json_each(X) table-valued function walks the JSON value X and returns one row for each element of the top-level array or object."
+fr = "La fonction à valeur de table json_each(X) parcourt la valeur JSON X et renvoie une ligne par élément du tableau ou de l’objet de premier niveau."
+
+[sql_function.json_each_2]
+en = "The json_each(X,P) table-valued function walks the element of X selected by path P and returns one row for each of its children."
+fr = "La fonction à valeur de table json_each(X,P) parcourt l’élément de X désigné par le chemin P et renvoie une ligne par enfant direct."
+
+[sql_function.json_error_position]
+en = "The json_error_position(X) function returns 0 if the input X is a well-formed JSON or JSON5 string, else the 1-based position of the first syntax error in X."
+fr = "La fonction json_error_position(X) renvoie 0 si X est une chaîne JSON ou JSON5 bien formée. Sinon, elle renvoie la position de la première erreur de syntaxe dans X, en comptant à partir de 1."
+
+[sql_function.json_extract]
+en = "The json_extract(X,P1,P2,...) extracts and returns one or more values from the well-formed JSON at X."
+fr = "La fonction json_extract(X,P1,P2,...) extrait et renvoie une ou plusieurs valeurs du JSON bien formé contenu dans X."
+
+[sql_function.json_group_array]
+en = "The json_group_array(X) aggregate function returns a JSON array comprised of all X values in the aggregation."
+fr = "La fonction d’agrégation json_group_array(X) renvoie un tableau JSON contenant toutes les valeurs de X du groupe."
+
+[sql_function.json_group_object]
+en = "The json_group_object(NAME,VALUE) aggregate function returns a JSON object comprised of all NAME/VALUE pairs in the aggregation."
+fr = "La fonction d’agrégation json_group_object(NAME,VALUE) renvoie un objet JSON contenant toutes les paires NAME/VALUE du groupe."
+
+[sql_function.json_insert]
+en = "The json_insert() function inserts values into the JSON at the given paths when they do not exist yet; existing values are not overwritten."
+fr = "La fonction json_insert() insère des valeurs dans le JSON aux chemins indiqués sans écraser les valeurs existantes."
+
+[sql_function.json_object]
+en = "The json_object() SQL function accepts zero or more pairs of arguments and returns a well-formed JSON object that is composed from those arguments."
+fr = "La fonction SQL json_object() accepte zéro ou plusieurs paires d’arguments et renvoie un objet JSON bien formé composé de ces paires."
+
+[sql_function.json_patch]
+en = "The json_patch(T,P) SQL function runs the RFC-7396 MergePatch algorithm to apply patch P against input T. The patched copy of T is returned."
+fr = "La fonction SQL json_patch(T,P) applique le correctif P à T à l’aide de l’algorithme MergePatch (RFC-7396) et renvoie la copie modifiée de T."
+
+[sql_function.json_pretty]
+en = "The json_pretty(X) function works like json(X) except that it adds extra whitespace to make the JSON result easier for humans to read."
+fr = "La fonction json_pretty(X) fonctionne comme json(X), mais ajoute des espaces et des sauts de ligne pour rendre le JSON plus lisible."
+
+[sql_function.json_pretty_2]
+en = "The json_pretty(X,Y) function pretty-prints JSON X, using the string Y for each level of indentation."
+fr = "La fonction json_pretty(X,Y) met en forme le JSON X en utilisant la chaîne Y pour chaque niveau d’indentation."
+
+[sql_function.json_quote]
+en = "The json_quote(X) function converts the SQL value X (a number or a string) into its corresponding JSON representation."
+fr = "La fonction json_quote(X) convertit la valeur SQL X (un nombre ou une chaîne) en sa représentation JSON."
+
+[sql_function.json_remove]
+en = "The json_remove(X,P,...) function takes a single JSON value as its first argument followed by zero or more path arguments. It returns a copy of X with all the elements identified by path arguments removed."
+fr = "La fonction json_remove(X,P,...) prend une valeur JSON en premier argument, suivie de zéro ou plusieurs chemins. Elle renvoie une copie de X sans les éléments désignés par ces chemins."
+
+[sql_function.json_replace]
+en = "The json_replace() function overwrites values that already exist at the given paths in the JSON; paths that do not exist are left alone."
+fr = "La fonction json_replace() remplace les valeurs qui existent déjà aux chemins indiqués dans le JSON. Elle ignore les chemins inexistants."
+
+[sql_function.json_set]
+en = "The json_set() function overwrites values at the given paths if they exist and creates them if they do not."
+fr = "La fonction json_set() remplace les valeurs aux chemins indiqués si elles existent et les crée sinon."
+
+[sql_function.json_tree]
+en = "The json_tree(X) table-valued function recursively walks the JSON value X and returns one row for each element, descending into arrays and objects."
+fr = "La fonction à valeur de table json_tree(X) parcourt récursivement la valeur JSON X, y compris les tableaux et objets imbriqués, et renvoie une ligne par élément."
+
+[sql_function.json_tree_2]
+en = "The json_tree(X,P) table-valued function recursively walks the element of X selected by path P and returns one row for each element in it."
+fr = "La fonction à valeur de table json_tree(X,P) parcourt récursivement l’élément de X désigné par le chemin P et renvoie une ligne par élément qu’il contient."
+
+[sql_function.json_type]
+en = "The json_type(X) function returns the \"type\" of the outermost element of X: null, true, false, integer, real, text, array or object."
+fr = "La fonction json_type(X) renvoie le \"type\" de l’élément de premier niveau de X : null, true, false, integer, real, text, array ou object."
+
+[sql_function.json_type_2]
+en = "The json_type(X,P) function returns the \"type\" of the element in X that is selected by path P, or NULL if P selects no element."
+fr = "La fonction json_type(X,P) renvoie le \"type\" de l’élément de X désigné par le chemin P, ou NULL si P ne désigne aucun élément."
+
+[sql_function.json_valid]
+en = "The json_valid(X) function returns 1 if the argument X is well-formed canonical RFC-7159 JSON, or 0 otherwise."
+fr = "La fonction json_valid(X) renvoie 1 si X est du JSON canonique bien formé conforme à la RFC-7159, et 0 sinon."
+
+[sql_function.json_valid_2]
+en = "The json_valid(X,Y) function returns 1 if X is well-formed JSON of the kinds selected by the bitmask Y (1 RFC-8259 JSON, 2 JSON5, 4 probably JSONB, 8 strictly JSONB), or 0 otherwise."
+fr = "La fonction json_valid(X,Y) renvoie 1 si X est bien formé dans l’un des formats sélectionnés par le masque de bits Y (1 JSON conforme à la RFC-8259, 2 JSON5, 4 probablement JSONB, 8 strictement JSONB), et 0 sinon."
+
+[sql_function.jsonb]
+en = "The jsonb(X) function returns the binary JSONB representation of the JSON provided as argument X."
+fr = "La fonction jsonb(X) renvoie la représentation binaire JSONB du JSON fourni en argument X."
+
+[sql_function.jsonb_extract]
+en = "The jsonb_extract() function works the same as json_extract(), except in cases where json_extract() would normally return a text JSON array or object; jsonb_extract() returns them in JSONB format."
+fr = "La fonction jsonb_extract() fonctionne comme json_extract(), sauf qu’elle renvoie les tableaux et objets JSON au format JSONB plutôt que sous forme de texte."
+
+[sql_function.julianday]
+en = "The julianday() function returns the Julian day - the fractional number of days since noon in Greenwich on November 24, 4714 B.C."
+fr = "La fonction julianday() renvoie le jour julien, c’est-à-dire le nombre de jours, fraction comprise, écoulés depuis le 24 novembre 4714 av. J.-C. à midi à Greenwich."
+
+[sql_function.lag]
+en = "Returns the result of evaluating expression expr against the previous row in the partition. Or, if there is no previous row (because the current row is the first), NULL."
+fr = "Renvoie le résultat de l’évaluation de expr sur la ligne précédente de la partition, ou NULL si la ligne courante est la première."
+
+[sql_function.lag_2]
+en = "If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows before the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows before the current row, NULL is returned."
+fr = "Si l’argument offset est fourni, il doit être un entier positif ou nul. La fonction évalue expr sur la ligne située offset lignes avant la ligne courante dans la partition. Si offset vaut 0, expr est évaluée sur la ligne courante. Si la ligne visée n’existe pas, la fonction renvoie NULL."
+
+[sql_function.lag_3]
+en = "If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist."
+fr = "Si la ligne désignée par offset n’existe pas et que default est fourni, la fonction renvoie default au lieu de NULL."
+
+[sql_function.last_insert_rowid]
+en = "The last_insert_rowid() function returns the ROWID of the last row insert from the database connection which invoked the function."
+fr = "La fonction last_insert_rowid() renvoie le ROWID de la dernière ligne insérée par la connexion à la base de données qui l’a appelée."
+
+[sql_function.last_value]
+en = "This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the last row in the window frame for each row."
+fr = "Cette fonction de fenêtrage intégrée détermine, pour chaque ligne, le cadre de la fenêtre comme le ferait une fonction d’agrégation fenêtrée. Elle renvoie la valeur de expr évaluée sur la dernière ligne de ce cadre."
+
+[sql_function.lead]
+en = "Returns the result of evaluating expression expr against the next row in the partition. Or, if there is no next row (because the current row is the last), NULL."
+fr = "Renvoie le résultat de l’évaluation de expr sur la ligne suivante de la partition, ou NULL si la ligne courante est la dernière."
+
+[sql_function.lead_2]
+en = "If the offset argument is provided, then it must be a non-negative integer. In this case the value returned is the result of evaluating expr against the row offset rows after the current row within the partition. If offset is 0, then expr is evaluated against the current row. If there is no row offset rows after the current row, NULL is returned."
+fr = "Si l’argument offset est fourni, il doit être un entier positif ou nul. La fonction évalue expr sur la ligne située offset lignes après la ligne courante dans la partition. Si offset vaut 0, expr est évaluée sur la ligne courante. Si la ligne visée n’existe pas, la fonction renvoie NULL."
+
+[sql_function.lead_3]
+en = "If default is also provided, then it is returned instead of NULL if the row identified by offset does not exist."
+fr = "Si default est également fourni, il est renvoyé à la place de NULL lorsque la ligne désignée par offset n’existe pas."
+
+[sql_function.length]
+en = "For a string value X, the length(X) function returns the number of characters (not bytes) in X prior to the first NUL character."
+fr = "Pour une chaîne X, la fonction length(X) renvoie le nombre de caractères (et non d’octets) avant le premier caractère NUL."
+
+[sql_function.like]
+en = "The like() function is used to implement the \"Y LIKE X\" expression."
+fr = "La fonction like() implémente l’expression \"Y LIKE X\"."
+
+[sql_function.like_2]
+en = "The like() function is used to implement the \"Y LIKE X ESCAPE Z\" expression."
+fr = "La fonction like() implémente l’expression \"Y LIKE X ESCAPE Z\"."
+
+[sql_function.likelihood]
+en = "The purpose of the likelihood(X,Y) function is to provide a hint to the query planner that the argument X is a boolean that is true with a probability of approximately Y."
+fr = "La fonction likelihood(X,Y) indique au planificateur de requêtes que l’argument booléen X a une probabilité d’environ Y d’être vrai."
+
+[sql_function.likely]
+en = "The purpose of the likely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually true."
+fr = "La fonction likely(X) indique au planificateur de requêtes que l’argument booléen X est généralement vrai."
+
+[sql_function.ln]
+en = "Return the natural logarithm of X."
+fr = "Renvoie le logarithme népérien de X."
+
+[sql_function.load_extension]
+en = "The load_extension(X) function loads SQLite extensions out of the shared library file named X.\nUse of this function must be authorized from Preferences."
+fr = "La fonction load_extension(X) charge des extensions SQLite depuis le fichier de bibliothèque partagée nommé X.\nL’utilisation de cette fonction doit être autorisée dans les préférences."
+
+[sql_function.load_extension_2]
+en = "The load_extension(X) function loads SQLite extensions out of the shared library file named X using the entry point Y.\nUse of this function must be authorized from Preferences."
+fr = "La fonction load_extension(X) charge des extensions SQLite depuis le fichier de bibliothèque partagée nommé X en utilisant le point d’entrée Y.\nL’utilisation de cette fonction doit être autorisée dans les préférences."
+
+[sql_function.log]
+en = "Return the base-B logarithm of X."
+fr = "Renvoie le logarithme de X en base B."
+
+[sql_function.log10]
+en = "Return the base-10 logarithm for X."
+fr = "Renvoie le logarithme en base 10 de X."
+
+[sql_function.log2]
+en = "Return the logarithm base-2 for the number X."
+fr = "Renvoie le logarithme de X en base 2."
+
+[sql_function.log_2]
+en = "Return the base-10 logarithm for X."
+fr = "Renvoie le logarithme en base 10 de X."
+
+[sql_function.lower]
+en = "The lower(X) function returns a copy of string X with all ASCII characters converted to lower case."
+fr = "La fonction lower(X) renvoie une copie de la chaîne X dont tous les caractères ASCII sont convertis en minuscules."
+
+[sql_function.ltrim]
+en = "ltrim(X) removes spaces from the left side of X."
+fr = "ltrim(X) supprime les espaces au début de X."
+
+[sql_function.ltrim_2]
+en = "The ltrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the left side of X."
+fr = "La fonction ltrim(X,Y) retire du début de X tous les caractères figurant dans Y et renvoie la chaîne obtenue."
+
+[sql_function.max]
+en = "The multi-argument max() function returns the argument with the maximum value, or return NULL if any argument is NULL."
+fr = "La fonction max() à plusieurs arguments renvoie l’argument de valeur maximale, ou NULL si l’un des arguments vaut NULL."
+
+[sql_function.max_2]
+en = "The max() aggregate function returns the maximum value of all values in the group."
+fr = "La fonction d’agrégation max() renvoie la valeur maximale du groupe."
+
+[sql_function.min]
+en = "The multi-argument min() function returns the argument with the minimum value."
+fr = "La fonction min() à plusieurs arguments renvoie l’argument de valeur minimale."
+
+[sql_function.min_2]
+en = "The min() aggregate function returns the minimum non-NULL value of all values in the group."
+fr = "La fonction d’agrégation min() renvoie la plus petite valeur différente de NULL du groupe."
+
+[sql_function.mod]
+en = "Return the remainder after dividing X by Y."
+fr = "Renvoie le reste de la division de X par Y."
+
+[sql_function.nth_value]
+en = "This built-in window function calculates the window frame for each row in the same way as an aggregate window function. It returns the value of expr evaluated against the row N of the window frame. Rows are numbered within the window frame starting from 1 in the order defined by the ORDER BY clause if one is present, or in arbitrary order otherwise. If there is no Nth row in the partition, then NULL is returned."
+fr = "Cette fonction de fenêtrage intégrée détermine, pour chaque ligne, le cadre de la fenêtre comme le ferait une fonction d’agrégation fenêtrée. Elle renvoie la valeur de expr évaluée sur la ligne N de ce cadre. Les lignes du cadre sont numérotées à partir de 1, dans l’ordre défini par la clause ORDER BY si elle est présente, ou dans un ordre arbitraire sinon. Si la partition ne contient pas de Nième ligne, la fonction renvoie NULL."
+
+[sql_function.ntile]
+en = "Argument N is handled as an integer. This function divides the partition into N groups as evenly as possible and assigns an integer between 1 and N to each group, in the order defined by the ORDER BY clause, or in arbitrary order otherwise. If necessary, larger groups occur first. This function returns the integer value assigned to the group that the current row is a part of."
+fr = "L’argument N est traité comme un entier. La fonction répartit les lignes de la partition en N groupes de tailles aussi proches que possible et attribue à chaque groupe un numéro de 1 à N, dans l’ordre défini par la clause ORDER BY ou, en son absence, dans un ordre arbitraire. Si les groupes n’ont pas tous la même taille, les plus grands viennent en premier. La fonction renvoie le numéro du groupe auquel appartient la ligne courante."
+
+[sql_function.nullif]
+en = "The nullif(X,Y) function returns its first argument if the arguments are different and NULL if the arguments are the same."
+fr = "La fonction nullif(X,Y) renvoie son premier argument si les deux arguments diffèrent, et NULL s’ils sont égaux."
+
+[sql_function.octet_length]
+en = "The octet_length(X) function returns the number of bytes in the encoding of X."
+fr = "La fonction octet_length(X) renvoie le nombre d’octets de la représentation encodée de X."
+
+[sql_function.percent_rank]
+en = "Despite the name, this function always returns a value between 0.0 and 1.0 equal to (rank - 1)/(partition-rows - 1), where rank is the value returned by built-in window function rank() and partition-rows is the total number of rows in the partition. If the partition contains only one row, this function returns 0.0."
+fr = "Malgré son nom, cette fonction renvoie toujours une valeur comprise entre 0.0 et 1.0, égale à (rank - 1)/(partition-rows - 1), où rank est la valeur renvoyée par la fonction de fenêtrage intégrée rank() et partition-rows le nombre total de lignes de la partition. Si la partition ne contient qu’une seule ligne, la fonction renvoie 0.0."
+
+[sql_function.pi]
+en = "Return an approximation for π."
+fr = "Renvoie une approximation de π."
+
+[sql_function.pow]
+en = "Compute X raised to the power Y."
+fr = "Calcule X élevé à la puissance Y."
+
+[sql_function.power]
+en = "Compute X raised to the power Y."
+fr = "Calcule X élevé à la puissance Y."
+
+[sql_function.printf]
+en = "The printf(FORMAT,...) SQL function works like the sqlite3_mprintf() C-language function and the printf() function from the standard C library."
+fr = "La fonction SQL printf(FORMAT,...) fonctionne comme la fonction C sqlite3_mprintf() et la fonction printf() de la bibliothèque standard du C."
+
+[sql_function.quote]
+en = "The quote(X) function returns the text of an SQL literal which is the value of its argument suitable for inclusion into an SQL statement."
+fr = "La fonction quote(X) renvoie la valeur de son argument sous forme de littéral SQL prêt à être inséré dans une instruction SQL."
+
+[sql_function.radians]
+en = "Convert X from degrees into radians."
+fr = "Convertit X de degrés en radians."
+
+[sql_function.random]
+en = "The random() function returns a pseudo-random integer between -9223372036854775808 and +9223372036854775807."
+fr = "La fonction random() renvoie un entier pseudo-aléatoire compris entre -9223372036854775808 et +9223372036854775807."
+
+[sql_function.randomblob]
+en = "The randomblob(N) function return an N-byte blob containing pseudo-random bytes."
+fr = "La fonction randomblob(N) renvoie un BLOB de N octets pseudo-aléatoires."
+
+[sql_function.rank]
+en = "The row_number() of the first peer in each group - the rank of the current row with gaps. If there is no ORDER BY clause, then all rows are considered peers and this function always returns 1."
+fr = "Renvoie la valeur de row_number() pour la première ligne du groupe d’ex æquo, c’est-à-dire le rang de la ligne courante avec des sauts entre les rangs en cas d’égalité. En l’absence de clause ORDER BY, toutes les lignes sont considérées comme ex æquo et la fonction renvoie toujours 1."
+
+[sql_function.replace]
+en = "The replace(X,Y,Z) function returns a string formed by substituting string Z for every occurrence of string Y in string X."
+fr = "La fonction replace(X,Y,Z) renvoie la chaîne X dans laquelle chaque occurrence de Y est remplacée par Z."
+
+[sql_function.round]
+en = "The round(X) function returns a floating-point value X rounded to zero digits to the right of the decimal point."
+fr = "La fonction round(X) renvoie la valeur à virgule flottante X arrondie à l’entier le plus proche."
+
+[sql_function.round_2]
+en = "The round(X,Y) function returns a floating-point value X rounded to Y digits to the right of the decimal point."
+fr = "La fonction round(X,Y) renvoie la valeur à virgule flottante X arrondie à Y décimales."
+
+[sql_function.row_number]
+en = "The number of the row within the current partition. Rows are numbered starting from 1 in the order defined by the ORDER BY clause in the window definition, or in arbitrary order otherwise."
+fr = "Renvoie le numéro de la ligne dans la partition courante. Les lignes sont numérotées à partir de 1, dans l’ordre défini par la clause ORDER BY de la fenêtre ou, en son absence, dans un ordre arbitraire."
+
+[sql_function.rtrim]
+en = "rtrim(X) removes spaces from the right side of X."
+fr = "rtrim(X) supprime les espaces à la fin de X."
+
+[sql_function.rtrim_2]
+en = "The rtrim(X,Y) function returns a string formed by removing any and all characters that appear in Y from the right side of X."
+fr = "La fonction rtrim(X,Y) retire de la fin de X tous les caractères figurant dans Y et renvoie la chaîne obtenue."
+
+[sql_function.sin]
+en = "Return the sine of X. X is in radians."
+fr = "Renvoie le sinus de X, exprimé en radians."
+
+[sql_function.sinh]
+en = "Return the hyperbolic sine of X."
+fr = "Renvoie le sinus hyperbolique de X."
+
+[sql_function.soundex]
+en = "The soundex(X) function returns a string that is the soundex encoding of the string X."
+fr = "La fonction soundex(X) renvoie le code Soundex de la chaîne X."
+
+[sql_function.sqrt]
+en = "Return the square root of X. NULL is returned if X is negative."
+fr = "Renvoie la racine carrée de X, ou NULL si X est négatif."
+
+[sql_function.strftime]
+en = "The strftime() function returns the date formatted according to the format string specified as the first argument."
+fr = "La fonction strftime() renvoie la date dans le format spécifié par la chaîne fournie en premier argument."
+
+[sql_function.string_agg]
+en = "string_agg(X,Y) function is an alias for group_concat(X,Y). String_agg() is compatible with PostgreSQL and SQL-Server and group_concat() is compatible with MySQL."
+fr = "La fonction string_agg(X,Y) est un alias de group_concat(X,Y). string_agg() est compatible avec PostgreSQL et SQL-Server, tandis que group_concat() est compatible avec MySQL."
+
+[sql_function.substr]
+en = "substr(X,Y) returns all characters through the end of the string X beginning with the Y-th."
+fr = "substr(X,Y) renvoie tous les caractères de la chaîne X à partir du caractère en position Y."
+
+[sql_function.substr_2]
+en = "The substr(X,Y,Z) function returns a substring of input string X that begins with the Y-th character and which is Z characters long."
+fr = "La fonction substr(X,Y,Z) renvoie une sous-chaîne de X de Z caractères à partir du caractère en position Y."
+
+[sql_function.sum]
+en = "The sum() and total() aggregate functions return sum of all non-NULL values in the group."
+fr = "Les fonctions d’agrégation sum() et total() renvoient la somme de toutes les valeurs du groupe autres que NULL."
+
+[sql_function.tan]
+en = "Return the tangent of X. X is in radians."
+fr = "Renvoie la tangente de X, exprimée en radians."
+
+[sql_function.tanh]
+en = "Return the hyperbolic tangent of X."
+fr = "Renvoie la tangente hyperbolique de X."
+
+[sql_function.time]
+en = "The time() function returns the time as text in this format: HH:MM:SS."
+fr = "La fonction time() renvoie l’heure sous forme de texte au format HH:MM:SS."
+
+[sql_function.timediff]
+en = "The timediff(A,B) function returns a string that describes the amount of time that must be added to B in order to reach time A."
+fr = "La fonction timediff(A,B) renvoie une chaîne indiquant la durée à ajouter à B pour obtenir A."
+
+[sql_function.total]
+en = "The sum() and total() aggregate functions return sum of all non-NULL values in the group."
+fr = "Les fonctions d’agrégation sum() et total() renvoient la somme de toutes les valeurs du groupe autres que NULL."
+
+[sql_function.total_changes]
+en = "The total_changes() function returns the number of row changes caused by INSERT, UPDATE or DELETE statements since the current database connection was opened."
+fr = "La fonction total_changes() renvoie le nombre de modifications de lignes effectuées par les instructions INSERT, UPDATE ou DELETE depuis l’ouverture de la connexion actuelle à la base de données."
+
+[sql_function.trim]
+en = "trim(X) removes spaces from both ends of X."
+fr = "trim(X) supprime les espaces aux deux extrémités de X."
+
+[sql_function.trim_2]
+en = "The trim(X,Y) function returns a string formed by removing any and all characters that appear in Y from both ends of X."
+fr = "La fonction trim(X,Y) renvoie la chaîne obtenue en supprimant, aux deux extrémités de X, tous les caractères présents dans Y."
+
+[sql_function.trunc]
+en = "Return the representable integer in between X and 0 (inclusive) that is furthest away from zero. Or, in other words, return the integer part of X, rounding toward zero."
+fr = "Renvoie l’entier représentable le plus éloigné de zéro entre X et 0 (bornes incluses). Autrement dit, renvoie la partie entière de X en arrondissant vers zéro."
+
+[sql_function.typeof]
+en = "The typeof(X) function returns a string that indicates the datatype of the expression X."
+fr = "La fonction typeof(X) renvoie une chaîne indiquant le type de données de l’expression X."
+
+[sql_function.unhex]
+en = "The unhex(X) function returns a BLOB value which is the decoding of the hexadecimal string X. X must be a pure hexadecimal string."
+fr = "La fonction unhex(X) décode la chaîne hexadécimale X et renvoie une valeur BLOB. X ne doit contenir que des chiffres hexadécimaux."
+
+[sql_function.unhex_2]
+en = "The unhex(X,Y) function returns a BLOB value which is the decoding of the hexadecimal string X. If X contains any characters that are not hexadecimal digits and which are not in Y, then unhex(X,Y) returns NULL."
+fr = "La fonction unhex(X,Y) décode la chaîne hexadécimale X et renvoie une valeur BLOB. Si X contient un caractère qui n’est ni un chiffre hexadécimal ni présent dans Y, unhex(X,Y) renvoie NULL."
+
+[sql_function.unicode]
+en = "The unicode(X) function returns the numeric unicode code point corresponding to the first character of the string X."
+fr = "La fonction unicode(X) renvoie le point de code Unicode du premier caractère de la chaîne X."
+
+[sql_function.unixepoch]
+en = "The unixepoch() function returns a unix timestamp - the number of seconds since 1970-01-01 00:00:00 UTC."
+fr = "La fonction unixepoch() renvoie un horodatage Unix : le nombre de secondes écoulées depuis le 1970-01-01 à 00:00:00 UTC."
+
+[sql_function.unlikely]
+en = "The purpose of the unlikely(X) function is to provide a hint to the query planner that the argument X is a boolean value that is usually not true."
+fr = "La fonction unlikely(X) indique au planificateur de requêtes que l’argument booléen X est rarement vrai."
+
+[sql_function.upper]
+en = "The upper(X) function returns a copy of input string X in which all lower-case ASCII characters are converted to their upper-case equivalent."
+fr = "La fonction upper(X) renvoie une copie de la chaîne X dans laquelle toutes les minuscules ASCII sont converties en majuscules."
+
+[sql_function.zeroblob]
+en = "The zeroblob(N) function returns a BLOB consisting of N bytes of 0x00."
+fr = "La fonction zeroblob(N) renvoie un BLOB constitué de N octets de valeur 0x00."
+
+[table.arrow_ipc_option]
+en = "the arrow_ipc module takes no option `{name}`"
+fr = "Le module arrow_ipc n’accepte pas l’option `{name}`"
+
+[table.avro_option]
+en = "the avro module takes no option `{name}`"
+fr = "Le module avro n’accepte pas l’option `{name}`"
+
+[table.changed]
+en = "{path} changed since it was opened, or is corrupt"
+fr = "{path} a changé depuis son ouverture ou est endommagé"
+
+[table.decode]
+en = "cannot decode {path}: {source}"
+fr = "Impossible de décoder {path} : {source}"
+
+[table.decoder_failed]
+en = "the file's decoder failed on it"
+fr = "Le décodeur n’a pas pu traiter le fichier"
+
+[table.early_eof]
+en = "the file ended early"
+fr = "Fin de fichier prématurée"
+
+[table.format]
+en = "{path} is not a readable {format} file: {source}"
+fr = "{path} ne peut pas être lu comme fichier au format {format} : {source}"
+
+[table.missing_function]
+en = "no function"
+fr = "Aucune fonction"
+
+[table.parquet_option]
+en = "the parquet module takes no option `{name}`"
+fr = "Le module parquet n’accepte pas l’option `{name}`"
+
+[table.parquet_usage]
+en = "usage: {name}('file.parquet')"
+fr = "Utilisation : {name}('file.parquet')"
+
+[table.read]
+en = "cannot read {path}: {source}"
+fr = "Impossible de lire {path} : {source}"
+
+[table.usage]
+en = "usage: CREATE VIRTUAL TABLE name USING {module}('file', …)"
+fr = "Utilisation : CREATE VIRTUAL TABLE name USING {module}('file', …)"
+
+[xml.cdata_outside_root]
+en = "CDATA outside the root element"
+fr = "CDATA hors de l’élément racine"
+
+[xml.declaration_not_at_start]
+en = "the XML declaration is allowed only at the start of the document"
+fr = "La déclaration XML n’est autorisée qu’au début du document"
+
+[xml.doctype_after_root]
+en = "the document type must come before the root element"
+fr = "La déclaration du type de document doit précéder l’élément racine"
+
+[xml.missing_end_tag]
+en = "unexpected end of document; missing </{name}>"
+fr = "Fin de document inattendue : </{name}> manquant"
+
+[xml.missing_root]
+en = "the document has no root element"
+fr = "Le document n’a pas d’élément racine"
+
+[xml.outside_root]
+en = "text outside the root element"
+fr = "Texte hors de l’élément racine"
+
+[xml.trailing_content]
+en = "extra content at the end of the document"
+fr = "Contenu supplémentaire à la fin du document"
+
+[xml.undefined_entity]
+en = "undefined entity &{name};"
+fr = "Entité non définie &{name};"
+
+[xml.unexpected_end]
+en = "unexpected end tag"
+fr = "Balise fermante inattendue"

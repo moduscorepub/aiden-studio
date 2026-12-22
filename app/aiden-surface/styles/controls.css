@@ -1,0 +1,330 @@
+/* TSP controls and panels (aiden-surface): the `button` kind, `stats` tiles and the overlay's
+   panel anatomy (head icon, meta, end controls, footer). The looks are omp's sheet controls made
+   first-class (omp-panels.css omp.btn, omp.usage.stats, the panel sheets): Geist for people,
+   tabular numbers, hairlines, color only where it means something. Loaded after input.css, so
+   the overlay metrics here sit over its base card; omp's role rules come later and win. */
+
+/* ---------- button (kinds/button.rs): md 28px for bars, heads and forms; sm 22px inline */
+@scope (.sf-region, .sf-button, .sf-col, .sf-row, .sf-card, .sf-section, .sf-rule, .sf-badge, .sf-kbd, .sf-icon, .sf-stats, .sf-spinner, .sf-shimmer, .sf-elapsed, .sf-progress, .sf-rate, .sf-status, .sf-seg, .sf-toast, .sf-overlay, .sf-picker, .sf-prefs, .sf-chart, .sf-meter, .sf-effort, .sf-tool, .sf-checklist, .sf-agent, .sf-block) {
+	.sf-button {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		height: 28px;
+		padding: 0 10px;
+		border: none;
+		border-radius: var(--ctl-r);
+		font: 500 13px/1 var(--sans);
+		letter-spacing: -0.003em;
+		white-space: nowrap;
+		user-select: none;
+		-webkit-user-select: none;
+		color: var(--t1);
+		background: var(--fill-2);
+		/* the tint lands with the pointer and eases out behind it; the press dips at once and lets go
+		   slowly (each written as the destination state's transition) */
+		transition:
+			background-color 0.15s var(--ease),
+			color 0.15s var(--ease),
+			transform 0.3s var(--out);
+	}
+	/* in a column it keeps its width (a grown one fills its main axis only) */
+	:where(.sf-col, .sf-card-body, .sf-section-body, .sf-ov-body)
+		> :is(.sf-button, .sf-badge, .sf-act) {
+		align-self: flex-start;
+	}
+	.sf-button:hover {
+		background: var(--fill-3);
+		transition:
+			background-color 0s,
+			color 0s,
+			transform 0.3s var(--out);
+	}
+	.sf-button:active {
+		background: var(--fill-4);
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+	/* one of a region's own blocks spans the pane (main lays its blocks out full width): it only
+	   tints, as wide things do, since the press scale would pull its edges out from under the
+	   pointer and lose the click */
+	.sf-region > .sf-button:active {
+		transform: none;
+	}
+	.sf-button[data-size='sm'] {
+		gap: 5px;
+		height: 22px;
+		padding: 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font: 500 12px/1 var(--sans);
+	}
+	.sf-btn-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		margin-left: -2px;
+		--tc: currentColor;
+	}
+	.sf-btn-ic .ico {
+		width: 14px;
+		height: 14px;
+	}
+	/* the kit's own icon is the button's direct child (no holder span) */
+	.sf-button > .ico {
+		flex: none;
+		width: 14px;
+		height: 14px;
+		margin-left: -2px;
+		--tc: currentColor;
+	}
+	/* the kit's label/keys slots exist even while empty: they take no room until they show */
+	.sf-button > [part='label']:empty,
+	.sf-button > [part='keys']:empty {
+		display: none;
+	}
+	.sf-button[data-size='sm'] .sf-btn-ic,
+	.sf-button[data-size='sm'] .sf-btn-ic .ico,
+	.sf-button[data-size='sm'] > .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.sf-button[data-size='sm'] .sf-orbit {
+		width: 10px;
+		height: 10px;
+	}
+	.sf-button[data-size='sm'] .sf-orbit > i {
+		left: 3.5px;
+	}
+	/* an icon-only button is square */
+	.sf-button.only-ic {
+		width: 28px;
+		padding: 0;
+	}
+	.sf-button.only-ic[data-size='sm'] {
+		width: 22px;
+	}
+	.sf-button.only-ic > .sf-btn-ic,
+	.sf-button.only-ic > .ico {
+		margin: 0;
+	}
+	/* the label clips for the ellipsis; padding cancelled by margins lets its clip hold the
+	   descenders the button's `line-height: 1` box would cut (a `g`, a `y`) without growing it */
+	.sf-btn-label {
+		min-width: 0;
+		padding: 0.2em 0;
+		margin: -0.2em 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* keycaps inside: the keys as a quiet suffix in the label's own ink, never caps of their own (a
+	   box in a box); the tooltip still draws them as caps. A tool card's actions (kinds/tool.rs)
+	   and omp's plan options, list items drawn as buttons, carry theirs the same way */
+	.sf-button > .sf-kbd {
+		gap: 2px;
+		line-height: 1;
+		letter-spacing: 0;
+	}
+	.sf-button > .sf-kbd .kbd,
+	:is(.sf-tool-act, .sf-tool-more) > .kbd,
+	.sf-list[data-role='omp.plan.options'] .sf-item-hint .kbd {
+		height: auto;
+		min-width: 0;
+		padding: 0;
+		border-radius: 0;
+		font: 500 12px/1 var(--sans);
+		color: inherit;
+		opacity: 0.5;
+		background: none;
+		box-shadow: none;
+	}
+	.sf-button[data-size='sm'] > .sf-kbd .kbd {
+		font-size: 11px;
+	}
+	.sf-button[data-variant='primary'] {
+		color: #fff;
+		background: var(--accent-fill);
+	}
+	.sf-button[data-variant='primary']:hover {
+		background: var(--accent-fill-hover);
+	}
+	.sf-button[data-variant='primary']:active {
+		background: var(--accent-fill-press);
+	}
+	/* on a filled face the suffix keeps more of the ink, so it reads against the fill */
+	.sf-button[data-variant='primary'] > .sf-kbd .kbd {
+		opacity: 0.65;
+	}
+	.sf-button[data-variant='quiet'] {
+		color: var(--t2);
+		background: transparent;
+	}
+	.sf-button[data-variant='quiet']:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	.sf-button[data-variant='quiet']:active {
+		background: var(--fill-3);
+	}
+	/* danger: its ink on its own tint (the kit's `.btn.bad`) */
+	.sf-button[data-variant='danger'] {
+		color: var(--bad-ink);
+		background: var(--bad-tint);
+	}
+	.sf-button[data-variant='danger']:hover {
+		background: var(--bad-tint-strong);
+	}
+	.sf-button[data-variant='danger']:active {
+		background: var(--bad-tint-strong);
+	}
+	/* on / constructive: the accent tint (the kit's `.btn.tint`) */
+	.sf-button.on {
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+	}
+	.sf-button.on:hover {
+		background: var(--accent-tint-strong);
+	}
+	.sf-button:is(.disabled, .busy) {
+		transform: none;
+	}
+	/* disabled: no lift and no answer to the pointer, not only dimmer */
+	.sf-button.disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+	.sf-button.disabled:hover {
+		background: var(--fill-2);
+	}
+	.sf-button.disabled[data-variant='quiet'],
+	.sf-button.disabled[data-variant='quiet']:hover {
+		background: transparent;
+	}
+	/* keyboard focus: a 1px accent line, no halo */
+	.sf-button:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 1px var(--accent) !important;
+	}
+
+	/* ---------- stats (kinds/stats.rs): a strip of tiles, label over a large tabular value and a sub
+	   line, drawn on whatever holds it (no box of its own, so never a card in a card): tiles at their
+	   own width up to 280px from the start, a hairline between, wrapping rather than squeezing.
+	   Every tile leads with its 1px hairline and its padding; the strip starts that much early and
+	   clips it off, so each line's first tile (the first, and the first after a wrap) lines up with
+	   the text */
+	.sf-stats {
+		--sf-stat-lead: 16px;
+		display: flex;
+		flex-wrap: wrap;
+		row-gap: 12px;
+		margin-left: calc(-1px - var(--sf-stat-lead));
+		clip-path: inset(0 0 0 calc(1px + var(--sf-stat-lead)));
+		font-family: var(--sans);
+		letter-spacing: -0.003em;
+	}
+	.sf-stat {
+		flex: 0 1 auto;
+		min-width: 14ch;
+		max-width: 280px;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 0 28px 0 var(--sf-stat-lead);
+		box-shadow: inset 1px 0 0 var(--l2);
+	}
+	.sf-stat-label,
+	.sf-stat-sub {
+		font: 12px/16px var(--sans);
+		color: var(--t3);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.sf-stat-label {
+		font-weight: 500;
+	}
+	.sf-stat-value {
+		font: 550 22px/30px var(--sans);
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+		white-space: nowrap;
+	}
+	.sf-stat[data-tone] > .sf-stat-value {
+		color: var(--tc);
+	}
+
+	/* ---------- overlay panels (kinds/overlay.rs): every centered sheet gets omp's panel metrics
+	   (omp-panels.css sheets): a 52px Geist head with a 16px dim icon, a roomy body; caret and node
+	   popups keep their compact rows, and omp's roles keep theirs (zero specificity here) */
+	:where(.sf-overlay:not([data-role^='omp.'], .at-caret, .at-node)) .sf-ov-head {
+		min-height: 52px;
+		padding: 0 18px;
+		font: 550 14px/1.3 var(--sans);
+		letter-spacing: -0.012em;
+	}
+	:where(.sf-overlay:not([data-role^='omp.'], .at-caret, .at-node)) .sf-ov-body {
+		gap: 16px;
+		padding: 16px 18px;
+	}
+	:where(.sf-overlay:not([data-role^='omp.'], .at-caret, .at-node)) .sf-ov-card {
+		border-radius: 16px;
+		font: 13px/1.4 var(--sans);
+		letter-spacing: -0.003em;
+	}
+	.sf-ov-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		color: var(--t3);
+	}
+	.sf-ov-ic .ico,
+	.sf-ov-ic svg {
+		width: 16px;
+		height: 16px;
+	}
+	.sf-ov-title {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* `meta`: dim after the title; it takes the head's free room so the end controls sit right */
+	.sf-ov-meta {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font: 400 13px/1.3 var(--sans);
+		letter-spacing: -0.003em;
+		color: var(--t3);
+	}
+	.sf-ov-end {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-left: auto;
+	}
+	/* `foot`: the action bar under the body, on the card's bottom corners; a chat style that runs
+	   the body under it frosts what scrolls there (--ov-frost, a plain blur: never a second glass) */
+	.sf-ov-foot {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		padding: 9px 12px;
+		border-bottom-left-radius: inherit;
+		border-bottom-right-radius: inherit;
+		background: transparent;
+		backdrop-filter: var(--ov-frost, none);
+		box-shadow: inset 0 1px 0 var(--l1);
+	}
+	.sf-ov-card.foot > .sf-ov-body {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+}

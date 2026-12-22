@@ -1,0 +1,8 @@
+# The draw tool's style panel (swatches and ink sizes), then the shapes flyout.
+seed demo
+key d
+wait 300
+shot style-draw
+click ".cv-flyout"
+wait 400
+shot shapes-menu

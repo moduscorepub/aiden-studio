@@ -1,0 +1,768 @@
+//! Opening files ([`open`], [`open_from`]) and following files the tree moved
+//! or trashed.
+
+use aiden_filetype::FileType as T;
+
+use super::*;
+
+/// Opens `open` for `origin`: what became of it.
+///
+/// `origin` is where a person asked: the palette, the Files pane, a
+/// drop, a link, the system, `aiden open`, a menu): the plugins'
+/// `aiden.route.open` handlers decide first (a plugin block, a URL, another
+/// path, or nothing more), else [`open`].
+pub fn open_from(app: &mut Aiden, mut open: Open, origin: plugins::Origin) -> Opened {
+	open.file.path = resolve(app, &open.file);
+	// A file association asks to see the file, not for another copy of
+	// its tab. A different file still gets a tab of its own.
+	if origin == plugins::Origin::System
+		&& app
+			.session
+			.panes
+			.iter()
+			.any(|p| p.file().is_some_and(|b| b.file == open.file))
+	{
+		open.how = Where::Default;
+	}
+	let request = OpenRequest {
+		path: open.file.path.to_string_lossy().into_owned(),
+		line: open.line,
+		col: open.col,
+		host: app
+			.session
+			.host(open.file.host)
+			.map_or_default(|h| h.name.clone()),
+		how: String::from(how_name(open.how)),
+		origin,
+	};
+	match plugins::route_open(app, &request) {
+		None => {},
+		Some(Decision::Block { kind, args }) => {
+			let dir = open.file.path.parent().map(Path::to_path_buf);
+			let id = app
+				.session
+				.routed_plugin_block(open.file.host, &kind, args, dir, open.how);
+			app.render();
+			return id.into();
+		},
+		Some(Decision::Url(url)) => {
+			let focus = app.session.focus_id().unwrap_or_default();
+			if !crate::view::routed_link(app, focus, &url, Modifiers::default()) {
+				crate::view::follow_link(app, focus, &url, Modifiers::default(), false);
+			}
+			return Opened::Routed;
+		},
+		Some(Decision::Path { path, how }) => {
+			open.file.path = PathBuf::from(path);
+			open.file.path = resolve(app, &open.file);
+			if let Some(how) = how.and_then(|h| plugins::how(&h, app.session.focus_id())) {
+				open.how = how;
+			}
+		},
+		Some(Decision::Handled) => return Opened::Routed,
+	}
+	// A glimpse from the Files pane, the palette or the like keeps showing
+	// the source; a link's shows the page as it always did.
+	let pages = origin == plugins::Origin::Link || open.how != Where::Glimpse;
+	open_resolved(app, open, pages).into()
+}
+
+/// A link whose plugin route was already tried.
+pub(in crate::view) fn open_link(app: &mut Aiden, open: Open) -> Option<u64> {
+	open_with_policy(app, open, true)
+}
+
+/// The `how` name (`req.how` of `aiden.route.open`) of `how`.
+pub(super) const fn how_name(how: Where) -> &'static str {
+	match how {
+		Where::Default => "default",
+		Where::Preview => "preview",
+		Where::Beside => "beside",
+		Where::Below => "below",
+		Where::Pip => "pip",
+		Where::Split(..) => "split",
+		Where::Tab => "tab",
+		Where::Replace(_) => "replace",
+		Where::Over(_) => "over",
+		Where::Glimpse => "glimpse",
+	}
+}
+
+/// Opens `open.file` per `open.how`; returns the block showing it (`None`
+/// when its host is not attached, or it is a directory, which the file
+/// tree shows instead).
+pub fn open(app: &mut Aiden, open: Open) -> Option<u64> {
+	open_with_policy(app, open, false)
+}
+
+/// An open of this machine's file asked for while its daemon could still
+/// replace the launch's tabs ([`open_held`]).
+#[cfg(native)]
+pub struct Held {
+	open:  Open,
+	/// An HTML file opens as a page ([`open_resolved`]).
+	pages: bool,
+}
+
+/// Opens what [`open_resolved`] held back, once this machine's daemon
+/// settled: among the tabs it kept, not in the launch's fresh one its
+/// welcome replaced.
+#[cfg(native)]
+pub fn open_held(app: &mut Aiden) {
+	if app.daemon_ux.files.is_empty() || !app.session.local_settled() {
+		return;
+	}
+	for Held { open, pages } in std::mem::take(&mut app.daemon_ux.files) {
+		open_resolved(app, open, pages);
+	}
+}
+
+fn open_with_policy(app: &mut Aiden, mut open: Open, pages: bool) -> Option<u64> {
+	open.file.path = resolve(app, &open.file);
+	open_resolved(app, open, pages)
+}
+
+fn open_resolved(app: &mut Aiden, mut open: Open, pages: bool) -> Option<u64> {
+	// Every way of opening ends here: the system's (`--open-file`, Finder)
+	// come before the first frame.
+	#[cfg(native)]
+	if open.file.host == crate::session::hosts::LOCAL && app.session.opening_daemon() {
+		app.daemon_ux.files.push(Held { open, pages });
+		return None;
+	}
+	let _span = tracing::debug_span!("file_open", path = %open.file.path.display()).entered();
+	// On the phone a file opens as a page over where it was asked for.
+	open.how = phone::how(app, open.how);
+	let page = pages
+		&& open.file.host == crate::session::hosts::LOCAL
+		&& open.line.is_none()
+		&& matches!(T::from_path(&open.file.path), Some(T::Html | T::Xhtml));
+	if matches!(open.how, Where::Default | Where::Preview | Where::Replace(_)) && open.line.is_none()
+	{
+		// A block already showing this file should keep its notebook kernel,
+		// database connection, disassembler state, or website store.
+		let path = &open.file.path;
+		let url = page.then(|| aiden_os::path::file_url(path)).flatten();
+		let existing = app
+			.session
+			.tabs
+			.iter()
+			.flat_map(crate::session::Tab::blocks)
+			.find(|&id| {
+				crate::session::hosts::host_of(id) == open.file.host
+					&& app.session.pane(id).is_some_and(|p| {
+						p.notebook().is_some_and(|b| b.path == *path)
+							|| p.sqlite().is_some_and(|b| {
+								b.target.path() == Some(path) || b.project_file.as_ref() == Some(path)
+							})
+							|| p.disasm().is_some_and(|b| b.path == *path)
+							|| url
+								.as_ref()
+								.is_some_and(|url| p.page().is_some_and(|p| p.url == *url))
+					})
+			});
+		if let Some(id) = existing {
+			app.session.focus(id);
+			if let Some(url) = url.filter(|_| app.session.pane(id).and_then(Pane::page).is_some()) {
+				crate::view::browser::load(app, id, &url);
+			}
+			app.render();
+			return Some(id);
+		}
+	}
+	// Record departure location in global jump history before opening/switching
+	// files.
+	nav::record_current(app);
+	let origin = crate::view::profiler::origin(app);
+	let opened = app.session.open_file(&open)?;
+	if !open.file.is_note() && (opened.fresh || app.files.routes.contains_key(&opened.id)) {
+		let epoch = app.session.pane(opened.id)?.file()?.epoch;
+		let reading = app
+			.files
+			.routes
+			.get(&opened.id)
+			.is_some_and(|r| r.epoch == epoch && r.reading);
+		let route =
+			Route { epoch, page, how: open.how, at_line: open.line.is_some(), origin, reading };
+		// A hover or another block may already hold the file. Reuse its
+		// bounded prefix rather than starting a second network request.
+		let held = app.files.doc_of(&open.file);
+		let doc = held.filter(|d| d.load == Load::Ready);
+		if doc.is_some_and(|d| d.edited || d.restored) {
+			app.files.routes.remove(&opened.id);
+		} else if doc.is_some_and(|d| d.new_file) {
+			app.files.routes.remove(&opened.id);
+			bind_target(app, opened.id, open.file.clone(), route, None);
+		} else if let Some(text) = doc.and_then(|d| d.text.clone()) {
+			app.files.routes.remove(&opened.id);
+			let text = text.borrow();
+			let n = text
+				.text
+				.floor_char(text.text.len().min(aiden_filetype::HEAD_BYTES));
+			let head = text.text.text(0..n);
+			bind_target(app, opened.id, open.file.clone(), route, Some(head.as_bytes()));
+		} else if let Some(bytes) = held.and_then(|d| {
+			d.head.clone().or_else(|| {
+				if d.load == Load::Ready {
+					return d.bytes.clone();
+				}
+				// A whole-file read continues in the hub from the inspected
+				// prefix. Share that prefix on demand while the body arrives.
+				app.files.fetches.iter().find_map(|f| {
+					(matches!(f.what, Fetching::Read(ReadOwner::Document(id), _) if id == d.id))
+						.then(|| f.bytes.get(..aiden_filetype::HEAD_BYTES))
+						.flatten()
+						.map(Arc::from)
+				})
+			})
+		}) {
+			app.files.routes.remove(&opened.id);
+			let head = &bytes[..bytes.len().min(aiden_filetype::HEAD_BYTES)];
+			bind_target(app, opened.id, open.file.clone(), route, Some(head));
+		} else {
+			app.files.routes.insert(opened.id, route);
+		}
+	}
+	tracing::debug!(id = opened.id, path = %open.file.path.display(), "file block opened");
+	if let Where::Over(under) = open.how {
+		phone::cover(app, under);
+	}
+	// Other structured data defaults to its outline on the phone only.
+	// JSON Lines already chose Outline (or Source for a line link).
+	if opened.fresh
+		&& app.session.settings.files.structured
+		&& crate::view::phone::on(app)
+		&& !aiden_db::format::JSONL.names(&open.file.path)
+		&& app
+			.session
+			.pane(opened.id)
+			.and_then(Pane::file)
+			.map(|b| b.kind)
+			== Some(Kind::Data)
+	{
+		app.session.set_file_mode(opened.id, Mode::Outline);
+	}
+	app.files.note_recent(&open.file);
+	app.render();
+	if let Some((line, col)) = open.line.map(|l| (l, open.col.unwrap_or(1))) {
+		goto(app, opened.id, line.saturating_sub(1), col.saturating_sub(1));
+	}
+	Some(opened.id)
+}
+
+/// Per-open policy, never applied to a restored editor or explicit source.
+#[derive(Clone, Copy)]
+pub(super) struct Route {
+	epoch:   u64,
+	page:    bool,
+	how:     Where,
+	at_line: bool,
+	origin:  Option<u64>,
+	reading: bool,
+}
+
+/// Inspect the file through its owning hub before attaching a document,
+/// starting a database connection, or loading an active browser page. Keep
+/// the promised block id even if the request completes on a later frame.
+pub(super) fn inspect_routes(app: &mut Aiden) {
+	if app.files.routes.is_empty() {
+		return;
+	}
+	let files = &mut app.files;
+	files.routes.retain(|id, r| {
+		app.session
+			.pane(*id)
+			.and_then(Pane::file)
+			.is_some_and(|b| b.epoch == r.epoch && !b.dirty)
+	});
+	let requests: Vec<_> = files
+		.routes
+		.iter()
+		.filter_map(|(&id, r)| {
+			let b = app.session.pane(id)?.file()?;
+			(!r.reading && files.is_linked(b.file.host)).then(|| (id, r.epoch, b.file.clone()))
+		})
+		.collect();
+	for (id, epoch, file) in requests {
+		app.files
+			.routes
+			.get_mut(&id)
+			.expect("pending route")
+			.reading = true;
+		read_through(
+			app,
+			ReadOwner::Viewer(id),
+			&file,
+			Vec::new(),
+			aiden_filetype::HEAD_BYTES as u64,
+			move |app, read| {
+				let Some(r) = app
+					.files
+					.routes
+					.get(&id)
+					.copied()
+					.filter(|r| r.epoch == epoch)
+				else {
+					return;
+				};
+				app.files.routes.remove(&id);
+				let Some(block) = app
+					.session
+					.pane(id)
+					.and_then(Pane::file)
+					.filter(|b| b.epoch == epoch && !b.dirty)
+				else {
+					return;
+				};
+				let file = block.file.clone();
+				let head = match read.as_ref() {
+					Ok((bytes, _)) => Some(bytes.as_slice()),
+					Err(wire::Error::NotFound) => None,
+					Err(_) => return, // the normal file load will show the host's error
+				};
+				bind_target(app, id, file, r, head);
+			},
+		);
+	}
+}
+
+fn bind_target(app: &mut Aiden, id: u64, file: FileRef, route: Route, head: Option<&[u8]>) {
+	use crate::session::{
+		Body,
+		disasm::DisasmBlock,
+		notebook::NotebookBlock,
+		place::{TargetKind, target_for_head},
+		profiler::ProfileBlock,
+		sqlite::{SqliteBlock, Start, Startup, Target},
+	};
+	let path = file.path;
+	let ty = T::detect(&path, None, head.unwrap_or_default());
+	let kind = target_for_head(&path, ty, head, route.at_line, &app.session.settings.sqlite);
+	let body = if route.page && head.is_some() && matches!(ty, Some(T::Html | T::Xhtml)) {
+		let Some(url) = aiden_os::path::file_url(&path) else {
+			return;
+		};
+		use aiden_kit::browser::{Page, Tabs};
+		let profile = app
+			.session
+			.new_page_profile(path.parent().unwrap_or(&path), file.host);
+		Body::Browser(Tabs::new(Page { profile, ..Page::new(url) }))
+	} else if !route.at_line
+		&& route.how != Where::Glimpse
+		&& file.host == crate::session::hosts::LOCAL
+		&& app.session.settings.disasm.open_executables
+		&& head.is_some_and(|bytes| {
+			let owner = aiden_disasm::BackendId::database_owner(&path);
+			let compatible = owner.is_none() || ty == T::from_path(&path);
+			compatible && aiden_disasm::is_supported_binary(&path, bytes)
+		}) {
+		Body::Disasm(Box::new(DisasmBlock::new(path, None, &app.session.settings.disasm)))
+	} else {
+		match kind {
+			TargetKind::File => return,
+			TargetKind::Profile => {
+				crate::view::profiler::remember(app, route.origin, id);
+				Body::Profile(Box::new(ProfileBlock::recorded(path)))
+			},
+			TargetKind::Notebook => Body::Notebook(Box::new(NotebookBlock::new(path))),
+			TargetKind::Sqlite | TargetKind::TextTable | TargetKind::Project => {
+				if kind == TargetKind::TextTable && crate::view::phone::on(app) {
+					record::show_table_mode(app, id);
+					return;
+				}
+				let project = (kind == TargetKind::Project).then(|| path.clone());
+				let mut b = SqliteBlock::new(Target::File { path, read_only: false }, Start::Open);
+				if project.is_some() {
+					b.project_file = project;
+					b.startup = Some(Startup { project: true, ..Startup::default() });
+				}
+				Body::Sqlite(Box::new(b))
+			},
+		}
+	};
+	app.session.bind_file_body(id, body);
+}
+
+/// Opens a file's source directly, bypassing specialized viewers.
+pub(in crate::view) fn open_source(app: &mut Aiden, open: Open) -> Option<u64> {
+	let opened = app.session.open_file(&open)?;
+	app.files.routes.remove(&opened.id);
+	bind::choose_mode(app, opened.id, false);
+	app.session.set_file_mode(opened.id, Mode::Source);
+	app.files.note_recent(&open.file);
+	app.render();
+	Some(opened.id)
+}
+
+/// What Aiden opens for the system: files in file blocks, folders in a tab.
+///
+/// An alternate handler ("Open With"), never the default, for text, source
+/// code, Markdown, images and SVG; folders get "Open in Aiden"
+/// ([`open_files`]); file managers start the terminal emulator in a folder
+/// (`crate::view::world::BUNDLE`'s desktop entry,
+/// `crate::view::world::boot`'s launch directory). The `aiden:`
+/// scheme carries "Connect from mobile" codes (`aiden://pair?…`,
+/// [`crate::view::pair`]), links to omp sessions (`aiden://omp?…`,
+/// `crate::view::session_link`) and to a host's window (`aiden://attach?…`,
+/// `aiden remote attach`).
+pub fn associations() -> aiden_window::Associations {
+	use aiden_window::{FileRole, FileType, UrlScheme};
+	/// The OS's owned description for one kind of file.
+	fn kind(
+		name: impl Into<String>,
+		role: FileRole,
+		extensions: &[&str],
+		mime: &[&str],
+	) -> FileType {
+		association(name, role, extensions.iter().copied(), mime.iter().copied())
+	}
+	fn association<'a>(
+		name: impl Into<String>,
+		role: FileRole,
+		extensions: impl Iterator<Item = &'a str>,
+		mime: impl Iterator<Item = &'a str>,
+	) -> FileType {
+		FileType {
+			name: name.into(),
+			extensions: extensions.map(str::to_owned).collect(),
+			mime_types: mime.map(str::to_owned).collect(),
+			role,
+			uti: None,
+			icon: None,
+		}
+	}
+	// Register all aliases only for explicitly selected formats. Some groups
+	// below deliberately claim a narrower set of extensions or MIME types.
+	fn suffixes(types: &[T]) -> impl Iterator<Item = &'static str> + '_ {
+		types.iter().flat_map(|ty| ty.extensions().iter().copied())
+	}
+	fn registered(name: impl Into<String>, role: FileRole, types: &[T]) -> FileType {
+		association(
+			name,
+			role,
+			suffixes(types),
+			types.iter().flat_map(|ty| ty.mimes().iter().copied()),
+		)
+	}
+	aiden_window::Associations {
+		schemes:    vec![UrlScheme {
+			scheme: String::from("aiden"),
+			name:   aiden_i18n::tr!("files_companion.file_opening.aiden_link").into_owned(),
+		}],
+		file_types: vec![
+			association(
+				aiden_i18n::tr!("files_companion.file_opening.plain_text"),
+				FileRole::Editor,
+				suffixes(&[T::PlainText, T::Log]),
+				T::PlainText.mimes().iter().copied(),
+			),
+			kind(
+				aiden_i18n::tr!("files_companion.file_opening.markdown"),
+				FileRole::Editor,
+				&["md", "markdown", "mdown", "mkd"],
+				T::Markdown.mimes(),
+			),
+			kind(
+				aiden_i18n::tr!("files_companion.file_opening.source_code"),
+				FileRole::Editor,
+				&[
+					"rs", "js", "mjs", "ts", "tsx", "jsx", "py", "rb", "go", "c", "h", "cc", "cpp",
+					"hpp", "swift", "kt", "java", "sh", "zsh", "fish", "css", "html", "xml", "sql",
+					"lua", "zig", "nix",
+				],
+				&[aiden_filetype::mime::TEXT_X_SOURCE],
+			),
+			kind(
+				aiden_code::Kind::Data.label(),
+				FileRole::Editor,
+				&[
+					"json",
+					"jsonc",
+					"json5",
+					"jsonl",
+					"ndjson",
+					"toml",
+					"yaml",
+					"yml",
+					"ini",
+					"cfg",
+					"properties",
+					"env",
+				],
+				&[
+					aiden_filetype::mime::APPLICATION_JSON,
+					aiden_filetype::mime::APPLICATION_JSONC,
+					aiden_filetype::mime::APPLICATION_JSON5,
+					aiden_filetype::mime::APPLICATION_JSONL,
+					aiden_filetype::mime::APPLICATION_X_NDJSON,
+					aiden_filetype::mime::APPLICATION_TOML,
+					aiden_filetype::mime::APPLICATION_YAML,
+					aiden_filetype::mime::APPLICATION_X_YAML,
+					aiden_filetype::mime::TEXT_YAML,
+					aiden_filetype::mime::TEXT_X_INI,
+					aiden_filetype::mime::TEXT_X_JAVA_PROPERTIES,
+				],
+			),
+			registered(aiden_code::Kind::Tasks.label(), FileRole::Editor, &[T::Justfile]),
+			registered(aiden_code::Kind::BinaryData.label(), FileRole::Viewer, &[
+				T::Bson,
+				T::MsgPack,
+				T::Cbor,
+			]),
+			association(
+				aiden_i18n::tr!("files_companion.file_opening.image"),
+				FileRole::Viewer,
+				aiden_image::Format::all_extensions().chain(T::Svgz.extensions().iter().copied()),
+				aiden_image::Format::ALL
+					.iter()
+					.map(|f| f.file_type().mime()),
+			),
+			registered(
+				aiden_i18n::tr!("files_companion.file_opening.svg_drawing"),
+				FileRole::Editor,
+				&[T::Svg],
+			),
+			registered(aiden_code::Kind::Diagram.label(), FileRole::Editor, &[
+				T::Mermaid,
+				T::Graphviz,
+			]),
+			association(
+				aiden_code::Kind::Pdf.label(),
+				FileRole::Viewer,
+				suffixes(&[T::Pdf, T::Illustrator]),
+				T::Pdf.mimes().iter().copied(),
+			),
+			{
+				let audio =
+					[T::Mp3, T::M4a, T::Wav, T::Aac, T::Flac, T::Ogg, T::Opus, T::Aiff, T::Caf, T::Wma];
+				association(
+					aiden_code::Kind::Audio.label(),
+					FileRole::Viewer,
+					suffixes(&audio),
+					audio.into_iter().filter(|ty| *ty != T::Caf).map(T::mime),
+				)
+			},
+			registered(aiden_code::Kind::Video.label(), FileRole::Viewer, &[
+				T::Mp4,
+				T::Mov,
+				T::Webm,
+				T::Mkv,
+				T::Avi,
+			]),
+			registered(aiden_code::Kind::Slides.label(), FileRole::Viewer, &[T::Pptx]),
+			{
+				let fonts = [T::Ttf, T::Otf, T::Ttc, T::Otc, T::Woff, T::Woff2];
+				// OTC and TTC share a MIME type.
+				association(
+					aiden_code::Kind::Font.label(),
+					FileRole::Viewer,
+					suffixes(&fonts),
+					fonts.into_iter().filter(|ty| *ty != T::Otc).map(T::mime),
+				)
+			},
+			registered(aiden_code::Kind::Document.label(), FileRole::Viewer, &[T::Rtf]),
+			registered(aiden_code::Kind::Document.label(), FileRole::Viewer, &[T::Odt]),
+			registered(aiden_code::Kind::Document.label(), FileRole::Viewer, &[T::Epub]),
+			registered("Email", FileRole::Viewer, &[T::Eml, T::Mbox]),
+			registered("Calendar", FileRole::Viewer, &[T::Calendar]),
+			kind("Contact", FileRole::Viewer, T::Vcard.extensions(), &[T::Vcard.mime()]),
+			kind(
+				"Certificate or Key",
+				FileRole::Viewer,
+				&["pem", "crt", "cer", "der", "csr", "p12", "pfx", "pub", "gpg", "pgp", "rsa"],
+				&[
+					aiden_filetype::mime::APPLICATION_X_PEM_FILE,
+					aiden_filetype::mime::APPLICATION_PKIX_CERT,
+					aiden_filetype::mime::APPLICATION_PKCS10,
+					aiden_filetype::mime::APPLICATION_X_PKCS12,
+					aiden_filetype::mime::APPLICATION_PGP_KEYS,
+					aiden_filetype::mime::APPLICATION_PGP_ENCRYPTED,
+				],
+			),
+			registered("Property List", FileRole::Editor, &[T::Plist]),
+			registered("Provisioning Profile", FileRole::Viewer, &[T::MobileProvision]),
+			registered("BitTorrent", FileRole::Viewer, &[T::Torrent]),
+			kind("MIDI Audio", FileRole::Viewer, T::Midi.extensions(), &[T::Midi.mime()]),
+			registered("Windows Shortcut", FileRole::Viewer, &[T::Lnk]),
+			kind(
+				"ML Model or Tensor Data",
+				FileRole::Viewer,
+				&["safetensors", "npy", "npz", "onnx", "gguf", "pt", "pth", "pkl", "pickle"],
+				&[aiden_filetype::mime::APPLICATION_OCTET_STREAM],
+			),
+			kind(
+				aiden_code::Kind::Archive.label(),
+				FileRole::Viewer,
+				&[
+					"zip", "tar", "tgz", "gz", "bz2", "xz", "zst", "7z", "rar", "iso", "pkg", "xar",
+					"car", "crx", "aar", "egg", "kmz", "cab", "cpio", "rpm", "deb", "asar", "lzh",
+					"arj",
+				],
+				&[
+					aiden_filetype::mime::APPLICATION_ZIP,
+					aiden_filetype::mime::APPLICATION_X_TAR,
+					aiden_filetype::mime::APPLICATION_GZIP,
+					aiden_filetype::mime::APPLICATION_X_7Z_COMPRESSED,
+					aiden_filetype::mime::APPLICATION_X_XAR,
+				],
+			),
+			kind(
+				aiden_code::Kind::Markup.label(),
+				FileRole::Editor,
+				&["org", "rst", "rest", "mediawiki", "wiki"],
+				&[
+					aiden_filetype::mime::TEXT_ORG,
+					aiden_filetype::mime::TEXT_X_ORG,
+					aiden_filetype::mime::TEXT_X_RST,
+				],
+			),
+			registered(aiden_code::Kind::Markup.label(), FileRole::Editor, &[T::AsciiDoc]),
+			registered(aiden_code::Kind::Markup.label(), FileRole::Editor, &[T::Man]),
+			registered(aiden_code::Kind::Model.label(), FileRole::Viewer, &[T::Collada]),
+			registered(aiden_code::Kind::Model.label(), FileRole::Viewer, &[T::ThreeMf, T::Amf]),
+			kind(
+				aiden_code::Kind::Model.label(),
+				FileRole::Viewer,
+				&["x3d", "x3dz", "off", "xyz", "pts", "pcd", "las"],
+				&[aiden_filetype::mime::MODEL_X3D_XML],
+			),
+			registered(
+				aiden_i18n::tr!("files_companion.file_opening.sqlite_project"),
+				FileRole::Editor,
+				&[T::Sqbpro],
+			),
+			registered(
+				aiden_i18n::tr!("files_companion.file_opening.jupyter_notebook"),
+				FileRole::Editor,
+				&[T::Ipynb],
+			),
+			association(
+				aiden_i18n::tr!("files_companion.file_opening.cpu_profile"),
+				FileRole::Viewer,
+				suffixes(&[T::CpuProfile, T::Pprof, T::FoldedProfile, T::PerfProfile]),
+				std::iter::empty(),
+			),
+		]
+		.into_iter()
+		// JSON and JSON Lines already have a structured-data association;
+		// the fact SQLite can also show them as a table is not another type.
+		.chain(aiden_db::format::FORMATS.iter().filter_map(|f| {
+			if f.types() == aiden_db::format::JSONL.types()
+				|| f.types() == aiden_db::format::JSON_ARRAY.types()
+			{
+				return None;
+			}
+			let role = if f.table().is_some() {
+				FileRole::Viewer
+			} else {
+				FileRole::Editor
+			};
+			Some(association(f.name(), role, f.extensions(), f.mimes()))
+		}))
+		.collect(),
+		folders:    true,
+	}
+}
+
+/// The system asked to open `paths`: each file in a tab of its own, in its
+/// directory, or revealed where already open; a directory in a tab there.
+///
+/// Finder's "Open With", the Dock icon, `--open-file` and second launches
+/// ask. A directory a window launched for takes its fresh tab
+/// ([`Session::launch_in`](crate::session::Session::launch_in)).
+pub fn open_files(app: &mut Aiden, paths: &[PathBuf]) {
+	for path in paths {
+		#[cfg(native)]
+		if path.is_dir() {
+			app.session.launch_in(path.clone(), None);
+			continue;
+		}
+		open_from(app, Open::new(FileRef::local(path.clone()), Where::Tab), plugins::Origin::System);
+	}
+	app.render();
+}
+
+/// A file the tree renamed or moved (or a directory holding open files):
+/// blocks showing it follow to `to`, keeping their text, dirty state and
+/// view; the hub learns the new path at the next save.
+pub fn moved(app: &mut Aiden, from: &FileRef, to: &FileRef) {
+	if follow(app, from, to) {
+		app.render();
+	}
+}
+
+/// [`moved`] without the render: whether any block followed.
+pub(super) fn follow(app: &mut Aiden, from: &FileRef, to: &FileRef) -> bool {
+	app.files.jumps.follow_rename(from, to);
+	let moved = app.session.file_moved(from, to);
+	if moved.is_empty() {
+		return false;
+	}
+	for doc in &mut app.files.docs {
+		if doc.file.host != from.host {
+			continue;
+		}
+		if doc.file.path == from.path {
+			doc.file = to.clone();
+		} else if let Ok(rest) = doc.file.path.strip_prefix(&from.path) {
+			doc.file = FileRef { host: to.host, path: to.path.join(rest) };
+		}
+	}
+	// The hub keys buffers by path: rebinding keeps the text (the moved
+	// file's contents are identical) and the edits stay local until a
+	// save writes them at the new path.
+	for id in moved {
+		if let Some(shown) = app.files.block_mut(id)
+			&& let Some(block) = app.session.pane(id).and_then(Pane::file)
+		{
+			shown.epoch = block.epoch;
+		}
+	}
+	true
+}
+
+/// A file the tree trashed (or a directory holding open files): clean
+/// blocks show the deleted bar with Close, dirty ones keep their text as
+/// unsaved work at the old path (Save recreates it).
+pub fn removed(app: &mut Aiden, file: &FileRef) {
+	let mut any = false;
+	for doc in &mut app.files.docs {
+		let inside = doc.file.host == file.host
+			&& (doc.file.path == file.path || doc.file.path.starts_with(&file.path));
+		if inside {
+			doc.disk = None;
+			doc.bar = Bar::Deleted { dirty: app.files.client.dirty(doc.id) };
+			any = true;
+		}
+	}
+	if any {
+		app.render();
+	}
+}
+
+/// Moves file block `id`'s caret to `line`, `col` (0-based) and shows it.
+pub fn goto(app: &mut Aiden, id: u64, line: u32, col: u32) {
+	nav::record_current(app);
+	let Aiden { ui, stage, files, session, .. } = app;
+	let Some(handle) = stage.registered::<aiden_editor::FileHandle>(id).copied() else {
+		return;
+	};
+	// A text still loading may not hold the line yet: the target waits
+	// for the whole text (sync applies it).
+	let doc = session
+		.pane(id)
+		.and_then(Pane::file)
+		.and_then(|b| files.doc_of(&b.file))
+		.filter(|d| d.load == Load::Ready)
+		.and_then(|d| d.text.clone());
+	match doc {
+		Some(doc) => {
+			handle.with_view(ui, |ui, view| view.goto(ui, &doc.borrow(), line, col));
+		},
+		None => {
+			if let Some(block) = session.pane_mut(id).and_then(Pane::file_mut) {
+				block.goto = Some((line, col));
+			}
+		},
+	}
+}

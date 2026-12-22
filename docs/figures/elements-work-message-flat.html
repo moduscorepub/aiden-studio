@@ -1,0 +1,18 @@
+<meta name="width" content="580">
+<meta name="font" content="sans">
+<sf-col>
+<sf-message id="f1" variant="flat" author="Sarah Moss" time="14:02" avatar="f1.av">
+<sf-avatar id="f1.av" text="SM" title="Sarah Moss" seed="sarah@acme.dev"></sf-avatar>
+<sf-md>Is the deploy green yet?</sf-md>
+</sf-message>
+<sf-message id="f2" variant="flat" continued time="14:02">
+<sf-md>Need it before the demo.</sf-md>
+</sf-message>
+<sf-message id="f3" variant="flat" author="omp" time="14:03" avatar="f3.av" reveal="always" :reactions='[{"text":"🎉","count":2,"on":true},{"text":"👀","count":1}]' :actions='[{"act":"react","icon":"plus","title":"Add reaction"},{"act":"reply","icon":"corner-down-right","title":"Reply in thread"},{"act":"copy"},{"act":"more","title":"More actions"}]'>
+<sf-avatar id="f3.av" icon="omp" title="omp"></sf-avatar>
+<sf-md>Yes — all **12 checks** passed on `main`:</sf-md>
+<sf-code lang="sh">
+✓ build   ✓ lint   ✓ test (1,204 passed)
+</sf-code>
+</sf-message>
+</sf-col>

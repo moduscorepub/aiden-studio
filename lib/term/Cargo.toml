@@ -1,0 +1,99 @@
+[package]
+name = "aiden-term"
+description = "The terminal core Aiden embeds: a shell on a pseudoterminal parsed into a kitty-compatible screen model, with key and mouse encoding."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+# `aiden_term::bench`: the hooks `examples/bench.rs` times.
+bench = []
+
+[[example]]
+name = "bench"
+required-features = ["bench"]
+
+[dependencies]
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+aiden-hash.workspace = true
+flume.workspace = true
+bytemuck.workspace = true
+bytes.workspace = true
+# The surface documents' node indexes (`surface::doc`).
+foldhash.workspace = true
+lz4_flex.workspace = true
+# The parser's scan for the end of OSC/DCS/APC strings.
+memchr.workspace = true
+miniz_oxide.workspace = true
+# `arc_lock`: a terminal's owner keeps its screen locked across a turn
+# (`pty::parse::Lease`); `send_guard`: the terminal, holding that lock, still
+# moves between threads (Aiden resizes panes side by side on a pool).
+parking_lot = { workspace = true, features = ["arc_lock", "send_guard"] }
+prost.workspace = true
+regex.workspace = true
+# `rc`: snapshots store a bar's `Arc<Values>` (other crates enable it on native
+# targets, but not on wasm32).
+serde = { workspace = true, features = ["rc"] }
+serde_json.workspace = true
+sha2.workspace = true
+aiden-cache.workspace = true
+aiden-color.workspace = true
+aiden-encoding.workspace = true
+aiden-image.workspace = true
+aiden-settings.workspace = true
+aiden-math.workspace = true
+# The user's home and cache directories; programs on `PATH` and the paths of
+# dropped names' raw bytes (`path`).
+aiden-os.workspace = true
+# Headless runs (the clock pinned) pack scrollback pages in place.
+aiden-time.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+xutf.workspace = true
+xxhash-rust.workspace = true
+
+# ConPTY panes (`pty::conpty`, as `pty::spawn` on Unix): the pseudoconsole,
+# the registry's environment, the program's exit and its foreground process
+# on Windows.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_Environment"] }
+
+# A browser has no pseudoterminals, processes or file descriptors: there a
+# terminal only mirrors a program served elsewhere (`Terminal::remote`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+libc.workspace = true
+# Cryptographically random per-pane OSC 7577 resume tokens.
+getrandom.workspace = true
+# The pseudoterminal's threads, scrollback packing, blob cache writes and
+# remote terminals parsing in the background.
+aiden-thread.workspace = true
+
+# `proto/term.proto` → the snapshot messages (`src/pb.rs`), without `protoc`.
+[build-dependencies]
+prost-build.workspace = true
+protox.workspace = true
+aiden-cfg.workspace = true
+# Unused: the runtime features of prost-build's and protox's dependencies, so
+# the script and the runtime share one build of each ("One build", workspace
+# manifest).
+either.workspace = true
+errno.workspace = true
+foldhash.workspace = true
+getrandom.workspace = true
+hashbrown.workspace = true
+indexmap.workspace = true
+libc.workspace = true
+log.workspace = true
+regex.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+# Test PNGs in the color types and depths `aiden-image` never writes.
+png.workspace = true
+
+[lints]
+workspace = true

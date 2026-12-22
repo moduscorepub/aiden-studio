@@ -1,0 +1,41 @@
+[package]
+name = "aiden-acpchat"
+description = "Aiden's native chat for ACP agents: drives a aiden-acp client and draws omp's chat vocabulary over the Aiden Surface Protocol (the `aiden acp` bridge)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-hash.workspace = true
+flume.workspace = true
+jiff.workspace = true
+onig.workspace = true
+parking_lot.workspace = true
+regex.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+aiden-acp.workspace = true
+aiden-diff.workspace = true
+aiden-encoding.workspace = true
+aiden-filetype.workspace = true
+aiden-i18n.workspace = true
+aiden-image.workspace = true
+aiden-os.workspace = true
+aiden-studio-icons.workspace = true
+aiden-textbuf.workspace = true
+aiden-thread.workspace = true
+aiden-time.workspace = true
+aiden-sdk.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+xutf.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

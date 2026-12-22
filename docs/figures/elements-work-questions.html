@@ -1,0 +1,11 @@
+<meta name="width" content="420">
+<meta name="font" content="sans">
+<sf-questions id="q" :step="1" :answers='{"dir":"deleg","detail":"deleg"}' :items='[
+ {"id":"dir","prompt":"Direction","choices":[{"value":"deleg","label":"Delegation"}]},
+ {"id":"detail","prompt":"What should we prototype next?","description":"Pick one, or write your own.","other":{"placeholder":"Another answer…"},"choices":[
+  {"value":"deleg","label":"Delegation","detail":"Work moving to a specialist"},
+  {"value":"ask","label":"Question prompts","detail":"Choices while the UI waits"}]},
+ {"id":"scope","prompt":"Scope","required":true,"choices":["Small","Large"]},
+ {"id":"when","prompt":"Deadline","required":true,"choices":["This week","Next week"]}]'>
+<sf-input key="detail.other" placeholder="Another answer…"></sf-input>
+</sf-questions>

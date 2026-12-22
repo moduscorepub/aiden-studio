@@ -1,0 +1,46 @@
+# The laser pointer: a glowing red trail, never part of the document
+# (nothing to undo, nothing selected). Strokes group into one session:
+# circle this, lift, arrow to that, and both stay up; 1.2 s after the last
+# move the whole annotation fades over 0.5 s, eaten from its oldest point.
+# Run with --theme both.
+size 1280 800
+seed demo
+run tool_laser
+# Circle the "Research" box.
+pen down 330 300
+pen move 470 300 steps 8
+pen move 560 380 steps 8
+pen move 470 470 steps 8
+pen move 300 470 steps 8
+pen move 230 380 steps 8
+pen move 330 296 steps 8
+pen up
+wait 300
+# Then a sharp-cornered stroke over to the yellow note.
+pen down 560 420
+pen move 690 470 steps 10
+pen move 610 560 steps 3
+pen move 980 560 steps 12
+shot laser-live
+pen up
+# Still up after a pause: nothing has faded.
+wait 900
+shot laser-held
+# Halfway through the fade: dimmer, the circle half eaten.
+wait 560
+shot laser-fading
+# Gone; the dot stays over the hovering pen.
+wait 400
+shot laser-gone
+# Zoomed in, the trail keeps its width on screen.
+run zoom_in
+wait 400
+pen down 420 300
+pen move 600 330 steps 8
+pen move 800 260 steps 8
+shot laser-zoomed
+pen up
+# Escape clears it at once (a second Escape would return to Select).
+key Escape
+wait 100
+shot laser-cleared

@@ -1,0 +1,266 @@
+/* Button groups (kinds/buttons.rs): `button` children restyled into one control. joined: one
+   flat chip, hairline dividers, outer corners only; split: an action and its menu part (a
+   `button`, or a `menu` node whose trigger draws as the part and whose popover hangs from it), a
+   primary pair sharing one solid fill; toolbar: a soft well of bare 26px icon buttons. Each
+   segment keeps its own hover/press tint; nothing takes focus. */
+@scope (.sf-region, .sf-buttons) {
+	.sf-buttons {
+		flex: none;
+		display: inline-flex;
+		align-items: stretch;
+		align-self: flex-start;
+		border-radius: var(--ctl-r);
+
+		/* the group's size wins over the children's */
+		&[data-size='md'] > .sf-button {
+			height: 28px;
+		}
+		&[data-size='sm'] > .sf-button {
+			gap: 5px;
+			height: 22px;
+			padding: 0 8px;
+			font: 500 12px/1 var(--sans);
+			& .sf-btn-ic,
+			& .sf-btn-ic .ico,
+			& > .ico {
+				width: 12px;
+				height: 12px;
+			}
+			&.only-ic {
+				width: 22px;
+				padding: 0;
+			}
+		}
+		&[data-size='md'] > .sf-button.only-ic {
+			width: 28px;
+			padding: 0;
+		}
+		/* a segment presses as a tint, not a scale: its neighbours stay put */
+		& > .sf-button:active {
+			transform: none;
+		}
+
+		/* ---------- joined and split: one flat chip, hairline dividers, outer corners only */
+		&:is([data-variant='joined'], [data-variant='split']) {
+			background: var(--fill-2);
+
+			& > .sf-button {
+				border-radius: 0;
+				background: transparent;
+				box-shadow: none;
+			}
+			& > .sf-button:first-child {
+				border-radius: var(--ctl-r) 0 0 var(--ctl-r);
+			}
+			& > .sf-button:last-child {
+				border-radius: 0 var(--ctl-r) var(--ctl-r) 0;
+			}
+			& > .sf-button:only-child {
+				border-radius: var(--ctl-r);
+			}
+			/* the hairline before every segment but the first */
+			& > .sf-button + .sf-button {
+				box-shadow: inset 1px 0 0 var(--l2);
+			}
+			& > .sf-button:hover {
+				background: var(--fill-3);
+			}
+			& > .sf-button:active {
+				background: var(--fill-4);
+			}
+			& > .sf-button.on {
+				color: var(--accent-ink);
+				background: var(--accent-tint);
+			}
+			& > .sf-button.on:hover {
+				background: var(--accent-tint-strong);
+			}
+			& > .sf-button[data-variant='danger'] {
+				color: var(--bad-ink);
+				background: var(--bad-tint);
+			}
+			& > .sf-button[data-variant='danger']:hover {
+				background: var(--bad-tint-strong);
+			}
+			& > .sf-button[data-variant='quiet'] {
+				color: var(--t3);
+			}
+			& > .sf-button[data-variant='primary'] {
+				color: #fff;
+				background: var(--accent-fill);
+			}
+			& > .sf-button[data-variant='primary']:hover {
+				background: var(--accent-fill-hover);
+			}
+			& > .sf-button[data-variant='primary'] + .sf-button,
+			& > .sf-button + .sf-button[data-variant='primary'] {
+				box-shadow: inset 1px 0 0 rgb(255 255 255 / 28%);
+			}
+			& > .sf-button.disabled,
+			& > .sf-button.disabled:hover {
+				opacity: 0.45;
+				background: transparent;
+			}
+			/* a disabled part of a primary pair keeps the fill (the pair stays whole); its ink dims */
+			& > .sf-button.disabled[data-variant='primary'] {
+				opacity: 1;
+				color-scheme: dark;
+				color: var(--glass-t4);
+				background: var(--accent-fill);
+			}
+		}
+		&[data-variant='joined'] > .sf-button:is(:first-child, :last-child).only-ic {
+			width: 30px;
+		}
+		&[data-size='sm'][data-variant='joined'] > .sf-button:is(:first-child, :last-child).only-ic {
+			width: 24px;
+		}
+		&[data-size='sm']:is([data-variant='joined'], [data-variant='split']) {
+			border-radius: var(--ctl-r-sm);
+			& > .sf-button:first-child {
+				border-radius: var(--ctl-r-sm) 0 0 var(--ctl-r-sm);
+			}
+			& > .sf-button:last-child {
+				border-radius: 0 var(--ctl-r-sm) var(--ctl-r-sm) 0;
+			}
+			& > .sf-button:only-child {
+				border-radius: var(--ctl-r-sm);
+			}
+		}
+
+		/* ---------- split: the menu part is a narrow chevron cell; a primary pair is one solid fill */
+		&[data-variant='split'] {
+			& > .sf-button:last-child:not(:first-child) {
+				width: 28px;
+				padding: 0;
+				color: var(--t3);
+			}
+			& > .sf-button:last-child:not(:first-child):hover {
+				color: var(--t1);
+			}
+			&[data-size='sm'] > .sf-button:last-child:not(:first-child) {
+				width: 22px;
+			}
+			& > .sf-button[data-variant='primary']:last-child:not(:first-child) {
+				color: #fff;
+			}
+
+			/* a `menu` as the menu part: the node stays the popover's box, its trigger is the chevron
+			   cell, drawn as a last `button` would be (open, it stays pressed) */
+			& > .sf-menu:last-child:not(:first-child) {
+				align-self: stretch;
+				border-radius: 0 var(--ctl-r) var(--ctl-r) 0;
+			}
+			& > .sf-menu:last-child:not(:first-child) > .sf-menu-trigger {
+				width: 28px;
+				height: 100%;
+				min-height: 28px;
+				padding: 0;
+				border-radius: inherit;
+				color: var(--t3);
+				background: transparent;
+				box-shadow: inset 1px 0 0 var(--l2);
+				&:hover {
+					color: var(--t1);
+					background: var(--fill-3);
+				}
+				&:active {
+					transform: none;
+					background: var(--fill-4);
+				}
+				&.disabled,
+				&.disabled:hover {
+					opacity: 0.45;
+					background: transparent;
+				}
+			}
+			&[data-size='sm'] > .sf-menu:last-child:not(:first-child) > .sf-menu-trigger {
+				width: 22px;
+				min-height: 22px;
+			}
+			& > .sf-menu.open:last-child:not(:first-child) > .sf-menu-trigger {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			/* a primary pair: the trigger carries the same solid fill as a primary last `button` */
+			& > .sf-menu:last-child:not(:first-child) > .sf-menu-trigger[data-variant='primary'] {
+				color: #fff;
+				background: var(--accent-fill);
+				box-shadow: inset 1px 0 0 rgb(255 255 255 / 28%);
+				&:hover {
+					background: var(--accent-fill-hover);
+				}
+				&.disabled,
+				&.disabled:hover {
+					opacity: 1;
+					color-scheme: dark;
+					color: var(--glass-t4);
+					background: var(--accent-fill);
+				}
+			}
+			& > .sf-menu.open:last-child:not(:first-child) > .sf-menu-trigger[data-variant='primary'] {
+				color: #fff;
+				background: var(--accent-fill-press);
+			}
+		}
+
+		/* ---------- toolbar: a soft well of bare icon buttons, `on` tinted accent */
+		&[data-variant='toolbar'] {
+			gap: 4px;
+			padding: 3px;
+			border-radius: 10px;
+			background: var(--fill-2);
+			box-shadow: inset 0 0 0 1px rgb(from var(--t1) r g b / 4%);
+
+			& > .sf-button {
+				height: 26px;
+				padding: 0 8px;
+				border-radius: var(--ctl-r-sm);
+				color: var(--t3);
+				background: transparent;
+				box-shadow: none;
+			}
+			& > .sf-button.only-ic {
+				width: 26px;
+				padding: 0;
+			}
+			& > .sf-button:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+			}
+			& > .sf-button:active {
+				background: var(--fill-4);
+			}
+			& > .sf-button.on {
+				color: var(--accent-ink);
+				background: var(--accent-tint);
+			}
+			& > .sf-button[data-variant='danger'] {
+				color: var(--bad-ink);
+			}
+			& > .sf-button[data-variant='danger']:hover {
+				background: var(--bad-tint);
+			}
+			& > .sf-button[data-variant='primary'] {
+				color: #fff;
+				background: var(--accent-fill);
+			}
+			& > .sf-button.disabled,
+			& > .sf-button.disabled:hover {
+				opacity: 0.4;
+				background: transparent;
+			}
+			&[data-size='sm'] {
+				gap: 2px;
+				padding: 2px;
+				border-radius: 8px;
+			}
+			&[data-size='sm'] > .sf-button {
+				height: 22px;
+			}
+			&[data-size='sm'] > .sf-button.only-ic {
+				width: 22px;
+			}
+		}
+	}
+}

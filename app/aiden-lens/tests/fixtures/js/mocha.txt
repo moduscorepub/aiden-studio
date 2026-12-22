@@ -1,0 +1,29 @@
+
+[0m[0m
+[0m  math[0m
+  [32m  ✔[0m[90m adds[0m
+  [31m  1) multiplies[0m
+  [36m  - divides[0m
+
+
+[92m [0m[32m 1 passing[0m[90m (3ms)[0m
+[36m [0m[36m 1 pending[0m
+[31m  1 failing[0m
+
+[0m  1) math
+       multiplies:
+
+      [31mAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+6 !== 7
+[0m
+      [32m+ expected[0m [31m- actual[0m
+
+      [31m-6[0m
+      [32m+7[0m
+      [0m[90m
+      at Context.<anonymous> (test/a.spec.js:4:33)
+      at process.processImmediate (node:internal/timers:504:21)
+[0m
+
+

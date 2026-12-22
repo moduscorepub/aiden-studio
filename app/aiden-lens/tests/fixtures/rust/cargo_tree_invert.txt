@@ -1,0 +1,99 @@
+syn v2.0.119
+├── atomig-macro v0.4.0 (proc-macro)
+│   └── atomig v0.4.3
+│       └── sqzer-rav1d v0.1.0
+│           └── aiden-image v0.1.0 (/work/aiden/crates/image)
+│               ├── aiden-gfx v0.1.0 (/work/aiden/crates/gfx)
+│               │   [dev-dependencies]
+│               │   └── aiden-platform v0.1.0 (/work/aiden/crates/platform)
+│               │       └── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+│               └── aiden-platform v0.1.0 (/work/aiden/crates/platform) (*)
+├── derive_more-impl v2.1.1 (proc-macro)
+│   └── derive_more v2.1.1
+│       └── agent-client-protocol-schema v1.13.0
+│           └── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+├── num-derive v0.4.2 (proc-macro)
+│   └── av-data v0.4.4
+│       └── sqzer-rav1d v0.1.0 (*)
+├── phf_macros v0.14.0 (proc-macro)
+│   └── phf v0.14.0
+│       └── cssparser v0.38.0
+│           └── aiden-color v0.1.0 (/work/aiden/crates/color)
+│               ├── aiden-gfx v0.1.0 (/work/aiden/crates/gfx) (*)
+│               ├── aiden-image v0.1.0 (/work/aiden/crates/image) (*)
+│               └── aiden-platform v0.1.0 (/work/aiden/crates/platform) (*)
+├── strum_macros v0.27.2 (proc-macro)
+│   └── strum v0.27.2
+│       └── sqzer-rav1d v0.1.0 (*)
+├── strum_macros v0.28.0 (proc-macro)
+│   └── strum v0.28.0
+│       └── agent-client-protocol-schema v1.13.0 (*)
+├── tracing-attributes v0.1.31 (proc-macro)
+│   └── tracing v0.1.44
+│       ├── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+│       ├── aiden-gfx v0.1.0 (/work/aiden/crates/gfx) (*)
+│       ├── aiden-image v0.1.0 (/work/aiden/crates/image) (*)
+│       ├── aiden-platform v0.1.0 (/work/aiden/crates/platform) (*)
+│       └── aiden-thread v0.1.0 (/work/aiden/crates/thread)
+│           ├── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+│           ├── aiden-gfx v0.1.0 (/work/aiden/crates/gfx) (*)
+│           ├── aiden-image v0.1.0 (/work/aiden/crates/image) (*)
+│           └── aiden-platform v0.1.0 (/work/aiden/crates/platform) (*)
+├── zerocopy-derive v0.7.35 (proc-macro)
+│   └── zerocopy v0.7.35
+│       └── sqzer-rav1d v0.1.0 (*)
+├── zerocopy-derive v0.8.63 (proc-macro)
+│   └── zerocopy v0.8.63
+│       └── half v2.7.1
+│           └── naga v30.0.1
+│               ├── wgpu-core v30.0.1
+│               │   └── wgpu v30.0.1
+│               │       └── aiden-gfx v0.1.0 (/work/aiden/crates/gfx) (*)
+│               ├── wgpu-hal v30.0.1 (/work/aiden/vendor/wgpu-hal)
+│               │   ├── wgpu v30.0.1 (*)
+│               │   ├── wgpu-core v30.0.1 (*)
+│               │   └── wgpu-core-deps-apple v30.0.1
+│               │       └── wgpu-core v30.0.1 (*)
+│               └── wgpu-naga-bridge v30.0.1
+│                   ├── wgpu-core v30.0.1 (*)
+│                   └── wgpu-hal v30.0.1 (/work/aiden/vendor/wgpu-hal) (*)
+│               [dev-dependencies]
+│               └── aiden-gfx v0.1.0 (/work/aiden/crates/gfx) (*)
+└── zeroize_derive v1.5.0 (proc-macro)
+    └── zeroize v1.9.1
+        ├── hybrid-array v0.4.15
+        │   ├── block-buffer v0.12.1
+        │   │   ├── cipher v0.5.2
+        │   │   │   ├── aes v0.9.3
+        │   │   │   │   └── aes-gcm v0.11.1
+        │   │   │   │       └── aiden-platform v0.1.0 (/work/aiden/crates/platform) (*)
+        │   │   │   ├── aes-gcm v0.11.1 (*)
+        │   │   │   └── ctr v0.10.1
+        │   │   │       └── aes-gcm v0.11.1 (*)
+        │   │   └── digest v0.11.3
+        │   │       └── sha2 v0.11.1
+        │   │           └── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+        │   ├── crypto-common v0.2.2
+        │   │   ├── aead v0.6.1
+        │   │   │   └── aes-gcm v0.11.1 (*)
+        │   │   ├── cipher v0.5.2 (*)
+        │   │   ├── digest v0.11.3 (*)
+        │   │   └── universal-hash v0.6.1
+        │   │       └── polyval v0.7.3
+        │   │           └── ghash v0.6.0
+        │   │               └── aes-gcm v0.11.1 (*)
+        │   └── inout v0.2.5
+        │       ├── aead v0.6.1 (*)
+        │       └── cipher v0.5.2 (*)
+        ├── rustls v0.23.46
+        │   ├── rustls-platform-verifier v0.7.1
+        │   │   └── ureq v3.5.0
+        │   │       └── aiden-acp v0.1.0 (/work/aiden/crates/acp)
+        │   └── ureq v3.5.0 (*)
+        └── rustls-pki-types v1.15.1
+            ├── rustls v0.23.46 (*)
+            ├── rustls-webpki v0.103.16
+            │   └── rustls v0.23.46 (*)
+            ├── ureq v3.5.0 (*)
+            └── webpki-roots v1.0.11
+                └── ureq v3.5.0 (*)

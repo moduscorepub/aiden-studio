@@ -1,0 +1,252 @@
+/* Send to cloud (view/cloud.rs): the progress chip in the chrome (flat accent tint),
+   shown while a send runs (html.tn-cloud), naming its step; a
+   click asks to stop it. One chip per chrome, in the Restart to update
+   pill's slots (update.css): #tabbar (before the inbox bell), and the
+   vertical tab column where rail has no tab bar. */
+
+@layer defaults;
+
+@scope (.tn-kick) {
+	:scope {
+		position: relative;
+		display: none;
+		flex: none;
+		align-items: center;
+		gap: 6px;
+		height: 24px;
+		padding: 0 10px 0 8px;
+		border-radius: var(--ctl-r-sm);
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: -0.003em;
+		white-space: nowrap;
+		color: var(--accent-ink);
+		background: var(--accent-tint);
+		-webkit-app-region: no-drag;
+		transition:
+			background 0.15s var(--ease),
+			transform 0.3s var(--out);
+		.ico {
+			position: relative;
+			width: 13px;
+			height: 13px;
+		}
+		.lbl {
+			position: relative;
+			max-width: 280px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		&:hover {
+			background: var(--accent-tint-strong);
+			transition:
+				background 0s,
+				transform 0.3s var(--out);
+		}
+		&:active {
+			background: var(--accent-tint-strong);
+			transition:
+				background 0s,
+				transform 0.1s var(--out);
+		}
+		&:focus-visible {
+			outline: none;
+			box-shadow:
+				0 0 0 1px var(--accent),
+				0 0 0 4px var(--accent-border);
+		}
+		html.tn-cloud & {
+			display: inline-flex;
+			animation: tnKickIn 0.4s var(--out);
+		}
+		/* living color: an accent/live field inside the pill. It drifts and
+	   settles as the pill arrives (.arrive, update.rs `arrive`), then keeps
+	   drifting slowly while the job works. */
+		.tn-kick-fx {
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			pointer-events: none;
+			opacity: 0.45;
+			background-image: color-field(
+				anchor(var(--live-tint-strong), 10% 50%, 72px, 14% 20%, 0.9 0.7, 0 1),
+				anchor(var(--accent-ring), 55% 50%, 64px, 16% 25%, 0.7 1, 2 0),
+				anchor(var(--live-tint-strong), 100% 50%, 64px, 10% 20%, 1.1 0.6, 1 3)
+			);
+			-aiden-time: 1.6s;
+			html.tn-cloud & {
+				animation: tnKickWork 12s linear infinite alternate;
+			}
+			html.inactive & {
+				opacity: 0.2;
+				animation-play-state: paused;
+			}
+		}
+		&.arrive {
+			/* over the working drift (html.tn-cloud), which takes over at
+		   the arrival's last pose once .arrive goes */
+			html.tn-cloud & .tn-kick-fx {
+				animation: tnKickField 1.6s var(--out) both;
+			}
+			/* the words resolve from blur once the material is in */
+			.lbl {
+				-aiden-text-effect: reveal;
+				-aiden-text-scale: 0.96 0.96;
+				-aiden-text-blur: 4px;
+				-aiden-text-stagger: 0.03;
+				-aiden-text-duration: 360ms;
+				animation: tnKickSay 0.7s linear 0.12s both;
+			}
+		}
+	}
+}
+@keyframes tnKickIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+@keyframes tnKickField {
+	0% {
+		opacity: 0;
+		-aiden-time: 0s;
+	}
+	30% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0.45;
+		-aiden-time: 1.6s;
+	}
+}
+@keyframes tnKickWork {
+	from {
+		-aiden-time: 1.6s;
+	}
+	to {
+		-aiden-time: 9.6s;
+	}
+}
+@keyframes tnKickSay {
+	from {
+		-aiden-progress: 0;
+	}
+	to {
+		-aiden-progress: 1;
+	}
+}
+@media (prefers-contrast: more) {
+	@scope (.tn-kick) {
+		:scope .tn-kick-fx {
+			display: none;
+		}
+	}
+}
+
+/* ---------- the tab menu's limits (menus.rs `limit_rows`) and Send to
+   cloud's size tiles under them (`send_row`; the tiles' shape is
+   tabs.css's) */
+
+/* Off limits nothing. The handle rests at the rail's start, there to grab
+   (a press anywhere on the rail takes it and follows, the kit's `.drag`),
+   but reads as switched off: flat, a step down from the live handle, no
+   drop under it. Held or under the keys it is the live handle again. */
+@scope (.pop) {
+	:scope .mi-row .sld {
+		.sld-thumb {
+			transition:
+				left 0.14s var(--ease),
+				transform 0.3s var(--out),
+				background 0.15s var(--ease),
+				box-shadow 0.15s var(--ease);
+		}
+		&.min:not(.drag) .sld-track:not(:focus-visible) .sld-thumb {
+			background: light-dark(
+				color-mix(in oklab, var(--bg-6), var(--t1) 20%),
+				color-mix(in oklab, var(--bg-6), var(--t1) 42%)
+			);
+			box-shadow: 0 0 0 0.5px var(--l3);
+		}
+	}
+}
+
+/* The size Send would pick wears a 1px accent line over its tint (no glow);
+   the keys' ring on it is a 2px line, and a
+   press on a tile tints a step deeper on its frame. Out of reach (signed
+   out) the pick keeps only a hairline. */
+@scope (.tn-sz) {
+	:scope {
+		&:hover {
+			transition:
+				transform 0.24s spring(240ms, 0),
+				background 0s,
+				box-shadow 0.12s var(--ease);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		&:focus-visible {
+			box-shadow:
+				0 0 0 1px var(--accent),
+				0 0 0 4px var(--accent-border);
+		}
+		&.rec {
+			box-shadow: 0 0 0 1px var(--accent);
+			&:active {
+				background: var(--accent-tint-strong);
+			}
+			&:focus-visible {
+				box-shadow:
+					0 0 0 1px var(--accent),
+					0 0 0 4px var(--accent-border);
+			}
+		}
+		&[disabled] {
+			&,
+			&:hover,
+			&:active {
+				background: none;
+			}
+			&.rec {
+				box-shadow: 0 0 0 1px var(--accent-ring);
+			}
+		}
+	}
+}
+
+/* ---------- where each chrome keeps it */
+@scope (#tabbar) {
+	:scope .tn-kick {
+		margin: 0 4px;
+		html.lay-rail & {
+			align-self: flex-start;
+			margin: 10px 0 0 2px;
+		}
+		html.lay-float & {
+			height: 22px;
+			margin: 0 2px 0 6px;
+		}
+		html.lay-studio & {
+			margin: 0 2px 0 6px;
+		}
+	}
+}
+/* the vertical tab column's foot: rail and studio, whose tab bar shrinks
+   to the column's head row with vertical tabs, too narrow for it */
+@scope (html.tn-cloud) {
+	:scope {
+		#sidebar .tn-kick {
+			display: none;
+		}
+		&.tabs-v:is(.lay-rail, .lay-studio) {
+			#tabbar .tn-kick {
+				display: none;
+			}
+			#sidebar .tn-kick {
+				display: inline-flex;
+				align-self: flex-start;
+				margin: 8px 0 0 4px;
+			}
+		}
+	}
+}

@@ -1,0 +1,4 @@
+db-1   | 2026-09-30T00:12:01.123456Z LOG:  database system is ready to accept connections
+web-1  | 2026-09-30T00:12:02.001Z INFO  listening on :8000
+web-1  | 2026-09-30T00:12:05.410Z WARN  slow query took 1840ms
+web-1  | 2026-09-30T00:12:09.002Z ERROR connection refused: db:5433

@@ -1,0 +1,26 @@
+{
+	"src": "# Caching\n\n**Status:** implemented in run 0b26. Design note for `withCache()`.\n\n## Summary\n\n`withCache()` lives in `src/lib/cache.ts`. `billing.controller.ts` now routes writes through it instead of calling `billingService.save` directly.\n\n## Design\n\n```ts\n// src/lib/cache.ts\nimport { billingService } from '../billing/billing.service';\nimport type { BillingOptions } from '../billing/types';\n\nexport async function withCache(opts: BillingOptions) {\n  const current = await billingService.load(opts.id);\n  if (!current) throw new Error('billing not found: ' + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return billingService.save(next);\n}\n```\n\n| Aspect | Before | After |\n| --- | --- | --- |\n| Write path | `billingService.save(body)` | `withCache(body)` |\n| Missing record | silent insert | throws `billing not found` |\n| Tests | 19 | 25 |\n\n## Call path\n\n```mermaid\nsequenceDiagram\n  participant C as Client\n  participant R as billing.controller.ts\n  participant G as withCache()\n  participant S as billing.service.ts\n  C->>R: POST /billing\n  R->>G: withCache(body)\n  G->>S: load(id)\n  S-->>G: current\n  G->>S: save(next)\n  S-->>R: result\n  R-->>C: 200 OK\n```\n\n## Follow-ups\n\n- [x] `withCache()` with 6 tests\n- [x] Wired into `billing.controller.ts`\n- [ ] Pick up the remaining findings in the [Billing module audit](docs/billing-audit.md)\n",
+	"skipTitle": false,
+	"html": "<h1 id=\"h-caching\">Caching</h1>\n<p><strong>Status:</strong> implemented in run 0b26. Design note for <code>withCache()</code>.</p>\n<h2 id=\"h-summary\">Summary</h2>\n<p><code>withCache()</code> lives in <code>src/lib/cache.ts</code>. <code>billing.controller.ts</code> now routes writes through it instead of calling <code>billingService.save</code> directly.</p>\n<h2 id=\"h-design\">Design</h2>\n<div class=\"code\"><div class=\"code-head\"><span>ts</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>// src/lib/cache.ts\nimport { billingService } from &#39;../billing/billing.service&#39;;\nimport type { BillingOptions } from &#39;../billing/types&#39;;\n\nexport async function withCache(opts: BillingOptions) {\n  const current = await billingService.load(opts.id);\n  if (!current) throw new Error(&#39;billing not found: &#39; + opts.id);\n  const next = { ...current, ...opts, updatedAt: Date.now() };\n  return billingService.save(next);\n}</code></pre></div>\n<div class=\"tbl\"><table><thead><tr><th>Aspect</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Write path</td><td><code>billingService.save(body)</code></td><td><code>withCache(body)</code></td></tr><tr><td>Missing record</td><td>silent insert</td><td>throws <code>billing not found</code></td></tr><tr><td>Tests</td><td>19</td><td>25</td></tr></tbody></table></div>\n<h2 id=\"h-call-path\">Call path</h2>\n<figure class=\"mfig\" data-m=\"0\"><div class=\"mfig-head\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.75\" y=\"2\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><rect x=\"8.75\" y=\"10.25\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><path d=\"M4.5 5.75V12.1h4.25\"/></svg><span>mermaid · sequenceDiagram</span><span class=\"grow\"></span><button class=\"btn sm quiet mfig-open\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.25h6.75V10M12.5 3.5l-9 9\"/></svg>Open</button></div><div class=\"mfig-body mmd\"></div></figure>\n<h2 id=\"h-follow-ups\">Follow-ups</h2>\n<ul class=\"tasks\"><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\"><code>withCache()</code> with 6 tests</span></li><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">Wired into <code>billing.controller.ts</code></span></li><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">Pick up the remaining findings in the <span class=\"ilink\" data-go=\"docs/billing-audit.md\">Billing module audit</span></span></li></ul>",
+	"mermaid": [
+		"sequenceDiagram\n  participant C as Client\n  participant R as billing.controller.ts\n  participant G as withCache()\n  participant S as billing.service.ts\n  C->>R: POST /billing\n  R->>G: withCache(body)\n  G->>S: load(id)\n  S-->>G: current\n  G->>S: save(next)\n  S-->>R: result\n  R-->>C: 200 OK"
+	],
+	"heads": [
+		{
+			"id": "summary",
+			"text": "Summary"
+		},
+		{
+			"id": "design",
+			"text": "Design"
+		},
+		{
+			"id": "call-path",
+			"text": "Call path"
+		},
+		{
+			"id": "follow-ups",
+			"text": "Follow-ups"
+		}
+	]
+}

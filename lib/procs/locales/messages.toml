@@ -1,0 +1,7 @@
+[signal.synthetic]
+en = "the synthetic processes take no signals"
+fr = "les processus synthétiques n’acceptent aucun signal"
+
+[signal.unconfirmed]
+en = "which process this is can't be confirmed, so it wasn't signaled"
+fr = "Impossible de confirmer de quel processus il s’agit ; aucun signal n’a donc été envoyé"

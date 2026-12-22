@@ -1,0 +1,10 @@
+%%{init: {"flowchart": {"rankSpacing": 34, "nodeSpacing": 22, "padding": 6}}}%%
+flowchart LR
+  client(["Client"]) -->|"POST /login"| router["routes/index.ts"]
+  router --> limiter["rateLimit()<br/>10/min per IP"]:::accent
+  limiter --> login["login.controller.ts"]
+  router -->|"/token/refresh"| tokens["tokens.ts"]
+  limiter -.->|"429"| client
+  classDef accent fill:#eef3ff,stroke:#3b6cff,color:#1c3a9e
+  linkStyle 1,2 stroke:#3b6cff,stroke-width:1.5px,stroke-dasharray:0
+  linkStyle 4 stroke:#3b6cff,stroke-dasharray:3 3

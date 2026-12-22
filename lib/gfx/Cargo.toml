@@ -1,0 +1,161 @@
+[package]
+name = "aiden-gfx"
+description = "GPU renderer and compositor for primitives, paths, images, glyphs, layers and effects, with offscreen rendering and readback."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+autotests = false
+
+[dependencies]
+aiden-i18n.workspace = true
+aiden-hash.workspace = true
+bytemuck.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, optional = true }
+smallvec.workspace = true
+aiden-color.workspace = true
+aiden-math.workspace = true
+aiden-path.workspace = true
+thiserror.workspace = true
+tiny-skia.workspace = true
+tracing.workspace = true
+web-time.workspace = true
+
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+libc.workspace = true
+objc2-quartz-core.workspace = true
+
+# naga translates the WGSL shaders for every API but the browser's, which
+# takes WGSL as it is (`gpu::shader`); each target adds its API's writer.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flume.workspace = true
+naga.workspace = true
+pollster.workspace = true
+aiden-thread.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.naga]
+workspace = true
+features = ["msl-out"]
+
+# The Metal backend (`gpu::metal`): Metal itself, the Objective-C runtime and
+# Foundation it speaks through, completion handlers as blocks, and the drawable
+# size of a `CAMetalLayer` as a `CGSize`.
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2-metal]
+workspace = true
+# Blit passes that sample the stopwatch where a render pass drew nothing.
+features = ["MTLBlitPass"]
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2]
+workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2-foundation]
+workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2-core-foundation]
+workspace = true
+
+# The sRGB color space drawables are tagged with.
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.objc2-core-graphics]
+workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies.block2]
+workspace = true
+
+# Images drawn from an engine's GPU buffers (`ExternalImage`, macOS):
+# `IOSurface`s and Metal textures over them.
+[target.'cfg(target_os = "macos")'.dependencies.objc2-io-surface]
+workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies.objc2-metal]
+workspace = true
+features = ["objc2-io-surface"]
+
+[target.'cfg(windows)'.dependencies.naga]
+workspace = true
+features = ["hlsl-out", "glsl-out", "spv-out"]
+
+# The Direct3D 11 backend (`gpu::d3d11`): Direct3D 11, DXGI,
+# DirectComposition and FXC's flags; the OpenGL backend's WGL layer; the
+# module handle the Vulkan backend's window surfaces name.
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.naga]
+workspace = true
+features = ["glsl-out", "spv-out"]
+
+# The Vulkan backend (`gpu::vulkan`): Vulkan itself, its loader
+# (`libvulkan`, `vulkan-1.dll`) opened at run time.
+[target.'cfg(any(target_os = "linux", target_os = "android", windows))'.dependencies.ash]
+workspace = true
+
+# The Vulkan backend: libxcb opened at run time for an X screen's root visual,
+# which Vulkan's presentation-support query of an XCB connection names. The
+# OpenGL backend: libwayland-egl and libxcb (a window's visual) the same way.
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.libloading]
+workspace = true
+
+# The OpenGL backend (`gpu::gl`): GL entry points, loaded through EGL (WGL on
+# Windows).
+[target.'cfg(any(target_os = "linux", target_os = "android", windows))'.dependencies.glow]
+workspace = true
+
+# The OpenGL backend: EGL, libEGL opened at run time.
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.khronos-egl]
+workspace = true
+
+# The OpenGL backend: the channel its device's thread takes work from.
+[target.'cfg(any(target_os = "linux", target_os = "android", windows))'.dependencies.flume]
+workspace = true
+
+# The OpenGL backend: `free` for libxcb's replies.
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.libc]
+workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys.workspace = true
+
+# The WebGPU backend's own bindings (`gpu/webgpu/sys.rs`): `web-sys` has
+# WebGPU only behind the `web_sys_unstable_apis` rustflag.
+[target.'cfg(target_arch = "wasm32")'.dependencies.wasm-bindgen]
+workspace = true
+
+# The WebGPU backend: arrays, typed views of wasm memory, promises.
+[target.'cfg(target_arch = "wasm32")'.dependencies.js-sys]
+workspace = true
+
+# The WebGPU backend: awaiting adapters, devices, device loss and stopwatch
+# readback.
+[target.'cfg(target_arch = "wasm32")'.dependencies.wasm-bindgen-futures]
+workspace = true
+
+[dev-dependencies]
+aiden-checkout.workspace = true
+# `tests/gles.rs`, `tests/hlsl.rs`, and `tests/msl.rs` translate every shader
+# to GLSL, Direct3D 11's HLSL and Metal's MSL on any host.
+naga = { workspace = true, features = ["glsl-out", "hlsl-out", "msl-out"] }
+# `examples/specimen.rs` saves its render as PNG.
+aiden-image.workspace = true
+# DRM fixture directories in unit tests.
+tempfile.workspace = true
+
+[features]
+# External render nodes (`RenderNode`, `Scene::node`), which draw with the
+# GPU layer themselves.
+custom-gpu = []
+# `set_shader_patch`: rewrite WGSL sources at module creation (shader-bench
+# runs edited shader files without rebuilding).
+shader-patch = []
+
+# One test binary for every renderer integration test.
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[lints]
+workspace = true

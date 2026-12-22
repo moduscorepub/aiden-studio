@@ -1,0 +1,41 @@
+# The lasso tool with a pen: a loop started on an unselected box draws a
+# lasso instead of moving the box, tints the area it closes and selects
+# what it encloses as it goes (the box it only crosses stays out); a drag
+# on the selection moves it, and the tool stays the lasso.
+size 1280 800
+seed empty
+run tool_rect
+down 200 200
+move 360 320
+up 360 320
+run tool_ellipse
+down 520 220
+move 640 320
+up 640 320
+# A handwritten scribble.
+run tool_draw
+pen down 250 440
+pen move 280 410 steps 6
+pen move 300 460 steps 6
+pen move 330 415 steps 6
+pen move 355 455 steps 6
+pen move 390 420 steps 6
+pen up
+run tool_lasso
+pen down 300 260
+pen move 470 190 steps 12
+pen move 690 190 steps 12
+pen move 700 500 steps 16
+pen move 220 500 steps 16
+wait 100
+shot lasso-drawing
+pen move 220 390 steps 6
+pen up
+wait 200
+shot lasso-selected
+# Drag the selection by its inside.
+pen down 580 330
+pen move 640 360 steps 8
+pen up
+wait 200
+shot lasso-moved

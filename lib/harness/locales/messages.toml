@@ -1,0 +1,1021 @@
+[audit.finding_example]
+en = "  {count} shot(s)  {sig}  (e.g. {shot}, {measure})"
+fr = "  {count} capture(s)  {sig}  (p. ex. {shot}, {measure})"
+
+[audit.finding_section]
+en = "## {kind} ({total}): {description}"
+fr = "## {kind} ({total}) : {description}"
+
+[audit.more_findings]
+en = "  … {remaining} more"
+fr = "  … {remaining} de plus"
+
+[audit.overlay_failed]
+en = "  touch overlay: {error}"
+fr = "  superposition des cibles tactiles : {error}"
+
+[audit.report_failed]
+en = "  touch report: {error}"
+fr = "  rapport sur les cibles tactiles : {error}"
+
+[audit.target_summary]
+en = "{shots} shot(s), {targets} reachable controls: {under24}% under 24 px, {under32}% under 32, {under44}% under 44\n"
+fr = "{shots} capture(s), {targets} commandes accessibles : {under24} % sous 24 px, {under32} % sous 32 px, {under44} % sous 44 px\n"
+
+[audit.worst_shots]
+en = "## shots with the most findings"
+fr = "## Captures avec le plus de problèmes"
+
+[cli.audit_scenarios]
+en = "audit: which scenarios?"
+fr = "audit : quels scénarios ?"
+
+[cli.audit_session]
+en = "error: audit session {index}: {error}"
+fr = "erreur : session d’audit {index} : {error}"
+
+[cli.channel_failed]
+en = "{channel}: {error}"
+fr = "{channel}: {error}"
+
+[cli.control_value]
+en = "--control needs a value"
+fr = "--control exige une valeur"
+
+[cli.css_path]
+en = "--css: {path}: {error}"
+fr = "--css: {path}: {error}"
+
+[cli.ctl_file_arguments]
+en = "ctl: --file takes no command"
+fr = "ctl : --file n’accepte aucune commande"
+
+[cli.ctl_no_command]
+en = "ctl: missing command"
+fr = "ctl : commande manquante"
+
+[cli.endpoint_failed]
+en = "{endpoint}: {error}"
+fr = "{endpoint}: {error}"
+
+[cli.endpoint_failed_hint]
+en = "{endpoint}: {error} ({hint})"
+fr = "{endpoint}: {error} ({hint})"
+
+[cli.error]
+en = "error: {error}"
+fr = "erreur : {error}"
+
+[cli.file_value]
+en = "--file needs a value"
+fr = "--file exige une valeur"
+
+[cli.fixture_root]
+en = "set AIDEN_FIXTURE_ROOT to the app crate directory containing goldens, or supply an explicit path"
+fr = "définissez AIDEN_FIXTURE_ROOT sur le répertoire de la crate de l’application qui contient les fichiers de référence, ou indiquez un chemin explicite"
+
+[cli.help_arguments]
+en = "help takes nothing or `dev`, not {arguments}"
+fr = "help n’accepte aucun argument ou seulement `dev`, pas {arguments}"
+
+[cli.jobs]
+en = "--jobs: expected a positive number, got {jobs}"
+fr = "--jobs : nombre positif attendu, valeur reçue : {jobs}"
+
+[cli.list_failed]
+en = "cannot list {path}: {error}"
+fr = "Impossible de lister {path} : {error}"
+
+[cli.no_audit_session]
+en = "no audit session ran"
+fr = "Aucune session d’audit n’a été exécutée"
+
+[cli.path_error]
+en = "{path}: {error}"
+fr = "{path}: {error}"
+
+[cli.prelude]
+en = "--prelude: {error}"
+fr = "--prelude: {error}"
+
+[cli.prelude_path]
+en = "--prelude: {path}: {error}"
+fr = "--prelude: {path}: {error}"
+
+[cli.report_path]
+en = "report: {path}"
+fr = "Rapport : {path}"
+
+[cli.runs_failed]
+en = "{failed} of {count} run(s) failed"
+fr = "Échecs : {failed} sur {count} exécutions"
+
+[cli.scale]
+en = "--scale: expected a positive number, got {scale}"
+fr = "--scale: nombre positif attendu, valeur reçue : {scale}"
+
+[cli.scenario_not_found]
+en = "no scenario {arg} (not a file, directory or goldens name)"
+fr = "Scénario {arg} introuvable (ni fichier, ni répertoire, ni nom de référence)"
+
+[cli.serve_hint]
+en = "is `{app} serve` running?"
+fr = "`{app} serve` est-il en cours d’exécution ?"
+
+[cli.serving]
+en = "{app}: serving (`{app} ctl quit` stops)"
+fr = "{app} : service en cours (`{app} ctl quit` pour l’arrêter)"
+
+[cli.shot_scenarios]
+en = "shot: which scenarios?"
+fr = "shot : quels scénarios ?"
+
+[cli.shots_in_dir]
+en = "  → {count} shot(s) in {path}"
+fr = "  → {count} capture(s) dans {path}"
+
+[cli.size]
+en = "--size: expected WxH[@S], got {spec}"
+fr = "--size : format attendu WxH[@S], valeur reçue : {spec}"
+
+[cli.start_audit_session]
+en = "cannot start an audit session: {error}"
+fr = "Impossible de démarrer une session d’audit : {error}"
+
+[cli.theme]
+en = "--theme: expected light|dark|both, got {other}"
+fr = "--theme : valeur attendue light|dark|both, valeur reçue : {other}"
+
+[cli.write_report]
+en = "error: cannot write the report into {directory}: {error}"
+fr = "Erreur : impossible d’écrire le rapport dans {directory} : {error}"
+
+[command.a11y]
+en = "bare: the accessibility tree (control lines); else an assistive-technology action on the first match"
+fr = "Sans argument : afficher l’arbre d’accessibilité (lignes de contrôle) ; sinon, exécuter une action de technologie d’assistance sur le premier élément correspondant"
+
+[command.advance]
+en = "stop the timeline, then move the app clock and its timers MS on while style motion holds still (headless)"
+fr = "Arrêter la chronologie, puis avancer de MS l’horloge et les temporisateurs de l’application sans faire avancer les animations de style (en mode sans interface)"
+
+[command.appearance]
+en = "the system appearance every document follows"
+fr = "L’apparence du système utilisée par tous les documents"
+
+[command.battery]
+en = "the machine runs on battery: endless animations sample at half rate (motion 30 Hz, repaints 15 Hz)"
+fr = "Sur batterie, les animations en boucle sont échantillonnées à mi-fréquence (animation à 30 Hz, rafraîchissement à 15 Hz)"
+
+[command.click]
+en = "click at a point or the center of the first match, with a button and held modifiers"
+fr = "Cliquer en un point ou au centre du premier élément correspondant, avec le bouton indiqué et les touches de modification maintenues"
+
+[command.clipboard]
+en = "the clipboard holds exactly those flavors"
+fr = "Le presse-papiers contient exactement les formats indiqués"
+
+[command.commit]
+en = "IME-committed text, maybe as a key goes down"
+fr = "Texte validé par l’IME, éventuellement à l’enfoncement d’une touche"
+
+[command.compare]
+en = "`shot NAME`, then diff it against PNG: a summary line with a verdict, the differing regions named by element and NAME.compare.png side by side"
+fr = "`shot NAME`, puis comparaison avec PNG : une ligne de résumé avec un verdict, les zones différentes nommées par élément et NAME.compare.png côte à côte"
+
+[command.css]
+en = "restyle without a rebuild: reload reads every sheet's file again (the workspace's CSS, found from DIR up, by default the app's cwd) and swaps in those that changed; PATH's CSS replaces sheet NAME in place (a new NAME goes last), NAME alone drops it, bare lists the sheets and their files"
+fr = "Modifier les styles sans recompiler : reload relit les fichiers de toutes les feuilles et remplace celles qui ont changé. Le CSS de l’espace de travail est recherché en remontant depuis DIR (par défaut, le répertoire de travail de l’application). Le CSS de PATH remplace la feuille NAME à sa position actuelle (une nouvelle feuille NAME est ajoutée à la fin). NAME seul supprime la feuille ; sans argument, la commande liste les feuilles et leurs fichiers"
+
+[command.dblclick]
+en = "double-click, as click"
+fr = "Double-cliquer selon les mêmes modalités que click"
+
+[command.differentiate_without_color]
+en = "the system Differentiate Without Color setting"
+fr = "Réglage système « Différencier sans couleur »"
+
+[command.down]
+en = "press the primary button (moving there first)"
+fr = "Déplacer le pointeur jusqu’au point indiqué, puis enfoncer le bouton principal"
+
+[command.drag_end]
+en = "the system ends the document's drag out"
+fr = "Le système met fin au glissement depuis le document"
+
+[command.drop]
+en = "a system drag from another app enters there and drops"
+fr = "Simuler l’arrivée d’un élément glissé depuis une autre application et le déposer au point indiqué"
+
+[command.dump]
+en = "every element's path, box and computed geometry (only SEL's matches with one)"
+fr = "Chemin, boîte et géométrie calculée de chaque élément (uniquement les éléments correspondant à SEL si ce sélecteur est fourni)"
+
+[command.estimate_frame_costs]
+en = "use reproducible estimates for headless DevTools timing; `perf on` still measures real frames"
+fr = "Utiliser des estimations reproductibles pour les mesures de temps de DevTools en mode sans interface ; `perf on` continue de mesurer les images réelles"
+
+[command.force_click]
+en = "press, Force Touch pressure stages 1, 2, 1, release"
+fr = "Appuyer, appliquer les niveaux de pression Force Touch 1, 2, 1, puis relâcher"
+
+[command.freeze_anims]
+en = "stop the document timeline (no timers fire)"
+fr = "Arrêter la chronologie du document (aucun temporisateur ne se déclenche)"
+
+[command.hover]
+en = "move the pointer to the first match's center"
+fr = "Déplacer le pointeur au centre du premier élément correspondant"
+
+[command.increase_contrast]
+en = "the system Increase Contrast setting"
+fr = "Réglage système « Augmenter le contraste »"
+
+[command.key]
+en = "press and release a key combo (`Meta+k`, `Escape`)"
+fr = "Enfoncer puis relâcher une combinaison de touches (`Meta+k`, `Escape`)"
+
+[command.keydown]
+en = "key down only"
+fr = "Enfoncer la touche sans la relâcher"
+
+[command.keyup]
+en = "key up only"
+fr = "Relâcher la touche uniquement"
+
+[command.layers]
+en = "the last frame's compositing layers in paint order"
+fr = "Calques de composition de la dernière image, dans l’ordre de dessin"
+
+[command.boxes]
+en = "print every element's box, display, position and text (only SEL's matches, with the rules they match)"
+fr = "Afficher la boîte, display, position et le texte de chaque élément (seulement les correspondances de SEL, avec les règles qui s’y appliquent)"
+
+[command.locale]
+en = "change the documents' language or restore the default"
+fr = "Changer la langue des documents ou rétablir la langue par défaut"
+
+[command.menu]
+en = "choose an enabled menu action of the target document"
+fr = "Choisir une action de menu disponible dans le document cible"
+
+[command.menu_close]
+en = "dismiss the open context menu"
+fr = "Fermer le menu contextuel ouvert"
+
+[command.menus]
+en = "the native menus: menu bar, Dock menu, tray and any open context menu"
+fr = "Menus natifs : barre des menus, menu du Dock, zone de notification et tout menu contextuel ouvert"
+
+[command.motion_at]
+en = "stop the timeline with every running animation MS into its run; headless, the app clock and timers first move to MS past the last input (style motion held)"
+fr = "Arrêter la chronologie en plaçant chaque animation en cours à MS après son début ; en mode sans interface, avancer d’abord l’horloge et les temporisateurs de l’application jusqu’à MS après la dernière entrée, sans faire avancer les animations de style"
+
+[command.move]
+en = "move the pointer"
+fr = "Déplacer le pointeur"
+
+[command.perf]
+en = "frame timing: the summary, start, stop or restart it; since: the frames after `perf mark` (`settled`: those up to the first that asked for no other)"
+fr = "Temps de rendu des images : afficher le résumé, démarrer, arrêter ou relancer la mesure ; since : images après `perf mark` (`settled` : jusqu’à la première image incluse qui n’a pas demandé le rendu d’une autre image)"
+
+[command.pick]
+en = "the element at a viewport point"
+fr = "Élément situé au point indiqué dans la zone d’affichage"
+
+[command.pinch]
+en = "a phased trackpad pinch anchored there"
+fr = "Geste de pincement en plusieurs phases sur le pavé tactile, ancré au point indiqué"
+
+[command.preedit]
+en = "IME composition text (empty ends it)"
+fr = "Texte en cours de composition par l’IME (un texte vide met fin à la composition)"
+
+[command.quit]
+en = "stop `serve`, or end the app: every window closes, the endpoint goes and the process exits"
+fr = "Arrêter `serve` ou quitter l’application : toutes les fenêtres se ferment, le point de terminaison est supprimé et le processus s’arrête"
+
+[command.record]
+en = "film the target document into NAME.mp4 (headless)"
+fr = "Enregistrer une vidéo du document cible dans NAME.mp4 (en mode sans interface)"
+
+[command.reduce_motion]
+en = "the system Reduce Motion setting"
+fr = "Réglage système « Réduire les animations »"
+
+[command.reduce_transparency]
+en = "the system Reduce Transparency setting"
+fr = "Réglage système « Réduire la transparence »"
+
+[command.resize]
+en = "the viewport or window content, without a settle"
+fr = "Redimensionner la zone d’affichage ou le contenu de la fenêtre sans attendre la stabilisation"
+
+[command.rotate]
+en = "a phased trackpad rotation (clockwise)"
+fr = "Geste de rotation en plusieurs phases sur le pavé tactile (dans le sens horaire)"
+
+[command.select_text]
+en = "the text system selects bytes of the focused field's text (a keyboard's correction)"
+fr = "Le système de saisie sélectionne une plage d’octets du texte dans le champ actif (pour une correction au clavier)"
+
+[command.shot]
+en = "capture the target document: NAME.png and its layout JSON; a running timeline first lets finite motion ending within 2 s finish"
+fr = "Capturer le document cible : NAME.png et le JSON de sa mise en page. Si la chronologie est active, laisser d’abord se terminer les animations qui prennent fin dans les 2 s"
+
+[command.size]
+en = "the viewport in CSS px (and the device scale)"
+fr = "Dimensions de la zone d’affichage en px CSS (et facteur d’échelle de l’appareil)"
+
+[command.smart_magnify]
+en = "a two-finger double tap"
+fr = "Toucher deux fois avec deux doigts"
+
+[command.state]
+en = "the app's own state JSON"
+fr = "État interne de l’application au format JSON"
+
+[command.stats]
+en = "clocks, frames, document size, viewport, pointer, cursor, what keeps frames coming and the renderer's GPU memory (`gpu`, bytes, the largest fragment canvases by element)"
+fr = "Horloges, images, taille du document, zone d’affichage, pointeur, curseur, sources des demandes de nouvelles images et mémoire GPU du moteur de rendu (`gpu` : en octets, avec les plus grandes surfaces de dessin des fragments par élément)"
+
+[command.swipe]
+en = "a two-finger scroll gesture, a three-finger swipe or fingers moving together"
+fr = "Défilement à deux doigts, balayage à trois doigts ou déplacement simultané des doigts"
+
+[command.target]
+en = "later input and inspection go to another document (`main`)"
+fr = "Diriger les prochaines entrées et inspections vers un autre document (`main`)"
+
+[command.thaw]
+en = "undo `freeze-anims`"
+fr = "Annuler l’effet de `freeze-anims`"
+
+[command.touch]
+en = "finger ID on a touch screen"
+fr = "identifiant du doigt sur un écran tactile"
+
+[command.trace]
+en = "a Chrome trace of the process's spans and events, for ui.perfetto.dev: start one (default every aiden_* span), stop it (its path, entries and size), bare: the one recording"
+fr = "trace Chrome des spans et événements du processus pour ui.perfetto.dev : démarrer l’enregistrement (par défaut, tous les spans aiden_*), l’arrêter (chemin, entrées et taille) ou, sans argument, afficher l’enregistrement en cours"
+
+[command.tree]
+en = "the visible element tree, or SEL's visible matches with their text, values and focus"
+fr = "arborescence des éléments visibles ou éléments visibles correspondant à SEL, avec leur texte, leurs valeurs et leur état de focus"
+
+[command.type]
+en = "type text into the focused element"
+fr = "saisir du texte dans l’élément qui a le focus"
+
+[command.up]
+en = "release the primary button (moving there first)"
+fr = "relâcher le bouton principal (après avoir déplacé le pointeur à cet endroit)"
+
+[command.wait]
+en = "let app time pass"
+fr = "laisser s’écouler le temps de l’application"
+
+[command.wheel]
+en = "wheel or trackpad scroll at the pointer (modifiers, phases, `lines`)"
+fr = "défilement à la molette ou au pavé tactile à la position du pointeur (modificateurs, phases, `lines`)"
+
+[command.window_focus]
+en = "the window becomes, or stops being, the key window"
+fr = "la fenêtre devient active ou cesse de l’être"
+
+[compare.antialiasing]
+en = "antialiasing only"
+fr = "anticrénelage seulement"
+
+[compare.differs]
+en = "differs"
+fr = "différent"
+
+[compare.image]
+en = "→ {path}  reference | shot | Δ  ×{scale}  around {crop}"
+fr = "→ {path}  référence | capture | Δ  ×{scale}  autour de {crop}"
+
+[compare.more]
+en = "… {count} more regions ({pixels} px)"
+fr = "… {count} autres zones ({pixels} px)"
+
+[compare.read]
+en = "compare: cannot read the reference {path}: {error}"
+fr = "compare : impossible de lire la référence {path} : {error}"
+
+[compare.same]
+en = "same"
+fr = "identique"
+
+[compare.size]
+en = "compare: the reference {path} is {width}×{height}, the shot {shot_width}×{shot_height}"
+fr = "compare : la référence {path} fait {width}×{height}, la capture {shot_width}×{shot_height}"
+
+[control.a11y_not_performed]
+en = "{command}: not performed (not exposed, or no such action)"
+fr = "{command} : action non exécutée (non exposée ou inexistante)"
+
+[control.advance_headless]
+en = "advance: headless only (a window's app clock is the wall clock; `wait` moves it with the timeline)"
+fr = "advance : uniquement en mode sans interface (l’horloge de l’application suit l’heure réelle pour une fenêtre ; `wait` la fait avancer avec la chronologie)"
+
+[control.bad_selector]
+en = "bad selector `{selector}`: {error}"
+fr = "sélecteur `{selector}` incorrect : {error}"
+
+[control.close_menu_missing]
+en = "menu-close: no open context menu"
+fr = "menu-close : aucun menu contextuel ouvert"
+
+[control.closed_without_reply]
+en = "closed without a reply"
+fr = "fermé sans réponse"
+
+[control.command_collision]
+en = "the command sets `{first}` and `{second}` both claim the word `{head}`"
+fr = "les jeux de commandes `{first}` et `{second}` revendiquent tous deux le mot `{head}`"
+
+[control.css_cwd]
+en = "css: cwd: {error}"
+fr = "css: cwd: {error}"
+
+[control.css_failed]
+en = "css: {path}: {error}"
+fr = "css: {path}: {error}"
+
+[control.css_not_found]
+en = "not found from {path}"
+fr = "introuvable à partir de {path}"
+
+[control.element_missing]
+en = "no element matches `{selector}`"
+fr = "aucun élément ne correspond à `{selector}`"
+
+[control.estimate_headless]
+en = "estimate-frame-costs: headless only"
+fr = "estimate-frame-costs : uniquement en mode sans interface"
+
+[control.extension_missing]
+en = "no extension runs `{set}` here"
+fr = "aucune extension n’exécute `{set}` ici"
+
+[control.extension_no_reply]
+en = "{head}: no reply"
+fr = "{head} : aucune réponse"
+
+[control.menu_item_missing]
+en = "no enabled menu item `{id}`"
+fr = "aucun élément de menu activé portant l’identifiant `{id}`"
+
+[control.no_arguments]
+en = "{head}: takes no arguments"
+fr = "{head} : n’accepte aucun argument"
+
+[control.no_drag]
+en = "drag-end: no drag out of the window in progress"
+fr = "drag-end : aucun glissement hors de la fenêtre en cours"
+
+[control.no_hub]
+en = "no control hub"
+fr = "aucun hub de contrôle"
+
+[control.not_extension]
+en = "{head}: not from an extension"
+fr = "{head} : ne provient pas d’une extension"
+
+[control.not_text_field]
+en = "`{selector}` is not a text field"
+fr = "`{selector}` n’est pas un champ de texte"
+
+[control.not_window_command]
+en = "{line}: not a command this window runs"
+fr = "{line} : commande non prise en charge par cette fenêtre"
+
+[control.perf_off]
+en = "perf: timing is off (`perf on`)"
+fr = "perf : chronométrage désactivé (`perf on`)"
+
+[control.perf_usage]
+en = "perf: expected [on|off|reset|mark|since]"
+fr = "perf : syntaxe attendue : [on|off|reset|mark|since]"
+
+[control.phone_quit]
+en = "quit: a phone app does not quit"
+fr = "quit : une application mobile ne se ferme pas avec cette commande"
+
+[control.pick_coordinates]
+en = "pick: expected x y"
+fr = "pick : syntaxe attendue : x y"
+
+[control.record_headless]
+en = "record: headless only (`shot` and `serve` film on their virtual clock); film a window with the system's screen recording"
+fr = "record : uniquement en mode sans interface (`shot` et `serve` enregistrent selon leur horloge virtuelle) ; pour filmer une fenêtre, utilisez l’enregistrement d’écran du système"
+
+[control.resize_dimensions]
+en = "resize: expected W H (positive)"
+fr = "resize : syntaxe attendue : W H (valeurs positives)"
+
+[control.socket_listening]
+en = "{name}: control on {path}"
+fr = "{name} : interface de contrôle à l’écoute sur {path}"
+
+[control.socket_occupied]
+en = "{path} exists and is not a socket"
+fr = "{path} existe et n’est pas un socket"
+
+[control.timeout]
+en = "timed out after {seconds}s"
+fr = "délai dépassé au bout de {seconds} s"
+
+[control.trace_failed]
+en = "trace: {why}"
+fr = "trace: {why}"
+
+[control.trace_not_recording]
+en = "trace: no profile is recording (`trace start`)"
+fr = "trace : aucun profil en cours d’enregistrement (`trace start`)"
+
+[control.trace_unfinished]
+en = "trace: the profile was not finished"
+fr = "trace : l’enregistrement du profil n’a pas été finalisé"
+
+[control.trace_usage]
+en = "trace: expected [start [DIRECTIVES]|stop]"
+fr = "trace : syntaxe attendue : [start [DIRECTIVES]|stop]"
+
+[control.unknown_command]
+en = "unknown command {command}"
+fr = "commande inconnue : {command}"
+
+[control.window_not_found]
+en = "no window `{name}` (have {windows})"
+fr = "aucune fenêtre `{name}` (fenêtres disponibles : {windows})"
+
+[control.world_main_only]
+en = "world commands run on the app's own windows"
+fr = "les commandes world s’exécutent sur les propres fenêtres de l’application"
+
+[help.all_goldens]
+en = "every golden"
+fr = "tous les scénarios de référence"
+
+[help.audit]
+en = "play scenarios as shot does (default: every golden) and report, at every shot, what a finger can't use: covered, cut-off, tiny and invisible controls, colliding and tiny text, keycaps, resize handles. FILE plays first in every scenario (a phone to emulate); N sessions (default: the cores, at most 8) play side by side on threads of this process. Each shot gets <shot>.touch.png outlining its findings and <shot>.touch.json; DIR (default target/audit/<app>) gets touch.json and the ranked summary touch.txt"
+fr = "exécuter les scénarios comme shot (par défaut, tous les scénarios de référence) et signaler, à chaque capture, ce qui gêne l’usage tactile : commandes recouvertes, tronquées, trop petites ou invisibles, textes qui se chevauchent ou trop petits, touches et poignées de redimensionnement. FILE est exécuté en premier dans chaque scénario (pour émuler un téléphone) ; N sessions (par défaut, le nombre de cœurs, dans la limite de 8) s’exécutent en parallèle dans des threads du processus. Chaque capture produit un fichier <shot>.touch.png qui met en évidence les problèmes et un fichier <shot>.touch.json ; DIR (par défaut, target/audit/<app>) reçoit touch.json et le récapitulatif classé touch.txt"
+
+[help.bundle]
+en = "write DIR/{app}.app around this executable, versioned V (defaults: target/bundle, the workspace version); off macOS around the macOS build PATH, with the app icon FILE; --helper PATH: the executable of the app's helper app"
+fr = "créer DIR/{app}.app à partir de cet exécutable, avec la version V (par défaut : target/bundle et la version de l’espace de travail) ; hors macOS, utiliser l’exécutable macOS situé à PATH et l’icône d’application FILE ; --helper PATH : exécutable de l’application auxiliaire"
+
+[help.control_commands]
+en = "control commands (ctl only)"
+fr = "commandes de contrôle (ctl uniquement)"
+
+[help.ctl]
+en = "send one command to `serve` or a window"
+fr = "envoyer une commande à `serve` ou à une fenêtre"
+
+[help.ctl_file]
+en = "send a scenario's commands, paced by the replies"
+fr = "envoyer les commandes d’un scénario au rythme des réponses"
+
+[help.endpoints]
+en = "EP is a Unix-domain socket path or a TCP port on 127.0.0.1 (0: any free port); serve defaults to {socket}, and so does ctl unless the app routes it elsewhere (`{name} help` says where). ctl sends css paths absolute, against the directory it runs in. Shots go to target/shots/{name} unless --out says otherwise. ARGS go to the app. The window, shot and serve take --open-url URL and --open-file PATH, delivered to the app as system events once it runs: how registered links and files launch it."
+fr = "EP est le chemin d’un socket de domaine Unix ou un port TCP sur 127.0.0.1 (0 : n’importe quel port libre) ; serve utilise {socket} par défaut, tout comme ctl, sauf si l’application le redirige (`{name} help` indique où). ctl convertit les chemins css en chemins absolus à partir de son répertoire de travail. Les captures sont enregistrées dans target/shots/{name}, sauf indication contraire via --out. ARGS sont transmis à l’application. Les commandes window, shot et serve acceptent --open-url URL et --open-file PATH. Une fois l’application lancée, ces URL et fichiers lui sont transmis sous forme d’événements système, comme lors de son lancement via un lien ou un fichier qui lui est associé."
+
+[help.env_gpu]
+en = "adapter preference (default: the system's pick); cpu draws without the GPU (not on macOS; on Linux with Mesa's lavapipe or llvmpipe)"
+fr = "adaptateur préféré (par défaut, celui choisi par le système) ; cpu effectue le rendu sans GPU (indisponible sur macOS ; sur Linux, avec lavapipe ou llvmpipe de Mesa)"
+
+[help.env_gpu_api]
+en = "the graphics APIs, in order of preference, with no fallback to others: vulkan or gl on Linux and Android (default: a hardware adapter on either; on Linux OpenGL for Intel integrated GPUs, else Vulkan), d3d11, vulkan or gl on Windows (default: Direct3D 11; Vulkan, then OpenGL, only without a Direct3D 11 adapter; windows are translucent only with Direct3D 11)"
+fr = "API graphiques par ordre de préférence, sans repli vers d’autres API : vulkan ou gl sur Linux et Android (par défaut, un adaptateur matériel sur les deux systèmes ; sur Linux, OpenGL pour les GPU Intel intégrés, sinon Vulkan), d3d11, vulkan ou gl sur Windows (par défaut, Direct3D 11 ; Vulkan, puis OpenGL, uniquement en l’absence d’adaptateur Direct3D 11 ; les fenêtres ne sont translucides qu’avec Direct3D 11)"
+
+[help.env_log]
+en = "what the log file and stderr show, e.g. debug or warn,aiden_term=trace (default warn,aiden=info to the file, warnings to stderr)"
+fr = "contenu du fichier journal et de stderr, par ex. debug ou warn,aiden_term=trace (par défaut, warn,aiden=info dans le fichier et les avertissements sur stderr)"
+
+[help.env_log_dir]
+en = "where logs and traces go (default ~/Library/Logs/<App> on macOS, %LOCALAPPDATA%\\<App>\\Logs on Windows, $XDG_STATE_HOME/<app>/logs elsewhere)"
+fr = "emplacement des journaux et des traces (par défaut, ~/Library/Logs/<App> sur macOS, %LOCALAPPDATA%\\<App>\\Logs sur Windows et $XDG_STATE_HOME/<app>/logs ailleurs)"
+
+[help.env_perf]
+en = "the GPU adapter, then frame timing reports every 120 (N) frames"
+fr = "l’adaptateur GPU, puis des relevés de durée des images toutes les 120 (N) images"
+
+[help.env_perf_nodes]
+en = "`perf since` names the elements each frame restyled, laid out and wrote (headless)"
+fr = "`perf since` indique, pour chaque image, les éléments dont le style ou la disposition ont été recalculés ou qui ont été écrits (sans interface graphique)"
+
+[help.env_trace]
+en = "record a Chrome trace from launch into the log directory (`trace start` at run time)"
+fr = "enregistrer une trace Chrome dès le lancement dans le dossier des journaux (`trace start` en cours d’exécution)"
+
+[help.environment]
+en = "environment"
+fr = "environnement"
+
+[help.extension_commands]
+en = "{set} commands"
+fr = "commandes {set}"
+
+[help.first_frame]
+en = "open the window, print the launch marks (JSON, ms since main) and exit 0 once the first frame is presented and input is taken"
+fr = "ouvrir la fenêtre, afficher les repères de lancement (JSON, en ms depuis main), puis quitter avec le code 0 dès que la première image a été affichée et qu’une entrée a été prise en compte"
+
+[help.recording]
+en = "`record start NAME [fps N] [speed X]` films the target document into NAME.mp4 beside the shots (shot and serve; ffmpeg encodes it): a frame every X × 1000 / N ms of app time (default 60 fps at speed 1, real time; speed 20 is a time-lapse, 0.25 slow motion). `record speed X` changes the pace, `record stop` (or the scenario's end) finishes the file. A served session leaves its quiet time between commands out."
+fr = "`record start NAME [fps N] [speed X]` enregistre le document cible dans NAME.mp4 à côté des captures (shot et serve ; ffmpeg encode la vidéo) : une image toutes les X × 1000 / N ms du temps de l’application (par défaut, 60 fps à vitesse 1, en temps réel ; la vitesse 20 donne un accéléré, 0.25 un ralenti). `record speed X` change la vitesse, et `record stop` (ou la fin du scénario) finalise le fichier. Dans une session lancée avec serve, les temps morts entre les commandes sont exclus de la vidéo."
+
+[help.register]
+en = "make {app} this user's handler of its URL schemes and file types"
+fr = "définir {app} comme application par défaut pour ses schémas d’URL et ses types de fichiers pour cet utilisateur"
+
+[help.scenario_commands]
+en = "scenario commands"
+fr = "commandes de scénario"
+
+[help.scenarios]
+en = "Scenarios hold one command per line (`#` comments, \"quoted\" strings): the scenario commands (documented in lib/harness/src/scenario.rs), the extensions' and the app's world commands. ctl takes those and the control commands."
+fr = "Les scénarios contiennent une commande par ligne (commentaires `#`, chaînes entre \"guillemets\") : les commandes de scénario (documentées dans lib/harness/src/scenario.rs) et les commandes d’environnement des extensions et de l’application. ctl accepte aussi les commandes de contrôle."
+
+[help.serve]
+en = "a headless session on a control endpoint, until `quit`; --css DIR reads the style sheets again from DIR as it starts, as shot does"
+fr = "lancer une session sans interface graphique sur un point de contrôle, jusqu’à `quit` ; comme pour shot, --css DIR relit les feuilles de style depuis DIR au démarrage"
+
+[help.film_run]
+en = "Run a trusted local Lua production script. Unlike a timeline, it can read and write files, launch programs, serve local fixtures and synthesize audio."
+
+[help.film]
+en = "Direct a native film from a trusted Lua project, scenario, or local session. Render an MP4, a PNG at a beat, a contact sheet (comma-separated beats), or an editable plan. Projects run app commands and can capture private content. Keep recordings and caches private."
+
+[help.shot]
+en = "render scenarios offscreen: a PNG and its layout JSON per `shot` command, into DIR/<scenario>/ (--flat: DIR itself). SCENARIO is a .txt file, a directory of them or a goldens name (default: {shots}); --theme both shoots each light, then dark (`-dark` names); --css DIR reads the style sheets of the app's documents (companions included) again before each scenario, each file looked up from DIR and its parents (CSS edited since the build, as `css reload DIR`)"
+fr = "exécuter les scénarios hors écran : un PNG et le JSON de sa mise en page par commande `shot`, dans DIR/<scenario>/ (--flat : directement dans DIR). SCENARIO désigne un fichier .txt, un dossier qui en contient ou le nom d’un jeu de références (par défaut : {shots}) ; --theme both capture chaque scénario d’abord en thème clair, puis en thème sombre (suffixe `-dark`) ; --css DIR relit les feuilles de style des documents de l’application (documents associés compris) avant chaque scénario, en recherchant chaque fichier dans DIR puis dans ses dossiers parents (pour reprendre le CSS modifié depuis la compilation, comme avec `css reload DIR`)"
+
+[help.timing]
+en = "Time: `shot` waits, while the timeline runs, for finite CSS/WAAPI motion that ends within 2 s, the timers ending exits and (up to 600 ms) the app's ticked motion; endless animations and later-ending motion are shot as they stand. `wait MS` moves the app clock and the document timeline together. `freeze-anims` stops the timeline (style motion, the app's tick motion and its timers stand still). `motion-at MS` holds every CSS and WAAPI animation and screen effect MS into its run; headless, the app's own motion and timers first move to MS past the last input or world command (forward only). `advance MS` moves the app clock and its timers on with style motion held still: delayed states (skeletons, busy indicators) arrive. `record` films every kind of motion at its real pace."
+fr = "Gestion du temps : `shot` laisse la chronologie avancer et attend la fin des animations CSS/WAAPI qui se terminent dans les 2 s, l’expiration des minuteries de fin de transition de sortie et, dans la limite de 600 ms, la fin des animations cadencées par l’application. Les animations infinies ou plus longues sont capturées en l’état. `wait MS` fait avancer ensemble l’horloge de l’application et la chronologie du document. `freeze-anims` arrête la chronologie : les animations de style, les animations cadencées par l’application et ses minuteries se figent. `motion-at MS` fige chaque animation CSS ou WAAPI et chaque effet d’écran à MS millisecondes après son début. Sans interface graphique, les animations et les minuteries de l’application sont d’abord avancées à MS millisecondes après la dernière interaction ou commande d’environnement, sans retour en arrière. `advance MS` fait avancer l’horloge et les minuteries de l’application sans faire avancer les animations de style : les états différés (squelettes de chargement, indicateurs d’activité) apparaissent. `record` filme chaque type d’animation à son rythme réel."
+
+[help.tooling_title]
+en = " developer tooling\n\n"
+fr = " outils de développement\n\n"
+
+[help.unregister]
+en = "undo `register`"
+fr = "annuler `register`"
+
+[help.usage]
+en = "usage"
+fr = "utilisation"
+
+[help.user_help]
+en = "this help, or the developer tooling's: shots, headless sessions, the control endpoint and the scenario commands"
+fr = "afficher cette aide ou celle des outils de développement : captures, sessions sans interface graphique, point de contrôle et commandes de scénario"
+
+[help.window]
+en = "open the window with a control endpoint `ctl` talks to"
+fr = "ouvrir la fenêtre avec un point de contrôle auquel `ctl` se connecte"
+
+[help.world_commands]
+en = "{name} world commands"
+fr = "commandes d’environnement de {name}"
+
+[record.already_recording]
+en = "record: already recording {name} (`record stop` first)"
+fr = "record : enregistrement de {name} déjà en cours (exécutez d’abord `record stop`)"
+
+[record.create_dir]
+en = "record: cannot create {path}: {error}"
+fr = "record : impossible de créer {path} : {error}"
+
+[record.document_closed]
+en = "the document `{document}` closed"
+fr = "le document `{document}` s’est fermé"
+
+[record.encoder_and_recording_failed]
+en = "record {name}: {why}: {ffmpeg}"
+fr = "record {name} : {why} : {ffmpeg}"
+
+[record.failed]
+en = "record: {error}"
+fr = "record : {error}"
+
+[record.ffmpeg]
+en = "ffmpeg: {error}"
+fr = "ffmpeg : {error}"
+
+[record.ffmpeg_failure]
+en = "ffmpeg failed ({status}): {error}"
+fr = "échec de ffmpeg ({status}) : {error}"
+
+[record.ffmpeg_feed]
+en = "cannot write frames to ffmpeg: {error}"
+fr = "impossible de transmettre les images à ffmpeg : {error}"
+
+[record.ffmpeg_missing]
+en = "ffmpeg is not installed (it encodes the video)"
+fr = "ffmpeg n’est pas installé (il est nécessaire pour encoder la vidéo)"
+
+[record.ffmpeg_no_input]
+en = "ffmpeg has no input"
+fr = "ffmpeg ne reçoit aucune donnée en entrée"
+
+[record.ffmpeg_start]
+en = "cannot start ffmpeg: {error}"
+fr = "impossible de lancer ffmpeg : {error}"
+
+[record.finished]
+en = "  video {name}  ({frames} frames, {encoded} encoded, {seconds}s)"
+fr = "  vidéo {name}  (images : {frames}, encodées : {encoded}, durée : {seconds} s)"
+
+[record.named_failure]
+en = "record {name}: {error}"
+fr = "record {name} : {error}"
+
+[record.not_recording]
+en = "record: not recording"
+fr = "record : aucun enregistrement en cours"
+
+[record.quit]
+en = "ffmpeg quit"
+fr = "ffmpeg s’est arrêté"
+
+[record.resized]
+en = "the document changed size from {w}x{h} to {new_width}x{new_height} px (`record stop` before resizing)"
+fr = "les dimensions du document sont passées de {w}x{h} à {new_width}x{new_height} px (exécutez `record stop` avant de redimensionner)"
+
+[record.started]
+en = "  record {name}"
+fr = "  enregistrement de {name}"
+
+[record.writer_panicked]
+en = "the frame writer panicked"
+fr = "erreur fatale du module d’écriture des images"
+
+[record.writer_start]
+en = "cannot start the frame writer: {error}"
+fr = "impossible de démarrer le module d’écriture des images : {error}"
+
+[scenario.a11y_action]
+en = "a11y: unknown action {action}"
+fr = "a11y : action inconnue {action}"
+
+[scenario.a11y_expected_value]
+en = "a11y {name}: expected {what}, got {joined}"
+fr = "a11y {name} : attendu : {what}, reçu : {joined}"
+
+[scenario.a11y_no_value]
+en = "a11y {name}: takes no value"
+fr = "a11y {name} : aucune valeur autorisée"
+
+[scenario.a11y_number]
+en = "a11y {name}: bad number {value}"
+fr = "a11y {name} : nombre non valide : {value}"
+
+[scenario.a11y_usage]
+en = "a11y: expected ACTION SELECTOR [VALUE]"
+fr = "a11y : syntaxe attendue : ACTION SELECTOR [VALUE]"
+
+[scenario.a11y_value_missing]
+en = "a11y {name}: missing value"
+fr = "a11y {name} : valeur manquante"
+
+[scenario.appearance]
+en = "appearance: expected light|dark, got {value}"
+fr = "appearance : attendu : light|dark, reçu : {value}"
+
+[scenario.byte_offset]
+en = "select-text: {name} must be a byte offset, got {n}"
+fr = "select-text : {name} doit être un décalage en octets, valeur reçue : {n}"
+
+[scenario.clipboard_flavor]
+en = "clipboard: flavor {kind} needs a PATH"
+fr = "clipboard : le format {kind} requiert un PATH"
+
+[scenario.clipboard_html_twice]
+en = "clipboard: more than one html"
+fr = "clipboard : plusieurs entrées html"
+
+[scenario.clipboard_option]
+en = "clipboard: unknown option {word}; {usage}"
+fr = "clipboard : option inconnue {word} ; {usage}"
+
+[scenario.clipboard_option_value]
+en = "clipboard: {word} needs a value"
+fr = "clipboard : {word} requiert une valeur"
+
+[scenario.clipboard_read]
+en = "clipboard: cannot read {path}: {error}"
+fr = "clipboard : impossible de lire {path} : {error}"
+
+[scenario.clipboard_text_twice]
+en = "clipboard: more than one text"
+fr = "clipboard : plusieurs entrées text"
+
+[scenario.clipboard_usage]
+en = "clipboard: expected clear or [text \"T\"] [html \"H\"] [file PATH]... [flavor TYPE PATH]..."
+fr = "clipboard : syntaxe attendue : clear ou [text \"T\"] [html \"H\"] [file PATH]... [flavor TYPE PATH]..."
+
+[scenario.commit_arity]
+en = "commit: expected \"<text>\" [<combo>], got {count} argument(s)"
+fr = "commit : syntaxe attendue : \"<text>\" [<combo>], nombre d’arguments reçus : {count}"
+
+[scenario.control_only]
+en = "{command}: a control command (ctl), not a scenario one"
+fr = "{command} : commande de contrôle (ctl), pas une commande de scénario"
+
+[scenario.drag_end]
+en = "drag-end: expected copy|move|link|none, got {word}"
+fr = "drag-end : attendu : copy|move|link|none, reçu : {word}"
+
+[scenario.drag_end_arity]
+en = "drag-end: expected [copy|move|link|none], got {count} argument(s)"
+fr = "drag-end : syntaxe attendue : [copy|move|link|none], nombre d’arguments reçus : {count}"
+
+[scenario.drop_empty]
+en = "drop: the drag carries nothing (file, text or url)"
+fr = "drop : aucun contenu à déposer (fichier, texte ou URL)"
+
+[scenario.drop_op_twice]
+en = "drop: more than one operation"
+fr = "drop : plusieurs opérations spécifiées"
+
+[scenario.drop_option]
+en = "drop: unknown option {word}"
+fr = "drop : option inconnue {word}"
+
+[scenario.drop_option_value]
+en = "drop: {word} needs a value"
+fr = "drop : {word} requiert une valeur"
+
+[scenario.drop_rejected]
+en = "drop: rejected at {x} {y} (no DragOver handler accepted the drag)"
+fr = "drop : dépôt refusé en {x} {y} (aucun gestionnaire DragOver n’a accepté le glissement)"
+
+[scenario.drop_text_twice]
+en = "drop: more than one text"
+fr = "drop : plusieurs entrées text"
+
+[scenario.drop_usage]
+en = "drop: expected TARGET [file PATH]... [text \"T\"] [url U]... [copy|move|link] [hold]"
+fr = "drop : syntaxe attendue : TARGET [file PATH]... [text \"T\"] [url U]... [copy|move|link] [hold]"
+
+[scenario.expected_format]
+en = "{command}: expected {usage}"
+fr = "{command} : syntaxe attendue : {usage}"
+
+[scenario.invalid_file_stem]
+en = "{head}: name must match [A-Za-z0-9_.-]+, got {name}"
+fr = "{head} : le nom doit correspondre à [A-Za-z0-9_.-]+, nom reçu : {name}"
+
+[scenario.invalid_locale]
+en = "locale: invalid locale tag {tag}"
+fr = "locale : code de langue et de région non valide : {tag}"
+
+[scenario.mouse_button_arity]
+en = "{command}: expected [x y], got {count} argument(s)"
+fr = "{command} : syntaxe attendue : [x y], nombre d’arguments reçus : {count}"
+
+[scenario.negative_advance]
+en = "advance: ms must not be negative"
+fr = "advance : la durée en ms ne peut pas être négative"
+
+[scenario.negative_motion]
+en = "motion-at: ms must not be negative"
+fr = "motion-at : la durée en ms ne peut pas être négative"
+
+[scenario.parse_error]
+en = "{file}:{line}: {message}"
+fr = "{file}:{line} : {message}"
+
+[scenario.pinch_scale]
+en = "pinch: SCALE must be positive, got {scale}"
+fr = "pinch : SCALE doit être positif, valeur reçue : {scale}"
+
+[scenario.positive_integer]
+en = "{command}: {name} must be a whole number ≥ 1, got {value}"
+fr = "{command} : {name} doit être un entier ≥ 1, valeur reçue : {value}"
+
+[scenario.record_fps]
+en = "record: fps must be a whole number from 1 to {max}, got {fps}"
+fr = "record : fps doit être un entier de 1 à {max}, valeur reçue : {fps}"
+
+[scenario.record_option]
+en = "record: unknown option {other}; {usage}"
+fr = "record : option inconnue {other} ; {usage}"
+
+[scenario.record_speed]
+en = "record: speed must be positive, got {speed}"
+fr = "record : speed doit être positif, valeur reçue : {speed}"
+
+[scenario.record_usage]
+en = "record: expected start NAME [fps N] [speed X], speed X or stop"
+fr = "record : syntaxe attendue : start NAME [fps N] [speed X], speed X ou stop"
+
+[scenario.size_arity]
+en = "size: expected W H [scale], got {count} argument(s)"
+fr = "size : syntaxe attendue : W H [scale], nombre d’arguments reçus : {count}"
+
+[scenario.size_scale]
+en = "size: scale must be positive"
+fr = "size : scale doit être positif"
+
+[scenario.swipe_direction]
+en = "swipe: expected left|right|up|down, got {direction}"
+fr = "swipe : attendu : left|right|up|down, reçu : {direction}"
+
+[scenario.swipe_progress]
+en = "swipe: to must be in (0, 1], got {progress}"
+fr = "swipe : to doit être dans l’intervalle (0, 1], valeur reçue : {progress}"
+
+[scenario.swipe_usage]
+en = "swipe: expected left|right [X Y] [discrete], left|right [X Y] fingers [to P] [hold] or up|down [X Y] [to P] [hold|discrete]"
+fr = "swipe : syntaxe attendue : left|right [X Y] [discrete], left|right [X Y] fingers [to P] [hold] ou up|down [X Y] [to P] [hold|discrete]"
+
+[scenario.touch_already_down]
+en = "touch: {id} is already down"
+fr = "touch : le contact {id} est déjà actif"
+
+[scenario.touch_cancel]
+en = "touch: expected cancel ID"
+fr = "touch : syntaxe attendue : cancel ID"
+
+[scenario.touch_id]
+en = "touch: bad touch id {id}"
+fr = "touch : identifiant de contact non valide : {id}"
+
+[scenario.touch_not_down]
+en = "touch: {id} is not down"
+fr = "touch : le contact {id} n’est pas actif"
+
+[scenario.touch_position]
+en = "touch: expected {verb} ID X Y"
+fr = "touch : syntaxe attendue : {verb} ID X Y"
+
+[scenario.touch_usage]
+en = "touch: expected down|up ID X Y, move ID X Y [steps N], tap ID X Y [taps N] or cancel ID"
+fr = "touch : syntaxe attendue : down|up ID X Y, move ID X Y [steps N], tap ID X Y [taps N] ou cancel ID"
+
+[scenario.unknown_key]
+en = "unknown key `{combo}` (Playwright names: Meta+k, Escape, ArrowLeft, F1, [, …)"
+fr = "touche inconnue `{combo}` (noms Playwright : Meta+k, Escape, ArrowLeft, F1, [, …)"
+
+[scenario.wheel_option]
+en = "wheel: unknown option {value}"
+fr = "wheel : option inconnue {value}"
+
+[scenario.wheel_phase]
+en = "wheel: bad {which} {value}"
+fr = "wheel : valeur non valide pour {which} : {value}"
+
+[session.css_diagnostic]
+en = "  css: {path}:{line}:{column}: {message}"
+fr = "  css : {path}:{line}:{column}: {message}"
+
+[session.css_reloaded]
+en = "  css: {read} sheet(s) read again from {path}"
+fr = "  css : feuilles de style relues depuis {path} : {read}"
+
+[session.doc_not_found]
+en = "no document `{name}` (have {documents})"
+fr = "document `{name}` introuvable (documents disponibles : {documents})"
+
+[session.read_failed]
+en = "cannot read {path}: {error}"
+fr = "impossible de lire {path} : {error}"
+
+[session.run_viewport]
+en = "{name}{suffix}  ({width}x{height}@{scale})"
+fr = "{name}{suffix}  ({width}x{height}@{scale})"
+
+[session.running_motion]
+en = "{node} ({milliseconds} ms left)"
+fr = "{node} ({milliseconds} ms restantes)"
+
+[session.shot_saved]
+en = "  shot {name}  ({count} elements)"
+fr = "  capture {name}  (éléments : {count})"
+
+[session.step_failed]
+en = "{file}:{line}: `{source}` failed: {message}"
+fr = "{file}:{line} : échec de `{source}` : {message}"
+
+[session.step_skipped]
+en = "  {file}:{line}: skipped `{command}` ({what} is not implemented yet)"
+fr = "  {file}:{line} : `{command}` ignorée ({what} n’est pas encore pris en charge)"
+
+[session.step_stopped]
+en = "  {file}:{line}: stopped: {reason}"
+fr = "  {file}:{line} : arrêt : {reason}"
+
+[session.stopped]
+en = "stopped: {reason}"
+fr = "arrêt : {reason}"
+
+[session.unsupported]
+en = "`{what}` is not supported"
+fr = "`{what}` n’est pas pris en charge"
+
+[session.write_failed]
+en = "cannot write {path}: {error}"
+fr = "impossible d’écrire dans {path} : {error}"

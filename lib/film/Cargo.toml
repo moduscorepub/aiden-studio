@@ -1,0 +1,38 @@
+[package]
+name = "aiden-film"
+description = "Direct recorded Aiden scenes on a beat clock with Lua and render them through the native compositor."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
+bytemuck.workspace = true
+crc32fast.workspace = true
+flume.workspace = true
+httparse.workspace = true
+mlua.workspace = true
+png.workspace = true
+postcard.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+smallvec.workspace = true
+aiden-color.workspace = true
+aiden-encoding.workspace = true
+aiden-gfx.workspace = true
+aiden-hash.workspace = true
+aiden-image.workspace = true
+aiden-math.workspace = true
+aiden-media.workspace = true
+aiden-os.workspace = true
+aiden-thread.workspace = true
+aiden-trace.workspace = true
+aiden-ui = { workspace = true, features = ["inspect"] }
+tempfile.workspace = true
+zstd.workspace = true
+
+[lints]
+workspace = true

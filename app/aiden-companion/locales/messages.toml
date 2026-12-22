@@ -1,0 +1,231 @@
+[status.cancelled]
+en = "Cancelled: starting a new conversation"
+fr = "Annulé : ouverture d’une nouvelle conversation"
+
+[status.stopped]
+en = "Stopped"
+fr = "Arrêté"
+
+[status.timeout]
+en = "Task took too long"
+fr = "La tâche a pris trop de temps"
+
+[status.voice_update]
+en = "Voice needs a newer omp (`omp update`)"
+fr = "Le mode vocal nécessite une version plus récente d’omp (`omp update`)"
+
+[status.no_messages]
+en = "omp sent no messages"
+fr = "omp n’a envoyé aucun message"
+
+[status.silent]
+en = "omp stopped answering"
+fr = "omp ne répond plus"
+
+[status.turn_failed]
+en = "Companion's turn failed"
+fr = "Échec du tour de Companion"
+
+[error.prepare]
+en = "cannot prepare Companion's state: {error}"
+fr = "Impossible de préparer l’état de Companion : {error}"
+
+[error.prompt]
+en = "cannot write Companion's prompt: {error}"
+fr = "Impossible d’écrire le prompt de Companion : {error}"
+
+[error.voice_restart]
+en = "cannot restart Companion's voice: {error}"
+fr = "Impossible de relancer le mode vocal de Companion : {error}"
+
+[error.tools]
+en = "omp refused Companion's tools: {error}"
+fr = "omp a refusé les outils de Companion : {error}"
+
+[error.start]
+en = "cannot start omp: {error}"
+fr = "Impossible de démarrer omp : {error}"
+
+[error.run]
+en = "cannot run omp: {error}"
+fr = "Impossible de lancer omp : {error}"
+
+[error.stopped_detail]
+en = "omp stopped: {line}"
+fr = "omp s’est arrêté : {line}"
+
+[error.start_update_detail]
+en = "omp could not start: {line}; Companion needs an omp with RPC mode (`omp update`)"
+fr = "Impossible de démarrer omp : {line} ; Companion nécessite une version d’omp compatible avec le mode RPC (`omp update`)"
+
+[error.start_detail]
+en = "omp could not start: {line}"
+fr = "Impossible de démarrer omp : {line}"
+
+[error.pipes]
+en = "omp's pipes are missing"
+fr = "Les tubes d’omp sont manquants"
+
+[error.stopped]
+en = "omp stopped"
+fr = "omp s’est arrêté"
+
+[error.start_update]
+en = "omp could not start; Companion needs an omp with RPC mode (`omp update`)"
+fr = "Impossible de démarrer omp ; Companion nécessite une version d’omp compatible avec le mode RPC (`omp update`)"
+
+[error.busy]
+en = "Companion is busy"
+fr = "Companion est occupée"
+
+[schedule_error.invalid_duration]
+en = "when: invalid duration"
+fr = "when : durée non valide"
+
+[schedule_error.duration_must_be_positive]
+en = "when: duration must be positive"
+fr = "when : la durée doit être strictement positive"
+
+[schedule_error.timestamp_is_out_of_range]
+en = "when: timestamp is out of range"
+fr = "when : horodatage hors des limites autorisées"
+
+[schedule_error.interval_must_be_at_least_minute]
+en = "when: interval must be at least 1 minute"
+fr = "when : l’intervalle doit être d’au moins 1 minute"
+
+[schedule_error.expected_date_and_time_after_at]
+en = "when: expected date and time after at"
+fr = "when : date et heure attendues après at"
+
+[schedule_error.expected_time_after_at]
+en = "when: expected time after at"
+fr = "when : heure attendue après at"
+
+[schedule_error.invalid_local_time]
+en = "when: invalid local time"
+fr = "when : heure locale non valide"
+
+[schedule_error.date_is_out_of_range]
+en = "when: date is out of range"
+fr = "when : date hors des limites autorisées"
+
+[schedule_error.invalid_local_date_and_time]
+en = "when: invalid local date and time"
+fr = "when : date et heure locales non valides"
+
+[schedule_error.date_must_be_in_the_future]
+en = "when: date must be in the future"
+fr = "when : la date doit être dans le futur"
+
+[schedule_error.unknown_window_event]
+en = "on: unknown window event"
+fr = "on : événement de fenêtre inconnu"
+
+[schedule_error.must_be_at_most_days]
+en = "expires: must be at most 7 days"
+fr = "expires : ne doit pas dépasser 7 jours"
+
+[schedule_error.expected_in_at_every_daily_weekdays_or_on]
+en = "when: expected in, at, every, daily, weekdays or on"
+fr = "when : in, at, every, daily, weekdays ou on attendu"
+
+[schedule_error.invalid_weekday_list]
+en = "when: invalid weekday list"
+fr = "when : liste de jours de la semaine non valide"
+
+[schedule_error.invalid_daily_time]
+en = "when: invalid daily time"
+fr = "when : heure de répétition quotidienne non valide"
+
+[schedule_error.must_contain_characters]
+en = "title: must contain 1–60 characters"
+fr = "title : doit contenir de 1 à 60 caractères"
+
+[schedule_error.weekday_mask_must_include_a_valid_day]
+en = "when: weekday mask must include a valid day"
+fr = "when : le masque des jours de la semaine doit inclure un jour valide"
+
+[schedule_error.event_tasks_need_a_check_or_pane]
+en = "on: event tasks need a check or pane"
+fr = "on : les tâches déclenchées par un événement nécessitent un check ou un pane"
+
+[schedule_error.heartbeat_is_reserved_for_task]
+en = "when: heartbeat is reserved for task 0"
+fr = "when : heartbeat est réservé à la tâche 0"
+
+[schedule_error.heartbeat_is_built_in]
+en = "id: heartbeat is built in"
+fr = "id : heartbeat est intégré"
+
+[schedule_error.at_most_scheduled_tasks]
+en = "tasks: at most 50 scheduled tasks"
+fr = "tasks : 50 tâches planifiées au maximum"
+
+[schedule_error.task_ids_exhausted]
+en = "id: task ids exhausted"
+fr = "id : plus aucun identifiant de tâche disponible"
+
+[schedule_error.heartbeat_cannot_be_removed]
+en = "id: heartbeat cannot be removed"
+fr = "id : impossible de supprimer heartbeat"
+
+[schedule.minimum]
+en = "when: interval must be at least {minimum} minutes"
+fr = "when : l’intervalle doit être d’au moins {minimum} minutes"
+
+[schedule.missing_task]
+en = "id: task {id} not found"
+fr = "id : tâche {id} introuvable"
+
+[schedule.once]
+en = "at {time}"
+fr = "à {time}"
+
+[schedule.every]
+en = "every {duration}"
+fr = "toutes les {duration}"
+
+[schedule.daily_time]
+en = "{prefix} {time}"
+fr = "{prefix} à {time}"
+
+[schedule.event]
+en = "on {event} expires {expiry}"
+fr = "sur {event} (expire le {expiry})"
+
+[schedule.daily]
+en = "daily"
+fr = "tous les jours"
+
+[schedule.weekdays]
+en = "weekdays"
+fr = "du lundi au vendredi"
+
+[schedule.heartbeat]
+en = "heartbeat"
+fr = "signal de vie"
+
+[schedule.heartbeat_title]
+en = "Heartbeat"
+fr = "Signal de vie"
+
+[schedule.missed]
+en = "Missed while Aiden was closed"
+fr = "Manqué pendant que Aiden était fermé"
+
+[schedule.check_failed]
+en = "check failed"
+fr = "échec de la vérification"
+
+[tools.search]
+en = "Search memory"
+fr = "Rechercher dans la mémoire"
+
+[tools.read]
+en = "Read memory"
+fr = "Lire la mémoire"
+
+[tools.remember]
+en = "Remember"
+fr = "Mémoriser"

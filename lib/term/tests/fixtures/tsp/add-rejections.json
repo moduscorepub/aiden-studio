@@ -1,0 +1,313 @@
+{
+	"about": "add rejections op by op: id mismatch, unknown parent, bad before, missing id, unknown kind, duplicates, bad children",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x2",
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"nope",
+						null,
+						{
+							"id": "x1",
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						"dock",
+						{
+							"id": "x1",
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						"ghost",
+						{
+							"id": "x1",
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"",
+						"main",
+						null,
+						{
+							"id": "",
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x1",
+							"k": "widget"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x1"
+						}
+					],
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x1",
+							"k": "col",
+							"c": [
+								{
+									"id": "x2",
+									"k": "text"
+								},
+								{
+									"id": "x2",
+									"k": "text"
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x1",
+							"k": "col",
+							"c": [
+								{
+									"k": "text"
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"x1",
+						"main",
+						null,
+						{
+							"id": "x1",
+							"k": "col",
+							"c": "ab"
+						}
+					],
+					[
+						"add",
+						5,
+						"main",
+						null,
+						{
+							"id": 5,
+							"k": "text"
+						}
+					],
+					[
+						"add",
+						"x3",
+						"main",
+						null,
+						{
+							"id": "x3",
+							"k": "text",
+							"p": {
+								"text": "ok"
+							}
+						}
+					],
+					[
+						"add",
+						"x4",
+						"main",
+						"x3",
+						{
+							"id": "x4",
+							"k": "badge",
+							"p": {
+								"text": "new"
+							}
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "x4",
+							"k": "badge",
+							"p": {
+								"text": "new"
+							}
+						},
+						{
+							"id": "x3",
+							"k": "text",
+							"p": {
+								"text": "ok"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [
+			{
+				"s": 2,
+				"op": 0,
+				"msg": "add id x1 does not match node id x2"
+			},
+			{
+				"s": 2,
+				"op": 1,
+				"msg": "unknown id nope"
+			},
+			{
+				"s": 2,
+				"op": 2,
+				"msg": "dock is not a child of main"
+			},
+			{
+				"s": 2,
+				"op": 3,
+				"msg": "ghost is not a child of main"
+			},
+			{
+				"s": 2,
+				"op": 4,
+				"msg": "node without id"
+			},
+			{
+				"s": 2,
+				"op": 5,
+				"msg": "unknown kind widget"
+			},
+			{
+				"s": 2,
+				"op": 6,
+				"msg": "unknown kind undefined"
+			},
+			{
+				"s": 2,
+				"op": 7,
+				"msg": "duplicate id main"
+			},
+			{
+				"s": 2,
+				"op": 8,
+				"msg": "duplicate id x2"
+			},
+			{
+				"s": 2,
+				"op": 9,
+				"msg": "node without id"
+			},
+			{
+				"s": 2,
+				"op": 10,
+				"msg": "node without id"
+			},
+			{
+				"s": 2,
+				"op": 11,
+				"msg": "node without id"
+			}
+		],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

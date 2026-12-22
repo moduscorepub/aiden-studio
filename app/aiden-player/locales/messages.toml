@@ -1,0 +1,55 @@
+[web.no_player]
+en = "aiden-player: no player to boot"
+fr = "aiden-player : aucun lecteur à démarrer"
+
+[web.corrupt_keyframe]
+en = "corrupt keyframe: {error}"
+fr = "Image clé corrompue : {error}"
+
+[render.empty_clip]
+en = "empty clip"
+fr = "Clip vide"
+
+[render.bad_header]
+en = "header: {error}"
+fr = "En-tête : {error}"
+
+[render.unsupported_version]
+en = "not an aidencast v2 clip"
+fr = "Ce clip n’est pas au format aidencast v2"
+
+[render.bad_size]
+en = "bad size"
+fr = "Taille non valide"
+
+[render.malformed_event]
+en = "event {index}: malformed"
+fr = "Événement {index} : format incorrect"
+
+[render.bad_event]
+en = "event {index}: {error}"
+fr = "Événement {index} : {error}"
+
+[render.path_error]
+en = "{path}: {error}"
+fr = "{path} : {error}"
+
+[render.unknown_argument]
+en = "render: unknown argument {argument}"
+fr = "render : argument inconnu {argument}"
+
+[render.file_error]
+en = "render: {path}: {error}"
+fr = "render : {path} : {error}"
+
+[render.no_gpu]
+en = "render: no GPU: {error}"
+fr = "render : aucun GPU : {error}"
+
+[render.time_error]
+en = "render: at {time} ms: {error}"
+fr = "render : à {time} ms : {error}"
+
+[render.result]
+en = "{path} ({width}×{height} CSS px, pane {pane_width}×{pane_height})"
+fr = "{path} ({width}×{height} px CSS, volet {pane_width}×{pane_height})"

@@ -1,0 +1,11 @@
+/* Chips (`.kit-chip`): the retained `Chip` component sheet. The chip skin
+   stays in base.css for every caller of the class; this host exports the
+   decorative icon and the dismiss button. */
+
+:host::part(icon) {
+	flex: none;
+}
+
+:host::part(dismiss) {
+	flex: none;
+}

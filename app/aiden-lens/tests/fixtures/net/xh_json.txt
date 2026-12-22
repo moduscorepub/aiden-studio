@@ -1,0 +1,31 @@
+[0m[34mHTTP[0m/[0m[34m2.0[0m [0m[34m200[0m [0m[36mOK[0m
+[0m[36maccess-control-allow-credentials[0m:[0m [0mtrue[0m
+[0m[36maccess-control-allow-origin[0m:[0m [0m*[0m
+[0m[36mcontent-length[0m:[0m [0m429[0m
+[0m[36mcontent-type[0m:[0m [0mapplication/json[0m
+[0m[36mdate[0m:[0m [0mTue, 29 Sep 2026 22:54:12 GMT[0m
+[0m[36mserver[0m:[0m [0mgunicorn/19.9.0[0m
+[0m
+[0m{
+[0m    [0m[38;5;12m"[0m[38;5;12mslideshow[0m[38;5;12m"[0m: {
+[0m        [0m[38;5;12m"[0m[38;5;12mauthor[0m[38;5;12m"[0m: [0m[33m"Yours Truly"[0m,
+[0m        [0m[38;5;12m"[0m[38;5;12mdate[0m[38;5;12m"[0m: [0m[33m"date of publication"[0m,
+[0m        [0m[38;5;12m"[0m[38;5;12mslides[0m[38;5;12m"[0m: [
+[0m            {
+[0m                [0m[38;5;12m"[0m[38;5;12mtitle[0m[38;5;12m"[0m: [0m[33m"Wake up to WonderWidgets!"[0m,
+[0m                [0m[38;5;12m"[0m[38;5;12mtype[0m[38;5;12m"[0m: [0m[33m"all"[0m
+[0m            },
+[0m            {
+[0m                [0m[38;5;12m"[0m[38;5;12mitems[0m[38;5;12m"[0m: [
+[0m                    [0m[33m"Why <em>WonderWidgets</em> are great"[0m,
+[0m                    [0m[33m"Who <em>buys</em> WonderWidgets"[0m
+[0m                ],
+[0m                [0m[38;5;12m"[0m[38;5;12mtitle[0m[38;5;12m"[0m: [0m[33m"Overview"[0m,
+[0m                [0m[38;5;12m"[0m[38;5;12mtype[0m[38;5;12m"[0m: [0m[33m"all"[0m
+[0m            }
+[0m        ],
+[0m        [0m[38;5;12m"[0m[38;5;12mtitle[0m[38;5;12m"[0m: [0m[33m"Sample Slide Show"[0m
+[0m    }
+[0m}
+[0m
+[0m

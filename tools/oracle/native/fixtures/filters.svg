@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="130">
+  <defs>
+    <g id="primaries">
+      <rect width="20" height="27" fill="red"/><rect x="20" width="20" height="27" fill="lime"/><rect x="40" width="20" height="27" fill="blue"/>
+    </g>
+    <filter id="sat" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="luma" color-interpolation-filters="sRGB">
+      <feColorMatrix type="luminanceToAlpha" result="luma"/>
+      <feFlood flood-color="#000" result="black"/>
+      <feComposite in="black" in2="luma" operator="in"/>
+    </filter>
+    <filter id="luma-fe1" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2126 .7152 .0722 0 0" result="luma"/>
+      <feFlood flood-color="#000" result="black"/>
+      <feComposite in="black" in2="luma" operator="in"/>
+    </filter>
+    <filter id="luma-svg11" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2125 .7154 .0721 0 0" result="luma"/>
+      <feFlood flood-color="#000" result="black"/>
+      <feComposite in="black" in2="luma" operator="in"/>
+    </filter>
+    <g id="luma-swatches">
+      <!-- Complementary mixed colors straddle a rounding boundary in opposite
+           directions. Red-only and blue-only independently straddle one;
+           the neutral gray is invariant under either matrix. -->
+      <rect width="12" height="16" fill="rgb(20 245 0)"/>
+      <rect x="14" width="12" height="16" fill="rgb(235 10 255)"/>
+      <rect x="28" width="12" height="16" fill="rgb(167 0 0)"/>
+      <rect x="42" width="12" height="16" fill="rgb(0 0 104)"/>
+      <rect x="56" width="12" height="16" fill="rgb(128 128 128)"/>
+    </g>
+    <filter id="graph" filterUnits="userSpaceOnUse" x="10" y="44" width="215" height="55" color-interpolation-filters="linearRGB">
+      <feOffset in="SourceAlpha" dx="19" dy="7" result="offset"/>
+      <feGaussianBlur in="offset" stdDeviation="3 1" result="falloff"/>
+      <feFlood flood-color="#0041cf" flood-opacity=".8" result="ink"/>
+      <feComposite in="ink" in2="falloff" operator="in" result="shadow"/>
+      <feComponentTransfer in="SourceGraphic" result="tinted"><feFuncR type="linear" slope=".65" intercept=".10"/></feComponentTransfer>
+      <feBlend in="tinted" in2="shadow" mode="screen" result="screened"/>
+      <feComposite in="screened" in2="SourceGraphic" operator="arithmetic" k1=".2" k2=".8" k3=".2"/>
+    </filter>
+  </defs>
+  <use href="#primaries" x="8" y="8" style="filter:grayscale(1)"/>
+  <use href="#primaries" x="88" y="8" filter="url(#sat)"/>
+  <use href="#primaries" x="168" y="8" filter="url(#luma)"/>
+  <g filter="url(#graph)">
+    <rect x="16" y="53" width="123" height="38" rx="8" fill="#ee4735"/>
+    <path d="M100 78L179 47L201 81L131 92Z" fill="#2ab570" fill-opacity=".65"/>
+  </g>
+  <use href="#luma-swatches" x="8" y="106" filter="url(#luma)"/>
+  <use href="#luma-swatches" x="84" y="106" filter="url(#luma-fe1)"/>
+  <use href="#luma-swatches" x="160" y="106" filter="url(#luma-svg11)"/>
+</svg>

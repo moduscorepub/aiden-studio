@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Deploy progress</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="card">
+		<header class="header">
+			<span class="status">
+				<span class="spinner"></span>
+				<span class="done-mark"></span>
+			</span>
+			<span class="title">
+				<span class="title-old">Deploying web</span>
+				<span class="title-new">Deployed web</span>
+			</span>
+			<span class="count" id="count"></span>
+		</header>
+		<div class="bar">
+			<div class="fill"></div>
+		</div>
+		<div class="rows">
+			<div class="row" style="--i:0">
+				<span class="bullet"></span>
+				<span class="label">Cloning repository</span>
+			</div>
+			<div class="row" style="--i:1">
+				<span class="bullet"></span>
+				<span class="label">Installing dependencies</span>
+			</div>
+			<div class="row" style="--i:2">
+				<span class="bullet"></span>
+				<span class="label">Building</span>
+			</div>
+			<div class="row" style="--i:3">
+				<span class="bullet"></span>
+				<span class="label">Deploying to edge</span>
+			</div>
+		</div>
+	</main>
+	<script src="app.js"></script>
+</body>
+</html>

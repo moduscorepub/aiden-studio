@@ -1,0 +1,37 @@
+[33mcommit 909649f3fdf128c1fe4c4effdbec46c77ba4d80b[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    docs(project): updated architecture notes to reflect toolchain changes
+    
+    - Adjusted workspace optimization strategy to use opt-level 0 for member crates and 3 for dependencies.
+    - Updated project conventions documentation to match current toolchain configuration.
+
+ ARCHITECTURE.md | 8 [32m++++[m[31m----[m
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+[33mcommit 6d9a38d16781dfa4177a9ee0660761b45070d93e[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    build(profile): removed redundant crate-level cargo configurations
+    
+    - Deleted local .cargo/config.toml files from the ui bindgen and canvas example crates.
+    - Standardized build profiles by removing crate-specific llvm overrides.
+    - Aligned local build environments with the project-wide workspace configuration.
+
+ crates/ui/bindgen/.cargo/config.toml                 | 4 [31m----[m
+ crates/canvas/examples/gpu-editor/.cargo/config.toml | 4 [31m----[m
+ 2 files changed, 8 deletions(-)
+
+[33mcommit 16a62762bc48738972c32bd3ad642e71afb76822[m
+Author: rbcdev <dev@rbc.com>
+Date:   Mon Sep 28 17:09:39 2026 +0200
+
+    build(profile): removed cranelift backend configuration
+    
+    - Removed custom codegen-backend configurations from dev profiles.
+    - Simplified workspace compilation settings to rely on default backend.
+
+ .cargo/config.toml | 12 [31m------------[m
+ 1 file changed, 12 deletions(-)

@@ -1,0 +1,16 @@
+{
+	"name": "app",
+	"version": "0.0.0",
+	"private": true,
+	"main": "main.js",
+	"scripts": {
+		"postinstall": "install-electron",
+		"start": "electron ."
+	},
+	"devDependencies": {
+		"electron": "45.7.0"
+	},
+	"trustedDependencies": [
+		"electron"
+	]
+}

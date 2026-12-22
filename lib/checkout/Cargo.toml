@@ -1,0 +1,11 @@
+[package]
+name = "aiden-checkout"
+description = "Locates a developer crate at run time, without embedding its build checkout."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

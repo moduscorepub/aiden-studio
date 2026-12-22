@@ -1,0 +1,197 @@
+LS(1)                       General Commands Manual                      LS(1)
+
+NNAAMMEE
+     llss – list directory contents
+
+SSYYNNOOPPSSIISS
+     llss [--@@AABBCCFFGGHHIILLOOPPRRSSTTUUWWaabbccddeeffgghhiikkllmmnnooppqqrrssttuuvvwwxxyy11%%,,] [----ccoolloorr=_w_h_e_n]
+        [--DD _f_o_r_m_a_t] [_f_i_l_e _._._.]
+
+DDEESSCCRRIIPPTTIIOONN
+     For each operand that names a _f_i_l_e of a type other than directory, llss
+     displays its name as well as any requested, associated information.  For
+     each operand that names a _f_i_l_e of type directory, llss displays the names
+     of files contained within that directory, as well as any requested,
+     associated information.
+
+     If no operands are given, the contents of the current directory are
+     displayed.  If more than one operand is given, non-directory operands are
+     displayed first; directory and non-directory operands are sorted
+     separately and in lexicographical order.
+
+     The following options are available:
+
+     --@@      Display extended attribute keys and sizes in long (--ll) output.
+
+     --AA      Include directory entries whose names begin with a dot (‘_.’)
+             except for _. and _._..  Automatically set for the super-user unless
+             --II is specified.
+
+     --BB      Force printing of non-printable characters (as defined by
+             ctype(3) and current locale settings) in file names as \_x_x_x,
+             where _x_x_x is the numeric value of the character in octal.  This
+             option is not defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --CC      Force multi-column output; this is the default when output is to
+             a terminal.
+
+     --DD _f_o_r_m_a_t
+             When printing in the long (--ll) format, use _f_o_r_m_a_t to format the
+             date and time output.  The argument _f_o_r_m_a_t is a string used by
+             strftime(3).  Depending on the choice of format string, this may
+             result in a different number of columns in the output.  This
+             option overrides the --TT option.  This option is not defined in
+             IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --FF      Display a slash (‘/’) immediately after each pathname that is a
+             directory, an asterisk (‘*’) after each that is executable, an at
+             sign (‘@’) after each symbolic link, an equals sign (‘=’) after
+             each socket, a percent sign (‘%’) after each whiteout, and a
+             vertical bar (‘|’) after each that is a FIFO.
+
+     --GG      Enable colorized output.  This option is equivalent to defining
+             CLICOLOR or COLORTERM in the environment and setting
+             ----ccoolloorr=_a_u_t_o.  (See below.)  This functionality can be compiled
+             out by removing the definition of COLORLS.  This option is not
+             defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --HH      Symbolic links on the command line are followed.  This option is
+             assumed if none of the --FF, --dd, or --ll options are specified.
+
+     --II      Prevent --AA from being automatically set for the super-user.  This
+             option is not defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --LL      Follow all symbolic links to final target and list the file or
+             directory the link references rather than the link itself.  This
+             option cancels the --PP option.
+
+     --OO      Include the file flags in a long (--ll) output.  This option is
+             incompatible with IEEE Std 1003.1-2008 (“POSIX.1”).  See
+             chflags(1) for a list of file flags and their meanings.
+
+     --PP      If argument is a symbolic link, list the link itself rather than
+             the object the link references.  This option cancels the --HH and
+             --LL options.
+
+     --RR      Recursively list subdirectories encountered.
+
+     --SS      Sort by size (largest file first) before sorting the operands in
+             lexicographical order.
+
+     --TT      When printing in the long (--ll) format, display complete time
+             information for the file, including month, day, hour, minute,
+             second, and year.  The --DD option gives even more control over the
+             output format.  This option is not defined in IEEE Std
+             1003.1-2008 (“POSIX.1”).
+
+     --UU      Use time when file was created for sorting or printing.  This
+             option is not defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --WW      Display whiteouts when scanning directories.  This option is not
+             defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --XX      When listing recursively, do not descend into directories that
+             would cross file system boundaries.  More specifically, this
+             option will prevent descending into directories that have a
+             different device number.
+
+     --aa      Include directory entries whose names begin with a dot (‘_.’).
+
+     --bb      As --BB, but use C escape codes whenever possible.  This option is
+             not defined in IEEE Std 1003.1-2008 (“POSIX.1”).
+
+     --cc      Use time when file status was last changed for sorting or
+             printing.
+
+     ----ccoolloorr=_w_h_e_n
+             Output colored escape sequences based on _w_h_e_n, which may be set
+             to either aallwwaayyss, aauuttoo, or nneevveerr.
+
+             aallwwaayyss will make llss always output color.  If TERM is unset or set
+             to an invalid terminal, then llss will fall back to explicit ANSI
+             escape sequences without the help of termcap(5).  aallwwaayyss is the
+             default if ----ccoolloorr is specified without an argument.
+
+             aauuttoo will make llss output escape sequences based on termcap(5),
+             but only if stdout is a tty and either the --GG flag is specified
+             or the COLORTERM environment variable is set and not empty.
+
+             nneevveerr will disable color regardless of environment variables.
+             nneevveerr is the default when neither ----ccoolloorr nor --GG is specified.
+
+             For compatibility with GNU coreutils, llss supports yyeess or ffoorrccee as
+             equivalent to aallwwaayyss, nnoo or nnoonnee as equivalent to nneevveerr, and ttttyy
+             or iiff--ttttyy as equivalent to aauuttoo.
+
+     --dd      Directories are listed as plain files (not searched recursively).
+
+     --ee      Print the Access Control List (ACL) associated with the file, if
+             present, in long (--ll) output.
+
+EEXXIITT SSTTAATTUUSS
+     The llss utility exits 0 on success, and >0 if an error occurs.
+
+EEXXAAMMPPLLEESS
+     List the contents of the current working directory in long format:
+
+           $ ls -l
+
+     In addition to listing the contents of the current working directory in
+     long format, show inode numbers, file flags (see chflags(1)), and suffix
+     each filename with a symbol representing its file type:
+
+           $ ls -lioF
+
+     List the files in _/_v_a_r_/_l_o_g, sorting the output such that the most
+     recently modified entries are printed first:
+
+           $ ls -lt /var/log
+
+CCOOMMPPAATTIIBBIILLIITTYY
+     The group field is now automatically included in the long listing for
+     files in order to be compatible with the IEEE Std 1003.2 (“POSIX.2”)
+     specification.
+
+LLEEGGAACCYY DDEESSCCRRIIPPTTIIOONN
+     In legacy mode, the --ff option does not turn on the --aa option and the --gg,
+     --nn, and --oo options do not turn on the --ll option.
+
+     Also, the --oo option causes the file flags to be included in a long (-l)
+     output; there is no --OO option.
+
+     When --HH is specified (and not overridden by --LL or --PP) and a file argument
+     is a symlink that resolves to a non-directory file, the output will
+     reflect the nature of the link, rather than that of the file.  In legacy
+     operation, the output will describe the file.
+
+     For more information about legacy mode, see compat(5).
+
+SSEEEE AALLSSOO
+     chflags(1), chmod(1), sort(1), xterm(1), localeconv(3), strftime(3),
+     strmode(3), compat(5), termcap(5), sticky(7), symlink(7)
+
+SSTTAANNDDAARRDDSS
+     With the exception of options --gg, --nn and --oo, the llss utility conforms to
+     IEEE Std 1003.1-2001 (“POSIX.1”) and IEEE Std 1003.1-2008 (“POSIX.1”).
+     The options --BB, --DD, --GG, --II, --TT, --UU, --WW, --ZZ, --bb, --hh, --ww, --yy and --, are
+     non-standard extensions.
+
+     The ACL support is compatible with IEEE Std 1003.2c (“POSIX.2c”) Draft 17
+     (withdrawn).
+
+HHIISSTTOORRYY
+     An llss command appeared in Version 1 AT&T UNIX.
+
+BBUUGGSS
+     To maintain backward compatibility, the relationships between the many
+     options are quite complex.
+
+     The exception mentioned in the --ss option description might be a feature
+     that was based on the fact that single-column output usually goes to
+     something other than a terminal.  It is debatable whether this is a
+     design bug.
+
+     IEEE Std 1003.2 (“POSIX.2”) mandates opposite sort orders for files with
+     the same timestamp when sorting with the --tt option.
+
+ macOS 27.0                    August 31, 2020                          LS(1)

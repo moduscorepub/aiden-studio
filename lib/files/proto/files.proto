@@ -1,0 +1,446 @@
+// The Files engine's protocol: what a front end asks the engine
+// (`Request`) and what the engine tells it (`Event`), the same whether the
+// engine runs in-process or in a Aiden daemon on another host, where each is
+// the payload of a `aiden.daemon` `Fs` frame. `lib/files/src/proto.rs` is
+// the Rust side: its enums are the API, this schema the bytes between
+// builds.
+//
+// Compatibility. Every payload is one `Request` or `Event`, and a build
+// never refuses another build's: fields it does not know are skipped,
+// fields the sender does not know read as their defaults, and a message
+// kind it does not know is ignored (`DecodeError::Unknown`). So:
+//
+// - Add a field: a new number, never a reused or renumbered one, and a
+//   default (0, empty, false, unset) that means what an older sender meant.
+// - Add a message kind: a new `oneof` number. An older peer ignores it, so
+//   whoever sends one that expects an answer first checks the peer's
+//   protocol level.
+// - Add an enum value: an older peer ignores the whole message, as for an
+//   unknown kind.
+// - Never change a field's type or meaning; retire a field by reserving
+//   its number instead.
+//
+// The owning protocol level is the daemon's (`aiden.daemon`,
+// `wire::VERSION`): bump it with each such addition.
+//
+// Paths are raw bytes (lossless on unix): below the root `/`-separated and
+// empty for the root (`RelPath`), in operations absolute on the engine's
+// host.
+syntax = "proto3";
+
+package aiden.files;
+
+// Which entries the engine lists and indexes.
+message Opts {
+  // Dotfiles are indexed (listings always carry them, flagged).
+  bool hidden = 1;
+  // Ignored folders are descended by the filter index.
+  bool search_ignored = 2;
+  // Include per-entry metadata (`size`, `mtime`, `btime`, `mode`) in listings.
+  bool metadata = 3;
+}
+
+// How urgent a listing is (lower first). A folder the user opened is the
+// genuine default, so 0 is `PRIO_VISIBLE`, not an unspecified value.
+enum Prio {
+  // A folder the user opened.
+  PRIO_VISIBLE = 0;
+  // A folder on the way to a revealed file.
+  PRIO_REVEAL = 1;
+  // A folder under the pointer (hover prefetch).
+  PRIO_PREFETCH = 2;
+  // A folder restored from the last session.
+  PRIO_RESTORE = 3;
+}
+
+// What an entry is. A regular file is the genuine default, so 0 is
+// `KIND_FILE`, not an unspecified value.
+enum Kind {
+  // A regular file.
+  KIND_FILE = 0;
+  // A folder.
+  KIND_DIR = 1;
+  // A symlink to a folder (it expands like one).
+  KIND_SYMLINK_DIR = 2;
+  // A symlink to a file, or a dangling one.
+  KIND_SYMLINK_FILE = 3;
+  // A socket, FIFO or device.
+  KIND_OTHER = 4;
+}
+
+// A path's git state, weakest to strongest. Unchanged is the genuine
+// default, so 0 is `STATUS_CLEAN`, not an unspecified value.
+enum Status {
+  // Unchanged, or not in a repository.
+  STATUS_CLEAN = 0;
+  // Not tracked.
+  STATUS_UNTRACKED = 1;
+  // Changed in the index only.
+  STATUS_STAGED = 2;
+  // Changed in the working tree.
+  STATUS_MODIFIED = 3;
+  // Unmerged.
+  STATUS_CONFLICTED = 4;
+}
+
+// One of a folder's entries.
+message Entry {
+  // Its name (raw bytes; not always UTF-8).
+  bytes name = 1;
+  Kind kind = 2;
+  // A file with an executable bit.
+  bool exec = 3;
+  // A dotfile.
+  bool hidden = 4;
+  // Ignored by git, or inside an ignored folder.
+  bool ignored = 5;
+  // Size in bytes (when `Opts.metadata` is set).
+  optional uint64 size = 6;
+  // Modification time in seconds since the Unix epoch (when `Opts.metadata` is set).
+  optional sint64 mtime = 7;
+  // POSIX permission bits (when `Opts.metadata` is set; 0 where unavailable).
+  optional uint32 mode = 8;
+  // Creation time in seconds since the Unix epoch (when `Opts.metadata` is set; 0 where the file system keeps none).
+  optional sint64 btime = 9;
+}
+
+// A folder's entries, in listing order.
+message Listing {
+  repeated Entry entries = 1;
+}
+
+// An entry's path before and after it moved (into a folder or the trash).
+message Pair {
+  bytes from = 1;
+  bytes to = 2;
+}
+
+// One file operation on absolute paths.
+message Op {
+  // Renames an entry; fails rather than replace an existing one.
+  message Rename {
+    bytes from = 1;
+    bytes to = 2;
+  }
+  // Creates an empty file or folder, and any missing folders above it.
+  message Create {
+    bytes path = 1;
+    // Whether it is a folder.
+    bool dir = 2;
+  }
+  // Moves entries into a folder under their own names.
+  message Move {
+    repeated bytes items = 1;
+    bytes into = 2;
+  }
+  // Copies entries into a folder; a taken name gets a ` copy` suffix.
+  message Copy {
+    repeated bytes items = 1;
+    bytes into = 2;
+  }
+  // Moves entries to the trash.
+  message Trash {
+    repeated bytes items = 1;
+  }
+  // Deletes entries permanently (not undoable).
+  message Delete {
+    repeated bytes items = 1;
+  }
+
+  // Required: an operation without one is malformed.
+  oneof kind {
+    Rename rename = 1;
+    Create create = 2;
+    Move move = 3;
+    Copy copy = 4;
+    Trash trash = 5;
+    Delete delete = 6;
+  }
+}
+
+// What undoes one operation or batch.
+message UndoRecord {
+  // An entry was renamed.
+  message Renamed {
+    bytes from = 1;
+    bytes to = 2;
+  }
+  // Entries were created (undo trashes them).
+  message Created {
+    // The topmost created entries.
+    repeated bytes paths = 1;
+  }
+  // Entries were moved.
+  message Moved {
+    // Each moved entry's old and new path.
+    repeated Pair pairs = 1;
+  }
+  // Entries were copied (undo trashes the copies).
+  message Copied {
+    repeated bytes created = 1;
+  }
+  // Entries were trashed (undo puts them back).
+  message Trashed {
+    // Where each entry was and where the trash put it.
+    repeated Pair items = 1;
+  }
+  // Trashed entries were put back (undo trashes them again).
+  message Restored {
+    repeated bytes paths = 1;
+  }
+
+  // Required: a record without one is malformed.
+  oneof kind {
+    Renamed renamed = 1;
+    Created created = 2;
+    Moved moved = 3;
+    Copied copied = 4;
+    Trashed trashed = 5;
+    Restored restored = 6;
+  }
+}
+
+// The result of an operation or a revert.
+message Outcome {
+  // What undoes the part that succeeded; unset when nothing succeeded or
+  // the operation can't be undone (delete).
+  UndoRecord record = 1;
+  // The resulting entries, for the tree to select.
+  repeated bytes done = 2;
+  // Each failed item with its message.
+  repeated Error errors = 3;
+  // Folders whose entries changed, to re-list.
+  repeated bytes touched = 4;
+
+  // One failed item.
+  message Error {
+    bytes path = 1;
+    string message = 2;
+  }
+}
+
+// What changed between two git status runs.
+message StatusDelta {
+  // A path and its status.
+  message Changed {
+    bytes path = 1;
+    Status status = 2;
+  }
+  // An untracked folder reported collapsed that appeared (`on`) or went
+  // away.
+  message Dir {
+    bytes path = 1;
+    bool on = 2;
+  }
+
+  // Paths whose own status changed (`STATUS_CLEAN` when they no longer
+  // change).
+  repeated Changed changed = 1;
+  // Untracked folders reported collapsed that appeared or went away:
+  // everything inside reads untracked.
+  repeated Dir dirs = 2;
+  // Folders whose aggregate changed (an empty path is the root).
+  repeated Changed aggregates = 3;
+}
+
+// A working tree at a glance: the checkout, its distance from its upstream
+// and how many paths changed (`aiden_vcs::WorktreeSummary`).
+message WorktreeSummary {
+  // The checked-out branch; unset when HEAD is detached.
+  optional string branch = 1;
+  // HEAD's commit; unset on an unborn branch.
+  optional string commit = 2;
+  // The branch's upstream (`origin/main`), when it has one.
+  optional string upstream = 3;
+  // Commits on the branch that its upstream lacks.
+  uint32 ahead = 4;
+  // Commits on the upstream that the branch lacks.
+  uint32 behind = 5;
+  // Paths with changes in the index.
+  uint32 staged = 6;
+  // Tracked paths with changes in the working tree not yet staged.
+  uint32 modified = 7;
+  // Untracked paths (an untracked directory counts once).
+  uint32 untracked = 8;
+  // Unmerged paths.
+  uint32 conflicted = 9;
+}
+
+// A filter result.
+message Match {
+  // Its path below the root.
+  bytes path = 1;
+  // A folder.
+  bool dir = 2;
+  // Its score (higher is better).
+  sint32 score = 3;
+}
+
+// Front end → engine.
+message Request {
+  // Finds the project of a directory: its git or jj workspace root, else
+  // the directory itself (answered by `Event.Resolved`).
+  message Resolve {
+    // The directory (a block's working directory).
+    bytes dir = 1;
+  }
+  // Shows the tree at a root (replacing any other root).
+  message Open {
+    // The root folder.
+    bytes root = 1;
+    // Listing and index options (required).
+    Opts opts = 2;
+  }
+  // Lists a folder (again): expand, prefetch, reveal, restore.
+  message List {
+    bytes dir = 1;
+    // How urgent.
+    Prio prio = 2;
+  }
+  // The front end dropped a folder's children: stop watching it and forget
+  // its cached listing.
+  message Forget {
+    bytes dir = 1;
+  }
+  // Filters every path under the root by a query (empty stops).
+  message Filter {
+    // Tags the answers (`Event.Matches`).
+    uint32 generation = 1;
+    string query = 2;
+  }
+  // Changes files: runs an operation, or reverts a record (undo; reverting
+  // the result redoes).
+  message Change {
+    // Tags the answer (`Event.OpDone`).
+    uint32 id = 1;
+    // Required: a change without one is malformed.
+    oneof kind {
+      Op run = 2;
+      UndoRecord revert = 3;
+    }
+  }
+  // The pane showed (`on`) or hid: hidden, the watcher stops after a grace
+  // period and git status pauses.
+  message Shown {
+    bool on = 1;
+  }
+  // Re-reads git status now (window focus, a command finished).
+  message Refresh {}
+  // Watch for changes (`on`) or poll shown folders every few seconds
+  // instead (volumes whose events can't be trusted).
+  message Watch {
+    bool on = 1;
+  }
+  // Stops everything for this root.
+  message Close {}
+
+  oneof kind {
+    Resolve resolve = 1;
+    Open open = 2;
+    List list = 3;
+    Forget forget = 4;
+    Filter filter = 5;
+    Change op = 6;
+    // New listing and index options.
+    Opts set_opts = 7;
+    Shown shown = 8;
+    Refresh refresh = 9;
+    Watch watch = 10;
+    Close close = 11;
+  }
+}
+
+// Engine → front end.
+message Event {
+  // The project of a directory (`Request.Resolve`).
+  message Resolved {
+    // The directory asked about.
+    bytes dir = 1;
+    // Its workspace root, or the directory itself.
+    bytes root = 2;
+  }
+  // A root opened (or failed to).
+  message Opened {
+    // The root as the engine sees it (a remote `~` resolved).
+    bytes root = 1;
+    // The repository's root, when the root is in one.
+    optional bytes repo = 2;
+    // Why the root can't be shown (missing, not a folder, permission).
+    optional string error = 3;
+  }
+  // A folder's first listing (or a full replacement).
+  message Listed {
+    bytes dir = 1;
+    // Its entries (required).
+    Listing listing = 2;
+  }
+  // What changed in a listed folder.
+  message Delta {
+    // A name gone, with whether it was a folder.
+    message Removed {
+      bytes name = 1;
+      bool dir = 2;
+    }
+
+    bytes dir = 1;
+    // New or changed entries (required).
+    Listing added = 2;
+    // Names gone.
+    repeated Removed removed = 3;
+  }
+  // Listing a folder failed.
+  message Failed {
+    bytes dir = 1;
+    // The OS's message.
+    string error = 2;
+  }
+  // A git status run finished: what changed since the last one (the first
+  // after `Opened` is relative to nothing).
+  message Status {
+    // The changes, often none (required).
+    StatusDelta delta = 1;
+    // The branch, upstream distance and counts (required).
+    WorktreeSummary summary = 2;
+    // How long `git status` took, in milliseconds.
+    float ms = 3;
+  }
+  // Filter results for a generation (each replaces the previous).
+  message Matches {
+    // The query's generation.
+    uint32 generation = 1;
+    // The best matches, best first.
+    repeated Match items = 2;
+    // Matches in total.
+    uint32 total = 3;
+    // Paths indexed so far.
+    uint32 indexed = 4;
+    // The index is complete (results are final for this query).
+    bool done = 5;
+    // How long matching took, in milliseconds.
+    float ms = 6;
+  }
+  // An operation finished.
+  message OpDone {
+    // The request's id.
+    uint32 id = 1;
+    // What happened (required).
+    Outcome outcome = 2;
+  }
+  // Whether changes on disk arrive live (`on`; else a watcher failed, so
+  // shown folders are re-listed every few seconds instead).
+  message Live {
+    bool on = 1;
+  }
+
+  oneof kind {
+    Resolved resolved = 1;
+    Opened opened = 2;
+    Listed listed = 3;
+    Delta delta = 4;
+    Failed failed = 5;
+    Status status = 6;
+    Matches matches = 7;
+    OpDone op_done = 8;
+    Live live = 9;
+  }
+}

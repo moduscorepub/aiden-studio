@@ -1,0 +1,15 @@
+[package]
+name = "aiden-hash"
+description = "The workspace's hashing: hash tables with a fixed seed, content hashes kept in memory, stable hashes stored or sent, and FNV-1a for names other software already holds."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+foldhash.workspace = true
+xxhash-rust.workspace = true
+
+[lints]
+workspace = true

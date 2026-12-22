@@ -1,0 +1,158 @@
+/* The Disk widget's card (view/widgets/cards/disk), over the shared frame
+   in widget-cards.css. Classes: `.wgc-disk-*`.
+
+   .wgc-disk-gauge         home's gauge (a taller .wgc-meter) and its legend
+   .wgc-disk-io            activity: read/write rates (.wgc-disk-rate, keyed
+                           by `data-io`) over one graph (.wgc-disk-spark)
+   .wgc-disk-vol           another volume: icon · name · tag · gauge · free
+   .wgc-disk-names         in the foot's hint: the volumes sharing home's
+                           space (or .wgc-disk-path, its mount point) */
+
+.wgc[data-widget='disk'] {
+	width: 312px;
+	--wgc-disk-read: var(--t2);
+	--wgc-disk-write: var(--accent);
+
+	.wgc-hero {
+		padding-bottom: 8px;
+	}
+
+	.wgc-disk-gauge {
+		flex: none;
+		padding: 0 12px 12px;
+		.wgc-meter {
+			height: 6px;
+		}
+	}
+	.wgc-disk-legend {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 6px;
+		font-size: 11.5px;
+		line-height: 14px;
+		color: var(--t3);
+	}
+	.wgc-disk-n {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t2);
+	}
+
+	.wgc-disk-peak {
+		font: 400 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.wgc-disk-rates {
+		display: flex;
+		gap: 16px;
+		margin-bottom: 6px;
+	}
+	.wgc-disk-rate {
+		flex: 1;
+		display: flex;
+		align-items: baseline;
+		gap: 6px;
+		min-height: 22px;
+		line-height: 22px;
+		color: var(--t3);
+		.wgc-v {
+			margin-left: auto;
+		}
+		&[data-io='read'] {
+			--wgc-disk-key: var(--wgc-disk-read);
+		}
+		&[data-io='write'] {
+			--wgc-disk-key: var(--wgc-disk-write);
+		}
+	}
+	.wgc-disk-key {
+		flex: none;
+		align-self: center;
+		width: 8px;
+		height: 2px;
+		border-radius: 1px;
+		background: var(--wgc-disk-key);
+	}
+	.wgc-disk-spark {
+		height: 32px;
+		margin-bottom: 2px;
+	}
+	.wgc-disk-area,
+	.wgc-disk-rline {
+		color: var(--wgc-disk-read);
+	}
+	.wgc-disk-wline {
+		color: var(--wgc-disk-write);
+	}
+
+	.wgc-disk-vols {
+		padding-bottom: 6px;
+	}
+	.wgc-disk-list {
+		margin: 0 -6px;
+	}
+	.wgc-disk-vol {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 24px;
+		padding: 0 6px;
+		border-radius: 6px;
+		cursor: default;
+		&:hover {
+			background: var(--fill-2);
+			.wgc-disk-vname {
+				color: var(--t1);
+			}
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		.wgc-v {
+			width: 52px;
+			text-align: right;
+		}
+	}
+	.wgc-disk-vico {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		color: var(--t3);
+		svg {
+			width: 13px;
+			height: 13px;
+		}
+	}
+	.wgc-disk-vname {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t2);
+	}
+	.wgc-disk-tag {
+		flex: none;
+		padding: 0 5px;
+		border-radius: 4px;
+		font-size: 10.5px;
+		line-height: 16px;
+		color: var(--t3);
+		background: var(--fill-2);
+	}
+	.wgc-disk-vbar {
+		flex: none;
+		width: 44px;
+	}
+
+	.wgc-disk-names {
+		color: var(--t2);
+	}
+	.wgc-disk-path {
+		font-family: var(--sans);
+		color: var(--t2);
+	}
+}

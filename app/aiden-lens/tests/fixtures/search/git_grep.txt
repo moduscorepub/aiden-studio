@@ -1,0 +1,1 @@
+[35mcrates/term/src/lib.rs[m[36m:[m[32m67[m[36m:[m		[1;31mScreen[m, SelectionMode,

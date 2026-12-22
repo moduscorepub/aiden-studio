@@ -1,0 +1,14 @@
+<meta name="width" content="520">
+<meta name="font" content="sans">
+<style>
+/* the figure shows the bubble a hovered or dragged thumb carries */
+.sf-slider[data-id='temp'] .sf-slider-bubble {
+	opacity: 1;
+	transform: translateX(-50%);
+}
+</style>
+<sf-col gap="lg">
+<sf-slider id="temp" variant="accent" label="Temperature" :min="0" :max="1" :step="0.1" :value="0.6"></sf-slider>
+<sf-slider variant="accent" label="Top P" :min="0" :max="1" :step="0.05" :value="0.9" format="percent"></sf-slider>
+<sf-slider variant="accent" label="Latency" :min="0" :max="2000" :step="50" :value="[200, 1200]" format="duration" :ticks="4"></sf-slider>
+</sf-col>

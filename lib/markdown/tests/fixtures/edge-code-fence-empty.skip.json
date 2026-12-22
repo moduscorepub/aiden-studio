@@ -1,0 +1,10 @@
+{
+	"src": "```js\n```\n\n```yaml\nkey: \"value\" # trailing\nlist:\n  - 1.5\n```\n\n```mermaid\n```\n\n```mermaid\n   sequenceDiagram\n  A->>B: hi\n```",
+	"skipTitle": true,
+	"html": "<div class=\"code\"><div class=\"code-head\"><span>js</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code></code></pre></div>\n<div class=\"code\"><div class=\"code-head\"><span>yaml</span><button class=\"btn sm quiet code-copy\">Copy</button></div><pre><code>key: &quot;value&quot; # trailing\nlist:\n  - 1.5</code></pre></div>\n<figure class=\"mfig\" data-m=\"0\"><div class=\"mfig-head\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.75\" y=\"2\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><rect x=\"8.75\" y=\"10.25\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><path d=\"M4.5 5.75V12.1h4.25\"/></svg><span>mermaid · diagram</span><span class=\"grow\"></span><button class=\"btn sm quiet mfig-open\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.25h6.75V10M12.5 3.5l-9 9\"/></svg>Open</button></div><div class=\"mfig-body mmd\"></div></figure>\n<figure class=\"mfig\" data-m=\"1\"><div class=\"mfig-head\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.75\" y=\"2\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><rect x=\"8.75\" y=\"10.25\" width=\"5.5\" height=\"3.75\" rx=\"1\"/><path d=\"M4.5 5.75V12.1h4.25\"/></svg><span>mermaid · sequenceDiagram</span><span class=\"grow\"></span><button class=\"btn sm quiet mfig-open\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.25h6.75V10M12.5 3.5l-9 9\"/></svg>Open</button></div><div class=\"mfig-body mmd\"></div></figure>",
+	"mermaid": [
+		"",
+		"   sequenceDiagram\n  A->>B: hi"
+	],
+	"heads": []
+}

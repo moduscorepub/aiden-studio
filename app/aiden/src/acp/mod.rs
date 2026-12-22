@@ -1,0 +1,474 @@
+//! `aiden acp`: Aiden's native chat with an ACP agent (Claude Code, Codex,
+//! Gemini, …), drawn over TSP in the pane it runs in
+//! ([`aiden_acpchat`]).
+//!
+//! - `aiden acp <id> [--resume <session> | --fork <session> | --continue |
+//!   --sessions] [--model <model>] [--effort <level>] [--mode <mode>] [--prompt
+//!   <text>] [--add-dir <path>]…` opens agent `id`'s chat; `aiden acp --resume
+//!   <id>:<session>` (or `--fork`, with `--handoff <token>` naming what the
+//!   fork handed over) is how the daemon reopens one.
+//! - Sessions get Settings › Agents' MCP servers for the agent
+//!   ([`mcp_servers`]) and the `--add-dir` directories, which a `/fork` hands
+//!   its copy, as the chat has them then, along with the message a 'Fork from
+//!   here' cuts at ([`fork`]).
+//! - Settings › Agents also say whether Claude shows its thinking and which
+//!   agents use their own file and terminal tools ([`host_tools`]); the chat
+//!   keeps its state under Aiden's state directory, in `acp/`.
+//! - `aiden acp --typed=<cli> ARGS…` is what Aiden's shell wrappers run for a
+//!   typed agent CLI: the chat when it can take the arguments over, else the
+//!   CLI itself with them ([`typed`]).
+//!
+//! Errors in the arguments exit 2.
+
+mod args;
+mod fork;
+mod typed;
+
+use std::{
+	collections::BTreeMap,
+	ffi::{OsStr, OsString},
+	io::Write as _,
+	path::PathBuf,
+	process::{Command, ExitCode},
+};
+
+use aiden_acp::{
+	Dirs, acp,
+	catalog::{self, Agent, Custom, Inputs},
+	registry,
+};
+use aiden_acpchat::{Exit, ForkHook, ForkRequest, Forward, Launch, Start, Target};
+
+use self::args::Invocation;
+use crate::{
+	daemon::identity::{PANE_ENV, PANE_SOCKET_ENV},
+	exec,
+	settings::{
+		Settings,
+		agents::{AgentSettings, McpServer, McpTransport},
+	},
+};
+
+/// What a chat opens with, besides its agent.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Chat {
+	/// Which session.
+	start:    Start,
+	/// A model to select.
+	model:    Option<String>,
+	/// A reasoning effort to select.
+	effort:   Option<String>,
+	/// A mode to select.
+	mode:     Option<String>,
+	/// A first prompt to send.
+	prompt:   Option<String>,
+	/// Directories the session may reach besides the working directory, as
+	/// given (relative ones against it).
+	add_dirs: Vec<PathBuf>,
+	/// The token of what the fork this chat opens handed over
+	/// (`--handoff`, with `--fork`).
+	handoff:  Option<String>,
+	/// The directory the session runs in, as given (relative to the working
+	/// directory): `codex -C DIR`.
+	cwd:      Option<PathBuf>,
+	/// What the agent gets as typed with its CLI, beyond what ACP sets.
+	forward:  Forward,
+}
+
+impl Default for Chat {
+	fn default() -> Self {
+		Self {
+			start:    Start::New,
+			model:    None,
+			effort:   None,
+			mode:     None,
+			prompt:   None,
+			add_dirs: Vec::new(),
+			handoff:  None,
+			cwd:      None,
+			forward:  Forward::default(),
+		}
+	}
+}
+
+/// Runs `aiden acp …` (the process's arguments).
+pub fn main() -> ExitCode {
+	let raw: Vec<OsString> = std::env::args_os().skip(2).collect();
+	let Some(args) = raw
+		.iter()
+		.map(|arg| arg.to_str().map(str::to_owned))
+		.collect::<Option<Vec<_>>>()
+	else {
+		// A typed CLI gets its arguments as they are, UTF-8 or not.
+		if let Some(cli) = raw
+			.first()
+			.and_then(|arg| arg.to_str())
+			.and_then(|arg| arg.strip_prefix("--typed="))
+			.filter(|cli| !cli.is_empty())
+		{
+			return passthrough(cli, &raw[1..]);
+		}
+		aiden_trace::errln!("{}", aiden_i18n::tr!("cli.acp_mod.arguments_must_be_utf8"));
+		return ExitCode::from(2);
+	};
+	match args::parse(args) {
+		Ok(Invocation::Typed { cli, args }) => typed::run(&cli, &args),
+		Ok(Invocation::Direct { agent, chat }) => direct(&agent, chat),
+		Err(error) => {
+			aiden_trace::errln!(
+				"{}",
+				aiden_i18n::tr!("cli.acp_mod.aiden_acp", error = aiden_i18n::Arg::display(&error),)
+			);
+			ExitCode::from(2)
+		},
+	}
+}
+
+/// `aiden acp <id> …`: agent `id`'s chat.
+fn direct(id: &str, chat: Chat) -> ExitCode {
+	let Some(dirs) = Dirs::current() else {
+		aiden_trace::errln!("{}", aiden_i18n::tr!("cli.acp_mod.no_home_directory"));
+		return ExitCode::FAILURE;
+	};
+	let path = std::env::var_os("PATH").unwrap_or_default();
+	let settings = Settings::load();
+	let agents = detect(&settings, &dirs, &path);
+	let Some(agent) = agents.iter().find(|agent| agent.id == id).cloned() else {
+		aiden_trace::errln!(
+			"{}",
+			aiden_i18n::tr!(
+				"cli.acp_mod.aiden_acp_no_agent_named_settings_agents",
+				id = aiden_i18n::Arg::display(&id),
+			)
+		);
+		return ExitCode::from(2);
+	};
+	let (name, cli) = (agent.name.clone(), agent.cli.clone());
+	match run_chat(agent, agents, chat, dirs, path, &settings.agents) {
+		Exit::Quit(code) => exit_code(code),
+		Exit::Switch(target) => switch(target),
+		Exit::NoTsp => {
+			aiden_trace::errln!(
+				"{}",
+				aiden_i18n::tr!(
+					"cli.acp_mod.aiden_acp_s_chat_needs_a_aiden",
+					name = aiden_i18n::Arg::display(&name),
+				)
+			);
+			ExitCode::FAILURE
+		},
+		Exit::Passthrough => {
+			if let Some(cli) = cli {
+				return passthrough(&cli, &[] as &[&str]);
+			}
+			aiden_trace::errln!(
+				"{}",
+				aiden_i18n::tr!(
+					"cli.acp_mod.aiden_acp_has_no_interface_of_its",
+					name = aiden_i18n::Arg::display(&name),
+				)
+			);
+			ExitCode::FAILURE
+		},
+	}
+}
+
+/// Every agent `aiden acp AGENT` takes for this user ([`detect`] under their
+/// settings); none without a home directory. `aiden __complete` offers them.
+pub(crate) fn agents() -> Vec<Agent> {
+	let Some(dirs) = Dirs::current() else {
+		return Vec::new();
+	};
+	let path = std::env::var_os("PATH").unwrap_or_default();
+	detect(&Settings::load(), &dirs, &path)
+}
+
+/// Every agent Aiden knows under `settings`: built-ins (their adapter
+/// versions from the cached registry, never fetched here) and the user's
+/// own.
+fn detect(settings: &Settings, dirs: &Dirs, path: &OsStr) -> Vec<Agent> {
+	let registry = registry::load(dirs).map(|(registry, _)| registry);
+	let custom: Vec<Custom> = settings.agents.custom.iter().map(Into::into).collect();
+	catalog::detect(&Inputs { path, dirs, registry: registry.as_ref(), custom: &custom })
+}
+
+/// The MCP servers `settings` give agent `id`, `${VAR}`s read from the
+/// process's environment, as ACP sends them.
+fn mcp_servers(settings: &AgentSettings, id: &str) -> Vec<acp::McpServer> {
+	expanded_mcp_servers(settings, id, &|key: &str| std::env::var(key).ok())
+}
+
+/// [`mcp_servers`] with `${VAR}`s read by `var`; one that expansion leaves
+/// unusable (an empty or non-http(s) URL, a blank command) is skipped with a
+/// warning naming it.
+fn expanded_mcp_servers(
+	settings: &AgentSettings,
+	id: &str,
+	var: &dyn Fn(&str) -> Option<String>,
+) -> Vec<acp::McpServer> {
+	settings
+		.mcp_for(id)
+		.filter_map(|server| {
+			let server = server.expand(var);
+			if let Some(reason) = server.launch_problem() {
+				tracing::warn!(server = %server.name, reason, "skipping MCP server");
+				return None;
+			}
+			Some(to_acp(server))
+		})
+		.collect()
+}
+
+/// `server` as ACP's `McpServer`: environment variables and headers as
+/// name/value lists.
+fn to_acp(server: McpServer) -> acp::McpServer {
+	let headers = |headers: BTreeMap<String, String>| -> Vec<acp::HttpHeader> {
+		headers
+			.into_iter()
+			.map(|(name, value)| acp::HttpHeader::new(name, value))
+			.collect()
+	};
+	match server.transport {
+		McpTransport::Stdio { command, args, env } => acp::McpServer::Stdio(
+			acp::McpServerStdio::new(server.name, command)
+				.args(args)
+				.env(
+					env.into_iter()
+						.map(|(name, value)| acp::EnvVariable::new(name, value))
+						.collect(),
+				),
+		),
+		McpTransport::Http { url, headers: list } => {
+			acp::McpServer::Http(acp::McpServerHttp::new(server.name, url).headers(headers(list)))
+		},
+		McpTransport::Sse { url, headers: list } => {
+			acp::McpServer::Sse(acp::McpServerSse::new(server.name, url).headers(headers(list)))
+		},
+	}
+}
+
+/// Runs `agent`'s chat in this pane until it ends; `agents` is the catalog
+/// it was found in, `settings` hold its MCP servers.
+fn run_chat(
+	agent: Agent,
+	agents: Vec<Agent>,
+	chat: Chat,
+	dirs: Dirs,
+	path: OsString,
+	settings: &AgentSettings,
+) -> Exit {
+	let cwd = match std::env::current_dir() {
+		Ok(cwd) => cwd,
+		Err(error) => {
+			aiden_trace::errln!(
+				"{}",
+				aiden_i18n::tr!(
+					"cli.acp_mod.aiden_acp_no_working_directory",
+					error = aiden_i18n::Arg::display(&error),
+				)
+			);
+			return Exit::Quit(1);
+		},
+	};
+	// A directory that isn't one is the CLI's to report.
+	let cwd = match chat.cwd {
+		Some(dir) => match cwd.join(dir) {
+			dir if dir.is_dir() => dir,
+			_ => return Exit::Passthrough,
+		},
+		None => cwd,
+	};
+	let in_pane = [PANE_ENV, PANE_SOCKET_ENV]
+		.iter()
+		.all(|key| std::env::var_os(key).is_some_and(|value| !value.is_empty()));
+	let mut add_dirs: Vec<PathBuf> = chat.add_dirs.iter().map(|dir| cwd.join(dir)).collect();
+	let start = chat.start;
+	// A fork gets the folders of the chat it forked.
+	if matches!(start, Start::Fork(_))
+		&& let Some(token) = &chat.handoff
+	{
+		// Opening the fork whole, or without its folders, would be a
+		// different fork than the one asked for.
+		let Some(handoff) = fork::take(&dirs.cache, token) else {
+			aiden_trace::errln!("{}", aiden_i18n::tr!("cli.acp_mod.handoff_gone"));
+			return Exit::Quit(1);
+		};
+		for dir in handoff.dirs {
+			if !add_dirs.contains(&dir) {
+				add_dirs.push(dir);
+			}
+		}
+	}
+	let fork: Option<ForkHook> = in_pane.then(|| {
+		let cache = dirs.cache.clone();
+		Box::new(move |request: &ForkRequest<'_>| fork::fork_pane(&cache, request)) as _
+	});
+	let mcp_servers = mcp_servers(settings, &agent.id);
+	let host_tools = host_tools(settings, &agent.id);
+	// The chat creates it when it first writes there.
+	let state_dir =
+		crate::daemon::state_dir().map_or_else(|| dirs.cache.join("state"), |dir| dir.join("acp"));
+	tracing::info!(
+		agent = %agent.id,
+		start = ?start,
+		mcp_servers = mcp_servers.len(),
+		host_tools,
+		"acp chat starting"
+	);
+	aiden_acpchat::run(Launch {
+		agent,
+		agents: agents.into_iter().filter(|agent| agent.available).collect(),
+		omp: aiden_os::path::which("omp", &path, None).is_some(),
+		cwd,
+		start,
+		model: chat.model,
+		effort: chat.effort,
+		mode: chat.mode,
+		prompt: chat.prompt,
+		dirs,
+		path,
+		fork,
+		aiden_version: crate::VERSION.to_owned(),
+		exe: crate::exe().map(str::to_owned),
+		mcp_servers,
+		add_dirs,
+		show_thinking: settings.show_claude_thinking,
+		host_tools,
+		state_dir,
+		forward: chat.forward,
+	})
+}
+
+/// Whether Aiden serves agent `id`'s file and terminal tools: unless
+/// `settings` let it use its own.
+fn host_tools(settings: &AgentSettings, id: &str) -> bool {
+	!settings.own_tools.iter().any(|own| own == id)
+}
+
+/// The process's exit code for a chat's `code`.
+fn exit_code(code: i32) -> ExitCode {
+	u8::try_from(code).map_or(ExitCode::FAILURE, ExitCode::from)
+}
+
+/// Becomes `target`: another agent's chat or omp, in this pane.
+fn switch(target: Target) -> ExitCode {
+	// The chat's session handle goes with it: the daemon must not reopen
+	// this chat in place of what runs next.
+	let mut stdout = std::io::stdout().lock();
+	if let Err(error) = stdout
+		.write_all(b"\x1b]1337;SetUserVar=aiden_acp_session\x07")
+		.and_then(|()| stdout.flush())
+	{
+		tracing::warn!(error = %error, "cannot clear the chat's session variable");
+	}
+	drop(stdout);
+	match target {
+		Target::Agent(id) => match std::env::current_exe() {
+			Ok(exe) => exec::replace(Command::new(exe).arg("acp").arg(&id), "aiden"),
+			Err(error) => {
+				aiden_trace::errln!(
+					"{}",
+					aiden_i18n::tr!(
+						"cli.acp_mod.aiden_acp_cannot_find_aiden_itself",
+						error = aiden_i18n::Arg::display(&error),
+					)
+				);
+				ExitCode::FAILURE
+			},
+		},
+		// The pane's own `PATH` and environment, as typing `omp` would.
+		Target::Omp => passthrough("omp", &["--append-system-prompt", crate::omp::SYSTEM_NOTE]),
+	}
+}
+
+/// Runs the real `cli` with `args` in place of this process: what typing it
+/// would have run without Aiden's wrapper.
+fn passthrough(cli: &str, args: &[impl AsRef<OsStr>]) -> ExitCode {
+	match exec::command(cli) {
+		Ok(mut command) => exec::replace(command.args(args), cli),
+		Err(code) => code,
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn aiden_serves_tools_unless_the_agent_uses_its_own() {
+		let settings = AgentSettings { own_tools: vec!["codex".into()], ..AgentSettings::default() };
+		assert!(!host_tools(&settings, "codex"));
+		assert!(host_tools(&settings, "claude"));
+		assert!(host_tools(&AgentSettings::default(), "codex"));
+	}
+
+	#[test]
+	fn placeholder_urls_are_checked_once_expanded() {
+		let web = |name: &str, url: &str| McpServer {
+			name:      name.into(),
+			enabled:   true,
+			agents:    Vec::new(),
+			transport: McpTransport::Http { url: url.into(), headers: BTreeMap::new() },
+		};
+		let settings = AgentSettings {
+			mcp: vec![
+				web("set", "${SET_URL}"),
+				web("unset", "${UNSET_URL}"),
+				web("bare", "$BARE_HOST"),
+				web("plain", "https://mcp.example.com"),
+			],
+			..AgentSettings::default()
+		};
+		let var = |key: &str| match key {
+			"SET_URL" => Some(String::from("https://set.example.com/mcp")),
+			"BARE_HOST" => Some(String::from("bare.example.com")),
+			_ => None,
+		};
+		let urls: Vec<serde_json::Value> = expanded_mcp_servers(&settings, "claude", &var)
+			.into_iter()
+			.map(|server| serde_json::to_value(server).unwrap()["url"].clone())
+			.collect();
+		assert_eq!(urls, ["https://set.example.com/mcp", "https://mcp.example.com"]);
+	}
+
+	#[test]
+	fn mcp_servers_become_acp_name_value_lists() {
+		let stdio = McpServer {
+			name:      "fs".into(),
+			enabled:   true,
+			agents:    Vec::new(),
+			transport: McpTransport::Stdio {
+				command: "/usr/bin/fs".into(),
+				args:    vec!["--root".into(), "/srv".into()],
+				env:     BTreeMap::from([("KEY".into(), "v".into())]),
+			},
+		};
+		assert_eq!(
+			serde_json::to_value(to_acp(stdio)).unwrap(),
+			serde_json::json!({
+				"name": "fs",
+				"command": "/usr/bin/fs",
+				"args": ["--root", "/srv"],
+				"env": [{"name": "KEY", "value": "v"}],
+			})
+		);
+		let http = McpServer {
+			name:      "linear".into(),
+			enabled:   true,
+			agents:    Vec::new(),
+			transport: McpTransport::Sse {
+				url:     "https://mcp.linear.app/sse".into(),
+				headers: BTreeMap::from([("Authorization".into(), "Bearer t".into())]),
+			},
+		};
+		assert_eq!(
+			serde_json::to_value(to_acp(http)).unwrap(),
+			serde_json::json!({
+				"type": "sse",
+				"name": "linear",
+				"url": "https://mcp.linear.app/sse",
+				"headers": [{"name": "Authorization", "value": "Bearer t"}],
+			})
+		);
+	}
+}

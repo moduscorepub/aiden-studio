@@ -1,0 +1,21 @@
+html {
+	background: var(--tv-bg);
+}
+body {
+	margin: 0;
+}
+.tp-stage {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: clip;
+}
+.tp-pane {
+	display: flex;
+	flex: none;
+	position: relative;
+	width: var(--tp-w);
+	height: var(--tp-h);
+}

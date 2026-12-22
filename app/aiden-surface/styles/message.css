@@ -1,0 +1,414 @@
+/* Chat messages (kinds/message.rs): one grid per message, the avatar column on the left
+   (--msg-av wide, 0 for the local user's side), then the header, the body, the reaction chips
+   and the footer (actions, status) stacked in the second column.
+   auto: the local user's body an accent-tinted bubble on the right; the others' plain prose
+   under a 20px avatar and the name (agent chats, as omp's Reader).
+   bubble: bubbles on both sides, a 28px avatar beside the start ones, chips under them.
+   flat: Slack-like rows: a 32px avatar, the name and time, the text under them; a continued
+   row shows its time in the gutter on hover and the actions float at the row's top right.
+   A message spaces itself from the one before (10px, 2px when continued): stack them in a
+   `col` without a gap. */
+@scope (.sf-region, .sf-message) {
+	.sf-message {
+		--msg-av: 0px;
+		--msg-col: 0px;
+		--msg-bubble: var(--accent-tint-strong);
+		--msg-other: light-dark(rgb(from var(--t1) r g b / 6.5%), rgb(from var(--t1) r g b / 8.5%));
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--msg-av) minmax(0, 1fr);
+		column-gap: var(--msg-col);
+		align-items: start;
+		min-width: 0;
+		padding-top: 12px;
+		animation: sf-msg-arrive 0.28s var(--out) backwards;
+
+		&:first-child {
+			padding-top: 0;
+		}
+		&.continued {
+			padding-top: 2px;
+		}
+
+		/* ---------- the parts' places */
+		& > .sf-msg-av {
+			grid-column: 1;
+			grid-row: 1 / span 4;
+			position: relative;
+			display: none;
+		}
+		& > .sf-msg-head {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		& > .sf-msg-body {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		& > .sf-msg-reacts {
+			grid-column: 2;
+			grid-row: 3;
+		}
+		& > .sf-msg-foot {
+			grid-column: 2;
+			grid-row: 4;
+		}
+
+		/* ---------- avatar: the child sized by its column */
+		& .sf-msg-pic {
+			display: grid;
+			place-items: center;
+			width: var(--msg-av);
+			height: var(--msg-av);
+		}
+		& .sf-msg-pic > .sf-avatar.sf-avatar {
+			--av: var(--msg-av);
+			--av-fs: calc(0.39 * var(--msg-av));
+			--av-dot: calc(0.3 * var(--msg-av));
+		}
+		& .sf-msg-pic > :is(.sf-icon, .sf-image) {
+			width: var(--msg-av);
+			height: var(--msg-av);
+		}
+		&.continued .sf-msg-pic {
+			display: none;
+		}
+		& .sf-msg-stamp {
+			display: none;
+		}
+
+		/* ---------- header: the name, the time in mono */
+		& .sf-msg-head {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+			min-width: 0;
+			margin-bottom: 4px;
+			line-height: 20px;
+			white-space: nowrap;
+		}
+		& .sf-msg-author {
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			font-weight: 550;
+			color: var(--t1);
+		}
+		& .sf-msg-time {
+			flex: none;
+			font: 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+			color: var(--t3);
+		}
+
+		/* ---------- body: whatever the children are; md paragraphs end flush */
+		& .sf-msg-body {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			min-width: 0;
+			color: var(--t1);
+		}
+		& .sf-msg-body .sf-md .md > :last-child {
+			margin-bottom: 0;
+		}
+
+		/* ---------- reactions: pills with the glyph and a mono count */
+		& .sf-msg-reacts {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			margin: 6px 0 2px;
+		}
+		& .sf-msg-react {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			height: 24px;
+			padding: 0 9px;
+			border: none;
+			border-radius: 999px;
+			font: 500 12px/1 var(--sans);
+			color: var(--t2);
+			background: var(--fill-2, var(--fill-2));
+			box-shadow: inset 0 0 0 1px var(--l2);
+			user-select: none;
+			-webkit-user-select: none;
+			transition:
+				background-color 0.15s var(--ease),
+				box-shadow 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-3);
+				box-shadow: inset 0 0 0 1px var(--l3);
+				transition:
+					background-color 0s,
+					box-shadow 0s,
+					color 0s,
+					transform 0.3s var(--out);
+			}
+			&:active {
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			&.on {
+				color: var(--accent-ink, var(--accent-ink));
+				background: var(--accent-tint);
+				box-shadow: inset 0 0 0 1px var(--accent-ring);
+			}
+			&.on:hover {
+				background: var(--accent-tint-strong);
+			}
+		}
+		& .sf-msg-emoji {
+			font-size: 13px;
+			line-height: 1;
+		}
+		& .sf-msg-count {
+			font: 12px/1 var(--sans);
+			font-variant-numeric: tabular-nums;
+		}
+
+		/* ---------- footer: the hover actions, then the status in quiet mono */
+		& .sf-msg-foot {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 24px;
+			margin-top: 4px;
+		}
+		& .sf-msg-acts {
+			display: flex;
+			align-items: center;
+			gap: 2px;
+			margin-left: -4px;
+			opacity: 0;
+			/* out: a plain fade, half the way in, after the linger */
+			transition: opacity 0.1s var(--ease) 0.4s;
+			user-select: none;
+			-webkit-user-select: none;
+
+			& > * {
+				pointer-events: none;
+			}
+		}
+		&:hover .sf-msg-acts,
+		&.reveal .sf-msg-acts,
+		& .sf-msg-acts:focus-within {
+			opacity: 1;
+			transition: opacity 0.18s var(--out);
+		}
+		&:hover .sf-msg-acts > *,
+		&.reveal .sf-msg-acts > *,
+		& .sf-msg-acts:focus-within > * {
+			pointer-events: auto;
+		}
+		& .sf-msg-act {
+			display: grid;
+			place-items: center;
+			width: 24px;
+			height: 24px;
+			padding: 0;
+			border: none;
+			border-radius: var(--r-chip);
+			color: var(--t3);
+			background: transparent;
+			transition:
+				background-color 0.15s var(--ease),
+				color 0.15s var(--ease),
+				transform 0.3s var(--out);
+
+			&:hover {
+				color: var(--t1);
+				background: var(--fill-2);
+				transition:
+					background-color 0s,
+					color 0s,
+					transform 0.3s var(--out);
+			}
+			&:active {
+				background: var(--fill-3);
+				transform: scale(0.97);
+				transition: transform 0.1s var(--out);
+			}
+			& .ico {
+				width: 14px;
+				height: 14px;
+			}
+		}
+		& .sf-msg-status {
+			font: 12px/1.3 var(--sans);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--t3);
+		}
+
+		/* ---------- the local user's side (auto, bubble): no avatar, everything to the right */
+		&[data-side='end']:not([data-variant='flat']) {
+			grid-template-columns: 0px minmax(0, 1fr);
+			column-gap: 0px;
+
+			& > :is(.sf-msg-body, .sf-msg-reacts) {
+				justify-self: end;
+			}
+			& > .sf-msg-reacts {
+				justify-content: flex-end;
+			}
+			& > .sf-msg-foot {
+				flex-direction: row-reverse;
+				justify-content: flex-start;
+			}
+			& .sf-msg-acts {
+				margin: 0;
+			}
+			& > .sf-msg-body {
+				max-width: min(78%, 560px);
+				padding: 8px 14px;
+				border-radius: 18px 18px 6px 18px;
+				background: var(--msg-bubble);
+			}
+			&.continued > .sf-msg-body {
+				border-radius: 18px 6px 6px 18px;
+			}
+			&.pending > .sf-msg-body {
+				opacity: 0.72;
+			}
+		}
+
+		/* ---------- auto, start: a 20px avatar beside the name, the body under both, full width */
+		&[data-variant='auto'][data-side='start'] {
+			&.has-av {
+				--msg-av: 20px;
+				--msg-col: 8px;
+			}
+			& > .sf-msg-av {
+				display: block;
+				grid-row: 1;
+				margin-bottom: 6px;
+			}
+			& > .sf-msg-head {
+				align-self: center;
+				margin-bottom: 6px;
+			}
+			& > :is(.sf-msg-body, .sf-msg-reacts, .sf-msg-foot) {
+				grid-column: 1 / -1;
+			}
+			&.continued > .sf-msg-av {
+				display: none;
+			}
+		}
+
+		/* ---------- bubble, start: a 28px avatar by the name, a soft gray bubble */
+		&[data-variant='bubble'][data-side='start'] {
+			--msg-av: 28px;
+			--msg-col: 8px;
+
+			& > .sf-msg-av {
+				display: block;
+			}
+			& > .sf-msg-head {
+				padding-left: 4px;
+			}
+			& > .sf-msg-body {
+				justify-self: start;
+				max-width: min(78%, 560px);
+				padding: 8px 14px;
+				border-radius: 18px 18px 18px 6px;
+				background: var(--msg-other);
+			}
+			&.continued > .sf-msg-body {
+				border-radius: 6px 18px 18px 6px;
+			}
+			& > .sf-msg-foot {
+				padding-left: 4px;
+			}
+		}
+
+		/* ---------- flat: rows grouped by author, a faint shade under the pointer */
+		&[data-variant='flat'] {
+			--msg-av: 32px;
+			--msg-col: 10px;
+			margin: 0 -8px;
+			padding: 6px 8px 2px;
+			border-radius: var(--ctl-r);
+			transition: background-color 0.12s var(--ease);
+
+			&:first-child {
+				padding-top: 4px;
+			}
+			&.continued {
+				padding-top: 1px;
+				padding-bottom: 1px;
+			}
+			&:hover {
+				background: var(--sf-shade);
+			}
+			& > .sf-msg-av {
+				display: block;
+				margin-top: 2px;
+			}
+			& > .sf-msg-head {
+				margin-bottom: 1px;
+			}
+			& > .sf-msg-reacts {
+				margin-top: 4px;
+			}
+			& .sf-msg-stamp {
+				position: absolute;
+				top: 2px;
+				right: 0;
+				font: 11px/18px var(--sans);
+				font-variant-numeric: tabular-nums;
+				color: var(--t4);
+				opacity: 0;
+				transition: opacity 0.12s var(--ease);
+			}
+			&.continued .sf-msg-stamp {
+				display: block;
+			}
+			&.continued:hover .sf-msg-stamp {
+				opacity: 1;
+			}
+			/* the footer keeps the status; the actions float at the row's top right */
+			& > .sf-msg-foot {
+				min-height: 0;
+				margin-top: 2px;
+			}
+			& .sf-msg-acts {
+				position: absolute;
+				z-index: 2;
+				top: -12px;
+				right: 8px;
+				gap: 0;
+				margin: 0;
+				padding: 2px;
+				border-radius: var(--ctl-r);
+				background: var(--pop-fill);
+				backdrop-filter: var(--pop-filter);
+				box-shadow:
+					0 0 0 0.5px var(--pop-edge),
+					0 4px 14px -4px rgba(0, 0, 0, 0.18);
+				transition-delay: 0s;
+			}
+			& .sf-msg-act {
+				width: 26px;
+				height: 26px;
+			}
+		}
+	}
+}
+
+/* a message resolves where it stands, out of a small blur: text never slides in */
+@keyframes sf-msg-arrive {
+	from {
+		opacity: 0;
+		filter: blur(3px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0px);
+	}
+}

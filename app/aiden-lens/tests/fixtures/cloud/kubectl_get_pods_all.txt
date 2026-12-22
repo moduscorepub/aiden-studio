@@ -1,0 +1,9 @@
+NAMESPACE     NAME                                      READY   STATUS             RESTARTS        AGE
+default       web-7d4b9c6f8d-2xkqp                      1/1     Running            0               3d4h
+default       web-7d4b9c6f8d-9zmtl                      1/2     Running            3 (12m ago)     3d4h
+default       worker-5c8f7b9d44-lq7wn                   0/1     CrashLoopBackOff   17 (2m ago)     65m
+default       migrate-28512340-hk2fs                    0/1     Completed          0               2d
+default       api-6b9f5d7c8-xr4vb                       0/1     ImagePullBackOff   0               5m
+default       batch-7f9c-t2l9p                          0/1     Pending            0               40s
+kube-system   coredns-5dd5756b68-8ctn7                  1/1     Running            1 (3d ago)      12d
+kube-system   kube-proxy-q8z6r                          1/1     Terminating        0               12d

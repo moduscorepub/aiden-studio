@@ -1,0 +1,25 @@
+<meta name="width" content="760">
+<meta name="font" content="sans">
+<sf-col gap="lg">
+<sf-split key="editor" h="13lines" :sizes='[0.36,0.64]' :active="0">
+<sf-list id="files" selected="files.server">
+<sf-item id="files.server" label="server.lua" detail="src"></sf-item>
+<sf-item id="files.routes" label="routes.lua" detail="src"></sf-item>
+<sf-item id="files.config" label="config.toml" detail="."></sf-item>
+<sf-item id="files.readme" label="README.md" detail="."></sf-item>
+</sf-list>
+<sf-code path="src/server.lua" numbers :start="40">
+local function serve(port)
+  return accept(assert(listen(port)))
+end
+</sf-code>
+</sf-split>
+<sf-split variant="gutter" key="deploy" :sizes='[0.5,0.5]'>
+<sf-kv :items='[{"k":"context","v":[{"t":"prod","s":"error strong"}]},{"k":"namespace","v":"default"},{"k":"pods","v":[{"t":"12 running","s":"success"}]}]'></sf-kv>
+<sf-kv :items='[{"k":"image","v":"api:2.4.1"},{"k":"replicas","v":"12 / 12"},{"k":"rollout","v":[{"t":"complete","s":"success"}]}]'></sf-kv>
+</sf-split>
+<sf-split variant="tiles" key="review" h="8lines" :sizes='[0.64,0.36]' :active="0">
+<sf-text>Tiles keep every pane its own card, 8px apart. The gap between them is the handle: hover it for an accent line, drag it to share the room differently.</sf-text>
+<sf-kv :items='[{"k":"added","v":[{"t":"+128","s":"success"}]},{"k":"removed","v":[{"t":"−36","s":"error"}]}]'></sf-kv>
+</sf-split>
+</sf-col>

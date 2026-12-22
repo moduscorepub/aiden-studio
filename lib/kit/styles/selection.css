@@ -1,0 +1,5 @@
+/* Selection: the retained `Selection` component sheet. */
+
+:host {
+	min-width: 0;
+}

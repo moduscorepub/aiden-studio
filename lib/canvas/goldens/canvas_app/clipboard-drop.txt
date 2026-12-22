@@ -1,0 +1,10 @@
+# Dropped text lands centered on the drop point as a text box: a long
+# paragraph wraps at a reading width instead of running off as one line;
+# dropped links land one per line.
+size 1200 800
+seed empty
+drop 600 260 text "Dropping a long paragraph from another app should wrap at a comfortable reading width instead of running off the side of the canvas as one enormous line that nobody can read without scrolling sideways."
+wait 300
+drop 600 600 url "https://tldraw.dev" url "https://aiden.dev"
+wait 300
+shot clipboard-drop

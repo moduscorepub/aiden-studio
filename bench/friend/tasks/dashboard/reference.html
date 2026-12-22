@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- The reference render of DESIGN.md. bench.ts shoots it through the Electron starter to make
+     reference.png; it never enters a trial workspace. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url("fonts/GeistVariable.ttf"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; background: #fff; }
+body { font-family: Geist; color: #171717; display: flex; }
+
+.t12 { font-size: 12px; line-height: 16px; }
+.t13 { font-size: 13px; line-height: 20px; }
+.t14 { font-size: 14px; line-height: 20px; }
+.ink2 { color: #666; }
+.ink3 { color: #8f8f8f; }
+.w5 { font-weight: 500; }
+.w6 { font-weight: 600; }
+.row { display: flex; align-items: center; }
+.spread { display: flex; align-items: center; justify-content: space-between; }
+
+.sidebar { width: 240px; height: 800px; background: #fafafa; border-right: 1px solid #eaeaea; padding: 16px; display: flex; flex-direction: column; }
+.workspace { height: 36px; gap: 10px; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: #171717; color: #fff; display: flex; align-items: center; justify-content: center; }
+.nav { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
+.nav div { height: 32px; padding-left: 10px; border-radius: 6px; display: flex; align-items: center; color: #666; }
+.nav .on { background: #ededed; color: #171717; font-weight: 500; }
+.section { margin: 24px 0 8px 10px; }
+.project { height: 32px; padding-left: 10px; gap: 10px; color: #666; }
+.dot { width: 8px; height: 8px; border-radius: 4px; flex: none; }
+.account { margin-top: auto; border-top: 1px solid #eaeaea; padding-top: 16px; }
+.account .row { height: 36px; gap: 10px; }
+.avatar { width: 32px; height: 32px; border-radius: 16px; background: #ebebeb; display: flex; align-items: center; justify-content: center; }
+
+.main { width: 1040px; height: 800px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.header { height: 56px; }
+.title { font-size: 24px; line-height: 32px; font-weight: 600; }
+.subtitle { margin-top: 4px; }
+.actions { gap: 12px; }
+.search { width: 240px; height: 36px; border: 1px solid #eaeaea; border-radius: 8px; padding-left: 12px; display: flex; align-items: center; }
+.button { height: 36px; padding: 0 16px; border-radius: 8px; background: #171717; color: #fff; display: flex; align-items: center; }
+
+.card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; }
+.stats { display: flex; gap: 16px; height: 138px; }
+.stat { width: 232px; height: 138px; padding: 20px; }
+.stat .label { font-size: 13px; line-height: 18px; }
+.stat .value { margin-top: 8px; font-size: 28px; line-height: 36px; font-weight: 600; }
+.pill { margin-top: 12px; height: 22px; padding: 0 8px; border-radius: 11px; display: inline-flex; align-items: center; }
+.up { background: #e9f8ee; color: #1a7f37; }
+.down { background: #fdecec; color: #cd2b31; }
+
+.bottom { display: flex; gap: 16px; height: 494px; }
+.deploys { width: 640px; height: 494px; }
+.deploys .head { height: 64px; padding: 0 20px; }
+.cols, .deploy { display: flex; align-items: center; padding: 0 20px; }
+.cols { height: 36px; background: #fafafa; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; }
+.deploy { height: 64px; }
+.deploy + .deploy { border-top: 1px solid #eaeaea; height: 65px; }
+.c-project { width: 240px; }
+.c-project .t12 { margin-top: 2px; }
+.c-status { width: 130px; gap: 8px; }
+.c-branch { width: 148px; }
+.c-age { width: 80px; text-align: right; }
+
+.usage { width: 320px; height: 494px; padding: 20px; }
+.usage .head { height: 24px; }
+.meter { margin-top: 20px; }
+.bar { margin-top: 8px; height: 6px; border-radius: 3px; background: #ededed; }
+.bar div { height: 6px; border-radius: 3px; }
+.divider { margin-top: 20px; height: 1px; background: #eaeaea; }
+.spend { margin-top: 20px; }
+.switch { width: 36px; height: 20px; border-radius: 10px; background: #0070f3; position: relative; }
+.switch div { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; }
+.note { margin-top: 4px; }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+	<div class="workspace row">
+		<div class="logo t14 w6">A</div>
+		<div><div class="t14 w6">Acme Inc</div><div class="t12 ink3">Pro plan</div></div>
+	</div>
+	<nav class="nav t14">
+		<div class="on">Overview</div>
+		<div>Deployments</div>
+		<div>Analytics</div>
+		<div>Logs</div>
+		<div>Storage</div>
+		<div>Settings</div>
+	</nav>
+	<div class="section t12 w5 ink3">Projects</div>
+	<div class="project row t14"><div class="dot" style="background:#0070f3"></div>web</div>
+	<div class="project row t14"><div class="dot" style="background:#7928ca"></div>api</div>
+	<div class="project row t14"><div class="dot" style="background:#f5a623"></div>docs</div>
+	<div class="account">
+		<div class="row">
+			<div class="avatar t12 w6">MK</div>
+			<div><div class="t13 w5">Mira Kowalski</div><div class="t12 ink3">mira@acme.dev</div></div>
+		</div>
+	</div>
+</aside>
+<main class="main">
+	<header class="header spread">
+		<div><div class="title">Overview</div><div class="subtitle t14 ink2">Production traffic for the last 7 days</div></div>
+		<div class="actions row">
+			<div class="search t14 ink3">Search projects…</div>
+			<div class="button t14 w5">New Project</div>
+		</div>
+	</header>
+	<section class="stats">
+		<div class="card stat"><div class="label ink2">Requests</div><div class="value">1.28M</div><div class="pill up t12 w5">+12.4%</div></div>
+		<div class="card stat"><div class="label ink2">Error rate</div><div class="value">0.42%</div><div class="pill up t12 w5">-0.08%</div></div>
+		<div class="card stat"><div class="label ink2">P95 latency</div><div class="value">184 ms</div><div class="pill down t12 w5">+6 ms</div></div>
+		<div class="card stat"><div class="label ink2">Bandwidth</div><div class="value">3.6 TB</div><div class="pill up t12 w5">+4.1%</div></div>
+	</section>
+	<section class="bottom">
+		<div class="card deploys">
+			<div class="head spread"><div class="w6" style="font-size:16px;line-height:24px">Recent deployments</div><div class="t13 ink2">View all</div></div>
+			<div class="cols t12 w5 ink3"><div class="c-project">Project</div><div class="c-status">Status</div><div class="c-branch">Branch</div><div class="c-age">Age</div></div>
+			<div class="deploy">
+				<div class="c-project"><div class="t14 w5">web</div><div class="t12 ink3">Bump edge runtime to 4.2</div></div>
+				<div class="c-status row t14"><div class="dot" style="background:#29a383"></div>Ready</div>
+				<div class="c-branch t13 ink2">main</div><div class="c-age t13 ink3">2m ago</div>
+			</div>
+			<div class="deploy">
+				<div class="c-project"><div class="t14 w5">api</div><div class="t12 ink3">Add per-key rate limits</div></div>
+				<div class="c-status row t14"><div class="dot" style="background:#f5a623"></div>Building</div>
+				<div class="c-branch t13 ink2">feat/rate-limits</div><div class="c-age t13 ink3">9m ago</div>
+			</div>
+			<div class="deploy">
+				<div class="c-project"><div class="t14 w5">docs</div><div class="t12 ink3">Document webhooks v2</div></div>
+				<div class="c-status row t14"><div class="dot" style="background:#29a383"></div>Ready</div>
+				<div class="c-branch t13 ink2">main</div><div class="c-age t13 ink3">1h ago</div>
+			</div>
+			<div class="deploy">
+				<div class="c-project"><div class="t14 w5">web</div><div class="t12 ink3">Fix hydration mismatch on /pricing</div></div>
+				<div class="c-status row t14"><div class="dot" style="background:#e5484d"></div>Error</div>
+				<div class="c-branch t13 ink2">fix/hydration</div><div class="c-age t13 ink3">3h ago</div>
+			</div>
+			<div class="deploy">
+				<div class="c-project"><div class="t14 w5">api</div><div class="t12 ink3">Cache JWKS for 10 minutes</div></div>
+				<div class="c-status row t14"><div class="dot" style="background:#29a383"></div>Ready</div>
+				<div class="c-branch t13 ink2">main</div><div class="c-age t13 ink3">5h ago</div>
+			</div>
+		</div>
+		<div class="card usage">
+			<div class="head spread"><div class="w6" style="font-size:16px;line-height:24px">Usage</div><div class="t13 ink3">Dec 1 – Dec 18</div></div>
+			<div class="meter">
+				<div class="spread t13"><div>Edge requests</div><div class="ink2">1.28M / 2M</div></div>
+				<div class="bar"><div style="width:64%;background:#0070f3"></div></div>
+			</div>
+			<div class="meter">
+				<div class="spread t13"><div>Function duration</div><div class="ink2">412 / 1,000 GB-h</div></div>
+				<div class="bar"><div style="width:41%;background:#7928ca"></div></div>
+			</div>
+			<div class="meter">
+				<div class="spread t13"><div>Image optimizations</div><div class="ink2">4,710 / 5,000</div></div>
+				<div class="bar"><div style="width:94%;background:#e5484d"></div></div>
+			</div>
+			<div class="divider"></div>
+			<div class="spend spread"><div class="t14 w5">Spend management</div><div class="switch"><div></div></div></div>
+			<div class="note t12 ink3">Alerts at 80% of limits</div>
+		</div>
+	</section>
+</main>
+</body>
+</html>

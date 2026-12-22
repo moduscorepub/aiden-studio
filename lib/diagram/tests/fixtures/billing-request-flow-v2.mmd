@@ -1,0 +1,23 @@
+flowchart LR
+  client(["Client"])
+  subgraph server["src/server.ts"]
+    router["routes/index.ts"]
+  end
+  goal["withCache() · cache.ts"]:::accent
+  subgraph mod["src/billing"]
+    ctrl["billing.controller.ts"]
+    svc["billing.service.ts"]
+    store["store.ts"]
+  end
+  db[("Postgres")]
+  job["jobs/billing-sync.ts"]
+  client --> router
+  router -->|"GET /billing/:id"| ctrl
+  router -->|"POST /billing"| ctrl
+  ctrl --> goal
+  goal --> svc
+  svc --> store
+  store --> db
+  job --> svc
+  classDef accent fill:#eef3ff,stroke:#3b6cff,color:#1c3a9e
+  linkStyle 3,4 stroke:#3b6cff,stroke-width:1.5px,stroke-dasharray:0

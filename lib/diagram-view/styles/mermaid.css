@@ -1,0 +1,52 @@
+/* the palette drawings draw in (diagram.rs, figure/): mermaid diagrams take the paper (their
+   ground, behind edge labels: a host framing one fills the frame with it), ink, quiet ink, node
+   fill, outlines and accent; SVG figures all but the paper, plus status and categorical colors.
+   Hosts restyle them where their drawings sit */
+:root {
+	--fig-paper: var(--bg-4);
+	--fig-fg: var(--t1);
+	--fig-muted: var(--t3);
+	--fig-surface: var(--bg-5);
+	--fig-border: var(--l3);
+	--fig-accent: var(--accent);
+	--fig-success: var(--ok);
+	--fig-warning: var(--warn);
+	--fig-error: var(--bad);
+	/* series: the theme's keyword hue at one bright, even lightness and chroma per scheme, then
+	   five turns of it a sixth of the wheel apart (triad first), so six series stay six even
+	   colors in every theme (syntax colors repeat in many: titanium's keyword and type are one
+	   blue; some are full primaries: omp's light keyword is #0000ff) */
+	--fig-c1: light-dark(
+		oklch(from var(--tk-keyword) 0.65 clamp(0.12, c, 0.17) h),
+		oklch(from var(--tk-keyword) 0.68 clamp(0.11, c, 0.14) h)
+	);
+	--fig-c2: oklch(from var(--fig-c1) l c calc(h + 120));
+	--fig-c3: oklch(from var(--fig-c1) l c calc(h + 240));
+	--fig-c4: oklch(from var(--fig-c1) l c calc(h + 60));
+	--fig-c5: oklch(from var(--fig-c1) l c calc(h + 180));
+	--fig-c6: oklch(from var(--fig-c1) l c calc(h + 300));
+}
+.mmd-fallback {
+	margin: 0;
+	padding: 14px 16px;
+	font: 12px/1.65 var(--mono);
+	color: var(--t2);
+	white-space: pre;
+	overflow: auto;
+	text-align: left;
+	width: 100%;
+	background: var(--bg-4);
+	border-radius: 8px;
+}
+.mmd-wait {
+	width: 60%;
+	height: 60px;
+	border-radius: 8px;
+	background:
+		linear-gradient(100deg, transparent 30%, var(--l1) 50%, transparent 70%) no-repeat,
+		var(--fill-2);
+	background-size:
+		250% 100%,
+		auto;
+	animation: sweep 1.2s linear infinite;
+}

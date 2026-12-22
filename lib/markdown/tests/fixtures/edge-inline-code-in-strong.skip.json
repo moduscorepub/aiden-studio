@@ -1,0 +1,7 @@
+{
+	"src": "**`POST /login`** is the `hot` path; *`em code`* and ~~`del code`~~.",
+	"skipTitle": true,
+	"html": "<p><strong><code>POST /login</code></strong> is the <code>hot</code> path; <em><code>em code</code></em> and <del><code>del code</code></del>.</p>",
+	"mermaid": [],
+	"heads": []
+}

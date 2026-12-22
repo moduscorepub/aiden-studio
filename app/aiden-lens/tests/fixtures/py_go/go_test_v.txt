@@ -1,0 +1,24 @@
+=== RUN   TestAdd
+--- PASS: TestAdd (0.00s)
+=== RUN   TestAddWrong
+    calc_test.go:13: computing 4
+    calc_test.go:15: Add(2, 2) = 4; want 5
+--- FAIL: TestAddWrong (0.00s)
+=== RUN   TestSkip
+    calc_test.go:19: later
+--- SKIP: TestSkip (0.00s)
+=== RUN   TestSub
+=== RUN   TestSub/one
+=== RUN   TestSub/two
+    calc_test.go:23: sub failed
+--- FAIL: TestSub (0.00s)
+    --- PASS: TestSub/one (0.00s)
+    --- FAIL: TestSub/two (0.00s)
+FAIL
+FAIL	example.com/demo/calc	0.006s
+?   	example.com/demo/cmd/app	[no test files]
+=== RUN   TestId
+--- PASS: TestId (0.00s)
+PASS
+ok  	example.com/demo/util	0.006s
+FAIL

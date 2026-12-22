@@ -1,0 +1,4 @@
+STATUS  TITLE                 WORKFLOW  BRANCH  EVENT         ID          ELAPSED  AGE
+X       Fix crash on empty    CI        main    push          9876543210  3m12s    about 1 hour ago
+✓       Add dark mode toggle  CI        feat    pull_request  9876543209  2m58s    about 2 hours ago
+*       Nightly               Release   main    schedule      9876543208  45s      about 3 minutes ago

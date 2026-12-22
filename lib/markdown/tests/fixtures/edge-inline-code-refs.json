@@ -1,0 +1,7 @@
+{
+	"src": "See `docs/auth-architecture.md`, `diagrams/request-flow.mmd`, `docs/bad path.md`, `docs/x.txt` and `src/auth/session.ts`.",
+	"skipTitle": false,
+	"html": "<p>See <code class=\"ref\" data-go=\"docs/auth-architecture.md\">docs/auth-architecture.md</code>, <code class=\"ref\" data-go=\"diagrams/request-flow.mmd\">diagrams/request-flow.mmd</code>, <code>docs/bad path.md</code>, <code>docs/x.txt</code> and <code>src/auth/session.ts</code>.</p>",
+	"mermaid": [],
+	"heads": []
+}

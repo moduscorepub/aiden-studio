@@ -1,0 +1,45 @@
+[package]
+name = "aiden-procs"
+description = "UI-free process sampling engine: a live process table (CPU, memory, GPU, disk I/O, threads, users), machine totals and a background sampler thread."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+# The data types cross the session daemon's wire: a remote host's processes.
+serde.workspace = true
+
+# Browsers and iOS have no process table to sample: only the data types build
+# there.
+[build-dependencies]
+aiden-cfg.workspace = true
+
+[target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
+parking_lot.workspace = true
+# `user::Account`: process owners' names.
+aiden-os.workspace = true
+aiden-thread.workspace = true
+sysinfo.workspace = true
+tracing.workspace = true
+
+# Per-process GPU time and device utilization (IOAccelerator registry entries),
+# thread counts (`proc_pidinfo`).
+[target.'cfg(target_os = "macos")'.dependencies]
+libc.workspace = true
+objc2-core-foundation.workspace = true
+objc2-io-kit.workspace = true
+
+# GPU engine utilization and process memory (PDH counters), thread counts
+# (Toolhelp snapshots).
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+# The monitor tests' handshakes with a sampler thread.
+flume.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,16 @@
+{
+    "Buckets": [
+        {
+            "Name": "acme-logs",
+            "CreationDate": "2024-02-11T09:30:12+00:00"
+        },
+        {
+            "Name": "acme-static",
+            "CreationDate": "2025-06-03T14:02:55+00:00"
+        }
+    ],
+    "Owner": {
+        "DisplayName": "acme",
+        "ID": "7d1f3e0c9a"
+    }
+}

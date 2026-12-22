@@ -1,0 +1,6 @@
+On branch feature
+Your branch and 'origin/feature' have diverged,
+and have 2 and 3 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean

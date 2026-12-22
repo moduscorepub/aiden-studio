@@ -1,0 +1,7 @@
+{
+	"src": "| Sev | Label | Notes |\n| --- | --- | --- |\n| High | high | HIGH |\n| Medium | medium | Mid |\n| Low | low | lower |\n| critical | High risk | high |",
+	"skipTitle": true,
+	"html": "<div class=\"tbl\"><table><thead><tr><th>Sev</th><th>Label</th><th>Notes</th></tr></thead><tbody><tr><td><span class=\"sev high\"><i></i>High</span></td><td><span class=\"sev high\"><i></i>high</span></td><td><span class=\"sev high\"><i></i>HIGH</span></td></tr><tr><td><span class=\"sev medium\"><i></i>Medium</span></td><td><span class=\"sev medium\"><i></i>medium</span></td><td>Mid</td></tr><tr><td><span class=\"sev low\"><i></i>Low</span></td><td><span class=\"sev low\"><i></i>low</span></td><td>lower</td></tr><tr><td>critical</td><td>High risk</td><td><span class=\"sev high\"><i></i>high</span></td></tr></tbody></table></div>",
+	"mermaid": [],
+	"heads": []
+}

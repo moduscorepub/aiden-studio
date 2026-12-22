@@ -1,0 +1,63 @@
+Stencil's patch on android-activity 0.6.1 (crates.io), vendored as
+vendor/android-activity.
+
+NativeActivity's looper treats ALOOPER_POLL_CALLBACK as a spurious result and
+logs an error, but pollOnce returns it whenever it ran a native callback:
+Choreographer's frame callback, on every display frame Stencil requests.
+Report it as PollEvent::Wake instead; Stencil's looper ignores that event, so
+the change only silences the per-frame error. Drop it once upstream stops
+treating callback results as errors.
+
+MotionEvent::action_button resolves AMotionEvent_getActionButton (API 33)
+with dlsym and reports an unknown button where it is missing: linked directly,
+the symbol kept the library from loading on Android 12 and older. Drop it once
+upstream stops linking API 33 symbols unconditionally.
+
+Reapply on a fresh copy of a newer android-activity:
+`patch -p1 -d vendor/android-activity < vendor/android-activity.patch`.
+
+--- a/src/native_activity/mod.rs
++++ b/src/native_activity/mod.rs
+@@ -220,9 +220,10 @@
+                     callback(PollEvent::Wake);
+                 }
+                 ndk_sys::ALOOPER_POLL_CALLBACK => {
+-                    // ALooper_pollOnce is documented to handle all callback sources internally so it should
+-                    // never return a _CALLBACK source id...
+-                    error!("Spurious ALOOPER_POLL_CALLBACK from ALooper_pollOnce() (ignored)");
++                    // stencil patch: CALLBACK means pollOnce ran native callbacks
++                    // (e.g. Choreographer's frame callback), not an error: report a
++                    // wake instead of logging an error every frame.
++                    callback(PollEvent::Wake);
+                 }
+                 ndk_sys::ALOOPER_POLL_TIMEOUT => {
+                     trace!("ALooper_pollOnce returned POLL_TIMEOUT");
+--- a/src/native_activity/input.rs
++++ b/src/native_activity/input.rs
+@@ -68,8 +68,24 @@
+     /// See [the MotionEvent docs](https://developer.android.com/reference/android/view/MotionEvent#getActionButton())
+     #[inline]
+     pub fn action_button(&self) -> Button {
+-        let action_button =
+-            unsafe { ndk_sys::AMotionEvent_getActionButton(self.ndk_event.ptr().as_ptr()) as u32 };
++        // stencil patch: AMotionEvent_getActionButton is API 33; linking it
++        // directly keeps the library from loading on older Android. Resolve it
++        // at runtime and report an unknown button (0) where it is missing.
++        type GetActionButton = unsafe extern "C" fn(*const ndk_sys::AInputEvent) -> i32;
++        static GET: std::sync::LazyLock<Option<GetActionButton>> = std::sync::LazyLock::new(|| {
++            // SAFETY: the name is NUL-terminated; libandroid is already loaded.
++            let address = unsafe {
++                libc::dlsym(libc::RTLD_DEFAULT, c"AMotionEvent_getActionButton".as_ptr())
++            };
++            // SAFETY: the symbol has exactly the NDK signature above.
++            (!address.is_null())
++                .then(|| unsafe { std::mem::transmute::<*mut libc::c_void, GetActionButton>(address) })
++        });
++        let action_button = match *GET {
++            // SAFETY: the event is a live motion event.
++            Some(get) => unsafe { get(self.ndk_event.ptr().as_ptr()) as u32 },
++            None => 0,
++        };
+         action_button.into()
+     }
+ 

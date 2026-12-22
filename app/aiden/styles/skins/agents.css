@@ -1,0 +1,158 @@
+/* The Agents widget in the bar (view/widgets/skins/agents.rs), over
+   widgets.css: `.wg[data-widget='agents']`, classes `.wg-agents-*`.
+
+   Each state carries its ink as --ag (data-group), the deck's and the
+   Agents card's colors: needs you and failed --bad, working --accent, done
+   --ok, idle --t4. Dots: a 6px dot per agent (working breathes as its tab's
+   pip does; idle is a hollow ring), then the headline in the bar's sans.
+   Tiles: 14px app icons a hair apart, each with its state's pip. Chips: a
+   tinted 16px count per state. `.off` hides an empty slot. */
+
+.wg[data-widget='agents'] {
+	[data-group='waiting'],
+	[data-group='failed'] {
+		--ag: var(--bad);
+	}
+	[data-group='working'] {
+		--ag: var(--accent);
+	}
+	[data-group='done'] {
+		--ag: var(--ok);
+	}
+	[data-group='idle'],
+	[data-group='none'] {
+		--ag: var(--t4);
+	}
+	.wg-agents-more {
+		flex: none;
+		margin-left: 1px;
+		font: 10.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+
+	/* ---------- dots */
+	.wg-agents-dots {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 3px;
+	}
+	.wg-agents-dot {
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--ag);
+		transition: background-color 0.2s var(--ease);
+		&[data-group='waiting'] {
+			box-shadow: 0 0 0 2px var(--bad-border);
+			margin: 0 1px;
+		}
+		&[data-group='working'] {
+			animation: wgAgentsLive 2.4s ease-in-out infinite;
+		}
+		&[data-group='idle'] {
+			background: transparent;
+			box-shadow: inset 0 0 0 1.25px var(--t4);
+		}
+	}
+	.wg-agents-say {
+		&[data-group='waiting'],
+		&[data-group='failed'] {
+			color: var(--ag);
+		}
+	}
+
+	/* ---------- tiles */
+	.wg-agents-tiles {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 3px;
+	}
+	.wg-agents-tile {
+		position: relative;
+		display: inline-flex;
+		flex: none;
+		width: 15px;
+		height: 15px;
+		border-radius: 4px;
+		box-shadow: 0 0.5px 1.5px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 55%));
+		&::after {
+			content: '';
+			position: absolute;
+			right: -2px;
+			bottom: -2px;
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background: var(--ag);
+			/* the bar has no fill of its own: a light rim in light, a dark
+			   one in dark, cuts the pip from the tile under it */
+			box-shadow: 0 0 0 1.25px light-dark(rgb(255 255 255 / 90%), rgb(0 0 0 / 70%));
+		}
+		&[data-group='idle']::after {
+			display: none;
+		}
+		&[data-group='working']::after {
+			animation: wgAgentsLive 2.4s ease-in-out infinite;
+		}
+	}
+	.wg-agents-art {
+		display: inline-flex;
+		width: 100%;
+		height: 100%;
+		svg {
+			width: 15px;
+			height: 15px;
+		}
+	}
+
+	/* ---------- chips */
+	.wg-agents-chips {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 4px;
+	}
+	.wg-agents-chip {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		gap: 3px;
+		height: 16px;
+		padding: 0 5px 0 4px;
+		border-radius: 5px;
+		font: 500 11px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--ag);
+		background: rgb(from var(--ag) r g b / 13%);
+		&[data-group='idle'] {
+			color: var(--t3);
+			background: var(--fill-2);
+		}
+	}
+	.wg-agents-ci {
+		display: inline-flex;
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+
+	/* an empty slot (last: it outranks each part's own display) */
+	.off {
+		display: none;
+	}
+}
+
+@keyframes wgAgentsLive {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}

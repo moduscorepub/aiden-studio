@@ -1,0 +1,492 @@
+diff --git a/gpui_platform_apple-0.3.0/Cargo.toml b/gpui_platform_apple-0.3.0/Cargo.toml
+index c283a92..daf834a 100644
+--- a/gpui_platform_apple-0.3.0/Cargo.toml
++++ b/gpui_platform_apple-0.3.0/Cargo.toml
+@@ -319,3 +319,6 @@ priority = -1
+ [lints.rust.unexpected_cfgs]
+ level = "allow"
+ priority = 0
++
++# ui-bench patch: built from ui-bench-gpui's target/, not part of an enclosing workspace.
++[workspace]
+diff --git a/gpui_platform_apple-0.3.0/src/display_link.rs b/gpui_platform_apple-0.3.0/src/display_link.rs
+index 823bb64..218c66a 100644
+--- a/gpui_platform_apple-0.3.0/src/display_link.rs
++++ b/gpui_platform_apple-0.3.0/src/display_link.rs
+@@ -8,8 +8,22 @@ use objc2_foundation::{NSObject, NSObjectProtocol, NSRunLoop, NSRunLoopCommonMod
+ pub use objc2_quartz_core::CADisplayLink;
+ use std::cell::{Cell, RefCell};
+ 
++/// ui-bench patch: whether `GPUI_UNTHROTTLED=1` asks for frames without display
++/// pacing. A running [`DisplayLink`] then keeps its `CADisplayLink` paused and
++/// ticks from main-queue blocks instead, each queued as the previous tick
++/// returns, and `CAMetalLayer` presents without waiting for vblank.
++pub fn unthrottled() -> bool {
++    static UNTHROTTLED: std::sync::LazyLock<bool> =
++        std::sync::LazyLock::new(|| std::env::var_os("GPUI_UNTHROTTLED").is_some_and(|v| v == "1"));
++    *UNTHROTTLED
++}
++
+ struct DisplayLinkTargetIvars {
+     callback: Box<dyn Fn()>,
++    /// ui-bench patch: whether the unthrottled link runs (is not paused).
++    pump_running: Cell<bool>,
++    /// ui-bench patch: whether an unthrottled tick is queued on the main queue.
++    pump_queued: Cell<bool>,
+ }
+ 
+ define_class!(
+@@ -36,10 +50,41 @@ impl DisplayLinkTarget {
+     fn new(main_thread: MainThreadMarker, callback: impl Fn() + 'static) -> Retained<Self> {
+         let this = Self::alloc(main_thread).set_ivars(DisplayLinkTargetIvars {
+             callback: Box::new(callback),
++            pump_running: Cell::new(false),
++            pump_queued: Cell::new(false),
+         });
+         // SAFETY: `NSObject`'s `init` is its designated initializer.
+         unsafe { msg_send![super(this), init] }
+     }
++
++    /// ui-bench patch: queues an unthrottled tick unless one is queued.
++    fn queue_pump(&self) {
++        if self.ivars().pump_queued.replace(true) {
++            return;
++        }
++        let context = Retained::into_raw(self.retain()).cast::<std::ffi::c_void>();
++        // SAFETY: `pump` takes back the reference `into_raw` leaked, on the main
++        // thread, which `DisplayLinkTarget` requires.
++        unsafe { dispatch2::DispatchQueue::main().exec_async_f(context, pump) };
++    }
++}
++
++/// ui-bench patch: one unthrottled tick; queues the next while the link runs.
++extern "C" fn pump(context: *mut std::ffi::c_void) {
++    // SAFETY: `context` is the reference `queue_pump` leaked.
++    let Some(target) = (unsafe { Retained::from_raw(context.cast::<DisplayLinkTarget>()) }) else {
++        return;
++    };
++    let ivars = target.ivars();
++    ivars.pump_queued.set(false);
++    if ivars.pump_running.get() {
++        // The run loop drains its pool only when it goes idle, which a
++        // running pump keeps it from doing.
++        objc2::rc::autoreleasepool(|_| (ivars.callback)());
++        if ivars.pump_running.get() {
++            target.queue_pump();
++        }
++    }
+ }
+ 
+ /// A main-run-loop `CADisplayLink` shared across Apple platforms (macOS 14+ and
+@@ -98,7 +143,13 @@ impl DisplayLink {
+         create: impl FnOnce(&AnyObject, Sel) -> Retained<CADisplayLink>,
+     ) -> Retained<CADisplayLink> {
+         let link = create(target, sel!(displayLinkFired:));
+-        link.setPaused(paused);
++        link.setPaused(paused || unthrottled());
++        if unthrottled() {
++            target.ivars().pump_running.set(!paused);
++            if !paused {
++                target.queue_pump();
++            }
++        }
+         // SAFETY: `DisplayLinkTarget` is main-thread-only, so this runs on the
+         // main thread, and the main run loop outlives the link.
+         unsafe { link.addToRunLoop_forMode(&NSRunLoop::mainRunLoop(), NSRunLoopCommonModes) };
+@@ -130,14 +181,26 @@ impl DisplayLink {
+     }
+ 
+     pub fn set_paused(&self, paused: bool) {
++        if unthrottled() {
++            let running = !paused && !self.is_invalidated();
++            self.target.ivars().pump_running.set(running);
++            if running {
++                self.target.queue_pump();
++            }
++            return;
++        }
+         self.link.setPaused(paused);
+     }
+ 
+     pub fn is_paused(&self) -> bool {
++        if unthrottled() {
++            return !self.target.ivars().pump_running.get();
++        }
+         self.link.isPaused()
+     }
+ 
+     pub fn invalidate(&self) {
++        self.target.ivars().pump_running.set(false);
+         if !self.invalidated.replace(true) {
+             self.link.invalidate();
+         }
+diff --git a/gpui_platform_apple-0.3.0/src/metal_renderer.rs b/gpui_platform_apple-0.3.0/src/metal_renderer.rs
+index 72f4643..4a986a0 100644
+--- a/gpui_platform_apple-0.3.0/src/metal_renderer.rs
++++ b/gpui_platform_apple-0.3.0/src/metal_renderer.rs
+@@ -147,6 +147,107 @@ pub struct MetalRenderer {
+     /// rendering headlessly without reading pixels back.
+     #[cfg(any(test, feature = "bench-support", feature = "test-support"))]
+     headless_render_target: Option<Retained<ProtocolObject<dyn MTLTexture>>>,
++    /// ui-bench patch: state of [`Self::draw_unthrottled`].
++    unthrottled: UnthrottledFrames,
++}
++
++/// ui-bench patch (GPUI_UNTHROTTLED=1): what [`MetalRenderer::draw_unthrottled`]
++/// keeps across frames.
++#[derive(Default)]
++struct UnthrottledFrames {
++    presenter: Option<Arc<UnthrottledPresenter>>,
++    /// Committed frames the GPU may still be running, oldest first.
++    in_flight: std::collections::VecDeque<Retained<ProtocolObject<dyn MTLCommandBuffer>>>,
++}
++
++/// ui-bench patch: copies the newest frame into a drawable whenever the one
++/// presented before is on screen.
++struct UnthrottledPresenter {
++    layer: Retained<CAMetalLayer>,
++    command_queue: Retained<ProtocolObject<dyn MTLCommandQueue>>,
++    state: Mutex<UnthrottledPresenterState>,
++}
++
++// SAFETY: other threads only pass the presenter on to the main queue (or drop
++// it, releasing the layer and queue, which any thread may do); its layer and
++// command queue are used on the main thread only.
++unsafe impl Send for UnthrottledPresenter {}
++// SAFETY: as for `Send`.
++unsafe impl Sync for UnthrottledPresenter {}
++
++#[derive(Default)]
++struct UnthrottledPresenterState {
++    /// The texture every frame renders into, sized like the layer's drawables.
++    target: Option<Retained<ProtocolObject<dyn MTLTexture>>>,
++    /// Whether a presented drawable is not on screen yet.
++    presenting: bool,
++    /// Whether `target` holds a frame newer than the last one presented.
++    stale: bool,
++}
++
++impl UnthrottledPresenter {
++    /// Encodes copying `target` into the next drawable and presenting it into
++    /// `command_buffer`; [`Self::presented`] runs once the drawable is on screen.
++    fn encode_present(
++        self: &Arc<Self>,
++        command_buffer: &ProtocolObject<dyn MTLCommandBuffer>,
++        target: &ProtocolObject<dyn MTLTexture>,
++    ) -> bool {
++        use objc2_metal::MTLBlitCommandEncoder as _;
++
++        let Some(drawable) = self.layer.nextDrawable() else {
++            return false;
++        };
++        let texture = drawable.texture();
++        if texture.width() != target.width() || texture.height() != target.height() {
++            return false;
++        }
++        let Some(blit) = command_buffer.blitCommandEncoder() else {
++            return false;
++        };
++        // SAFETY: both textures are BGRA8Unorm of the same size, and the command
++        // buffer retains them until it completes.
++        unsafe { blit.copyFromTexture_toTexture(target, &texture) };
++        blit.endEncoding();
++        let this = self.clone();
++        let block = RcBlock::new(move |_: ptr::NonNull<ProtocolObject<dyn MTLDrawable>>| {
++            // Presenting from inside a presented handler deadlocks Core Animation.
++            let this = this.clone();
++            dispatch2::DispatchQueue::main().exec_async(move || this.presented());
++        });
++        // SAFETY: Metal copies the block and calls it once, when the drawable is
++        // presented (or dropped).
++        unsafe { drawable.addPresentedHandler(RcBlock::as_ptr(&block)) };
++        command_buffer.presentDrawable(ProtocolObject::from_ref(&*drawable));
++        true
++    }
++
++    /// Runs on the main thread once the last presented drawable is on screen:
++    /// presents the newest frame if one was rendered since, so the last frame
++    /// drawn always reaches the screen.
++    fn presented(self: &Arc<Self>) {
++        let target = {
++            let mut state = self.state.lock();
++            if !state.stale {
++                state.presenting = false;
++                return;
++            }
++            state.stale = false;
++            state.target.clone()
++        };
++        let presented = target.is_some_and(|target| {
++            self.command_queue.commandBuffer().is_some_and(|command_buffer| {
++                let encoded = self.encode_present(&command_buffer, &target);
++                if encoded {
++                    command_buffer.commit();
++                }
++                encoded
++            })
++        });
++        if !presented {
++            self.state.lock().presenting = false;
++        }
++    }
+ }
+ 
+ impl MetalRenderer {
+@@ -197,6 +298,13 @@ impl MetalRenderer {
+         // https://developer.apple.com/documentation/metal/managing-your-game-window-for-metal-in-macos
+         layer.setOpaque(!transparent);
+         layer.setMaximumDrawableCount(3);
++        // ui-bench patch: with GPUI_UNTHROTTLED=1, present without waiting for
++        // vblank, and let `draw_unthrottled` copy frames into drawables.
++        #[cfg(target_os = "macos")]
++        if crate::display_link::unthrottled() {
++            layer.setDisplaySyncEnabled(false);
++            layer.setFramebufferOnly(false);
++        }
+         // Allow texture reading for visual tests and UI automation screenshots
+         // (captures without ScreenCaptureKit). Only debug builds pay the
+         // presentation cost, even when `test-support` is compiled in.
+@@ -412,6 +520,7 @@ impl MetalRenderer {
+             core_video_texture_cache,
+             #[cfg(any(test, feature = "bench-support", feature = "test-support"))]
+             headless_render_target: None,
++            unthrottled: UnthrottledFrames::default(),
+         })
+     }
+ 
+@@ -475,6 +584,10 @@ impl MetalRenderer {
+             self.shows_native_views = shows_native_views;
+             layer.setOpaque(self.opaque && !shows_native_views);
+         }
++        if crate::display_link::unthrottled() {
++            self.draw_unthrottled(&layer, scene);
++            return;
++        }
+         let Some(drawable) = layer.nextDrawable() else {
+             log::error!(
+                 "failed to retrieve next drawable, drawable size: {:?}",
+@@ -508,6 +621,84 @@ impl MetalRenderer {
+         }
+     }
+ 
++    /// ui-bench patch (GPUI_UNTHROTTLED=1): renders every frame in full into an
++    /// offscreen texture, and copies it into a drawable only once the drawable
++    /// presented before is on screen. The window shows the newest frame at each
++    /// refresh, like a mailbox swap chain, and drawing never waits for the
++    /// display: a composited `CAMetalLayer` hands out drawables only at the
++    /// refresh rate, `displaySyncEnabled` or not. At most three frames are in
++    /// flight on the GPU, as with the layer's three drawables.
++    fn draw_unthrottled(&mut self, layer: &Retained<CAMetalLayer>, scene: &Scene) {
++        let drawable_size = layer.drawableSize();
++        let (width, height) = (drawable_size.width as usize, drawable_size.height as usize);
++        if width == 0 || height == 0 {
++            return;
++        }
++        let presenter = self
++            .unthrottled
++            .presenter
++            .get_or_insert_with(|| {
++                Arc::new(UnthrottledPresenter {
++                    layer: layer.clone(),
++                    command_queue: self.command_queue.clone(),
++                    state: Mutex::default(),
++                })
++            })
++            .clone();
++        let target = {
++            let mut state = presenter.state.lock();
++            if state
++                .target
++                .as_ref()
++                .is_none_or(|texture| texture.width() != width || texture.height() != height)
++            {
++                let descriptor = MTLTextureDescriptor::new();
++                // SAFETY: the size is positive and the layer's drawables have it too.
++                unsafe {
++                    descriptor.setWidth(width);
++                    descriptor.setHeight(height);
++                }
++                descriptor.setPixelFormat(MTLPixelFormat::BGRA8Unorm);
++                descriptor.setUsage(MTLTextureUsage::RenderTarget | MTLTextureUsage::ShaderRead);
++                descriptor.setStorageMode(MTLStorageMode::Private);
++                state.target = self.device.newTextureWithDescriptor(&descriptor);
++            }
++            state.target.clone()
++        };
++        let Some(target) = target else {
++            log::error!("failed to allocate the unthrottled render target");
++            return;
++        };
++        let viewport_size: Size<DevicePixels> = size((width as i32).into(), (height as i32).into());
++        let command_buffer = match self.render_frame(scene, &target, viewport_size) {
++            Ok(command_buffer) => command_buffer,
++            Err(error) => {
++                log::error!("failed to render: {error:#}");
++                return;
++            }
++        };
++
++        let present = !mem::replace(&mut presenter.state.lock().presenting, true);
++        let presented = present && presenter.encode_present(&command_buffer, &target);
++        command_buffer.commit();
++        if !presented {
++            // Marked only now, so a catch-up copy is committed after this frame.
++            let mut state = presenter.state.lock();
++            state.stale = true;
++            if present {
++                state.presenting = false;
++            }
++        }
++
++        let in_flight = &mut self.unthrottled.in_flight;
++        in_flight.push_back(command_buffer);
++        if in_flight.len() > 2
++            && let Some(oldest) = in_flight.pop_front()
++        {
++            oldest.waitUntilCompleted();
++        }
++    }
++
+     fn render_frame(
+         &mut self,
+         scene: &Scene,
+diff --git a/gpui_platform_linux-0.3.0/Cargo.toml b/gpui_platform_linux-0.3.0/Cargo.toml
+index 58286d2..f2bd26f 100644
+--- a/gpui_platform_linux-0.3.0/Cargo.toml
++++ b/gpui_platform_linux-0.3.0/Cargo.toml
+@@ -281,3 +281,6 @@ priority = -1
+ [lints.rust.unexpected_cfgs]
+ level = "allow"
+ priority = 0
++
++# ui-bench patch: built from ui-bench-gpui's target/, not part of an enclosing workspace.
++[workspace]
+diff --git a/gpui_platform_linux-0.3.0/src/linux/x11/client.rs b/gpui_platform_linux-0.3.0/src/linux/x11/client.rs
+index 044fee8..fe444a2 100644
+--- a/gpui_platform_linux-0.3.0/src/linux/x11/client.rs
++++ b/gpui_platform_linux-0.3.0/src/linux/x11/client.rs
+@@ -2067,6 +2067,7 @@ impl X11ClientState {
+                     let Some(client) = this.get_client() else {
+                         return calloop::timer::TimeoutAction::Drop;
+                     };
++                    let mut presented = false;
+                     let xcb_connection = {
+                         let mut state = client.0.borrow_mut();
+                         let xcb_connection = state.xcb_connection.clone();
+@@ -2079,6 +2080,7 @@ impl X11ClientState {
+                                 signal_at: PlatformFrameSignal::capture(|| instant),
+                                 signal_source: FrameRequestSource::LocalSchedule,
+                             });
++                            presented = window.take_presented();
+                         }
+                         xcb_connection
+                     };
+@@ -2086,6 +2088,11 @@ impl X11ClientState {
+ 
+                     // Take into account that some frames have been skipped
+                     let now = Instant::now();
++                    // ui-bench patch: with GPUI_UNTHROTTLED=1, a window that just drew
++                    // asks for its next frame right away instead of at the next refresh.
++                    if presented && unthrottled() {
++                        return calloop::timer::TimeoutAction::ToInstant(now);
++                    }
+                     while instant < now {
+                         instant += refresh_rate;
+                     }
+@@ -2227,6 +2234,13 @@ impl X11ClientState {
+     }
+ }
+ 
++/// ui-bench patch: whether `GPUI_UNTHROTTLED=1` asks for frames without display pacing.
++fn unthrottled() -> bool {
++    static UNTHROTTLED: std::sync::LazyLock<bool> =
++        std::sync::LazyLock::new(|| std::env::var_os("GPUI_UNTHROTTLED").is_some_and(|v| v == "1"));
++    *UNTHROTTLED
++}
++
+ // Adapted from:
+ // https://docs.rs/winit/0.29.11/src/winit/platform_impl/linux/x11/monitor.rs.html#103-111
+ pub fn mode_refresh_rate(mode: &randr::ModeInfo) -> Duration {
+diff --git a/gpui_platform_linux-0.3.0/src/linux/x11/window.rs b/gpui_platform_linux-0.3.0/src/linux/x11/window.rs
+index f86d609..59136b9 100644
+--- a/gpui_platform_linux-0.3.0/src/linux/x11/window.rs
++++ b/gpui_platform_linux-0.3.0/src/linux/x11/window.rs
+@@ -284,6 +284,8 @@ pub struct X11WindowState {
+     visibility: WindowVisibility,
+     hovered: bool,
+     force_render_after_recovery: bool,
++    /// ui-bench patch: whether the window drew since its refresh loop last asked.
++    presented: bool,
+     fullscreen: bool,
+     client_side_decorations_supported: bool,
+     decorations: WindowDecorations,
+@@ -848,6 +850,7 @@ impl X11WindowState {
+                 visibility: WindowVisibility::Hidden,
+                 hovered: false,
+                 force_render_after_recovery: false,
++                presented: false,
+                 fullscreen: false,
+                 maximized_vertical: false,
+                 maximized_horizontal: false,
+@@ -1214,6 +1217,11 @@ impl X11WindowStatePtr {
+         }
+     }
+ 
++    /// ui-bench patch: whether the window drew since the last call.
++    pub fn take_presented(&self) -> bool {
++        std::mem::take(&mut self.state.borrow_mut().presented)
++    }
++
+     pub fn handle_input(&self, input: PlatformInput) {
+         if self.is_blocked() {
+             return;
+@@ -1806,6 +1814,7 @@ impl PlatformWindow for X11Window {
+         }
+ 
+         renderer.draw(scene);
++        inner.presented = true;
+ 
+         if renderer.needs_redraw() {
+             inner.force_render_after_recovery = true;
+diff --git a/gpui_renderer_wgpu-0.3.0/Cargo.toml b/gpui_renderer_wgpu-0.3.0/Cargo.toml
+index 6d39194..29e69b2 100644
+--- a/gpui_renderer_wgpu-0.3.0/Cargo.toml
++++ b/gpui_renderer_wgpu-0.3.0/Cargo.toml
+@@ -215,3 +215,6 @@ priority = -1
+ [lints.rust.unexpected_cfgs]
+ level = "allow"
+ priority = 0
++
++# ui-bench patch: built from ui-bench-gpui's target/, not part of an enclosing workspace.
++[workspace]
+diff --git a/gpui_renderer_wgpu-0.3.0/src/wgpu_renderer.rs b/gpui_renderer_wgpu-0.3.0/src/wgpu_renderer.rs
+index b25f2f4..57f3302 100644
+--- a/gpui_renderer_wgpu-0.3.0/src/wgpu_renderer.rs
++++ b/gpui_renderer_wgpu-0.3.0/src/wgpu_renderer.rs
+@@ -467,7 +467,7 @@ impl WgpuRenderer {
+             );
+         }
+ 
+-        let surface_config = wgpu::SurfaceConfiguration {
++        let mut surface_config = wgpu::SurfaceConfiguration {
+             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+             format: surface_format,
+             color_space: wgpu::SurfaceColorSpace::Auto,
+@@ -481,6 +481,17 @@ impl WgpuRenderer {
+             alpha_mode,
+             view_formats: vec![],
+         };
++        // ui-bench patch: with GPUI_UNTHROTTLED=1, present without waiting for
++        // vblank (Immediate, else Mailbox), so frames are not paced by the display.
++        if std::env::var_os("GPUI_UNTHROTTLED").is_some_and(|v| v == "1") {
++            let mode = [wgpu::PresentMode::Immediate, wgpu::PresentMode::Mailbox]
++                .into_iter()
++                .find(|mode| surface_caps.present_modes.contains(mode));
++            eprintln!("gpui (ui-bench patch): GPUI_UNTHROTTLED=1: present mode {mode:?}");
++            if let Some(mode) = mode {
++                surface_config.present_mode = mode;
++            }
++        }
+ 
+         Ok((surface_config, transparent_alpha_mode, opaque_alpha_mode))
+     }

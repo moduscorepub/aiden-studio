@@ -1,0 +1,50 @@
+/* ============ shell: the Geist shell's own controls and its deltas over kit's widget skins (kit's base.css) ============ */
+#ambient {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(48% 40% at 72% -12%, rgb(from var(--a1) r g b/10%), transparent 70%),
+		radial-gradient(34% 34% at 98% -6%, rgb(from var(--a2) r g b/9%), transparent 70%);
+	[data-theme='dark'] & {
+		display: none;
+	}
+}
+:where(#topbar) .logo {
+	width: 32px;
+	height: 32px;
+	display: grid;
+	place-items: center;
+	border-radius: 8px;
+	color: var(--t1);
+	transition:
+		background-color 0.15s var(--ease),
+		transform 0.3s var(--out);
+	&:hover {
+		background: var(--fill-2);
+		transition:
+			background-color 0s,
+			transform 0.3s var(--out);
+	}
+	&:active {
+		transform: scale(0.97);
+		transition: transform 0.1s var(--out);
+	}
+}
+.slash {
+	color: var(--t4);
+	margin: 0 1px;
+}
+.spacer {
+	flex: 1;
+	min-width: 12px;
+}
+:where(button).tile:active {
+	transform: scale(0.97);
+}
+/* a sent accent button settles to a flat chip in the ok ink */
+.btn.accent.sent {
+	background: var(--fill-2);
+	color: var(--ok-ink);
+}

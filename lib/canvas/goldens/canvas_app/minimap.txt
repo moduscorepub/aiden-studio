@@ -1,0 +1,27 @@
+# The minimap (tldraw's): the view pill's map button shows it over the
+# pill — the shapes as boxes, the selection in the accent, the view's
+# frame — and a drag from the frame pans the view. A finger sizes it for
+# touch; narrow views put it under the pill.
+size 1440 900
+seed demo
+select 1
+wait 300
+click ".cv-nav .cv-btn[aria-label=Minimap]"
+wait 400
+shot minimap
+down 124 770
+move 132 767
+move 144 762
+move 156 757
+move 164 752
+up 164 752
+wait 300
+shot minimap-dragged
+touch down 1 40 720
+wait 50
+touch up 1 40 720
+wait 700
+shot minimap-touch
+size 900 700
+wait 400
+shot minimap-narrow

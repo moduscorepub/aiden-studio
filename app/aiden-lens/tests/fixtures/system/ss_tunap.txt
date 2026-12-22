@@ -1,0 +1,6 @@
+Netid State     Recv-Q Send-Q          Local Address:Port        Peer Address:Port Process
+udp   UNCONN    0      0             127.0.0.53%lo:53              0.0.0.0:*     users:(("systemd-resolve",pid=612,fd=13))
+tcp   LISTEN    0      128                 0.0.0.0:22              0.0.0.0:*     users:(("sshd",pid=1021,fd=3))
+tcp   ESTAB     0      36             10.0.2.15:22              10.0.2.2:53422 users:(("sshd",pid=48213,fd=4),("sshd",pid=48160,fd=4))
+tcp   TIME-WAIT 0      0              10.0.2.15:41236      151.101.1.69:443
+tcp   CLOSE-WAIT 1     0              10.0.2.15:52110      140.82.112.4:443   users:(("code",pid=7712,fd=41))

@@ -1,0 +1,4 @@
+  PID USER  %CPU %MEM    RSS      VSZ ARGS
+    1 root   0.4  0.0  41632 488723536 /sbin/launchd
+42106 alice 92.3  0.0  44768 488810832 /opt/homebrew/bin/python3 -u /var/folders/06/T/runner.py --mode fast
+ 5120 alice 55.0 12.4 1651200 499202400 cargo build --release

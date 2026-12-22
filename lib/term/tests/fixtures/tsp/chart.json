@@ -1,0 +1,240 @@
+{
+	"about": "chart: heatmap cells/tips/labels and bars/spark series are plain props, merged by set",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"h",
+						"main",
+						null,
+						{
+							"id": "h",
+							"k": "chart",
+							"p": {
+								"kind": "heatmap",
+								"cells": [
+									[
+										0,
+										0.2,
+										null
+									],
+									[
+										1,
+										0.6,
+										0
+									]
+								],
+								"cols": [
+									{
+										"at": 0,
+										"label": "Sep"
+									}
+								],
+								"rows": [
+									"M",
+									""
+								],
+								"tips": [
+									[
+										null,
+										"Mon 28 Sep · $0.13 · 2 requests",
+										null
+									],
+									[
+										null,
+										null,
+										null
+									]
+								],
+								"token": "accent",
+								"summary": "$0.13 · 2 requests · last 53 weeks",
+								"size": "md"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"h",
+						{
+							"cells": [
+								[
+									0.4,
+									0.2,
+									1
+								],
+								[
+									1,
+									0.6,
+									0
+								]
+							]
+						}
+					],
+					[
+						"add",
+						"b",
+						"main",
+						null,
+						{
+							"id": "b",
+							"k": "chart",
+							"p": {
+								"kind": "bars",
+								"series": [
+									{
+										"label": "Mon",
+										"value": 3,
+										"title": "Mon · 3"
+									},
+									{
+										"value": 1
+									}
+								],
+								"token": "statusLineCost",
+								"size": "sm"
+							}
+						}
+					],
+					[
+						"set",
+						"b",
+						{
+							"kind": "spark"
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "h",
+							"k": "chart",
+							"p": {
+								"kind": "heatmap",
+								"cells": [
+									[
+										0.4,
+										0.2,
+										1
+									],
+									[
+										1,
+										0.6,
+										0
+									]
+								],
+								"cols": [
+									{
+										"at": 0,
+										"label": "Sep"
+									}
+								],
+								"rows": [
+									"M",
+									""
+								],
+								"tips": [
+									[
+										null,
+										"Mon 28 Sep · $0.13 · 2 requests",
+										null
+									],
+									[
+										null,
+										null,
+										null
+									]
+								],
+								"token": "accent",
+								"summary": "$0.13 · 2 requests · last 53 weeks",
+								"size": "md"
+							}
+						},
+						{
+							"id": "b",
+							"k": "chart",
+							"p": {
+								"kind": "spark",
+								"series": [
+									{
+										"label": "Mon",
+										"value": 3,
+										"title": "Mon · 3"
+									},
+									{
+										"value": 1
+									}
+								],
+								"token": "statusLineCost",
+								"size": "sm"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

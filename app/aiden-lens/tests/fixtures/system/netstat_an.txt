@@ -1,0 +1,26 @@
+Active Internet connections (including servers)
+Proto Recv-Q Send-Q  Local Address          Foreign Address        (state)    
+tcp4       0      0  192.168.10.222.51785   160.79.104.10.443      ESTABLISHED
+tcp4       0      0  192.168.10.222.51782   172.217.113.4.443      ESTABLISHED
+tcp4       0      0  192.168.10.222.51779   160.79.104.10.443      ESTABLISHED
+tcp4       0      0  192.168.10.222.51776   34.36.133.15.443       ESTABLISHED
+tcp4       0      0  192.168.10.222.51775   34.36.133.15.443       ESTABLISHED
+tcp4       0      0  192.168.10.222.51774   34.36.133.15.443       ESTABLISHED
+tcp4       0      0  127.0.0.1.50624        *.*                    LISTEN     
+tcp46      0      0  *.4820                 *.*                    LISTEN     
+tcp46      0      0  *.51163                *.*                    LISTEN     
+tcp46      0      0  *.51164                *.*                    LISTEN     
+tcp46      0      0  *.51162                *.*                    LISTEN     
+tcp4       0      0  192.168.10.222.50106   104.26.1.147.443       TIME_WAIT  
+tcp4       0      0  192.168.10.222.50387   104.18.32.47.443       TIME_WAIT  
+tcp4       0      0  192.168.10.222.49261   172.217.114.4.443      CLOSE_WAIT 
+tcp4      24      0  192.168.10.222.64515   79.125.71.5.443        CLOSE_WAIT 
+udp4       0      0  *.41641                *.*                               
+udp6       0      0  *.41641                *.*                               
+udp46      0      0  *.5353                 *.*                               
+Active Multipath Internet connections
+Proto/ID  Flags      Local Address          Foreign Address        (state)    
+Active LOCAL (UNIX) domain sockets
+Address          Type   Recv-Q Send-Q            Inode             Conn             Refs          Nextref Addr
+321c8d8ea5e3f90a stream      0      0                0 779f1dc746328088                0                0
+779f1dc746328088 stream      0      0                0 321c8d8ea5e3f90a                0                0

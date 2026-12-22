@@ -1,0 +1,7 @@
+{
+	"src": "- [ ] open\n- [x] done\n- [X] done upper\n- [y] not a task\n- [ ]no space\n- plain in task list\n  - [x] nested done",
+	"skipTitle": true,
+	"html": "<ul class=\"tasks\"><li class=\"task\"><span class=\"cb\"></span><span class=\"li-t\">open</span></li><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">done</span></li><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">done upper</span></li><li><span class=\"li-t\">[y] not a task</span></li><li><span class=\"li-t\">[ ]no space</span></li><li><span class=\"li-t\">plain in task list<ul class=\"tasks\"><li class=\"task done\"><span class=\"cb on\"><svg class=\"ico\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg></span><span class=\"li-t\">nested done</span></li></ul></span></li></ul>",
+	"mermaid": [],
+	"heads": []
+}

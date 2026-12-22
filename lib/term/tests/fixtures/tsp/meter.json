@@ -1,0 +1,255 @@
+{
+	"about": "meter: value, parts, marks and thresholds are plain props merged by set; a meter can sit inside a status seg",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"st",
+						"dock",
+						null,
+						{
+							"id": "st",
+							"k": "status",
+							"p": {
+								"role": "omp.status"
+							},
+							"c": [
+								{
+									"id": "ctx",
+									"k": "seg",
+									"p": {
+										"role": "omp.status.context_pct",
+										"side": "left",
+										"priority": 9,
+										"spans": [
+											{
+												"t": "9%",
+												"s": "statusLineContext"
+											}
+										],
+										"title": "Context 9% · auto-compact at 80%"
+									},
+									"c": [
+										{
+											"id": "ctx.m",
+											"k": "meter",
+											"p": {
+												"value": 0.09,
+												"style": "ring",
+												"size": "sm",
+												"thresholds": {
+													"warn": 0.7,
+													"bad": 0.9
+												},
+												"marks": [
+													{
+														"at": 0.8,
+														"title": "Auto-compact at 80%"
+													}
+												]
+											}
+										}
+									]
+								}
+							]
+						}
+					],
+					[
+						"add",
+						"b",
+						"main",
+						null,
+						{
+							"id": "b",
+							"k": "meter",
+							"p": {
+								"value": 0.5,
+								"style": "blocks",
+								"size": "md",
+								"parts": [
+									{
+										"value": 0.3,
+										"token": "accent",
+										"label": "System"
+									},
+									{
+										"value": 0.2,
+										"token": "warning",
+										"label": "Tools",
+										"hatch": true
+									}
+								],
+								"label": "50%"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"set",
+						"ctx.m",
+						{
+							"value": 0.75
+						}
+					],
+					[
+						"set",
+						"ctx",
+						{
+							"spans": [
+								{
+									"t": "75%",
+									"s": "statusLineContext"
+								}
+							]
+						}
+					],
+					[
+						"set",
+						"b",
+						{
+							"style": "bar"
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "b",
+							"k": "meter",
+							"p": {
+								"value": 0.5,
+								"style": "bar",
+								"size": "md",
+								"parts": [
+									{
+										"value": 0.3,
+										"token": "accent",
+										"label": "System"
+									},
+									{
+										"value": 0.2,
+										"token": "warning",
+										"label": "Tools",
+										"hatch": true
+									}
+								],
+								"label": "50%"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col",
+					"c": [
+						{
+							"id": "st",
+							"k": "status",
+							"p": {
+								"role": "omp.status"
+							},
+							"c": [
+								{
+									"id": "ctx",
+									"k": "seg",
+									"p": {
+										"role": "omp.status.context_pct",
+										"side": "left",
+										"priority": 9,
+										"spans": [
+											{
+												"t": "75%",
+												"s": "statusLineContext"
+											}
+										],
+										"title": "Context 9% · auto-compact at 80%"
+									},
+									"c": [
+										{
+											"id": "ctx.m",
+											"k": "meter",
+											"p": {
+												"value": 0.75,
+												"style": "ring",
+												"size": "sm",
+												"thresholds": {
+													"warn": 0.7,
+													"bad": 0.9
+												},
+												"marks": [
+													{
+														"at": 0.8,
+														"title": "Auto-compact at 80%"
+													}
+												]
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

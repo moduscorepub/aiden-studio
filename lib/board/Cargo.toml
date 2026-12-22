@@ -1,0 +1,16 @@
+[package]
+name = "aiden-board"
+description = "UI-free Markdown task board engine behind Aiden's board block: kanban lanes and cards read from and written back to a task file (a TODO.md, an Obsidian Kanban board) byte for byte, card metadata (tags, due dates, links), board edits with done-lane semantics and undo history."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+aiden-i18n.workspace = true
+aiden-diff.workspace = true
+xutf.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+# Every primary effect below is configured in effects.css.
+# Rust handlers only change classes/text or request the CSS-described capture.
+fx-reset
+wait 32
+freeze-anims
+click "#shape-toggle"
+motion-at 180
+shot css-shape-topology-mid
+click "#colors-start"
+motion-at 450
+shot css-color-field-mesh-perimeter
+click "#glyph-reveal"
+motion-at 160
+shot css-glyph-reveal
+click "#glyph-morph"
+motion-at 160
+shot css-glyph-morph
+click "#glyph-roll"
+motion-at 150
+shot css-numeric-roll
+click "#ripple-start"
+motion-at 220
+shot css-ripple
+click "#particles-start"
+motion-at 250
+shot css-particles
+fx-cancel
+fx-start warp
+motion-at 350
+shot css-snapshot-warp-filter
+fx-start dissolve
+motion-at 350
+shot css-dissolve-filter
+fx-cancel
+fx-start physics
+motion-at 130
+shot css-follow-squash-spring
+fx-cancel
+wait 16
+fx-assert idle
+fx-assert released
+shot css-cancelled

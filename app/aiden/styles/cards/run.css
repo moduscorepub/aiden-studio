@@ -1,0 +1,241 @@
+/* The Last command widget's card (view/widgets/cards/run.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-run-*`.
+
+   .wgc[data-state=running|ended]
+     .wgc-head > .wgc-run-badge[data-tone=ok|warn|bad|live|rest]
+     .wgc-run-cmd      the command line in a well (❯ · line, 3 lines at most)
+     .wgc-run-stats    three facts: label over a tabular value
+     .wgc-run-meter    the progress a running program reports
+     .wgc-run-earlier  the commands before: .wgc-run-row[data-tone]
+     .wgc-foot         copy tools · Show output · Run again / Interrupt
+                       (.wgc-btn; .wgc-run-kbd its keycap) */
+
+.wgc[data-widget='run'] {
+	width: 336px;
+
+	.wgc-run-badge {
+		width: 18px;
+		height: 18px;
+		margin: -1px 0;
+		border-radius: 999px;
+		color: var(--t2);
+		svg {
+			width: 10px;
+			height: 10px;
+			stroke-width: 2.2;
+		}
+		&[data-tone='ok'] {
+			color: var(--ok-ink);
+			background: var(--ok-tint);
+		}
+		&[data-tone='warn'] {
+			color: var(--warn-ink);
+			background: var(--warn-tint-strong);
+		}
+		&[data-tone='bad'] {
+			color: var(--bad-ink);
+			background: var(--bad-tint);
+		}
+		&[data-tone='live'] {
+			background: var(--live-tint);
+		}
+		&[data-tone='rest'] {
+			background: var(--fill-2);
+		}
+	}
+	&[data-state='running'] .wgc-meta {
+		color: var(--t2);
+	}
+
+	.wgc-run-cmd {
+		display: flex;
+		align-items: baseline;
+		gap: 7px;
+		margin: 2px 12px 0;
+		padding: 6px 10px 7px 9px;
+		border-radius: 8px;
+		font: 12px/17px var(--mono);
+		color: var(--t1);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+	}
+	.wgc-run-ps {
+		flex: none;
+		color: var(--t4);
+	}
+	&[data-state='running'] .wgc-run-ps {
+		color: var(--live-ink);
+	}
+	.wgc-run-line {
+		flex: 1;
+		min-width: 0;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+		&.none {
+			font: 11.5px/17px var(--sans);
+			color: var(--t3);
+		}
+	}
+
+	.wgc-run-stats {
+		display: flex;
+		gap: 12px;
+		padding: 10px 12px 11px;
+	}
+	.wgc-run-stat {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 1px;
+		min-width: 0;
+	}
+	.wgc-run-sk {
+		font-size: 11px;
+		line-height: 14px;
+		color: var(--t3);
+	}
+	.wgc-run-sv {
+		overflow: hidden;
+		font: 12px/16px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t1);
+		&[data-tone='ok'] {
+			color: var(--ok-ink);
+		}
+		&[data-tone='warn'] {
+			color: var(--warn-ink);
+		}
+		&[data-tone='bad'] {
+			color: var(--bad-ink);
+		}
+	}
+
+	.wgc-run-meter {
+		margin: -3px 12px 11px;
+		--wgc-fill: var(--live);
+		&.sweep .wgc-fill {
+			transition: none;
+			animation: wgc-run-sweep 1.4s var(--ease) infinite;
+		}
+	}
+
+	.wgc-run-earlier {
+		padding: 7px 6px 6px;
+		.wgc-sh {
+			padding: 0 6px;
+		}
+	}
+	.wgc-run-count {
+		font: 11px var(--sans);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.wgc-run-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 24px;
+		padding: 0 6px;
+		border-radius: 6px;
+		font: 11.5px/24px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+		&.jumps:hover {
+			background: var(--fill-2);
+		}
+		&:hover {
+			.wgc-run-took,
+			.wgc-run-ago {
+				display: none;
+			}
+			.wgc-run-tools {
+				display: flex;
+			}
+		}
+		&[data-tone='ok'] .wgc-run-mark {
+			color: var(--ok-ink);
+		}
+		&[data-tone='warn'] {
+			.wgc-run-mark,
+			.wgc-run-code {
+				color: var(--warn-ink);
+			}
+		}
+		&[data-tone='bad'] {
+			.wgc-run-mark,
+			.wgc-run-code {
+				color: var(--bad-ink);
+			}
+		}
+	}
+	.wgc-run-mark {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 12px;
+		height: 12px;
+		svg {
+			width: 10px;
+			height: 10px;
+			stroke-width: 2.2;
+		}
+	}
+	.wgc-run-rl {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-family: var(--mono);
+		color: var(--t1);
+	}
+	.wgc-run-code {
+		flex: none;
+	}
+	.wgc-run-took {
+		flex: none;
+		min-width: 44px;
+		text-align: right;
+	}
+	.wgc-run-ago {
+		flex: none;
+		min-width: 22px;
+		text-align: right;
+		color: var(--t4);
+	}
+	.wgc-run-tools {
+		display: none;
+		flex: none;
+		gap: 2px;
+		margin-right: -4px;
+		.wgc-act {
+			width: 20px;
+			height: 20px;
+			svg {
+				width: 12px;
+				height: 12px;
+			}
+		}
+	}
+
+	.wgc-run-kbd {
+		margin-left: 1px;
+		font: 10.5px var(--sans);
+		color: var(--t3);
+	}
+}
+
+@keyframes wgc-run-sweep {
+	from {
+		transform: translateX(-32%);
+	}
+	to {
+		transform: translateX(100%);
+	}
+}

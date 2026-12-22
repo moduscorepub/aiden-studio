@@ -1,0 +1,193 @@
+# GitHub blocks: the lists of pull requests, issues and Actions runs.
+
+[github_list.states]
+en = "State"
+fr = "État"
+
+[github_list.state.open]
+en = "Open"
+fr = "Ouvrir"
+
+[github_list.state.closed]
+en = "Closed"
+fr = "Fermée"
+
+[github_list.state.merged]
+en = "Merged"
+fr = "Fusionnée"
+
+[github_list.state.all]
+en = "All"
+fr = "Tout"
+
+[github_list.search_pulls]
+en = "Search pull requests"
+fr = "Rechercher des pull requests"
+
+[github_list.search_issues]
+en = "Search issues"
+fr = "Rechercher des tickets"
+
+[github_list.clear_search]
+en = "Clear search"
+fr = "Effacer la recherche"
+
+[github_list.clear_filters]
+en = "Clear filters"
+fr = "Effacer les filtres"
+
+[github_list.meta.opened]
+en = "#{number} opened {ago} by {author}"
+fr = "#{number} ouverte {ago} par {author}"
+
+[github_list.meta.merged]
+en = "#{number} by {author} was merged {ago}"
+fr = "#{number} par {author} a été fusionnée {ago}"
+
+[github_list.meta.closed]
+en = "#{number} by {author} was closed {ago}"
+fr = "#{number} par {author} a été fermée {ago}"
+
+[github_list.checks]
+en = "Checks: {outcome}"
+fr = "Vérifications : {outcome}"
+
+[github_list.review.approved]
+en = "Approved"
+fr = "Approuvé"
+
+[github_list.review.changes]
+en = "Changes requested"
+fr = "Modifications demandées"
+
+[github_list.review.required]
+en = "Review required"
+fr = "Relecture requise"
+
+[github_list.linked]
+en = "{count, plural, one {{count} linked pull request} other {{count} linked pull requests}}"
+fr = "{count, plural, one {{count} pull request liée} many {{count} pull requests liées} other {{count} pull requests liées}}"
+
+[github_list.comments]
+en = "{count, plural, one {{count} comment} other {{count} comments}}"
+fr = "{count, plural, one {{count} commentaire} many {{count} commentaires} other {{count} commentaires}}"
+
+[github_list.assigned]
+en = "Assigned to {people}"
+fr = "Assigné à {people}"
+
+[github_list.more]
+en = "Show more"
+fr = "Afficher plus"
+
+[github_list.retry]
+en = "Try again"
+fr = "Réessayer"
+
+[github_list.empty.query]
+en = "No results match"
+fr = "Aucun résultat ne correspond"
+
+[github_list.empty.pulls_open]
+en = "No open pull requests"
+fr = "Aucune pull request ouverte"
+
+[github_list.empty.pulls_closed]
+en = "No closed pull requests"
+fr = "Aucune pull request fermée"
+
+[github_list.empty.pulls_merged]
+en = "No merged pull requests"
+fr = "Aucune pull request fusionnée"
+
+[github_list.empty.pulls]
+en = "No pull requests yet"
+fr = "Aucune pull request pour le moment"
+
+[github_list.empty.issues_open]
+en = "No open issues"
+fr = "Aucune issue ouverte"
+
+[github_list.empty.issues_closed]
+en = "No closed issues"
+fr = "Aucune issue fermée"
+
+[github_list.empty.issues]
+en = "No issues yet"
+fr = "Aucune issue pour le moment"
+
+[github_list.empty.runs]
+en = "No workflow runs yet"
+fr = "Aucune exécution de workflow pour le moment"
+
+[github_list.empty.runs_query]
+en = "No runs match"
+fr = "Aucune exécution ne correspond"
+
+[github_list.workflows]
+en = "Workflows"
+fr = "Workflows"
+
+[github_list.all_workflows]
+en = "All workflows"
+fr = "Tous les workflows"
+
+[github_list.statuses]
+en = "Status"
+fr = "Statut"
+
+[github_list.status.all]
+en = "All"
+fr = "Tout"
+
+[github_list.status.running]
+en = "In progress"
+fr = "En cours"
+
+[github_list.status.success]
+en = "Succeeded"
+fr = "Réussie"
+
+[github_list.status.failure]
+en = "Failed"
+fr = "Échec"
+
+[github_list.branch]
+en = "Branch"
+fr = "Branche"
+
+[github_list.actor]
+en = "Actor"
+fr = "Auteur"
+
+[github_list.run.meta]
+en = "{workflow} #{number}: {trigger}"
+fr = "{workflow} n° {number} : {trigger}"
+
+[github_list.run.push]
+en = "Commit {sha} pushed by {actor}"
+fr = "Commit {sha} poussé par {actor}"
+
+[github_list.run.pull]
+en = "Pull request #{number} by {actor}"
+fr = "Pull request n° {number} par {actor}"
+
+[github_list.run.pull_fork]
+en = "Pull request by {actor}"
+fr = "Pull request par {actor}"
+
+[github_list.run.schedule]
+en = "Scheduled"
+fr = "Planifié"
+
+[github_list.run.dispatch]
+en = "Manually run by {actor}"
+fr = "Exécuté manuellement par {actor}"
+
+[github_list.run.other]
+en = "{event} by {actor}"
+fr = "{event} par {actor}"
+
+[github_list.run.attempt]
+en = "Attempt {n}"
+fr = "Tentative {n}"

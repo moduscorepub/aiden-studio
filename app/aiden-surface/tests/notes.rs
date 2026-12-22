@@ -1,0 +1,281 @@
+//! Text ranges hosts read and mark (`aiden_surface::notes`): where a
+//! selection lies, by node and source bytes, and notes drawn over ranges
+//! that follow the text and hand clicks and hovers back.
+
+use serde_json::json;
+use aiden_math::Vec2;
+use aiden_term::surface::part::Chat;
+use aiden_ui::{NodeId, NodeKind};
+use aiden_surface::{
+	Output,
+	notes::{Look, Note, NoteAct, Of, Selected, TextRange},
+};
+
+use crate::support::Pane;
+
+/// A prompt `q` (in `p`) and a reply `r` holding Markdown `m` drawing
+/// `markdown` and a `text` node `t`.
+fn chat(markdown: &str) -> Pane {
+	let mut pane = Pane::new();
+	pane.main(&[
+		json!({"id": "p", "k": "col", "p": {"chatPart": "prompt"}, "c": [
+			{"id": "q", "k": "md", "p": {"text": "Is the build green?"}},
+		]}),
+		json!({"id": "r", "k": "col", "p": {"chatPart": "reply"}, "c": [
+			{"id": "m", "k": "md", "p": {"text": markdown}},
+			{"id": "t", "k": "text", "p": {"text": "plain words here"}},
+		]}),
+	]);
+	pane
+}
+
+/// The element holding the first text node under `el` reading `text`.
+fn holding(pane: &Pane, el: NodeId, text: &str) -> NodeId {
+	let ui = &pane.app.ui;
+	let mut stack = vec![el];
+	while let Some(n) = stack.pop() {
+		let node = ui.node(n);
+		match &node.kind {
+			NodeKind::Text(t) if &**t == text => return ui.parent(n).expect("in an element"),
+			NodeKind::Text(_) => {},
+			NodeKind::Element(_) => stack.extend(node.children.iter().rev()),
+		}
+	}
+	panic!("no {text:?} drawn");
+}
+
+/// Where the selection lies in the pane's view.
+fn selection(pane: &Pane) -> Vec<Selected> {
+	let surfaces = pane.screen.surfaces();
+	let surface = surfaces.live().expect("live surface");
+	pane.view.selection(&pane.app.ui, surface)
+}
+
+/// Double-clicks the word at `el`'s center.
+fn select_word(pane: &mut Pane, el: NodeId) {
+	let at = pane.app.ui.rect(el).raw().center();
+	pane.press(at, 1);
+	pane.release(at);
+	pane.press(at, 2);
+	pane.release(at);
+}
+
+/// The note outputs the view queued since the last take.
+fn note_outputs(pane: &mut Pane) -> Vec<(String, NoteAct)> {
+	pane
+		.view
+		.take()
+		.into_iter()
+		.filter_map(|out| match out {
+			Output::Note { owner, id, act } => Some((format!("{owner}/{id}"), act)),
+			_ => None,
+		})
+		.collect()
+}
+
+/// Note `id` of plugin `review` over `ranges`, with `badge`.
+fn note(id: &str, ranges: Vec<TextRange>, badge: Option<&str>) -> Note {
+	Note {
+		owner: "review".into(),
+		id: id.into(),
+		ranges,
+		badge: badge.map(str::to_owned),
+		..Note::default()
+	}
+}
+
+/// The viewport boxes of the drawn note marks.
+fn marks(pane: &mut Pane) -> Vec<aiden_ui::gfx::Rect> {
+	let marks = pane.app.ui.query_all(".sf-note-mark").expect("selector");
+	marks
+		.into_iter()
+		.map(|m| pane.app.ui.rect(m).raw())
+		.collect()
+}
+
+/// A word selected in rendered Markdown names the Markdown it was drawn
+/// from: the bytes inside `**…**`, not the drawn offsets, so the second
+/// `hello` of the same message tells apart from the first.
+#[test]
+fn a_selection_in_markdown_names_its_source_bytes_and_message() {
+	let mut pane = chat("Say **hello** to hello.");
+	let m = pane.el("m").expect("drawn");
+	let bold = holding(&pane, m, "hello");
+	select_word(&mut pane, bold);
+	assert_eq!(selection(&pane), [Selected {
+		range:   TextRange { node: "m".into(), from: 6, to: 11, of: Of::Source },
+		kind:    "md",
+		text:    "hello".into(),
+		message: Some("r".into()),
+		part:    Some(Chat::Reply),
+		thought: false,
+	}]);
+}
+
+/// A selection across both messages has a range per node it covers, in
+/// document order, each with its message; a `text` node counts what it
+/// draws.
+#[test]
+fn a_selection_across_messages_has_a_range_per_node() {
+	let mut pane = chat("All **42** tests pass.");
+	let (q, t) = (pane.el("q").expect("drawn"), pane.el("t").expect("drawn"));
+	let (from, to) = (pane.app.ui.rect(q).raw(), pane.app.ui.rect(t).raw());
+	pane.press(from.origin() + 1.0, 1);
+	pane.move_to(to.max() - 1.0);
+	pane.release(to.max() - 1.0);
+	let parts = selection(&pane);
+	let nodes: Vec<(&str, Option<&str>, Option<Chat>, Of)> = parts
+		.iter()
+		.map(|s| (s.range.node.as_str(), s.message.as_deref(), s.part, s.range.of))
+		.collect();
+	assert_eq!(nodes, [
+		("q", Some("p"), Some(Chat::Prompt), Of::Source),
+		("m", Some("r"), Some(Chat::Reply), Of::Source),
+		("t", Some("r"), Some(Chat::Reply), Of::Drawn),
+	]);
+	assert_eq!(parts[1].text, "All **42** tests pass.", "the whole Markdown, syntax kept");
+	assert_eq!((parts[1].range.from, parts[1].range.to), (0, 22));
+	assert_eq!(parts[2].range.from, 0);
+	assert!("plain words here".starts_with(&parts[2].text), "{:?}", parts[2].text);
+	// Nothing selected: nothing to say.
+	pane.app.ui.clear_selection();
+	assert!(selection(&pane).is_empty());
+}
+
+/// A note marks its range's line where the text is drawn, never in the
+/// text, and moves with it when the pane narrows and the text wraps.
+#[test]
+fn a_note_marks_its_range_and_follows_a_rewrap() {
+	let words = "word ".repeat(30);
+	let markdown = format!("{words}**target** end");
+	let mut pane = chat(&markdown);
+	let from = markdown.find("target").expect("in the source");
+	let range = TextRange { node: "m".into(), from, to: from + 6, of: Of::Source };
+	pane
+		.view
+		.set_notes(&mut pane.app.ui, vec![note("t1", vec![range], None)]);
+	pane.sync();
+	let m = pane.el("m").expect("drawn");
+	let target = holding(&pane, m, "target");
+	let near = |a: aiden_ui::gfx::Rect, b: aiden_ui::gfx::Rect| {
+		(a.x - b.x).abs() < 1.0 && (a.y - b.y).abs() < 2.0 && (a.w - b.w).abs() < 1.0
+	};
+	let drawn = marks(&mut pane);
+	let at = pane.app.ui.rect(target).raw();
+	assert_eq!(drawn.len(), 1, "one line");
+	assert!(near(drawn[0], at), "{:?} over {at:?}", drawn[0]);
+	// Narrower: the words wrap and the target moves; the mark moves with it.
+	pane.app.ui.set_viewport(320.0, 600.0, 1.0);
+	pane.sync();
+	let moved = pane.app.ui.rect(target).raw();
+	assert_ne!((moved.x, moved.y), (at.x, at.y), "the target moved");
+	let drawn = marks(&mut pane);
+	assert_eq!(drawn.len(), 1);
+	assert!(near(drawn[0], moved), "{:?} over {moved:?}", drawn[0]);
+	// The selection reads as without the note.
+	select_word(&mut pane, target);
+	assert_eq!(aiden_ui::input::selection_text(&pane.app.ui), "target");
+	// Taken off: no marks.
+	pane.view.set_notes(&mut pane.app.ui, Vec::new());
+	pane.sync();
+	assert!(marks(&mut pane).is_empty());
+}
+
+/// A range over two lines marks each; one over a node never drawn marks
+/// nothing; offsets past the text are cut to it.
+#[test]
+fn a_note_marks_every_line_it_spans_and_skips_what_is_not_drawn() {
+	let mut pane = Pane::new();
+	pane.app.ui.set_viewport(240.0, 600.0, 1.0);
+	pane.main(&[json!({"id": "t", "k": "text", "p": {
+		"text": "one two three four five six seven eight nine ten eleven twelve"}})]);
+	let ranges =
+		vec![TextRange { node: "t".into(), from: 0, to: 10_000, of: Of::Drawn }, TextRange {
+			node: "gone".into(),
+			from: 0,
+			to:   4,
+			of:   Of::Drawn,
+		}];
+	pane
+		.view
+		.set_notes(&mut pane.app.ui, vec![Note { look: Look::Underline, ..note("u", ranges, None) }]);
+	pane.sync();
+	let drawn = marks(&mut pane);
+	assert!(drawn.len() >= 2, "a mark per wrapped line: {drawn:?}");
+	assert!(drawn.windows(2).all(|w| w[1].y > w[0].y), "{drawn:?}");
+}
+
+/// Badges of notes on the same line stack down out of each other's way,
+/// zoomed too (a larger interface font), where a badge is taller in
+/// window px than its CSS height.
+#[test]
+fn badges_on_the_same_line_stack_without_overlap() {
+	for zoom in [1.0, 1.5] {
+		badges_stack_at(zoom);
+	}
+}
+
+fn badges_stack_at(zoom: f32) {
+	let mut pane = chat("one two six");
+	pane.app.ui.set_style(pane.host, format!("zoom:{zoom}"));
+	let notes = [("a", 0), ("b", 4), ("c", 8)]
+		.into_iter()
+		.map(|(id, from)| {
+			let range = TextRange { node: "m".into(), from, to: from + 3, of: Of::Source };
+			note(id, vec![range], Some("Question"))
+		})
+		.collect();
+	pane.view.set_notes(&mut pane.app.ui, notes);
+	pane.sync();
+	let badges = pane.app.ui.query_all(".sf-note-badge").expect("selector");
+	assert_eq!(badges.len(), 3);
+	for pair in badges.windows(2) {
+		let above = pane.app.ui.rect(pair[0]).raw();
+		let below = pane.app.ui.rect(pair[1]).raw();
+		assert!(above.bottom() < below.y, "zoom {zoom}: {above:?} and {below:?}");
+	}
+}
+
+/// A click on a note's badge, or a plain one on its text, hands the owner
+/// the note; the pointer coming onto it and leaving does too. A click that
+/// selects nothing elsewhere hands nothing.
+#[test]
+fn clicks_and_hovers_reach_the_notes_owner() {
+	let mut pane = chat("Say **hello** to hello.");
+	let range = TextRange { node: "m".into(), from: 6, to: 11, of: Of::Source };
+	pane
+		.view
+		.set_notes(&mut pane.app.ui, vec![note("q1", vec![range], Some("Question"))]);
+	pane.sync();
+	let badge = pane.app.ui.query_all(".sf-note-badge").expect("selector");
+	assert_eq!(badge.len(), 1);
+	let clicks = |pane: &mut Pane| -> Vec<String> {
+		note_outputs(pane)
+			.into_iter()
+			.filter(|(_, act)| *act == NoteAct::Click)
+			.map(|(note, _)| note)
+			.collect()
+	};
+	pane.click(badge[0]);
+	assert_eq!(clicks(&mut pane), ["review/q1"]);
+	let m = pane.el("m").expect("drawn");
+	let bold = pane.app.ui.rect(holding(&pane, m, "hello")).raw();
+	pane.press(bold.center(), 1);
+	pane.release(bold.center());
+	assert_eq!(clicks(&mut pane), ["review/q1"]);
+	let q = pane.el("q").expect("drawn");
+	let elsewhere = pane.app.ui.rect(q).raw().center();
+	pane.press(elsewhere, 1);
+	pane.release(elsewhere);
+	assert!(clicks(&mut pane).is_empty());
+	// Hovers: from off the note, onto it, along it and off again.
+	pane.move_to(elsewhere);
+	note_outputs(&mut pane);
+	pane.move_to(bold.center());
+	pane.move_to(bold.center() + Vec2::new(1.0, 0.0));
+	pane.move_to(elsewhere);
+	assert_eq!(note_outputs(&mut pane), [
+		("review/q1".into(), NoteAct::Enter),
+		("review/q1".into(), NoteAct::Leave),
+	]);
+}

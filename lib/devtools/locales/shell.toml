@@ -1,0 +1,183 @@
+[command.bad_argument]
+en = "devtools: expected open|close, got {actual}"
+fr = "devtools : open|close attendu, {actual} reçu"
+
+[command.fps_arity]
+en = "fps: expected at most 1 argument, got {n}"
+fr = "fps : 1 argument au maximum, {n} reçu(s)"
+
+[command.fps_bad_argument]
+en = "fps: expected on|off, got {actual}"
+fr = "fps : on|off attendu, {actual} reçu"
+
+[command.open_failed]
+en = "devtools: {why}"
+fr = "devtools : {why}"
+
+[command.usage]
+en = "devtools: expected `open [quiet]` or `close`"
+fr = "devtools : `open [quiet]` ou `close` attendu"
+
+[shell.close]
+en = "Close DevTools"
+fr = "Fermer DevTools"
+
+[shell.close_drawer]
+en = "Close drawer"
+fr = "Fermer le volet"
+
+[shell.close_drawer_hint]
+en = "Close drawer  Esc"
+fr = "Fermer le volet  Esc"
+
+[shell.device]
+en = "Toggle device toolbar"
+fr = "Afficher ou masquer la barre d’outils des appareils"
+
+[shell.device_hint]
+en = "Toggle device toolbar  ⇧⌘M"
+fr = "Afficher ou masquer la barre d’outils des appareils  ⇧⌘M"
+
+[shell.drawer]
+en = "Drawer"
+fr = "Volet"
+
+[shell.element_details]
+en = "Element details"
+fr = "Détails de l’élément"
+
+[shell.inspection]
+en = "Select an element to inspect"
+fr = "Sélectionner un élément à inspecter"
+
+[shell.inspection_hint]
+en = "Select an element to inspect  ⇧⌘C"
+fr = "Sélectionner un élément à inspecter  ⇧⌘C"
+
+[shell.more]
+en = "More panels"
+fr = "Autres panneaux"
+
+[shell.name]
+en = "DevTools"
+fr = "DevTools"
+
+[shell.panels]
+en = "Panels"
+fr = "Panneaux"
+
+[shell.resize_drawer]
+en = "Resize drawer"
+fr = "Redimensionner le volet"
+
+[shell.resize_sidebar]
+en = "Resize sidebar"
+fr = "Redimensionner la barre latérale"
+
+[shell.settings]
+en = "Settings"
+fr = "Paramètres"
+
+[shell.theme]
+en = "Theme"
+fr = "Thème"
+
+[shell.theme_dark]
+en = "Dark"
+fr = "Sombre"
+
+[shell.theme_light]
+en = "Light"
+fr = "Clair"
+
+[shell.theme_system]
+en = "System"
+fr = "Système"
+
+[shell.title]
+en = "DevTools — {title}"
+fr = "DevTools — {title}"
+
+[tabs.accessibility]
+en = "Accessibility"
+fr = "Accessibilité"
+
+[tabs.animations]
+en = "Animations"
+fr = "Animations"
+
+[tabs.application]
+en = "Application"
+fr = "Application"
+
+[tabs.audits]
+en = "Audits"
+fr = "Audits"
+
+[tabs.changes]
+en = "Changes"
+fr = "Modifications"
+
+[tabs.computed]
+en = "Computed"
+fr = "Styles calculés"
+
+[tabs.console]
+en = "Console"
+fr = "Console"
+
+[tabs.elements]
+en = "Elements"
+fr = "Éléments"
+
+[tabs.event_listeners]
+en = "Event Listeners"
+fr = "Écouteurs d’événements"
+
+[tabs.layers]
+en = "Layers"
+fr = "Couches"
+
+[tabs.layout]
+en = "Layout"
+fr = "Mise en page"
+
+[tabs.memory]
+en = "Memory"
+fr = "Mémoire"
+
+[tabs.performance]
+en = "Performance"
+fr = "Performances"
+
+[tabs.properties]
+en = "Properties"
+fr = "Propriétés"
+
+[tabs.recorder]
+en = "Recorder"
+fr = "Enregistreur"
+
+[tabs.rendering]
+en = "Rendering"
+fr = "Rendu"
+
+[tabs.sources]
+en = "Sources"
+fr = "Sources"
+
+[tabs.styles]
+en = "Styles"
+fr = "Styles"
+
+[command.devtools_help]
+en = "open the devtools on the main window or document (Chrome's: elements, styles, console, sources, performance, …) as the window or document `devtools`, which `target devtools` then drives, or close them; `open quiet` omits informational and debug process logs from a new Console; in a window ⌥⌘I (Ctrl+Shift+I off macOS) or F12 opens and closes them, unless the app binds the toggle in its own keymap"
+fr = "ouvrir les DevTools de la fenêtre ou du document principal sous le nom de fenêtre ou de document `devtools`, puis les piloter avec `target devtools`, ou les fermer (outils de Chrome : éléments, styles, console, sources, performances, …) ; `open quiet` n’affiche pas les journaux d’information et de débogage des processus dans une nouvelle console ; dans une fenêtre, ⌥⌘I (Ctrl+Shift+I hors macOS) ou F12 ouvre ou ferme les DevTools, sauf si l’application définit un raccourci pour cette action dans sa propre configuration"
+
+[command.fps_help]
+en = "show the FPS meter (frames drawn per second, in the bottom-right corner) on the main window or document, hide it, or toggle it without an argument"
+fr = "afficher le compteur FPS (images dessinées par seconde, en bas à droite) dans la fenêtre ou le document principal, le masquer ou alterner entre les deux sans argument"
+
+[node.gone]
+en = "(gone)"
+fr = "(disparu)"

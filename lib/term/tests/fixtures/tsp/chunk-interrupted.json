@@ -1,0 +1,120 @@
+{
+	"about": "a chunk sequence interrupted by another TSP message is dropped with an error; the interrupting message applies",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					]
+				]
+			}
+		},
+		{
+			"raw": "\u001b_tsp;f;c=a;m=1;{\"sf\":\"s1\",\"s\":2,\"ops\":[[\"add\",\"t1\",\"main\",null,\u001b\\",
+			"delivers": null
+		},
+		{
+			"raw": "\u001b_tsp;f;{\"sf\":\"s1\",\"s\":3,\"ops\":[[\"add\",\"t2\",\"main\",null,{\"id\":\"t2\",\"k\":\"text\",\"p\":{\"text\":\"kept\"}}]]}\u001b\\",
+			"delivers": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"add",
+						"t2",
+						"main",
+						null,
+						{
+							"id": "t2",
+							"k": "text",
+							"p": {
+								"text": "kept"
+							}
+						}
+					]
+				]
+			}
+		},
+		{
+			"raw": "\u001b_tsp;f;c=a;{\"id\":\"t1\",\"k\":\"text\"}]]}\u001b\\",
+			"delivers": null
+		},
+		{
+			"raw": "\u001b_tsp;zz;ignored unknown verb\u001b\\",
+			"delivers": null
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "t2",
+							"k": "text",
+							"p": {
+								"text": "kept"
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false,
+		"events": [
+			{
+				"ev": "error",
+				"msg": "chunked f message c=a dropped: interrupted"
+			},
+			{
+				"ev": "error",
+				"msg": "malformed f body: trailing characters at line 1 column 23"
+			}
+		]
+	}
+}

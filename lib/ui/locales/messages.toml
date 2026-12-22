@@ -1,0 +1,67 @@
+[accessibility.unnamed]
+en = "no accessible name"
+fr = "aucun nom accessible"
+
+[accessibility.untitled]
+en = "icon-only, no title"
+fr = "icône seule, sans titre"
+
+[shortcut.insert]
+en = "Ins"
+fr = "Inser"
+
+[shortcut.space]
+en = "Space"
+fr = "Espace"
+
+[shortcut.missing_key]
+en = "names no key"
+fr = "aucune touche indiquée"
+
+[shortcut.unknown_modifier]
+en = "unknown modifier `{part}`"
+fr = "modificateur inconnu `{part}`"
+
+[shortcut.unknown_key]
+en = "unknown key `{part}`"
+fr = "touche inconnue `{part}`"
+
+[touch.covered]
+en = "most taps land on what is drawn over it"
+fr = "la plupart des appuis touchent ce qui recouvre l’élément"
+
+[touch.cut]
+en = "cut off by the screen's edge or a clipping box that doesn't scroll"
+fr = "tronqué par le bord de l’écran ou par une zone de rognage sans défilement"
+
+[touch.tiny]
+en = "under 24 px across (WCAG 2.5.8 minimum)"
+fr = "moins de 24 px de large (minimum WCAG 2.5.8)"
+
+[touch.small]
+en = "under 32 px across"
+fr = "moins de 32 px de large"
+
+[touch.hidden]
+en = "invisible until hovered or focused"
+fr = "invisible tant que le pointeur ne le survole pas ou qu’il ne reçoit pas le focus"
+
+[touch.ghost]
+en = "invisible, yet takes taps"
+fr = "invisible, mais capte les appuis"
+
+[touch.overlap]
+en = "text drawn over other text"
+fr = "texte superposé à un autre texte"
+
+[touch.tiny_text]
+en = "text under 11 px"
+fr = "texte de moins de 11 px"
+
+[touch.key_hint]
+en = "a keycap: an instruction a touch screen can't follow"
+fr = "symbole de touche : une instruction inutilisable sur un écran tactile"
+
+[touch.grip]
+en = "a resize handle in a finger's way"
+fr = "poignée de redimensionnement qui gêne le geste du doigt"

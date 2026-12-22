@@ -1,0 +1,120 @@
+/* Drag and drop (the common props `drag` and `drop`; drag.rs). A `drag`
+   container's children grab (.sf-drag-item); the one picked up floats under
+   the pointer (.sf-lifted: out of the flow, its size kept, the translation
+   inline, in the window's top layer so no scrolling or clipping ancestor cuts
+   it off) over the slot it would land in (.sf-drag-slot, the board's slot:
+   an accent-tinted hollow of its size). Over a `drop` node outside the
+   container the slot closes (.sf-gone) and an insertion mark shows the child
+   going before or after the node (.sf-drop-mark[.sf-across], placed by
+   drag.rs in the gap on that side: a line with a ring at its head, in the top
+   layer under the lifted child); the node
+   itself only carries .sf-drop-at[.sf-drop-after][.sf-drop-across] for a
+   program's own sheet. */
+@scope (.sf-region, .sf-drag-item, .sf-drag-slot, .sf-drop-mark) {
+	.sf-drag-item {
+		cursor: grab;
+		user-select: none;
+	}
+	.sf-dragging {
+		cursor: grabbing;
+		.sf-drag-item {
+			cursor: grabbing;
+		}
+	}
+	.sf-drag-item.sf-lifted {
+		position: absolute;
+		left: 0;
+		top: 0;
+		margin: 0;
+		pointer-events: none;
+		cursor: grabbing;
+		opacity: 0.97;
+		/* in the air it is opaque paper, under the one shadow of what floats */
+		box-shadow: var(--pop-shadow);
+		transition: none;
+	}
+	/* what draws no face of its own gets the card's, kinds' own faces win */
+	:where(.sf-drag-item.sf-lifted) {
+		background: light-dark(var(--bg-3), var(--bg-6));
+		border-radius: var(--ctl-r);
+	}
+	.sf-drag-slot {
+		flex: none;
+		border-radius: var(--ctl-r);
+		background: var(--accent-tint);
+		box-shadow: inset 0 0 0 1px var(--accent-border);
+		&.sf-gone {
+			display: none;
+		}
+	}
+	/* gone to another container, until the program's frame moves it */
+	.sf-drag-gone {
+		display: none;
+	}
+	/* its place (a translation) and length (--sf-mark-len) are inline; the line is centered on
+	   that place */
+	.sf-drop-mark {
+		--sf-mark: 2px;
+		--sf-mark-ring: 8px;
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: var(--sf-mark-len, 0px);
+		height: var(--sf-mark);
+		margin: calc(var(--sf-mark) / -2) 0 0;
+		border-radius: calc(var(--sf-mark) / 2);
+		background: var(--accent);
+		pointer-events: none;
+		&::before {
+			content: '';
+			position: absolute;
+			right: 100%;
+			top: calc((var(--sf-mark) - var(--sf-mark-ring)) / 2);
+			box-sizing: border-box;
+			width: var(--sf-mark-ring);
+			height: var(--sf-mark-ring);
+			border: var(--sf-mark) solid var(--accent);
+			border-radius: 50%;
+		}
+		&.sf-across {
+			width: var(--sf-mark);
+			height: var(--sf-mark-len, 0px);
+			margin: 0 0 0 calc(var(--sf-mark) / -2);
+			&::before {
+				right: auto;
+				bottom: 100%;
+				top: auto;
+				left: calc((var(--sf-mark) - var(--sf-mark-ring)) / 2);
+			}
+		}
+		&.sf-gone {
+			display: none;
+		}
+	}
+	/* a finger's long press lifts the child: it presses in first */
+	html.tn-phone .sf-drag-item {
+		-aiden-hold: var(--tp-hold-wide, 0.97);
+	}
+
+	/* Throwing a node (the common prop `actions.swipe`; swipe.rs): it grabs (.sf-swipe), follows the
+	   pointer once dragged (.sf-swiping: inline `translate` and `rotate`, the drag's progress in
+	   --sf-swipe-x / --sf-swipe-y and the side past the threshold in `data-swipe`) and flies off
+	   when thrown (.sf-thrown). A finger's drag is the node's, but for vertical pans over one that
+	   only throws sideways (.sf-swipe-pan-y). */
+	.sf-swipe {
+		cursor: grab;
+		user-select: none;
+		-webkit-user-select: none;
+		touch-action: none;
+		&.sf-swipe-pan-y {
+			touch-action: pan-y;
+		}
+	}
+	.sf-swiping {
+		cursor: grabbing;
+		transition: none;
+	}
+	.sf-thrown {
+		pointer-events: none;
+	}
+}

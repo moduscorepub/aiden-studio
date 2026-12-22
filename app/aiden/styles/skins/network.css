@@ -1,0 +1,117 @@
+/* The Network widget in the bar (view/widgets/skins/network.rs), over
+   widgets.css: `.wg[data-widget='network']`, classes `.wg-network-*`.
+
+   Received is the accent, sent the neutral ink, as in the card; an arrow
+   lights with its direction's traffic (`data-act`: idle, on, busy).
+
+   .wg-network-mirror   svg: the mirrored graph (Mirror)
+   .wg-network-dir      an arrow and its speed (Speeds)
+   .wg-network-arrows   svg: the two stacked arrows (Activity)
+   .wg-network-bars     svg: the mirrored columns (Bars)
+   .wg-network-n/-u     a speed's figure and unit */
+
+.wg[data-widget='network'] {
+	--wg-network-rx: var(--accent);
+	--wg-network-tx: var(--t2);
+	gap: 5px;
+
+	.wg-network-rx {
+		color: var(--wg-network-rx);
+	}
+	.wg-network-tx {
+		color: var(--wg-network-tx);
+	}
+
+	/* a speed: the figure right-aligned in the room of `999`, its unit
+	   small and dim after it in the room of `MB/s` (both readings,
+	   widgets.css), so the bar holds still as the figures change */
+	.wg-network-speed,
+	.wg-network-total {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 2px;
+	}
+	.wg-network-u {
+		font-size: 10px;
+		color: var(--t4);
+		.wg-fig-v {
+			text-align: left;
+		}
+	}
+
+	/* Mirror */
+	.wg-network-mirror {
+		flex: none;
+		width: 40px;
+		height: 16px;
+		overflow: visible;
+	}
+	.wg-network-axis {
+		color: var(--l2);
+	}
+	.wg-network-tip {
+		color: var(--wg-network-rx);
+	}
+
+	/* Speeds */
+	.wg-network-dir {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		& + .wg-network-dir {
+			margin-left: 3px;
+		}
+	}
+	.wg-network-arrow {
+		display: inline-flex;
+		flex: none;
+		color: var(--t4);
+		transition: color 0.3s var(--ease);
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+	.wg-network-dir[data-act='on'] .wg-network-arrow {
+		color: var(--t2);
+	}
+	.wg-network-dir.rx[data-act='busy'] .wg-network-arrow {
+		color: var(--wg-network-rx);
+	}
+	.wg-network-dir.tx[data-act='busy'] .wg-network-arrow {
+		color: var(--t1);
+	}
+	.wg-network-dir[data-act='idle'] .wg-network-n {
+		color: var(--t4);
+	}
+
+	/* Activity */
+	.wg-network-arrows {
+		flex: none;
+		width: 8px;
+		height: 14px;
+	}
+	.wg-network-tri {
+		color: var(--l3);
+		transition: color 0.3s var(--ease);
+		&[data-act='on'] {
+			color: var(--t3);
+		}
+		&.rx[data-act='busy'] {
+			color: var(--wg-network-rx);
+		}
+		&.tx[data-act='busy'] {
+			color: var(--t1);
+		}
+	}
+
+	/* Bars */
+	.wg-network-bars {
+		flex: none;
+		width: 35px;
+		height: 16px;
+	}
+	.wg-network-tx .wg-network-col {
+		opacity: 0.7;
+	}
+}

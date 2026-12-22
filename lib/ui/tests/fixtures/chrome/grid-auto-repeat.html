@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- repeat(auto-fill | auto-fit, …) in grid-template-*: the repetition count
+     from the container's size, max size or min size, and empty auto-fit
+     tracks collapsing with their gutters. Measured in Chrome; results in
+     grid-auto.cases.txt (border boxes relative to each `.case`). -->
+<style>
+	html, body { margin: 0 }
+	* { box-sizing: border-box }
+	.case { margin-bottom: 20px; display: grid; width: 300px }
+	.i { height: 10px }
+	.row { display: flex; align-items: flex-start }
+	.g { display: grid; grid-template-columns: repeat(auto-fill, 60px); column-gap: 5px }
+</style>
+
+<!-- As many 100px-at-least columns as fit 500px with 10px gaps: four, sharing the space. -->
+<div class="case" id="fill-minmax" data-note="width 500px; repeat(auto-fill, minmax(100px, 1fr)); gap 10px; 3 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div>
+</div>
+<style>#fill-minmax { width: 500px; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px }</style>
+
+<!-- auto-fit collapses the empty fourth column: three columns share the space. -->
+<div class="case" id="fit-minmax" data-note="width 500px; repeat(auto-fit, minmax(100px, 1fr)); gap 10px; 3 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div>
+</div>
+<style>#fit-minmax { width: 500px; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px }</style>
+
+<!-- Fixed tracks around the repetition take their space and gaps first. -->
+<div class="case" id="fill-between-fixed" data-note="50px repeat(auto-fill, 40px) 30px; column-gap 5px; 8 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+	<div class="i" id="e"></div><div class="i" id="f"></div><div class="i" id="g"></div><div class="i" id="h"></div>
+</div>
+<style>#fill-between-fixed { grid-template-columns: 50px repeat(auto-fill, 40px) 30px; column-gap: 5px }</style>
+
+<!-- A repetition of several tracks repeats whole. -->
+<div class="case" id="fill-pair" data-note="repeat(auto-fill, 40px 80px); column-gap 4px; 5 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+	<div class="i" id="e"></div>
+</div>
+<style>#fill-pair { grid-template-columns: repeat(auto-fill, 40px 80px); column-gap: 4px }</style>
+
+<!-- The gutters of collapsed tracks coincide: columns 1 and 3 sit one gap apart. -->
+<div class="case" id="fit-gutters" data-note="repeat(auto-fit, 50px); column-gap 10px; items in columns 1 and 3">
+	<div class="i" id="a" style="grid-column: 1"></div>
+	<div class="i" id="b" style="grid-column: 3"></div>
+</div>
+<style>#fit-gutters { grid-template-columns: repeat(auto-fit, 50px); column-gap: 10px }</style>
+
+<!-- Collapsed tracks take no part in content distribution. -->
+<div class="case" id="fit-center" data-note="repeat(auto-fit, 50px); column-gap 10px; justify-content center; 2 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div>
+</div>
+<style>#fit-center { grid-template-columns: repeat(auto-fit, 50px); column-gap: 10px; justify-content: center }</style>
+
+<div class="case" id="fit-space-between" data-note="repeat(auto-fit, 50px); column-gap 10px; justify-content space-between; items in columns 2 and 4">
+	<div class="i" id="a" style="grid-column: 2"></div>
+	<div class="i" id="b" style="grid-column: 4"></div>
+</div>
+<style>#fit-space-between { grid-template-columns: repeat(auto-fit, 50px); column-gap: 10px; justify-content: space-between }</style>
+
+<!-- An item spanning two repeated columns keeps both. -->
+<div class="case" id="fit-span" data-note="repeat(auto-fit, 50px); one item spanning 2; justify-content end">
+	<div class="i" id="a" style="grid-column: span 2"></div>
+</div>
+<style>#fit-span { grid-template-columns: repeat(auto-fit, 50px); justify-content: end }</style>
+
+<!-- Percentages and percentage gaps resolve against the content box. -->
+<div class="case" id="fill-percent" data-note="repeat(auto-fill, 25%); column-gap 10%; 4 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+</div>
+<style>#fill-percent { grid-template-columns: repeat(auto-fill, 25%); column-gap: 10% }</style>
+
+<!-- A definite maximum counts; the minimum floors it. -->
+<div class="case" id="fill-max" data-note="repeat(auto-fill, minmax(100px, 140px)); 3 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div>
+</div>
+<style>#fill-max { grid-template-columns: repeat(auto-fill, minmax(100px, 140px)) }</style>
+
+<div class="case" id="fill-min-over-max" data-note="repeat(auto-fill, minmax(120px, 80px)); 3 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div>
+</div>
+<style>#fill-min-over-max { grid-template-columns: repeat(auto-fill, minmax(120px, 80px)) }</style>
+
+<!-- A repetition wider than the container repeats once. -->
+<div class="case" id="fill-overflow" data-note="repeat(auto-fill, 400px); 2 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div>
+</div>
+<style>#fill-overflow { grid-template-columns: repeat(auto-fill, 400px) }</style>
+
+<!-- The content box counts, inside padding. -->
+<div class="case" id="fill-padding" data-note="padding 10px; repeat(auto-fill, 70px); 5 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+	<div class="i" id="e"></div>
+</div>
+<style>#fill-padding { padding: 10px; grid-template-columns: repeat(auto-fill, 70px) }</style>
+
+<!-- Rows fill a definite height. -->
+<div class="case" id="fill-rows" data-note="height 100px; repeat(auto-fill, 30px) rows; row-gap 5px; column flow; 5 items">
+	<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+	<div class="i" id="e"></div>
+</div>
+<style>#fill-rows { height: 100px; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 30px); row-gap: 5px }</style>
+
+<!-- Without a definite width, a max-width bounds the count, a min-width sets the least, and neither repeats once. -->
+<div class="case row" id="fill-max-width" data-note="flex item; max-width 250px; repeat(auto-fill, 60px); column-gap 5px; 5 items">
+	<div class="g" id="g" style="max-width: 250px">
+		<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+		<div class="i" id="e"></div>
+	</div>
+</div>
+
+<div class="case row" id="fill-min-width" data-note="flex item; min-width 150px; repeat(auto-fill, 60px); column-gap 5px; 4 items">
+	<div class="g" id="g" style="min-width: 150px">
+		<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div><div class="i" id="d"></div>
+	</div>
+</div>
+
+<div class="case row" id="fill-indefinite" data-note="flex item; repeat(auto-fill, 60px); column-gap 5px; 3 items">
+	<div class="g" id="g">
+		<div class="i" id="a"></div><div class="i" id="b"></div><div class="i" id="c"></div>
+	</div>
+</div>

@@ -1,0 +1,14 @@
+<meta name="width" content="420">
+<style name="main">
+.ask { display: flex; flex-direction: column; gap: 6px }
+.ask label { display: flex; gap: 8px; align-items: center }
+.ask .q { font-weight: 600; color: var(--sf-c-accent) }
+.sf-card { border-radius: 4px }
+</style>
+<sf-card tone="pending" head="Apply edits">
+<form class="ask">
+<div class="q">Apply 3 edits to src/server.rs?</div>
+<label><input type="checkbox" :checked="true"> Run tests after</label>
+<label><input type="checkbox"> Commit when green</label>
+</form>
+</sf-card>

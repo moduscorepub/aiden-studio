@@ -1,0 +1,77 @@
+[1m[92m    Finished[0m ]8;;https://doc.rust-lang.org/cargo/reference/profiles.html#default-profiles\`test` profile [unoptimized + debuginfo]]8;;\ target(s) in 0.00s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/lensfix/62bbf80dc14f237f/out/lensfix-62bbf80dc14f237f)
+
+running 4 tests
+test tests::slow_one ... ignored
+test tests::adds_small ... ok
+test tests::overflow_panics ... FAILED
+test tests::adds_negative ... FAILED
+
+failures:
+
+---- tests::overflow_panics stdout ----
+
+thread 'tests::overflow_panics' (80577541) panicked at src/lib.rs:35:9:
+boom at the edge
+
+---- tests::adds_negative stdout ----
+checking negatives
+
+thread 'tests::adds_negative' (80577539) panicked at src/lib.rs:26:9:
+assertion `left == right` failed
+  left: -3
+ right: -4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::adds_negative
+    tests::overflow_panics
+
+test result: FAILED. 1 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[91merror[0m: test failed, to rerun pass `--lib`
+[1m[92m     Running[0m unittests src/main.rs (target/debug/build/lensfix/4c1d49d5fc71d6d9/out/lensfix-4c1d49d5fc71d6d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/api.rs (target/debug/build/lensfix/aceaf4e8c4dc9250/out/api-aceaf4e8c4dc9250)
+
+running 1 test
+test public_add ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m   Doc-tests[0m lensfix
+
+running 2 tests
+test src/lib.rs - add (line 3) ... ok
+test src/lib.rs - add (line 7) ... FAILED
+
+failures:
+
+---- src/lib.rs - add (line 7) stdout ----
+Test executable failed (exit status: 101).
+
+stderr:
+
+thread 'main' (80577687) panicked at /var/folders/06/v170cl6d5gjftkvfr7hzxynw0000gn/T/rustdoctestdb4414/doctest_bundle_2024.rs:14:1:
+assertion `left == right` failed
+  left: 2
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+
+failures:
+    src/lib.rs - add (line 7)
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.25s; merged doctests compilation took 0.24s
+[1m[91merror[0m: doctest failed, to rerun pass `--doc`
+[1m[91merror[0m: 2 targets failed:
+    `--lib`
+    `--doc`

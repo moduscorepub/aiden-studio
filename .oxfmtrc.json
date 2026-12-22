@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "tabWidth": 3,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "arrowParens": "avoid",
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "external",
+      [
+        "internal",
+        "subpath"
+      ],
+      [
+        "parent",
+        "sibling",
+        "index"
+      ],
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": false,
+    "partitionByNewline": true
+  },
+  "ignorePatterns": [
+    "*",
+    "!*/",
+    "!sdk/**/*.ts",
+    "!sdk/**/*.tsx",
+    "!lib/**/styles/*.css",
+    "!app/**/styles/*.css",
+    "!lib/ui/src/style/ua.css",
+    "**/gen/**",
+    "**/dist/**",
+    "**/target/**",
+    "**/.wt/**",
+    "**/.worktrees/**"
+  ]
+}

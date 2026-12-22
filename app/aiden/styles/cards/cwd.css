@@ -1,0 +1,178 @@
+/* The Directory widget's card (view/widgets/cards/cwd.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-cwd-*`.
+
+   .wgc-cwd-tile            the folder's icon on a quiet tile
+   .wgc-cwd-host            the machine, when not this one
+   .wgc-cwd-copy            Copy path (a check once copied: `.done`)
+   .wgc-cwd-path            the breadcrumb: .wgc-cwd-seg (.leaf) · .wgc-cwd-sep
+   .wgc-cwd-repo            repository rows, the branch's git part
+   .wgc-cwd-list            contents: .wgc-cwd-count, .wgc-cwd-ent rows, .wgc-cwd-note
+   the foot's Show in Files · Open in Finder are the shared .wgc-btn */
+
+.wgc[data-widget='cwd'] {
+	width: 320px;
+}
+
+.wgc-cwd {
+	.wgc-head {
+		padding: 12px 12px 6px;
+	}
+	.wgc-cwd-tile {
+		width: 28px;
+		height: 28px;
+		border-radius: 7px;
+		color: var(--t2);
+		background: var(--fill-2);
+		box-shadow: inset 0 0 0 1px var(--l1);
+		svg {
+			width: 15px;
+			height: 15px;
+		}
+	}
+	.wgc-sub {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		line-height: 15px;
+	}
+	.wgc-cwd-host {
+		flex: none;
+		max-width: 110px;
+		overflow: hidden;
+		padding: 0 7px;
+		border-radius: 999px;
+		font: 11px/18px var(--sans);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t2);
+		background: var(--fill-2);
+	}
+	.wgc-cwd-copy {
+		&:not(.done) .wgc-ic-done,
+		&.done .wgc-ic-copy {
+			display: none;
+		}
+		&.done {
+			color: var(--ok-ink);
+		}
+	}
+
+	/* the path: under the name, dim parents and a strong leaf, each folder a
+	   quiet button */
+	.wgc-cwd-path {
+		display: flex;
+		flex: none;
+		flex-wrap: wrap;
+		align-items: baseline;
+		padding: 0 12px 10px 46px;
+		font: 11.5px/18px var(--sans);
+		color: var(--t3);
+	}
+	.wgc-cwd-seg {
+		padding: 0 2px;
+		border: 0;
+		border-radius: 4px;
+		font: inherit;
+		color: var(--t3);
+		background: transparent;
+		&.leaf {
+			font-weight: 500;
+			color: var(--t1);
+		}
+	}
+	button.wgc-cwd-seg:hover {
+		color: var(--t1);
+		background: var(--fill-2);
+	}
+	.wgc-cwd-sep {
+		color: var(--t4);
+	}
+
+	/* the checkout */
+	.wgc-cwd-repo {
+		.wgc-v {
+			max-width: 170px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			&.root {
+				font: 12px var(--sans);
+				color: var(--t3);
+			}
+		}
+		.tn-git {
+			max-width: 190px;
+		}
+	}
+
+	/* contents: the counts, then the entries changed last */
+	.wgc-cwd-list {
+		padding-bottom: 6px;
+	}
+	.wgc-cwd-count {
+		font: 11.5px var(--sans);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		color: var(--t3);
+	}
+	.wgc-cwd-rows {
+		display: flex;
+		flex-direction: column;
+		margin: 2px -6px 0;
+	}
+	.wgc-cwd-ent {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 24px;
+		padding: 0 6px;
+		border: 0;
+		border-radius: 6px;
+		font: inherit;
+		text-align: left;
+		color: var(--t2);
+		background: transparent;
+		&:hover {
+			color: var(--t1);
+			background: var(--fill-2);
+			.wgc-cwd-ei {
+				color: var(--t2);
+			}
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+		&.dir .wgc-cwd-ei {
+			color: var(--t3);
+		}
+	}
+	.wgc-cwd-ei {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 14px;
+		height: 14px;
+		color: var(--t4);
+		svg {
+			width: 13px;
+			height: 13px;
+		}
+	}
+	.wgc-cwd-en {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		font: 11.5px var(--sans);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-cwd-age {
+		flex: none;
+		font: 11px var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t4);
+	}
+	.wgc-cwd-note {
+		line-height: 22px;
+		color: var(--t3);
+	}
+}

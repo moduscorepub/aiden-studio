@@ -1,0 +1,332 @@
+# Pen types (the style panel's Pen row, the Pencil palette's pen options):
+# the pen reads even (a slew limit keeps hooks and presses from
+# ballooning, a stroke ramps in from an average touch, a scribble within a
+# few sizes is a round disc covering it, sharp turns keep their corners),
+# the monoline ignores pressure, the fountain pen's flat
+# nib is broad across 45° and a hairline along it. Run with --theme both.
+size 1280 800
+seed empty
+run tool_draw
+# Size 8: strokes as heavy against the letters as the user's.
+click ".cv-style .cv-opt[aria-label=\"Size 8\"]"
+# The pen.
+# "huh?" with hooks pressed at their ends, a hard landing on the
+# question mark and its dot drawn as a tiny loop.
+pen down 89.6 80.0 pressure 0.6
+pen move 88.0 112.0 pressure 0.3 steps 11
+pen move 86.4 160.0 pressure 0.3 steps 16
+pen up
+pen down 86.4 156.8 pressure 0.25
+pen move 91.2 131.2 pressure 0.25 steps 9
+pen move 100.8 123.2 pressure 0.25 steps 4
+pen move 110.4 126.4 pressure 0.28 steps 3
+pen move 113.6 139.2 pressure 0.3 steps 4
+pen move 113.6 155.2 pressure 0.35 steps 5
+pen move 116.8 160.8 pressure 0.5 steps 16
+pen move 121.6 159.2 pressure 0.7 steps 13
+pen up
+pen down 131.2 126.4 pressure 0.5
+pen move 129.6 148.8 pressure 0.25 steps 7
+pen move 136.0 160.0 pressure 0.25 steps 4
+pen move 145.6 159.2 pressure 0.28 steps 3
+pen move 152.0 147.2 pressure 0.3 steps 5
+pen move 153.6 126.4 pressure 0.3 steps 7
+pen move 153.6 153.6 pressure 0.3 steps 9
+pen move 156.8 160.8 pressure 0.5 steps 20
+pen move 161.6 159.2 pressure 0.7 steps 13
+pen up
+pen down 174.4 80.0 pressure 0.6
+pen move 173.6 120.0 pressure 0.3 steps 13
+pen move 172.8 160.0 pressure 0.3 steps 13
+pen up
+pen down 172.8 156.8 pressure 0.25
+pen move 177.6 131.2 pressure 0.25 steps 9
+pen move 187.2 123.2 pressure 0.25 steps 4
+pen move 196.8 126.4 pressure 0.28 steps 3
+pen move 200.0 139.2 pressure 0.3 steps 4
+pen move 200.0 155.2 pressure 0.35 steps 5
+pen move 203.2 160.8 pressure 0.5 steps 16
+pen move 208.0 159.2 pressure 0.7 steps 13
+pen up
+pen down 217.6 99.2 pressure 0.7
+pen move 222.4 86.4 pressure 0.4 steps 5
+pen move 233.6 81.6 pressure 0.25 steps 4
+pen move 243.2 88.0 pressure 0.25 steps 4
+pen move 243.2 100.8 pressure 0.3 steps 4
+pen move 233.6 112.0 pressure 0.3 steps 5
+pen move 228.8 123.2 pressure 0.35 steps 4
+pen move 228.8 136.0 pressure 0.45 steps 32
+pen up
+pen down 228.8 150.4 pressure 0.4
+pen move 233.6 152.0 pressure 0.5 steps 13
+pen move 234.4 156.8 pressure 0.6 steps 12
+pen move 229.6 160.0 pressure 0.65 steps 14
+pen move 224.8 156.8 pressure 0.7 steps 14
+pen move 225.6 152.0 pressure 0.7 steps 12
+pen move 229.6 150.4 pressure 0.7 steps 11
+pen up
+# A feather touch to full force and back.
+pen down 360 90 pressure 0.02
+pen move 560 90 pressure 1 steps 50
+pen move 760 90 pressure 0.02 steps 50
+pen up
+# Level, falling, upright and rising strokes, a loop, a tap.
+pen down 360 150 pressure 0.25
+pen move 450 150 steps 30
+pen up
+pen down 490 120 pressure 0.25
+pen move 550 180 steps 30
+pen up
+pen down 600 120 pressure 0.25
+pen move 600 180 steps 30
+pen up
+pen down 650 180 pressure 0.25
+pen move 710 120 steps 30
+pen up
+pen down 920 120 pressure 0.25
+pen move 919 130 steps 4
+pen move 915 140 steps 4
+pen move 908 148 steps 4
+pen move 900 155 steps 4
+pen move 890 159 steps 4
+pen move 880 160 steps 4
+pen move 870 159 steps 4
+pen move 860 155 steps 4
+pen move 852 148 steps 4
+pen move 845 140 steps 4
+pen move 841 130 steps 4
+pen move 840 120 steps 4
+pen move 841 110 steps 4
+pen move 845 100 steps 4
+pen move 852 92 steps 4
+pen move 860 85 steps 4
+pen move 870 81 steps 4
+pen move 880 80 steps 4
+pen move 890 81 steps 4
+pen move 900 85 steps 4
+pen move 908 92 steps 4
+pen move 915 100 steps 4
+pen move 919 110 steps 4
+pen move 920 120 steps 4
+pen up
+pen down 1000 120 pressure 0.3
+pen up
+# The monoline, from the style panel.
+click ".cv-style .cv-opt[aria-label=Monoline]"
+wait 100
+# "huh?" with hooks pressed at their ends, a hard landing on the
+# question mark and its dot drawn as a tiny loop.
+pen down 89.6 320.0 pressure 0.6
+pen move 88.0 352.0 pressure 0.3 steps 11
+pen move 86.4 400.0 pressure 0.3 steps 16
+pen up
+pen down 86.4 396.8 pressure 0.25
+pen move 91.2 371.2 pressure 0.25 steps 9
+pen move 100.8 363.2 pressure 0.25 steps 4
+pen move 110.4 366.4 pressure 0.28 steps 3
+pen move 113.6 379.2 pressure 0.3 steps 4
+pen move 113.6 395.2 pressure 0.35 steps 5
+pen move 116.8 400.8 pressure 0.5 steps 16
+pen move 121.6 399.2 pressure 0.7 steps 13
+pen up
+pen down 131.2 366.4 pressure 0.5
+pen move 129.6 388.8 pressure 0.25 steps 7
+pen move 136.0 400.0 pressure 0.25 steps 4
+pen move 145.6 399.2 pressure 0.28 steps 3
+pen move 152.0 387.2 pressure 0.3 steps 5
+pen move 153.6 366.4 pressure 0.3 steps 7
+pen move 153.6 393.6 pressure 0.3 steps 9
+pen move 156.8 400.8 pressure 0.5 steps 20
+pen move 161.6 399.2 pressure 0.7 steps 13
+pen up
+pen down 174.4 320.0 pressure 0.6
+pen move 173.6 360.0 pressure 0.3 steps 13
+pen move 172.8 400.0 pressure 0.3 steps 13
+pen up
+pen down 172.8 396.8 pressure 0.25
+pen move 177.6 371.2 pressure 0.25 steps 9
+pen move 187.2 363.2 pressure 0.25 steps 4
+pen move 196.8 366.4 pressure 0.28 steps 3
+pen move 200.0 379.2 pressure 0.3 steps 4
+pen move 200.0 395.2 pressure 0.35 steps 5
+pen move 203.2 400.8 pressure 0.5 steps 16
+pen move 208.0 399.2 pressure 0.7 steps 13
+pen up
+pen down 217.6 339.2 pressure 0.7
+pen move 222.4 326.4 pressure 0.4 steps 5
+pen move 233.6 321.6 pressure 0.25 steps 4
+pen move 243.2 328.0 pressure 0.25 steps 4
+pen move 243.2 340.8 pressure 0.3 steps 4
+pen move 233.6 352.0 pressure 0.3 steps 5
+pen move 228.8 363.2 pressure 0.35 steps 4
+pen move 228.8 376.0 pressure 0.45 steps 32
+pen up
+pen down 228.8 390.4 pressure 0.4
+pen move 233.6 392.0 pressure 0.5 steps 13
+pen move 234.4 396.8 pressure 0.6 steps 12
+pen move 229.6 400.0 pressure 0.65 steps 14
+pen move 224.8 396.8 pressure 0.7 steps 14
+pen move 225.6 392.0 pressure 0.7 steps 12
+pen move 229.6 390.4 pressure 0.7 steps 11
+pen up
+# A feather touch to full force and back.
+pen down 360 330 pressure 0.02
+pen move 560 330 pressure 1 steps 50
+pen move 760 330 pressure 0.02 steps 50
+pen up
+# Level, falling, upright and rising strokes, a loop, a tap.
+pen down 360 390 pressure 0.25
+pen move 450 390 steps 30
+pen up
+pen down 490 360 pressure 0.25
+pen move 550 420 steps 30
+pen up
+pen down 600 360 pressure 0.25
+pen move 600 420 steps 30
+pen up
+pen down 650 420 pressure 0.25
+pen move 710 360 steps 30
+pen up
+pen down 920 360 pressure 0.25
+pen move 919 370 steps 4
+pen move 915 380 steps 4
+pen move 908 388 steps 4
+pen move 900 395 steps 4
+pen move 890 399 steps 4
+pen move 880 400 steps 4
+pen move 870 399 steps 4
+pen move 860 395 steps 4
+pen move 852 388 steps 4
+pen move 845 380 steps 4
+pen move 841 370 steps 4
+pen move 840 360 steps 4
+pen move 841 350 steps 4
+pen move 845 340 steps 4
+pen move 852 332 steps 4
+pen move 860 325 steps 4
+pen move 870 321 steps 4
+pen move 880 320 steps 4
+pen move 890 321 steps 4
+pen move 900 325 steps 4
+pen move 908 332 steps 4
+pen move 915 340 steps 4
+pen move 919 350 steps 4
+pen move 920 360 steps 4
+pen up
+pen down 1000 360 pressure 0.3
+pen up
+# The fountain pen, from the palette's pen options.
+pen hover 1100 640
+pencil squeeze
+wait 400
+click ".cv-pal-tool[aria-label=Pen]"
+wait 400
+click ".cv-pal-brush[aria-label=\"Fountain pen\"]"
+wait 300
+shot pens-palette
+key Escape
+key Escape
+wait 300
+# "huh?" with hooks pressed at their ends, a hard landing on the
+# question mark and its dot drawn as a tiny loop.
+pen down 89.6 560.0 pressure 0.6
+pen move 88.0 592.0 pressure 0.3 steps 11
+pen move 86.4 640.0 pressure 0.3 steps 16
+pen up
+pen down 86.4 636.8 pressure 0.25
+pen move 91.2 611.2 pressure 0.25 steps 9
+pen move 100.8 603.2 pressure 0.25 steps 4
+pen move 110.4 606.4 pressure 0.28 steps 3
+pen move 113.6 619.2 pressure 0.3 steps 4
+pen move 113.6 635.2 pressure 0.35 steps 5
+pen move 116.8 640.8 pressure 0.5 steps 16
+pen move 121.6 639.2 pressure 0.7 steps 13
+pen up
+pen down 131.2 606.4 pressure 0.5
+pen move 129.6 628.8 pressure 0.25 steps 7
+pen move 136.0 640.0 pressure 0.25 steps 4
+pen move 145.6 639.2 pressure 0.28 steps 3
+pen move 152.0 627.2 pressure 0.3 steps 5
+pen move 153.6 606.4 pressure 0.3 steps 7
+pen move 153.6 633.6 pressure 0.3 steps 9
+pen move 156.8 640.8 pressure 0.5 steps 20
+pen move 161.6 639.2 pressure 0.7 steps 13
+pen up
+pen down 174.4 560.0 pressure 0.6
+pen move 173.6 600.0 pressure 0.3 steps 13
+pen move 172.8 640.0 pressure 0.3 steps 13
+pen up
+pen down 172.8 636.8 pressure 0.25
+pen move 177.6 611.2 pressure 0.25 steps 9
+pen move 187.2 603.2 pressure 0.25 steps 4
+pen move 196.8 606.4 pressure 0.28 steps 3
+pen move 200.0 619.2 pressure 0.3 steps 4
+pen move 200.0 635.2 pressure 0.35 steps 5
+pen move 203.2 640.8 pressure 0.5 steps 16
+pen move 208.0 639.2 pressure 0.7 steps 13
+pen up
+pen down 217.6 579.2 pressure 0.7
+pen move 222.4 566.4 pressure 0.4 steps 5
+pen move 233.6 561.6 pressure 0.25 steps 4
+pen move 243.2 568.0 pressure 0.25 steps 4
+pen move 243.2 580.8 pressure 0.3 steps 4
+pen move 233.6 592.0 pressure 0.3 steps 5
+pen move 228.8 603.2 pressure 0.35 steps 4
+pen move 228.8 616.0 pressure 0.45 steps 32
+pen up
+pen down 228.8 630.4 pressure 0.4
+pen move 233.6 632.0 pressure 0.5 steps 13
+pen move 234.4 636.8 pressure 0.6 steps 12
+pen move 229.6 640.0 pressure 0.65 steps 14
+pen move 224.8 636.8 pressure 0.7 steps 14
+pen move 225.6 632.0 pressure 0.7 steps 12
+pen move 229.6 630.4 pressure 0.7 steps 11
+pen up
+# A feather touch to full force and back.
+pen down 360 570 pressure 0.02
+pen move 560 570 pressure 1 steps 50
+pen move 760 570 pressure 0.02 steps 50
+pen up
+# Level, falling, upright and rising strokes, a loop, a tap.
+pen down 360 630 pressure 0.25
+pen move 450 630 steps 30
+pen up
+pen down 490 600 pressure 0.25
+pen move 550 660 steps 30
+pen up
+pen down 600 600 pressure 0.25
+pen move 600 660 steps 30
+pen up
+pen down 650 660 pressure 0.25
+pen move 710 600 steps 30
+pen up
+pen down 920 600 pressure 0.25
+pen move 919 610 steps 4
+pen move 915 620 steps 4
+pen move 908 628 steps 4
+pen move 900 635 steps 4
+pen move 890 639 steps 4
+pen move 880 640 steps 4
+pen move 870 639 steps 4
+pen move 860 635 steps 4
+pen move 852 628 steps 4
+pen move 845 620 steps 4
+pen move 841 610 steps 4
+pen move 840 600 steps 4
+pen move 841 590 steps 4
+pen move 845 580 steps 4
+pen move 852 572 steps 4
+pen move 860 565 steps 4
+pen move 870 561 steps 4
+pen move 880 560 steps 4
+pen move 890 561 steps 4
+pen move 900 565 steps 4
+pen move 908 572 steps 4
+pen move 915 580 steps 4
+pen move 919 590 steps 4
+pen move 920 600 steps 4
+pen up
+pen down 1000 600 pressure 0.3
+pen up
+wait 100
+shot pens

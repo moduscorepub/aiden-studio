@@ -1,0 +1,131 @@
+{
+	"about": "frames split into chunks at any byte size join to the same document; grid bytes between chunks don't interrupt",
+	"steps": [
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 1,
+				"ops": [
+					[
+						"add",
+						"main",
+						"s1",
+						null,
+						{
+							"id": "main",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"dock",
+						"s1",
+						null,
+						{
+							"id": "dock",
+							"k": "col"
+						}
+					],
+					[
+						"add",
+						"layer",
+						"s1",
+						null,
+						{
+							"id": "layer",
+							"k": "col"
+						}
+					]
+				]
+			},
+			"chunk": 7
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 2,
+				"ops": [
+					[
+						"add",
+						"m1",
+						"main",
+						null,
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 "
+							}
+						}
+					]
+				]
+			},
+			"chunk": 1
+		},
+		{
+			"frame": {
+				"sf": "s1",
+				"s": 3,
+				"ops": [
+					[
+						"text",
+						"m1",
+						"append",
+						"chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 "
+					]
+				]
+			},
+			"chunk": 13
+		},
+		{
+			"raw": "\u001b_tsp;f;c=z;m=1;{\"sf\":\"s1\",\"s\":4,\"ops\":[[\"set\",\"m1\",\u001b\\grid text\u001b_tsp;f;c=z;{\"stream\":false}]]}\u001b\\",
+			"delivers": {
+				"sf": "s1",
+				"s": 4,
+				"ops": [
+					[
+						"set",
+						"m1",
+						{
+							"stream": false
+						}
+					]
+				]
+			}
+		}
+	],
+	"expect": {
+		"doc": {
+			"id": "s1",
+			"k": "col",
+			"c": [
+				{
+					"id": "main",
+					"k": "col",
+					"c": [
+						{
+							"id": "m1",
+							"k": "md",
+							"p": {
+								"text": "chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 chunk ✓ 漢字 😀 ",
+								"stream": false
+							}
+						}
+					]
+				},
+				{
+					"id": "dock",
+					"k": "col"
+				},
+				{
+					"id": "layer",
+					"k": "col"
+				}
+			]
+		},
+		"errors": [],
+		"settled": [],
+		"focus": null,
+		"suspended": false
+	}
+}

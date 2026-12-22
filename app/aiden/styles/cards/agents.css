@@ -1,0 +1,245 @@
+/* The Agents widget's card (view/widgets/cards/agents.rs), over the
+   shared frame in widget-cards.css. Classes: `.wgc-agents-*`.
+
+   Head (sparkle · Agents · count), a tally (one segmented 4px bar over a
+   legend of the non-zero groups), then a section per group of two-line
+   rows: the pane's deck tile (its state pip as on its tab) · title and
+   time / blocker tag, line and where it lives. Each group carries its ink
+   as --ag (data-group), the deck's state colors: needs you and failed
+   --bad, working --accent, done --ok, idle a neutral line. The foot opens a
+   new agent block. `.wgc-agents-none` (no agent): the empty state replaces
+   tally and list. */
+
+.wgc[data-widget='agents'] {
+	width: 336px;
+
+	[data-group='waiting'],
+	[data-group='failed'] {
+		--ag: var(--bad);
+	}
+	[data-group='working'] {
+		--ag: var(--accent);
+	}
+	[data-group='done'] {
+		--ag: var(--ok);
+	}
+	[data-group='idle'] {
+		--ag: var(--l4);
+	}
+
+	&.wgc-agents-none {
+		.wgc-agents-tally,
+		.wgc-agents-list {
+			display: none;
+		}
+		.wgc-meta,
+		.wgc-hint {
+			display: none;
+		}
+	}
+
+	.wgc-agents-tally {
+		flex: none;
+		padding: 0 12px 10px;
+		&.none {
+			display: none;
+		}
+	}
+	.wgc-agents-bar {
+		display: flex;
+		gap: 2px;
+		height: 4px;
+	}
+	.wgc-agents-seg {
+		flex: 1 1 0;
+		min-width: 4px;
+		/* controls-lint: allow meter segment, not a control */
+		border-radius: 999px;
+		background: var(--ag);
+	}
+	.wgc-agents-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 10px;
+		margin-top: 7px;
+		font-size: 11.5px;
+		line-height: 16px;
+		color: var(--t3);
+	}
+	.wgc-agents-lg {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 4px;
+		white-space: nowrap;
+	}
+	.wgc-agents-dot {
+		flex: none;
+		align-self: center;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--ag);
+	}
+	.wgc-agents-n {
+		font-family: var(--sans);
+		font-variant-numeric: tabular-nums;
+		color: var(--t1);
+	}
+
+	.wgc-agents-list {
+		flex: 0 1 auto;
+		max-height: 392px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.wgc-agents-sec {
+		padding: 6px 6px 4px;
+		.wgc-sh {
+			padding: 0 6px;
+		}
+	}
+	.wgc-agents-shn {
+		font: 11.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+		font-weight: 400;
+		color: var(--t4);
+	}
+
+	.wgc-agents-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		width: 100%;
+		padding: 5px 6px;
+		border: 0;
+		border-radius: 7px;
+		text-align: left;
+		color: inherit;
+		background: transparent;
+		&:hover {
+			background: var(--fill-2);
+		}
+		&:active {
+			background: var(--fill-3);
+		}
+	}
+	.wgc-agents-ic {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		.tn-dk {
+			--dk: 24px;
+		}
+	}
+	.wgc-agents-tx {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.wgc-agents-l1,
+	.wgc-agents-l2 {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		min-width: 0;
+	}
+	.wgc-agents-l1 {
+		line-height: 17px;
+	}
+	.wgc-agents-l2 {
+		gap: 6px;
+		font-size: 11.5px;
+		line-height: 16px;
+		color: var(--t3);
+	}
+	.wgc-agents-t {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		font-weight: 500;
+		letter-spacing: -0.003em;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t1);
+	}
+	.wgc-agents-at {
+		flex: none;
+		font: 11.5px var(--sans);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: var(--t3);
+	}
+	[data-group='waiting'] .wgc-agents-at,
+	[data-group='working'] .wgc-agents-at {
+		color: var(--t2);
+	}
+	.wgc-agents-tag {
+		flex: none;
+		padding: 0 5px;
+		border-radius: 4px;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 15px;
+		color: var(--ag);
+		background: rgb(from var(--ag) r g b / 12%);
+		&.none {
+			display: none;
+		}
+	}
+	.wgc-agents-line {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.wgc-agents-where {
+		flex: none;
+		max-width: 42%;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--t4);
+	}
+
+	.wgc-agents-empty {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 2px 12px 12px;
+		&.off {
+			display: none;
+		}
+	}
+	.wgc-agents-et {
+		font-weight: 500;
+		color: var(--t2);
+	}
+	.wgc-agents-es {
+		font-size: 11.5px;
+		line-height: 16px;
+		color: var(--t3);
+	}
+
+	/* New agent stays at the right while the empty state hides the hint */
+	.wgc-foot .wgc-btn {
+		margin-left: auto;
+	}
+	.wgc-agents-keys {
+		display: inline-flex;
+		margin-left: 2px;
+		.kbds {
+			gap: 2px;
+		}
+		.kbds::part(key) {
+			min-width: 16px;
+			height: 16px;
+			padding: 0 3px;
+			font-size: 10.5px;
+			color: var(--t3);
+		}
+	}
+}

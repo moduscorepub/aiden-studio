@@ -1,0 +1,191 @@
+/* palette + toast */
+#pal {
+	position: fixed;
+	inset: 0;
+	background: var(--modal-dim);
+	backdrop-filter: var(--modal-dim-filter);
+	&:not(.closing) {
+		animation: fadeIn 0.18s var(--ease);
+	}
+	/* Esc fades the dim and the card together (motion.css `.closing`) */
+	--leave: var(--leave-modal);
+	&[hidden] {
+		display: none;
+	}
+}
+.cmdk {
+	position: absolute;
+	left: 50%;
+	top: 13vh;
+	width: min(640px, calc(100vw - 48px));
+	transform: translateX(-50%);
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--modal-fill);
+	backdrop-filter: var(--modal-filter);
+	box-shadow: var(--modal-shadow);
+	-aiden-backdrop-sense: auto;
+	animation:
+		glassIn 0.28s var(--out),
+		cmdkMove 0.28s var(--out);
+	&:-aiden-backdrop-busy {
+		box-shadow: var(--modal-shadow-busy);
+	}
+}
+@keyframes cmdkMove {
+	from {
+		transform: translateX(-50%) scale(0.97);
+	}
+}
+.ck-top {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 16px;
+	height: 56px;
+	border-bottom: 1px solid var(--l1);
+	.ico {
+		color: var(--t3);
+	}
+	input {
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		background: none;
+		border: 0;
+		font-size: 16px;
+		color: var(--t1);
+		letter-spacing: -0.01em;
+		&::placeholder {
+			color: var(--t4);
+		}
+	}
+}
+.ck-list {
+	max-height: min(420px, 56vh);
+	overflow: auto;
+	padding: 6px 8px 8px;
+	scroll-padding: 32px 0 8px;
+}
+/* a section label: a compact rhythm of its own above the larger result rows */
+.ck-group {
+	padding: 8px 10px 4px;
+	font-size: 12px;
+	font-weight: 550;
+	color: var(--t2);
+}
+.ck-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 36px;
+	padding: 0 10px;
+	/* concentric with the card: 16 outer − 8 list inset */
+	border-radius: 8px;
+	color: var(--t2);
+	font: 400 var(--fs-chrome) / var(--lh-chrome) var(--sans);
+	position: relative;
+	/* the one selection plate (theme.css --row-cur) */
+	&[aria-selected='true'] {
+		background: var(--row-cur);
+		color: var(--t1);
+	}
+}
+/* the palette's own leads: a bare 16px glyph, no tile. Scoped: kit listboxes (completion, pickers)
+   reuse the class for their leads */
+.cmdk .ck-ic {
+	width: 16px;
+	height: 16px;
+	display: grid;
+	place-items: center;
+	color: var(--t2);
+	flex: none;
+	&[hidden] {
+		display: none;
+	}
+}
+.ck-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	mark {
+		background: none;
+		color: var(--t1);
+		font-weight: 600;
+	}
+}
+.ck-sub {
+	color: var(--t3);
+	margin-left: 8px;
+	font: 12px var(--sans);
+}
+.ck-hint {
+	font: 12px var(--sans);
+	color: var(--t3);
+}
+.ck-empty {
+	padding: 36px 16px;
+	text-align: center;
+	color: var(--t3);
+}
+.ck-foot {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	height: 42px;
+	padding: 0 16px;
+	border-top: 1px solid var(--l1);
+	font-size: var(--fs-meta);
+	color: var(--t3);
+	span {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+	.grow {
+		margin-left: auto;
+	}
+}
+.toast {
+	position: fixed;
+	left: 50%;
+	/* a host lifts it over its own chrome (aiden-surface's dock) */
+	bottom: var(--toast-raised, var(--toast-bottom, 28px));
+	/* raised over a modal sheet and lowered after it (toast.rs clear_sheet): it glides, never jumps */
+	transition: bottom 0.35s var(--out);
+	z-index: 99;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 16px 0 12px;
+	border-radius: 12px;
+	background: var(--pop-fill);
+	backdrop-filter: var(--pop-filter);
+	box-shadow: var(--pop-shadow);
+	-aiden-backdrop-sense: auto;
+	font-size: var(--fs-chrome);
+	color: var(--t1);
+	--leave: var(--leave-pop);
+	animation:
+		glassIn 0.4s var(--out),
+		toastMove 0.4s var(--out);
+	&:-aiden-backdrop-busy {
+		box-shadow: var(--pop-shadow-busy);
+	}
+	.ico {
+		color: var(--ok);
+	}
+	.toast-sub {
+		font-size: 12px;
+		color: var(--t3);
+	}
+}
+@keyframes toastMove {
+	from {
+		transform: translate(-50%, 10px);
+	}
+}
