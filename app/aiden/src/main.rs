@@ -274,6 +274,8 @@ fn main() -> ExitCode {
 		},
 		Some("whoami") => aiden::daemon::whoami(),
 		Some("aidlcx") => aiden::aidlcx::main(),
+		Some("amcp") => aiden::amcp::main(),
+		Some("dossier") => aiden::dossier::main(),
 		Some("policy") => aiden::policy::main(),
 		Some("themes") => aiden::themes::main(),
 		#[cfg(all(unix, hosts))]
@@ -408,8 +410,11 @@ fn trace(command: Option<&str>) {
 			init(aiden_trace::Config::new("Aiden", "aiden-crash-report"));
 		},
 		Some(command)
-			if matches!(command, "whoami" | "aidlcx" | "policy" | "themes" | "docs" | "perf" | "report")
-				|| aiden::daemon::cli::handles(command) =>
+			if matches!(
+				command,
+				"whoami" | "aidlcx" | "amcp" | "dossier" | "policy" | "themes" | "docs" | "perf"
+					| "report"
+			) || aiden::daemon::cli::handles(command) =>
 		{
 			init(config("aiden").without_file());
 		},
@@ -527,6 +532,8 @@ fn is_command_line(command: &str) -> bool {
 			| "web"
 			| "whoami"
 			| "aidlcx"
+			| "amcp"
+			| "dossier"
 			| "policy"
 			| "themes"
 			| "docs"

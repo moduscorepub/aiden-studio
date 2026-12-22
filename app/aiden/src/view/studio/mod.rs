@@ -24,6 +24,11 @@ use aiden_aidlcx_view::{
 	QuotedArtifact, QuotedSourceKind, RoleLens, SpecSimulatorParams, StdioBridge, WriteMode,
 	lossless_patch_answer, project_workspace, reference_preview,
 };
+use aiden_amcp::{AmcpKeypair, PROTOCOL_VERSION, PairingUri, generate_pairing_nonce, run_selftest};
+use aiden_flight_recorder::{
+	DossierInputs, ExportFormat, RawDlpTransferEvent, build_dossier, verify_dossier_manifest,
+	write_dossier_bundle,
+};
 use aiden_policy::{PersonaMode, PolicyDecision};
 use aiden_ui::{NodeId, Retention, Sheet, sheet, ui};
 use serde_json::{Value, json};
@@ -172,6 +177,38 @@ pub struct DlpAuditRecord {
 	pub preview:       String,
 }
 
+/// Recorded summary of the most recently sealed Phase 4 Regulatory Flight Recorder Dossier.
+#[derive(Clone, Debug)]
+pub struct DossierSummary {
+	/// Dossier identifier (`RBC-FR-...`).
+	pub dossier_id:      String,
+	/// Tamper-evident canonical SHA-256 manifest seal.
+	pub manifest_sha256: String,
+	/// Output bundle directory (`None` when verified in-memory only).
+	pub out_dir:         Option<String>,
+	/// Number of exported files (`dossier.json`, `dossier.md`, `dossier.html`, `MANIFEST.sha256`).
+	pub files_written:   usize,
+	/// Whether [`verify_dossier_manifest`] passed fail-closed.
+	pub manifest_valid:  bool,
+}
+
+/// Live `amcp/v1` Mobile Companion Protocol self-test & ephemeral pairing URI status.
+#[derive(Clone, Debug)]
+pub struct AmcpStatusSummary {
+	/// Locked wire protocol version (`amcp/v1`).
+	pub protocol:      String,
+	/// Passed zero-mock cryptographic / replay / DLP checks count.
+	pub passed_checks: usize,
+	/// Total checks executed.
+	pub total_checks:  usize,
+	/// Whether every invariant check passed.
+	pub all_passed:    bool,
+	/// Ephemeral Ed25519 fingerprint.
+	pub fingerprint:   String,
+	/// Sovereign `aiden://pair?v=amcp1...` pairing URI preview.
+	pub pairing_uri:   String,
+}
+
 /// Mounted Aiden Studio state owned by [`Aiden`].
 pub struct Studio {
 	/// `#ad-ribbon` root node.
@@ -226,6 +263,10 @@ pub struct Studio {
 	pub snapshot:           CanonicalAidlcxSnapshot,
 	/// Zero-Terminal Workbench + Desk deterministic state.
 	pub desk:               DeskState,
+	/// Latest sealed Phase 4 Regulatory Flight Recorder Dossier receipt.
+	pub last_dossier:       Option<DossierSummary>,
+	/// Latest live `amcp/v1` cryptographic self-test & pairing URI preview.
+	pub amcp_status:        Option<AmcpStatusSummary>,
 	/// Whether the Global Ribbon is shown (true by default for desktop RBC workstation).
 	pub ribbon_visible:     bool,
 }
@@ -291,6 +332,8 @@ impl Default for Studio {
 			workspace_dir: cwd,
 			snapshot,
 			desk: DeskState::default(),
+			last_dossier: None,
+			amcp_status: None,
 			ribbon_visible: true,
 		}
 	}
@@ -341,6 +384,8 @@ pub(super) enum StudioAction {
 		src: String,
 		dst: String,
 	},
+	ExportDossier(Option<String>),
+	RunAmcpSelftest,
 	DismissDlp,
 	DismissBanner,
 }
@@ -882,6 +927,125 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				));
 			}
 		},
+		StudioAction::ExportDossier(out_override) => {
+			let policy = (*crate::policy::current()).clone();
+			let dlp_events: Vec<RawDlpTransferEvent> = app
+				.studio
+				.dlp_history
+				.iter()
+				.map(|r| RawDlpTransferEvent {
+					timestamp_iso: jiff::Timestamp::now().to_string(),
+					source_entity: r.source_entity.clone(),
+					target_entity: r.target_entity.clone(),
+					channel:       String::from("clipboard"),
+					preview:       r.preview.clone(),
+				})
+				.collect();
+			let inputs = DossierInputs::for_workspace(&app.studio.workspace_dir, policy)
+				.with_snapshot(app.studio.snapshot.clone())
+				.with_active_entity(&app.studio.active_entity)
+				.with_simulator_params(app.studio.desk.simulator)
+				.with_zero_data_blueprints_cloned(app.studio.desk.zero_data_clones_count)
+				.with_dlp_transfers(dlp_events);
+			match build_dossier(&inputs) {
+				Ok(dossier) => {
+					let manifest_valid = verify_dossier_manifest(&dossier).is_ok();
+					let short_sha: String = dossier.manifest_sha256.chars().take(16).collect();
+					if let Some(dir) = out_override {
+						let target = PathBuf::from(&dir);
+						match write_dossier_bundle(&target, &dossier, ExportFormat::All) {
+							Ok(receipt) => {
+								let count = receipt.files.len() + 1;
+								app.studio.last_dossier = Some(DossierSummary {
+									dossier_id:      receipt.dossier_id.clone(),
+									manifest_sha256: receipt.manifest_sha256.clone(),
+									out_dir:         Some(dir.clone()),
+									files_written:   count,
+									manifest_valid,
+								});
+								app.studio.status_banner = Some((
+									String::from("ok"),
+									format!(
+										"Sealed Regulatory Flight Recorder Dossier {} ({count} files in '{}') · sha256:{short_sha}...",
+										receipt.dossier_id, dir
+									),
+								));
+							},
+							Err(err) => {
+								app.studio.status_banner = Some((
+									String::from("bad"),
+									format!("Failed exporting dossier bundle: {err}"),
+								));
+							},
+						}
+					} else {
+						app.studio.last_dossier = Some(DossierSummary {
+							dossier_id:      dossier.dossier_id.clone(),
+							manifest_sha256: dossier.manifest_sha256.clone(),
+							out_dir:         None,
+							files_written:   0,
+							manifest_valid,
+						});
+						app.studio.status_banner = Some((
+							String::from("ok"),
+							format!(
+								"Sealed & verified Regulatory Flight Recorder Dossier {} · manifest sha256:{short_sha}...",
+								dossier.dossier_id
+							),
+						));
+					}
+				},
+				Err(err) => {
+					app.studio.status_banner = Some((
+						String::from("bad"),
+						format!("Failed building Regulatory Dossier: {err}"),
+					));
+				},
+			}
+		},
+		StudioAction::RunAmcpSelftest => {
+			let policy = crate::policy::current();
+			match run_selftest(&policy) {
+				Ok(report) => {
+					let passed = report.checks.iter().filter(|c| c.passed).count();
+					let total = report.checks.len();
+					let uri = AmcpKeypair::generate()
+						.and_then(|kp| {
+							let nonce = generate_pairing_nonce()?;
+							PairingUri::new(
+								"localhost:9443",
+								kp.fingerprint(),
+								&app.studio.active_entity,
+								nonce,
+								None,
+							)
+							.encode(&policy)
+						})
+						.unwrap_or_else(|_| String::from("aiden://pair?v=amcp1"));
+					app.studio.amcp_status = Some(AmcpStatusSummary {
+						protocol:      report.protocol.clone(),
+						passed_checks: passed,
+						total_checks:  total,
+						all_passed:    report.all_passed,
+						fingerprint:   report.fingerprint.clone(),
+						pairing_uri:   uri,
+					});
+					app.studio.status_banner = Some((
+						if report.all_passed { String::from("ok") } else { String::from("bad") },
+						format!(
+							"AMCP {} live self-test: {passed}/{total} checks passed (Ed25519 + replay + UK-LDN->EU-FRA DLP + self-approval ban).",
+							PROTOCOL_VERSION
+						),
+					));
+				},
+				Err(err) => {
+					app.studio.status_banner = Some((
+						String::from("bad"),
+						format!("AMCP self-test failed: {err}"),
+					));
+				},
+			}
+		},
 		StudioAction::DismissDlp => {
 			app.studio.dlp_alert = None;
 		},
@@ -976,6 +1140,20 @@ pub fn state(app: &Aiden) -> Value {
 		"halted_signals": s.desk.signals.iter().filter(|c| c.kill_switch_halted).map(|c| c.id.clone()).collect::<Vec<_>>(),
 		"voice_wishes": s.desk.intake_queue.len(),
 		"zero_data_clones": s.desk.zero_data_clones_count,
+		"last_dossier": s.last_dossier.as_ref().map(|d| json!({
+			"dossier_id": d.dossier_id,
+			"manifest_sha256": d.manifest_sha256,
+			"out_dir": d.out_dir,
+			"files_written": d.files_written,
+			"manifest_valid": d.manifest_valid,
+		})),
+		"amcp_status": s.amcp_status.as_ref().map(|a| json!({
+			"protocol": a.protocol,
+			"passed_checks": a.passed_checks,
+			"total_checks": a.total_checks,
+			"all_passed": a.all_passed,
+			"fingerprint": a.fingerprint,
+		})),
 	})
 }
 
@@ -1022,6 +1200,12 @@ pub enum StudioOp {
 	/// Select one of the 9 `ask` forms (`scope-confirm`, `package-approval`, `unit-claim`, ...).
 	#[op("studio ask {ask_type}")]
 	Ask(String),
+	/// Build & verify (and optionally export) a Phase 4 Regulatory Flight Recorder Dossier.
+	#[op("studio export-dossier [{out_dir}]")]
+	ExportDossier(Option<String>),
+	/// Run the live zero-mock `amcp/v1` Ed25519 + replay + ring-fence DLP self-test.
+	#[op("studio amcp-selftest")]
+	AmcpSelftest,
 }
 
 #[cfg(native)]
@@ -1104,6 +1288,12 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 				.find(|a| a.as_str().eq_ignore_ascii_case(raw.trim()))
 				.ok_or_else(|| CommandError::Failed(format!("unknown ask type '{raw}'")))?;
 			app.studio.selected_ask = found;
+		},
+		StudioOp::ExportDossier(out_dir) => {
+			handle_action(app, StudioAction::ExportDossier(out_dir));
+		},
+		StudioOp::AmcpSelftest => {
+			handle_action(app, StudioAction::RunAmcpSelftest);
 		},
 	}
 	app.render();

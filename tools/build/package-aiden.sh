@@ -50,7 +50,7 @@
 # assets/ (tools/android/build.sh).
 # It writes into OUT_DIR, printing each file's path on a line of its own:
 #   macOS    Aiden-VERSION-TARGET.zip: Aiden Studio.app, signed (below), zipped, what
-#            installed Terns update from; Aiden-VERSION-TARGET.dmg: the disk
+#            installed Aiden Studio bundles update from; Aiden-VERSION-TARGET.dmg: the disk
 #            image people install from (Aiden Studio.app beside an Applications link
 #            to drag it onto); Aiden-VERSION-TARGET-symbols.zip: aiden.dSYM
 #            and aiden-tray.dSYM
@@ -74,7 +74,7 @@
 #            aiden/aiden_console.pdb (aiden.com's)
 #   Android  Aiden-VERSION-TARGET.apk: what people install (Android Aiden never
 #            updates itself, so there is no archive);
-#            Aiden-VERSION-TARGET-symbols.tar.gz: ABI/libtern.so (arm64-v8a
+#            Aiden-VERSION-TARGET-symbols.tar.gz: ABI/libaiden.so (arm64-v8a
 #            or x86_64)
 #            unstripped, which ndk-stack and llvm-symbolizer read
 # The fonts are compiled into the executable (aiden-kit), so the build needs
@@ -100,7 +100,7 @@
 # FILE and LINKED, the address the image was linked at, are on macOS
 # aiden.dSYM/Contents/Resources/DWARF/aiden (aiden-tray.dSYM's aiden-tray for
 # Aiden Studio Tray) and 0x100000000 (0 from 0.9.17 to 0.9.23, whose aiden.dSYM is
-# libtern.dylib's, the image a report names), on Linux
+# libaiden.dylib's, the image a report names), on Linux
 # aiden/aiden.debug and 0, on Windows aiden/aiden.exe (its .pdb beside it;
 # aiden.com likewise) and 0x140000000.
 #
@@ -300,7 +300,7 @@ android-*)
 	symbols=$out/$name-symbols.tar.gz
 	cp target/android/Aiden.apk "$artifact"
 	mkdir -p "$stage/symbols/$abi"
-	cp "target/$triple/ci/libtern.so" "$stage/symbols/$abi/libtern.so"
+	cp "target/$triple/ci/libaiden.so" "$stage/symbols/$abi/libaiden.so"
 	tar -C "$stage/symbols" -czf "$symbols" "$abi"
 	echo "$artifact"
 	echo "$symbols"
@@ -529,9 +529,9 @@ macos-*)
 		4af92c87ddf52f5f2d1258a3b4e56c7dcb8f1b2468df744976c5f139e031961f 1)/rcodesign
 	# What `aiden bundle` writes, checked in (`just aiden-bundle`) and compared
 	# with it by app/aiden/tests/bundle.rs: packaging builds no Aiden for this host.
-	app=$stage/bundle/Aiden Studio.app
+	app="$stage/bundle/Aiden Studio.app"
 	mkdir "$stage/bundle"
-	cp -R app/aiden/assets/macos/Aiden Studio.app "$app"
+	cp -R "app/aiden/assets/macos/Aiden Studio.app" "$app"
 	helper="$app/Contents/Helpers/Aiden Studio Tray.app"
 	sed -i "s/@VERSION@/$version/g" "$app/Contents/Info.plist" "$helper/Contents/Info.plist"
 	install -D "$bin" "$app/Contents/MacOS/aiden"
@@ -564,8 +564,8 @@ macos-*)
 	if [[ -n ${MACOS_SIGN_P12:-} ]]; then
 		notarize "$app"
 	fi
-	# The stapled bundle: installed Terns update from this.
-	(cd "$stage/bundle" && zip -qry -X "$archive" Aiden Studio.app)
+	# The stapled bundle: installed Aiden Studio bundles update from this.
+	(cd "$stage/bundle" && zip -qry -X "$archive" "Aiden Studio.app")
 	# The disk image: the bundle and an Applications link to drag it onto.
 	mkdir "$stage/image"
 	cp -a "$app" "$stage/image/"

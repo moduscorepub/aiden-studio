@@ -15,6 +15,8 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 	let policy = crate::policy::current();
 	let banner = s.status_banner.clone();
 	let dlp_history = s.dlp_history.clone();
+	let last_dossier = s.last_dossier.clone();
+	let amcp_status = s.amcp_status.clone();
 
 	let gates: Vec<(String, String, String, String, String, Option<String>)> = snap
 		.team_workspace
@@ -56,6 +58,14 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 					</div>
 					<div class="ad-hd-actions">
 						<span class="ad-chip gold">"READ_ONLY_OBSERVER · 0 MUTATIONS"</span>
+						<button class="ad-btn primary" type="button"
+							on:click={StudioAction::ExportDossier(None)}>
+							<i:doc/><span>"Seal Flight Recorder Dossier"</span>
+						</button>
+						<button class="ad-btn" type="button"
+							on:click={StudioAction::RunAmcpSelftest}>
+							<i:smartphone/><span>"Verify AMCP v1"</span>
+						</button>
 						<button class="ad-btn danger" type="button"
 							on:click={StudioAction::SimulateDlpTransfer {
 								src: String::from("UK-LDN"),
@@ -161,6 +171,78 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 								</div>
 								<div class="ad-sub">{rec.reason}</div>
 								<span class="ad-mono">{format!("Redacted preview: {}", rec.preview)}</span>
+							</div>
+						}
+					</div>
+				</div>
+
+				<div class="ad-grid-2">
+					<div class="ad-card">
+						<div class="ad-card-hd">
+							<span class="ad-card-title">
+								<i:doc/>
+								<span>"Phase 4 Regulatory Flight Recorder Dossier"</span>
+							</span>
+							if let Some(ref d) = last_dossier {
+								<span class={if d.manifest_valid { "ad-chip ok" } else { "ad-chip bad" }}>
+									{if d.manifest_valid { "SHA-256 SEAL VERIFIED" } else { "TAMPERED" }}
+								</span>
+							} else {
+								<span class="ad-chip blue">"Ready to Seal"</span>
+							}
+						</div>
+
+						if let Some(d) = last_dossier {
+							<div class="ad-card-muted">
+								<div class="ad-row-between">
+									<span class="ad-opt-label">{d.dossier_id}</span>
+									if d.files_written > 0 {
+										<span class="ad-chip ok">{format!("{} Bundle Files Written", d.files_written)}</span>
+									} else {
+										<span class="ad-chip ok">"In-Memory Manifest Verified"</span>
+									}
+								</div>
+								<span class="ad-mono">{format!("manifest_sha256: {}", d.manifest_sha256)}</span>
+								if let Some(dir) = d.out_dir {
+									<span class="ad-mono">{format!("bundle: {dir}/{{dossier.json, dossier.md, dossier.html, MANIFEST.sha256}}")}</span>
+								}
+							</div>
+						} else {
+							<div class="ad-card-muted">
+								<div class="ad-sub">
+									"Bundles BusinessCopy decisions, SHA-256 Spec Lock, Second-Reviewer receipts, outbound-redacted LLM Gateway ledger, Ring-Fence DLP log, and .aidencast proof."
+								</div>
+								<span class="ad-mono">"CLI: aiden dossier --workspace . --out ./dossier --format all"</span>
+							</div>
+						}
+					</div>
+
+					<div class="ad-card">
+						<div class="ad-card-hd">
+							<span class="ad-card-title">
+								<i:smartphone/>
+								<span>"AMCP v1 Mobile Companion & Executive Web Observer"</span>
+							</span>
+							<span class="ad-chip ok">"HTTP 403 --view · Ed25519"</span>
+						</div>
+
+						if let Some(a) = amcp_status {
+							<div class="ad-card-muted">
+								<div class="ad-row-between">
+									<span class="ad-opt-label">{format!("{} Cryptographic Self-Test", a.protocol)}</span>
+									<span class={if a.all_passed { "ad-chip ok" } else { "ad-chip bad" }}>
+										{format!("{}/{} Checks Passed", a.passed_checks, a.total_checks)}
+									</span>
+								</div>
+								<span class="ad-mono">{format!("ed25519 fp: {}", a.fingerprint)}</span>
+								<span class="ad-mono">{a.pairing_uri}</span>
+							</div>
+						} else {
+							<div class="ad-card-muted">
+								<div class="ad-sub">
+									"Locked amcp/v1 protocol ready for iOS / Pairling enterprise integration with strict Ed25519 verification, monotonic replay protection, and Ring-Fence DLP."
+								</div>
+								<span class="ad-mono">"Web Observer: aiden web serve --view --workspace ."</span>
 							</div>
 						}
 					</div>

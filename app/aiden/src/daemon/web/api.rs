@@ -62,7 +62,11 @@ use crate::{
 const DAEMON_HANDSHAKE: Duration = Duration::from_secs(2);
 
 /// Answers the requests `reader` brings on `writer` with `script` (its
-/// daemon on `socket`) until the peer leaves.
+/// daemon on `socket`) until the peer leaves. When `read_only` is true
+/// (`--view` Executive Observer mode), only strictly read-only inspection
+/// methods (`ls`, `inspect`, `capture`, `process`, `events`) are allowed and
+/// every mutating RPC is rejected with a `forbidden` (`read_only_observer`)
+/// error.
 ///
 /// # Errors
 /// When the connection fails or the peer breaks the protocol.
@@ -71,6 +75,7 @@ pub(super) async fn serve(
 	writer: &Arc<Writer>,
 	mut script: Script,
 	socket: &Path,
+	read_only: bool,
 ) -> io::Result<()> {
 	while let Some(message) = reader.receive().await? {
 		let Message::Text(text) = message else {
@@ -88,6 +93,10 @@ pub(super) async fn serve(
 				continue;
 			},
 		};
+		if let Err(fail) = check_access(&call.method, read_only) {
+			writer.text(answer(&call.id, Err(fail))).await?;
+			continue;
+		}
 		if call.method == "wait" {
 			wait(call, writer, socket).await;
 			continue;
@@ -103,6 +112,22 @@ pub(super) async fn serve(
 		.await?;
 		script = next;
 		writer.text(response).await?;
+	}
+	Ok(())
+}
+
+/// Whether `method` is strictly read-only and permitted in Executive Observer
+/// (`--view`) mode.
+pub(super) fn is_read_only_method(method: &str) -> bool {
+	matches!(method, "ls" | "inspect" | "capture" | "process" | "events")
+}
+
+/// Enforces the Executive Observer (`--view`) read-only allowlist.
+fn check_access(method: &str, read_only: bool) -> Result<(), Fail> {
+	if read_only && !is_read_only_method(method) {
+		return Err(Fail::Forbidden(format!(
+			"method `{method}` is forbidden in Executive Observer (--view) mode"
+		)));
 	}
 	Ok(())
 }
@@ -129,6 +154,8 @@ enum Fail {
 	Method(String),
 	/// Its params do not fit its method.
 	Params(String),
+	/// Blocked by Executive Observer (`--view`) read-only policy.
+	Forbidden(String),
 	/// It could not be done.
 	Io(io::Error),
 }
@@ -142,10 +169,18 @@ impl From<io::Error> for Fail {
 impl Fail {
 	/// As the answer's `error`.
 	fn to_json(&self) -> Value {
+		if let Self::Forbidden(why) = self {
+			return json!({
+				"message": why,
+				"kind": "forbidden",
+				"code": "read_only_observer",
+			});
+		}
 		let (kind, message) = match self {
 			Self::Request(why) => ("invalid_request", why.clone()),
 			Self::Method(name) => ("unknown_method", format!("no method is called `{name}`")),
 			Self::Params(why) => ("invalid_params", why.clone()),
+			Self::Forbidden(_) => unreachable!(),
 			Self::Io(error) => {
 				let kind = match error.kind() {
 					io::ErrorKind::NotFound => "not_found",
@@ -819,5 +854,48 @@ async fn wait_daemon(
 			.await
 			.map_err(|_| crate::daemon::client::wait_timed_out(block, until, timeout))?,
 		None => waiting.await,
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn read_only_observer_allows_inspection_and_rejects_every_mutating_rpc() {
+		for allowed in ["ls", "inspect", "capture", "process", "events"] {
+			assert!(is_read_only_method(allowed), "{allowed} should be allowed");
+			assert!(check_access(allowed, true).is_ok());
+			assert!(check_access(allowed, false).is_ok());
+		}
+
+		for mutating in [
+			"new_session",
+			"new_tab",
+			"split",
+			"run",
+			"move",
+			"rename",
+			"pip",
+			"dock",
+			"focus",
+			"close",
+			"kill_session",
+			"keep_open",
+			"send_keys",
+			"send_text",
+			"paste",
+			"mouse",
+			"wait",
+		] {
+			assert!(!is_read_only_method(mutating), "{mutating} must be blocked in --view");
+			assert!(check_access(mutating, false).is_ok());
+			let fail = check_access(mutating, true).expect_err("must reject mutating RPC");
+			let encoded = answer(&json!(7), Err(fail));
+			let parsed: Value = serde_json::from_str(&encoded).expect("valid rpc error json");
+			assert_eq!(parsed["id"], 7);
+			assert_eq!(parsed["error"]["kind"], "forbidden");
+			assert_eq!(parsed["error"]["code"], "read_only_observer");
+		}
 	}
 }

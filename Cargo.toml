@@ -28,6 +28,7 @@ license = "MIT"
 # Workspace crates.
 aiden-acp = { path = "lib/acp" }
 aiden-aidlcx-view = { path = "lib/aidlcx-view" }
+aiden-amcp = { path = "lib/amcp" }
 aiden-archive = { path = "lib/archive" }
 aiden-ast = { path = "lib/ast" }
 aiden-av = { path = "lib/av" }
@@ -54,6 +55,7 @@ aiden-effects = { path = "lib/effects" }
 aiden-encoding = { path = "lib/encoding" }
 aiden-files = { path = "lib/files" }
 aiden-filetype = { path = "lib/filetype" }
+aiden-flight-recorder = { path = "lib/flight-recorder" }
 aiden-film = { path = "lib/film" }
 aiden-fonts-symbols = { path = "lib/fonts-symbols" }
 aiden-gfx = { path = "lib/gfx" }

@@ -59,6 +59,7 @@ pub mod agent_snapshot;
 #[cfg(desktop)]
 pub mod agents;
 pub mod aidlcx;
+pub mod amcp;
 #[cfg(desktop)]
 pub mod ask;
 pub mod attention;
@@ -82,6 +83,7 @@ pub mod daemon;
 pub mod device;
 #[cfg(desktop)]
 pub mod docs;
+pub mod dossier;
 #[cfg(desktop)]
 mod exec;
 pub mod files;

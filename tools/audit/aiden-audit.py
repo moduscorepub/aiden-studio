@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed Aiden Studio Sovereignty CI Gate (aiden-audit).
 
-Verifies five enterprise clean-room invariants:
+Verifies six enterprise clean-room invariants:
   A1. Source White-Label: zero leaked upstream brand tokens or external URLs
       across lib/, app/, sdk/, Cargo.toml, and .cargo/.
   A2. Air-Gap Supply Chain: zero direct GitHub/external git dependencies in
@@ -12,6 +12,9 @@ Verifies five enterprise clean-room invariants:
       depend on app/* or sdk/*.
   A5. Compiled Binary Leak Scan (optional --binary PATH): verifies compiled
       binary contains zero hardcoded Stencil/Tern external service endpoints.
+  A6. Phase 3 Governance & Zero-CDN Integrity: verifies Flight Recorder,
+      AMCP, InfoSec/OSPO compliance docs, and zero external CDN tags in the
+      Executive Web Observer and HTML compliance exports.
 """
 
 from __future__ import annotations
@@ -183,10 +186,85 @@ def gate_a5_binary_scan(binary_path: Path) -> tuple[bool, list[str]]:
     return len(found) == 0, found
 
 
+EXTERNAL_CDN_TAG_RE = re.compile(
+    r"""<(?:script\b[^>]*\bsrc|link\b[^>]*\bhref)\s*=\s*\\?["']https?:|@import\s+url\(\\?["']?https?:""",
+    re.I,
+)
+
+
+def _strip_rust_test_block(text: str) -> str:
+    marker = re.search(r"^\s*#\[cfg\(test\)\]", text, re.M)
+    return text[: marker.start()] if marker else text
+
+
+def _phase3_wired_in_workspace() -> bool:
+    cargo_toml = ROOT / "Cargo.toml"
+    if not cargo_toml.exists():
+        return False
+    text = cargo_toml.read_text(encoding="utf-8")
+    return "aiden-flight-recorder" in text or "aiden-amcp" in text
+
+
+def gate_a6_phase3_governance(strict_phase3: bool = False) -> tuple[bool, list[str], str]:
+    issues: list[str] = []
+
+    always_required = [
+        ROOT / "docs/enterprise/INFOSEC-OSPO-SIGNOFF-PACKET.md",
+    ]
+    phase3_artifacts = [
+        ROOT / "lib/flight-recorder/Cargo.toml",
+        ROOT / "lib/amcp/Cargo.toml",
+        ROOT / "docs/protocols/AMCP-V1-SPEC.md",
+        ROOT / "app/aiden/src/daemon/web/observer.rs",
+    ]
+
+    for req in always_required:
+        if not req.is_file():
+            issues.append(f"missing required governance doc: {req.relative_to(ROOT).as_posix()}")
+
+    enforce_all = strict_phase3 or _phase3_wired_in_workspace()
+    present_phase3 = [p for p in phase3_artifacts if p.is_file()]
+    missing_phase3 = [p for p in phase3_artifacts if not p.is_file()]
+
+    if enforce_all:
+        for req in missing_phase3:
+            issues.append(f"missing Phase 3 artifact: {req.relative_to(ROOT).as_posix()}")
+
+    cdn_scan_targets = [
+        ROOT / "app/aiden/src/daemon/web/observer.rs",
+        ROOT / "lib/flight-recorder/src/export.rs",
+    ]
+    cdn_hits = 0
+    scanned_count = 0
+    for target in cdn_scan_targets:
+        if not target.is_file():
+            continue
+        scanned_count += 1
+        rel = target.relative_to(ROOT).as_posix()
+        prod_text = _strip_rust_test_block(target.read_text(encoding="utf-8"))
+        for lineno, line in enumerate(prod_text.splitlines(), 1):
+            if EXTERNAL_CDN_TAG_RE.search(line):
+                cdn_hits += 1
+                issues.append(f"{rel}:{lineno}: external CDN reference forbidden: {line.strip()[:120]}")
+
+    ok = len(issues) == 0
+    mode_note = "strict" if enforce_all else ("complete" if not missing_phase3 else "pre-wire")
+    summary = (
+        f"mode={mode_note}, {len(present_phase3)}/{len(phase3_artifacts)} Phase 3 artifacts, "
+        f"{scanned_count} surface(s) scanned, {cdn_hits} external CDN hits"
+    )
+    return ok, issues, summary
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Aiden Studio Sovereignty CI Gate")
     ap.add_argument("--binary", type=Path, help="Optional compiled binary to scan for leaked endpoints")
     ap.add_argument("--max-hits", type=int, default=40, help="Max A1 hits to print")
+    ap.add_argument(
+        "--phase3",
+        action="store_true",
+        help="Require all Phase 3 crates, protocol docs, and observer files to be present",
+    )
     args = ap.parse_args()
 
     ok = True
@@ -214,6 +292,12 @@ def main() -> int:
         a5_ok, a5_found = gate_a5_binary_scan(args.binary)
         print(f"[Gate A5: Binary Leak Scan]     {'PASS' if a5_ok else 'FAIL'} ({a5_found or '0 leaks'})")
         ok &= a5_ok
+
+    a6_ok, a6_issues, a6_msg = gate_a6_phase3_governance(strict_phase3=args.phase3)
+    print(f"[Gate A6: Phase 3 & Zero-CDN]   {'PASS' if a6_ok else 'FAIL'} ({a6_msg})")
+    for i in a6_issues[:20]:
+        print(f"  - {i}")
+    ok &= a6_ok
 
     return 0 if ok else 1
 

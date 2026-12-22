@@ -165,6 +165,7 @@ dependencies = [
  "aiden-acp",
  "aiden-acpchat",
  "aiden-aidlcx-view",
+ "aiden-amcp",
  "aiden-archive",
  "aiden-ask",
  "aiden-ast",
@@ -190,6 +191,7 @@ dependencies = [
  "aiden-extensions",
  "aiden-files",
  "aiden-filetype",
+ "aiden-flight-recorder",
  "aiden-git",
  "aiden-harness",
  "aiden-hash",
@@ -353,6 +355,21 @@ dependencies = [
  "sha2 0.11.1",
  "tempfile",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "aiden-amcp"
+version = "0.1.0"
+dependencies = [
+ "aiden-policy",
+ "base64 0.23.1",
+ "ed25519-dalek",
+ "getrandom 0.4.3",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "url",
 ]
 
 [[package]]
@@ -1025,6 +1042,20 @@ dependencies = [
  "smallvec",
  "tempfile",
  "zstd",
+]
+
+[[package]]
+name = "aiden-flight-recorder"
+version = "0.1.0"
+dependencies = [
+ "aiden-aidlcx-view",
+ "aiden-policy",
+ "jiff",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "tempfile",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

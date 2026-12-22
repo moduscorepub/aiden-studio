@@ -73,6 +73,8 @@ aiden-path.workspace = true
 aiden-platform = { workspace = true, features = ["associations", "audio", "camera", "locale", "tray"] }
 aiden-policy.workspace = true
 aiden-aidlcx-view.workspace = true
+aiden-flight-recorder.workspace = true
+aiden-amcp.workspace = true
 aiden-lens.workspace = true
 aiden-lsp.workspace = true
 aiden-markdown.workspace = true

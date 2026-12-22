@@ -61,6 +61,7 @@
 
 mod api;
 mod fonts;
+mod observer;
 mod ws;
 
 #[cfg(unix)]
@@ -87,7 +88,7 @@ use aiden_encoding::{
 };
 use aiden_trace::{errln, outln};
 use tokio::{
-	io::{AsyncBufRead, AsyncBufReadExt as _, AsyncWriteExt as _, BufReader},
+	io::{AsyncBufRead, AsyncBufReadExt as _, AsyncReadExt as _, AsyncWriteExt as _, BufReader},
 	net::{
 		TcpStream,
 		tcp::{OwnedReadHalf, OwnedWriteHalf},
@@ -111,6 +112,8 @@ const HANDSHAKE: Duration = Duration::from_secs(10);
 const MAX_PENDING: usize = 64;
 /// The largest request head.
 const MAX_HEAD: usize = 16 << 10;
+/// The largest HTTP body accepted by `/observer/*` routes.
+const MAX_OBSERVER_BODY: usize = 64 << 10;
 /// The largest `/api` message.
 const MAX_API_MESSAGE: usize = 16 << 20;
 /// How long a daemon started for a browser gets to answer.
@@ -177,25 +180,34 @@ pub fn main() -> ExitCode {
 /// Parsed `aiden web serve` arguments.
 struct Args {
 	/// `--listen`.
-	listen:       SocketAddr,
+	listen:        SocketAddr,
 	/// `--token`.
-	token:        Option<PathBuf>,
+	token:         Option<PathBuf>,
 	/// `--assets`.
-	assets:       Option<PathBuf>,
+	assets:        Option<PathBuf>,
 	/// `--allow-origin`, each.
-	allow_origin: Vec<String>,
+	allow_origin:  Vec<String>,
 	/// `--access`.
-	access:       Option<PathBuf>,
+	access:        Option<PathBuf>,
+	/// `--view`: Executive Read-Only Observer Mode (`read_only_observer`).
+	view:          bool,
+	/// `--workspace DIR`: workspace root projected for `/observer` routes.
+	workspace:     Option<PathBuf>,
+	/// `--approver-role business|architecture|risk` (forbidden whenever `--view` is set).
+	approver_role: Option<observer::ApproverRole>,
 }
 
 /// Parses the arguments.
 fn parse(args: &[String]) -> Result<Args, String> {
 	let mut out = Args {
-		listen:       SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), DEFAULT_PORT),
-		token:        None,
-		assets:       None,
-		allow_origin: Vec::new(),
-		access:       None,
+		listen:        SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), DEFAULT_PORT),
+		token:         None,
+		assets:        None,
+		allow_origin:  Vec::new(),
+		access:        None,
+		view:          false,
+		workspace:     None,
+		approver_role: None,
 	};
 	let mut it = args.iter();
 	while let Some(arg) = it.next() {
@@ -216,6 +228,16 @@ fn parse(args: &[String]) -> Result<Args, String> {
 				.allow_origin
 				.push(value()?.trim_end_matches('/').to_owned()),
 			"--access" => out.access = Some(PathBuf::from(value()?)),
+			"--view" => out.view = true,
+			"--workspace" => out.workspace = Some(PathBuf::from(value()?)),
+			"--approver-role" => {
+				let raw = value()?;
+				out.approver_role = Some(observer::ApproverRole::parse(raw).ok_or_else(|| {
+					format!(
+						"--approver-role must be one of: business, architecture, risk (got `{raw}`)"
+					)
+				})?);
+			},
 			other => {
 				return Err(aiden_i18n::tr!(
 					"daemon.web.unknown_argument",
@@ -223,6 +245,11 @@ fn parse(args: &[String]) -> Result<Args, String> {
 				));
 			},
 		}
+	}
+	if out.view && out.approver_role.is_some() {
+		return Err(String::from(
+			"--approver-role is forbidden when --view (Executive Read-Only Observer) is set",
+		));
 	}
 	if cfg!(not(unix)) && out.access.is_some() {
 		return Err(String::from("--access (Tailscale admission) needs a Unix host"));
@@ -233,19 +260,27 @@ fn parse(args: &[String]) -> Result<Args, String> {
 /// The server's settings and state.
 struct Server {
 	/// The user's daemon.
-	socket:       PathBuf,
+	socket:        PathBuf,
 	/// What `?token=` must say.
-	token:        String,
+	token:         String,
 	/// The web client's files.
-	client:       Client,
+	client:        Client,
 	/// Origins other than this server's own that may upgrade.
-	allow_origin: Vec<String>,
+	allow_origin:  Vec<String>,
 	/// The access policy admitting Tailscale peers without a token.
-	access:       Option<PathBuf>,
+	access:        Option<PathBuf>,
 	/// Connections before authentication.
-	pending:      AtomicUsize,
+	pending:       AtomicUsize,
 	/// The installed fonts tabs ask for.
-	fonts:        fonts::Fonts,
+	fonts:         fonts::Fonts,
+	/// Whether `--view` Executive Read-Only Observer mode is active.
+	read_only:     bool,
+	/// Workspace root projected for `/observer` routes.
+	workspace:     PathBuf,
+	/// Optional role-scoped approver authority (always `None` in `--view` mode).
+	approver_role: Option<observer::ApproverRole>,
+	/// Signed approval receipts recorded during this server session.
+	approvals:     parking_lot::Mutex<Vec<observer::ApprovalReceipt>>,
 }
 
 /// `aiden web serve …`.
@@ -272,11 +307,16 @@ fn serve_main(args: &[String]) -> ExitCode {
 			return ExitCode::from(2);
 		},
 	};
-	if let Err(error) = super::remote::ensure_sharing_on() {
+	if !args.view
+		&& args.approver_role.is_none()
+		&& let Err(error) = super::remote::ensure_sharing_on()
+	{
 		return fail(error);
 	}
-	let Some(socket) = super::socket_path() else {
-		return fail("no directory for the daemon's socket");
+	let socket = match super::socket_path() {
+		Some(socket) => socket,
+		None if args.view || args.approver_role.is_some() => PathBuf::new(),
+		None => return fail("no directory for the daemon's socket"),
 	};
 	let Some(token_path) = args
 		.token
@@ -295,6 +335,11 @@ fn serve_main(args: &[String]) -> ExitCode {
 			));
 		},
 	};
+	let workspace = args
+		.workspace
+		.clone()
+		.or_else(|| std::env::current_dir().ok())
+		.unwrap_or_else(|| PathBuf::from("."));
 	let client = args
 		.assets
 		.clone()
@@ -317,8 +362,28 @@ fn serve_main(args: &[String]) -> ExitCode {
 		));
 	}
 	let local = listener.local_addr().map_or_default(|a| a.to_string());
-	let url = format!("http://{local}/?token={token}");
-	outln!("{}", serde_json::json!({ "listening": local, "url": url }));
+	let observer_url = format!("http://{local}/observer?token={token}");
+	let url = if args.view || args.approver_role.is_some() {
+		observer_url.clone()
+	} else {
+		format!("http://{local}/?token={token}")
+	};
+	let mode = if !args.view && args.approver_role.is_some() {
+		observer::ObserverMode::RoleScopedApprover.as_str()
+	} else {
+		observer::ObserverMode::ReadOnlyObserver.as_str()
+	};
+	outln!(
+		"{}",
+		serde_json::json!({
+			"listening": local,
+			"url": url,
+			"observer_url": observer_url,
+			"mode": mode,
+			"read_only": args.view,
+			"approver_role": args.approver_role.map(observer::ApproverRole::as_str),
+		})
+	);
 	let _ = io::stdout().flush();
 	let source = client.source();
 	errln!(
@@ -329,7 +394,14 @@ fn serve_main(args: &[String]) -> ExitCode {
 			source = aiden_i18n::Arg::display(&source),
 		)
 	);
-	tracing::info!(address = %local, source = %source, "web server started");
+	tracing::info!(
+		address = %local,
+		source = %source,
+		read_only = args.view,
+		approver_role = ?args.approver_role,
+		workspace = %workspace.display(),
+		"web server started"
+	);
 	let server = Arc::new(Server {
 		socket,
 		token,
@@ -338,6 +410,10 @@ fn serve_main(args: &[String]) -> ExitCode {
 		access: args.access,
 		pending: AtomicUsize::new(0),
 		fonts: fonts::Fonts::new(),
+		read_only: args.view,
+		workspace,
+		approver_role: args.approver_role,
+		approvals: parking_lot::Mutex::new(Vec::new()),
 	});
 	let (done, stopped) = flume::bounded(1);
 	aiden_os::io(aiden_thread::Qos::User).spawn(async move {
@@ -818,7 +894,59 @@ impl Response {
 	}
 }
 
-/// Serves one connection: a file, or an upgrade to `/wire` or `/api`.
+/// Reads a bounded HTTP/1.x request body sized by `Content-Length`.
+async fn read_body(
+	reader: &mut (impl AsyncBufRead + Unpin),
+	head: &Head,
+) -> Result<Vec<u8>, Response> {
+	let Some(raw_len) = head.header("content-length") else {
+		return Ok(Vec::new());
+	};
+	let Ok(len) = raw_len.parse::<usize>() else {
+		return Err(observer::json_error(
+			"400 Bad Request",
+			"",
+			"invalid_content_length",
+			"Invalid Content-Length header",
+			400,
+		));
+	};
+	if len > MAX_OBSERVER_BODY {
+		return Err(observer::json_error(
+			"413 Payload Too Large",
+			"",
+			"payload_too_large",
+			"Request body exceeds maximum observer payload size",
+			413,
+		));
+	}
+	let mut buf = vec![0u8; len];
+	if len > 0 {
+		tokio::time::timeout(HANDSHAKE, reader.read_exact(&mut buf))
+			.await
+			.map_err(|_| {
+				observer::json_error(
+					"408 Request Timeout",
+					"",
+					"request_timeout",
+					"Timed out reading request body",
+					408,
+				)
+			})?
+			.map_err(|_| {
+				observer::json_error(
+					"400 Bad Request",
+					"",
+					"truncated_body",
+					"Incomplete HTTP request body",
+					400,
+				)
+			})?;
+	}
+	Ok(buf)
+}
+
+/// Serves one connection: an observer page/API, a file, or an upgrade to `/wire` or `/api`.
 async fn handle(server: Arc<Server>, stream: TcpStream, pending: Pending) -> io::Result<()> {
 	let _ = stream.set_nodelay(true);
 	let peer = stream.peer_addr()?;
@@ -834,8 +962,40 @@ async fn handle(server: Arc<Server>, stream: TcpStream, pending: Pending) -> io:
 		},
 		Err(error) => return Err(error),
 	};
+	if server.read_only {
+		if !matches!(head.method.as_str(), "GET" | "HEAD") {
+			drop(pending);
+			log(Some(peer), "denied: mutation forbidden in --view mode");
+			return observer::read_only_forbidden().write(&mut out).await;
+		}
+		if head.path == "/wire" {
+			drop(pending);
+			log(Some(peer), "denied: /wire forbidden in --view mode");
+			return observer::wire_forbidden().write(&mut out).await;
+		}
+	}
 	if head.method == "GET" && matches!(head.path.as_str(), "/wire" | "/api") {
 		return upgrade(server, head, reader, out, peer, local, pending).await;
+	}
+	if observer::is_observer_path(&head.path) {
+		let body = if matches!(head.method.as_str(), "POST" | "PUT" | "PATCH") {
+			match read_body(&mut reader, &head).await {
+				Ok(body) => body,
+				Err(response) => {
+					drop(pending);
+					return response.write(&mut out).await;
+				},
+			}
+		} else {
+			Vec::new()
+		};
+		drop(pending);
+		let response = aiden_os::unblock(aiden_thread::Qos::User, move || {
+			observer::serve(&server, &head, &body, peer, local)
+		})
+		.await
+		.map_err(io::Error::other)?;
+		return response.write(&mut out).await;
 	}
 	drop(pending);
 	let response = aiden_os::unblock(aiden_thread::Qos::User, move || {
@@ -1021,8 +1181,11 @@ impl Server {
 		peer: SocketAddr,
 		local: IpAddr,
 	) -> Result<Option<Identity>, String> {
-		if let Some(given) = head.param("token") {
-			return if token_matches(given, &self.token) {
+		if let Some(given) = head.param("token").or_else(|| {
+			head.header("authorization")
+				.and_then(|v| v.strip_prefix("Bearer ").or_else(|| v.strip_prefix("bearer ")))
+		}) {
+			return if token_matches(given.trim(), &self.token) {
 				Ok(None)
 			} else {
 				Err(aiden_i18n::tr!("daemon.web.wrong_token").into_owned())
@@ -1107,6 +1270,18 @@ async fn upgrade(
 	);
 	let socket = server.socket.clone();
 	let is_wire = head.path == "/wire";
+	if server.read_only && is_wire {
+		log(Some(peer), "denied: /wire forbidden in --view mode");
+		return observer::wire_forbidden().write(&mut out).await;
+	}
+	if server.approver_role.is_some()
+		&& let Err(error) = super::remote::ensure_sharing_on()
+	{
+		log(Some(peer), &format!("denied: {error}"));
+		return respond("403 Forbidden", "", format!("{error}\n"))
+			.write(&mut out)
+			.await;
+	}
 	// The daemon is there before the browser hears the upgrade succeed.
 	let upstream = aiden_os::unblock(aiden_thread::Qos::User, move || {
 		if is_wire {
@@ -1140,7 +1315,7 @@ async fn upgrade(
 		},
 		Upstream::Api(script) => {
 			let reader = ws::Reader::new(reader, Arc::clone(&writer), MAX_API_MESSAGE);
-			api::serve(reader, &writer, *script, &server.socket).await
+			api::serve(reader, &writer, *script, &server.socket, server.read_only).await
 		},
 	};
 	if let Err(error) = &result {
@@ -1539,5 +1714,43 @@ mod tests {
 		assert_eq!(&source.get().expect("retried").glue[..], b"glue");
 		routes.lock().clear();
 		assert_eq!(&source.get().expect("kept").glue[..], b"glue");
+	}
+
+	#[test]
+	fn observer_and_approver_cli_flags_parse_and_reject_view_plus_approver() {
+		let view = parse(&[
+			String::from("--view"),
+			String::from("--workspace"),
+			String::from("/tmp/rbc-ws"),
+		])
+		.expect("--view with --workspace");
+		assert!(view.view);
+		assert_eq!(view.workspace, Some(PathBuf::from("/tmp/rbc-ws")));
+		assert_eq!(view.approver_role, None);
+
+		for (raw, expected) in [
+			("business", observer::ApproverRole::Business),
+			("architecture", observer::ApproverRole::Architecture),
+			("risk", observer::ApproverRole::Risk),
+		] {
+			let parsed = parse(&[String::from("--approver-role"), String::from(raw)])
+				.expect("valid approver role");
+			assert!(!parsed.view);
+			assert_eq!(parsed.approver_role, Some(expected));
+		}
+
+		assert!(
+			parse(&[
+				String::from("--view"),
+				String::from("--approver-role"),
+				String::from("architecture"),
+			])
+			.is_err(),
+			"--view and --approver-role must be mutually exclusive"
+		);
+		assert!(
+			parse(&[String::from("--approver-role"), String::from("admin")]).is_err(),
+			"unknown approver role must fail closed"
+		);
 	}
 }
