@@ -1,0 +1,73 @@
+# RBC Aiden Studio — Tier 1 Enterprise MDM Policy Template
+# Deploy via Jamf (/etc/aiden/policy.toml) or Intune (%ProgramData%\RBC\AidenStudio\policy.toml).
+# Every setting defined here is locked at runtime and outranks workspace and user preferences.
+
+[org]
+name = "RBC"
+domain = "rbc.com"
+default_locale = "en-CA"
+allowed_locales = ["en-CA", "fr-CA", "en-GB", "en-US", "fr", "en"]
+
+[gateway]
+name = "RBC LLM Gateway"
+url = "https://llm-gateway.rbc.com"
+client_header = "aiden-studio"
+allowed_key_envs = ["RBC_ANTHROPIC_API_KEY", "RBC_OPENAI_API_KEY"]
+
+[knowledge_base]
+name = "RBC Engineering KB"
+url = "https://kb.rbc.com/api"
+key_env = "RBC_KB_API_KEY"
+top_k = 5
+
+[artifactory]
+base_url = "https://artifactory.rbc.com/artifactory/aiden-release"
+cargo_registry = "https://artifactory.rbc.com/artifactory/api/cargo/rust-virtual"
+trusted_signing_keys = ["ed25519:rbc-aiden-release-2026"]
+auto_update_channel = "off"
+
+[network]
+egress_allow = [
+  "*.rbc.com",
+  "artifactory.rbc.com",
+  "github.rbc.com",
+  "jira.rbc.com",
+  "confluence.rbc.com",
+  "localhost",
+  "127.0.0.1",
+]
+relay_url = "wss://aiden-relay.rbc.com"
+allow_external_plugins = false
+allow_public_theme_import = false
+telemetry_enabled = false
+
+[blocks.policy]
+webview = { mode = "allowlist_only" }
+notebook = { mode = "entitlement" }
+screen_share = { mode = "entitlement" }
+compute_sandbox = { mode = "self_hosted_only", url = "https://sandbox.rbc.com" }
+
+[entitlements.groups."RBC-GENAI-CONTRACTORS"]
+deny_blocks = ["screen_share", "webview"]
+deny_tools = ["devin_session", "browser"]
+
+[entitlements.groups."RBC-CAPITAL-MARKETS-DESK"]
+default_mode = "desk"
+allow_blocks = ["notebook", "db", "canvas", "webview"]
+allow_terminal_toggle = true
+
+[entitlements.groups."RBC-BUSINESS-ANALYSTS"]
+default_mode = "workbench"
+allow_blocks = ["canvas", "board", "db", "webview"]
+allow_terminal_toggle = true
+
+[entitlements.groups."RBC-ENGINEERING"]
+default_mode = "code"
+allow_blocks = ["*"]
+allow_terminal_toggle = true
+
+[ring_fence]
+enforce_clipboard_dlp = true
+redact_secrets_outbound = true
+default_entity = "CA-TOR"
+entities = ["CA-TOR", "US-NYC", "UK-LDN", "EU-FRA", "ZERO-DATA-BLUEPRINT"]

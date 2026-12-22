@@ -351,7 +351,9 @@ mod tests {
 		let host = Host { name: String::from("Aiden"), guide: String::from("Blocks live in tabs.") };
 		let ws = Workspace::new(PathBuf::from("/companion"));
 		let prompt = system(&host, &ws, "<file path=\"USER.md\">\nLikes jj\n</file>");
-		assert!(prompt.starts_with("You are Companion, the personal assistant built into Aiden."));
+		assert!(prompt.starts_with(
+			"You are Aiden Companion, the RBC institutional chief-of-staff built into Aiden (Aiden Studio)."
+		));
 		assert!(prompt.contains("# Where you are\nBlocks live in tabs.\n"));
 		assert!(
 			prompt.contains("# Your workspace (/companion)\n<file path=\"USER.md\">\nLikes jj\n</file>")

@@ -84,6 +84,7 @@ aiden-path = { path = "lib/path" }
 aiden-pdf = { path = "lib/pdf" }
 aiden-pdf-gfx = { path = "lib/pdf-gfx" }
 aiden-platform = { path = "lib/platform" }
+aiden-policy = { path = "lib/policy" }
 aiden-procs = { path = "lib/procs" }
 aiden-screen = { path = "lib/screen" }
 aiden-secrets = { path = "lib/secrets" }

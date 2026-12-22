@@ -212,6 +212,7 @@ dependencies = [
  "aiden-os",
  "aiden-path",
  "aiden-platform",
+ "aiden-policy",
  "aiden-procs",
  "aiden-prompt",
  "aiden-screen",
@@ -1731,6 +1732,18 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+]
+
+[[package]]
+name = "aiden-policy"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+ "toml",
+ "url",
 ]
 
 [[package]]

@@ -81,11 +81,25 @@ pub fn resolve(
 	let template = format!("{template}-{}", settings.size.wire());
 	match settings.provider {
 		Choice::Aiden => {
+			let policy_origin = crate::policy::current()
+				.blocks
+				.compute_sandbox
+				.url
+				.clone();
 			let origin = origin
 				.map(str::trim)
 				.map(|s| s.trim_end_matches('/'))
 				.filter(|s| !s.is_empty())
-				.unwrap_or(DEFAULT_CLOUD_URL);
+				.map(str::to_owned)
+				.or_else(|| {
+					policy_origin
+						.as_deref()
+						.map(str::trim)
+						.map(|s| s.trim_end_matches('/'))
+						.filter(|s| !s.is_empty())
+						.map(str::to_owned)
+				})
+				.unwrap_or_else(|| DEFAULT_CLOUD_URL.to_owned());
 			Ok(Resolved {
 				api: format!("{origin}/api/e2b"),
 				sandbox: Sandboxes::Base(format!("{origin}/api/e2b/sandbox")),

@@ -1653,6 +1653,10 @@ pub(super) const HELP: aiden_harness::Help = aiden_harness::Help {
 		),
 		("aiden whoami [--json]", "core.help.whoami"),
 		(
+			"aiden policy [--json] [--check-url URL] [--check-block BLOCK] [--check-transfer SRC DST]",
+			"core.help.policy",
+		),
+		(
 			"aiden docs [PAGE | search WORD...] [--json]",
 			"core.help.docs",
 		),

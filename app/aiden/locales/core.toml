@@ -1371,6 +1371,10 @@ fr = "redémarrer Aiden dans sa version actuellement installée : toutes les fen
 en = "the identity chain of the pane it runs in"
 fr = "la chaîne d’identité du volet qui exécute la commande"
 
+[core.help.policy]
+en = "inspect active 3-tier RBC MDM/workspace/user enterprise policy, AD entitlements, egress allowlist, and legal-entity ring-fence DLP"
+fr = "inspecter la politique d’entreprise RBC à 3 niveaux (MDM/espace de travail/utilisateur), les droits AD, la liste blanche de sortie et le cloisonnement juridique"
+
 [core.help.docs]
 en = "Aiden's manual, built in: the pages, one page (guide/remote or its title), or the sections holding every word (`aiden docs --help`)"
 fr = "le manuel de Aiden, intégré : les pages, une page (guide/remote ou son titre), ou les sections contenant tous les mots (`aiden docs --help`)"

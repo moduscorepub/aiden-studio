@@ -296,14 +296,22 @@ pub const fn target() -> &'static str {
 	}
 }
 
-/// The build service origin: [`BUILD_URL_ENV`] when set, else
-/// [`DEFAULT_BUILD_URL`]; without a trailing slash.
+/// The build service origin: [`BUILD_URL_ENV`] when set, else the active
+/// enterprise policy's Artifactory release URL (defaulting to
+/// [`DEFAULT_BUILD_URL`]); without a trailing slash.
 pub fn build_url() -> String {
 	std::env::var(BUILD_URL_ENV)
 		.ok()
 		.map(|v| v.trim().trim_end_matches('/').to_owned())
 		.filter(|v| !v.is_empty())
-		.unwrap_or_else(|| DEFAULT_BUILD_URL.to_owned())
+		.unwrap_or_else(|| {
+			let art = crate::policy::current().artifactory.base_url.trim().trim_end_matches('/').to_owned();
+			if art.is_empty() {
+				DEFAULT_BUILD_URL.to_owned()
+			} else {
+				art
+			}
+		})
 }
 
 /// The clock in Unix seconds.

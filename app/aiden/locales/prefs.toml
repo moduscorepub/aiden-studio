@@ -1479,8 +1479,8 @@ en = "The themes omp's config.yml chooses.{from}"
 fr = "Les thèmes choisis par le fichier config.yml d’omp.{from}"
 
 [prefs.appearance.omp_default_themes]
-en = "omp's default themes.{from}"
-fr = "Les thèmes par défaut d’omp.{from}"
+en = "RBC institutional default themes.{from}"
+fr = "Thèmes institutionnels par défaut RBC.{from}"
 
 [prefs.appearance.use_omp_themes]
 en = "Use the dark and light themes omp shows instead of the ones kept here.{from}"
@@ -2019,8 +2019,8 @@ en = "Hover a theme to try it on, click to keep it. Hold one to see the whole wi
 fr = "Survoler un thème pour l’essayer, cliquer pour le garder. Maintenir le clic pour l’appliquer temporairement à toute la fenêtre."
 
 [prefs.appearance.following_omp]
-en = "Following omp"
-fr = "Thème synchronisé avec omp"
+en = "Following Aiden Code"
+fr = "Synchronisé avec Aiden Code"
 
 [prefs.appearance.follow_omp]
 en = "Follow omp"
@@ -2031,8 +2031,8 @@ en = "Import theme"
 fr = "Importer un thème"
 
 [prefs.appearance.import_theme_detail]
-en = "A artifactory.rbc.com/artifactory/aiden-themes theme page, or a Ghostty or Alacritty color scheme's URL or file"
-fr = "Une page de thème artifactory.rbc.com/artifactory/aiden-themes, ou l’URL ou le fichier d’un jeu de couleurs Ghostty ou Alacritty"
+en = "An RBC Artifactory (artifactory.rbc.com) theme URL or a local Ghostty / Alacritty color scheme file"
+fr = "Une URL de thème RBC Artifactory (artifactory.rbc.com) ou un fichier local de jeu de couleurs Ghostty / Alacritty"
 
 [prefs.appearance.import_theme_placeholder]
 en = "https://artifactory.rbc.com/artifactory/aiden-themes/themes/…"

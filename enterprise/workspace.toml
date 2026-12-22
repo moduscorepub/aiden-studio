@@ -1,0 +1,11 @@
+# RBC Aiden Studio — Tier 2 Line-of-Business / Repository Desk Pack (.aiden/workspace.toml)
+# Subordinate to Tier 1 MDM locks (/etc/aiden/policy.toml).
+
+[aidlcx]
+root_dir = "aidlcx"
+command_prefix = "/aidlcx"
+cli_bin = "aidlcx"
+default_mode = "code"
+
+[ring_fence]
+default_entity = "CA-TOR"

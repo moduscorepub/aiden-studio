@@ -1,66 +1,80 @@
-//! omp, the oh-my-pi coding agent's command line, as Aiden's own programs
-//! run it: the command (Aiden's when it manages omp, [`crate::managed`],
-//! else the user's), its version and the worktrees it opens tabs in.
+//! RBC Coding Harness (`harness` / compatible agent CLI), as Aiden Studio's own
+//! subsystems invoke it: managed Artifactory binary or login-shell executable,
+//! automatically hydrated with RBC LLM Gateway, RBC Engineering KB, and
+//! enterprise policy environment variables.
 
 pub(crate) mod worktree;
 
 use crate::managed::{OMP, Root};
 
-/// What omp that Aiden starts for an agent hears of Aiden, its
-/// `--append-system-prompt`: it runs inside Aiden, which the `aiden` command
-/// line drives and documents. Companion has a system prompt of her own.
+/// System note appended to agent invocations launched inside Aiden Studio.
 pub const SYSTEM_NOTE: &str =
-	"You are running inside Aiden, a terminal multiplexer. The `aiden` command controls it from your \
-	 shell: `aiden --help` lists its commands, `aiden COMMAND --help` explains one (`aiden ls` lists \
-	 sessions, tabs and blocks; `aiden split BLOCK right -- COMMAND` opens a block beside one; \
-	 `aiden open FILE` shows a file in a block; `aiden run`, `aiden send` and `aiden capture` type \
-	 into and read other blocks). `aiden docs search QUERY` searches Aiden's documentation and `aiden \
-	 docs PAGE` prints a page of it.";
+	"You are running inside RBC Aiden Studio (Aiden Code), a sovereign GPU-native multi-persona \
+	 workstation governed by RBC Enterprise Policy and AIDLCx. The `aiden` CLI controls the \
+	 workspace (`aiden policy --json` inspects active MDM, gateway, egress, and legal-entity \
+	 ring-fence policy; `aiden ls` lists sessions, tabs and blocks; `aiden split BLOCK right -- \
+	 COMMAND` opens a block beside one; `aiden open FILE` shows a file in a block; `aiden run`, \
+	 `aiden send` and `aiden capture` drive and read other blocks; `aiden docs search QUERY` \
+	 searches offline Aiden Studio documentation). Respect legal-entity ring-fences, Zero \
+	 Invention on Disk, and HUMAN_TURN AIDLCx gates.";
 
-/// The version in `omp --version`'s output (`omp/18.8.6`, maybe more
-/// after it).
+/// Extracts the semantic version from `harness --version` or `omp --version`
+/// (`harness/1.1.0`, `aiden-harness/1.1.0`, `omp/18.8.6`).
 pub fn version_in(out: &[u8]) -> Option<String> {
 	String::from_utf8_lossy(out)
 		.split_whitespace()
-		.find_map(|word| word.strip_prefix("omp/"))
+		.find_map(|word| {
+			word.strip_prefix("harness/")
+				.or_else(|| word.strip_prefix("aiden-harness/"))
+				.or_else(|| word.strip_prefix("omp/"))
+		})
 		.filter(|version| crate::managed::plain(version))
 		.map(str::to_owned)
 }
 
-/// The command that runs omp for Aiden's own programs.
-///
-/// The command starting the omp Aiden's own programs run (Companion, git's AI
-/// help, cloud hand-offs, the agent list's omp): Aiden's once it is installed
-/// ([`Root::current`]), as panes run it first ([`crate::managed::pane_path`]),
-/// else the user's ([`aiden_login::omp::command`]); `None` when there is
-/// neither. Aiden's needs no `PATH` entry, which a running Aiden on Windows
-/// only sees after a restart, nor a link in the user's shells.
+/// Applies RBC enterprise gateway, Knowledge Base, Artifactory, and ring-fence
+/// environment variables to a spawned Coding Harness / Companion process.
+fn hydrate_enterprise_env(mut cmd: std::process::Command) -> std::process::Command {
+	for (key, value) in crate::policy::current().gateway_env() {
+		if std::env::var_os(&key).is_none() {
+			cmd.env(key, value);
+		}
+	}
+	cmd
+}
+
+/// Resolves the Coding Harness command for Aiden Studio subsystems (Aiden
+/// Companion, git AI help, compute handoffs, and managed agent panes).
 pub fn command() -> Option<std::process::Command> {
-	match Root::locate(&OMP)
+	if let Some(over) = std::env::var_os("AIDEN_HARNESS_BIN").filter(|p| !p.is_empty()) {
+		return Some(hydrate_enterprise_env(aiden_login::omp::command_at(over.as_ref())));
+	}
+	let cmd = match Root::locate(&OMP)
 		.map(|root| root.current().to_path_buf())
-		.filter(|omp| omp.is_file())
+		.filter(|bin| bin.is_file())
 	{
 		Some(own) => Some(aiden_login::omp::command_at(&own)),
 		None => aiden_login::omp::command(),
-	}
+	};
+	cmd.map(hydrate_enterprise_env)
 }
 
-/// The omp command Companion runs on (desktop windows and the daemon's hosted
-/// Carlys alike): `$AIDEN_COMPANION_OMP` (a development build, a test's stand-in),
-/// else Aiden's or the user's omp ([`command`]).
+/// Resolves the Coding Harness command for Aiden Companion (desktop windows and
+/// daemon-hosted companions): checks `$AIDEN_COMPANION_HARNESS`,
+/// `$AIDEN_COMPANION_OMP`, then [`command`].
 pub fn companion_command() -> Result<std::process::Command, String> {
-	match std::env::var_os("AIDEN_COMPANION_OMP").filter(|p| !p.is_empty()) {
-		Some(program) => Ok(aiden_login::omp::command_at(program.as_ref())),
-		None => command()
-			.ok_or_else(|| aiden_i18n::tr!("cli.omp.omp_not_found_companion_runs_on_omp").into_owned()),
+	for var in ["AIDEN_COMPANION_HARNESS", "AIDEN_COMPANION_OMP"] {
+		if let Some(program) = std::env::var_os(var).filter(|p| !p.is_empty()) {
+			return Ok(hydrate_enterprise_env(aiden_login::omp::command_at(program.as_ref())));
+		}
 	}
+	command().ok_or_else(|| {
+		aiden_i18n::tr!("cli.omp.omp_not_found_companion_runs_on_omp").into_owned()
+	})
 }
 
-/// [`companion_command`] for the Carlys the daemon hosts for other devices'
-/// windows (a phone, a browser tab).
-///
-/// A missing omp is named as this machine's, which the window asking runs
-/// nothing of, as git's AI help on a host says it.
+/// [`companion_command`] for daemon-hosted Aiden Companions serving attached
+/// desktop or browser observer sessions.
 #[cfg(hosts)]
 pub fn hosted_companion_command() -> Result<std::process::Command, String> {
 	companion_command().map_err(|_| {

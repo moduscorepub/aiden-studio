@@ -5,47 +5,51 @@
 	   pane content sits on; the page (`--bg-2`) lies under it, cards (`--bg-4`) and raised cards
 	   (`--bg-5`) on it, and `--bg-6` is the opaque face of what floats. Inside glass the ladder
 	   turns to ink over the material (below) */
-	--bg-1: light-dark(#ededeb, #070709);
-	--bg-2: light-dark(#efefec, #09090b);
-	--bg-3: light-dark(#fbfbfa, #0f0f12);
-	--bg-4: light-dark(#f6f6f5, #17171a);
-	--bg-5: light-dark(#f0f0ef, #1d1d20);
-	--bg-6: light-dark(#f5f5f4, #232326);
+	--bg-1: light-dark(#e9eef5, #000b14);
+	--bg-2: light-dark(#eef2f7, #00111f);
+	--bg-3: light-dark(#f6f8fb, #001628);
+	--bg-4: light-dark(#ffffff, #001d36);
+	--bg-5: light-dark(#f1f5fa, #062544);
+	--bg-6: light-dark(#ffffff, #0a2d50);
 	/* fills: translucent ink washes over any surface: a faint container, a control or hovered
 	   row at rest, a hovered control or idle selection, a pressed one. Never a line */
-	--fill-1: light-dark(rgb(24 26 44/3%), rgb(255 255 255/3%));
-	--fill-2: light-dark(rgb(24 26 44/6%), rgb(255 255 255/6%));
-	--fill-3: light-dark(rgb(24 26 44/10%), rgb(255 255 255/10%));
-	--fill-4: light-dark(rgb(24 26 44/15%), rgb(255 255 255/15%));
+	--fill-1: light-dark(rgb(20 36 59/3%), rgb(230 238 247/4%));
+	--fill-2: light-dark(rgb(20 36 59/6%), rgb(230 238 247/7%));
+	--fill-3: light-dark(rgb(20 36 59/10%), rgb(230 238 247/11%));
+	--fill-4: light-dark(rgb(20 36 59/15%), rgb(230 238 247/16%));
 	/* lines: hairlines, rules, dividers and rings only, never a fill */
-	--l1: light-dark(rgba(24, 26, 44, 0.06), rgba(255, 255, 255, 0.07));
-	--l2: light-dark(rgba(24, 26, 44, 0.09), rgba(255, 255, 255, 0.1));
-	--l3: light-dark(rgba(24, 26, 44, 0.14), rgba(255, 255, 255, 0.15));
-	--l4: light-dark(rgba(24, 26, 44, 0.22), rgba(255, 255, 255, 0.24));
-	--t1: light-dark(#1b1c20, #ededed);
-	--t2: light-dark(#55575f, #a1a1a1);
-	--t3: light-dark(#6a6c74, #8a8a92);
-	--t4: light-dark(#b3b5bb, #55555c);
+	--l1: light-dark(rgba(20, 36, 59, 0.07), rgba(108, 172, 228, 0.10));
+	--l2: light-dark(rgba(20, 36, 59, 0.11), rgba(108, 172, 228, 0.15));
+	--l3: light-dark(rgba(20, 36, 59, 0.16), rgba(108, 172, 228, 0.22));
+	--l4: light-dark(rgba(20, 36, 59, 0.24), rgba(108, 172, 228, 0.32));
+	--t1: light-dark(#14243b, #e6eef7);
+	--t2: light-dark(#4a5d75, #9eb6cf);
+	--t3: light-dark(#647892, #738da8);
+	--t4: light-dark(#9eb0c4, #4b6582);
 	/* the solid grounds under a transparent picture drawn for one appearance, whatever the
 	   theme (aiden_media::Backdrop): dark content on --plate-light, light on --plate-dark */
 	--plate-light: #fff;
-	--plate-dark: #000;
-	--a1: #44cfff;
-	--a2: #3b6cff;
-	--grad: linear-gradient(135deg, var(--a1), var(--a2));
-	--grad-ink: #05070b;
-	--accent: light-dark(#3d6fff, #5a8cff);
-	--accent-ink: light-dark(#2448c4, #9dbcff);
+	--plate-dark: #000b14;
+	/* RBC Institutional Brand Spectrum: Royal Blue (#005DAA), Sky (#6CACE4), Gold (#FFD200) */
+	--rbc-blue: #005daa;
+	--rbc-sky: #6cace4;
+	--rbc-gold: #ffd200;
+	--rbc-amber: #ffb81c;
+	--a1: #005daa;
+	--a2: #2f86d6;
+	--grad: linear-gradient(135deg, var(--rbc-blue), var(--a2) 68%, var(--rbc-gold));
+	--grad-ink: #ffffff;
+	--accent: light-dark(#005daa, #6cace4);
+	--accent-ink: light-dark(#004684, #bfddf5);
 	/* the engine's default selection tint and other accents follow the token */
 	accent-color: var(--accent);
 	/* accent painted under white text or glyphs (pips, checks, filled
-	   badges): ≥ 4.5:1 against #fff in both themes, so it darkens in dark
-	   where `--accent` brightens for rings and tints */
-	--accent-fill: light-dark(#2f63f0, #2a5fe0);
-	--live: #a86af4;
-	--ok: light-dark(#2fae74, #3ecf8e);
-	--warn: light-dark(#d98a0b, #f5a524);
-	--bad: light-dark(#e5484d, #ff6166);
+	   badges): ≥ 4.5:1 against #fff in both themes */
+	--accent-fill: light-dark(#005daa, #005daa);
+	--live: light-dark(#b87a00, #ffd200);
+	--ok: light-dark(#097651, #6fd08c);
+	--warn: light-dark(#975208, #ffb81c);
+	--bad: light-dark(#b42630, #ff6b6b);
 	--composer-specular: rgba(255, 255, 255, 0.55);
 	/* the open composer (and the bars and cards standing in for it) is a painted face over a
 	   blur, not `glass()`: what you write in reads as a surface; folded it is glass */
@@ -54,10 +58,10 @@
 	--composer-shadow: 0 18px 50px -14px rgba(0, 0, 0, 0.28);
 	--composer-shadow-dark: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
 	/* Filled controls carrying white ink use a separate, contrast-safe tone. */
-	--ok-fill: light-dark(#167a4d, #137348);
-	--bad-fill: light-dark(#bf3038, #b52c35);
-	--warn-fill: light-dark(#a15f00, #9c5c00);
-	--live-fill: light-dark(#7540bd, #6d37b5);
+	--ok-fill: light-dark(#097651, #0d7a55);
+	--bad-fill: light-dark(#b42630, #b52c35);
+	--warn-fill: light-dark(#975208, #9c5c00);
+	--live-fill: light-dark(#005daa, #004c8c);
 	/* each semantic hue H (accent, ok, warn, bad, live) by role: `--H` marks (dots, bars, icons,
 	   strokes, focus edges), `--H-ink` text, `--H-fill` under white ink with its hover and
 	   press steps, `--H-tint`/`--H-tint-strong` soft and strong washes, `--H-border` the ring

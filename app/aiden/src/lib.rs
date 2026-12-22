@@ -115,6 +115,7 @@ mod pb;
 #[cfg(desktop)]
 pub mod plain;
 pub mod plugins;
+pub mod policy;
 pub mod profile;
 pub mod profiling;
 pub mod program;

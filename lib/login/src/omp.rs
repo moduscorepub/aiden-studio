@@ -32,7 +32,13 @@ use crate::env;
 /// first omp
 /// found is kept for the life of the process; until one is, every call looks
 /// again, and the first waits for the login shell to report `PATH`.
+/// The command starting the user's RBC Coding Harness (or compatible agent);
+/// `None` when none is installed. Checks `AIDEN_HARNESS_BIN` first, then
+/// `harness`, `aiden-harness`, and `omp` across login PATH and install folders.
 pub fn command() -> Option<Command> {
+	if let Some(over) = std::env::var_os("AIDEN_HARNESS_BIN").filter(|p| !p.is_empty()) {
+		return Some(launch(Path::new(&over), login_env().as_deref()));
+	}
 	static FOUND: OnceLock<PathBuf> = OnceLock::new();
 	let env = login_env();
 	let env = env.as_deref();
@@ -80,10 +86,21 @@ fn launch(program: &Path, env: Option<&[(String, String)]>) -> Command {
 /// on Windows `PATHEXT`'s order, as a shell finds `omp`: the installer's and
 /// bun's `omp.exe`, or the batch file npm installs (`omp.cmd`), which
 /// [`Command`] runs through `cmd.exe`.
+/// The names RBC Coding Harness (and fallback agent binaries) go by in search order.
 const NAMES: &[&str] = if cfg!(windows) {
-	&["omp.com", "omp.exe", "omp.bat", "omp.cmd"]
+	&[
+		"harness.com",
+		"harness.exe",
+		"harness.bat",
+		"harness.cmd",
+		"aiden-harness.exe",
+		"omp.com",
+		"omp.exe",
+		"omp.bat",
+		"omp.cmd",
+	]
 } else {
-	&["omp"]
+	&["harness", "aiden-harness", "omp"]
 };
 
 /// The omp executable in `env` ([`command`] says where it is looked for).
@@ -102,12 +119,18 @@ fn find_named(env: Option<&[(String, String)]>, names: &[&str]) -> Option<PathBu
 	};
 	let installs = if cfg!(windows) {
 		[
-			under("LOCALAPPDATA", &["omp"]),
+			under("USERPROFILE", &[".harness", "bin"]),
+			under("LOCALAPPDATA", &["aiden-harness"]),
 			under("USERPROFILE", &[".bun", "bin"]),
 			under("APPDATA", &["npm"]),
 		]
 	} else {
-		[under("HOME", &[".local", "bin"]), under("HOME", &[".bun", "bin"]), None]
+		[
+			under("HOME", &[".harness", "bin"]),
+			under("HOME", &[".local", "bin"]),
+			under("HOME", &[".bun", "bin"]),
+			None,
+		]
 	};
 	search_path(env)
 		.into_iter()

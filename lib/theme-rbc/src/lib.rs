@@ -42,8 +42,8 @@ pub const PRODUCT_TOKENS: Sheet = sheet!("../styles/product.css");
 /// items, the Review row) in the pen's ink.
 pub const PRODUCT_SKINS: Sheet = sheet!("../styles/product-skins.css");
 
-/// Geist Glass.
-pub const GEIST: ThemePack = ThemePack {
+/// RBC Institutional Design System (default theme pack).
+pub const RBC: ThemePack = ThemePack {
 	tokens:    &[FONTS, THEME],
 	skins:     &[SHELL, SIDEBAR, DOC, PALETTE, MOTION],
 	fonts:     &FACES,
@@ -62,6 +62,9 @@ pub const GEIST: ThemePack = ThemePack {
 	glyphs:    &Glyphs::DEFAULT,
 	swatches:  &Swatches::DEFAULT,
 };
+
+/// Compatibility alias for internal layout callers referencing `GEIST`.
+pub const GEIST: ThemePack = RBC;
 
 /// The apps' product overlay, installed after [`GEIST`]: [`PRODUCT_TOKENS`]
 /// and [`PRODUCT_SKINS`], no fonts of its own.

@@ -257,6 +257,11 @@ fn first_line(text: &str) -> &str {
 /// inside the clone, the id is already installed (always when linked), or
 /// copying fails.
 pub fn install(source: &str, force: bool) -> io::Result<Added> {
+	if let crate::policy::PolicyDecision::Denied { reason, .. } =
+		crate::policy::current().is_plugin_source_allowed(source)
+	{
+		return Err(io::Error::new(io::ErrorKind::PermissionDenied, reason));
+	}
 	let plugins = plugins_dir()?;
 	let Some(git) = remote(source) else {
 		return put(&plugins, &local_dir(source)?, None, force);

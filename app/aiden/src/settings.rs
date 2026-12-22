@@ -70,8 +70,8 @@ pub const DEFAULT_WEIGHT: u16 = 400;
 /// The grid text weights the Font weight setting offers.
 pub const WEIGHT_RANGE: (u16, u16) = (100, 900);
 
-/// What agent blocks run by default.
-pub const DEFAULT_AGENT: &str = "omp";
+/// What agent blocks run by default (RBC Coding Harness).
+pub const DEFAULT_AGENT: &str = "harness";
 
 /// The default background opacity (%): the baked profile's
 /// `background-opacity = 0.6` ([`crate::profile`]).

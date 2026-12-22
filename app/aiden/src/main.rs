@@ -273,6 +273,7 @@ fn main() -> ExitCode {
 			ExitCode::SUCCESS
 		},
 		Some("whoami") => aiden::daemon::whoami(),
+		Some("policy") => aiden::policy::main(),
 		Some("themes") => aiden::themes::main(),
 		#[cfg(all(unix, hosts))]
 		Some("ssh") => aiden::ssh::main(),
@@ -406,7 +407,7 @@ fn trace(command: Option<&str>) {
 			init(aiden_trace::Config::new("Aiden", "aiden-crash-report"));
 		},
 		Some(command)
-			if matches!(command, "whoami" | "themes" | "docs" | "perf" | "report")
+			if matches!(command, "whoami" | "policy" | "themes" | "docs" | "perf" | "report")
 				|| aiden::daemon::cli::handles(command) =>
 		{
 			init(config("aiden").without_file());
@@ -524,6 +525,7 @@ fn is_command_line(command: &str) -> bool {
 			| "remote"
 			| "web"
 			| "whoami"
+			| "policy"
 			| "themes"
 			| "docs"
 			| "perf"

@@ -71,6 +71,7 @@ aiden-math = { workspace = true, features = ["serde"] }
 aiden-media.workspace = true
 aiden-path.workspace = true
 aiden-platform = { workspace = true, features = ["associations", "audio", "camera", "locale", "tray"] }
+aiden-policy.workspace = true
 aiden-lens.workspace = true
 aiden-lsp.workspace = true
 aiden-markdown.workspace = true

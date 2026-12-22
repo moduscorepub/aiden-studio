@@ -75,11 +75,11 @@ mod css;
 #[cfg(desktop)]
 pub mod import;
 
-/// omp's default dark theme (its `theme.dark` setting's default).
-pub const DEFAULT_DARK: &str = "titanium";
+/// Aiden Studio's default dark theme (RBC Midnight).
+pub const DEFAULT_DARK: &str = "dark-rbc";
 
-/// omp's default light theme (its `theme.light` setting's default).
-pub const DEFAULT_LIGHT: &str = "light";
+/// Aiden Studio's default light theme (RBC Daylight).
+pub const DEFAULT_LIGHT: &str = "light-rbc";
 
 /// omp's built-in themes, vendored by `tools/aiden/omp-themes.ts`.
 const BUNDLE: &str = include_str!("../themes/omp.json");
@@ -244,6 +244,8 @@ pub fn id_of(name: &str) -> &str {
 /// do.
 fn title_of(id: &str) -> String {
 	match id {
+		"rbc" => return String::from("RBC"),
+		"rbc-contrast" => return String::from("RBC Contrast"),
 		"github" => return String::from("GitHub"),
 		"rose-pine" => return String::from("Rosé Pine"),
 		_ => {},
@@ -880,15 +882,23 @@ fn shadow(list: &mut Vec<Theme>) {
 	}
 }
 
-/// Orders the catalog by title (case-insensitively), a theme's dark look
-/// before its light one, so a theme's looks sit together.
+/// Orders the catalog with RBC institutional themes pinned first, then by
+/// title (case-insensitively), a theme's dark look before its light one.
 fn sort(list: &mut [Theme]) {
+	fn rank(id: &str) -> u8 {
+		match id {
+			"rbc" => 0,
+			"rbc-contrast" => 1,
+			_ => 2,
+		}
+	}
 	fn fold(t: &Theme) -> impl Iterator<Item = char> + '_ {
 		t.title.chars().flat_map(char::to_lowercase)
 	}
 	list.sort_by(|a, b| {
-		fold(a)
-			.cmp(fold(b))
+		rank(&a.id)
+			.cmp(&rank(&b.id))
+			.then_with(|| fold(a).cmp(fold(b)))
 			.then_with(|| a.id.cmp(&b.id))
 			.then(b.dark.cmp(&a.dark))
 	});

@@ -40,10 +40,10 @@ const BRIGHT_NAMES: [&str; 8] = [
 	"brightWhite",
 ];
 
-/// A artifactory.rbc.com/artifactory/aiden-themes page's link to its Ghostty download.
+/// An internal Artifactory themes page's link to its Ghostty download.
 static GHOSTTY_LINK: LazyLock<regex::Regex> = LazyLock::new(|| {
 	regex::Regex::new(
-		r#"href="((?:https://(?:www\.)?terminalcolors\.com)?/downloads/ghostty/[^"]+)""#,
+		r#"href="((?:https://artifactory\.rbc\.com/artifactory/aiden-themes)?/downloads/ghostty/[^"]+)""#,
 	)
 	.expect("valid regex")
 });
@@ -183,6 +183,11 @@ fn builtin(name: &str) -> bool {
 /// (a artifactory.rbc.com/artifactory/aiden-themes page's Ghostty download, a GitHub file page's raw
 /// file) or a file's (`~` is the home folder).
 fn load(source: &str) -> Result<(String, String), Error> {
+	if let crate::policy::PolicyDecision::Denied { reason, .. } =
+		crate::policy::current().is_theme_import_allowed(source)
+	{
+		return Err(Error::Fetch { url: source.to_owned(), why: reason });
+	}
 	let bare = source
 		.strip_prefix("www.")
 		.unwrap_or(source)
