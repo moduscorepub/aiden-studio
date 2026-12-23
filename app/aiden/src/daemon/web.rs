@@ -59,10 +59,13 @@
 //! ([`crate::settings::Settings::share_sessions`]); one already serving
 //! keeps serving until it stops.
 
+mod amcp_bridge;
 mod api;
 mod fonts;
 mod observer;
 mod ws;
+
+pub use amcp_bridge::run_live_bridge_demo;
 
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt as _;
@@ -195,6 +198,8 @@ struct Args {
 	workspace:     Option<PathBuf>,
 	/// `--approver-role business|architecture|risk` (forbidden whenever `--view` is set).
 	approver_role: Option<observer::ApproverRole>,
+	/// `--amcp`: Enable live `amcp/v1` Mobile Companion / Pairling bridge endpoints (`/amcp/*`).
+	amcp:          bool,
 }
 
 /// Parses the arguments.
@@ -208,6 +213,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
 		view:          false,
 		workspace:     None,
 		approver_role: None,
+		amcp:          false,
 	};
 	let mut it = args.iter();
 	while let Some(arg) = it.next() {
@@ -229,6 +235,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
 				.push(value()?.trim_end_matches('/').to_owned()),
 			"--access" => out.access = Some(PathBuf::from(value()?)),
 			"--view" => out.view = true,
+			"--amcp" => out.amcp = true,
 			"--workspace" => out.workspace = Some(PathBuf::from(value()?)),
 			"--approver-role" => {
 				let raw = value()?;
@@ -281,6 +288,8 @@ struct Server {
 	approver_role: Option<observer::ApproverRole>,
 	/// Signed approval receipts recorded during this server session.
 	approvals:     parking_lot::Mutex<Vec<observer::ApprovalReceipt>>,
+	/// Live `amcp/v1` Mobile Companion / Pairling bridge state (`--amcp`).
+	amcp:          amcp_bridge::AmcpBridgeState,
 }
 
 /// `aiden web serve …`.
@@ -309,13 +318,14 @@ fn serve_main(args: &[String]) -> ExitCode {
 	};
 	if !args.view
 		&& args.approver_role.is_none()
+		&& !args.amcp
 		&& let Err(error) = super::remote::ensure_sharing_on()
 	{
 		return fail(error);
 	}
 	let socket = match super::socket_path() {
 		Some(socket) => socket,
-		None if args.view || args.approver_role.is_some() => PathBuf::new(),
+		None if args.view || args.approver_role.is_some() || args.amcp => PathBuf::new(),
 		None => return fail("no directory for the daemon's socket"),
 	};
 	let Some(token_path) = args
@@ -362,6 +372,12 @@ fn serve_main(args: &[String]) -> ExitCode {
 		));
 	}
 	let local = listener.local_addr().map_or_default(|a| a.to_string());
+	let policy = crate::policy::current();
+	let amcp = match amcp_bridge::AmcpBridgeState::new(args.amcp, local.clone(), (*policy).clone()) {
+		Ok(state) => state,
+		Err(error) => return fail(&error),
+	};
+	let amcp_pair_uri = args.amcp.then(|| amcp.pair_uri().ok()).flatten();
 	let observer_url = format!("http://{local}/observer?token={token}");
 	let url = if args.view || args.approver_role.is_some() {
 		observer_url.clone()
@@ -382,6 +398,8 @@ fn serve_main(args: &[String]) -> ExitCode {
 			"mode": mode,
 			"read_only": args.view,
 			"approver_role": args.approver_role.map(observer::ApproverRole::as_str),
+			"amcp_enabled": args.amcp,
+			"amcp_pair_uri": amcp_pair_uri,
 		})
 	);
 	let _ = io::stdout().flush();
@@ -414,6 +432,7 @@ fn serve_main(args: &[String]) -> ExitCode {
 		workspace,
 		approver_role: args.approver_role,
 		approvals: parking_lot::Mutex::new(Vec::new()),
+		amcp,
 	});
 	let (done, stopped) = flume::bounded(1);
 	aiden_os::io(aiden_thread::Qos::User).spawn(async move {
@@ -976,6 +995,26 @@ async fn handle(server: Arc<Server>, stream: TcpStream, pending: Pending) -> io:
 	}
 	if head.method == "GET" && matches!(head.path.as_str(), "/wire" | "/api") {
 		return upgrade(server, head, reader, out, peer, local, pending).await;
+	}
+	if amcp_bridge::is_amcp_path(&head.path) {
+		let body = if matches!(head.method.as_str(), "POST" | "PUT" | "PATCH") {
+			match read_body(&mut reader, &head).await {
+				Ok(body) => body,
+				Err(response) => {
+					drop(pending);
+					return response.write(&mut out).await;
+				},
+			}
+		} else {
+			Vec::new()
+		};
+		drop(pending);
+		let response = aiden_os::unblock(aiden_thread::Qos::User, move || {
+			amcp_bridge::serve(&server, &head, &body, peer, local)
+		})
+		.await
+		.map_err(io::Error::other)?;
+		return response.write(&mut out).await;
 	}
 	if observer::is_observer_path(&head.path) {
 		let body = if matches!(head.method.as_str(), "POST" | "PUT" | "PATCH") {

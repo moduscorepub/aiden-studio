@@ -1311,6 +1311,9 @@ mod tests {
 			workspace,
 			approver_role,
 			approvals: parking_lot::Mutex::new(Vec::new()),
+			amcp: crate::daemon::web::amcp_bridge::AmcpBridgeState::disabled(
+				(*crate::policy::current()).clone(),
+			),
 		});
 		let handle = tokio::spawn(async move {
 			let _ = accept(server, listener).await;

@@ -59,7 +59,7 @@ pub fn main() -> ExitCode {
 				print_usage();
 				return ExitCode::SUCCESS;
 			},
-			cmd @ ("pair-uri" | "verify-selftest") => {
+			cmd @ ("pair-uri" | "verify-selftest" | "bridge-demo") => {
 				if subcommand.is_some() {
 					eprintln!("aiden amcp: multiple subcommands specified ('{cmd}')");
 					return ExitCode::FAILURE;
@@ -89,14 +89,15 @@ pub fn main() -> ExitCode {
 			run_pair_uri(&host, &entity, expires_epoch_s, &policy, json_out)
 		},
 		"verify-selftest" => run_verify_selftest(&policy, json_out),
+		"bridge-demo" => run_bridge_demo(&policy, json_out),
 		_ => ExitCode::FAILURE,
 	}
 }
 
 fn print_usage() {
 	println!(
-		"Usage: aiden amcp [--json] [verify-selftest | pair-uri [--host HOST[:PORT]] [--entity \
-		 ENTITY] [--exp UNIX_S]]"
+		"Usage: aiden amcp [--json] [verify-selftest | bridge-demo | pair-uri [--host HOST[:PORT]] \
+		 [--entity ENTITY] [--exp UNIX_S]]"
 	);
 }
 
@@ -183,6 +184,45 @@ fn run_verify_selftest(policy: &aiden_policy::EffectivePolicy, json_out: bool) -
 		for check in &report.checks {
 			let badge = if check.passed { "PASS" } else { "FAIL" };
 			println!("  [{badge}] {}: {}", check.name, check.detail);
+		}
+	}
+
+	if report.all_passed {
+		ExitCode::SUCCESS
+	} else {
+		ExitCode::FAILURE
+	}
+}
+
+fn run_bridge_demo(policy: &aiden_policy::EffectivePolicy, json_out: bool) -> ExitCode {
+	let report = match crate::daemon::web::run_live_bridge_demo(policy) {
+		Ok(rep) => rep,
+		Err(err) => {
+			eprintln!("aiden amcp bridge-demo: execution failed: {err}");
+			return ExitCode::FAILURE;
+		},
+	};
+
+	if json_out {
+		println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
+	} else {
+		let status = if report.all_passed { "PASS" } else { "FAIL" };
+		println!(
+			"Aiden Studio <-> Pairling AMCP Bridge Demo ({} · {}) — {}",
+			report.protocol, report.endpoint, status
+		);
+		println!("  Mobile Client:   {}", report.mobile_device);
+		println!("  Pairing URI:     {}", report.pairing_uri);
+		println!(
+			"  Audit Ledger:    {} accepted, {} fail-closed rejections",
+			report.accepted_events, report.rejected_count
+		);
+		for check in &report.checks {
+			let badge = if check.passed { "PASS" } else { "FAIL" };
+			println!(
+				"  [{badge}] {} (HTTP {}): {}",
+				check.name, check.http_status, check.detail
+			);
 		}
 	}
 
