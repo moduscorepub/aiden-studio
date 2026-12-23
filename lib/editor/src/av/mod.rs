@@ -1,32 +1,48 @@
 //! Native GPU audio and video players (`AudioView`, `VideoView`) backed by
 //! `aiden-av`.
 
+#[cfg(feature = "consumer-media")]
 mod audio;
+#[cfg(not(feature = "consumer-media"))]
+mod stub;
+#[cfg(feature = "consumer-media")]
 mod video;
 
+#[cfg(feature = "consumer-media")]
 use std::{cell::RefCell, path::Path, rc::Rc};
 
+#[cfg(feature = "consumer-media")]
 use aiden_color::Rgba;
+#[cfg(feature = "consumer-media")]
 use aiden_icons::{Icon, IconHandle};
+#[cfg(feature = "consumer-media")]
 use aiden_kit::decorative_icon;
+#[cfg(feature = "consumer-media")]
 use aiden_math::Rect;
+#[cfg(feature = "consumer-media")]
 use aiden_ui::{
 	Document, Event, Keymap, NodeId, PaintCx, Painted, PointerButton, VarColor,
 	gfx::{self, Radii},
 };
 
+#[cfg(feature = "consumer-media")]
 pub use self::{
 	audio::{AudioHandle, AudioView},
 	video::{Handoff, VideoHandle, VideoView, copy_video_frame},
 };
+#[cfg(not(feature = "consumer-media"))]
+pub use self::stub::{AudioHandle, AudioView, Handoff, VideoHandle, VideoView, copy_video_frame};
 
 /// Playback speed steps cycled by the transport speed button.
+#[cfg(feature = "consumer-media")]
 pub(crate) const RATES: &[f32] = &[0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
 
 /// Maximum decoded cover-art dimension on either side (px).
+#[cfg(feature = "consumer-media")]
 const COVER_MAX_PX: u32 = 512;
 
 /// Premultiplied cover-art bitmap decoded off the UI thread.
+#[cfg(feature = "consumer-media")]
 pub(crate) struct CoverBitmap {
 	pub(crate) width:  u32,
 	pub(crate) height: u32,
@@ -35,6 +51,7 @@ pub(crate) struct CoverBitmap {
 
 /// Decodes embedded cover-art bytes to a premultiplied RGBA8 bitmap capped at
 /// [`COVER_MAX_PX`] on either edge.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn decode_cover_art(bytes: &[u8]) -> Option<CoverBitmap> {
 	let format = aiden_image::Format::sniff(bytes)?;
 	let limits = aiden_image::Limits { side: 4096, pixels: 16_000_000 };
@@ -54,6 +71,7 @@ pub(crate) fn decode_cover_art(bytes: &[u8]) -> Option<CoverBitmap> {
 }
 
 /// Returns the next playback speed in [`RATES`], wrapping back to `0.5`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn next_rate(current: f32) -> f32 {
 	for &rate in RATES {
 		if rate > current + 0.01 {
@@ -65,6 +83,7 @@ pub(crate) fn next_rate(current: f32) -> f32 {
 
 /// Formats a playback rate as e.g. `"0.5×"`, `"0.75×"`, `"1×"`, `"1.25×"`,
 /// `"1.5×"`, `"2×"`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn format_rate(rate: f32) -> String {
 	if (rate - rate.round()).abs() < 0.005 {
 		format!("{}×", rate.round() as i32)
@@ -77,6 +96,7 @@ pub(crate) fn format_rate(rate: f32) -> String {
 
 /// Formats seconds as `MM:SS` or `H:MM:SS` (e.g. `"01:23"`, `"00:05"`,
 /// `"1:04:12"`).
+#[cfg(feature = "consumer-media")]
 pub(crate) fn format_timecode(secs: f64) -> String {
 	if !secs.is_finite() || secs <= 0.0 {
 		return String::from("00:00");
@@ -93,6 +113,7 @@ pub(crate) fn format_timecode(secs: f64) -> String {
 }
 
 /// Formats elapsed and total time as `"01:23 / 03:42"`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn format_time_pair(pos_secs: f64, dur_secs: Option<f64>) -> String {
 	let pos = format_timecode(pos_secs);
 	match dur_secs {
@@ -104,6 +125,7 @@ pub(crate) fn format_time_pair(pos_secs: f64, dur_secs: Option<f64>) -> String {
 }
 
 /// Formats a sample rate in Hz as e.g. `"44.1 kHz"` or `"48 kHz"`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn format_sample_rate(hz: u32) -> String {
 	if hz < 1000 {
 		return format!("{hz} Hz");
@@ -122,6 +144,7 @@ pub(crate) fn format_sample_rate(hz: u32) -> String {
 }
 
 /// Formats a video frame rate as e.g. `"30 fps"` or `"29.97 fps"`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn format_fps(fps: f32) -> Option<String> {
 	if !fps.is_finite() || fps <= 0.1 || fps > 1000.0 {
 		return None;
@@ -138,6 +161,7 @@ pub(crate) fn format_fps(fps: f32) -> Option<String> {
 
 /// Extracts the lowercased extension without leading dot from a file name or
 /// path.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn media_extension(name: &str) -> Option<String> {
 	Path::new(name)
 		.extension()?
@@ -147,6 +171,7 @@ pub(crate) fn media_extension(name: &str) -> Option<String> {
 
 /// Returns the display file name from `name` (falling back to `"Audio"` /
 /// `"Video"` when empty).
+#[cfg(feature = "consumer-media")]
 pub(crate) fn file_display_name(name: &str, fallback: &str) -> String {
 	let trimmed = name.trim();
 	if trimmed.is_empty() {
@@ -162,6 +187,7 @@ pub(crate) fn file_display_name(name: &str, fallback: &str) -> String {
 
 /// Whether `ev` is a secondary (context menu) pointer press, including
 /// `⌃`-click on Apple platforms.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn is_secondary_click(ev: &Event) -> bool {
 	ev.button == PointerButton::Secondary
 		|| (Keymap::HOST.ctrl_click_is_secondary()
@@ -171,6 +197,7 @@ pub(crate) fn is_secondary_click(ev: &Event) -> bool {
 
 /// Maps viewport `x` to a normalized `0.0..=1.0` fraction inside `node`'s
 /// horizontal bounds.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn fraction_x(doc: &Document, node: NodeId, x: f32) -> f32 {
 	let rect = doc.rect_now(node).raw();
 	if rect.w <= 1e-3 {
@@ -180,6 +207,7 @@ pub(crate) fn fraction_x(doc: &Document, node: NodeId, x: f32) -> f32 {
 }
 
 /// Replaces `button`'s child icon with `icon`.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn set_button_icon(doc: &mut Document, button: NodeId, icon: Icon) {
 	doc.reconcile_children(
 		button,
@@ -192,6 +220,7 @@ pub(crate) fn set_button_icon(doc: &mut Document, button: NodeId, icon: Icon) {
 /// Starts or ends a volume drag on `bar`: its painter draws the held thumb,
 /// and `.drag` keeps the slider out of its mute capsule (av.css) while the
 /// pointer strays from it.
+#[cfg(feature = "consumer-media")]
 pub(crate) fn set_vol_drag(
 	doc: &mut Document,
 	bar: NodeId,
@@ -203,6 +232,7 @@ pub(crate) fn set_vol_drag(
 }
 
 /// Shared state for [`VolumeBarPainted`].
+#[cfg(feature = "consumer-media")]
 #[derive(Default)]
 pub(crate) struct VolumeBarState {
 	pub(crate) volume:   f32,
@@ -212,17 +242,20 @@ pub(crate) struct VolumeBarState {
 }
 
 /// GPU painter for the interactive volume bar (`.ed-av-vol`).
+#[cfg(feature = "consumer-media")]
 pub(crate) struct VolumeBarPainted {
 	state:  Rc<RefCell<VolumeBarState>>,
 	tokens: [VarColor; 3],
 }
 
+#[cfg(feature = "consumer-media")]
 impl VolumeBarPainted {
 	pub(crate) fn new(state: &Rc<RefCell<VolumeBarState>>) -> Self {
 		Self { state: Rc::clone(state), tokens: Default::default() }
 	}
 }
 
+#[cfg(feature = "consumer-media")]
 impl Painted for VolumeBarPainted {
 	fn paint(&mut self, cx: &mut PaintCx<'_>) {
 		let (volume, muted, hovered, dragging) = {

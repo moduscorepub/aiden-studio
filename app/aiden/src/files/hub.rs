@@ -261,6 +261,7 @@ pub(crate) fn expand_home(path: &str) -> PathBuf {
 }
 
 /// Sends only the generated PNG, with offsets and size relative to it.
+#[cfg(feature = "consumer-media")]
 fn thumbnail(sink: &Sink, id: u64, path: &Path) -> Result<(), Error> {
 	let bitmap = aiden_av::thumbnail::file(path)
 		.ok_or_else(|| Error::Io(String::from("no thumbnail available")))?
@@ -279,6 +280,13 @@ fn thumbnail(sink: &Sink, id: u64, path: &Path) -> Result<(), Error> {
 		});
 	}
 	Ok(())
+}
+
+#[cfg(not(feature = "consumer-media"))]
+fn thumbnail(_sink: &Sink, _id: u64, _path: &Path) -> Result<(), Error> {
+	Err(Error::Io(String::from(
+		"media thumbnails are disabled in this lean sovereign RBC build",
+	)))
 }
 
 /// The folder a search or replace from `dir` covers: the project holding

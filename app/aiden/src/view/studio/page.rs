@@ -71,6 +71,8 @@ pub(super) enum Fold {
 	Held,
 	Sums,
 	Policy,
+	/// How the page's result came about.
+	Coach,
 }
 
 /// A person by the name before their address's `@`; the operator is "you".
@@ -187,6 +189,24 @@ pub(super) fn facts(
 				<div><dt>{*name}</dt><dd>{value.as_str()}</dd></div>
 			}
 		</dl>
+	)
+}
+
+/// How a result came about, one step after another.
+pub(super) fn steps(
+	doc: &mut Document,
+	parent: NodeId,
+	steps: &[(&'static str, String)],
+) -> NodeId {
+	ui!(retain doc, parent =>
+		<div class="pg-body">
+			for (title, text) in steps, key = *title {
+				<div class="pg-item">
+					<p class="pg-h2">{*title}</p>
+					<p class="pg-copy">{whole(text)}</p>
+				</div>
+			}
+		</div>
 	)
 }
 

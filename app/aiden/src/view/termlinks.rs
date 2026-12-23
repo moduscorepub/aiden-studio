@@ -526,6 +526,7 @@ fn hover(app: &mut Aiden, next: Option<Over>) {
 
 fn clear(app: &mut Aiden, over: Over) {
 	app.links.target.pane = None;
+	super::studio::clear_hover_glimpse(app);
 	if app.ui.contains(over.body) && app.ui.has_class(over.body, "link") {
 		underline(&mut app.ui, over.body, false);
 		if let Some(handle) = app.stage.grid_handle(over.pane) {
@@ -630,7 +631,21 @@ fn find(app: &mut Aiden, over: Over) -> Option<()> {
 	let i = text.index(u32::from(row - first) * u32::from(width) + u32::from(col))?;
 	let home = host_home(host, &mut links.home);
 	let t = &mut links.target;
-	let link = t.locate(text, i, host, &pane.dir.path, home, &mut links.written, &links.exists)?;
+	let Some(link) =
+		t.locate(text, i, host, &pane.dir.path, home, &mut links.written, &links.exists)
+	else {
+		if let Some(tok) = super::studio::inst_context::token_at(&text.chars, i)
+			&& let Some(glimpse) = super::studio::inst_context::resolve_token(
+				&tok,
+				&app.studio.snapshot,
+				&app.studio.active_entity,
+			)
+		{
+			app.studio.inst_glimpse = Some(glimpse);
+			app.render();
+		}
+		return None;
+	};
 	t.pane = Some(over.pane);
 	t.row = first;
 	t.width = width;

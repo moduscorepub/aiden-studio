@@ -107,7 +107,7 @@ use crate::{
 mod driver;
 mod exec;
 mod extensions;
-#[cfg(desktop)]
+#[cfg(all(desktop, feature = "consumer-media"))]
 pub(crate) mod film;
 mod frames;
 mod input;
@@ -412,7 +412,7 @@ struct Profile {
 	/// The video `record` is filming.
 	recording:  Option<Recording>,
 	/// A take being sampled for a native film.
-	#[cfg(desktop)]
+	#[cfg(all(desktop, feature = "consumer-media"))]
 	take:       Option<Box<film::Recorder>>,
 }
 

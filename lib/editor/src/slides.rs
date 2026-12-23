@@ -16,7 +16,7 @@ use quick_xml::{Reader, XmlVersion, events::Event};
 use aiden_archive::{Limits, zip::Archive};
 use aiden_color::{Rgb8, Rgba8, css as color_css};
 use aiden_hash::HashMap;
-use aiden_mesh::resolve;
+use crate::resolve_rel_path as resolve;
 pub use view::{SlidesHandle, SlidesView};
 
 /// Most XML elements read from one part: past this the part is rejected.

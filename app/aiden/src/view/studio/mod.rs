@@ -7,11 +7,13 @@
 //! ([`workplane_deck`]) for engineers, and three without a terminal, the
 //! business owner's [`workbench`], the trader's [`desk`] and the read-only
 //! [`governance`]. [`page`] is what the pages share, [`fence`] the word on a
-//! paste held back.
+//! paste held back, [`inst_context`] the card on an LEI, an intent or a Jira
+//! key.
 
 mod desk;
 mod fence;
 mod governance;
+pub mod inst_context;
 mod page;
 mod places;
 mod run_control;
@@ -279,6 +281,10 @@ pub struct RustParityLiveSummary {
 	pub cutover_verdict:        String,
 }
 
+/// The pages that explain how their result came about.
+const COACHED: [StudioSurface; 3] =
+	[StudioSurface::RunControl, StudioSurface::Workbench, StudioSurface::Desk];
+
 /// Mounted Aiden Studio state owned by [`Aiden`].
 pub struct Studio {
 	/// The places at the sidebar's head.
@@ -289,6 +295,8 @@ pub struct Studio {
 	entity_menu:            Option<MenuHandle>,
 	/// `#ad-dlp-bar` root node.
 	pub dlp_root:           NodeId,
+	/// `#ad-glimpse` floating Hover-to-Institutional-Context card node.
+	pub glimpse_root:       NodeId,
 	/// `#ad-studio` root node.
 	pub panel_root:         NodeId,
 	/// Dedicated child slot for AIDLCx Run Control.
@@ -358,6 +366,9 @@ pub struct Studio {
 	pub rust_parity:        Option<RustParityLiveSummary>,
 	/// The lines standing open, each on the page it was opened on.
 	folds:                  Vec<(StudioSurface, Fold)>,
+	/// What the LEI, intent or Jira key under the pointer stands for, while its
+	/// card shows.
+	pub inst_glimpse:       Option<inst_context::InstGlimpse>,
 }
 
 impl Default for Studio {
@@ -396,6 +407,7 @@ impl Default for Studio {
 			settings_row: NodeId::default(),
 			entity_menu: None,
 			dlp_root: NodeId::default(),
+			glimpse_root: NodeId::default(),
 			panel_root: NodeId::default(),
 			pane_run_control: NodeId::default(),
 			pane_team: NodeId::default(),
@@ -429,6 +441,7 @@ impl Default for Studio {
 			ontology_report: None,
 			rust_parity: None,
 			folds: Vec::new(),
+			inst_glimpse: None,
 		}
 	}
 }
@@ -436,18 +449,19 @@ impl Default for Studio {
 impl Studio {
 	/// The card of the work this window follows.
 	fn active_card(&self) -> Option<&TeamIntentCard> {
-		let id = self.snapshot.active_intent_id.as_ref()?;
-		self
-			.snapshot
-			.team_workspace
-			.intents
-			.iter()
-			.find(|c| c.intent_id == *id)
+		card_of(&self.snapshot)
 	}
 
 	/// Whether `fold` stands open on the page that shows.
 	fn opened(&self, fold: Fold) -> bool {
 		self.folds.contains(&(self.surface, fold))
+	}
+
+	/// Whether every page that explains its result has that line open.
+	fn coached(&self) -> bool {
+		COACHED
+			.iter()
+			.all(|&page| self.folds.contains(&(page, Fold::Coach)))
 	}
 
 	/// Whether the run asks the reader something.
@@ -503,6 +517,16 @@ fn ask_of(snapshot: &CanonicalAidlcxSnapshot) -> AskType {
 		.unwrap_or(AskType::PackageApproval)
 }
 
+/// The card of the work `snapshot` follows.
+fn card_of(snapshot: &CanonicalAidlcxSnapshot) -> Option<&TeamIntentCard> {
+	let id = snapshot.active_intent_id.as_ref()?;
+	snapshot
+		.team_workspace
+		.intents
+		.iter()
+		.find(|c| c.intent_id == *id)
+}
+
 /// What a press in the sidebar or on a page does.
 #[derive(Clone, Debug)]
 enum StudioAction {
@@ -553,6 +577,7 @@ enum StudioAction {
 	RunAmcpSelftest,
 	RunLmdAndOntology,
 	RunRustParityAndPilot,
+	DismissGlimpse,
 	DismissDlp,
 }
 
@@ -564,6 +589,7 @@ pub fn mount(app: &mut Aiden) {
 	let ui = &mut app.ui;
 	let body = ui.body();
 	let dlp_root = ui!(retain ui, body => <div id="ad-dlp-bar" role="alert" hidden={true}/>);
+	let glimpse_root = ui!(retain ui, body => <aside id="ad-glimpse" role="dialog" hidden={true}/>);
 	let panel_root = ui!(retain ui, body => <section id="ad-studio" hidden={true}/>);
 	let pane_run_control = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
 	let pane_team = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
@@ -572,6 +598,7 @@ pub fn mount(app: &mut Aiden) {
 	let pane_desk = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
 	let pane_governance = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
 	app.studio.dlp_root = dlp_root;
+	app.studio.glimpse_root = glimpse_root;
 	app.studio.panel_root = panel_root;
 	app.studio.pane_run_control = pane_run_control;
 	app.studio.pane_team = pane_team;
@@ -591,8 +618,9 @@ fn dispatch(doc: &mut Document, action: StudioAction) {
 
 /// Registers reactive sync and typed `StudioAction` event listeners.
 pub(in crate::view) fn install(app: &mut Aiden) {
-	let places_root = app.studio.places_root;
-	for target in [places_root, app.studio.dlp_root, app.studio.panel_root] {
+	let s = &app.studio;
+	let places_root = s.places_root;
+	for target in [places_root, s.dlp_root, s.glimpse_root, s.panel_root] {
 		app.ui.on_action(target, |doc, action: &StudioAction| {
 			dispatch(doc, action.clone());
 			true
@@ -646,6 +674,13 @@ fn say(app: &mut Aiden, level: ToastLevel, text: &str, sub: &str) {
 /// cross-entity pastes trigger fail-closed Ring-Fence Clipboard DLP.
 pub fn note_clipboard_copy(app: &mut Aiden) {
 	app.studio.last_copy_entity = Some(app.studio.active_entity.clone());
+}
+
+/// Drops the card on a terminal's token once the pointer leaves it.
+pub fn clear_hover_glimpse(app: &mut Aiden) {
+	if app.studio.inst_glimpse.take().is_some() {
+		inst_context::render(app);
+	}
 }
 
 /// Enforces live Legal-Entity Ring-Fence Clipboard DLP before a paste lands in
@@ -1163,6 +1198,9 @@ fn handle_action(app: &mut Aiden, action: StudioAction) {
 		StudioAction::DismissDlp => {
 			app.studio.dlp_alert = None;
 		},
+		StudioAction::DismissGlimpse => {
+			app.studio.inst_glimpse = None;
+		},
 	}
 }
 
@@ -1285,6 +1323,7 @@ pub fn sync(app: &mut Aiden) {
 	}
 	places::render(app);
 	fence::render(app);
+	inst_context::render(app);
 	match surface {
 		StudioSurface::Terminals => {},
 		StudioSurface::RunControl => run_control::render(app, app.studio.pane_run_control),
@@ -1363,6 +1402,13 @@ pub fn state(app: &Aiden) -> Value {
 			"lead_time_compression": p.lead_time_compression,
 			"cutover_verdict": p.cutover_verdict,
 		})),
+		"apprenticeship_mode": s.coached(),
+		"inst_glimpse": s.inst_glimpse.as_ref().map(|g| json!({
+			"kind": g.kind.badge(),
+			"token": g.token,
+			"title": g.title,
+			"entity_tag": g.entity_tag,
+		})),
 	})
 }
 
@@ -1427,6 +1473,13 @@ pub enum StudioOp {
 	/// Run the live 6-drill bare-Git pure-Rust AIDLCx parity TCK & Pilot Cutover Scorecard.
 	#[op("studio rust-parity")]
 	RustParity,
+	/// Open (`on`) or close (`off`) the lines on Run, Workbench and Desk that
+	/// explain how their result came about.
+	#[op("studio apprenticeship {mode}")]
+	Apprenticeship(String),
+	/// Open Hover-to-Institutional-Context glimpse card for a 20-char LEI, AIDLCx Intent ID, or RBC-* Jira key.
+	#[op("studio inspect-token {token}")]
+	InspectToken(String),
 }
 
 #[cfg(native)]
@@ -1521,6 +1574,27 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 		},
 		StudioOp::RustParity => {
 			handle_action(app, StudioAction::RunRustParityAndPilot);
+		},
+		StudioOp::Apprenticeship(mode) => {
+			let on =
+				matches!(mode.trim().to_ascii_lowercase().as_str(), "on" | "true" | "1" | "enable");
+			let folds = &mut app.studio.folds;
+			folds.retain(|&(_, fold)| fold != Fold::Coach);
+			if on {
+				folds.extend(COACHED.map(|page| (page, Fold::Coach)));
+			}
+		},
+		StudioOp::InspectToken(raw) => {
+			let s = &mut app.studio;
+			s.inst_glimpse = inst_context::resolve_token(&raw, &s.snapshot, &s.active_entity);
+			if s.inst_glimpse.is_none() {
+				say(
+					app,
+					ToastLevel::Warning,
+					&format!("Nothing here goes by {raw}"),
+					"Only an LEI, an intent or a Jira key has a card.",
+				);
+			}
 		},
 	}
 	app.render();

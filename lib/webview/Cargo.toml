@@ -23,7 +23,7 @@ tracing.workspace = true
 aiden-cfg.workspace = true
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-aiden-harness.workspace = true
+aiden-harness = { workspace = true, default-features = false }
 
 [lints]
 workspace = true

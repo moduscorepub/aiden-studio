@@ -3,9 +3,9 @@ node_modules/
 
 # Production / bundler output
 **/dist/
-# Tern's remote-service install files (PAM, access policy, service units),
+# Aiden remote-service install files (PAM, access policy, service units),
 # compiled in with include_str!.
-!/app/tern/dist/
+!/app/aiden/dist/
 
 # TypeScript
 *.tsbuildinfo
@@ -52,10 +52,9 @@ Thumbs.db
 
 .repowise/
 
-app/tern/target/
+app/aiden/target/
 
-# Binary files: assets live on cdn.stencil.so (tools/assets/manifest.tsv,
-# `just assets` fetches them), never in Git.
+# Binary files: internal RBC assets live in Artifactory, never in Git.
 # Images and design files
 *.ai
 *.avif
@@ -108,9 +107,9 @@ app/tern/target/
 *.tgz
 *.xz
 *.zip
-# The tree digest's cross-implementation test vector (tools/build/tree-digest.ts, update::tree).
-!/app/tern/tests/fixtures/update/tree-vector.tar.gz
-!/app/tern/tests/fixtures/update/tree-vector.zip
+# The tree digest's cross-implementation test vector (update::tree).
+!/app/aiden/tests/fixtures/update/tree-vector.tar.gz
+!/app/aiden/tests/fixtures/update/tree-vector.zip
 # Documents
 *.doc
 *.docx
@@ -144,11 +143,9 @@ app/tern/target/
 *.sqlite3
 *.stl
 *.usdz
-# What Tern's builds embed, kept in Git: fonts, the app icons, the tray mark,
-# Clawdi's sounds, the thinking face of inference pills.
+# Embedded Aiden Studio build assets kept in Git: fonts, app icons, tray mark.
 !/lib/fonts-symbols/fonts/*.ttf
-!/lib/theme-geist/fonts/**/*.ttf
+!/lib/theme-rbc/fonts/**/*.ttf
 !/lib/tex/fonts/*.otf
 !/lib/markdown-view/images/*.webp
-!/app/tern/assets/**
-!/app/tern-clawdi/assets/**
+!/app/aiden/assets/**

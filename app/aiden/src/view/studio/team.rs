@@ -49,7 +49,7 @@ pub(super) fn unit_note(u: &TeamUnitSummary) -> String {
 }
 
 /// How an intent stands, and whether that is a conflict.
-fn standing(card: &TeamIntentCard) -> (String, bool) {
+pub(super) fn standing(card: &TeamIntentCard) -> (String, bool) {
 	let owner = card.owner.as_deref().map_or("nobody", page::person);
 	let conflicts = card.unresolved_conflict_count;
 	if conflicts > 0 {

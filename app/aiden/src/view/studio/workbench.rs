@@ -386,6 +386,10 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 							}
 						</div>
 					}
+					<div>{|doc, parent| page::fold(doc, parent, Fold::Coach, s.opened(Fold::Coach), "How to break this model and fix it")}</div>
+					if s.opened(Fold::Coach) {
+						{|doc, parent| page::steps(doc, parent, &lesson())}
+					}
 					if !purpose.is_empty() {
 						<div>{|doc, parent| page::fold(doc, parent, Fold::About, s.opened(Fold::About), "What this work is for")}</div>
 						if s.opened(Fold::About) {
@@ -396,6 +400,43 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 			</div>
 		</div>
 	);
+}
+
+/// A way through the model that breaks its limits and comes back inside them,
+/// in its own numbers.
+fn lesson() -> [(&'static str, String); 3] {
+	let (storm, calm) = (preset("storm"), preset("calm"));
+	let spread = Dial::Jitter.with(storm, calm.jitter_pct);
+	[
+		(
+			"Press Storm",
+			format!(
+				"{} clients retry at once, {} ms after a failure and with no jitter. {:.0}% collide \
+				 and the circuit breaker trips.",
+				storm.client_count,
+				storm.backoff_base_ms,
+				storm.collision_pct()
+			),
+		),
+		(
+			"Raise Jitter",
+			format!(
+				"At {}% the retries spread out, yet {:.0}% still collide. The limit is \
+				 {COLLISION_CAP_PCT}%.",
+				spread.jitter_pct,
+				spread.collision_pct()
+			),
+		),
+		(
+			"Press Calm",
+			format!(
+				"With {} clients and a first wait of {} ms, {:.1}% collide and every limit holds.",
+				calm.client_count,
+				calm.backoff_base_ms,
+				calm.collision_pct()
+			),
+		),
+	]
 }
 
 #[cfg(test)]
@@ -438,5 +479,17 @@ mod tests {
 		assert_eq!(verdict(&preset("default").evaluate()).0, "14.2% of retries collide");
 		let slow = Dial::Backoff.with(preset("calm"), 1000).evaluate();
 		assert!(verdict(&slow).0.starts_with("Recovery takes "));
+	}
+
+	#[test]
+	fn the_explanations_claim_only_what_the_model_does() {
+		let (storm, calm) = (preset("storm"), preset("calm"));
+		assert!(!storm.evaluate().breaker_healthy);
+		let spread = Dial::Jitter.with(storm, calm.jitter_pct);
+		assert!(spread.collision_pct() > COLLISION_CAP_PCT);
+		assert!(calm.evaluate().probes.iter().all(|p| p.passed));
+		// Run's: the first plan retried without jitter.
+		let fixed = Dial::Jitter.with(preset("default"), 0);
+		assert!(!fixed.evaluate().breaker_healthy);
 	}
 }

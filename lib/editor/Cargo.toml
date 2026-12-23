@@ -7,6 +7,13 @@ publish.workspace = true
 authors.workspace = true
 license.workspace = true
 
+[features]
+default = ["consumer-media"]
+# Consumer 3D mesh/model rendering and audio/video playback codecs (`aiden-av`,
+# `aiden-mesh`, `aiden-model`). Disabled in lean sovereign RBC builds to remove
+# third-party codec/3D parser surface area cleanly.
+consumer-media = ["dep:aiden-av", "dep:aiden-mesh", "dep:aiden-model"]
+
 [dependencies]
 aiden-hash.workspace = true
 brotli.workspace = true
@@ -27,7 +34,7 @@ serde_json.workspace = true
 smallvec.workspace = true
 aiden-archive.workspace = true
 aiden-ast.workspace = true
-aiden-av.workspace = true
+aiden-av = { workspace = true, optional = true }
 aiden-cache.workspace = true
 aiden-code.workspace = true
 aiden-color.workspace = true
@@ -51,8 +58,8 @@ aiden-math.workspace = true
 aiden-markdown-view.workspace = true
 aiden-markdown = { workspace = true, features = ["editor"] }
 aiden-media.workspace = true
-aiden-mesh.workspace = true
-aiden-model.workspace = true
+aiden-mesh = { workspace = true, optional = true }
+aiden-model = { workspace = true, optional = true }
 aiden-pdf.workspace = true
 aiden-pdf-gfx.workspace = true
 # `Keymap`: the host's keyboard conventions (shortcut labels, ⌃-click, drop

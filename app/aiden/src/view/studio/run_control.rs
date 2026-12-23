@@ -15,6 +15,7 @@ use super::{
 	Studio, StudioAction, dispatch,
 	page::{self, Dot, Fold},
 	team::is_free,
+	workbench::{Dial, preset},
 };
 use crate::view::Aiden;
 
@@ -485,6 +486,12 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 							<button class="btn sm" type="button" on:click={StudioAction::PinArtifact(sample)}>"Pin retry_policy.rs, lines 42 to 68"</button>
 						</div>
 					}
+					if snap.active_intent_id.as_deref() == Some(RETRY_WORK) {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::Coach, s.opened(Fold::Coach), "Why the first plan was rejected")}</div>
+						if s.opened(Fold::Coach) {
+							{|doc, parent| page::steps(doc, parent, &rejected_plan())}
+						}
+					}
 					if !copy.is_empty() {
 						<div>{|doc, parent| page::fold(doc, parent, Fold::About, s.opened(Fold::About), "About this work")}</div>
 						if s.opened(Fold::About) {
@@ -505,4 +512,42 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 			</div>
 		</div>
 	);
+}
+
+/// The work whose retry plan another model turned down.
+const RETRY_WORK: &str = "261222-payments-retry";
+
+/// How that plan fared, in the retry model's own numbers.
+fn rejected_plan() -> [(&'static str, String); 3] {
+	let fixed = Dial::Jitter.with(preset("default"), 0);
+	let spread = preset("calm");
+	let (before, after) = (fixed.evaluate(), spread.evaluate());
+	[
+		(
+			"The agent’s plan",
+			format!(
+				"Retry every failed call after {} ms. That is fastest for one client.",
+				fixed.backoff_base_ms
+			),
+		),
+		(
+			"Another model’s objection",
+			format!(
+				"With {} clients at once the retries land together: {:.0}% collide and the circuit \
+				 breaker trips.",
+				fixed.client_count, before.collision_rate_pct
+			),
+		),
+		(
+			"What holds up",
+			format!(
+				"Spread the retries out. With {}% jitter and a first wait of {} ms, {:.1}% collide \
+				 and the slowest 1% recover in {} ms.",
+				spread.jitter_pct,
+				spread.backoff_base_ms,
+				after.collision_rate_pct,
+				after.p99_recovery_ms
+			),
+		),
+	]
 }

@@ -189,6 +189,12 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 							</div>
 						</div>
 					}
+					if let Some((habit, real)) = examples(&desk.signals) {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::Coach, s.opened(Fold::Coach), "How a signal is tested")}</div>
+						if s.opened(Fold::Coach) {
+							{|doc, parent| page::steps(doc, parent, &tested(habit, real))}
+						}
+					}
 				</div>
 
 				<div class="pg-signals">
@@ -208,6 +214,55 @@ pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 			</div>
 		</div>
 	);
+}
+
+/// The signal that says least beyond its client's habits and the one that says
+/// most: what the page explains the test on.
+fn examples(signals: &[CalmSignalCard]) -> Option<(&CalmSignalCard, &CalmSignalCard)> {
+	let lift = |a: &&CalmSignalCard, b: &&CalmSignalCard| {
+		a.lmd
+			.timing_bits_per_rfq
+			.total_cmp(&b.lmd.timing_bits_per_rfq)
+	};
+	let habit = signals
+		.iter()
+		.filter(|c| !c.lmd.has_verified_timing_lift())
+		.min_by(lift)?;
+	let real = signals
+		.iter()
+		.filter(|c| c.lmd.has_verified_timing_lift())
+		.max_by(lift)?;
+	Some((habit, real))
+}
+
+/// How a signal is tested, in the numbers of those two.
+fn tested(habit: &CalmSignalCard, real: &CalmSignalCard) -> [(&'static str, String); 3] {
+	[
+		(
+			"What the client usually trades",
+			format!(
+				"That alone gives {} a score of {:+.2} bits per RFQ. Moving the chat to another time \
+				 changes nothing, so it proves nothing.",
+				habit.bucket, habit.lmd.static_bits_per_rfq
+			),
+		),
+		(
+			"What the timing adds",
+			format!(
+				"A chat that really comes before a trade loses its worth when it is moved. For {} the \
+				 timing adds {:+.2}, which could be nothing.",
+				habit.bucket, habit.lmd.timing_bits_per_rfq
+			),
+		),
+		(
+			"What stands",
+			format!(
+				"{} gains {:+.2} from timing, at least {:+.2} with 95% confidence. Its chat says more \
+				 than its history.",
+				real.bucket, real.lmd.timing_bits_per_rfq, real.lmd.ci95_low
+			),
+		),
+	]
 }
 
 #[cfg(test)]

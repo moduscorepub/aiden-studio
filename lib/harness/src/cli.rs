@@ -701,11 +701,15 @@ pub fn run<A: Harness>() -> ExitCode {
 	let result = match first.as_deref() {
 		_ if wants_help => help::<A>(&["dev".to_owned()]),
 		Some("shot") => shot::<A>(rest),
-		#[cfg(desktop)]
+		#[cfg(all(desktop, feature = "consumer-media"))]
 		Some("film") => match session::film::run::<A>(rest) {
 			Ok(()) => Ok(ExitCode::SUCCESS),
 			Err(error) => Ok(fail::<A>(error)),
 		},
+		#[cfg(all(desktop, not(feature = "consumer-media")))]
+		Some("film") => Ok(fail::<A>(
+			"`film` is excluded from this lean sovereign RBC build (built without `consumer-media`)",
+		)),
 		Some("audit") => audit::<A>(rest),
 		Some("serve") => serve::<A>(rest),
 		Some("ctl") => ctl::<A>(rest),

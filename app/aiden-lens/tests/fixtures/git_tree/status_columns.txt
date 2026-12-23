@@ -6,9 +6,9 @@ Changes not staged for commit:
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	[31mcrates/lens/tests/fixtures/rust/just_install.txt d2/bb.just[m
-	[31mcrates/aiden/goldens/fixtures/lens-just.just      d2/cccccc.txt[m
-	[31mcrates/aiden/goldens/lens-just.txt                my file.txt[m
+	[31mcrates/aiden/goldens/fixtures/lens-just.just     d2/bb.just[m
+	[31mcrates/aiden/goldens/lens-just.txt               d2/cccccc.txt[m
+	[31mcrates/lens/tests/fixtures/rust/just_install.txt my file.txt[m
 	[31md1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt[m
 
 no changes added to commit (use "git add" and/or "git commit -a")

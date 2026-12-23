@@ -15,7 +15,7 @@ path = "src/main.rs"
 [dependencies]
 aiden-xml.workspace = true
 aiden-hash.workspace = true
-aiden-av.workspace = true
+aiden-av = { workspace = true, optional = true }
 flume.workspace = true
 # The devtools (`devtools` in the keymap) and the FPS meter (`devtools`
 # feature); on the web the crate is the FPS meter alone.
@@ -46,7 +46,7 @@ aiden-color.workspace = true
 aiden-data.workspace = true
 aiden-diff.workspace = true
 aiden-disasm.workspace = true
-aiden-editor.workspace = true
+aiden-editor = { workspace = true, default-features = false }
 # Native effects in its sheets and views (the `aiden_effects::Effects` plugin).
 aiden-effects.workspace = true
 # SQLite blocks: table encodings and Browse Data's clipboard parsing.
@@ -84,7 +84,7 @@ aiden-lsp.workspace = true
 aiden-markdown.workspace = true
 aiden-macros.workspace = true
 # Model fences in markdown views (the `aiden_model::Models` plugin).
-aiden-model.workspace = true
+aiden-model = { workspace = true, optional = true }
 # Notebook blocks: the nbformat model, outputs and kernel requests on every
 # target; the Python kernel (it runs a `python` executable) on process
 # targets.
@@ -149,7 +149,7 @@ mlua.workspace = true
 # (`caps::io`), the same build aiden-db links.
 rusqlite.workspace = true
 # World commands, shots, `aiden ctl` and the control endpoint (`view::world`).
-aiden-harness.workspace = true
+aiden-harness = { workspace = true, default-features = false, features = ["dev-fixtures"] }
 # The file hub: hot-exit journals (deflate).
 miniz_oxide.workspace = true
 # Pane recordings (the daemon's `server::cast`), crash reports (`crash`):
@@ -243,7 +243,17 @@ protox.workspace = true
 aiden-cfg.workspace = true
 
 [features]
-default = ["cloud", "devtools", "workplane"]
+default = ["cloud", "devtools", "workplane", "consumer-media"]
+# Consumer 3D mesh/model pipelines (`aiden-model`, `aiden-mesh`), audio/video
+# codecs (`aiden-av`, Symphonia, Opus, rav1d), and film recording (`aiden-film`).
+# Omit via `--no-default-features --features "devtools,workplane"` for lean
+# sovereign RBC desktop builds with reduced codec attack surface and binary size.
+consumer-media = [
+	"dep:aiden-av",
+	"dep:aiden-model",
+	"aiden-editor/consumer-media",
+	"aiden-harness/consumer-media",
+]
 # The developer tools (⌥⌘I, palette: Toggle developer tools) and the FPS meter
 # (palette: Debug: Show FPS). On in dev builds and in what CI ships
 # (tools/build/package-aiden.sh and tools/ios/testflight.sh name it beside

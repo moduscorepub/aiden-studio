@@ -57,6 +57,7 @@ mod git_tree;
 mod js;
 mod net;
 mod py_go;
+mod rbc;
 mod rust;
 mod search;
 mod system;
@@ -131,6 +132,7 @@ pub const FAMILIES: &[Family] = &[
 	net::FAMILY,
 	cloud::FAMILY,
 	docs::FAMILY,
+	rbc::FAMILY,
 ];
 
 /// The lens registry Aiden installs in `aiden_term::Config::lenses`: every
@@ -298,6 +300,9 @@ mod tests {
 			("docs.tldr", "tldr tar"),
 			("docs.help", "ls --help"),
 			("docs.systemd", "systemctl status nginx"),
+			("rbc.aidlcx", "aidlcx status"),
+			("rbc.solace", "solace topics"),
+			("rbc.jira", "jira list"),
 		];
 		let listed: Vec<&str> = FAMILIES
 			.iter()

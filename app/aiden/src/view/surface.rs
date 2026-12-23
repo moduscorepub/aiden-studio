@@ -1528,9 +1528,12 @@ impl Views {
 					Output::Diagram(source) => asks.push(Ask::Diagram(source)),
 					Output::Figure { svg, source } => asks.push(Ask::Figure { svg, source }),
 					Output::Model { figure } => {
+						#[cfg(feature = "consumer-media")]
 						if let Some((lang, source)) = aiden_model::fence_source(ui, figure) {
 							asks.push(Ask::Model { lang, source });
 						}
+						#[cfg(not(feature = "consumer-media"))]
+						let _ = figure;
 					},
 					Output::Zoom { images, at } => {
 						let shots = images

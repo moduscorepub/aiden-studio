@@ -235,7 +235,8 @@ build_target_pair() {
 	export CARGO_INCREMENTAL=0
 	(
 		cd "$ROOT"
-		cargo build --release --locked --target "$rust_triple" -p aiden --bin aiden -p aiden-tray --bin aiden-tray
+		cargo build --release --locked --target "$rust_triple" -p aiden --bin aiden --no-default-features --features "workplane"
+		cargo build --release --locked --target "$rust_triple" -p aiden-tray --bin aiden-tray
 	) >&2
 }
 

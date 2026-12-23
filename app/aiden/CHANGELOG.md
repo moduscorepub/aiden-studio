@@ -13,6 +13,10 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Added
+
+- **How a result came about**: Run, Workbench and Desk each have a line that explains it in the model's own numbers
+
 ### Changed
 
 - **One sidebar in every layout**: Run, Team, Workplane, Workbench, Desk and Governance are rows above your tabs, each with a word on how it stands

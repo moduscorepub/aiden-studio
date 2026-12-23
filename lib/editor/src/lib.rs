@@ -90,3 +90,48 @@ pub const SHEETS: &[Sheet] = &[
 	sheet!("../styles/data-workflow.css"),
 	aiden_code::SHEET,
 ];
+
+/// Resolves a relative URI or archive-member `path` against `dir`, normalizing
+/// separators and `.` / `..` segments without touching the filesystem.
+pub(crate) fn resolve_rel_path(dir: &str, path: &str) -> String {
+	let path = path.trim();
+	let path = path
+		.strip_prefix("file://")
+		.or_else(|| path.strip_prefix("file:"))
+		.unwrap_or(path);
+	let scheme = path.split_once(':').is_some_and(|(s, _)| {
+		s.len() > 1 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'+')
+	});
+	if scheme {
+		return path.to_owned();
+	}
+	let path = path.replace('\\', "/");
+	let drive = path.as_bytes().get(1) == Some(&b':');
+	let absolute = path.starts_with('/') || drive;
+	let joined = if absolute || dir.is_empty() {
+		path
+	} else {
+		format!("{}/{path}", dir.replace('\\', "/").trim_end_matches('/'))
+	};
+	let (root, rest) = if let Some(rest) = joined.strip_prefix("//") {
+		("//", rest)
+	} else if let Some(rest) = joined.strip_prefix('/') {
+		("/", rest)
+	} else if drive {
+		(&joined[..3.min(joined.len())], joined.get(3..).unwrap_or(""))
+	} else {
+		("", joined.as_str())
+	};
+	let mut parts: Vec<&str> = Vec::new();
+	for part in rest.split('/') {
+		match part {
+			"" | "." => {},
+			".." if parts.last().is_some_and(|p| *p != "..") => {
+				parts.pop();
+			},
+			".." if !root.is_empty() => {},
+			_ => parts.push(part),
+		}
+	}
+	format!("{root}{}", parts.join("/"))
+}
