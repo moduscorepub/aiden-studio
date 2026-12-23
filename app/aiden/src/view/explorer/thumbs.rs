@@ -9,7 +9,15 @@ use std::{
 	sync::Arc,
 };
 
+#[cfg(feature = "consumer-media")]
 use aiden_av::thumbnail;
+#[cfg(not(feature = "consumer-media"))]
+mod thumbnail {
+	pub(super) const MAX_SIDE: u32 = 256;
+	pub(super) fn file(_path: &std::path::Path) -> Option<aiden_image::PremulBitmap> {
+		None
+	}
+}
 use aiden_hash::HashMap;
 use aiden_image::{Format, Limits, PremulBitmap};
 use aiden_thread::Wake;

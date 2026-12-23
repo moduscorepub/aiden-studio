@@ -312,6 +312,7 @@ fn archive_content(path: &Path, head: &[u8], binary: bool) -> bool {
 /// has none, a glTF's `"asset"` may follow kilobytes of other members, a
 /// USDZ's first entry may not be its layer, an ASCII FBX may lack its
 /// comment line. OBJ has no signature.
+#[cfg(feature = "consumer-media")]
 fn model_content(path: &Path, head: &[u8]) -> bool {
 	use aiden_mesh::Format;
 	let named = model_name(path);
@@ -349,8 +350,15 @@ fn model_content(path: &Path, head: &[u8]) -> bool {
 	}
 }
 
+/// Lean sovereign RBC builds exclude 3D mesh/model parsers (`consumer-media` off).
+#[cfg(not(feature = "consumer-media"))]
+const fn model_content(_path: &Path, _head: &[u8]) -> bool {
+	false
+}
+
 /// Whether `text` starts with ASCII point-cloud coordinates (`x y z ...`,
 /// optionally preceded by `#`/`//` comments and a `.pts` point-count line).
+#[cfg(feature = "consumer-media")]
 fn looks_like_xyz(text: &[u8]) -> bool {
 	let s = match std::str::from_utf8(text) {
 		Ok(s) => s,

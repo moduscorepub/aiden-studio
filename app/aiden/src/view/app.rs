@@ -18,6 +18,7 @@ pub(crate) fn register_shaders() {
 	super::drain::kind();
 	super::power_off::filter();
 	super::colors::shader();
+	#[cfg(feature = "consumer-media")]
 	aiden_model::register_pipelines();
 }
 
@@ -57,6 +58,7 @@ pub(crate) fn register_shaders() {
 		super::retro::Retro,
 		super::drain::Drain,
 		aiden_markdown_view::Markdown,
+		#[cfg(feature = "consumer-media")]
 		aiden_model::Models,
 		aiden_ui_loaders::Files,
 	],

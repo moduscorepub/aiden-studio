@@ -92,8 +92,11 @@ fn doc() -> Document {
 	aiden_kit::install(&mut ui, &[&aiden_theme_rbc::GEIST]);
 	aiden_kit::add_sheets(&mut ui, aiden_markdown_view::SHEETS);
 	<aiden_markdown_view::Markdown as aiden_ui::Plugin>::register();
-	<aiden_model::Models as aiden_ui::Plugin>::register();
-	<aiden_model::Models as aiden_ui::Plugin>::install(&mut ui);
+	#[cfg(feature = "consumer-media")]
+	{
+		<aiden_model::Models as aiden_ui::Plugin>::register();
+		<aiden_model::Models as aiden_ui::Plugin>::install(&mut ui);
+	}
 	aiden_kit::add_sheets(&mut ui, crate::SHEETS);
 	ui.set_viewport(1280.0, 4000.0, 1.0);
 	ui

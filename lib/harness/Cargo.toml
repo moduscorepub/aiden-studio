@@ -8,7 +8,8 @@ authors.workspace = true
 license.workspace = true
 
 [features]
-default = ["dev-fixtures"]
+default = ["dev-fixtures", "consumer-media"]
+consumer-media = ["dep:aiden-film"]
 reduce-transparency = ["aiden-window/reduce-transparency", "aiden-ui/reduce-transparency", "aiden-platform/reduce-transparency"]
 # `fixture_root!` falls back to the calling crate's directory, found at run
 # time, when `AIDEN_FIXTURE_ROOT` is unset (never under
@@ -36,7 +37,7 @@ tracing.workspace = true
 
 [target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
 aiden-color.workspace = true
-aiden-film.workspace = true
+aiden-film = { workspace = true, optional = true }
 aiden-hash.workspace = true
 aiden-media.workspace = true
 

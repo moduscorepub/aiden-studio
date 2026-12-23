@@ -34,7 +34,7 @@ use quick_xml::{Reader, XmlVersion, events::Event};
 use aiden_archive::zip::Archive;
 use aiden_hash::HashMap;
 use aiden_markdown::{InlineMark, InlineMarks};
-use aiden_mesh::resolve;
+use crate::resolve_rel_path as resolve;
 pub use view::DocxView;
 
 /// Most elements read from one part: past it the part is too large to show.

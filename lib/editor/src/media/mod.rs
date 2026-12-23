@@ -46,7 +46,10 @@ mod external;
 mod image;
 pub mod link;
 mod meta;
+#[cfg(feature = "consumer-media")]
 mod model;
+#[cfg(not(feature = "consumer-media"))]
+mod model_stub;
 mod paint;
 mod pyramid;
 mod vector;
@@ -56,6 +59,9 @@ pub use camera::STEPS as ZOOM_STEPS;
 pub use external::{ExternalHandle, ExternalView};
 pub use image::{ImageFacts, ImageHandle, ImageView, Zoom, copy_color, copy_diagram, copy_image};
 pub use link::Link;
+#[cfg(feature = "consumer-media")]
 pub use model::{ModelDetails, ModelFacts, ModelHandle, ModelMaterial, ModelView};
+#[cfg(not(feature = "consumer-media"))]
+pub use model_stub::{ModelDetails, ModelFacts, ModelHandle, ModelMaterial, ModelView};
 pub(crate) use view::Shown;
 pub use view::{Media, MediaFacts, MediaHandle, MediaView, tick, tick_handles};

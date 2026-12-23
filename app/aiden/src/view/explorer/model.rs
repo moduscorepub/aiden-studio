@@ -124,7 +124,14 @@ impl EntryItem {
 
 	/// Whether the media service can produce a picture for this entry.
 	pub fn is_thumbnailable(&self) -> bool {
-		self.file_type.is_some_and(aiden_av::thumbnail::supports)
+		#[cfg(feature = "consumer-media")]
+		{
+			self.file_type.is_some_and(aiden_av::thumbnail::supports)
+		}
+		#[cfg(not(feature = "consumer-media"))]
+		{
+			false
+		}
 	}
 }
 
