@@ -396,6 +396,7 @@ fn looks_like_xyz(text: &[u8]) -> bool {
 }
 
 /// Whether `bytes` holds a NUL.
+#[cfg(feature = "consumer-media")]
 fn memchr_nul(bytes: &[u8]) -> bool {
 	bytes.contains(&0)
 }
