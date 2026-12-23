@@ -1,0 +1,16 @@
+schema = 1
+id = "rbc-desk-alpha"
+name = "RBC Front-Office Desk Alpha Pack"
+version = "0.1.0"
+description = "Signed RBC Desk Extension Pack providing Solace/LMD command lenses, morning stale-feed heartbeats, and Companion desk diagnostics."
+host = "host.luau"
+window = "window.luau"
+styles = ["rbc-desk.css"]
+
+[[lenses]]
+id = "solace-watch"
+match = ["solace-watch *", "aiden-desk-check *"]
+
+[[blocks]]
+id = "desk-pulse"
+title = "RBC Desk Morning Pulse"

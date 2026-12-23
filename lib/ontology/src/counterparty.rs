@@ -476,6 +476,18 @@ impl CounterpartyResolver {
 			resolver.add_typed_alias(AliasKind::EmailDomain, "thamesldi.co.uk", "FG_THAMES_LDI", 0.95);
 		let _ =
 			resolver.add_typed_alias(AliasKind::BbgSenderFirm, "THAMES LDI", "FG_THAMES_LDI", 0.95);
+		let _ = resolver.add_typed_alias(
+			AliasKind::ManualAlias,
+			"Thames LDF LP",
+			"FG_THAMES_LDI",
+			0.95,
+		);
+		let _ = resolver.add_typed_alias(
+			AliasKind::ManualAlias,
+			"Thames LDF LLC",
+			"FG_THAMES_LDI",
+			0.95,
+		);
 		let _ =
 			resolver.add_typed_alias(AliasKind::ManualAlias, "thames gilts", "FG_THAMES_LDI", 0.90);
 

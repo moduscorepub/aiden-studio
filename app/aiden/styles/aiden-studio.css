@@ -1085,3 +1085,59 @@ html.lay-rail:not(.ad-zero-term) #ad-studio {
 	border: 1px solid var(--ad-border-strong);
 	background: var(--ad-surface);
 }
+
+/* ---------- Hover-to-Institutional-Context Glimpse Card (#ad-glimpse) */
+#ad-glimpse {
+	position: fixed;
+	z-index: 46;
+	right: 20px;
+	top: calc(var(--tn-bar, 40px) + var(--ad-ribbon-h) + 14px);
+	width: 410px;
+	max-width: calc(100vw - 32px);
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--ad-surface);
+	border: 1px solid var(--ad-rbc-gold);
+	box-shadow: 0 12px 34px rgb(0 0 0 / 42%);
+	color: var(--ad-ink);
+	font-family: var(--sans);
+	font-variant-numeric: tabular-nums;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	&[hidden] {
+		display: none;
+	}
+}
+
+html.ad-zero-term #ad-glimpse {
+	top: calc(var(--ad-ribbon-h) + 14px);
+}
+
+#ad-glimpse .ad-row > span:first-child {
+	flex: none;
+	white-space: nowrap;
+}
+
+#ad-glimpse .ad-row > span:last-child {
+	text-align: right;
+}
+
+/* ---------- Cognitive Apprenticeship Mode (Section 8.3 Anti-Rubber-Stamping Card) */
+.ad-apprentice {
+	background: light-dark(#fffdf2, #0b1f33);
+	border: 1px solid var(--ad-rbc-gold);
+	border-left: 4px solid var(--ad-rbc-gold);
+	border-radius: 12px;
+	padding: 13px 15px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ad-debate-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+

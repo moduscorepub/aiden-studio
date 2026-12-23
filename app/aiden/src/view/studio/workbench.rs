@@ -32,6 +32,7 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 	let glossary = desk.glossary.clone();
 	let river = desk.data_river.clone();
 	let clones = desk.zero_data_clones_count;
+	let apprenticeship = s.apprenticeship_mode;
 
 	let coll_pct = sim.collision_rate_pct;
 	let coll_bar = format!("{}%", coll_pct.clamp(2.0, 100.0).round() as u32);
@@ -66,6 +67,21 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 					<div class={format!("ad-notice {tone}")}>
 						<span>{msg}</span>
 						<button class="ad-btn sm" type="button" on:click={StudioAction::DismissBanner}>"Dismiss"</button>
+					</div>
+				}
+
+				if apprenticeship {
+					<div class="ad-apprentice">
+						<div class="ad-row-between">
+							<span class="ad-card-title">
+								<i:lightbulb/>
+								<span>"Cognitive Apprenticeship · Why Interactive Failure-Mode Simulation Beats Static BRDs"</span>
+							</span>
+							<span class="ad-chip gold">"Mastery Mode"</span>
+						</div>
+						<div class="ad-sub">
+							"Try clicking '120-Client Storm' below to observe TC-001 and TS-1 fail live before a single production line is deployed, then increase Full Jitter Spread to 85% and watch herd collision collapse below 6%."
+						</div>
 					</div>
 				}
 

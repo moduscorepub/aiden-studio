@@ -42,6 +42,34 @@ fr = "ignoré"
 en = "warning"
 fr = "avertissement"
 
+[families.rbc_institutional]
+en = "RBC Institutional"
+fr = "RBC Institutionnel"
+
+[builtins.rbc_aidlcx_name]
+en = "AIDLCx workflow"
+fr = "Flux AIDLCx"
+
+[builtins.rbc_aidlcx_commands]
+en = "aiden aidlcx, aiden aidlcx-mut, aidlcx, aidlcx-sync"
+fr = "aiden aidlcx, aiden aidlcx-mut, aidlcx, aidlcx-sync"
+
+[builtins.rbc_solace_name]
+en = "Solace & Desk Ontology"
+fr = "Solace et ontologie de pupitre"
+
+[builtins.rbc_solace_commands]
+en = "aiden ontology, solace, solace-cli"
+fr = "aiden ontology, solace, solace-cli"
+
+[builtins.rbc_jira_name]
+en = "RBC Jira issues"
+fr = "Tickets Jira RBC"
+
+[builtins.rbc_jira_commands]
+en = "jira, rbc-jira"
+fr = "jira, rbc-jira"
+
 [builtins.build_diag_commands]
 en = "rustc, clang, gcc, swiftc"
 fr = "rustc, clang, gcc, swiftc"

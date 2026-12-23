@@ -245,9 +245,12 @@ pub fn main() -> ExitCode {
 					},
 				};
 
+				let gate_passed = sig_rep.verdict == aiden_lmd::SignalVerdict::VerifiedTimingLift
+					&& null_rep.verdict != aiden_lmd::SignalVerdict::VerifiedTimingLift;
 				if json_out {
 					let payload = serde_json::json!({
 						"seed": seed,
+						"falsification_gate_passed": gate_passed,
 						"signal_world": sig_rep,
 						"null_world": null_rep,
 						"exported_csv": csv_export,
@@ -259,8 +262,16 @@ pub fn main() -> ExitCode {
 						println!("  wrote {}", csv_path.display());
 					}
 					print_report(&null_rep);
+					println!(
+						"\n  Falsification Gate: {}",
+						if gate_passed { "PASS" } else { "FAIL" }
+					);
 				}
-				ExitCode::SUCCESS
+				if gate_passed {
+					ExitCode::SUCCESS
+				} else {
+					ExitCode::FAILURE
+				}
 			}
 		},
 		"eval" => {

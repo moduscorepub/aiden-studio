@@ -147,6 +147,7 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 	let banner = s.status_banner.clone();
 	let last_click4 = s.last_click4_prompt.clone();
 	let entity = s.active_entity.clone();
+	let apprenticeship = s.apprenticeship_mode;
 	let form = ask_form_spec(selected_ask);
 	let disk_note = if snap.found_on_disk {
 		format!("Live on-disk projection · {}/{}", snap.workspace_root, snap.root_dir)
@@ -229,6 +230,32 @@ pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
 						</button>
 					}
 				</div>
+
+				if apprenticeship {
+					<div class="ad-apprentice">
+						<div class="ad-row-between">
+							<span class="ad-card-title">
+								<i:lightbulb/>
+								<span>"Cognitive Apprenticeship · Visible Cross-Model Adversarial Debate (Unit U2)"</span>
+							</span>
+							<span class="ad-chip gold">"Anti-Rubber-Stamp Reasoning"</span>
+						</div>
+						<div class="ad-debate-grid">
+							<div class="ad-card-muted">
+								<span class="ad-opt-label">"Coding Harness Proposal"</span>
+								<span class="ad-sub">"Proposed fixed 250ms retry backoff on HTTP 504 gateway timeouts to minimize single-client latency."</span>
+							</div>
+							<div class="ad-card-muted">
+								<span class="ad-opt-label">"Cross-Model Reviewer Challenge"</span>
+								<span class="ad-sub">"Rejected fixed backoff: under a 50-client storm it synchronizes retries into a 28% collision herd and trips TS-1."</span>
+							</div>
+							<div class="ad-card-muted">
+								<span class="ad-opt-label">"Causal Resolution (SHA-256 Locked)"</span>
+								<span class="ad-sub">"Switched to 60–85% full jitter verified in Spec Simulator (collision 5.3%, p99 1185ms, TS-1 PASS)."</span>
+							</div>
+						</div>
+					</div>
+				}
 
 				<div class="ad-grid-split">
 					<div class="ad-card">

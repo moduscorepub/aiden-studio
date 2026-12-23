@@ -1717,9 +1717,9 @@ mod tests {
 			view(lens("git status"), include_str!("../tests/fixtures/git_tree/status_columns.txt"), 0)
 				.unwrap();
 		assert_eq!(labels(section_of(&v, "untracked")), [
-			"crates/lens/tests/fixtures/rust/just_install.txt",
 			"crates/aiden/goldens/fixtures/lens-just.just",
 			"crates/aiden/goldens/lens-just.txt",
+			"crates/lens/tests/fixtures/rust/just_install.txt",
 			"d1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt",
 			"d2/bb.just",
 			"d2/cccccc.txt",

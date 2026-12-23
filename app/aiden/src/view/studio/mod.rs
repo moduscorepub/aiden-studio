@@ -7,6 +7,7 @@
 
 mod desk;
 mod governance;
+pub mod inst_context;
 mod ribbon;
 mod run_control;
 mod team;
@@ -272,6 +273,8 @@ pub struct Studio {
 	pub ribbon_root:        NodeId,
 	/// `#ad-dlp-bar` root node.
 	pub dlp_root:           NodeId,
+	/// `#ad-glimpse` floating Hover-to-Institutional-Context card node.
+	pub glimpse_root:       NodeId,
 	/// `#ad-studio` root node.
 	pub panel_root:         NodeId,
 	/// Dedicated child slot for AIDLCx Run Control.
@@ -330,6 +333,10 @@ pub struct Studio {
 	pub ontology_report:    Option<OntologyLiveSummary>,
 	/// Latest live pure-Rust 6-drill bare-Git TCK parity & Pilot Scorecard verdict.
 	pub rust_parity:        Option<RustParityLiveSummary>,
+	/// Cognitive Apprenticeship Mode (Section 8.3): exposes cross-model debates & LMD null-control explanations.
+	pub apprenticeship_mode: bool,
+	/// Active Hover-to-Institutional-Context glimpse card (LEI, AIDLCx Intent, RBC Jira).
+	pub inst_glimpse:       Option<inst_context::InstGlimpse>,
 	/// Whether the Global Ribbon is shown (true by default for desktop RBC workstation).
 	pub ribbon_visible:     bool,
 }
@@ -371,6 +378,7 @@ impl Default for Studio {
 		Self {
 			ribbon_root: NodeId::default(),
 			dlp_root: NodeId::default(),
+			glimpse_root: NodeId::default(),
 			panel_root: NodeId::default(),
 			pane_run_control: NodeId::default(),
 			pane_team: NodeId::default(),
@@ -400,6 +408,8 @@ impl Default for Studio {
 			lmd_report: None,
 			ontology_report: None,
 			rust_parity: None,
+			apprenticeship_mode: false,
+			inst_glimpse: None,
 			ribbon_visible: true,
 		}
 	}
@@ -454,6 +464,9 @@ pub(super) enum StudioAction {
 	RunAmcpSelftest,
 	RunLmdAndOntology,
 	RunRustParityAndPilot,
+	ToggleApprenticeship,
+	InspectToken(String),
+	DismissGlimpse,
 	DismissDlp,
 	DismissBanner,
 }
@@ -466,6 +479,7 @@ pub fn mount(app: &mut Aiden) {
 	let ribbon_root = ui!(retain ui, body => <header id="ad-ribbon" role="banner"/>);
 	ui.set_retention(ribbon_root, Retention::FRAGMENT);
 	let dlp_root = ui!(retain ui, body => <div id="ad-dlp-bar" role="alert" hidden={true}/>);
+	let glimpse_root = ui!(retain ui, body => <aside id="ad-glimpse" role="dialog" hidden={true}/>);
 	let panel_root = ui!(retain ui, body => <section id="ad-studio" hidden={true}/>);
 	let pane_run_control = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
 	let pane_team = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
@@ -475,6 +489,7 @@ pub fn mount(app: &mut Aiden) {
 	let pane_governance = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
 	app.studio.ribbon_root = ribbon_root;
 	app.studio.dlp_root = dlp_root;
+	app.studio.glimpse_root = glimpse_root;
 	app.studio.panel_root = panel_root;
 	app.studio.pane_run_control = pane_run_control;
 	app.studio.pane_team = pane_team;
@@ -488,8 +503,9 @@ pub fn mount(app: &mut Aiden) {
 pub(in crate::view) fn install(app: &mut Aiden) {
 	let ribbon_root = app.studio.ribbon_root;
 	let dlp_root = app.studio.dlp_root;
+	let glimpse_root = app.studio.glimpse_root;
 	let panel_root = app.studio.panel_root;
-	for target in [ribbon_root, dlp_root, panel_root] {
+	for target in [ribbon_root, dlp_root, glimpse_root, panel_root] {
 		app.ui.on_action(target, |doc, action: &StudioAction| {
 			let action = action.clone();
 			super::defer(doc, move |app| {
@@ -552,6 +568,13 @@ pub fn load_workspace(app: &mut Aiden, dir: &Path) {
 /// cross-entity pastes trigger fail-closed Ring-Fence Clipboard DLP.
 pub fn note_clipboard_copy(app: &mut Aiden) {
 	app.studio.last_copy_entity = Some(app.studio.active_entity.clone());
+}
+
+/// Clears an active terminal hover glimpse card when the pointer leaves a link token.
+pub fn clear_hover_glimpse(app: &mut Aiden) {
+	if app.studio.inst_glimpse.take().is_some() {
+		inst_context::render(app, app.studio.glimpse_root);
+	}
 }
 
 /// Enforces live Legal-Entity Ring-Fence Clipboard DLP before a paste lands in any
@@ -1192,6 +1215,33 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 		StudioAction::DismissDlp => {
 			app.studio.dlp_alert = None;
 		},
+		StudioAction::ToggleApprenticeship => {
+			app.studio.apprenticeship_mode = !app.studio.apprenticeship_mode;
+			app.studio.status_banner = Some((
+				String::from("ok"),
+				if app.studio.apprenticeship_mode {
+					String::from("Cognitive Apprenticeship Mode ON — transparent Cross-Model Debates & LMD Causal Explainers surfaced.")
+				} else {
+					String::from("Cognitive Apprenticeship Mode OFF.")
+				},
+			));
+		},
+		StudioAction::InspectToken(raw) => {
+			if let Some(glimpse) =
+				inst_context::resolve_token(&raw, &app.studio.snapshot, &app.studio.active_entity)
+			{
+				app.studio.inst_glimpse = Some(glimpse);
+			} else {
+				app.studio.inst_glimpse = None;
+				app.studio.status_banner = Some((
+					String::from("warn"),
+					format!("No local RBC LEI, AIDLCx Intent, or Jira record matched '{raw}'."),
+				));
+			}
+		},
+		StudioAction::DismissGlimpse => {
+			app.studio.inst_glimpse = None;
+		},
 		StudioAction::DismissBanner => {
 			app.studio.status_banner = None;
 		},
@@ -1215,6 +1265,7 @@ pub fn sync(app: &mut Aiden) {
 	}
 
 	ribbon::render(app);
+	inst_context::render(app, app.studio.glimpse_root);
 
 	let surface = app.studio.surface;
 	let show_panel = surface != StudioSurface::Terminals;
@@ -1320,6 +1371,13 @@ pub fn state(app: &Aiden) -> Value {
 			"lead_time_compression": p.lead_time_compression,
 			"cutover_verdict": p.cutover_verdict,
 		})),
+		"apprenticeship_mode": s.apprenticeship_mode,
+		"inst_glimpse": s.inst_glimpse.as_ref().map(|g| json!({
+			"kind": g.kind.badge(),
+			"token": g.token,
+			"title": g.title,
+			"entity_tag": g.entity_tag,
+		})),
 	})
 }
 
@@ -1378,6 +1436,12 @@ pub enum StudioOp {
 	/// Run the live 6-drill bare-Git pure-Rust AIDLCx parity TCK & Pilot Cutover Scorecard.
 	#[op("studio rust-parity")]
 	RustParity,
+	/// Toggle Cognitive Apprenticeship Mode (`on` | `off`) surfacing cross-model debates & causal explainers.
+	#[op("studio apprenticeship {mode}")]
+	Apprenticeship(String),
+	/// Open Hover-to-Institutional-Context glimpse card for a 20-char LEI, AIDLCx Intent ID, or RBC-* Jira key.
+	#[op("studio inspect-token {token}")]
+	InspectToken(String),
 }
 
 #[cfg(native)]
@@ -1472,6 +1536,16 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 		},
 		StudioOp::RustParity => {
 			handle_action(app, StudioAction::RunRustParityAndPilot);
+		},
+		StudioOp::Apprenticeship(mode) => {
+			let on = matches!(
+				mode.trim().to_ascii_lowercase().as_str(),
+				"on" | "true" | "1" | "enable"
+			);
+			app.studio.apprenticeship_mode = on;
+		},
+		StudioOp::InspectToken(token) => {
+			handle_action(app, StudioAction::InspectToken(token));
 		},
 	}
 	app.render();

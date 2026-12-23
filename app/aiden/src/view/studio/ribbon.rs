@@ -41,6 +41,7 @@ pub(super) fn render(app: &mut Aiden) {
 	let pin_count = snap.pinned_artifacts.len();
 	let pin_label = format!("{pin_count} Pin{}", if pin_count == 1 { "" } else { "s" });
 	let disk_badge = if snap.found_on_disk { "DISK" } else { "PREVIEW" };
+	let apprenticeship = s.apprenticeship_mode;
 	let dlp_alert = s.dlp_alert.clone();
 
 	let ribbon_root = s.ribbon_root;
@@ -101,6 +102,11 @@ pub(super) fn render(app: &mut Aiden) {
 					title="Open Spatial AIDLCx Workplane Flight Deck"
 					on:click={StudioAction::SetSurface(StudioSurface::WorkplaneDeck)}>
 					<i:layers/><span>"Workplane"</span>
+				</button>
+				<button class="ad-rib-btn" class:on={apprenticeship} type="button"
+					title="Toggle Cognitive Apprenticeship Mode (Cross-Model Debates & Causal Explainers)"
+					on:click={StudioAction::ToggleApprenticeship}>
+					<i:lightbulb/><span>"Coach"</span>
 				</button>
 				<button class="ad-rib-btn pin-badge" type="button"
 					title="Universal Click-to-Steer Pinned Artifacts"

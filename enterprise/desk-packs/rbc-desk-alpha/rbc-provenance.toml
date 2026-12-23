@@ -1,0 +1,8 @@
+# RBC Artifactory Release & Signing Provenance Metadata for rbc-desk-alpha
+[rbc]
+pack_id = "rbc-desk-alpha"
+version = "0.1.0"
+artifactory_url = "https://artifactory.rbc.com/artifactory/aiden-release/desk-packs/rbc-desk-alpha-0.1.0.tar.gz"
+signing_key_id = "ed25519:rbc-release-2027-prod"
+entities = ["CA-TOR", "UK-LDN", "EU-FRA", "US-NYC"]
+zero_data_blueprint_compatible = true
