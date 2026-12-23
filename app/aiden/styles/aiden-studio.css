@@ -1081,6 +1081,7 @@
 		color: var(--bad);
 	}
 	p {
+		margin: 0;
 		display: flex;
 		flex-direction: column;
 	}

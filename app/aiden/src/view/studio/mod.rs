@@ -1250,6 +1250,12 @@ pub(super) const fn no_terminals(app: &Aiden) -> bool {
 	present(app) && app.studio.persona.is_zero_terminal()
 }
 
+/// Whether something floats over the terminals: a paste held back, or the card
+/// on an ID.
+pub(super) const fn floats(app: &Aiden) -> bool {
+	app.studio.dlp_alert.is_some() || app.studio.inst_glimpse.is_some()
+}
+
 /// Shows the terminals again, where the persona has any: the open page goes,
 /// and Settings with it.
 pub(super) fn leave_page(app: &mut Aiden) {
@@ -1318,12 +1324,16 @@ pub fn sync(app: &mut Aiden) {
 			app.ui.set_attr(node, "hidden", "");
 		}
 	}
+	if super::phone::on(app) || app.is_embed() {
+		return;
+	}
+	// The quick terminal has no places, but a paste held back says so there too.
+	fence::render(app);
+	inst_context::render(app);
 	if !on {
 		return;
 	}
 	places::render(app);
-	fence::render(app);
-	inst_context::render(app);
 	match surface {
 		StudioSurface::Terminals => {},
 		StudioSurface::RunControl => run_control::render(app, app.studio.pane_run_control),

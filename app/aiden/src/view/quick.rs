@@ -805,6 +805,7 @@ fn crowded(app: &Aiden) -> bool {
 		|| super::addstrip::is_open(app)
 		|| super::files::is_open(app)
 		|| super::account::is_shown(app)
+		|| super::studio::floats(app)
 		|| app.park.is_open()
 }
 
