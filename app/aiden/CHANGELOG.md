@@ -13,6 +13,15 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Changed
+
+- **One sidebar in every layout**: Run, Team, Workplane, Workbench, Desk and Governance are rows above your tabs, each with a word on how it stands
+- **Studio pages**: each page opens with the one thing that needs you, or how things stand; details open in place
+- Settings opens as a page beside the sidebar instead of a window over the terminal; pick a place or a tab to leave it
+- ⌘B (Ctrl+Alt+Shift+\\) folds the sidebar to its icons, which widen while the pointer rests on them (Settings › Appearance › Fold the sidebar)
+- New default look: the Studio layout with side tabs and a solid background (Settings › Appearance › Interface style)
+- Find, Files, Mission Control and other commands that need the terminal bring it back when a Studio page is open
+
 ## 1.0.2
 
 ### Breaking Changes

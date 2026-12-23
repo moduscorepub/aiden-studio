@@ -56,6 +56,7 @@
 		/* floats turn opaque: the popover color, no glass */
 		--pop-fill: var(--bg-6) !important;
 		--pop-filter: none !important;
+		--pop-frost: none !important;
 		--modal-fill: var(--bg-6) !important;
 		--modal-filter: none !important;
 	}

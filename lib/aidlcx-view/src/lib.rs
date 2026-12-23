@@ -33,6 +33,6 @@ pub use model::{
 	WorkflowStatus,
 };
 pub use simulator::{
-	CalmSignalCard, DeskState, DeskVoiceWish, GlossaryEntry, LmdEvidence, RiverNode,
-	SpecSimulatorParams, SpecSimulatorResult, SpecTestProbe,
+	COLLISION_CAP_PCT, CalmSignalCard, DeskState, DeskVoiceWish, GlossaryEntry, LmdEvidence,
+	RECOVERY_BUDGET_MS, RiverNode, SpecSimulatorParams, SpecSimulatorResult, SpecTestProbe,
 };

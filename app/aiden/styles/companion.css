@@ -33,8 +33,8 @@
 	:scope {
 		position: fixed;
 		z-index: 96;
-		top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 10px);
-		right: 12px;
+		top: var(--float-t);
+		right: var(--float-r);
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
@@ -786,9 +786,30 @@
 				inset: 0;
 				border-radius: inherit;
 				background-image: color-field(
-					anchor(rgb(from var(--companion-pink) r g b/70%), 30% 78%, 34px, 22% 8%, 0.9 0.7, 0 1),
-					anchor(rgb(from var(--companion-violet) r g b/66%), 50% 92%, 34px, 18% 6%, 1.2 0.8, 2 3),
-					anchor(rgb(from var(--companion-blue) r g b/70%), 70% 74%, 34px, 22% 8%, 0.7 1.1, 4 1)
+					anchor(
+						rgb(from var(--companion-pink) r g b/70%),
+						30% 78%,
+						34px,
+						22% 8%,
+						0.9 0.7,
+						0 1
+					),
+					anchor(
+						rgb(from var(--companion-violet) r g b/66%),
+						50% 92%,
+						34px,
+						18% 6%,
+						1.2 0.8,
+						2 3
+					),
+					anchor(
+						rgb(from var(--companion-blue) r g b/70%),
+						70% 74%,
+						34px,
+						22% 8%,
+						0.7 1.1,
+						4 1
+					)
 				);
 				/* below the horizon only: the dusk above stays clear */
 				mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 42%, #000 64%);

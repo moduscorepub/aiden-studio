@@ -1,11 +1,11 @@
 //! The static skeleton and the layout, pane-header and touch-client classes
 //! the session drives.
 //!
-//! The skeleton is the ambient glow, the vertical tab column's `#sidebar`, the
-//! panel, the drag band an auto-hidden column leaves in rail and studio, the
-//! tab bar and the widget bar, and the phone shell's top bar and drawer; the
-//! tab column, the tab strip and the widget bar each paint into a retained
-//! fragment, nested in the window's own (`<body>`).
+//! The skeleton is the ambient glow, the `#sidebar`, the raised `#panel` the
+//! terminals stand on, the band the window is dragged by where nothing else
+//! stands at its top, the tab bar and the widget bar, and the phone shell's top
+//! bar and drawer; the sidebar, the tab strip and the widget bar each paint
+//! into a retained fragment, nested in the window's own (`<body>`).
 
 use aiden_ui::{NodeId, Retention, sheet, ui};
 
@@ -38,13 +38,11 @@ pub fn mount(app: &mut Aiden) {
 	// paints the whole window again.
 	ui.set_retention(body, Retention::FRAGMENT);
 	ui!(retain ui, body => <div id="ambient"/>);
-	let sidebar = ui!(retain ui, body => <aside id="sidebar" aria-label={aiden_i18n::tr!("core.shell.tabs")}/>);
-	// The tab column paints into a retained fragment (see `tabbar::mount`).
+	let sidebar = ui!(retain ui, body => <aside id="sidebar" aria-label={aiden_i18n::tr!("core.shell.sidebar")}/>);
+	// It paints into a retained fragment (see `tabbar::mount`).
 	ui.set_retention(sidebar, Retention::FRAGMENT);
 	let panel = ui!(retain ui, body => <main id="panel"/>);
-	// Rail's and studio's top bar is the tab column's head: while an
-	// auto-hidden column is in, this keeps the traffic lights' place and a
-	// window drag region (`tabs.css`).
+	// The ground over the panel drags the window (`tabs-layout.css`).
 	ui!(retain ui, body => <div id="tn-band" aria-hidden="true"/>);
 	use aiden_extensions::replica::slots::{Slot, register};
 	for (slot, node) in [
@@ -103,8 +101,10 @@ impl Reaction for Regions {
 		let touch = super::phone::client(app);
 		let heads = app.session.settings.pane_headers;
 		let context = app.session.settings.context_bar;
+		let (side, foot) = (super::studio::present(app), super::studio::foot(app));
 		ui!(patch &mut app.ui, html =>
 			<html class:tn-touch={touch} class:tn-embed={mode.embed} class:tn-no-context={!context}
+				class:ad-on={side} class:ad-foot={foot}
 				class:lay-rail={layout == Some(Layout::Rail)}
 				class:lay-float={layout == Some(Layout::Float)}
 				class:lay-tiles={layout == Some(Layout::Tiles)}

@@ -28,10 +28,7 @@
 	--st-to-tab: calc((var(--st-off) + var(--tb-gap) + 1px) / 2);
 	--fv-end: 10px;
 	--fv-at: calc(var(--st-to-tab) - 1px + var(--fv-end));
-	--ft-edge: calc(
-		(var(--ft-room, 0px) + var(--tn-inset)) / var(--tn-zoom, 1) + var(--st-to-tab) -
-			max(12px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1)))
-	);
+	--ft-edge: calc(var(--ft-room, 0px) / var(--tn-zoom, 1) + var(--st-to-tab) - var(--tb-l));
 	--ft-free: max(0px, calc(var(--ft-edge) - var(--tb-lead-w, 0px) / var(--tn-zoom, 1)));
 	--st-nm-to: var(--st-nm, 0px);
 	position: relative;

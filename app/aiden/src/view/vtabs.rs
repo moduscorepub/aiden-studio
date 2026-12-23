@@ -7,23 +7,20 @@
 //! row instead, [`reveal_active`]), each row a Deck icon (its tiles wearing
 //! their panes' states), the title (a glint sweeping it while the pane it
 //! names works, [`Deck::working`]), the shortcut where it fits and the color
-//! label, with a filter at the foot. With remote hosts in the window the list
+//! label, with a filter at the foot once there are [`FILTER_FROM`] tabs. With
+//! remote hosts in the window the list
 //! spans hosts: each remote host heads its sessions with its name and
 //! connection — a steady dot while live, a shimmer while reconnecting, a
 //! red dot and Retry once it gave up — and a press on the head opens the
 //! host popover ([`super::hosts`]). This Mac's sessions come first, headed
 //! by its name only while another host has sessions too (one still
-//! connecting or failed leaves them unnamed). Float, tiles, studio and dock
-//! get a vertical tab column of the list: `#sidebar` shown at the window's
-//! left edge with only the list and the filter, the tab bar keeping its
-//! tools (and the traffic lights) but not its tabs; studio adds a
-//! Preferences gear before the filter. Rail's bar is already a column of
-//! the current session's tabs: horizontal keeps it, vertical swaps it for
-//! the grouped list in the same place and keeps the bar as the column's
-//! head, one row under the traffic lights (account, session button, `+`,
-//! Files, bell; no host button, as the host heads name it). The column can
-//! auto-hide to a strip at the edge, which
-//! ⌘B turns on and off (`super::sidebar`).
+//! connecting or failed leaves them unnamed). The list stands in the sidebar,
+//! under the places. In rail, float and studio the tab bar, without its tabs,
+//! becomes the sidebar's head beside the traffic lights (Files, the session
+//! button, the account and `+`; no host button, as the host heads name it);
+//! tiles keeps it over the panes and dock at the window's foot, both for their
+//! tools. Rail's horizontal bar is a column of the current session's tabs
+//! already, and stands in the sidebar as the list does.
 //!
 //! The filter fuzzy-matches titles (kit `fuzzy`) and marks the hits with a
 //! tint, never a heavier weight, so matched text keeps its width. Groups
@@ -122,6 +119,9 @@ const FADE_OUT_MS: f64 = 90.0;
 /// How long a row that comes takes to fade in (ms).
 const FADE_IN_MS: f64 = 120.0;
 
+/// The tabs it takes for the filter to be quicker than looking.
+const FILTER_FROM: usize = 8;
+
 /// Vertical travel (CSS px) one trackpad gesture over the list gathers
 /// before it switches tab
 /// ([`Settings::wheel_tabs`](crate::settings::Settings)).
@@ -192,6 +192,8 @@ struct Group {
 pub struct Vtabs {
 	/// The list owns keyboard navigation, drag and row reconciliation.
 	list:  NodeId,
+	/// The filter's row, hidden under [`FILTER_FROM`] tabs.
+	find:  NodeId,
 	/// The field's kit handle supplies value, focus and clear.
 	field: Option<FieldHandle>,
 }
@@ -211,17 +213,12 @@ pub fn mount_list(app: &mut Aiden, side: NodeId) {
 	app.vtabs.list = list;
 }
 
-/// Mounts the filter row into the sidebar: the field, and a Preferences
-/// gear before it that only the studio layout shows.
+/// Mounts the filter row into the sidebar.
 pub fn mount_filter(app: &mut Aiden, side: NodeId) {
 	let ui = &mut app.ui;
 	let mut field_slot = None;
 	let root = ui!(retain ui, side =>
-		<div class="tn-vt-find">
-			<button class="icon-btn tn-vt-gear" title={super::commands::Command::Preferences.title()} aria-label={aiden_i18n::tr!("core.vtabs.preferences")}
-				on:click={|doc, _| super::defer(doc, |app| super::prefs::open(app, None))}><i:gear/></button>
-			<span ref={&mut field_slot} class="tn-vt-q"/>
-		</div>
+		<div class="tn-vt-find"><span ref={&mut field_slot} class="tn-vt-q"/></div>
 	);
 	ui.attach_component_sheets(root, "tn-vt-find", &[tabbar::TABS]);
 	let field_host = field_slot.expect("mounted filter field slot");
@@ -250,6 +247,7 @@ pub fn mount_filter(app: &mut Aiden, side: NodeId) {
 		}
 	});
 	app.vtabs.field = Some(field);
+	app.vtabs.find = root;
 }
 
 /// With [`Settings::wheel_tabs`](crate::settings::Settings) on, a wheel
@@ -306,6 +304,7 @@ fn wheel_step(app: &mut Aiden, step: f32) {
 	let Some(&index) = usize::try_from(to).ok().and_then(|to| listed.get(to)) else {
 		return;
 	};
+	super::studio::leave_page(app);
 	app.session.select_tab(index);
 	app.render();
 }
@@ -363,10 +362,11 @@ pub fn row(app: &Aiden, tab: u64) -> Option<NodeId> {
 	rows(app).find_map(|(id, node)| (id == tab).then_some(node))
 }
 
-/// Whether the vertical list shows: vertical tabs, but never under the phone
-/// shell, whose tabs run along its bottom bar.
+/// Whether the vertical list shows: vertical tabs, in a window whose sidebar
+/// can hold them (the quick terminal keeps its pill, the phone its bottom
+/// bar).
 pub fn vertical(app: &Aiden) -> bool {
-	app.session.settings.tabs == TabOrientation::Vertical && !super::phone::on(app)
+	app.session.settings.tabs == TabOrientation::Vertical && super::studio::present(app)
 }
 
 /// Whether the tabs run down a column (the vertical list, rail's bar), where
@@ -488,6 +488,12 @@ fn sync(app: &mut Aiden) {
 		return;
 	}
 	let input = app.vtabs.field.expect("mounted tab filter").input;
+	let idle = app.ui.input_value(input).trim().is_empty() && app.ui.focused() != Some(input);
+	if idle && app.session.tabs.len() < FILTER_FROM {
+		app.ui.set_attr(app.vtabs.find, "hidden", "");
+	} else {
+		app.ui.remove_attr(app.vtabs.find, "hidden");
+	}
 	let query = app.ui.input_value(input).trim();
 	let mut groups = groups(&app.session, &app.plugins, query, &tabbar::picked(app));
 	let heads = heads(&app.session);
@@ -995,6 +1001,7 @@ fn filter_key(app: &mut Aiden, key: Option<Key>) {
 		Some(Key::Enter) => {
 			let first = listed_indices(app).next();
 			if let Some(index) = first {
+				super::studio::leave_page(app);
 				app.session.select_tab(index);
 				app.render();
 				super::stage::focus_grid(app);

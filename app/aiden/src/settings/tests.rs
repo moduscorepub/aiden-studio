@@ -351,7 +351,7 @@ fn removed_layout_names_and_null_widgets_load_leniently() {
 	for name in ["Edge", "Strip", "bogus"] {
 		let loaded: Settings =
 			serde_json::from_str(&format!(r#"{{"layout":"{name}"}}"#)).expect("parse");
-		assert_eq!(loaded.layout, Layout::Tiles, "{name}");
+		assert_eq!(loaded.layout, Layout::default(), "{name}");
 	}
 	let loaded: Settings = serde_json::from_str(r#"{"layout":"Studio"}"#).expect("parse");
 	assert_eq!(loaded.layout, Layout::Studio);

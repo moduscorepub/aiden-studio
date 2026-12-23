@@ -267,7 +267,7 @@ pub fn build(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsModel)
 			sec,
 			&aiden_i18n::tr!("prefs.appearance.pane_gap"),
 			&aiden_i18n::tr!("prefs.appearance.how_far_apart_pane_cards_stand"),
-			|s| i64::from(s.gaps(Some(s.layout)).pane),
+			|s| i64::from(s.gaps().pane),
 			|s, v| s.pane_gap = u8::try_from(v).ok(),
 			Steps::new(0, i64::from(MAX_GAP), 1).unit(aiden_i18n::tr!("prefs.units.px")),
 		);
@@ -278,7 +278,7 @@ pub fn build(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsModel)
 			sec,
 			&aiden_i18n::tr!("prefs.appearance.edge_gap"),
 			&aiden_i18n::tr!("prefs.appearance.how_far_pane_cards_sit_inside_the"),
-			|s| i64::from(s.gaps(Some(s.layout)).edge),
+			|s| i64::from(s.gaps().edge),
 			|s, v| s.edge_gap = u8::try_from(v).ok(),
 			Steps::new(0, i64::from(MAX_GAP), 1).unit(aiden_i18n::tr!("prefs.units.px")),
 		);
@@ -511,8 +511,9 @@ fn window_style(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsMod
 	}
 }
 
-/// The window's tabs and title bar (not on the phone): along the top or
-/// the side, hiding side tabs, the system's title bar or traffic lights.
+/// The window's tabs, sidebar and title bar (not on the phone): tabs along the
+/// top or the side, the folded sidebar, the system's title bar or traffic
+/// lights.
 fn window_tabs(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsModel, sec: NodeId) {
 	segmented(
 		doc,
@@ -536,10 +537,10 @@ fn window_tabs(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsMode
 		prefs,
 		model,
 		sec,
-		&aiden_i18n::tr!("prefs.appearance.hide_side_tabs"),
+		&aiden_i18n::tr!("prefs.appearance.fold_the_sidebar"),
 		&format!(
-			"Side tabs tuck into a strip at the window's edge and slide out while the pointer rests \
-			 there ({} hides or shows them).",
+			"The sidebar keeps its icons and widens while the pointer rests on them ({} folds and \
+			 opens it).",
 			keymap::command_label(Command::Sidebar, "cmd+b")
 		),
 		|s| s.tabs_autohide,
@@ -550,8 +551,8 @@ fn window_tabs(doc: &mut Document, prefs: kit::Prefs, model: &mut AidenPrefsMode
 		prefs,
 		model,
 		sec,
-		&aiden_i18n::tr!("prefs.appearance.resizable_side_tabs"),
-		&aiden_i18n::tr!("prefs.appearance.drag_the_side_tab_bar_s_edge_to_resize_it"),
+		&aiden_i18n::tr!("prefs.appearance.resizable_sidebar"),
+		&aiden_i18n::tr!("prefs.appearance.drag_the_sidebar_s_edge_to_resize_it"),
 		|s| s.tabs_resizable,
 		|s, v| s.tabs_resizable = v,
 	);

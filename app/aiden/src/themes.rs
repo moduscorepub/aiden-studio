@@ -147,6 +147,9 @@ pub struct Chrome {
 	/// sidebar and tab bar), pane (the background), card, raised card and
 	/// the popover face (the hue of the glass's `--glass-tint`).
 	pub bg:             [Rgb8; 6],
+	/// `--tn-ground`: the window around the raised panel, under the sidebar
+	/// ([`ground`]).
+	pub ground:         Rgb8,
 	/// The selected row behind chrome text, independent of the focus accent.
 	pub selection_face: Rgb8,
 	/// `--t1`: primary chrome text; the `--l*` lines derive from it.
@@ -1365,6 +1368,9 @@ struct Terminal {
 	background: Option<Value>,
 	/// Default text color.
 	foreground: Option<Value>,
+	/// The window around the terminal (Aiden's own; else a step off the
+	/// background, [`ground`]).
+	ground:     Option<Value>,
 	/// The cursor block (else the accent).
 	cursor:     Option<Value>,
 	/// ANSI colors 0–15.
@@ -1665,6 +1671,19 @@ fn relit(c: Rgb8, dl: f64) -> Rgb8 {
 const LADDER: [[f64; 6]; 2] =
 	[[-2.5, -2.0, 0.0, 3.5, 6.5, 9.5], [-4.5, -3.5, 0.0, -1.8, -3.6, -2.0]];
 
+/// CIE L* step from the background to the ground the raised panel stands on,
+/// dark looks then light.
+const GROUND: [f64; 2] = [-6.0, -7.5];
+
+/// The ground under a panel of `background`: a step darker, so the panel reads
+/// as raised. A background too near black has nothing under it: its ground is
+/// that step lighter, and the two still stand apart.
+fn ground(background: Rgb8, dark: bool) -> Rgb8 {
+	let step = GROUND[usize::from(!dark)];
+	let sinks = lightness(background) + step >= 0.0;
+	stepped_lstar(background, if sinks { step } else { -step })
+}
+
 /// CIE L* of `c` (0–100).
 fn lightness(c: Rgb8) -> f64 {
 	c.to_oklch().to::<Lab>().0[0]
@@ -1713,8 +1732,12 @@ fn derive(json: &Json) -> (bool, Variant) {
 	let foreground = text.with_contrast(background, 4.5);
 	let mut bg = LADDER[usize::from(!dark)].map(|dl| stepped_lstar(background, dl));
 	bg[2] = background;
-	// What chrome text sits on: the page, the pane, a card and a popover.
-	let surfaces = [bg[1], bg[2], bg[3], bg[5]];
+	let ground = json
+		.terminal(term.ground.as_ref())
+		.unwrap_or_else(|| ground(background, dark));
+	// What chrome text sits on: the ground, the page, the pane, a card and a
+	// popover.
+	let surfaces = [ground, bg[1], bg[2], bg[3], bg[5]];
 	let ink = surfaces
 		.into_iter()
 		.fold(text, |c, on| c.with_contrast(on, 7.0));
@@ -1765,12 +1788,15 @@ fn derive(json: &Json) -> (bool, Variant) {
 	let accent_ink = legible(accent);
 	let chrome = Chrome {
 		bg,
+		ground,
 		selection_face: selection_face(background, [chrome_ink, secondary, meta, accent_ink]),
 		ink: chrome_ink,
 		tones,
 		accent,
 		accent_ink,
-		accent_fill: accent.with_contrast(Rgb8::WHITE, 4.5),
+		accent_fill: token("accentFill")
+			.unwrap_or(accent)
+			.with_contrast(Rgb8::WHITE, 4.5),
 		grad: [readable(second, 3.0), accent],
 		wash: [accent, second],
 		status,
@@ -1924,6 +1950,7 @@ impl Variant {
 			("--live-fill", c.live.with_contrast(Rgb8::WHITE, 4.5)),
 			("--bg-1", bg1),
 			("--tn-bg-2", bg2),
+			("--tn-ground", c.ground),
 			("--bg-4", bg4),
 			("--bg-5", bg5),
 			("--bg-6", bg6),

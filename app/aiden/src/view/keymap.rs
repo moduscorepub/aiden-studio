@@ -873,10 +873,10 @@ pub const DEFAULTS: &[(&str, Action)] = &[
 	("apple:shift+cmd+s", Action::Run(Command::ToggleTabOrientation)),
 	("pc:ctrl+shift+\\", Action::Run(Command::ToggleTabOrientation)),
 	// ⌘B is a new branch in a git block and bold in a Markdown view or a
-	// SQLite sheet; elsewhere it hides or shows the vertical tab column
-	// (cmux's and VS Code's sidebar key). PCs leave Ctrl+B to the program
-	// and Ctrl+Shift+B opens a browser block: the column takes Ctrl+Alt+Shift
-	// beside its orientation's Ctrl+Shift+\.
+	// SQLite sheet; elsewhere it folds or opens the sidebar (cmux's and VS
+	// Code's sidebar key). PCs leave Ctrl+B to the program and Ctrl+Shift+B
+	// opens a browser block: the sidebar takes Ctrl+Alt+Shift beside the tab
+	// orientation's Ctrl+Shift+\.
 	("apple:cmd+b", Action::Git(GitKey::NewBranch)),
 	("apple:cmd+b", Action::Markdown(MarkdownChord::Bold)),
 	("apple:cmd+b", Action::Sqlite(SqliteChord::Browse(sqlite::browse::Key::Bold))),

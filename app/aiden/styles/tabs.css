@@ -1,6 +1,5 @@
 /* Tabs: orientation (html.tabs-h / html.tabs-v, view/vtabs.rs), the
-   grouped vertical list and its filter, its auto-hide (html.tabs-auto,
-   view/sidebar.rs), and split drag and drop
+   grouped list in the sidebar and its filter, and split drag and drop
    (view/panedrag.rs): the drop overlay and tabs lit as drop targets (the
    pane grips are in stage.css). */
 
@@ -111,10 +110,10 @@
 	}
 	/* what a tab's agent says it is doing (tabrow.rs .act; Settings › Appearance › Show agent
    activity in tabs): a second line under the title, in meta ink and cut at its tail. The row
-   grows to hold it; one-line rows keep the column's 30px (shell.css) */
+   grows to hold it; one-line rows keep the column's 32px */
 	#sidebar .tn-vt .nav-row.act-on {
 		height: auto;
-		min-height: 30px;
+		min-height: 32px;
 		padding-block: 6px;
 		.act {
 			overflow: hidden;
@@ -181,13 +180,15 @@
 		flex: none;
 		display: flex;
 		align-items: center;
-		gap: 8px;
-		height: 30px;
-		margin: 2px 4px 4px;
+		height: 32px;
+		margin: 0 0 8px;
 		padding: 0 10px;
 		border-radius: 8px;
 		background: var(--fill-2);
 		color: var(--t3);
+		&[hidden] {
+			display: none;
+		}
 		.fld.search {
 			flex: 1;
 			min-width: 0;
@@ -220,9 +221,6 @@
 		.tn-vt .nav-row .meta.keys {
 			display: none;
 		}
-		.tn-vt-find {
-			padding: 0 7px;
-		}
 	}
 	/* the resize edge (sidebar.rs): 7px hit strip straddling the column's right edge, 1px accent line on hover/drag */
 	.tn-vt-grip {
@@ -247,10 +245,10 @@
 			);
 		}
 	}
-	html.tabs-resize.tabs-v .tn-vt-grip {
+	html.tabs-resize.ad-on:not(.lay-rail.tabs-h) .tn-vt-grip {
 		display: block;
 	}
-	html.tabs-v.tabs-auto:not(.tn-vt-out) .tn-vt-grip {
+	html.tabs-auto:not(.tn-vt-out) :is(.tn-vt-grip, .tn-rail-grip) {
 		display: none;
 	}
 	/* where the pane (or dropped files, files/drag.rs) will land: a half (a
@@ -321,14 +319,13 @@
 	}
 
 	/* window controls the app draws in place of a system title bar (Linux,
-   Windows; view/csd.rs): top right, the top bar keeps clear of them. Like
-   the traffic lights they keep their size (28px tall) at any font, centered
-   in the zoomed bar (--tn-bar) */
+   Windows; view/csd.rs): top right, over the panel (--pn-head). Like
+   the traffic lights they keep their size (28px tall) at any font */
 	.csd-ctl {
 		display: none;
 		html.csd & {
 			position: fixed;
-			top: calc((var(--tn-bar) - 28px) / 2);
+			top: calc((var(--pn-head, var(--tn-bar)) - 28px) / 2);
 			right: 8px;
 			z-index: 70;
 			display: flex;
@@ -346,23 +343,20 @@
 
 	/* traffic lights Aiden draws in place of macOS's (view/csd.rs; Settings ›
    Appearance › System traffic lights off), where macOS puts its own: 18px
-   in, centered in the bar the window centers them in
-   (tabbar::titlebar_height), their size at any font. They take the room
+   in, centered in the sidebar's head as the window centers its own
+   (studio::titlebar_height), their size at any font. They take the room
    every layout keeps for the system's (--tl-inset, window px; the host
    reports none while they are Aiden's). The glyphs show while the pointer is
    on any of them; in a background window they are gray until it is */
 	.tl-ctl {
 		html.csd-tl & {
 			position: fixed;
-			top: calc((var(--tn-bar) - 14px) / 2);
+			top: calc((var(--pn-head, var(--tn-bar)) - 14px) / 2);
 			left: 18px;
 			z-index: 70;
 			display: flex;
 			gap: 9px;
 			-webkit-app-region: no-drag;
-		}
-		html.csd-tl.lay-rail & {
-			top: calc((max(28px, calc(48px * var(--tn-zoom, 1))) - 14px) / 2);
 		}
 	}
 	:where(.tl-ctl) .tl {

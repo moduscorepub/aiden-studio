@@ -885,7 +885,7 @@
 		white-space: nowrap;
 		/* a readout over the pane, its buttons bare: frosted glass, which reads as no button itself */
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		-aiden-backdrop-sense: auto;
 		animation: tnRecIn 0.45s var(--out) both;
@@ -1082,7 +1082,7 @@
 		color: var(--t1);
 		/* a state readout floating over a pane (as the wait chip): frosted glass, which reads as no button */
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		-aiden-backdrop-sense: auto;
 		visibility: hidden;
@@ -1182,7 +1182,7 @@
 		zoom: var(--tn-zoom, 1);
 		color: var(--t2);
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		-aiden-backdrop-sense: auto;
 		visibility: hidden;
@@ -1276,7 +1276,7 @@
 		pointer-events: auto;
 		background: var(--pop-fill);
 		/* controls-lint: allow floating status glass */
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		-aiden-backdrop-sense: auto;
 		transform: translateX(-50%);
@@ -1339,7 +1339,7 @@
 		border-radius: var(--r-card);
 		/* text over a busy pane at a size that would leave it clear: frosted */
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		-aiden-backdrop-sense: auto;
 		animation: tnRise 0.32s var(--out);

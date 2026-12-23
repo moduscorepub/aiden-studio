@@ -1,408 +1,507 @@
-//! Native AIDLCx Run Control surface: 5-phase progress bar, 32-stage table,
-//! Role Lens switcher (with type-enforced BusinessCopy jargon isolation),
-//! All-9-`ask` native form renderer, lossless `*-questions.md` decision cards,
-//! and Universal Click-to-Steer (`QuotedArtifact`) pin drawer.
+//! Run: what the run asks of the reader is the title, and the answers stand
+//! under it. Answering brings the next question; with none left the title says
+//! so. Below are one phase's stages, the lines only some readers open and, at
+//! the foot, the five phases, each as wide as its stages.
 
 use aiden_aidlcx_view::{
-	AskType, PhaseStatus, QuotedArtifact, QuotedSourceKind, RoleLens, StageMarker,
+	AskType, CanonicalAidlcxSnapshot, PhaseId, QuestionEntry, QuotedArtifact, QuotedSourceKind,
+	StageMarker, StageValidity,
 };
+use aiden_kit::{Menu, MenuItem};
 use aiden_studio_icons::Icon;
 use aiden_ui::{NodeId, ui};
 
-use super::{StudioAction, StudioSurface};
+use super::{
+	Studio, StudioAction, dispatch,
+	page::{self, Dot, Fold},
+	team::is_free,
+};
 use crate::view::Aiden;
 
-struct AskFormSpec {
-	title:   &'static str,
-	summary: &'static str,
-	warning: Option<&'static str>,
-	options: &'static [(&'static str, &'static str, &'static str)],
+/// One answer to what the title asks.
+struct Choice {
+	label:  String,
+	/// What it does, where the title does not already say so.
+	effect: String,
+	/// The answer the page leads with.
+	main:   bool,
+	action: StudioAction,
 }
 
-const fn ask_form_spec(ask: AskType) -> AskFormSpec {
-	match ask {
-		AskType::ScopeConfirm => AskFormSpec {
-			title:   "Confirm Workflow Scope (scope-confirm)",
-			summary: "Select the canonical AI-DLC 1.0.55 scope governing stage plan and verification gates.",
-			warning: None,
-			options: &[
-				("build", "Build New Capability", "Full 5-phase lifecycle with Unit DAG and TS-1 checks."),
-				("fix", "Fix Defect (TS-1 Baseline)", "Pins failing regression test before code modification."),
-				("discover", "Discover & Interactive Spec", "Produces Business-lens What-If Spec Simulator."),
-			],
-		},
-		AskType::IntentPick => AskFormSpec {
-			title:   "Select Active Intent (intent-pick)",
-			summary: "Bind this workstation to an active portable team intent from aidlcx/active/*/intent.json.",
-			warning: None,
-			options: &[
-				("261222-payments-retry", "Idempotent Payments Retry & Jitter Cap", "Phase 3 Construction · epoch 4 · 1 formal gate open."),
-				("261220-gilt-rfq-ringfence", "UK-LDN / EU-FRA Gilt RFQ Ring-Fence", "Ready for Handoff · 0 dirty files."),
-			],
-		},
-		AskType::NewWorkRouting => AskFormSpec {
-			title:   "Route New Work Item (new-work-routing)",
-			summary: "Decide whether incoming business demand starts a fresh intent, attaches to an active unit, or forks a precedent.",
-			warning: None,
-			options: &[
-				("new", "Start Portable Team Intent", "Creates aidlcx/active/<slug> via stdio TS engine."),
-				("fork", "Fork Completed Precedent", "Preserves Inception contracts and forkedFrom audit trail."),
-			],
-		},
-		AskType::ProjectType => AskFormSpec {
-			title:   "Confirm Codebase Profile (project-type)",
-			summary: "Confirm brownfield multi-repo binding vs greenfield scaffold prior to seam analysis.",
-			warning: None,
-			options: &[
-				("brownfield", "Brownfield Multi-Repo (RBC Payments + Aiden Flow)", "Runs codekb/ seam & boundary guard first."),
-				("greenfield", "Greenfield Sovereign Service", "Generates baseline RBC CI & policy manifests."),
-			],
-		},
-		AskType::PlanApproval => AskFormSpec {
-			title:   "Approve Stage Execution Plan (plan-approval)",
-			summary: "Review EXECUTE / SKIP stage selections across Phases 1–4 before dispatching Construction agents.",
-			warning: None,
-			options: &[
-				("approve-plan", "Approve Stage Plan (HUMAN_TURN)", "Unlocks Construction Units U1–U4 with project-checks."),
-				("revise-plan", "Revise Stage Selection", "Return to stage plan editor without mutating Git."),
-			],
-		},
-		AskType::PackageApproval => AskFormSpec {
-			title:   "Approve Locked Specification Package (package-approval)",
-			summary: "Cryptographically bind human approval to SHA-256 contract digest 8f4e2a91c307 across Inception specs.",
-			warning: Some("Formal second-reviewer gate: author self-approval is cryptographically blocked."),
-			options: &[
-				("approve-pkg", "Sign Second-Reviewer Approval", "Appends signed GATE_APPROVED shard via stdio bridge."),
-				("revise-pkg", "Request Revision (Click-4 Redirect)", "Attach QuotedArtifact pin to narrow exact edit."),
-			],
-		},
-		AskType::UnitClaim => AskFormSpec {
-			title:   "Claim Construction Unit (unit-claim)",
-			summary: "Atomically lease an unclaimed Construction unit with expected_epoch fencing and multi-repo linked worktree.",
-			warning: None,
-			options: &[
-				("claim-u3", "Claim U3 · UK-LDN / EU-FRA Telemetry", "Atomic checkout · epoch 2 -> 3 · launches harness."),
-				("claim-u4", "Claim U4 · TS-1 50-Client Storm Verification", "Atomic checkout · depends on U2 + U3."),
-			],
-		},
-		AskType::UnitPaused => AskFormSpec {
-			title:   "Resume or Hand Off Paused Unit (unit-paused)",
-			summary: "Unit U2 has 3 uncommitted files on intent/261222-payments-retry-u2. Choose safe continuity action.",
-			warning: Some("Dirty local edits detected in worktree: WIP ref push preserves every local line."),
-			options: &[
-				("resume-u2", "Resume Unit U2 In-Place", "Reattaches linked worktree and restores active context."),
-				("handoff-u2", "Push WIP Ref & Generate HANDOFF.md", "Bumps lease epoch cleanly for teammate pickup."),
-			],
-		},
-		AskType::GuardRecovery => AskFormSpec {
-			title:   "Resolve Guard / Concurrency Conflict (guard-recovery)",
-			summary: "Non-destructive sync conflict branch intent-conflict/261218-solace-lmd-scoring preserved with zero bytes lost.",
-			warning: Some("Stale epoch or sensor failure detected — HEAD was never force-moved."),
-			options: &[
-				("refresh-fold", "Refresh Remote Shards & Re-Fold", "Runs zero-port SyncTeam and recalculates contract SHA."),
-				("inspect-conflict", "Inspect Conflict Side-Branch", "Opens diff view on intent-conflict/* safely."),
-			],
-		},
+/// The title, the line under it and what can be done about it.
+struct Head {
+	/// Changes with what it is about, so the next question arrives.
+	key:     String,
+	title:   String,
+	say:     String,
+	choices: Vec<Choice>,
+}
+
+/// An answer no engine command carries yet: it is kept in this window.
+fn reply(label: &'static str, effect: &str) -> Choice {
+	Choice {
+		label:  label.to_owned(),
+		effect: effect.to_owned(),
+		main:   false,
+		action: StudioAction::Reply(label),
 	}
 }
 
-pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
+/// An ask's name in the menu of asks.
+const fn ask_name(kind: AskType) -> &'static str {
+	match kind {
+		AskType::ScopeConfirm => "Scope",
+		AskType::IntentPick => "Which work",
+		AskType::NewWorkRouting => "New work",
+		AskType::ProjectType => "Codebase",
+		AskType::PlanApproval => "Stage plan",
+		AskType::PackageApproval => "Spec package",
+		AskType::UnitClaim => "Unit claim",
+		AskType::UnitPaused => "Paused unit",
+		AskType::GuardRecovery => "Conflict",
+	}
+}
+
+/// What the run asks, in plain words.
+fn ask(kind: AskType, snap: &CanonicalAidlcxSnapshot) -> Head {
+	let (title, say, choices) = match kind {
+		AskType::ScopeConfirm => (
+			"What kind of work is this?",
+			"The scope decides which stages run and which checks have to pass.",
+			vec![
+				reply("Build something new", "All five phases, with units and a storm test"),
+				reply("Fix a defect", "Pins a failing test before any code changes"),
+				reply("Explore first", "Ends in a model the business can try"),
+			],
+		),
+		AskType::IntentPick => (
+			"Which work is this window for?",
+			"It follows one at a time.",
+			snap
+				.team_workspace
+				.intents
+				.iter()
+				.filter(|c| c.lifecycle_status != "completed")
+				.map(|c| Choice {
+					label:  c.title.clone(),
+					effect: format!("{}, stage {}", c.phase.label(), c.stage),
+					main:   false,
+					action: StudioAction::SelectIntent(c.intent_id.clone()),
+				})
+				.collect(),
+		),
+		AskType::NewWorkRouting => (
+			"Where does this request belong?",
+			"It can start a record of its own or build on a finished one.",
+			vec![
+				reply("Start new work", "Opens a fresh record under aidlcx/active"),
+				reply("Fork finished work", "Keeps its approved contracts and the link back"),
+			],
+		),
+		AskType::ProjectType => (
+			"Is there code already?",
+			"Existing repositories have their seams mapped before anything is designed.",
+			vec![
+				reply("Yes, several repositories", "Maps seams and boundaries first"),
+				reply("No, it’s a new service", "Starts from the standard CI and policy files"),
+			],
+		),
+		AskType::PlanApproval => {
+			("Approve the stage plan?", "Construction starts once the plan is approved.", vec![
+				Choice { main: true, ..reply("Approve", "") },
+				reply("Change the stages", ""),
+			])
+		},
+		AskType::PackageApproval => (
+			"Approve the spec package?",
+			"It covers every locked Inception spec. The author can’t sign it.",
+			vec![Choice { main: true, ..reply("Sign", "") }, reply("Ask for changes", "")],
+		),
+		AskType::UnitClaim => (
+			"Which unit will you take?",
+			"Claiming one gives you its lease and a worktree in every repository it touches.",
+			claims(snap),
+		),
+		AskType::UnitPaused => (
+			"U2 is paused. What next?",
+			"Three of its files are uncommitted. Either choice keeps every line.",
+			vec![
+				reply("Resume it here", "Reattaches its worktree"),
+				reply("Hand it over", "Pushes the work in progress and writes HANDOFF.md"),
+			],
+		),
+		AskType::GuardRecovery => (
+			"Two versions disagree",
+			"Both are kept. The other one sits on a branch of its own, and nothing was overwritten.",
+			vec![
+				Choice {
+					action: StudioAction::SyncTeam,
+					..reply("Compare again", "Pulls the team’s latest events first")
+				},
+				reply("Look at the conflict", "Opens the kept branch as a diff"),
+			],
+		),
+	};
+	Head {
+		key: format!("ask-{}", kind.as_str()),
+		title: title.to_owned(),
+		say: say.to_owned(),
+		choices,
+	}
+}
+
+/// The units nobody holds, each with what it still waits for.
+fn claims(snap: &CanonicalAidlcxSnapshot) -> Vec<Choice> {
+	let intent_id = snap.active_intent_id.clone().unwrap_or_default();
+	let done = |id: &str| {
+		snap
+			.unit_dag
+			.iter()
+			.any(|u| u.unit_id == id && u.status == "completed")
+	};
+	snap
+		.unit_dag
+		.iter()
+		.filter(|u| is_free(&u.status))
+		.map(|u| {
+			let waits: Vec<&str> = u
+				.depends_on
+				.iter()
+				.map(String::as_str)
+				.filter(|id| !done(id))
+				.collect();
+			Choice {
+				label:  format!("{}, {}", u.unit_id, u.title),
+				effect: if waits.is_empty() {
+					String::from("Ready now")
+				} else {
+					format!("Waits for {}", page::list(&waits))
+				},
+				main:   false,
+				action: StudioAction::ClaimUnit {
+					intent_id: intent_id.clone(),
+					unit_id:   u.unit_id.clone(),
+				},
+			}
+		})
+		.collect()
+}
+
+/// An open question of the work's own files.
+fn question(q: &QuestionEntry) -> Head {
+	let say = match q.target_role.as_deref() {
+		Some("business") => "The business decides this one.",
+		Some("architecture") => "The architects decide this one.",
+		Some("engineering") => "Engineering decides this one.",
+		_ => "",
+	};
+	Head {
+		key:     format!("question-{}", q.id),
+		title:   q.prompt.clone(),
+		say:     say.to_owned(),
+		choices: q
+			.choices
+			.iter()
+			.map(|choice| Choice {
+				label:  page::worded(choice),
+				effect: String::new(),
+				main:   page::noted(choice).1.eq_ignore_ascii_case("recommended"),
+				action: StudioAction::AnswerQuestion {
+					question_id: q.id.clone(),
+					answer:      choice.clone(),
+				},
+			})
+			.collect(),
+	}
+}
+
+/// Nothing waits: how the run stands. `kept`: the reader's answer went no
+/// further than this window.
+fn calm(snap: &CanonicalAidlcxSnapshot, kept: bool) -> Head {
+	let (title, say) = if snap.active_intent_id.is_none() {
+		(
+			"No work here yet",
+			String::from("It appears once someone on the team publishes an intent to this workspace."),
+		)
+	} else if snap.stages.iter().all(|st| past(st.marker)) {
+		("This work is done", String::from("Every stage is finished."))
+	} else if kept {
+		(
+			"Nothing needs you",
+			String::from(
+				"Your answer is kept in this window only, because no engine is connected to record it.",
+			),
+		)
+	} else {
+		let stage = snap
+			.stages
+			.iter()
+			.find(|st| st.number == snap.current_stage)
+			.map_or("The current stage", |st| st.title.as_str());
+		("Nothing needs you", format!("{stage} is running."))
+	};
+	Head { key: String::from("calm"), title: title.to_owned(), say, choices: Vec::new() }
+}
+
+/// The menu of asks, under the open one's name.
+fn open_asks(app: &mut Aiden, anchor: NodeId) {
+	let current = app.studio.selected_ask;
+	AskType::ALL
+		.into_iter()
+		.fold(Menu::default().label("What the run asks"), |menu, kind| {
+			menu.item(
+				MenuItem::new(ask_name(kind))
+					.radio(kind == current)
+					.on_click(move |doc| dispatch(doc, StudioAction::SelectAsk(kind))),
+			)
+		})
+		.open_below(&mut app.ui, anchor);
+}
+
+/// Whether the page marks the stage the run waits in: it lays out that
+/// stage's phase.
+pub(super) fn waits(s: &Studio) -> bool {
+	s.run_waits()
+		&& s.snapshot.stages.iter().any(|st| {
+			st.number == s.snapshot.current_stage && st.phase == s.selected_phase && !past(st.marker)
+		})
+}
+
+const fn past(marker: StageMarker) -> bool {
+	matches!(marker, StageMarker::Completed | StageMarker::Skipped)
+}
+
+struct Stage {
+	number: String,
+	title:  String,
+	dot:    Dot,
+	note:   &'static str,
+	now:    bool,
+}
+
+pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 	let s = &app.studio;
 	let snap = &s.snapshot;
-	let lens = s.lens;
-	let selected_phase = s.selected_phase;
-	let selected_ask = s.selected_ask;
-	let active_card = snap.team_workspace.intents.first();
-	let lens_copy = active_card.map_or_else(
-		|| String::from("No active intent projected yet."),
-		|c| c.role_copy.for_lens(lens).to_owned(),
-	);
-	let contract_sha = active_card.map_or_else(
-		|| String::from("untracked"),
-		|c| c.contract_digest_short.clone(),
-	);
-	let active_intent_id = snap
-		.active_intent_id
-		.clone()
-		.unwrap_or_else(|| String::from("none"));
-	let title = snap.active_intent_title.clone();
-	let scope_str = snap.scope.as_str().to_owned();
-	let validity_str = snap.validity.as_str().to_owned();
-	let turn_owner = snap.turn_owner.clone();
-	let phases = snap.phases.clone();
-	let stage_rows: Vec<_> = snap
-		.stages
+	let card = s.active_card();
+	let asks = snap.active_directive.is_some();
+	let asking = asks && s.ask_reply.is_none();
+	let open: Vec<&QuestionEntry> = snap
+		.questions
 		.iter()
-		.filter(|st| st.phase == selected_phase)
-		.cloned()
+		.filter(|q| q.answer.is_none())
 		.collect();
-	let total_stages = snap.stages.len();
-	let done_stages = snap
-		.stages
-		.iter()
-		.filter(|st| st.marker == StageMarker::Completed)
-		.count();
-	let questions = snap.questions.clone();
-	let pins = snap.pinned_artifacts.clone();
-	let banner = s.status_banner.clone();
-	let last_click4 = s.last_click4_prompt.clone();
-	let entity = s.active_entity.clone();
-	let form = ask_form_spec(selected_ask);
-	let disk_note = if snap.found_on_disk {
-		format!("Live on-disk projection · {}/{}", snap.workspace_root, snap.root_dir)
+	let head = if asking {
+		ask(s.selected_ask, snap)
+	} else if let Some(q) = open.first() {
+		question(q)
 	} else {
-		format!("Zero-invention preview (0 files written to {})", snap.workspace_root)
+		calm(snap, s.ask_reply.is_some())
+	};
+	// What waits behind the title.
+	let after = match open.len().saturating_sub(usize::from(!asking)) {
+		0 => String::new(),
+		n => format!("{} after this", page::count(n, "more question", "more questions")),
+	};
+	let titled = (!asking)
+		.then(|| open.first().map(|q| q.id.as_str()))
+		.flatten();
+	let others: Vec<&QuestionEntry> = snap
+		.questions
+		.iter()
+		.filter(|q| Some(q.id.as_str()) != titled)
+		.collect();
+	let questions = {
+		let left = others.iter().filter(|q| q.answer.is_none()).count();
+		let all = page::count(others.len(), "question", "questions");
+		if left == 0 {
+			format!("{all}, answered")
+		} else {
+			format!("{all}, {left} open")
+		}
 	};
 
-	let sample_pin = QuotedArtifact {
+	let waits = s.run_waits();
+	let mut first: Vec<Stage> = snap
+		.stages
+		.iter()
+		.filter(|st| st.phase == s.selected_phase)
+		.map(|st| {
+			let failed = st.sensors.iter().any(|c| c.status == "failed");
+			let past = past(st.marker);
+			let now = st.number == snap.current_stage && !past;
+			Stage {
+				number: st.number.clone(),
+				title: st.title.clone(),
+				dot: if failed {
+					Dot::Stop
+				} else if past {
+					Dot::Done
+				} else if now && waits {
+					Dot::You
+				} else if now || st.marker == StageMarker::Revising {
+					Dot::Live
+				} else {
+					Dot::Open
+				},
+				note: match st.marker {
+					_ if failed => "Checks failed",
+					StageMarker::Completed if st.validity == StageValidity::Stale => "Out of date",
+					StageMarker::Completed => "",
+					StageMarker::Skipped => "Skipped",
+					StageMarker::Revising => "Revising",
+					_ if st.sensors.iter().any(|c| c.status == "unknown") => "Checks unknown",
+					_ => "",
+				},
+				now,
+			}
+		})
+		.collect();
+	let second = first.split_off(first.len().div_ceil(2));
+	let phases: Vec<(PhaseId, String, bool)> = snap
+		.phases
+		.iter()
+		.map(|&(id, _)| {
+			let (done, all) = snap
+				.stages
+				.iter()
+				.filter(|st| st.phase == id)
+				.fold((0, 0), |(done, all), st| (done + u32::from(past(st.marker)), all + 1));
+			(id, format!("{}%", (done * 100).checked_div(all).unwrap_or(0)), id == s.selected_phase)
+		})
+		.collect();
+
+	let copy = card.map_or("", |c| c.role_copy.for_lens(s.lens));
+	let facts = [
+		("Scope", page::sentence(snap.scope.as_str())),
+		(
+			"Contract",
+			card.map_or_else(String::new, |c| {
+				let digest = &c.contract_digest_short;
+				match snap.validity {
+					StageValidity::Current | StageValidity::Untracked => digest.clone(),
+					StageValidity::Stale => format!("{digest}, out of date"),
+					StageValidity::NeedsRevalidation => format!("{digest}, needs a recheck"),
+				}
+			}),
+		),
+		(
+			"Source",
+			if snap.found_on_disk {
+				format!("{}/{}", s.workspace_dir.display(), snap.root_dir)
+			} else {
+				String::from("Preview, nothing on disk")
+			},
+		),
+	];
+	let pins = &snap.pinned_artifacts;
+	let pinned = if pins.is_empty() {
+		String::from("Nothing pinned for the agent")
+	} else {
+		format!("{} pinned for the agent", pins.len())
+	};
+	let sample = QuotedArtifact {
 		kind:       QuotedSourceKind::EditorLine,
 		reference:  String::from("payments-gateway/src/retry_policy.rs"),
 		line_start: Some(42),
 		line_end:   Some(68),
-		label:      String::from("Jitter Backoff Ceiling (retry_policy.rs:42-68)"),
+		label:      String::from("Jitter backoff ceiling, retry_policy.rs:42-68"),
 		excerpt:    String::from("let jitter = rng_jitter(base_ms, 0.60); // cap collision <= 12.0%"),
-		entity_tag: entity,
+		entity_tag: s.active_entity.clone(),
 	};
 
 	let doc = &mut app.ui;
-	ui!(patch doc, panel_root =>
-		<div class="ad-pane" hidden={false}>
-			<div class="ad-body">
-				<div class="ad-page-hd">
-					<div class="ad-title-col">
-						<span class="ad-eyebrow">
-							<i:workflow/>
-							<span>"AIDLCx 1.0.55 Native Run Control · Zero-Port stdio Engine"</span>
-						</span>
-						<div class="ad-h1">{title}</div>
-						<div class="ad-sub">{disk_note}</div>
-					</div>
-					<div class="ad-hd-actions">
-						<div class="ad-seg" role="tablist" aria-label="Role Lens">
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Business} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Business)}>
-								<span>"Business Lens"</span>
-							</button>
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Architecture} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Architecture)}>
-								<span>"Architecture"</span>
-							</button>
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Engineering} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Engineering)}>
-								<span>"Engineering"</span>
-							</button>
-						</div>
-						<button class="ad-btn" type="button" on:click={StudioAction::SetSurface(StudioSurface::TeamWorkspace)}>
-							<i:users/><span>"Team Workspace"</span>
-						</button>
-						<button class="ad-btn" type="button" on:click={StudioAction::SetSurface(StudioSurface::Terminals)}>
-							<i:terminal/><span>"Return to Terminals"</span>
-						</button>
-					</div>
-				</div>
-
-				if let Some((tone, msg)) = banner {
-					<div class={format!("ad-notice {tone}")}>
-						<span>{msg}</span>
-						<button class="ad-btn sm" type="button" on:click={StudioAction::DismissBanner}>"Dismiss"</button>
-					</div>
-				}
-
-				<div class="ad-phases">
-					for (idx, (pid, pst)) in phases.into_iter().enumerate(), key = pid.as_str() {
-						<button class="ad-phase-step"
-							class:verified={pst == PhaseStatus::Verified}
-							class:active={pst == PhaseStatus::Active}
-							class:selected={pid == selected_phase}
-							type="button"
-							on:click={StudioAction::SelectPhase(pid)}>
-							<div class="ad-row-between">
-								<span class="ad-phase-num">{format!("Phase {idx}")}</span>
-								<span class={match pst {
-									PhaseStatus::Verified => "ad-chip ok",
-									PhaseStatus::Active => "ad-chip blue",
-									PhaseStatus::Pending => "ad-chip",
-									PhaseStatus::Skipped => "ad-chip warn",
-								}}>{format!("{pst:?}")}</span>
-							</div>
-							<span class="ad-phase-name">{pid.label()}</span>
+	ui!(patch doc, pane =>
+		<div class="pg">
+			<div class="pg-in">
+				<div class="pg-tools">
+					if asks {
+						<button class="btn quiet sm" type="button" aria-haspopup="menu" aria-label="Show another question"
+							on:click={|doc, ev| {
+								let anchor = ev.current;
+								crate::view::defer(doc, move |app| open_asks(app, anchor));
+							}}>
+							<span>{ask_name(s.selected_ask)}</span><i:chev/>
 						</button>
 					}
 				</div>
-
-				<div class="ad-grid-split">
-					<div class="ad-card">
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:list-checks/>
-								<span>{format!("{} Stages ({done_stages}/{total_stages} complete)", selected_phase.label())}</span>
-							</span>
-							<div class="ad-row">
-								<span class="ad-chip blue">{format!("scope:{scope_str}")}</span>
-								<span class="ad-chip ok">{format!("validity:{validity_str}")}</span>
-								<span class="ad-chip gold">{format!("turn:{turn_owner}")}</span>
-								<span class="ad-mono">{format!("sha256:{contract_sha}")}</span>
-							</div>
-						</div>
-
-						<div class="ad-card-muted">
-							<div class="ad-row-between">
-								<span class="ad-card-title">
-									<i:eye/>
-									<span>{format!("{} Perspective", lens.label())}</span>
-								</span>
-								if lens == RoleLens::Business {
-									<span class="ad-chip ok">"BusinessCopy Verified · 0 Engineering Jargon"</span>
-								} else {
-									<span class="ad-mono">{active_intent_id.clone()}</span>
+				<p class="pg-of">{snap.active_intent_title.as_str()}</p>
+				for h in [head], key = h.key.clone() {
+					<header class="pg-head">
+						<h1 class="pg-h">{h.title}</h1>
+						if !h.say.is_empty() { <p class="pg-say">{h.say}</p> }
+						if !h.choices.is_empty() {
+							<div class="pg-acts">
+								for (n, c) in h.choices.into_iter().enumerate(), key = n {
+									<button class="btn" class:accent={c.main} class:pg-tile={!c.effect.is_empty()} type="button" on:click={c.action}>
+										<span>{c.label}</span>
+										if !c.effect.is_empty() { <span class="pg-dim">{c.effect}</span> }
+									</button>
 								}
-							</div>
-							<div class="ad-sub">{lens_copy}</div>
-						</div>
-
-						<div class="ad-stage-list">
-							for st in stage_rows, key = st.number.clone() {
-								<div class="ad-stage-row"
-									class:active={st.marker == StageMarker::Active || st.marker == StageMarker::AwaitingApproval}
-									class:done={st.marker == StageMarker::Completed}>
-									<div class="ad-row">
-										<span class="ad-marker"
-											class:done={st.marker == StageMarker::Completed}
-											class:wait={st.marker == StageMarker::AwaitingApproval}>
-											{st.marker.glyph()}
-										</span>
-										<span class="ad-mono">{st.number}</span>
-										<span>{st.title}</span>
-									</div>
-									<div class="ad-row">
-										for sensor in st.sensors, key = sensor.name.clone() {
-											<span class={if sensor.status == "passed" { "ad-chip ok" } else { "ad-chip warn" }}>
-												{format!("{}: {}", sensor.name, sensor.status)}
-											</span>
-										}
-										<span class="ad-chip">{st.validity.as_str()}</span>
-									</div>
-								</div>
-							}
-						</div>
-
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:pin/>
-								<span>"Universal Click-to-Steer (QuotedArtifact Drawer)"</span>
-							</span>
-							<div class="ad-row">
-								<button class="ad-btn sm" type="button" on:click={StudioAction::PinArtifact(sample_pin)}>
-									<i:pin/><span>"Pin Editor Range"</span>
-								</button>
-								<button class="ad-btn sm primary" type="button" on:click={StudioAction::DispatchClick4}>
-									<i:send/><span>"Send Click-4 Redirect"</span>
-								</button>
-							</div>
-						</div>
-
-						for (idx, pin) in pins.into_iter().enumerate(), key = format!("pin-{idx}-{}", pin.reference) {
-							<div class="ad-card-muted">
-								<div class="ad-row-between">
-									<span class="ad-opt-label">{pin.label}</span>
-									<span class="ad-chip gold">{pin.entity_tag}</span>
-								</div>
-								<span class="ad-mono">{pin.reference}</span>
-								<span class="ad-sub">{pin.excerpt}</span>
+								if !after.is_empty() { <span class="pg-aside">{after.as_str()}</span> }
 							</div>
 						}
+					</header>
+				}
 
-						if let Some(prompt) = last_click4 {
-							<div class="ad-notice ok">
-								<span class="ad-mono">{prompt}</span>
-							</div>
-						}
-					</div>
-
-					<div class="ad-card">
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:sparkle/>
-								<span>"Native All-9-Ask Form Renderer (HUMAN_TURN)"</span>
-							</span>
-							<span class="ad-chip blue">{selected_ask.as_str()}</span>
-						</div>
-
-						<div class="ad-ask-tabs">
-							for ask in AskType::ALL, key = ask.as_str() {
-								<button class="ad-ask-tab" class:on={ask == selected_ask} type="button"
-									on:click={StudioAction::SelectAsk(ask)}>
-									{ask.as_str()}
-								</button>
-							}
-						</div>
-
-						<div class="ad-card-muted">
-							<div class="ad-opt-label">{form.title}</div>
-							<div class="ad-sub">{form.summary}</div>
-							if let Some(warn) = form.warning {
-								<div class="ad-notice warn">
-									<span>{warn}</span>
+				<div class="pg-cols pg-stages">
+					for (n, stages) in [first, second].into_iter().enumerate(), key = n {
+						<div role="list">
+							for st in stages, key = st.number {
+								<div class="pg-row" class:past={st.dot == Dot::Done} class:now={st.now} role="listitem">
+									<span class={st.dot.class()} role="img" aria-label={st.dot.label()}/>
+									<span class="pg-t">{st.title}</span>
+									if !st.note.is_empty() { <span class="pg-beside" class:stop={st.dot == Dot::Stop}>{st.note}</span> }
 								</div>
 							}
-							for &(opt_id, opt_lbl, opt_desc) in form.options, key = opt_id {
-								<button class="ad-opt-btn" type="button"
-									on:click={if opt_id == "claim-u3" {
-										StudioAction::ClaimUnit {
-											intent_id: active_intent_id.clone(),
-											unit_id:   String::from("U3"),
-										}
-									} else if opt_id == "claim-u4" {
-										StudioAction::ClaimUnit {
-											intent_id: active_intent_id.clone(),
-											unit_id:   String::from("U4"),
-										}
-									} else if opt_id == "refresh-fold" {
-										StudioAction::SyncTeam
-									} else {
-										StudioAction::AnswerQuestion {
-											question_id: String::from("Q1"),
-											answer:      opt_lbl.to_owned(),
-										}
-									}}>
-									<span class="ad-opt-label">{opt_lbl}</span>
-									<span class="ad-opt-desc">{opt_desc}</span>
-								</button>
-							}
 						</div>
-
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:doc/>
-								<span>"Lossless *-questions.md Decision Cards"</span>
-							</span>
-						</div>
-
-						for q in questions, key = q.id.clone() {
-							<div class="ad-card-muted">
-								<div class="ad-row-between">
-									<span class="ad-opt-label">{format!("{}: {}", q.id, q.prompt)}</span>
-									if let Some(ans) = &q.answer {
-										<span class="ad-chip ok">{format!("Answered: {ans}")}</span>
-									} else {
-										<span class="ad-chip warn">"Awaiting Decision"</span>
-									}
-								</div>
-								<div class="ad-row">
-									for choice in q.choices, key = choice.clone() {
-										<button class="ad-btn sm" type="button"
-											on:click={StudioAction::AnswerQuestion {
-												question_id: q.id.clone(),
-												answer:      choice.clone(),
-											}}>
-											{choice}
-										</button>
-									}
-								</div>
-							</div>
-						}
-					</div>
+					}
 				</div>
+
+				<div class="pg-folds">
+					if !others.is_empty() {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::Questions, s.opened(Fold::Questions), &questions)}</div>
+						if s.opened(Fold::Questions) {
+							{|doc, parent| page::questions(doc, parent, &others, s.open_question.as_deref())}
+						}
+					}
+					<div>{|doc, parent| page::fold(doc, parent, Fold::Pins, s.opened(Fold::Pins), &pinned)}</div>
+					if s.opened(Fold::Pins) {
+						<div class="pg-body">
+							for (n, pin) in pins.iter().enumerate(), key = format!("{n}-{}", pin.reference) {
+								<div class="pg-item">
+									<div class="pg-row">
+										<span class="pg-t">{pin.label.as_str()}</span>
+										// An instruction carries the newest pin.
+										if n == 0 {
+											<button class="btn sm" type="button" on:click={StudioAction::DispatchClick4}>"Send to the agent"</button>
+										}
+									</div>
+									<p class="pg-under">{pin.excerpt.as_str()}</p>
+									if n == 0 {
+										if let Some(prompt) = &s.last_click4_prompt { <p class="pg-sent">{prompt.as_str()}</p> }
+									}
+								</div>
+							}
+							<button class="btn sm" type="button" on:click={StudioAction::PinArtifact(sample)}>"Pin retry_policy.rs, lines 42 to 68"</button>
+						</div>
+					}
+					if !copy.is_empty() {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::About, s.opened(Fold::About), "About this work")}</div>
+						if s.opened(Fold::About) {
+							{|doc, parent| page::about(doc, parent, s.lens, copy, &facts)}
+						}
+					}
+				</div>
+
+				<nav class="pg-phases" aria-label="Phases">
+					for (id, share, on) in phases, key = id.as_str() {
+						<button class="pg-phase" class:on={on} type="button" aria-pressed={page::flag(on)}
+							on:click={StudioAction::SelectPhase(id)}>
+							<span class="pg-bar"><span style:width={&share}/></span>
+							<span>{id.label()}</span>
+						</button>
+					}
+				</nav>
 			</div>
 		</div>
 	);

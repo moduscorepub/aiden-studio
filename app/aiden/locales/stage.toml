@@ -3260,8 +3260,8 @@ en = "Picture in picture over"
 fr = "Incrustation au-dessus de"
 
 [stage.picker.rail_hint]
-en = "tabs down the left edge"
-fr = "des onglets le long du bord gauche"
+en = "two-line tabs down the sidebar"
+fr = "des onglets sur deux lignes dans la barre latérale"
 
 [stage.picker.replace]
 en = "Replace “{name}”"
@@ -3300,12 +3300,12 @@ en = "Show the host's window…"
 fr = "Afficher la fenêtre de l’hôte…"
 
 [stage.picker.solid_hint]
-en = "opaque system colors"
-fr = "des couleurs système opaques"
+en = "opaque, the theme's own colors"
+fr = "opaque, aux couleurs du thème"
 
 [stage.picker.studio_hint]
-en = "tab pills in the titlebar, a header on every pane"
-fr = "des onglets en pastilles dans la barre de titre, un en-tête par volet"
+en = "panes fill the panel, tabs along the top as pills"
+fr = "les volets remplissent le panneau, onglets en pastilles en haut"
 
 [stage.picker.tabs]
 en = "Tabs"

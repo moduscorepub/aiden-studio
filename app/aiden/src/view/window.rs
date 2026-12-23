@@ -604,6 +604,10 @@ fn paste(app: &mut Aiden, to: super::Paste, clipboard: &dyn aiden_window::Clipbo
 		.focused()
 		.is_some_and(|n| super::keys::is_field(app, n) || app.ui.edit_context(n).is_some());
 	let to = if field { super::Paste::Text } else { to };
+	// Under a Studio page the block is hidden: nothing lands in it unseen.
+	if matches!(to, super::Paste::Pane) && super::studio::page_open(app) {
+		return;
+	}
 	if let (super::Paste::Text, Some(pane)) = (to, super::composer::focused_grid(app)) {
 		if let Some(reader) = clipboard.detach() {
 			read_paste(app, reader, Landing::Pane(pane));
@@ -2180,8 +2184,9 @@ impl Aiden {
 				#[cfg(target_os = "ios")]
 				set_overscan(self, host.overscan());
 			}
-			let lights =
-				tabbar::titlebar_height(super::shell::chrome(self), super::zoom::factor(self));
+			let lights = super::studio::titlebar_height(self).unwrap_or_else(|| {
+				tabbar::titlebar_height(super::shell::chrome(self), super::zoom::factor(self))
+			});
 			if self.lights != Some(lights) {
 				self.lights = Some(lights);
 				host.set_titlebar_height(lights);

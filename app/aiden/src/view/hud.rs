@@ -3,8 +3,8 @@
 //! A glass card at the top of the window, in the manner of macOS's
 //! brightness HUD, with one slider per knob of its panel: the glass's
 //! opacity ([`Settings::opacity`]) and blur ([`Settings::blur`]), or the
-//! pane cards' gaps between them ([`Settings::pane_gap`]) and at the
-//! window's edges ([`Settings::edge_gap`]), or the color adjustments
+//! gaps between the pane cards ([`Settings::pane_gap`]) and at the window's
+//! edges ([`Settings::edge_gap`]), or the color adjustments
 //! shared with Settings ([`super::colors`]).
 //!
 //! ←/→ step the focused slider (5 %, 4 pt or 1 px, ⌥ by 1), Home/End go to
@@ -135,19 +135,20 @@ impl Knob {
 			Self::Opacity => s.opacity,
 			Self::Blur if FIXED_BLUR && s.blur > 0 => DEFAULT_BLUR,
 			Self::Blur => s.blur,
-			Self::PaneGap => s.gaps(shell::layout(app)).pane,
-			Self::EdgeGap => s.gaps(shell::layout(app)).edge,
+			Self::PaneGap => s.gaps().pane,
+			Self::EdgeGap => s.gaps().edge,
 		}
 	}
 
 	/// Whether the window's look ignores it: any glass knob on Solid, blur
-	/// on Liquid Glass, the gaps without pane cards.
+	/// on Liquid Glass, the gap between panes without pane cards.
 	fn off(self, app: &Aiden) -> bool {
 		let s = &app.session.settings;
 		match self {
 			Self::Opacity => s.material == Material::Solid,
 			Self::Blur => s.material != Material::Clear,
-			Self::PaneGap | Self::EdgeGap => !cards(app),
+			Self::PaneGap => !cards(app),
+			Self::EdgeGap => false,
 		}
 	}
 

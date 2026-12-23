@@ -188,11 +188,12 @@ pub enum Material {
 	Glass,
 	/// Clear glass: the same translucent page and panel over the desktop
 	/// blurred by [`Settings::blur`](super::Settings::blur) alone, without
-	/// the vibrancy's own tint: the default.
-	#[default]
+	/// the vibrancy's own tint.
 	#[op("clear")]
 	Clear,
-	/// Solid system colors: opaque kit surfaces in an opaque window.
+	/// Solid, the default: an opaque ground and panel, the theme's colors
+	/// whatever lies behind the window.
+	#[default]
 	#[op("solid")]
 	Solid,
 }

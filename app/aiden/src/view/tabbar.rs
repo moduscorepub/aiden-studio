@@ -711,9 +711,10 @@ pub fn tab_press(app: &mut Aiden, index: usize, ev: &mut Event) {
 }
 
 /// Selects tab `index` for a press on it (the strip, the tab list) or a
-/// drag resting on it ([`super::panedrag`]): the stage shows it once the
-/// fill is on its way ([`super::stage::lag`]).
+/// drag resting on it ([`super::panedrag`]): the stage shows it, in place of
+/// a page over it, once the fill is on its way ([`super::stage::lag`]).
 pub(super) fn select(app: &mut Aiden, index: usize) {
+	super::studio::leave_page(app);
 	app.session.select_tab(index);
 	super::stage::lag(app);
 	app.render();
@@ -2410,7 +2411,7 @@ mod tests {
 	use aiden_ui::{InputEvent, Modifiers, Pointer};
 
 	use super::*;
-	use crate::settings::Settings;
+	use crate::settings::{Settings, TabOrientation};
 
 	/// Typing fades the float pill and moving the pointer brings it back,
 	/// but not a move to where the pointer already rests: Windows repeats
@@ -2442,36 +2443,49 @@ mod tests {
 	}
 
 	/// Float's compact terminal takes the bar's strip back while the pill
-	/// hides for typing, but never from under window controls sitting in
-	/// it: its first row stayed under the traffic lights.
+	/// hides for typing, to the raised panel's top. The window controls stand
+	/// on the sidebar's head beside it or, once that is folded, in a strip of
+	/// their own over it.
 	#[test]
-	fn typing_keeps_the_float_terminal_under_window_controls() {
-		let settings = Settings { layout: Layout::Float, ..Settings::default() };
+	fn typing_keeps_the_float_terminal_clear_of_window_controls() {
+		let settings = Settings {
+			layout: Layout::Float,
+			tabs: TabOrientation::Horizontal,
+			..Settings::default()
+		};
 		let mut app = Aiden::new(Session::new(settings, PathBuf::from("/tmp"), true));
 		app.ui.set_viewport(1024.0, 600.0, 1.0);
 		app.render();
 		app.ui.update(1000.0);
 		let stage = app.stage.root();
-		let bar = app.ui.rect(app.tabbar.bar).raw().h;
+		let panel = |app: &mut Aiden| app.ui.rect(app.regions.panel).raw();
+		let rest = app.ui.rect(stage).raw().y;
+		assert!(rest > panel(&mut app).y, "at rest the terminal starts under the pill");
 		typed(&mut app);
 		app.ui.update(2000.0);
-		assert_eq!(app.ui.rect(stage).raw().y, 0.0, "without controls the terminal takes the strip");
+		assert_eq!(app.ui.rect(stage).raw().y, panel(&mut app).y, "typing, it takes the strip");
 		super::super::csd::force(&mut app, aiden_kit::chrome::controls::Controls::Lights);
 		app.ui.update(3000.0);
 		assert!(app.ui.has_class(strip(&app), "tn-typing"), "the pill stays hidden");
+		assert!(panel(&mut app).x > 90.0, "the lights stand beside the terminal, over the sidebar");
+		app.session.settings.tabs_autohide = true;
+		app.render();
+		app.ui.update(4000.0);
+		let head = super::super::studio::titlebar_height(&app).expect("a window with a sidebar");
 		assert!(
-			bar > 0.0 && app.ui.rect(stage).raw().y >= bar,
-			"the terminal starts under the lights"
+			f64::from(app.ui.rect(stage).raw().y) >= head,
+			"folded, the terminal starts under the lights"
 		);
 	}
-	/// Float with Side tabs has no pill, so typing never moves the terminal:
-	/// it runs to the window's top, or with the tabs auto-hidden starts under
-	/// the window's controls, which nothing else keeps it clear of.
+
+	/// Float with Side tabs has no pill, so typing never moves the terminal.
+	/// Folded, the column leaves its head's strip over the panel, and the
+	/// window's controls stand in that.
 	#[test]
 	fn side_tabs_keep_the_float_terminal_still_while_typing() {
 		let settings = Settings {
 			layout: Layout::Float,
-			tabs: crate::settings::TabOrientation::Vertical,
+			tabs: TabOrientation::Vertical,
 			tabs_autohide: true,
 			..Settings::default()
 		};
@@ -2480,17 +2494,18 @@ mod tests {
 		app.render();
 		app.ui.update(1000.0);
 		let stage = app.stage.root();
-		assert_eq!(app.ui.rect(stage).raw().y, 0.0, "without controls the terminal runs to the top");
+		let top = app.ui.rect(app.regions.panel).raw().y;
+		assert!(top > 0.0, "the strip stands over the panel");
+		assert_eq!(app.ui.rect(stage).raw().y, top, "the terminal fills the panel");
 		typed(&mut app);
 		app.ui.update(2000.0);
-		assert_eq!(app.ui.rect(stage).raw().y, 0.0, "typing leaves it there");
+		assert_eq!(app.ui.rect(stage).raw().y, top, "typing leaves it there");
 		super::super::csd::force(&mut app, aiden_kit::chrome::controls::Controls::Lights);
 		app.ui.update(3000.0);
-		let under = app.ui.rect(stage).raw().y;
-		assert!(under > 0.0, "the terminal starts under the lights");
+		assert_eq!(app.ui.rect(stage).raw().y, top, "so do the lights, in the strip");
 		set_typing(&mut app, false);
 		app.ui.update(4000.0);
-		assert_eq!(app.ui.rect(stage).raw().y, under, "the pointer's return leaves it there");
+		assert_eq!(app.ui.rect(stage).raw().y, top, "and the pointer's return");
 	}
 
 	/// Selecting another tab flows the fill on the shared layout motion: it
@@ -2499,7 +2514,11 @@ mod tests {
 	/// with the selection.
 	#[test]
 	fn a_selection_glides_the_fill_on_the_layout_pass() {
-		let settings = Settings { layout: Layout::Float, ..Settings::default() };
+		let settings = Settings {
+			layout: Layout::Float,
+			tabs: TabOrientation::Horizontal,
+			..Settings::default()
+		};
 		let mut app = Aiden::new(Session::new(settings, PathBuf::from("/tmp"), true));
 		app.ui.set_viewport(1024.0, 600.0, 1.0);
 		app.session.new_tab();
@@ -2552,8 +2571,13 @@ mod tests {
 	/// tab it lands on rather than where the strip showed before the scroll.
 	#[test]
 	fn a_selection_out_of_view_rides_in_the_scrolled_strip() {
-		let mut app = Aiden::new(Session::new(Settings::default(), PathBuf::from("/tmp"), true));
-		app.ui.set_viewport(640.0, 400.0, 1.0);
+		let settings = Settings {
+			layout: Layout::Tiles,
+			tabs: TabOrientation::Horizontal,
+			..Settings::default()
+		};
+		let mut app = Aiden::new(Session::new(settings, PathBuf::from("/tmp"), true));
+		app.ui.set_viewport(900.0, 400.0, 1.0);
 		for _ in 0..5 {
 			app.session.new_tab();
 		}
@@ -2812,7 +2836,12 @@ mod tests {
 	/// Double-clicking a tab in the strip opens the inline rename popover.
 	#[test]
 	fn double_clicking_a_tab_opens_rename_popover() {
-		let mut app = Aiden::new(Session::new(Settings::default(), PathBuf::from("/tmp"), true));
+		let settings = Settings {
+			layout: Layout::Tiles,
+			tabs: TabOrientation::Horizontal,
+			..Settings::default()
+		};
+		let mut app = Aiden::new(Session::new(settings, PathBuf::from("/tmp"), true));
 		app.ui.set_viewport(1024.0, 600.0, 1.0);
 		app.render();
 		app.ui.update(1000.0);

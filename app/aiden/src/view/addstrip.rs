@@ -317,7 +317,7 @@ fn close(app: &mut Aiden) {
 	if had_focus {
 		app.ui.focus(button);
 	}
-	// An auto-hidden column it held out may go back in now.
+	// A folded sidebar it held wide may fold again now.
 	super::sidebar::sync(app);
 	app.edited();
 }

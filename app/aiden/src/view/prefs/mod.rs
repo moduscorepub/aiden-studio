@@ -1,21 +1,24 @@
-//! Preferences (Settings…, ⌘,): the kit's sheet as a window centered over
-//! the stage.
+//! Preferences (Settings…, ⌘,): a page of the raised panel beside the
+//! sidebar, and a window centered over the stage where there is none (the
+//! quick terminal).
 //!
 //! The kit's preferences in their sheet form ([`aiden_kit::prefs`],
-//! [`Form::Sheet`]), placed by `prefs.css` as a card on the modals' glass
-//! over a dim (`.tn-pf-scrim`; a press on it closes). With room
+//! [`Form::Sheet`]), placed by `prefs.css`. The page fills the panel
+//! ([`panel`]) and hides what it covers (`html.tn-pf-on`); picking a place
+//! or a tab leaves it (`studio::leave_page`). The window is a card on the
+//! modals' glass over a dim (`.tn-pf-scrim`; a press on it closes). With room
 //! ([`roomy`]) the sheet is wide: its pages a labeled column beside the
-//! document; in a small window it keeps the icon strip. The card and its
+//! document; in a small window it keeps the icon strip. The sheet and its
 //! content follow the font size (`--tn-zoom`, [`zoom`]), keeping the
 //! scroll position when the size changes under it. Under the phone shell
 //! ([`super::phone`]) the sheet covers the window as the kit's stack: the
 //! pages as a list, each pushed with a back arrow.
 //!
-//! The panes stay live behind the window, so what a setting changes shows
-//! on the real terminals. While the gallery tries a theme on, the dim
-//! lifts (`html.tn-pf-try`) and the panes around the window wear its true
-//! colors. Holding the eye in the window's header, or a mouse press on a
-//! theme's tile, makes the window see-through until let go ([`peek`],
+//! The panes stay live behind it, so what a setting changes shows on the
+//! real terminals. While the gallery tries a theme on, the window's dim
+//! lifts (`html.tn-pf-try`) and the panes around it wear its true colors.
+//! Holding the eye in the header, or a mouse press on a theme's tile, makes
+//! the page or window see-through until let go ([`peek`],
 //! `html.tn-pf-peek`): the whole window shows as it is, or in that theme.
 //!
 //! Pages: General (shell, what new tabs and splits open,
@@ -1294,6 +1297,8 @@ pub fn open(app: &mut Aiden, page: Option<Page>) {
 	} else {
 		false
 	};
+	let within = panel(app);
+	kit::set_within(&mut app.ui, kit, within);
 	app.ui.provide(sheet, PrefsPolicy {
 		title: Some(aiden_i18n::tr!("prefs.mod.settings")),
 		exit_label: exit.clone(),
@@ -1427,6 +1432,8 @@ fn on_prefs_action(doc: &mut Document, stage: NodeId, prefs: kit::Prefs, action:
 		PrefsAction::Showing(_) => {
 			let window = !with_model(doc, prefs, |m| m.phone);
 			dim(doc, stage, window);
+			let html = doc.root();
+			doc.toggle_class(html, "tn-pf-on", window);
 		},
 		// The kit leaves a new query's results to `present`
 		// (`host_syncs_query`), which first refreshes the model the pages
@@ -1558,8 +1565,10 @@ pub(super) fn peek(doc: &mut Document, prefs: kit::Prefs, on: bool) {
 	}
 }
 
-/// Marks `<html>` while the window is held see-through (`tn-pf-peek`) and
-/// while that, or a theme tried on, lifts its dim (`tn-pf-try`).
+/// Marks `<html>` while the window shows (`tn-pf-on`; beside the sidebar it is
+/// a page, and hides what it covers), while it is held see-through
+/// (`tn-pf-peek`) and while that, or a theme tried on, lifts its dim
+/// (`tn-pf-try`).
 pub(super) fn sync_look(doc: &mut Document, prefs: kit::Prefs) {
 	let (phone, peek_on, has_preview) =
 		with_model(doc, prefs, |m| (m.phone, m.peek.on, m.preview.is_some()));
@@ -1577,8 +1586,15 @@ fn sync_look_values(
 	let peek = window && peek_on;
 	let trying = peek || (window && has_preview);
 	let html = doc.root();
+	doc.toggle_class(html, "tn-pf-on", window);
 	doc.toggle_class(html, "tn-pf-peek", peek);
 	doc.toggle_class(html, "tn-pf-try", trying);
+}
+
+/// The raised panel, which Settings is a page of beside the sidebar; `None`
+/// where it is a window over the stage.
+fn panel(app: &Aiden) -> Option<NodeId> {
+	super::studio::present(app).then_some(app.regions.panel)
 }
 
 /// Whether the stage has room for the window with its pages as a labeled
@@ -1592,7 +1608,13 @@ fn roomy(app: &Aiden, zoom: f32) -> bool {
 	} else {
 		app.ui.viewport.w
 	};
-	(WINDOW_W * zoom).min(stage - 2.0 * MARGIN) >= WIDE_W * zoom
+	// Beside the sidebar it is a page, as wide as the stage.
+	let room = if super::studio::present(app) {
+		stage
+	} else {
+		(WINDOW_W * zoom).min(stage - 2.0 * MARGIN)
+	};
+	room >= WIDE_W * zoom
 }
 
 /// The stage resized (its size observer, `stage::resized`): the open window
@@ -1671,6 +1693,8 @@ fn present(app: &mut Aiden) {
 	let stacked = super::phone::on(app);
 	let kit = app.prefs.kit;
 	kit::set_stacked(&mut app.ui, kit, stacked);
+	let within = panel(app);
+	kit::set_within(&mut app.ui, kit, within);
 	let open = is_open(app);
 	let window = open && !stacked;
 	dim(&mut app.ui, app.stage.root(), window);

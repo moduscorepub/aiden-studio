@@ -1348,9 +1348,9 @@
 		.ft-head {
 			height: 30px;
 		}
-		/* vertical tabs: level with the titlebar row (--tn-bar, window px, over the head's zoom), as .tn-head (studio.css) */
+		/* level with the pane heads beside it (studio.css) */
 		&.tabs-v .ft-head {
-			height: calc(var(--tn-bar) / var(--tn-zoom, 1));
+			height: 32px;
 		}
 	}
 }

@@ -98,7 +98,7 @@ Keyboard shows the ones your keyboard and preset use.
 | **Show/hide files** | ⌃⌘E (Ctrl+Shift+E) |
 | **Focus Files** | ⇧⌘E (Ctrl+0) |
 | **Toggle tab orientation** | ⇧⌘S (Ctrl+Shift+\\) |
-| **Show/hide sidebar** | ⌘B (Ctrl+Alt+Shift+\\) |
+| **Fold or open the sidebar** | ⌘B (Ctrl+Alt+Shift+\\) |
 | **Show/hide widget bar** | ⌘J (Ctrl+Alt+Shift+J) |
 | **Peek at tabs** | ⌃⌥↓ (Ctrl+Alt+↓) |
 | **Mission Control** | ⌃⌥↑ (Ctrl+Alt+↑) |

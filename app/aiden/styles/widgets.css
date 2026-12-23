@@ -461,13 +461,14 @@
 @scope (#wg-gallery) {
 	:scope {
 		position: fixed;
-		left: 50%;
+		/* over the middle of the panel, whose bar it fills */
+		left: calc(50% + (var(--pn-l) - var(--pn-r)) / 2 / var(--tn-zoom, 1));
 		bottom: calc(40px * var(--tn-zoom, 1) + var(--tn-wg-lift, 0px));
 		transform: translateX(-50%);
 		zoom: var(--tn-zoom, 1);
 		display: flex;
 		flex-direction: column;
-		width: min(940px, calc(100vw / var(--tn-zoom, 1) - 32px));
+		width: min(940px, calc((100vw - var(--pn-l) - var(--pn-r)) / var(--tn-zoom, 1) - 32px));
 		max-height: min(460px, calc(100vh / var(--tn-zoom, 1) - 140px));
 		border-radius: 18px;
 		background: var(--pop-fill);

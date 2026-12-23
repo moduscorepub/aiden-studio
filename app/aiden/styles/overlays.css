@@ -425,7 +425,7 @@
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		> span {
 			letter-spacing: 0;
@@ -1771,7 +1771,7 @@
 	}
 }
 
-/* ---------- toasts and tooltips (the kit's, under <body>): toasts center on the window by `left:50%`
+/* ---------- toasts and tooltips (the kit's, under <body>): toasts center on the panel by `left`
    and their own width; the tooltip layer places tooltips in window px over their zoom */
 @scope (.toast, .tooltip) {
 	body > :scope {
@@ -1780,15 +1780,16 @@
 	/* a toast stays over dialogs (90), the lightbox (92) and glass (93), under the menus (95 and up) */
 	body > :scope.toast {
 		z-index: 94;
+		left: calc(50% + (var(--pn-l) - var(--pn-r)) / 2 / var(--tn-zoom, 1));
 	}
 	/* a line of text on glass too small to frost by its size: frosted, so it reads over any pane */
 	:scope.toast {
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		/* over busy panes they cast the ladder's busy step (themes.css), as menus do; small glass, they
 	   flip against the theme's scheme with what lies under them, taking the glass inks */
-		-aiden-backdrop-sense: auto;
+		-aiden-backdrop-sense: var(--pop-sense, auto);
 		&:-aiden-backdrop-busy {
 			box-shadow: var(--pop-shadow-busy);
 		}
@@ -2010,7 +2011,7 @@
 			transform: rotate(45deg);
 			/* as frosted as the large card it points from (glass thickens with size; a solid fill covers it) */
 			background: var(--pop-fill);
-			backdrop-filter: glass(frosted, var(--glass-tint));
+			backdrop-filter: var(--pop-frost);
 			box-shadow: 0 0 0 0.5px var(--pop-edge);
 		}
 	}

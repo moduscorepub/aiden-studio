@@ -852,8 +852,8 @@ en = "Vertical tabs"
 fr = "Onglets verticaux"
 
 [core.commands.toggle_sidebar]
-en = "Show/hide sidebar"
-fr = "Afficher/masquer la barre latérale"
+en = "Fold or open the sidebar"
+fr = "Replier ou déplier la barre latérale"
 
 [core.commands.pane_headers_never]
 en = "Pane headers: Never"
@@ -1448,12 +1448,12 @@ en = "Reopen Closed Tab"
 fr = "Rouvrir l’onglet fermé"
 
 [core.window.show_sidebar]
-en = "Show Sidebar"
-fr = "Afficher la barre latérale"
+en = "Open Sidebar"
+fr = "Déplier la barre latérale"
 
 [core.window.hide_sidebar]
-en = "Hide Sidebar"
-fr = "Masquer la barre latérale"
+en = "Fold Sidebar"
+fr = "Replier la barre latérale"
 
 [core.window.show_widget_bar]
 en = "Show Widget Bar"
@@ -1531,9 +1531,9 @@ fr = "{why} Les sessions de Aiden restent actives et se rouvriront au prochain l
 en = "Switch session"
 fr = "Changer de session"
 
-[core.shell.tabs]
-en = "Tabs"
-fr = "Onglets"
+[core.shell.sidebar]
+en = "Sidebar"
+fr = "Barre latérale"
 
 [core.tabbar.close_tab]
 en = "Close tab"
@@ -1610,10 +1610,6 @@ fr = "Exécuter une commande…  {value1}"
 [core.vtabs.tabs_by_session]
 en = "Tabs by session"
 fr = "Onglets par session"
-
-[core.vtabs.preferences]
-en = "Preferences"
-fr = "Préférences"
 
 [core.vtabs.no_tabs]
 en = "No tabs"
@@ -2080,12 +2076,12 @@ en = "The style's"
 fr = "Du style"
 
 [core.palette.show_sidebar]
-en = "Show sidebar"
-fr = "Afficher la barre latérale"
+en = "Open sidebar"
+fr = "Déplier la barre latérale"
 
 [core.palette.hide_sidebar]
-en = "Hide sidebar"
-fr = "Masquer la barre latérale"
+en = "Fold sidebar"
+fr = "Replier la barre latérale"
 
 [core.palette.show_widget_bar]
 en = "Show widget bar"

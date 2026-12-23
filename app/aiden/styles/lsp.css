@@ -27,7 +27,7 @@
 	/* The card scrolls as one document, including its code examples. */
 	:scope.lsp-hover {
 		/* Even a single signature floats over several lines of source. */
-		--pop-filter: glass(frosted, var(--glass-tint));
+		--pop-filter: var(--pop-frost);
 		zoom: var(--tn-zoom, 1);
 		display: block;
 		width: max-content;

@@ -110,13 +110,12 @@ use super::{
 	needs::{self, At, Edge},
 	palette, picker, prefs,
 	reactive::{self, Change, Phase, Reaction},
-	stage, summon, vtabs,
+	stage, summon,
 };
 use crate::{
 	inbox::{Entry, Kind, done_detail, exited_detail, line, needs_you, phrase},
 	needs::{Key as NeedKey, Shelf},
 	session::{Alert, Session},
-	settings::Layout,
 };
 
 const SHEET: Sheet = sheet!("../../styles/inbox.css", effects);
@@ -670,9 +669,8 @@ pub fn badge(app: &mut Aiden, parent: NodeId, before: Option<NodeId>) {
 	}
 }
 
-/// Mounts the count badge at the foot of the vertical tab column
-/// (`#sidebar`), which Studio shows in place of the tab bar's while its
-/// tabs are vertical (`studio.css`).
+/// Mounts the inbox's row at the sidebar's foot (`#sidebar`), which stands in
+/// for the tab bar's badge wherever the foot has it (`html.ad-foot`).
 pub fn foot_badge(app: &mut Aiden, sidebar: NodeId) {
 	let button = build(app, sidebar);
 	app.ui.set_attr(button, "id", "tn-ib-badge-foot");
@@ -734,10 +732,9 @@ fn foot_button(app: &Aiden) -> Option<NodeId> {
 	app.ui.get_element_by_id("tn-ib-badge-foot")
 }
 
-/// The badge the chrome shows: the column's foot in Studio with vertical
-/// tabs (`studio.css`), else the tab bar's.
+/// The badge the chrome shows: the sidebar's row, else the tab bar's.
 fn current(app: &Aiden) -> Option<NodeId> {
-	let foot = super::shell::layout(app) == Some(Layout::Studio) && vtabs::vertical(app);
+	let foot = super::studio::foot(app);
 	foot_button(app)
 		.filter(|_| foot)
 		.or_else(|| badge_button(app))
@@ -2787,7 +2784,7 @@ mod tests {
 	use std::path::PathBuf;
 
 	use super::*;
-	use crate::settings::{Settings, TabOrientation};
+	use crate::settings::{Layout, Settings, TabOrientation};
 
 	fn app(layout: Layout, tabs: TabOrientation) -> Aiden {
 		let settings = Settings { layout, tabs, ..Settings::default() };
@@ -2795,7 +2792,7 @@ mod tests {
 	}
 
 	#[test]
-	fn studio_with_vertical_tabs_keeps_the_bell_at_the_columns_foot() {
+	fn the_bell_is_a_row_at_the_sidebars_foot() {
 		let mut app = app(Layout::Studio, TabOrientation::Vertical);
 		let foot = foot_button(&app).expect("a foot badge");
 		let bar = badge_button(&app).expect("a bar badge");
@@ -2818,11 +2815,11 @@ mod tests {
 	}
 
 	#[test]
-	fn other_chromes_keep_the_bell_in_the_tab_bar() {
+	fn the_dock_and_rails_own_column_keep_the_bell_in_the_tab_bar() {
 		for (layout, tabs) in [
-			(Layout::Studio, TabOrientation::Horizontal),
-			(Layout::Rail, TabOrientation::Vertical),
-			(Layout::Float, TabOrientation::Horizontal),
+			(Layout::Dock, TabOrientation::Vertical),
+			(Layout::Dock, TabOrientation::Horizontal),
+			(Layout::Rail, TabOrientation::Horizontal),
 		] {
 			let app = app(layout, tabs);
 			let bar = badge_button(&app).expect("a bar badge");

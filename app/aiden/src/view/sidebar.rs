@@ -1,27 +1,22 @@
-//! The sidebar: the vertical tab column (`vtabs`, while tabs are vertical):
-//! every session's tabs grouped by session, the tab filter at its foot and,
-//! under it in studio, the inbox bell ([`inbox::foot_badge`]).
+//! The sidebar (`#sidebar`): the one column every desktop window has at its
+//! left edge ([`super::studio::present`], `html.ad-on`), whatever its layout.
 //!
-//! `#sidebar` shows only with vertical tabs (`html.tabs-v`, `tabs.css`); the
-//! rows and the filter are `vtabs`'s.
+//! From its head down: the places ([`super::studio`]), every session's tabs
+//! while they run down the side (`vtabs`, `html.tabs-v`), and at its foot the
+//! inbox ([`inbox::foot_badge`]) and Settings.
 //!
-//! **Auto-hide** ([`Settings::tabs_autohide`](crate::settings::Settings),
-//! `html.tabs-auto`): the column tucks into an [`STRIP`]-wide strip at the
-//! window's left edge and the terminals take its room. Resting the pointer
-//! on the strip for [`REVEAL_MS`] slides it out over the terminals (with the
-//! column's head in rail and studio, which hold the session button, the
-//! account and `+` there); leaving it slides it back after [`HIDE_MS`]. It
-//! also stays out while it is needed: focus in it (the filter), ⌥'s tab
-//! numbers, which show once ⌥ alone has stayed down a moment
-//! (`tabbar::hold_numbers`; an ⌥ chord such as ⌥⌫ ends that sooner, so
-//! typing one leaves the column in), the host popover or a menu. Rail and
-//! studio, whose top bar is the column's head,
-//! keep a slim drag band at the top (`#tn-band`) for the window's traffic
-//! lights while it hides. The slide is CSS (`tabs.css`).
+//! **Folded** ([`Settings::tabs_autohide`](crate::settings::Settings),
+//! `html.tabs-auto`): it keeps its icons in a [`RAIL`]-wide rail and the panel
+//! takes the rest. Resting the pointer on the rail for [`REVEAL_MS`] widens it
+//! over the panel (`html.tn-vt-out`); leaving folds it again after
+//! [`HIDE_MS`]. It also stays wide while it is needed: the keyboard is in it
+//! (the filter, a row reached by Tab), ⌥'s tab numbers show, which they do
+//! once ⌥ alone has stayed down a moment (`tabbar::hold_numbers`; an ⌥ chord
+//! such as ⌥⌫ ends that sooner, so typing one leaves the column folded), or
+//! the host popover or a menu is open. The motion is CSS (`tabs-layout.css`).
 //!
-//! **Hide and show** ([`toggle`]: ⌘B, the palette's and the View menu's
-//! Hide/Show Sidebar): hiding turns auto-hide on and showing turns it off,
-//! so a hidden column still slides out from its strip, as Arc's does.
+//! [`toggle`] (⌘B, the palette's and the View menu's Fold/Open Sidebar) folds
+//! it and opens it again.
 
 use aiden_ui::{Document, EventKind, NodeId, PointerButton, TimerId, css::Length, ui};
 
@@ -37,20 +32,20 @@ use super::{
 };
 use crate::settings::{DEFAULT_TABS_WIDTH, Layout, MAX_TABS_WIDTH, MIN_TABS_WIDTH};
 
-/// Width of the strip an auto-hidden column leaves at the window's edge
-/// (px at the frame's zoom; `--vt-strip` in `tabs.css`).
-const STRIP: f32 = 8.0;
-/// Width of the vertical tab column before its first layout (px at the
-/// frame's zoom; `--vt-w` in `tabs.css`, which plugins may change).
+/// Width of the icons a folded column keeps (px at the frame's zoom;
+/// `--vt-rail` in `tabs-layout.css`).
+const RAIL: f32 = 52.0;
+/// Width of the column before its first layout (px at the frame's zoom;
+/// `--vt-w` in `tabs-layout.css`, which plugins may change).
 const COLUMN: f32 = DEFAULT_TABS_WIDTH as f32;
 /// Width of Rail's horizontal tab column before its first layout (px at the
 /// frame's zoom; `--rail-w` in `layouts.css`).
 const RAIL_COLUMN: f32 = 212.0;
-/// How long the pointer rests on the strip before the column slides out
-/// (ms): crossing the edge on the way elsewhere reveals nothing.
-const REVEAL_MS: f64 = 90.0;
-/// How long the pointer is away before the column slides back (ms):
-/// overshooting its edge for a moment keeps it out.
+/// How long the pointer rests on the icons before the column widens (ms): a
+/// press on one, or crossing them on the way elsewhere, widens nothing.
+const REVEAL_MS: f64 = 240.0;
+/// How long the pointer is away before the column folds again (ms):
+/// overshooting its edge for a moment keeps it wide.
 const HIDE_MS: f64 = 320.0;
 
 /// A drag of the side tab column's right edge.
@@ -63,12 +58,11 @@ struct Grip {
 	/// [`crate::settings::Settings::tabs_width`] before the drag (restored
 	/// when collapsed or canceled).
 	prev:     Option<u16>,
-	/// Whether dragging past half [`MIN_TABS_WIDTH`] hides the column
-	/// (vertical tabs while docked).
+	/// Whether dragging past half [`MIN_TABS_WIDTH`] folds the column.
 	collapse: bool,
 }
 
-/// The column's auto-hide and resize state.
+/// The column's fold and resize state.
 #[derive(Debug, Default)]
 pub struct Sidebar {
 	/// The pointer's edge-reveal state.
@@ -79,8 +73,8 @@ pub struct Sidebar {
 	grip:   Option<Grip>,
 }
 
-/// Mounts the tab list, the filter and studio's inbox bell into `#sidebar`,
-/// and follows the pointer and focus for auto-hide.
+/// Mounts the tab list, the filter and the inbox's row into `#sidebar`, and
+/// follows the pointer and focus while it is folded.
 pub fn mount(app: &mut Aiden) {
 	let side = aiden_extensions::replica::slots::resolve(
 		&app.ui,
@@ -101,12 +95,6 @@ pub fn mount(app: &mut Aiden) {
 	});
 	app.ui.on_event(body, EventKind::PointerLeave, |doc, _| {
 		super::defer_tracked(doc, |app| pointer(app, None));
-	});
-	// The widget bar can move the edge past a stationary pointer.
-	app.ui.observe_size(side, |doc, _, _| {
-		if let Some(pos) = doc.input().pointer() {
-			super::defer_tracked(doc, move |app| pointer(app, Some((pos.x, pos.y))));
-		}
 	});
 	for kind in [EventKind::FocusIn, EventKind::FocusOut] {
 		app.ui
@@ -264,7 +252,7 @@ fn grip_down(app: &mut Aiden, x: f32, current: NodeId, vertical: bool) {
 		x0: x,
 		w0,
 		prev: app.session.settings.tabs_width,
-		collapse: vertical && !autohide(app),
+		collapse: vertical && !folded(app),
 	});
 	app.ui.set_pointer_capture(current);
 	app.ui.add_class(current, "dragging");
@@ -278,7 +266,7 @@ fn grip_move(app: &mut Aiden, x: f32) {
 	let zoom = super::zoom::factor(app).max(f32::EPSILON);
 	let raw = grip.w0 + (x - grip.x0) / zoom;
 	// Past half the minimum the edge lets go (Finder, VS Code): the column
-	// dims at its minimum and hides on release; dragging back keeps it.
+	// dims at its minimum and folds on release; dragging back keeps it.
 	let collapsing = grip.collapse && raw < f32::from(MIN_TABS_WIDTH) / 2.0;
 	let html = app.ui.root();
 	app.ui.toggle_class(html, "tn-vt-collapsing", collapsing);
@@ -287,7 +275,7 @@ fn grip_move(app: &mut Aiden, x: f32) {
 	sync_width(app);
 }
 
-/// Ends the drag and persists the width (or hides the column when collapsed).
+/// Ends the drag and persists the width (or folds the column when collapsed).
 fn grip_up(app: &mut Aiden, current: NodeId) {
 	let Some(grip) = app.sidebar.grip.take() else {
 		return;
@@ -332,53 +320,60 @@ fn grip_dblclick(app: &mut Aiden) {
 	set_width(app, None);
 }
 
-/// Whether the column auto-hides: vertical tabs with
-/// [`Settings::tabs_autohide`](crate::settings::Settings) on.
-fn autohide(app: &Aiden) -> bool {
-	vtabs::vertical(app) && app.session.settings.tabs_autohide
-}
-
-/// Whether the column is hidden ([`toggle`]); `None` without one (tabs
-/// along the top: the View menu's Hide Sidebar is disabled).
+/// Whether the column is folded; `None` for a window without one (the quick
+/// terminal, the phone shell), whose View menu has nothing to fold.
 pub fn hidden(app: &Aiden) -> Option<bool> {
-	vtabs::vertical(app).then_some(app.session.settings.tabs_autohide)
+	super::studio::present(app).then_some(app.session.settings.tabs_autohide)
 }
 
-/// Hides the column to its strip, or shows it again, and saves it.
+fn folded(app: &Aiden) -> bool {
+	hidden(app) == Some(true)
+}
+
+/// Folds the column to its icons, or opens it again, and saves it
+/// ([`Settings::tabs_autohide`](crate::settings::Settings)).
 ///
-/// The setting is [`Settings::tabs_autohide`](crate::settings::Settings);
-/// nothing with tabs along the top. Hiding hands the keys from the column back
-/// to the focused block, as focus in it would hold it out ([`needed`]).
+/// Folding hands the keys from the column back to the focused block, as focus
+/// in it would hold it wide ([`needed`]).
 pub fn toggle(app: &mut Aiden) {
 	let Some(hidden) = hidden(app) else {
 		return;
 	};
 	app.session.settings.tabs_autohide = !hidden;
 	app.session.save_settings();
-	if !hidden && focus_in(app) {
+	if !hidden && focus_in(app).is_some() {
+		app.ui.blur();
 		super::stage::focus_grid(app);
 	}
 	sync(app);
 }
 
-/// Whether focus is in the column (or in rail's and studio's head).
-fn focus_in(app: &Aiden) -> bool {
-	let head = matches!(super::shell::layout(app), Some(Layout::Rail | Layout::Studio))
-		.then(|| super::tabbar::bar(app));
-	app.ui.focused().is_some_and(|node| {
+/// The focused element, while it is in the column or the head over it.
+fn focus_in(app: &Aiden) -> Option<NodeId> {
+	let head = headed(app).then(|| super::tabbar::bar(app));
+	app.ui.focused().filter(|&node| {
 		app.ui
 			.inclusive_ancestors(node)
 			.any(|n| n == app.regions.sidebar || Some(n) == head)
 	})
 }
 
-/// Whether the column comes out whatever the pointer does: focus is in it
-/// ([`focus_in`]), or ⌥'s tab numbers show.
-fn needed(app: &Aiden) -> bool {
-	focus_in(app) || super::tabbar::numbers(app)
+/// Whether the tab bar is the column's head: its tabs run down the column and
+/// the layout leaves no bar over the panel (`tabs-layout.css`).
+fn headed(app: &Aiden) -> bool {
+	vtabs::vertical(app)
+		&& matches!(super::shell::layout(app), Some(Layout::Rail | Layout::Float | Layout::Studio))
 }
 
-/// Whether the column, once out, stays out when the pointer leaves: it is
+/// Whether the column is wide whatever the pointer does: the keyboard is in
+/// it, or ⌥'s tab numbers show. A row pressed with the pointer keeps focus,
+/// and does not hold it.
+fn needed(app: &Aiden) -> bool {
+	focus_in(app).is_some_and(|node| app.ui.matches(node, ":focus-visible"))
+		|| super::tabbar::numbers(app)
+}
+
+/// Whether the column, once wide, stays so when the pointer leaves: it is
 /// [`needed`], or the host popover, a menu or the New tab button's block
 /// strip (opened from it) is open.
 fn held(app: &Aiden) -> bool {
@@ -386,27 +381,28 @@ fn held(app: &Aiden) -> bool {
 		|| app.sidebar.grip.is_some()
 		|| hosts::popover_open(app)
 		|| menus::is_open(app)
+		|| super::studio::menu_open(app)
 		|| super::addstrip::is_open(app)
 }
 
-/// Resting on the strip reveals the column. Moving below it onto the
-/// widget bar counts as leaving, even at the window's left edge.
+/// Resting on the icons widens the column.
 fn pointer(app: &mut Aiden, at: Option<(f32, f32)>) {
-	if !autohide(app) {
+	if !folded(app) {
 		return;
 	}
 	let showing = out(app);
 	let zoom = super::zoom::factor(app);
-	let side = app.regions.sidebar;
-	let rect = app.ui.rect_now(side).raw();
-	let x = at.and_then(|(x, y)| (y < rect.bottom()).then_some(x));
-	// Ignore the slide transform so the opening drawer keeps its full width.
-	let room = if rect.w > 0.0 {
-		app.ui.offset_in(side, app.ui.body()).x + rect.w
+	// Folded, what is in it stays laid out at its full width, so the pointer is
+	// over the part still to come as soon as the column widens.
+	let places = app.ui.rect_now(super::studio::places(app)).raw();
+	let room = if places.w > 0.0 {
+		places.right() + places.x
 	} else {
 		COLUMN * zoom
 	};
-	app.sidebar.reveal.pointer(x, showing, STRIP * zoom, room);
+	app.sidebar
+		.reveal
+		.pointer(at.map(|(x, _)| x), showing, RAIL * zoom, room);
 	settle(app);
 }
 
@@ -435,7 +431,7 @@ fn settle(app: &mut Aiden) {
 	app.sidebar.timer = Some((timer, want));
 }
 
-/// Focus, menu and pointer changes can reveal the column between presentations.
+/// Focus, menu and pointer changes can widen the column between presentations.
 pub fn sync(app: &mut Aiden) {
 	let side = app.regions.sidebar;
 	visibility(app, side);
@@ -445,8 +441,8 @@ fn visibility(app: &mut Aiden, side: NodeId) {
 	let menu = hidden(app);
 	let auto = menu == Some(true);
 	let html = app.ui.root();
-	// The column cuts through native pages for the full slide, in either
-	// direction. Only the visible part of its transparent head cuts through.
+	// The column cuts through native pages as it widens and folds, and its head
+	// while it is over them.
 	app.ui.memo::<Sidebar, _>(side, menu, |doc, side| {
 		doc.toggle_class(html, "tabs-auto", auto);
 		doc.set_native_hole(side, auto);
@@ -462,15 +458,15 @@ fn visibility(app: &mut Aiden, side: NodeId) {
 	}
 	let out = auto && (app.sidebar.reveal.peek || needed(app));
 	ui!(patch &mut app.ui, html => <html class:tn-vt-out={out}/>);
-	let head = matches!(super::shell::layout(app), Some(Layout::Rail | Layout::Studio));
+	let head = headed(app);
 	let bar = super::tabbar::bar(app);
 	app.ui.set_native_hole(bar, auto && head && out);
 }
 
-/// Whether the auto-hidden column is out (automation state; `false` while
-/// it does not auto-hide).
+/// Whether the folded column is wide for now (automation state; `false` while
+/// it is not folded).
 pub fn out(app: &Aiden) -> bool {
-	autohide(app) && (app.sidebar.reveal.peek || needed(app))
+	folded(app) && (app.sidebar.reveal.peek || needed(app))
 }
 
 #[cfg(all(test, native))]
@@ -667,8 +663,26 @@ mod tests {
 		assert!((app.ui.rect(bar).raw().w - RAIL_COLUMN).abs() < 1.0);
 	}
 
+	/// Moves the pointer to `(x, y)` and leaves it there past either delay.
+	fn rest(app: &mut Aiden, x: f32, y: f32) {
+		app.ui.handle_input(InputEvent::PointerMove {
+			x,
+			y,
+			pointer: Pointer::MOUSE,
+			mods: Modifiers::default(),
+		});
+		app.drain_deferred();
+		wait(app);
+	}
+
+	fn wait(app: &mut Aiden) {
+		let now = app.ui.now;
+		aiden_window::update(app, now);
+		aiden_window::update(app, now + 500.0);
+	}
+
 	#[test]
-	fn the_widget_bar_neither_reveals_nor_holds_the_sidebar() {
+	fn the_widget_bar_neither_widens_nor_holds_the_folded_sidebar() {
 		use crate::{settings::Density, widgets::Placed};
 
 		let mut app = app(Layout::Studio, TabOrientation::Vertical);
@@ -677,39 +691,36 @@ mod tests {
 		app.session.settings.density = Density::Islands;
 		app.session.settings.tabs_autohide = true;
 		app.render();
-		app.ui.update(500.0);
-		let bar = crate::view::widgets::bar(&app);
-		let top = app.ui.rect(bar).raw().y;
+		wait(&mut app);
+		wait(&mut app);
+		let bar = app.ui.rect(crate::view::widgets::bar(&app)).raw();
 		let side = app.regions.sidebar;
-		let wait = |app: &mut Aiden| {
-			let now = app.ui.now;
-			aiden_window::update(app, now);
-			aiden_window::update(app, now + 500.0);
-		};
-		let rest = |app: &mut Aiden, y| {
-			app.ui.handle_input(InputEvent::PointerMove {
-				x: 2.0,
-				y,
-				pointer: Pointer::MOUSE,
-				mods: Modifiers::default(),
-			});
-			app.drain_deferred();
-			wait(app);
-		};
-		rest(&mut app, top + 8.0);
-		assert!(!out(&app), "the edge beside the widgets stays inactive");
-		rest(&mut app, top - 8.0);
-		assert!(out(&app), "the strip above the widgets still opens the drawer");
-		assert!((app.ui.rect(side).raw().bottom() - top).abs() < 1.0);
-		rest(&mut app, top + 8.0);
-		assert!(!out(&app), "leaving through the foot hides the drawer");
+		let rail = app.ui.rect(side).raw();
+		assert!((rail.bottom() - 800.0).abs() < 1.0, "the icons run to the window's foot: {rail:?}");
+		let y = bar.center().y;
+		rest(&mut app, rail.right() + 40.0, y);
+		assert!(!out(&app), "the widgets widen nothing");
+		rest(&mut app, rail.center().x, y);
+		assert!(out(&app), "the icons beside them do");
+		wait(&mut app);
+		let wide = app.ui.rect(side).raw();
+		assert!(wide.right() > rail.right() + 40.0, "it stands over the widgets: {wide:?}");
+		rest(&mut app, wide.right() + 40.0, y);
+		assert!(!out(&app), "leaving for the widgets folds it again");
+	}
 
-		crate::view::widgets::toggle(&mut app);
+	/// ⌘B with the pointer over the column: the icons that stay under it are
+	/// not pointed at until it moves, so the fold holds.
+	#[test]
+	fn folding_under_a_resting_pointer_stays_folded() {
+		let mut app = app(Layout::Studio, TabOrientation::Vertical);
+		rest(&mut app, 24.0, 300.0);
+		toggle(&mut app);
+		app.render();
 		wait(&mut app);
-		assert!(out(&app), "hiding the bar exposes the strip under the pointer");
-		crate::view::widgets::toggle(&mut app);
-		wait(&mut app);
-		assert!(!out(&app), "showing the bar hides the drawer without a pointer move");
+		assert!(app.session.settings.tabs_autohide && !out(&app), "it stays folded");
+		rest(&mut app, 26.0, 300.0);
+		assert!(out(&app), "a move over the icons widens it");
 	}
 
 	#[test]

@@ -426,15 +426,57 @@ fn component_styles_stay_in_their_components() {
 	);
 }
 
-/// A click outside Settings closes it from a deferred action that no view
-/// tracks: the drain that runs it must present the sheet's scrim again, or the
-/// dark scrim stays and keeps catching clicks until something else renders.
+/// Beside the sidebar Settings is a page: picking the place or the tab already
+/// open under it leaves it, though neither changes what is open.
+#[cfg(desktop)]
 #[test]
-fn a_scrim_click_closes_settings_and_its_scrim_in_the_same_turn() {
-	use super::{Aiden, defer, prefs};
+fn picking_what_is_open_under_settings_leaves_settings() {
+	use aiden_ui::{InputEvent, Modifiers, Pointer, PointerButton};
+
+	use super::{Aiden, prefs};
 	use crate::{session::Session, settings::Settings};
 
 	let mut app = Aiden::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	app.ui.set_viewport(1280.0, 800.0, 1.0);
+	app.render();
+	app.ui.update(100.0);
+	let press = |app: &mut Aiden, row: &str| {
+		let row = app.ui.query_all(row).unwrap()[0];
+		let at = app.ui.rect(row).raw().center();
+		let (x, y) = (at.x, at.y);
+		let (button, pointer, mods) = (PointerButton::Primary, Pointer::MOUSE, Modifiers::default());
+		app.ui
+			.handle_input(InputEvent::PointerDown { x, y, button, clicks: 1, pointer, mods });
+		app.drain_deferred();
+		app.ui
+			.handle_input(InputEvent::PointerUp { x, y, button, pointer, mods });
+		app.drain_deferred();
+		app.render();
+	};
+	// The open tab, then Run, the first of the places.
+	for row in [".tn-vt .nav-row.on", ".ad-group .nav-row"] {
+		press(&mut app, row);
+		prefs::open(&mut app, None);
+		app.render();
+		assert!(prefs::is_open(&app), "Settings opened over {row}");
+		press(&mut app, row);
+		assert!(!prefs::is_open(&app), "{row} leads back");
+	}
+}
+
+/// A click outside Settings' window closes it from a deferred action that no
+/// view tracks: the drain that runs it must present the sheet's scrim again, or
+/// the dark scrim stays and keeps catching clicks until something else renders.
+#[cfg(any(target_os = "macos", target_os = "linux", windows))]
+#[test]
+fn a_scrim_click_closes_settings_and_its_scrim_in_the_same_turn() {
+	use super::{Aiden, defer, prefs, quick};
+	use crate::{session::Session, settings::Settings};
+
+	// Beside a sidebar it is a page with nothing outside it; the quick terminal
+	// has the window.
+	let mut app = Aiden::new(Session::new(Settings::default(), std::env::temp_dir(), true));
+	quick::mount(&mut app);
 	app.ui.set_viewport(1280.0, 800.0, 1.0);
 	app.render();
 	// As the palette's or a menu's command opens it.

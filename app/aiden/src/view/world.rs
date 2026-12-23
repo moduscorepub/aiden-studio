@@ -2509,7 +2509,7 @@ impl Aiden {
 			.into_iter()
 			.map(|(id, cols, rows)| json!({ "id": id, "cols": cols, "rows": rows }))
 			.collect();
-		let gaps = s.settings.gaps(super::shell::layout(self));
+		let gaps = s.settings.gaps();
 		let mut state = json!({
 			"tabs": tabs,
 			"focused": focused,

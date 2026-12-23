@@ -1,67 +1,80 @@
-/* Tabs: orientation (html.tabs-h / html.tabs-v, view/vtabs.rs), the
-   grouped vertical list and its filter, its auto-hide (html.tabs-auto,
-   view/sidebar.rs), and split drag and drop
-   (view/panedrag.rs): the drop overlay and tabs lit as drop targets (the
-   pane grips are in stage.css). */
+/* The sidebar (#sidebar, view/sidebar.rs) and the room it takes from the panel.
+   It stands at the window's left edge in every desktop layout (html.ad-on): the
+   places at its head, the tabs under them while they run down the side
+   (html.tabs-v, view/vtabs.rs), the inbox and Settings at its foot
+   (aiden-studio.css has their rows). Folded (html.tabs-auto) it keeps its
+   icons, and widens over the panel while the pointer rests on them
+   (html.tn-vt-out). Then split drag and drop (view/panedrag.rs): the drop
+   overlay and tabs lit as drop targets (the pane grips are in stage.css). */
 
-/* --vt-w: the column; --vt-strip: what an auto-hidden one leaves at the
-   edge (sidebar.rs STRIP); --vt-room: what the terminals leave it. All
-   three are px at the frame's zoom (layouts.css): the zoomed #sidebar and
-   #tabbar take them as they are, the unzoomed panel and stage multiply
-   them by --tn-zoom */
+/* --vt-w: the column; --vt-rail: what a folded one keeps (sidebar.rs RAIL);
+   --vt-room: what it takes from the panel. All three are px at the frame's
+   zoom (layouts.css): the zoomed #sidebar and #tabbar take them as they are,
+   the panel's left edge (--pn-l) multiplies them by --tn-zoom */
 @layer defaults {
 	@scope (:root) {
 		:scope {
 			--vt-w: 236px;
-			--vt-strip: 8px;
+			--vt-rail: 52px;
+			--vt-room: 0px;
 		}
 	}
 }
 
 @scope (html) {
-	html.tabs-v {
+	html.ad-on {
 		--vt-room: var(--vt-w);
 		&.tabs-auto {
-			--vt-room: var(--vt-strip);
+			--vt-room: var(--vt-rail);
+		}
+		&.lay-rail.tabs-h {
+			--vt-w: var(--rail-w);
 		}
 	}
 
-	/* ---------- vertical: #sidebar is a tab column at the left edge (list and
-   filter only); the bar keeps its tools, the rail's bar (already a column
-   of tabs) becomes the column's head. The column runs to the window's
-   foot; the filter at its foot (4px under it) keeps 14px or the home
-   indicator's clearance (layouts.css) off that edge */
-	html.tabs-v {
-		#sidebar {
-			container-type: inline-size;
-			container-name: sidebar;
-			display: flex;
+	/* ---------- the column: the ground shows through it, and drags the window round its rows, which stand 8px in from
+	   either side. The foot keeps 8px or the home indicator's clearance (layouts.css) off the window's edge */
+	html.ad-on #sidebar {
+		container-type: inline-size;
+		container-name: sidebar;
+		display: flex;
+		position: fixed;
+		z-index: 35;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: var(--vt-w);
+		overflow: visible;
+		gap: 0;
+		padding: calc(var(--pn-head) / var(--tn-zoom, 1) + 8px) 8px
+			max(8px, calc(var(--tn-home-clear) / var(--tn-zoom, 1)));
+		-webkit-app-region: drag;
+		> :not(.tn-vt-grip, .tn-vt-ghosts) {
+			width: calc(var(--vt-w) - 16px);
+			-webkit-app-region: no-drag;
+		}
+	}
+	/* so does the ground above the panel: under it, only the strip over it takes the pointer */
+	#tn-band {
+		display: none;
+		html.ad-on & {
+			display: block;
 			position: fixed;
-			z-index: 25;
+			z-index: 9;
 			top: 0;
 			left: 0;
-			bottom: 0;
-			width: var(--vt-w);
-			overflow: visible;
-			padding: 52px 6px max(10px, calc(var(--tn-home-clear) / var(--tn-zoom, 1) - 4px)) 10px;
-		}
-		#panel {
-			left: calc(var(--vt-room) * var(--tn-zoom, 1));
-		}
-		.tb-tabs {
-			display: none;
+			right: 0;
+			height: var(--pn-t);
+			-webkit-app-region: drag;
 		}
 	}
-	html.lay-tiles.tabs-v #tabbar {
-		left: var(--vt-room);
+	html.tabs-v .tb-tabs {
+		display: none;
 	}
-	html.tabs-v.tn-widgets #widgetbar {
-		left: var(--vt-room);
+	/* its host heads name the hosts (vtabs.rs), so the bar has no host button beside them */
+	html.tabs-v .tn-host-tab {
+		display: none;
 	}
-	html.lay-rail.tabs-h.tn-widgets #widgetbar {
-		left: var(--rail-w);
-	}
-
 	html.tn-vt-collapsing {
 		#sidebar > :not(.tn-vt-grip) {
 			opacity: 0.4;
@@ -73,22 +86,31 @@
 		}
 	}
 
-	/* rail and float: the head is one row under the traffic lights, where
-   rail's own column starts: the account, the session button with its name
-   (taking the room, down to its icon), then +, Files, Settings and the bell
-   as bare icons. Float gives up its pill: the terminal runs to the window's top */
-	html.lay-float.tabs-v {
-		--tn-rail-top: calc(52px * var(--tn-zoom, 1));
-		#tabbar {
-			right: auto;
-			justify-content: flex-start;
-			.tb-files,
-			.tb-set {
-				display: flex;
-			}
-		}
+	/* ---------- the column's head, beside the window's controls: Files, the session and the account, then New tab at its
+	   end. With the tabs down the side rail, float and studio give it their tab bar; tiles keeps its own over the panes
+	   and dock at the window's foot, both for the tools */
+	html.tabs-v:is(.lay-rail, .lay-float, .lay-studio) #tabbar {
+		z-index: 36;
+		top: 0;
+		left: 0;
+		right: auto;
+		bottom: auto;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		width: var(--vt-w);
+		height: calc(var(--pn-head) / var(--tn-zoom, 1));
+		padding: 0 8px 0 max(8px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1)));
+		--tb-btn: 28px;
+		--tb-btn-r: 8px;
 		.tb-in {
 			flex: 1 1 auto;
+			flex-direction: row;
+			align-self: center;
+			align-items: center;
+			gap: 2px;
+			height: 28px;
+			min-width: 0;
 			padding: 0;
 			border-radius: 0;
 			background: none;
@@ -96,91 +118,51 @@
 			box-shadow: none;
 			-aiden-backdrop-sense: none;
 		}
-	}
-	html:is(.lay-rail, .lay-float).tabs-v {
-		#tabbar {
-			bottom: auto;
-			width: var(--vt-w);
-			height: calc(var(--tn-rail-top) / var(--tn-zoom, 1) + 34px);
-			flex-direction: row;
-			align-items: flex-end;
-			padding: calc(var(--tn-rail-top) / var(--tn-zoom, 1)) 6px 2px 10px;
+		.tb-sp,
+		.tb-tools,
+		.tb-set {
+			display: none;
 		}
-		/* only macOS's traffic lights (a --tl-inset) need the band; elsewhere without drawn
-	   controls it shrinks to a margin */
-		&:not(.csd, .csd-tl) {
-			--tn-rail-top: max(
-				calc(6px * var(--tn-zoom, 1)),
-				min(calc(52px * var(--tn-zoom, 1)), calc(var(--tl-inset, 0px) * 1000))
-			);
-		}
-		.tb-in {
-			flex-direction: row;
-			align-items: center;
-			gap: 2px;
-			height: 32px;
-		}
-		.tn-peers {
-			margin: 0 2px 0 0;
-		}
-		/* the session's name leads the head: it keeps room for a word (50px) before the icons
-	   beside it crowd it, and gives way with an ellipsis past that */
-		.tn-session-tab {
-			flex: 1 1 auto;
-			width: auto;
-			min-width: 0;
-			height: 28px;
-			margin: 0;
-			padding: 0 6px;
-			.nmw {
-				display: flex;
-				min-width: 0;
-			}
-			.nm {
-				flex: 1 1 auto;
-				min-width: 0;
-			}
-		}
-		#tabbar .tb-row {
+		.tn-session-tab,
+		.tb-row {
 			flex: none;
-			width: 24px;
+			justify-content: center;
+			width: 28px;
 			height: 28px;
 			margin: 0;
 			padding: 0;
-			justify-content: center;
+			border-radius: 8px;
+			.nm,
+			.lbl,
+			.kbds,
+			&::after {
+				display: none;
+			}
 			.ico {
 				width: 15px;
 				height: 15px;
 			}
-			.lbl,
-			.kbds {
-				display: none;
-			}
 		}
-		#sidebar {
-			padding-top: calc(var(--tn-rail-top) / var(--tn-zoom, 1) + 40px);
+		.tb-files {
+			display: inline-flex;
+			order: -1;
 		}
-	}
-
-	/* every vertical column: its host heads name the hosts (vtabs.rs), so the
-   bar has no host button beside them */
-	html.tabs-v .tn-host-tab {
-		display: none;
-	}
-	/* rail's and studio's column head: + opens its blocks as a card under the
-   head (#tabbar, fixed, holds it), the icons wrapping to the column's
-   width, rather than stretching the strip past the column */
-	html.tabs-v:is(.lay-rail, .lay-studio, .lay-float) #tabbar {
 		/* a crowd of peers gives way before the head outgrows the column */
 		.tn-peers {
 			flex-shrink: 1;
 			min-width: 30px;
+			margin: 0;
 			overflow: hidden;
 		}
-		.tb-add.open {
-			border-radius: var(--tb-btn-r);
-			box-shadow: inset 0 0 0 1px var(--tb-strip-edge);
+		.tb-add {
+			margin-left: auto;
+			&.open {
+				border-radius: var(--tb-btn-r);
+				box-shadow: inset 0 0 0 1px var(--tb-strip-edge);
+			}
 		}
+		/* + opens its blocks as a card under the head (#tabbar, fixed, holds it), the icons wrapping to the column's
+		   width, rather than stretching the strip past the column */
 		.tb-blocks {
 			position: absolute;
 			z-index: 2;
@@ -210,116 +192,88 @@
 		}
 	}
 
-	/* ---------- auto-hide (sidebar.rs): the column tucks into a strip at the
-   left edge, a short grip on it, and the terminals take its room; resting
-   on the strip slides it out over them as a glass drawer, with the bar
-   that heads it in rail and studio; leaving slides it back, quicker than
-   it came. */
-	html.tabs-v.tabs-auto {
-		/* The drawer and its reveal strip stop where the bottom widgets start. */
-		&.tn-widgets:not(.lay-dock) #sidebar {
-			bottom: var(--tn-wg-height);
+	/* ---------- folded: a rail of icons. What is in it stays laid out at the column's width and is cut to the icons, each
+	   plate to a square round its own, so widening moves nothing: the cut opens and the words come in. Wide, it stands
+	   over the panel on the ground's own color, as an open one looks; it folds quicker than it came */
+	html.ad-on.tabs-auto {
+		/* the head's buttons stand together over the panel, wide or not */
+		&.tabs-v:is(.lay-rail, .lay-float, .lay-studio) #tabbar .tb-add {
+			margin-left: 0;
 		}
 		#sidebar {
-			transform: translateX(calc(var(--vt-strip) - var(--vt-w)));
+			width: var(--vt-rail);
+			overflow: clip;
 			transition:
-				transform 0.2s var(--ease),
-				background-color 0.2s var(--ease),
-				backdrop-filter 0.2s var(--ease),
+				width 0.2s var(--ease),
+				background-color 0s 0.2s,
 				box-shadow 0.2s var(--ease);
-			> * {
-				opacity: 0;
-				transition: opacity 0.16s var(--ease);
+			:is(.nav-row, .tn-ib-foot) {
+				clip-path: inset(0 calc(100% - 36px) 0 0 round 8px);
+				transition:
+					clip-path 0.2s var(--ease),
+					background-color 0.15s var(--ease),
+					color 0.15s var(--ease);
+				&:hover {
+					transition:
+						clip-path 0.2s var(--ease),
+						background-color 0s,
+						color 0s;
+				}
 			}
-			&::after {
-				content: '';
-				position: absolute;
-				top: 50%;
-				right: 2px;
-				width: 3px;
-				height: 40px;
-				margin-top: -20px;
-				border-radius: 2px;
-				background: var(--fill-4);
-				transition: opacity 0.16s var(--ease);
+			:is(
+				.lbl,
+				.meta,
+				.vtx,
+				.nav-head,
+				.tn-vt-host,
+				.tn-vt-none,
+				.tn-vt-find,
+				.tn-up,
+				.tn-kick
+			) {
+				opacity: 0;
+				transition: opacity 0.12s var(--ease);
 			}
 		}
 		&.tn-vt-out #sidebar {
-			transform: none;
+			width: var(--vt-w);
 			transition:
-				transform 0.3s var(--out),
-				background-color 0.2s var(--ease),
-				backdrop-filter 0.3s var(--ease),
+				width 0.3s var(--out),
+				background-color 0s,
 				box-shadow 0.2s var(--ease);
-			background: var(--pop-fill);
-			backdrop-filter: var(--pop-filter);
+			background: var(--tn-ground);
 			box-shadow:
 				0 0 0 0.5px var(--pop-edge),
 				2px 0 4px light-dark(rgb(0 0 0/6%), rgb(0 0 0/30%)),
 				18px 0 48px -16px light-dark(rgb(0 0 0/22%), rgb(0 0 0/55%));
-			> * {
+			:is(.nav-row, .tn-ib-foot) {
+				clip-path: inset(-4px round 12px);
+				transition:
+					clip-path 0.3s var(--out),
+					background-color 0.15s var(--ease),
+					color 0.15s var(--ease);
+				&:hover {
+					transition:
+						clip-path 0.3s var(--out),
+						background-color 0s,
+						color 0s;
+				}
+			}
+			:is(
+				.lbl,
+				.meta,
+				.vtx,
+				.nav-head,
+				.tn-vt-host,
+				.tn-vt-none,
+				.tn-vt-find,
+				.tn-up,
+				.tn-kick
+			) {
 				opacity: 1;
-			}
-			&::after {
-				opacity: 0;
+				transition: opacity 0.2s var(--ease) 0.06s;
 			}
 		}
-	}
-	/* tiles keeps its bar across the top while the column hides: the column runs under the bar, which spans the window,
-   so the drawer slides out beneath it rather than through its start (its glass showed there as a patch of the bar);
-   the list keeps the 12px under the bar it has in the fixed column */
-	html.lay-tiles.tabs-v.tabs-auto {
-		#tabbar {
-			left: 0;
-		}
-		#sidebar {
-			top: calc(var(--tn-bar) / var(--tn-zoom, 1));
-			padding-top: 12px;
-		}
-	}
-	html:is(.lay-rail, .lay-studio, .lay-float).tabs-v.tabs-auto #tabbar {
-		transform: translateX(calc(0px - var(--vt-w)));
-		opacity: 0;
-		pointer-events: none;
-		transition:
-			transform 0.2s var(--ease),
-			opacity 0.16s var(--ease);
-	}
-	html:is(.lay-rail, .lay-studio, .lay-float).tabs-v.tabs-auto.tn-vt-out #tabbar {
-		transform: none;
-		opacity: 1;
-		pointer-events: auto;
-		transition:
-			transform 0.3s var(--out),
-			opacity 0.16s var(--ease);
-	}
-	/* rail and studio lose their top bar with it: a band keeps the traffic
-   lights' place and a window drag region (--tn-band: window px, the bar's
-   px at the zoom, layouts.css) */
-	#tn-band {
-		display: none;
-		html.lay-rail.tabs-v.tabs-auto &,
-		html.lay-studio.tabs-v.tabs-auto &,
-		html.csd.lay-studio.tabs-v & {
-			display: block;
-			position: fixed;
-			z-index: 11;
-			top: 0;
-			left: 0;
-			right: 0;
-			height: var(--tn-band);
-			-webkit-app-region: drag;
-		}
-	}
-	html.lay-rail.tabs-v.tabs-auto {
-		--tn-band: max(28px, calc(40px * var(--tn-zoom, 1)));
-	}
-	html.lay-studio.tabs-v.tabs-auto,
-	html.csd.lay-studio.tabs-v {
-		--tn-band: var(--tn-bar);
-	}
-	html.lay-rail.tabs-v.tabs-auto #panel {
-		top: var(--tn-band);
 	}
 
 	/* ---------- split drag and drop (a pane's grip, the handle, is a pane
@@ -330,39 +284,19 @@
 		transition: opacity 0.2s var(--ease);
 	}
 
-	html.csd {
-		#tabbar {
-			padding-right: calc(112px / var(--tn-zoom, 1));
-		}
-		/* the rail has no top bar: the controls take the top of its tab column, the
-     room it keeps above the tabs (at least the controls' 52 window px), never
-     the terminal's */
-		&.lay-rail,
-		&.lay-float.tabs-v {
-			#tabbar {
-				padding-right: 0;
-			}
-			.csd-ctl {
-				top: 12px;
-				left: 10px;
-				right: auto;
-			}
-		}
-		&.lay-rail,
-		&.lay-float.tabs-v {
-			--tn-rail-top: max(52px, calc(52px * var(--tn-zoom, 1)));
-		}
+	/* tiles' bar shares the ground over the panes with the window controls Aiden draws (view/csd.rs) */
+	html.csd.lay-tiles #tabbar {
+		padding-right: calc(112px / var(--tn-zoom, 1));
 	}
 
-	/* float's islands run the panes up under the bar unless window controls
-   share the top strip with the pill. The pane and Settings close button
-   stay clear of the controls, and the bar beside the pill drags the window */
-	html:is(.csd, .csd-tl, .tl-sys).lay-float.tabs-h.dense-islands {
+	/* the quick terminal's islands run up under float's pill; beside a sidebar they start at its foot, and the ground
+   round the pill drags the window */
+	html.ad-on.lay-float.tabs-h.dense-islands {
 		#tabbar {
 			pointer-events: auto;
 		}
-		.tn-stage {
-			top: calc(var(--tn-bar) - var(--tn-card-in));
+		:is(.tn-stage, .tp) {
+			top: calc(var(--tn-bar) + var(--tn-inset) - var(--tn-card-in));
 		}
 	}
 	html.csd-tl body {

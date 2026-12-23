@@ -37,9 +37,8 @@
 //! each of the current session's first nine tabs' numbers, the digits ⌥1…9
 //! and ⌘1…9 pick them with ([`numbers`]); releasing it, another modifier
 //! joining, a key other than a digit (⌥⌫, ⌘T) or the window losing focus
-//! hides them. An auto-hidden
-//! tab column comes out for them only once the key has stayed down a moment
-//! (`sidebar`).
+//! hides them. A folded sidebar widens for them only once the key has stayed
+//! down a moment (`sidebar`).
 //!
 //! | keys | action |
 //! |---|---|
@@ -89,7 +88,7 @@
 //! | ⌃⇧↓ (PCs: Ctrl+Shift+↓) | park the focused pane in the session's deck (`park`; text views and notebooks keep the chord: the palette's Park pane) |
 //! | ⌃⇧↑ (PCs: Ctrl+Shift+↑) | the parked panes' hand, its first card lifted; again: deal the lifted card into the current tab (open: ←→ pick, ↵ deal, ⌫ close the pane, Esc or ⌃⇧↓ back) |
 //! | ⇧⌘S | horizontal ↔ vertical tabs |
-//! | ⌘B (PCs: Ctrl+Alt+Shift+\\) | hide the vertical tab column to a strip at the window's edge, or show it again (`sidebar`; ⌘B is a new branch in a git block, bold in a Markdown view or a SQLite sheet) |
+//! | ⌘B (PCs: Ctrl+Alt+Shift+\\) | fold the sidebar to its icons, or open it again (`sidebar`; ⌘B is a new branch in a git block, bold in a Markdown view or a SQLite sheet) |
 //! | ⌃⇧⇥ | show the previous tab (the last one shown; again: back) |
 //! | ⇧⌘G | go to directory (a new tab there; ⌘↵ a split), or the newer find match while the find bar is open (in a code or hex view, its previous match) |
 //! | ⌥⌘P | insert a path at the cursor |
@@ -702,8 +701,8 @@ fn applies_at(app: &Aiden, here: &Here<'_>, action: &Action) -> bool {
 		// Only on a screen block; elsewhere the program gets the keys.
 		Action::Run(Command::ScreenFullScreen) => super::screen::focused(app),
 		Action::Run(Command::ScreenGrab) => super::screen::drives(app),
-		// With tabs along the top ⌘B reaches the view or the program.
-		Action::Run(Command::Sidebar) => super::vtabs::vertical(app),
+		// With no sidebar to fold ⌘B reaches the view or the program.
+		Action::Run(Command::Sidebar) => Command::Sidebar.available(app),
 		// With no widget bar to put away ⌘J reaches the view or the program.
 		Action::Run(Command::WidgetBar) => Command::WidgetBar.available(app),
 		// Only on an omp chat: elsewhere the keys stay the view's (a canvas
@@ -1689,9 +1688,11 @@ pub fn named(app: &mut Aiden, name: &str) -> Result<(), String> {
 /// Runs the action keys pressed (a chord, a sequence's last key, a modifier
 /// tap). While the settings window shows, the Close block and Close tab
 /// keys close it instead, wherever focus is: a close meant for it never
-/// ends the block behind it.
+/// ends the block behind it. So does a Studio page, and a key that acts on
+/// the stage shows it first.
 fn pressed(app: &mut Aiden, action: Action) {
-	if matches!(action, Action::Run(Command::ClosePane | Command::CloseTab)) {
+	let closes = matches!(action, Action::Run(Command::ClosePane | Command::CloseTab));
+	if closes {
 		if prefs::is_open(app) {
 			prefs::close(app);
 			return;
@@ -1699,6 +1700,18 @@ fn pressed(app: &mut Aiden, action: Action) {
 		if super::draft::value_focused(app) {
 			super::draft::close(app);
 			return;
+		}
+	}
+	if super::studio::covered(app) {
+		if matches!(action, Action::Send(_)) {
+			return;
+		}
+		if closes || moves_stage(&action) || matches!(action, Action::Run(Command::NewTab)) {
+			super::studio::leave_page(app);
+			if closes || super::studio::covered(app) {
+				app.render();
+				return;
+			}
 		}
 	}
 	run(app, action);
@@ -2651,13 +2664,19 @@ mod tests {
 
 		prefs::open(&mut app, None);
 		find::open(&mut app);
-		app.render();
+		// A frame passes between keys, and Settings hides the bar under it.
+		let frame = |app: &mut Aiden| {
+			app.render();
+			let now = app.ui.now;
+			app.ui.update(now + 16.0);
+		};
+		frame(&mut app);
 		assert!(prefs::is_open(&app) && find::is_open(&app));
 		// Each Esc is its own turn: what a dismissal deferred runs, and the
 		// layers present again, before the next key.
 		assert!(dismiss_chrome(&mut app), "first Esc dismisses prefs ahead of find");
 		app.drain_deferred();
-		app.render();
+		frame(&mut app);
 		assert!(!prefs::is_open(&app) && find::is_open(&app));
 		assert!(dismiss_chrome(&mut app), "second Esc dismisses find");
 		app.drain_deferred();
@@ -2826,5 +2845,54 @@ mod tests {
 		let ctx = KeyContext::current(&app.ui).expect("republished context");
 		assert!(ctx.panes.contains_key(&first), "newly visible pane is published");
 		assert!(!ctx.panes.contains_key(&second), "previously visible pane is now skipped");
+	}
+
+	/// A Studio page hides the terminals: what is typed on it reaches none, the
+	/// close key closes the page and no tab, and a tab picked shows.
+	#[test]
+	fn a_studio_page_keeps_keys_from_the_terminals_under_it() {
+		use crate::view::studio::{StudioPersona, StudioSurface, page_open, set_persona};
+
+		let dir = tempfile::tempdir().expect("tmp");
+		let settings =
+			crate::settings::Settings { shell: String::from("/bin/sh"), ..Default::default() };
+		let mut app =
+			Aiden::new(crate::session::Session::new(settings, dir.path().to_path_buf(), true));
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		apply(&mut app);
+		app.session.new_tab();
+		app.render();
+		let in_pane = |app: &Aiden| {
+			app.ui
+				.focused()
+				.is_some_and(|f| app.ui.closest(f, ".tn-pane").is_some())
+		};
+		assert!(in_pane(&app), "the terminal has the keys");
+		let tab = app.session.tab().expect("a tab").id;
+
+		app.studio.surface = StudioSurface::TeamWorkspace;
+		app.render();
+		assert!(page_open(&app) && !in_pane(&app), "a page takes them");
+
+		pressed(&mut app, Action::Run(Command::CloseTab));
+		app.render();
+		assert!(!page_open(&app) && in_pane(&app), "the close key closes the page");
+		assert_eq!(app.session.tab().map(|t| t.id), Some(tab), "and no tab");
+
+		app.studio.surface = StudioSurface::TeamWorkspace;
+		app.render();
+		pressed(&mut app, Action::Run(Command::PrevTab));
+		app.render();
+		assert!(!page_open(&app), "a picked tab shows");
+		assert_ne!(app.session.tab().map(|t| t.id), Some(tab));
+
+		set_persona(&mut app, StudioPersona::Desk);
+		app.render();
+		let shown = app.session.tab().map(|t| t.id);
+		pressed(&mut app, Action::LastTab);
+		pressed(&mut app, Action::Run(Command::NewTab));
+		app.render();
+		assert!(page_open(&app), "a place without a terminal has none to show");
+		assert_eq!(app.session.tab().map(|t| t.id), shown);
 	}
 }

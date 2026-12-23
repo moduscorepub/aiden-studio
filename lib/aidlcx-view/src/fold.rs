@@ -673,6 +673,43 @@ pub fn project_workspace(workspace: &Path) -> CanonicalAidlcxSnapshot {
 	}
 }
 
+impl CanonicalAidlcxSnapshot {
+	/// Follows another projected intent: its phase, stages, unit graph and
+	/// pending ask are derived again from its card, as the first projection
+	/// derives them. Returns `false`, changing nothing, when no such intent is
+	/// projected.
+	pub fn follow(&mut self, intent_id: &str) -> bool {
+		let Some(card) = self
+			.team_workspace
+			.intents
+			.iter()
+			.find(|c| c.intent_id == intent_id)
+		else {
+			return false;
+		};
+		self.active_intent_id = Some(card.intent_id.clone());
+		self.active_intent_title = card.title.clone();
+		self.scope = card.scope;
+		self.phase = card.phase;
+		self.current_stage = card.stage.clone();
+		self.phases = build_phase_statuses(card.phase);
+		self.stages = build_stage_entries(card.phase, &card.stage, card.open_question_count);
+		self.active_directive = derive_active_directive(Some(card), &self.questions);
+		self.unit_dag = build_unit_dag(Some(card));
+		// A finished intent has no stage left to run and nothing to ask.
+		if card.lifecycle_status == "completed" {
+			for (_, status) in &mut self.phases {
+				*status = PhaseStatus::Verified;
+			}
+			for stage in &mut self.stages {
+				stage.marker = StageMarker::Completed;
+			}
+			self.active_directive = None;
+		}
+		true
+	}
+}
+
 /// Losslessly patches the `[Answer]:` line for `question_id` inside a real
 /// `*-questions.md` file without altering any other lines or whitespace.
 ///

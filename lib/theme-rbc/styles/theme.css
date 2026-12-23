@@ -18,7 +18,7 @@
 	--fill-3: light-dark(rgb(20 36 59/10%), rgb(230 238 247/11%));
 	--fill-4: light-dark(rgb(20 36 59/15%), rgb(230 238 247/16%));
 	/* lines: hairlines, rules, dividers and rings only, never a fill */
-	--l1: light-dark(rgba(20, 36, 59, 0.07), rgba(108, 172, 228, 0.10));
+	--l1: light-dark(rgba(20, 36, 59, 0.07), rgba(108, 172, 228, 0.1));
 	--l2: light-dark(rgba(20, 36, 59, 0.11), rgba(108, 172, 228, 0.15));
 	--l3: light-dark(rgba(20, 36, 59, 0.16), rgba(108, 172, 228, 0.22));
 	--l4: light-dark(rgba(20, 36, 59, 0.24), rgba(108, 172, 228, 0.32));
@@ -196,6 +196,8 @@
 	   under the dark face */
 	--pop-fill: transparent;
 	--pop-filter: glass();
+	/* small surfaces with text of their own (toasts, banners, cards) frost, so they read over any pane */
+	--pop-frost: glass(frosted, var(--glass-tint));
 	--modal-fill: transparent;
 	--modal-filter: glass();
 	--glass-t1: light-dark(oklch(0.24 0 0), oklch(0.96 0 0));

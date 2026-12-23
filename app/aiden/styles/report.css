@@ -9,8 +9,8 @@
 	:scope {
 		position: fixed;
 		z-index: 95;
-		top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 10px);
-		right: 12px;
+		top: var(--float-t);
+		right: var(--float-r);
 		display: flex;
 		align-items: center;
 		gap: 2px;
@@ -23,7 +23,7 @@
 		white-space: nowrap;
 		/* a readout first: frosted glass, so it never reads as one big button */
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		animation: tnRecIn 0.45s var(--out) both;
 		.tn-perf-dot {
@@ -94,7 +94,7 @@
 }
 @scope (#banners.tn-bn-stack) {
 	body.tn-perf-on :scope {
-		top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 50px);
+		top: calc(var(--float-t) + 40px);
 	}
 }
 
@@ -123,7 +123,7 @@
 		color: var(--t1);
 		/* it takes no input: frosted glass, never a button's */
 		background: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		animation: tnPerfIn 0.4s var(--out) both;
 		.tn-perf-notice-layer.out & {

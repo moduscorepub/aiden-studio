@@ -9,7 +9,7 @@ states or move a pane without clicking through menus.
 | Command | Does |
 | --- | --- |
 | `tabs [horizontal\|vertical\|toggle]` | Sets the tab orientation, or toggles it when omitted. |
-| `tabs autohide on\|off` | Hides or keeps the vertical tab column at the window's edge. |
+| `tabs autohide on\|off` | Folds the sidebar to its icons, or keeps it open. |
 | `tabs global-numbers on\|off` | Numbers the vertical tab list through every session (so `goto_tab:N` reaches any session's tab), or the current session's tabs only. |
 | `tabs activity on\|off` | Shows what each tab's agent says it is doing under its name (side tabs and Rail), or keeps one line. |
 | `filter ["<query>"]` | Sets the vertical tab list's filter; omit the query to clear it. |

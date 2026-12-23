@@ -622,6 +622,9 @@ struct PrefsInner {
 	/// Whether the sheet has room for its pages as a labeled column
 	/// ([`set_wide`]; [`Prefs::wide`] says whether it shows so).
 	wide:           bool,
+	/// The box it is a page of ([`set_within`]); `None`: it floats over the
+	/// window.
+	within:         Option<NodeId>,
 	/// Whether a stacked sheet shows its page list rather than the page.
 	listing:        bool,
 	/// What the stacked sheet showed at the last [`sync`] (`None` unstacked).
@@ -911,6 +914,11 @@ impl Prefs {
 		set_wide(doc, self, on);
 	}
 
+	/// Makes a sheet a page of a box it hangs in, or floats it over the window.
+	pub fn set_within(self, doc: &mut Document, within: Option<NodeId>) {
+		set_within(doc, self, within);
+	}
+
 	/// Sets what Back says on a stacked sheet's list.
 	pub fn set_exit(self, doc: &mut Document, label: &str) {
 		set_exit(doc, self, label);
@@ -1189,6 +1197,7 @@ fn mount_dom(
 		form,
 		stacked: false,
 		wide: false,
+		within: None,
 		listing: false,
 		face: None,
 		base_title: title.clone(),
@@ -1398,7 +1407,10 @@ pub fn show<P: Page>(doc: &mut Document, prefs: Prefs, page: P) {
 /// handing the sheet's layer to a new presentation.
 fn present(doc: &mut Document, root: NodeId) {
 	doc.cancel_exit(root);
-	doc.show_top_layer(root, LayerTier::Sheet, InputTrap::None);
+	match doc.state::<PrefsInner>(root).and_then(|p| p.within) {
+		Some(owner) => doc.show_scoped_layer(root, owner, LayerTier::Sheet),
+		None => doc.show_top_layer(root, LayerTier::Sheet, InputTrap::None),
+	}
 }
 
 /// Shows page `id` (clearing a search; a stacked sheet pushes it, leaving the
@@ -1478,6 +1490,21 @@ pub fn set_stacked(doc: &mut Document, prefs: Prefs, on: bool) {
 		// Rows build differently stacked (text rows push an editor, wide
 		// choices become menus).
 		p.rev += 1;
+	}
+}
+
+/// Makes a sheet a page of `within`, an ancestor of it: drawn at the front of
+/// that box and clipped to it, under whatever stands over the box. `None`
+/// floats it over the whole window.
+pub fn set_within(doc: &mut Document, prefs: Prefs, within: Option<NodeId>) {
+	let open = prefs.is_open(doc);
+	if let Some(p) = doc.state_mut::<PrefsInner>(prefs.root)
+		&& p.within != within
+	{
+		p.within = within;
+		if open {
+			present(doc, prefs.root);
+		}
 	}
 }
 

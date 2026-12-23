@@ -34,10 +34,11 @@ to Settings › General.
 
 Tabs run along the top or down the side: Settings › Appearance › Interface
 style › Tabs, or **Toggle tab orientation** ⇧⌘S (Ctrl+Shift+\\). Side tabs
-list every session's tabs. With **Hide side tabs** on, the list tucks into
-a strip at the window's edge and slides out while the pointer rests there;
-**Show/hide sidebar** ⌘B (Ctrl+Alt+Shift+\\) hides or shows it. The same
-section has **Scroll over side tabs to switch tabs**, **Number side tabs
+list every session's tabs in the sidebar, under Run, Team and the other Studio
+pages. With **Fold the sidebar** on, it keeps its icons and widens while the
+pointer rests on them; **Fold or open the sidebar** ⌘B (Ctrl+Alt+Shift+\\)
+switches between the two. The same section has **Resizable sidebar**,
+**Scroll over side tabs to switch tabs**, **Number side tabs
 across sessions** and **Show agent activity in tabs**: while an agent works
 or waits on you, its tab says under its name what the agent reports doing
 (its OSC 7501 status message). Side tabs and the Rail layout show it.

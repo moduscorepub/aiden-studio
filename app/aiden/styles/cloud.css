@@ -231,14 +231,13 @@
 		}
 	}
 }
-/* the vertical tab column's foot: rail and studio, whose tab bar shrinks
-   to the column's head row with vertical tabs, too narrow for it */
+/* the sidebar's foot (html.ad-foot), whose head is too narrow for it */
 @scope (html.tn-cloud) {
 	:scope {
 		#sidebar .tn-kick {
 			display: none;
 		}
-		&.tabs-v:is(.lay-rail, .lay-studio) {
+		&.ad-foot {
 			#tabbar .tn-kick {
 				display: none;
 			}

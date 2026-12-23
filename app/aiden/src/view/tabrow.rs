@@ -86,6 +86,7 @@ pub(super) fn listen(doc: &mut Document, owner: NodeId) {
 			}),
 			Action::Activate(tab) => super::defer(doc, move |app| {
 				if let Some(index) = app.session.tab_index(tab) {
+					super::studio::leave_page(app);
 					app.session.select_tab(index);
 					app.render();
 					super::stage::focus_grid(app);

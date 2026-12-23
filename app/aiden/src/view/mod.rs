@@ -366,7 +366,7 @@ pub struct SessionVersion(pub u64);
 /// Where the regions mount (see [`shell`]).
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Regions {
-	/// `#sidebar`, the vertical tab column.
+	/// `#sidebar`: the places, the side tabs, the inbox and Settings.
 	pub sidebar: NodeId,
 	/// `#panel`.
 	pub panel:   NodeId,
@@ -457,7 +457,7 @@ pub struct Aiden {
 	pub crumbs:               crumbs::Crumbs,
 	/// The vertical tab list.
 	pub vtabs:                vtabs::Vtabs,
-	/// The vertical tab column's auto-hide.
+	/// The sidebar's fold and width.
 	pub sidebar:              sidebar::Sidebar,
 	/// A pane being dragged to a new place.
 	pub pane_drag:            panedrag::PaneDrag,

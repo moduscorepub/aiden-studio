@@ -4582,6 +4582,7 @@ pub(super) fn overlay_holds_keys(app: &Aiden) -> bool {
 		|| super::prefs::has_focus(app)
 		|| super::phone_sheet::is_open(app)
 		|| super::term_run::holds_keys(app)
+		|| super::studio::page_open(app)
 	{
 		return true;
 	}

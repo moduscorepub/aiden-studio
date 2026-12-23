@@ -173,7 +173,7 @@
 		color: var(--t2);
 		background: var(--pop-fill);
 		/* a readout, not a control: the frosted glass */
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		&.on {
 			display: flex;
@@ -206,7 +206,7 @@
 		color: var(--t1);
 		background: var(--pop-fill);
 		/* a readout, not a control: the frosted glass */
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--pop-shadow);
 		&.on {
 			display: block;

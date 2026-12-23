@@ -16,14 +16,29 @@
 @scope (html) {
 	:scope {
 		--tn-card-r: max(10px, calc(var(--win-r, 16px) - var(--tn-inset, 0px)));
+		/* beside the sidebar the cards are the raised panel in pieces, and wear its corners */
+		&.ad-on {
+			--tn-card-r: var(--r-panel);
+		}
+		/* gold: the one thing in the window that waits for its reader, as a mark and as text */
+		--you: light-dark(#a87400, #ffd200);
+		--you-ink: light-dark(#8a6100, #ffd200);
 		/* Aiden Companion's institutional RBC palette: Royal Blue, Sky, and RBC Gold attention accent. */
 		--companion-pink: #005daa;
 		--companion-violet: #2f86d6;
 		--companion-blue: #ffd200;
 		/* Outgoing bubbles and send action: RBC Royal Blue >= 4.5:1 against #fff in both themes. */
 		--companion-bubble: light-dark(#005daa, #005daa);
-		--companion-bubble-hover: color-mix(in oklab, var(--companion-bubble), light-dark(black, white) 14%);
-		--companion-bubble-press: color-mix(in oklab, var(--companion-bubble), light-dark(black, white) 24%);
+		--companion-bubble-hover: color-mix(
+			in oklab,
+			var(--companion-bubble),
+			light-dark(black, white) 14%
+		);
+		--companion-bubble-press: color-mix(
+			in oklab,
+			var(--companion-bubble),
+			light-dark(black, white) 24%
+		);
 		--companion-bubble-sel: rgb(255 255 255/32%);
 		--companion-glass-shadow: rgb(0 17 31/8%);
 		--companion-block-gradient: linear-gradient(120deg, #005daa, #2f86d6 60%, #ffd200);
@@ -213,6 +228,18 @@
 			--topbar-bg: transparent;
 			--bg-3: rgb(from var(--tv-bg) r g b/var(--tn-panel-a));
 		}
+		/* the ground the raised panel stands on, the sidebar's too */
+		&.ad-on {
+			body {
+				background: var(--tn-ground);
+			}
+			&.glass {
+				background: rgb(from var(--tn-ground) r g b/var(--tn-page-a));
+				body {
+					background: transparent;
+				}
+			}
+		}
 		/* the kit's blue ambient glow is its own brand, not the theme's */
 		#ambient {
 			display: none;
@@ -329,6 +356,22 @@
 	:scope.tn-themed.inactive {
 		--pop-filter: glass(frosted, rgb(from var(--glass-tint) r g b/100%));
 		--modal-filter: glass(frosted, rgb(from var(--glass-tint) r g b/100%));
+	}
+
+	/* a solid window has no glass in it either: what floats is a face raised over the panel, and nothing shows through */
+	:scope.mat-solid.ad-on {
+		--pop-fill: var(--bg-6);
+		--pop-filter: none;
+		--pop-frost: none;
+		/* and its ink stays the theme's, whatever lies under it */
+		--pop-sense: none;
+		/* the dock's body (dock.css): the theme's text color in the light, its raised face in the dark */
+		--solid-ink: var(--t1);
+		&[data-theme='dark'] {
+			--solid-ink: var(--bg-6);
+		}
+		--modal-fill: var(--bg-6);
+		--modal-filter: none;
 	}
 
 	@media (prefers-contrast: more) {

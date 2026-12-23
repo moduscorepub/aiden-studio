@@ -1,304 +1,442 @@
-//! Zero-Terminal **Aiden Workbench** (BA, Product & Transformation Persona):
-//! Zero shell/tab chrome. 3-column Living Business Workbench with Floor Intake
-//! Queue + Living Desk Glossary, 120fps Interactive What-If Spec Simulator
-//! (deterministic 50-client HTTP 504 collision model + TC-001/TC-002/TS-1 probes +
-//! SHA-256 Spec Lock), strictly jargon-free BusinessCopy AIDLCx decisions,
-//! Two-Level Spider-to-River (`A -> H`), and 1-Click Zero-Data Blueprint Clone.
+//! Workbench: a business owner's page. Its title is what the retry model does
+//! with the settings as they stand. Dragging one moves the title; the solid
+//! part of its track is where the model keeps its limit. Under them wait the
+//! question only the business can answer and the lines some readers open.
 
-use aiden_studio_icons::Icon;
-use aiden_ui::{NodeId, ui};
+use aiden_aidlcx_view::{
+	COLLISION_CAP_PCT, QuestionEntry, RECOVERY_BUDGET_MS, SpecSimulatorParams, SpecSimulatorResult,
+};
+use aiden_ui::{Document, Event, Key, NodeId, PointerButton, ui};
 
-use super::{StudioAction, StudioPersona};
+use super::{
+	Studio, StudioAction,
+	page::{self, Dot, Fold},
+};
 use crate::view::Aiden;
 
-pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
+/// A setting of the retry model.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Dial {
+	Clients,
+	Backoff,
+	Jitter,
+	Breaker,
+}
+
+impl Dial {
+	const ALL: [Self; 4] = [Self::Clients, Self::Backoff, Self::Jitter, Self::Breaker];
+
+	const fn label(self) -> &'static str {
+		match self {
+			Self::Clients => "Clients at once",
+			Self::Backoff => "First retry after",
+			Self::Jitter => "Jitter",
+			Self::Breaker => "Breaker trips at",
+		}
+	}
+
+	/// `(least, most, step)`.
+	const fn range(self) -> (u32, u32, u32) {
+		match self {
+			Self::Clients => (10, 200, 10),
+			Self::Backoff => (50, 2000, 50),
+			Self::Jitter => (0, 100, 5),
+			Self::Breaker => (5, 50, 5),
+		}
+	}
+
+	const fn of(self, params: &SpecSimulatorParams) -> u32 {
+		match self {
+			Self::Clients => params.client_count,
+			Self::Backoff => params.backoff_base_ms,
+			Self::Jitter => params.jitter_pct,
+			Self::Breaker => params.circuit_breaker_pct,
+		}
+	}
+
+	/// `params` with this setting at `value`, kept in its range.
+	pub(super) fn with(self, mut params: SpecSimulatorParams, value: u32) -> SpecSimulatorParams {
+		let (least, most, _) = self.range();
+		*match self {
+			Self::Clients => &mut params.client_count,
+			Self::Backoff => &mut params.backoff_base_ms,
+			Self::Jitter => &mut params.jitter_pct,
+			Self::Breaker => &mut params.circuit_breaker_pct,
+		} = value.clamp(least, most);
+		params
+	}
+
+	/// `params` with this setting `steps` steps along.
+	pub(super) fn stepped(self, params: SpecSimulatorParams, steps: i32) -> SpecSimulatorParams {
+		let (.., step) = self.range();
+		let by = steps.saturating_mul(step.cast_signed());
+		self.with(params, self.of(&params).saturating_add_signed(by))
+	}
+
+	/// The value `across` the track (0 at its start, 1 at its end), on a step.
+	fn at(self, across: f32) -> u32 {
+		let (least, most, step) = self.range();
+		let steps = ((most - least) / step) as f32;
+		least + (across.clamp(0.0, 1.0) * steps).round() as u32 * step
+	}
+
+	/// How far along its track `value` lies (%).
+	fn across(self, value: u32) -> f64 {
+		let (least, most, _) = self.range();
+		f64::from(value.saturating_sub(least)) / f64::from(most - least) * 100.0
+	}
+
+	/// The first and last value that keep the collision limit, the other
+	/// settings as they are. Collisions only rise or only fall along a setting,
+	/// so everything between them keeps it too.
+	fn kept(self, params: SpecSimulatorParams) -> Option<(u32, u32)> {
+		let (least, most, step) = self.range();
+		let mut kept = (least..=most)
+			.step_by(step as usize)
+			.filter(|&v| self.with(params, v).collision_pct() <= COLLISION_CAP_PCT);
+		let first = kept.next()?;
+		Some((first, kept.last().unwrap_or(first)))
+	}
+
+	fn text(self, value: u32) -> String {
+		match self {
+			Self::Clients => value.to_string(),
+			Self::Backoff => format!("{value} ms"),
+			Self::Jitter | Self::Breaker => format!("{value}%"),
+		}
+	}
+}
+
+const PRESETS: [(&str, &str); 3] = [("default", "Default"), ("calm", "Calm"), ("storm", "Storm")];
+
+/// A preset of the retry model by name; the default for any other.
+pub(super) fn preset(name: &str) -> SpecSimulatorParams {
+	match name {
+		"calm" => SpecSimulatorParams {
+			client_count:        50,
+			backoff_base_ms:     400,
+			jitter_pct:          85,
+			max_retries:         3,
+			circuit_breaker_pct: 15,
+		},
+		"storm" => SpecSimulatorParams {
+			client_count:        120,
+			backoff_base_ms:     50,
+			jitter_pct:          0,
+			max_retries:         5,
+			circuit_breaker_pct: 15,
+		},
+		_ => SpecSimulatorParams::default(),
+	}
+}
+
+/// Sets `dial` to the value under the pointer of `ev`.
+fn drag(doc: &mut Document, ev: &Event, dial: Dial) {
+	let track = doc.rect_now(ev.current).raw();
+	let value = dial.at((ev.x - track.x) / track.w.max(1.0));
+	doc.emit(ev.current, StudioAction::SetDial(dial, value));
+}
+
+/// A setting's track, the part that keeps the limit solid.
+fn track(doc: &mut Document, parent: NodeId, dial: Dial, params: SpecSimulatorParams) -> NodeId {
+	let (least, most, _) = dial.range();
+	let value = dial.of(&params);
+	let (left, width) = dial.kept(params).map_or((0.0, 0.0), |(first, last)| {
+		(dial.across(first), dial.across(last) - dial.across(first))
+	});
+	let (left, width) = (format!("{left:.2}%"), format!("{width:.2}%"));
+	let at = format!("{:.2}%", dial.across(value));
+	ui!(retain doc, parent =>
+		<div class="pg-track" role="slider" tabindex="0" aria-label={dial.label()}
+			aria-valuemin={least.to_string()} aria-valuemax={most.to_string()}
+			aria-valuenow={value.to_string()} aria-valuetext={dial.text(value)}
+			on:pointerdown={move |doc, ev| {
+				if ev.button == PointerButton::Primary {
+					doc.add_class(ev.current, "held");
+					doc.set_pointer_capture(ev.current);
+					drag(doc, ev, dial);
+				}
+			}}
+			on:pointermove={move |doc, ev| {
+				if doc.has_class(ev.current, "held") {
+					drag(doc, ev, dial);
+				}
+			}}
+			on:pointerup={|doc, ev| {
+				doc.remove_class(ev.current, "held");
+				doc.release_pointer_capture();
+			}}
+			on:pointercancel={|doc, ev| doc.remove_class(ev.current, "held")}
+			on:keydown={move |doc, ev| {
+				let action = match ev.key {
+					Some(Key::Left | Key::Down) => StudioAction::StepDial(dial, -1),
+					Some(Key::Right | Key::Up) => StudioAction::StepDial(dial, 1),
+					Some(Key::Home) => StudioAction::SetDial(dial, least),
+					Some(Key::End) => StudioAction::SetDial(dial, most),
+					_ => return,
+				};
+				ev.prevent();
+				ev.stop();
+				doc.emit(ev.current, action);
+			}}>
+			<span class="pg-kept" style:left={&left} style:width={&width}/>
+			<span class="pg-knob" style:left={&at}/>
+		</div>
+	)
+}
+
+/// The title and the line under it: the first limit the model breaks, or that
+/// it keeps them all.
+fn verdict(sim: &SpecSimulatorResult) -> (String, String) {
+	if sim.collision_rate_pct > COLLISION_CAP_PCT {
+		(
+			format!("{:.1}% of retries collide", sim.collision_rate_pct),
+			format!("The limit is {COLLISION_CAP_PCT}%. The solid part of each track keeps it."),
+		)
+	} else if sim.p99_recovery_ms > RECOVERY_BUDGET_MS {
+		(
+			format!("Recovery takes {} ms", sim.p99_recovery_ms),
+			format!("The limit is {RECOVERY_BUDGET_MS} ms. A shorter first wait brings it down."),
+		)
+	} else if sim.breaker_healthy {
+		(String::from("The retry model holds"), String::from("It keeps every limit."))
+	} else {
+		(
+			String::from("The circuit breaker trips"),
+			String::from("Fewer clients, or more jitter, keep it closed."),
+		)
+	}
+}
+
+/// The questions the business decides.
+fn questions(s: &Studio) -> impl Iterator<Item = &QuestionEntry> {
+	s.snapshot
+		.questions
+		.iter()
+		.filter(|q| q.target_role.as_deref().is_none_or(|r| r == "business"))
+}
+
+/// Whether one of them is open: the page marks it.
+pub(super) fn waits(s: &Studio) -> bool {
+	questions(s).any(|q| q.answer.is_none())
+}
+
+pub(super) fn render(app: &mut Aiden, pane: NodeId) {
 	let s = &app.studio;
 	let desk = &s.desk;
+	let snap = &s.snapshot;
 	let sim = desk.simulator.evaluate();
 	let params = sim.params;
-	let snap = &s.snapshot;
-	let banner = s.status_banner.clone();
-	let entity = s.active_entity.clone();
-	let biz_summary = snap
-		.team_workspace
-		.intents
-		.first()
-		.map_or_else(
-			|| String::from("Business specification ready for review."),
-			|c| c.role_copy.business.as_str().to_owned(),
-		);
-	let open_q = snap.questions.first().cloned();
-	let intake = desk.intake_queue.clone();
-	let glossary = desk.glossary.clone();
-	let river = desk.data_river.clone();
-	let clones = desk.zero_data_clones_count;
-
-	let coll_pct = sim.collision_rate_pct;
-	let coll_bar = format!("{}%", coll_pct.clamp(2.0, 100.0).round() as u32);
-	let p99_bar = format!("{}%", ((sim.p99_recovery_ms as f64 / 2000.0) * 100.0).clamp(4.0, 100.0).round() as u32);
-	let sat_bar = format!("{}%", sim.peak_saturation_pct.clamp(4, 100));
+	let (title, say) = verdict(&sim);
+	let passed = |id: &str| {
+		sim.probes
+			.iter()
+			.find(|p| p.id == id)
+			.is_none_or(|p| p.passed)
+	};
+	let dot = |ok: bool| if ok { Dot::Done } else { Dot::Stop };
+	let readings = [
+		(
+			"Retries that collide",
+			format!("{:.1}%, limit {COLLISION_CAP_PCT}%", sim.collision_rate_pct),
+			dot(passed("TC-001")),
+		),
+		(
+			"Slowest 1% recover in",
+			format!("{} ms, limit {RECOVERY_BUDGET_MS} ms", sim.p99_recovery_ms),
+			dot(passed("TC-002")),
+		),
+		(
+			"Circuit breaker",
+			String::from(if sim.breaker_healthy {
+				"Closed"
+			} else {
+				"Tripped"
+			}),
+			dot(passed("TS-1")),
+		),
+		("Gateway at its peak", format!("{}%", sim.peak_saturation_pct), Dot::Done),
+	];
+	let locked = snap
+		.pinned_artifacts
+		.iter()
+		.any(|p| p.reference.ends_with(&sim.spec_lock_sha));
+	let open = questions(s).find(|q| q.answer.is_none());
+	let answered: Vec<&QuestionEntry> = questions(s).filter(|q| q.answer.is_some()).collect();
+	let answers = format!("{}, answered", page::count(answered.len(), "question", "questions"));
+	let floor =
+		format!("{} from the floor", page::count(desk.intake_queue.len(), "request", "requests"));
+	let river = &desk.data_river;
+	let blocked: Vec<_> = river
+		.iter()
+		.filter(|n| n.health == "amber_blocker")
+		.collect();
+	let path = if blocked.is_empty() {
+		String::from("The data path flows end to end")
+	} else {
+		format!("The data path stops at {} of {} steps", blocked.len(), river.len())
+	};
+	let terms = page::count(desk.glossary.len(), "agreed term", "agreed terms");
+	let purpose = s
+		.active_card()
+		.map_or("", |c| c.role_copy.business.as_str());
 
 	let doc = &mut app.ui;
-	ui!(patch doc, panel_root =>
-		<div class="ad-pane" hidden={false}>
-			<div class="ad-body">
-				<div class="ad-page-hd">
-					<div class="ad-title-col">
-						<span class="ad-eyebrow">
-							<i:compass/>
-							<span>"Aiden Workbench · Zero-Terminal BA & Product Mode · Business Lens Enforced"</span>
-						</span>
-						<div class="ad-h1">"Living Business Specification & Interactive What-If Simulator"</div>
-						<div class="ad-sub">
-							"No terminal or command line visible. Tune operational thresholds live, verify executable test probes at 120fps, and lock parameters straight into an AIDLCx SHA-256 contract."
-						</div>
+	ui!(patch doc, pane =>
+		<div class="pg">
+			<div class="pg-in">
+				<div class="pg-tools" role="group" aria-label="Start from">
+					for (id, name) in PRESETS, key = id {
+						<button class="btn quiet sm" class:on={params == preset(id)} type="button" aria-pressed={page::flag(params == preset(id))}
+							on:click={StudioAction::SimPreset(id)}>{name}</button>
+					}
+				</div>
+				<p class="pg-of">{snap.active_intent_title.as_str()}</p>
+				<header class="pg-head">
+					<h1 class="pg-h">{title}</h1>
+					<p class="pg-say">{say}</p>
+					<div class="pg-acts">
+						<button class="btn" type="button" disabled={locked} on:click={StudioAction::LockSpecParams}>{if locked { "Locked" } else { "Lock this model" }}</button>
+						if locked { <span class="pg-aside">"The agent gets it with your next instruction on Run."</span> }
 					</div>
-					<div class="ad-hd-actions">
-						<span class="ad-chip ok">"0 Engineering Jargon (BusinessCopy)"</span>
-						<span class="ad-chip blue">{format!("Entity: {entity}")}</span>
-						<button class="ad-btn" type="button" on:click={StudioAction::SetPersona(StudioPersona::Desk)}>
-							<i:activity/><span>"Open Aiden Desk"</span>
-						</button>
-					</div>
+				</header>
+
+				<div class="pg-cols pg-wide">
+					<section aria-label="Settings">
+						for dial in Dial::ALL, key = dial.label() {
+							<div class="pg-set">
+								<span>{dial.label()}</span>
+								<span class="pg-val">{dial.text(dial.of(&params))}</span>
+								{|doc, parent| track(doc, parent, dial, params)}
+							</div>
+						}
+					</section>
+					<section class="pg-units" aria-label="Results" role="list">
+						for (name, value, dot) in readings, key = name {
+							<div class="pg-row" role="listitem">
+								<span class={dot.class()} role="img" aria-label={if dot == Dot::Stop { "Over its limit" } else { "Within its limit" }}/>
+								<span class="pg-t">{name}</span>
+								<span class="pg-note">{value}</span>
+							</div>
+						}
+					</section>
 				</div>
 
-				if let Some((tone, msg)) = banner {
-					<div class={format!("ad-notice {tone}")}>
-						<span>{msg}</span>
-						<button class="ad-btn sm" type="button" on:click={StudioAction::DismissBanner}>"Dismiss"</button>
-					</div>
+				if let Some(q) = open {
+					<section class="pg-call">
+						<div class="pg-row now">
+							<span class={Dot::You.class()} role="img" aria-label={Dot::You.label()}/>
+							<span class="pg-t">{q.prompt.as_str()}</span>
+						</div>
+						{|doc, parent| page::choices(doc, parent, q)}
+					</section>
 				}
 
-				<div class="ad-grid-3">
-					<div class="ad-card">
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:mic/>
-								<span>{format!("Floor Intake Queue ({})", intake.len())}</span>
-							</span>
-							<span class="ad-chip gold">"From Aiden Desk"</span>
-						</div>
-
-						for wish in intake, key = wish.id.clone() {
-							<div class="ad-card-muted">
-								<div class="ad-row-between">
-									<div class="ad-row">
-										<span class="ad-chip blue">{wish.id}</span>
-										<span class="ad-opt-label">{wish.signal_ref}</span>
+				<div class="pg-folds">
+					if !answered.is_empty() {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::Questions, s.opened(Fold::Questions), &answers)}</div>
+						if s.opened(Fold::Questions) {
+							{|doc, parent| page::questions(doc, parent, &answered, s.open_question.as_deref())}
+						}
+					}
+					if !desk.intake_queue.is_empty() {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::Floor, s.opened(Fold::Floor), &floor)}</div>
+						if s.opened(Fold::Floor) {
+							<div class="pg-body">
+								for wish in &desk.intake_queue, key = wish.id.clone() {
+									<div class="pg-item">
+										<p class="pg-copy">{page::whole(&wish.transcript)}</p>
+										<p class="pg-under">{page::join(&[
+											&wish.signal_ref,
+											page::place(&wish.entity),
+											if wish.zero_data { "no client data" } else { "" },
+										])}</p>
 									</div>
-									<span class="ad-chip ok">{wish.entity}</span>
-								</div>
-								<div class="ad-sub">{wish.transcript}</div>
-								if wish.zero_data {
-									<span class="ad-mono">"Zero-Data eligible · 0 client bytes"</span>
 								}
 							</div>
 						}
-
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:doc/>
-								<span>"Living Desk Glossary"</span>
-							</span>
-						</div>
-
-						for g in glossary, key = g.term.clone() {
-							<div class="ad-card-muted">
-								<div class="ad-row-between">
-									<span class="ad-opt-label">{g.term}</span>
-									<span class="ad-chip">{g.owner}</span>
-								</div>
-								<div class="ad-sub">{g.definition}</div>
-							</div>
-						}
-					</div>
-
-					<div class="ad-card">
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:sliders/>
-								<span>"120fps Interactive Spec Simulator (HTTP 504 Retry Storm)"</span>
-							</span>
-							<span class="ad-mono">{format!("sha256:{}", sim.spec_lock_sha)}</span>
-						</div>
-
-						<div class="ad-row">
-							<button class="ad-btn sm" type="button" on:click={StudioAction::SimPreset("default")}>
-								"RBC Default"
-							</button>
-							<button class="ad-btn sm" type="button" on:click={StudioAction::SimPreset("calm")}>
-								"50-Client Calm"
-							</button>
-							<button class="ad-btn sm danger" type="button" on:click={StudioAction::SimPreset("storm")}>
-								"120-Client Storm"
-							</button>
-						</div>
-
-						<div class="ad-sim-metrics">
-							<div class="ad-metric-box">
-								<span class="ad-kpi-lbl">"Collision Rate"</span>
-								<span class={if coll_pct <= 12.0 { "ad-metric-num ok" } else { "ad-metric-num bad" }}>
-									{format!("{coll_pct:.1}%")}
-								</span>
-								<div class="ad-bar-track">
-									<div class={if coll_pct <= 12.0 { "ad-bar-fill ok" } else { "ad-bar-fill bad" }}
-										style:width={&coll_bar}/>
-								</div>
-							</div>
-							<div class="ad-metric-box">
-								<span class="ad-kpi-lbl">"p99 Recovery"</span>
-								<span class={if sim.p99_recovery_ms <= 1500 { "ad-metric-num ok" } else { "ad-metric-num bad" }}>
-									{format!("{} ms", sim.p99_recovery_ms)}
-								</span>
-								<div class="ad-bar-track">
-									<div class={if sim.p99_recovery_ms <= 1500 { "ad-bar-fill ok" } else { "ad-bar-fill warn" }}
-										style:width={&p99_bar}/>
-								</div>
-							</div>
-							<div class="ad-metric-box">
-								<span class="ad-kpi-lbl">"Gateway Peak"</span>
-								<span class="ad-metric-num">{format!("{}%", sim.peak_saturation_pct)}</span>
-								<div class="ad-bar-track">
-									<div class="ad-bar-fill" style:width={&sat_bar}/>
-								</div>
-							</div>
-						</div>
-
-						<div class="ad-stepper">
-							<span>"Concurrent Client Burst"</span>
-							<div class="ad-step-btns">
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: -10, backoff_delta: 0, jitter_delta: 0, breaker_delta: 0 }}>
-									"-10"
-								</button>
-								<span class="ad-step-val">{format!("{}", params.client_count)}</span>
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 10, backoff_delta: 0, jitter_delta: 0, breaker_delta: 0 }}>
-									"+10"
-								</button>
-							</div>
-						</div>
-
-						<div class="ad-stepper">
-							<span>"Base Retry Backoff"</span>
-							<div class="ad-step-btns">
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: -50, jitter_delta: 0, breaker_delta: 0 }}>
-									"-50ms"
-								</button>
-								<span class="ad-step-val">{format!("{} ms", params.backoff_base_ms)}</span>
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: 50, jitter_delta: 0, breaker_delta: 0 }}>
-									"+50ms"
-								</button>
-							</div>
-						</div>
-
-						<div class="ad-stepper">
-							<span>"Full Jitter Spread"</span>
-							<div class="ad-step-btns">
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: 0, jitter_delta: -10, breaker_delta: 0 }}>
-									"-10%"
-								</button>
-								<span class="ad-step-val">{format!("{}%", params.jitter_pct)}</span>
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: 0, jitter_delta: 10, breaker_delta: 0 }}>
-									"+10%"
-								</button>
-							</div>
-						</div>
-
-						<div class="ad-stepper">
-							<span>"Circuit Breaker Trip Cap"</span>
-							<div class="ad-step-btns">
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: 0, jitter_delta: 0, breaker_delta: -5 }}>
-									"-5%"
-								</button>
-								<span class="ad-step-val">{format!("{}%", params.circuit_breaker_pct)}</span>
-								<button class="ad-btn sm" type="button"
-									on:click={StudioAction::SimAdjust { clients_delta: 0, backoff_delta: 0, jitter_delta: 0, breaker_delta: 5 }}>
-									"+5%"
-								</button>
-							</div>
-						</div>
-
-						for probe in sim.probes, key = probe.id.clone() {
-							<div class="ad-unit-mini">
-								<div class="ad-row">
-									<span class={if probe.passed { "ad-chip ok" } else { "ad-chip bad" }}>
-										{if probe.passed { format!("{} PASS", probe.id) } else { format!("{} FAIL", probe.id) }}
-									</span>
-									<span>{probe.title}</span>
-								</div>
-								<span class="ad-mono">{probe.reading}</span>
-							</div>
-						}
-
-						<button class="ad-btn primary" type="button" on:click={StudioAction::LockSpecParams}>
-							<i:lock/><span>"Lock Parameters into SHA-256 AIDLCx Contract"</span>
-						</button>
-					</div>
-
-					<div class="ad-card">
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:check/>
-								<span>"Business-Lens AIDLCx Decision"</span>
-							</span>
-							<span class="ad-chip ok">"Plain Language"</span>
-						</div>
-
-						<div class="ad-card-muted">
-							<div class="ad-sub">{biz_summary}</div>
-							if let Some(q) = open_q {
-								<div class="ad-opt-label">{format!("{}: {}", q.id, q.prompt)}</div>
-								for choice in q.choices, key = choice.clone() {
-									<button class="ad-opt-btn"
-										class:picked={q.answer.as_deref() == Some(choice.as_str())}
-										type="button"
-										on:click={StudioAction::AnswerQuestion {
-											question_id: q.id.clone(),
-											answer:      choice.clone(),
-										}}>
-										<span class="ad-opt-label">{choice}</span>
-									</button>
-								}
-							}
-						</div>
-
-						<div class="ad-card-hd">
-							<span class="ad-card-title">
-								<i:flow/>
-								<span>"Spider-to-River Pipeline (A -> H)"</span>
-							</span>
-							<span class="ad-chip gold">{format!("{clones} Zero-Data Clone(s)")}</span>
-						</div>
-
-						<div class="ad-river">
+					}
+					<div>{|doc, parent| page::fold(doc, parent, Fold::Path, s.opened(Fold::Path), &path)}</div>
+					if s.opened(Fold::Path) {
+						<div class="pg-body">
 							for node in river, key = node.code.clone() {
-								<div class="ad-river-node"
-									class:amber={node.health == "amber_blocker"}
-									class:live={node.health == "live"}>
-									<div class="ad-row">
-										<span class="ad-river-code">{node.code}</span>
-										<span>{node.label}</span>
-									</div>
-									<span class={if node.health == "amber_blocker" { "ad-chip warn" } else { "ad-chip ok" }}>
-										{node.entity}
-									</span>
+								<div class="pg-row">
+									<span class={dot(node.health != "amber_blocker").class()} role="img" aria-label={if node.health == "amber_blocker" { "Blocked" } else { "Flowing" }}/>
+									<span class="pg-t">{node.label.as_str()}</span>
+									<span class="pg-beside">{page::place(&node.entity)}</span>
+								</div>
+							}
+							for node in blocked, key = node.code.clone() {
+								<div class="pg-item">
+									<p class="pg-copy">{format!("Client data can’t enter {}. A blueprint carries the rules without it.", page::place(&node.entity))}</p>
+									<button class="btn sm" type="button" on:click={StudioAction::CloneZeroDataBlueprint(node.entity.clone())}>"Clone the blueprint"</button>
 								</div>
 							}
 						</div>
-
-						<button class="ad-btn gold" type="button"
-							on:click={StudioAction::CloneZeroDataBlueprint(String::from("EU-FRA"))}>
-							<i:globe/><span>"Clone Zero-Data Blueprint (UK-LDN -> EU-FRA · 0 Client Bytes)"</span>
-						</button>
-					</div>
+					}
+					<div>{|doc, parent| page::fold(doc, parent, Fold::Terms, s.opened(Fold::Terms), &terms)}</div>
+					if s.opened(Fold::Terms) {
+						<div class="pg-body">
+							for g in &desk.glossary, key = g.term.clone() {
+								<div class="pg-item">
+									<p class="pg-h2">{g.term.as_str()}</p>
+									<p class="pg-copy">{g.definition.as_str()}</p>
+									<p class="pg-under">{g.owner.as_str()}</p>
+								</div>
+							}
+						</div>
+					}
+					if !purpose.is_empty() {
+						<div>{|doc, parent| page::fold(doc, parent, Fold::About, s.opened(Fold::About), "What this work is for")}</div>
+						if s.opened(Fold::About) {
+							<div class="pg-body"><p class="pg-copy">{purpose}</p></div>
+						}
+					}
 				</div>
 			</div>
 		</div>
 	);
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn a_dial_lands_on_its_steps_and_stays_in_its_range() {
+		assert_eq!(Dial::Backoff.at(-1.0), 50);
+		assert_eq!(Dial::Backoff.at(2.0), 2000);
+		assert_eq!(Dial::Clients.at(0.5), 110);
+		assert_eq!(Dial::Jitter.at(0.52), 50);
+
+		let calm = preset("calm");
+		assert_eq!(Dial::Jitter.stepped(calm, 1).jitter_pct, 90);
+		assert_eq!(Dial::Jitter.stepped(calm, 99).jitter_pct, 100);
+		assert_eq!(Dial::Clients.stepped(calm, -99).client_count, 10);
+		// The others keep their values.
+		assert_eq!(Dial::Clients.stepped(calm, 1).backoff_base_ms, calm.backoff_base_ms);
+	}
+
+	#[test]
+	fn the_solid_part_of_a_track_is_exactly_what_keeps_the_limit() {
+		for name in ["default", "calm", "storm"] {
+			let params = preset(name);
+			for dial in Dial::ALL {
+				let (least, most, step) = dial.range();
+				for v in (least..=most).step_by(step as usize) {
+					let keeps = dial.with(params, v).collision_pct() <= COLLISION_CAP_PCT;
+					let solid = dial.kept(params).is_some_and(|(a, b)| (a..=b).contains(&v));
+					assert_eq!(keeps, solid, "{name}: {} at {v}", dial.label());
+				}
+			}
+		}
+	}
+
+	#[test]
+	fn the_title_names_the_first_limit_broken() {
+		assert_eq!(verdict(&preset("calm").evaluate()).0, "The retry model holds");
+		assert_eq!(verdict(&preset("default").evaluate()).0, "14.2% of retries collide");
+		let slow = Dial::Backoff.with(preset("calm"), 1000).evaluate();
+		assert!(verdict(&slow).0.starts_with("Recovery takes "));
+	}
 }

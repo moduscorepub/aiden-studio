@@ -1,6 +1,7 @@
 /* Preferences (src/view/prefs): the kit's sheet (kit styles/prefs.css,
-   .pf.sheet) as a window centered over the stage on the modals' glass and
-   dim (.tn-pf-scrim), the panes live behind it; the theme gallery (tn-pg),
+   .pf.sheet), a page on the raised panel beside the sidebar and elsewhere a
+   window centered over the stage on the modals' glass and dim
+   (.tn-pf-scrim), the panes live behind it; the theme gallery (tn-pg),
    the prompt style and shape pickers (tn-ps), the prompt segment designer
    (tn-sd), host rows (tn-ph), pinned keys (tn-pk), copyable values
    (tn-pf-val) and, in a remote tab, the machine each row applies at
@@ -479,6 +480,154 @@
 			backdrop-filter: blur(0px);
 		}
 	}
+	/* ---------- beside the sidebar Settings is a page on the raised panel, as every place is (aiden-studio.css): the
+   panel's own face from edge to edge, no dim, its name the largest thing on it. Space keeps its groups apart, so its
+   rows stand on the panel, their labels on the title's edge */
+	html.ad-on .tn-stage > :scope.sheet {
+		position: fixed;
+		top: var(--pn-top);
+		right: var(--pn-r);
+		bottom: var(--pn-b);
+		left: var(--pn-l);
+		width: auto;
+		height: auto;
+		border-radius: var(--r-panel);
+		background: var(--bg-3);
+		backdrop-filter: none;
+		box-shadow: none;
+		-aiden-rim: var(--rim);
+		-aiden-backdrop-sense: none;
+		&.on {
+			animation: tnPfFill 0.18s var(--out);
+			> .pf-nav,
+			> .pf-scroll {
+				animation: none;
+			}
+		}
+		> .pf-nav {
+			z-index: 1;
+			background: none;
+			box-shadow: none;
+		}
+		> .pf-scroll {
+			scrollbar-width: none;
+		}
+		.pf-mark {
+			display: none;
+		}
+		/* the open one's plate, as the sidebar's rows have theirs */
+		.pf-groups.plated > .pf-plate {
+			background: var(--fill-2);
+			box-shadow: none;
+		}
+		.pf-nav .nav-row {
+			font-weight: 500;
+			&.on .ico {
+				color: var(--t1);
+				stroke: currentColor;
+			}
+		}
+		.tn-pf-foot {
+			box-shadow: none;
+		}
+		.pf-title {
+			font: 600 32px/40px var(--sans);
+			letter-spacing: -0.035em;
+		}
+		.pf-sec {
+			margin-top: 40px;
+		}
+		.pf-sec-t {
+			margin: 0 0 4px;
+			padding: 0;
+			font: 600 15px/20px var(--sans);
+			letter-spacing: -0.006em;
+		}
+		.pf-rows {
+			margin-inline: -14px;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			> * + * {
+				background-image: none;
+			}
+		}
+		.pf-lbl {
+			.t {
+				font-size: 14px;
+			}
+			.h {
+				font-size: 13px;
+				line-height: 18px;
+			}
+		}
+		.pf-fn {
+			padding-inline: 0;
+			font-size: 13px;
+			line-height: 18px;
+		}
+		/* the dock floats over the panel's foot */
+		html.lay-dock & :is(.pf-nav, .pf-doc) {
+			padding-bottom: 96px;
+		}
+	}
+	html.ad-on .tn-stage > :scope.sheet:not(.wide) .pf-title {
+		font-size: 26px;
+		line-height: 32px;
+	}
+	/* with room its pages stand in a column beside the open one, and the two together in the middle of a wide panel */
+	html.ad-on .tn-stage > :scope.sheet.wide {
+		--tn-pf-side: max(24px, calc((100% - 1008px) / 2));
+		.pf-nav {
+			width: calc(232px + var(--tn-pf-side));
+			gap: 16px;
+			padding: 76px 0 24px var(--tn-pf-side);
+		}
+		.pf-brand {
+			height: 0;
+			margin-bottom: -16px;
+			padding: 0;
+			> span {
+				display: none;
+			}
+		}
+		.pf-close {
+			top: 24px;
+			right: 24px;
+		}
+		.tn-pf-eye {
+			top: 24px;
+			right: 52px;
+		}
+		.pf-doc {
+			max-width: 776px;
+			margin: 0;
+			padding: 72px 48px 64px;
+		}
+		/* its name scrolls away with it */
+		.pf-head {
+			position: static;
+			margin: 0;
+			padding: 0;
+			backdrop-filter: none;
+			mask-image: none;
+			animation: none;
+			& + * {
+				margin-top: 32px;
+			}
+		}
+		.pf-scroll {
+			scroll-padding-top: 24px;
+		}
+	}
+	html.ad-on .tn-pf-scrim {
+		display: none;
+	}
+	/* a place without a terminal has none to look at behind it */
+	html.ad-zero-term .tn-pf-eye {
+		display: none;
+	}
+
 	/* the form, on the compact tier: one control height, centered on the label block and counted as one title
    line (a stacked row keeps its label at the left edge, the control under it), hairlines inset to the labels'
    edge */

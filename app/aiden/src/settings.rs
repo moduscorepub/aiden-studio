@@ -672,12 +672,12 @@ pub struct Settings {
 	pub omp_dir:                 String,
 	/// Where the tab list sits.
 	pub tabs:                    TabOrientation,
-	/// The vertical tab column hides to a strip at the window's left edge
-	/// and slides out while the pointer rests there (or the filter, ⌥'s tab
-	/// numbers or one of its menus needs it): `view::sidebar`.
+	/// The sidebar is folded to its icons, and widens while the pointer rests
+	/// on them (or the filter, ⌥'s tab numbers or one of its menus needs it):
+	/// `view::sidebar`.
 	pub tabs_autohide:           bool,
-	/// The side tab column can be resized by dragging its right edge
-	/// (Settings › Appearance › Resizable side tabs): `view::sidebar`.
+	/// The sidebar can be resized by dragging its right edge (Settings ›
+	/// Appearance › Resizable sidebar): `view::sidebar`.
 	pub tabs_resizable:          bool,
 	/// Custom width of the side tab column (vertical tabs or the Rail
 	/// layout's left column, CSS px at the frame's zoom,
@@ -786,9 +786,9 @@ pub struct Settings {
 	/// density), px at the interface's zoom, 0–[`MAX_GAP`] (Change gaps…);
 	/// `None` keeps the look's own ([`Self::gaps`]).
 	pub pane_gap:                Option<u8>,
-	/// How far pane cards sit inside the window's sides and foot, px at the
-	/// interface's zoom, 0–[`MAX_GAP`] (Change gaps…); `None` keeps the
-	/// layout's own ([`Self::gaps`]).
+	/// How far the raised panel (in Tiles and Islands its outer cards) sits
+	/// inside the window's edges, px at the interface's zoom, 0–[`MAX_GAP`]
+	/// (Change gaps…); `None` keeps the look's own ([`Self::gaps`]).
 	pub edge_gap:                Option<u8>,
 	/// Programs that speak the Aiden Surface Protocol (omp) draw native
 	/// surfaces; off, Aiden never answers their `hello` and they paint cells.
@@ -1390,21 +1390,17 @@ impl Settings {
 		Size::new(f32::from(self.padding_x), f32::from(self.padding_y))
 	}
 
-	/// The pane cards' gaps under `layout` (`None`: the phone shell's):
-	/// [`Settings::pane_gap`] and [`Settings::edge_gap`], else the look's own.
-	/// Tiles' compact cards stand 6 px apart, islands 8; Tiles' cards sit on
-	/// the window's 1 px edge, islands one pane gap inside it.
-	pub fn gaps(&self, layout: Option<Layout>) -> Gaps {
-		let pane = self.pane_gap.unwrap_or(match self.density {
-			Density::Compact => 6,
-			Density::Islands => 8,
-		});
-		let edge = self.edge_gap.unwrap_or(if layout == Some(Layout::Tiles) {
-			1
-		} else {
-			pane
-		});
-		Gaps { pane, edge }
+	/// The gaps between and around the panes: [`Settings::pane_gap`] and
+	/// [`Settings::edge_gap`], else the look's own: Tiles' compact cards stand
+	/// 6 px apart, islands 8, and the panel 8 px inside the window's edges.
+	pub fn gaps(&self) -> Gaps {
+		Gaps {
+			pane: self.pane_gap.unwrap_or(match self.density {
+				Density::Compact => 6,
+				Density::Islands => 8,
+			}),
+			edge: self.edge_gap.unwrap_or(8),
+		}
 	}
 
 	/// The interface's font size (px): [`Settings::ui_font_size`], else the

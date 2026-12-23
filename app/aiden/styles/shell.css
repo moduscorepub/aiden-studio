@@ -1,5 +1,5 @@
-/* Aiden's page: the panel holding the active tab's panes, the vertical tab
-   column (#sidebar, tabs.css) and the tab bar (layouts.css) around it. */
+/* Aiden's window: the raised panel holding the active tab's panes, the sidebar
+   (tabs-layout.css) and the tab bar (layouts.css) around it. */
 
 @layer defaults;
 
@@ -38,29 +38,20 @@
 @scope (#panel) {
 	:scope {
 		position: fixed;
-		inset: 0;
+		top: var(--pn-t);
+		right: var(--pn-r);
+		bottom: var(--pn-b);
+		left: var(--pn-l);
 		z-index: 10;
 		background: var(--bg-3);
+		html.ad-on & {
+			border-radius: var(--r-panel);
+			-aiden-rim: var(--rim);
+		}
 		/* clip, not hidden: as a scroll container, the parked pile hanging below
 		   the edge gave it room to scroll, and scrollIntoView (omp's rewind page)
 		   shifted the whole stage up */
 		overflow: clip;
-	}
-}
-
-/* ---------- the vertical tab column */
-@scope (#sidebar) {
-	#sidebar {
-		gap: 10px;
-		padding-top: 4px;
-		.nav-row {
-			height: 30px;
-			font-size: 14px;
-			> .ico {
-				width: 15px;
-				height: 15px;
-			}
-		}
 	}
 }
 

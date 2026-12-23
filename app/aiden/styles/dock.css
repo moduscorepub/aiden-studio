@@ -1,10 +1,9 @@
-/* Dock (html.lay-dock, Settings::layout): the terminals fill the window and
-   one ink capsule at its foot (#tabbar's .tb-in) holds the session button,
+/* Dock (html.lay-dock, Settings::layout): the terminals fill the raised panel
+   and one ink capsule at its foot (#tabbar's .tb-in) holds the session button,
    the tabs, +, the command field (.tb-cmd, tabbar.rs) and the bell. The pane
    tools wait in a tray that rises from the capsule's end under the pointer
-   or the keys. The window's controls and the widget bar share the strip along
-   the top (--tn-bar, a title bar's height), which #tn-band (and empty space
-   in #widgetbar) drags the window by; without widgets or window controls the
+   or the keys. The widget bar has a strip along the panel's top (--tn-bar, a
+   title bar's height), whose empty space drags the window; without widgets the
    strip collapses away.
 
    The capsule and anything standing on it are opaque black in both
@@ -24,10 +23,10 @@
    stays in view as the sheet's foot, and its card is as wide as the dock or
    shoulders wider (--dock-sheet-w, dock.rs).
 
-   The stage ends above the dock (--tn-dock: the room the dock takes over
-   the window's foot, window px), so no pane's last line, parked card or PiP
+   The stage ends above the dock (--tn-dock: from the dock's top to the
+   window's foot, window px), so no pane's last line, parked card or PiP
    lies under it. A pane that reaches the stage's foot (.foot, stage.rs) runs
-   its unfocused wash on down that strip, so the terminals read to the window's
+   its unfocused wash on down that strip, so the terminals read to the panel's
    edge. */
 
 /* The panel and its neck keep their geometry across tool switches. Only
@@ -46,7 +45,7 @@
 @scope (html.lay-dock) {
 	:scope {
 		--tn-bar: max(28px, calc(28px * var(--tn-zoom, 1)));
-		&:not(.tn-widgets, .csd, .csd-tl, .tl-sys) {
+		&:not(.tn-widgets) {
 			--tn-bar: 0px;
 		}
 		--dock-ink: #000;
@@ -62,8 +61,16 @@
 		--dock-shadow:
 			0 0 0 0.5px rgb(0 0 0/40%), 0 1px 2px rgb(0 0 0/18%), 0 8px 24px -8px rgb(0 0 0/32%);
 		--dock-fg: oklch(from var(--tv-fg) 95% calc(c * 0.5) h);
-		--dock-w: min(960px, calc(100vw / var(--tn-zoom, 1) - 48px));
-		--tn-dock-foot: max(calc(12px * var(--tn-zoom, 1)), var(--tn-home-clear));
+		/* the ink's face: glass, or in a solid window the ink itself, there the theme's own (themes.css) */
+		--dock-face: transparent;
+		--dock-glass: glass(var(--glass-frost), rgb(from var(--dock-ink) r g b/90%));
+		&.mat-solid {
+			--dock-ink: var(--solid-ink, #000);
+			--dock-face: var(--dock-ink);
+			--dock-glass: none;
+		}
+		--dock-w: min(960px, calc((100vw - var(--pn-l) - var(--pn-r)) / var(--tn-zoom, 1) - 48px));
+		--tn-dock-foot: calc(var(--pn-b) + max(12px * var(--tn-zoom, 1), var(--tn-home-clear)));
 		--tn-dock: calc(54px * var(--tn-zoom, 1) + var(--tn-dock-foot));
 		--toast-bottom: calc(var(--tn-dock) / var(--tn-zoom, 1) + 4px);
 
@@ -83,7 +90,6 @@
 		.tn-hp,
 		.wgc,
 		#wg-gallery,
-		.tn-stage > .pf,
 		.tn-pane .pk-sheet,
 		.tn-pane .pk-sbar,
 		.tn-pane .sf-ov-card,
@@ -118,12 +124,12 @@
 			--sel-bg: var(--fill-3);
 			--accent-ink: color-mix(in oklab, var(--accent), var(--dock-fg) 35%);
 			/* glass tinted the ink at 90%: what lies behind shows only as color */
-			--pop-fill: transparent;
-			--pop-filter: glass(var(--glass-frost), rgb(from var(--dock-ink) r g b/90%));
+			--pop-fill: var(--dock-face);
+			--pop-filter: var(--dock-glass);
 			--pop-shadow: var(--dock-shadow);
 			--pop-shadow-busy: var(--dock-shadow);
-			--modal-fill: transparent;
-			--modal-filter: glass(var(--glass-frost), rgb(from var(--dock-ink) r g b/90%));
+			--modal-fill: var(--dock-face);
+			--modal-filter: var(--dock-glass);
 			--modal-shadow: var(--dock-shadow);
 			--modal-shadow-busy: var(--dock-shadow);
 			--rim: var(--dock-rim);
@@ -152,14 +158,13 @@
 		.tn-ib,
 		.tn-hp-back > .tn-hp.docked,
 		body > .pop.docked,
-		.tn-stage > .pf.sheet,
 		.tn-pane.foot .sf-picker:not(.at-composer) > .pk-sheet,
 		.tn-pane.foot .sf-overlay:not(.at-caret, .at-node, .at-side, .at-top) > .sf-ov-card,
 		.tn-pane.foot .sf-prefs.sf-window > .pf {
 			--bg-3: var(--dock-ink);
-			background: transparent;
+			background: var(--dock-face);
 			border-color: transparent;
-			backdrop-filter: glass(var(--glass-frost), rgb(from var(--dock-ink) r g b/90%));
+			backdrop-filter: var(--dock-glass);
 			box-shadow: var(--dock-shadow);
 			-aiden-rim: var(--dock-rim);
 			outline: none;
@@ -182,7 +187,6 @@
 		.tn-hp .kbd,
 		.wgc .kbd,
 		#wg-gallery .kbd,
-		.tn-stage > .pf .kbd,
 		.tn-pane .pk-sheet .kbd,
 		.tn-pane .sf-ov-card .kbd,
 		body > .pop .kbd,
@@ -199,8 +203,8 @@
 
 		/* ---------- the dock */
 		#tabbar {
-			left: 0;
-			right: 0;
+			left: calc(var(--pn-l) / var(--tn-zoom, 1));
+			right: calc(var(--pn-r) / var(--tn-zoom, 1));
 			bottom: calc(var(--tn-dock-foot) / var(--tn-zoom, 1));
 			height: 44px;
 			padding: 0 24px;
@@ -210,13 +214,6 @@
 			-webkit-app-region: no-drag;
 			--tb-btn: 32px;
 			--tb-btn-r: 16px;
-		}
-		&.tabs-v #tabbar {
-			left: var(--vt-room);
-		}
-		/* the window's own buttons sit in the top strip, not beside the dock (tabs.css) */
-		&.csd #tabbar {
-			padding-right: 24px;
 		}
 		.tb-in {
 			position: relative;
@@ -384,24 +381,13 @@
 				transform 0.34s var(--out) 0.1s;
 		}
 
-		/* ---------- the window under it and the top widget bar */
-		#tn-band {
-			display: block;
-			position: fixed;
-			z-index: 11;
-			top: 0;
-			left: 0;
-			right: 0;
-			height: var(--tn-bar);
-			-webkit-app-region: drag;
-		}
-		/* widgets sit in the top title-bar strip beside the window controls, so
-	   the top strip is put to work and the dock floats cleanly at the foot */
+		/* ---------- the panel under it and the top widget bar: widgets sit along the panel's top, so the dock floats
+	   cleanly at its foot */
 		&.tn-widgets #widgetbar {
-			top: 0;
+			top: calc(var(--pn-t) / var(--tn-zoom, 1));
 			bottom: auto;
 			height: calc(var(--tn-bar) / var(--tn-zoom, 1));
-			padding: 0 16px 0 max(16px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1)));
+			padding: 0 16px;
 			-webkit-app-region: drag;
 			.wg-row {
 				-webkit-app-region: drag;
@@ -416,25 +402,20 @@
 				}
 			}
 		}
-		&.tn-widgets.tabs-v:not(.tabs-auto) #widgetbar {
-			padding-left: 16px;
-		}
-		&.tn-widgets.csd #widgetbar {
-			padding-right: calc(112px / var(--tn-zoom, 1));
-		}
 		#panel .tn-stage,
 		.tp {
 			top: var(--tn-bar);
-			bottom: var(--tn-dock);
+			bottom: calc(var(--tn-dock) - var(--pn-b));
 		}
-		&.dense-islands #panel .tn-stage {
-			top: max(var(--tn-bar), calc(var(--tn-inset) - var(--tn-card-in)));
+		&.dense-islands :is(#panel .tn-stage, .tp) {
+			top: calc(var(--tn-bar) + var(--tn-inset) - var(--tn-card-in));
+			bottom: calc(var(--tn-dock) - var(--pn-b) + var(--tn-inset));
 		}
 		&.dense-compact .tn-stage > .tn-pane.foot.dim {
 			box-shadow: 0 var(--tn-dock) 0 0 rgb(from var(--tn-veil) r g b / var(--tn-dim));
 		}
 		#wg-gallery {
-			top: calc(var(--tn-bar) / var(--tn-zoom, 1) + 12px);
+			top: var(--float-t);
 			bottom: auto;
 		}
 		body > .tbc {
@@ -444,7 +425,6 @@
 		/* ---------- what stands on the dock */
 		#pal.tn-pal,
 		#pick:not(.anchored),
-		.tn-pf-scrim.on,
 		.tn-pane.foot .sf-picker:not(.at-composer) > .pk-dim,
 		.tn-pane.foot .sf-overlay:not(.at-caret, .at-node, .at-side, .at-top) > .sf-ov-dim,
 		.tn-pane.foot .sf-prefs.sf-window {
@@ -472,10 +452,11 @@
 		}
 		/* the palette's card, the pickers' and the theme picker's: over the dock's middle, their
 	   query row in the dock's command field */
-		&.tabs-v #pal,
-		&.tabs-v #pick:not(.anchored),
-		&.tabs-v #thm {
-			left: calc(var(--vt-room) * var(--tn-zoom, 1));
+		#pal,
+		#pick:not(.anchored),
+		#thm {
+			left: var(--pn-l);
+			right: var(--pn-r);
 		}
 		#pal.tn-pal > .cmdk,
 		#pick:not(.anchored) > .cmdk,
@@ -543,8 +524,7 @@
 		#thm,
 		.tn-ib,
 		.tn-hp-back > .tn-hp.docked,
-		body > .pop.docked,
-		.tn-stage > .pf.sheet {
+		body > .pop.docked {
 			--leave: 260ms;
 		}
 		#pal.tn-pal > .cmdk,
@@ -553,7 +533,6 @@
 		.tn-ib,
 		.tn-hp-back > .tn-hp.docked,
 		body > .pop.docked,
-		.tn-stage > .pf.sheet.on,
 		.tn-pane.on.foot .sf-picker:not(.at-composer) > .pk-sheet,
 		.tn-pane.on.foot .sf-overlay:not(.at-caret, .at-node, .at-side, .at-top) > .sf-ov-card,
 		.tn-pane.on.foot .sf-prefs.sf-window > .pf {
@@ -570,8 +549,7 @@
 		#thm.closing > .cmdk,
 		.tn-ib.closing,
 		.tn-hp.docked.closing,
-		body > .pop.docked.closing:not(.blinking),
-		.tn-stage > .pf.sheet.leaving {
+		body > .pop.docked.closing:not(.blinking) {
 			-aiden-island: close var(--dock-anchor, 50%) var(--dock-control-width, 32px) var(--leave);
 			animation: none;
 			overflow: hidden;
@@ -596,19 +574,6 @@
 		/* Kit mounts each submenu just outside its parent's border box. */
 		body > .pop.docked:has(> .pop:not([hidden])) {
 			overflow: visible;
-		}
-		/* the settings window seats on the stage's foot */
-		.tn-stage > .pf.sheet {
-			-aiden-bridge-name: --dock;
-			--dock-anchor: 50%;
-			top: auto;
-			bottom: 0;
-			height: min(var(--tn-pf-h), calc(100% - 24px));
-			border-radius: calc(22px * var(--tn-zoom, 1));
-			&.leaving {
-				display: flex;
-				pointer-events: none;
-			}
 		}
 		.tn-pane.on.foot {
 			.sf-picker:not(.at-composer) > .pk-sheet,
@@ -653,13 +618,6 @@
 				bottom: 0;
 			}
 		}
-		/* The island moves the nav and document as separate layers. The
-	   nav owns the wide header's close and peek buttons over the sticky
-	   document heading, so it must also win the hit test there. */
-		.tn-stage > .pf.sheet.wide > .pf-nav {
-			z-index: 5;
-		}
-		.tn-stage > .pf.sheet.wide > .pf-nav,
 		.tn-pane.foot .sf-prefs.sf-window > .pf > .pf-nav {
 			background: var(--dock-ink);
 		}

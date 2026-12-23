@@ -1,11 +1,12 @@
-/* Layouts (html.lay-*, Settings::layout, ⌃⌘L): how much chrome frames the
-   terminals. Every layout is terminal-first: no panel card, the window is
-   the terminal, with #tabbar (view/tabbar.rs) and #widgetbar
-   (view/widgets, its widgets in widgets.css) placed and
-   styled here (studio, which restyles the pane headers, lives in
-   studio.css; the dock, whose bar is a capsule at the window's foot, in
-   dock.css). Pane headers follow Preferences › Panes (stage.css). The window's
-   traffic lights follow each bar (tabbar::titlebar_height).
+/* Layouts (html.lay-*, Settings::layout, ⌃⌘L): how the tabs and the panes'
+   tools stand round the terminals. In every one the window is a ground with
+   the sidebar at its left (tabs-layout.css) and one raised panel, which holds
+   the terminals or a page (aiden-studio.css). #tabbar (view/tabbar.rs) and
+   #widgetbar (view/widgets, its widgets in widgets.css) are placed and styled
+   here (studio, which restyles the pane headers, lives in studio.css; the
+   dock, whose bar is a capsule at the panel's foot, in dock.css). Pane headers
+   follow Preferences › Panes (stage.css). The window's traffic lights stand in
+   the sidebar's head (studio::titlebar_height).
 
    The frame follows the font size (view/zoom.rs): #tabbar, #sidebar and
    #widgetbar carry `zoom:var(--tn-zoom)`, their px drawn for the default
@@ -13,7 +14,10 @@
    its px by the zoom. --tn-bar is a layout's top bar in window px: its px at
    the zoom, never under 28px (a standard macOS title bar, so the traffic
    lights fit at the smallest font; tabbar::MIN_TITLEBAR); the bar takes it
-   over the zoom, the stage starts under it.
+   over the zoom, the stage starts under it. --pn-t, --pn-r, --pn-b and --pn-l
+   are the panel's edges, in from the window's (window px): the panel, the bars
+   that stand in it and the pages all take them, and they are 0 in a window
+   without the sidebar (the quick terminal, an embedded pane).
 
    The window runs to the screen's foot, under an iPad's or iPhone's home
    indicator: --tn-home is how far it reaches up into the window (window
@@ -31,6 +35,14 @@
 	@scope (html) {
 		:scope {
 			--rail-w: 212px;
+			--pn-t: 0px;
+			--pn-r: 0px;
+			--pn-b: 0px;
+			--pn-l: 0px;
+			/* where what floats over the panel's top right corner stands (banners, cards, meters), in its own px at the
+			   zoom: clear of the bar there */
+			--float-t: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 12px);
+			--float-r: 12px;
 			--tn-home: 0px;
 			/* how far the iOS status bar reaches down into the window (window px, window.rs
 			   set_status_bar): non-zero only while the phone shell runs under it */
@@ -42,16 +54,14 @@
 			--tn-home-clear: min(var(--tn-home), calc(var(--tn-home) * 0.4 + 6px));
 			/* the pane cards of tiles and of islands (style.css), in window px:
 			   --tn-gap apart (each pane pads half of it, --tn-card-in), their
-			   outer edges --tn-inset inside the window's sides and foot; their
-			   tops meet the bar's foot or sit --tn-inset down where none stands
-			   over them. Both are the Change gaps… settings at the zoom
+			   outer edges where the panel's are, --tn-inset inside the window's.
+			   Both are the Change gaps… settings at the zoom
 			   (--tn-pane-gap, --tn-edge-gap: view/picker.rs sync_style,
 			   Settings::gaps). The inset never drops under the card's 1px
 			   hairline (--tn-card-edge, style.css), drawn outside its box: less
-			   puts that ring past the panel's top and the window's sides, where
-			   it is clipped while the foot over the widget bar keeps it. A card's
-			   corners (--tn-card-r, themes.css) are the window's less the inset,
-			   concentric with the window; inside a zoomed element (a pane header)
+			   puts that ring past the window's sides, where it is clipped while the
+			   foot over the widget bar keeps it. A card's corners (--tn-card-r,
+			   themes.css) are the panel's; inside a zoomed element (a pane header)
 			   they are divided by the zoom */
 			&:is(.lay-tiles, .dense-islands) {
 				--tn-gap: calc(var(--tn-pane-gap) * var(--tn-zoom, 1));
@@ -68,6 +78,32 @@
 	#sidebar {
 		display: none;
 		zoom: var(--tn-zoom, 1);
+	}
+	/* beside the sidebar the panel stands a gutter in from the window's edges (--pn-gap: Settings › Appearance › Edge
+	   gap). Its top gives the window's controls their strip, as tall as the sidebar's head, where nothing else does:
+	   the sidebar is folded, or Aiden draws the controls at the right (html.csd). --pn-bar: the bar that stands in the
+	   panel, over the panes */
+	html.ad-on {
+		--pn-gap: max(1px, calc(var(--tn-edge-gap, 8px) * var(--tn-zoom, 1)));
+		--pn-head: max(28px, calc(40px * var(--tn-zoom, 1)));
+		--pn-top: var(--pn-gap);
+		--pn-bar: 0px;
+		--pn-t: var(--pn-top);
+		--pn-r: var(--pn-gap);
+		--pn-b: var(--pn-gap);
+		--pn-l: calc(var(--vt-room) * var(--tn-zoom, 1));
+		--float-t: calc((var(--pn-t) + var(--pn-bar)) / var(--tn-zoom, 1) + 12px);
+		--float-r: calc(var(--pn-r) / var(--tn-zoom, 1) + 12px);
+		&:is(.tabs-auto, .csd) {
+			--pn-top: var(--pn-head);
+		}
+		&.lay-tiles {
+			--pn-t: var(--tn-bar);
+		}
+		&.tabs-h:is(.lay-float, .lay-studio),
+		&.lay-dock {
+			--pn-bar: var(--tn-bar);
+		}
 	}
 	html.lay-float {
 		--tn-bar: max(28px, calc(44px * var(--tn-zoom, 1)));
@@ -513,9 +549,10 @@
 	html.lay-rail #tabbar .tb-set {
 		order: 1;
 	}
-	html.lay-rail #tabbar .tb-set[aria-pressed='true'] {
-		color: var(--accent-ink);
-		background: var(--accent-tint);
+	/* what is open wears the one plate, as the sidebar's own rows do */
+	html.lay-rail.tabs-h #tabbar :is(.tb-set[aria-pressed='true'], .tn-ib-badge.on) {
+		color: var(--t1);
+		background: var(--fill-3);
 	}
 	/* .tb-cmd: the dock's command field (dock.css); the other layouts open the
    palette from the tools */
@@ -786,7 +823,8 @@
 	}
 
 	/* ---------- widget bar: under the panes while it holds a widget or its
-   editor is open. It runs from the bottom edge up to the cards' feet, its
+   editor is open, at the panel's foot, or on the ground under the cards. There
+   it runs from the bottom edge up to the cards' feet, its
    26px row centered in that strip: the stage keeps 26px for it, and the
    cards of tiles and islands stand their inset (--tn-inset, window px)
    above it. The row (its text 6px off its
@@ -797,16 +835,19 @@
 		--tn-wg-lift: max(0px, calc(var(--tn-home-clear) - 6px * var(--tn-zoom, 1)));
 		--tn-wg-height: calc(26px + (var(--tn-wg-lift) + var(--tn-inset, 0px)) / var(--tn-zoom, 1));
 		/* a toast (zoomed: its own px) lands 12px clear of the bar's strip, not on it */
-		--toast-bottom: calc(var(--tn-wg-height) + 12px);
+		--toast-bottom: calc(var(--tn-wg-height) + var(--pn-b) / var(--tn-zoom, 1) + 12px);
 		.tn-stage {
 			bottom: calc(26px * var(--tn-zoom, 1) + var(--tn-wg-lift));
 		}
 		#widgetbar {
 			position: fixed;
 			z-index: 30;
-			left: 0;
-			right: 0;
-			bottom: 0;
+			left: calc(var(--pn-l) / var(--tn-zoom, 1));
+			right: calc(var(--pn-r) / var(--tn-zoom, 1));
+			bottom: calc(var(--pn-b) / var(--tn-zoom, 1));
+			html:is(.lay-tiles, .dense-islands):not(.lay-dock) & {
+				bottom: 0;
+			}
 			height: var(--tn-wg-height);
 			display: flex;
 			align-items: center;
@@ -823,22 +864,19 @@
 		}
 	}
 
-	/* ---------- rail: two-line tabs down the left edge on the glass, the
-   traffic lights above them (--tn-rail-top: their room in window px,
-   tabs.css keeps window controls' there); the active tab runs into the
-   terminal */
+	/* ---------- rail: two-line tabs down the sidebar, under the places
+   (--ad-places-h, aiden-studio.css) */
 	html.lay-rail {
-		--tn-rail-top: calc(52px * var(--tn-zoom, 1));
 		#tabbar {
-			top: 0;
+			z-index: 36;
+			top: calc(var(--pn-head) / var(--tn-zoom, 1) + 8px + var(--ad-places-h) + 20px);
 			left: 0;
 			bottom: 0;
 			width: var(--rail-w);
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
-			padding: calc(var(--tn-rail-top) / var(--tn-zoom, 1)) 0
-				max(10px, calc(var(--tn-home-clear) / var(--tn-zoom, 1))) 10px;
+			padding: 0 0 max(8px, calc(var(--tn-home-clear) / var(--tn-zoom, 1))) 8px;
 		}
 		.tb-in {
 			flex-direction: column;
@@ -860,10 +898,10 @@
 		.tt {
 			flex: none;
 			height: 46px;
-			padding: 0 12px;
-			gap: 10px;
-			margin-right: 10px;
-			border-radius: 10px;
+			padding: 0 10px 0 8px;
+			gap: 9px;
+			margin-right: 8px;
+			border-radius: 8px;
 			> .tn-dk {
 				display: inline-block;
 				--dk: 20px;
@@ -916,16 +954,11 @@
 				font-variant-numeric: tabular-nums;
 				color: var(--t3);
 			}
-			/* the open tab is a selected card of the column, its own corners all round: the same lifted
-		   card the strips' open tab is (--tt-on, a hairline, a contact shadow in the light) */
+			/* the open tab wears the sidebar's one plate */
 			&.on {
 				background: var(--tt-on);
-				box-shadow:
-					inset 0 0 0 1px var(--l2),
-					0 1px 2px light-dark(rgb(0 0 0/7%), transparent);
 				transition:
 					background-color 0.1s var(--ease),
-					box-shadow 0.1s var(--ease),
 					color 0.1s var(--ease);
 			}
 		}
@@ -935,16 +968,16 @@
 		#tabbar .tb-row {
 			flex: none;
 			width: auto;
-			height: 30px;
+			height: 32px;
 			display: flex;
 			align-items: center;
-			gap: 9px;
-			margin: 2px 10px 0 0;
-			padding: 0 12px;
+			gap: 10px;
+			margin: 2px 8px 0 0;
+			padding: 0 10px;
 			font-size: 13px;
 			.ico {
-				width: 14px;
-				height: 14px;
+				width: 15px;
+				height: 15px;
 			}
 			.lbl {
 				display: inline;
@@ -974,8 +1007,40 @@
 		#tabbar .tb-add {
 			margin-top: 6px;
 		}
-		#panel {
-			left: calc(var(--rail-w) * var(--tn-zoom, 1));
+		/* folded with the sidebar round it (tabs-layout.css): its rows are cut to their icons, and it widens as one with it */
+		&.tabs-h.tabs-auto #tabbar {
+			width: var(--vt-rail);
+			overflow: clip;
+			transition: width 0.2s var(--ease);
+			.tb-in {
+				width: calc(var(--rail-w) - 8px);
+			}
+			:is(.tt, .tb-row, .tn-session-tab, .tn-peers) {
+				clip-path: inset(0 calc(100% - 36px) 0 0 round 8px);
+				transition:
+					clip-path 0.2s var(--ease),
+					background-color 0.15s var(--ease),
+					color 0.15s var(--ease);
+			}
+			:is(.tx, .lbl, .mk, .kbds, .nmw) {
+				opacity: 0;
+				transition: opacity 0.12s var(--ease);
+			}
+		}
+		&.tabs-h.tabs-auto.tn-vt-out #tabbar {
+			width: var(--rail-w);
+			transition: width 0.3s var(--out);
+			:is(.tt, .tb-row, .tn-session-tab, .tn-peers) {
+				clip-path: inset(-4px round 12px);
+				transition:
+					clip-path 0.3s var(--out),
+					background-color 0.15s var(--ease),
+					color 0.15s var(--ease);
+			}
+			:is(.tx, .lbl, .mk, .kbds, .nmw) {
+				opacity: 1;
+				transition: opacity 0.2s var(--ease) 0.06s;
+			}
 		}
 	}
 	.tn-rail-grip {
@@ -1004,17 +1069,16 @@
 		display: block;
 	}
 
-	/* ---------- float: the terminal fills the window; a glass pill holds the
-   tabs and dematerializes while you type. The pill never outgrows the window: it
-   stays centered clear of the traffic lights (--tl-inset, window px, kept
-   on both sides), and once it would, its tabs scroll in place */
+	/* ---------- float: the terminal fills the panel; a glass pill holds the
+   tabs and dematerializes while you type. The pill never outgrows the panel: once
+   it would, its tabs scroll in place */
 	html.lay-float {
 		#tabbar {
-			top: 0;
-			left: 0;
-			right: 0;
+			top: calc(var(--pn-t) / var(--tn-zoom, 1));
+			left: calc(var(--pn-l) / var(--tn-zoom, 1));
+			right: calc(var(--pn-r) / var(--tn-zoom, 1));
 			height: calc(var(--tn-bar) / var(--tn-zoom, 1));
-			padding: 0 max(12px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1)));
+			padding: 0 12px;
 			justify-content: center;
 		}
 		/* the pill is a capsule: its corners half its height. What lies in it
@@ -1041,7 +1105,7 @@
 			--tb-in-shadow:
 				0 -0.5px 0 0.5px light-dark(rgb(0 0 0/9%), rgb(0 0 0/40%)), var(--pop-shadow);
 			box-shadow: var(--tb-in-shadow);
-			-aiden-backdrop-sense: auto;
+			-aiden-backdrop-sense: var(--pop-sense, auto);
 			/* it flips against the theme's scheme with what lies under it, taking the glass inks */
 			&:-aiden-backdrop-dark:where(html:not([data-theme='dark']) *),
 			&:-aiden-backdrop-light:where([data-theme='dark'] *) {
@@ -1117,15 +1181,6 @@
 		&:where(.tabs-h) :is(.tn-stage, .tp) {
 			top: var(--tn-bar);
 		}
-		/* …but auto-hidden Side tabs leave the window's controls (view/csd.rs)
-	   over the terminal's corner: as rail's band does (tabs-layout.css), the
-	   strip stays theirs, typing or not */
-		&.tabs-v.tabs-auto:is(.csd, .csd-tl, .tl-sys) :is(.tn-stage, .tp) {
-			top: var(--tn-bar);
-		}
-		&.tabs-v.tabs-auto.dense-islands:is(.csd, .csd-tl, .tl-sys) .tn-stage {
-			top: calc(var(--tn-bar) - var(--tn-card-in));
-		}
 		/* compact: the stage takes the bar's strip back while the pill is
 	   hidden (view/tabbar.rs set_typing marks it, and the overlay with it:
 	   never a :has() on the panel, which every press in a pane would
@@ -1166,10 +1221,10 @@
 		transition: opacity 0.3s var(--ease);
 	}
 
-	/* ---------- tiles: every pane its own card on the glass, on the window's
-   edge (--tn-gap, --tn-inset: above); tabs as text in a 40px bar with the
-   pane tools, the cards starting at its foot; the tabs clear the traffic
-   lights (--tl-inset, window px). A tab
+	/* ---------- tiles: every pane its own card on the ground (--tn-gap,
+   --tn-inset: above); tabs as text in a 40px bar with the pane tools, the
+   cards starting at its foot. Beside a folded sidebar the bar clears the
+   traffic lights (--tl-inset, window px). A tab
    is as wide as its title, as in float; crowded tabs scroll rather than
    shrink. Shrinking needs a floor or tabs squeeze down to their icons,
    and none is "its own width, at most N": a `min-width` pads short titles
@@ -1178,10 +1233,11 @@
 	html.lay-tiles {
 		#tabbar {
 			top: 0;
-			left: 0;
+			left: calc(var(--pn-l) / var(--tn-zoom, 1));
 			right: 0;
 			height: calc(var(--tn-bar) / var(--tn-zoom, 1));
-			padding: 0 12px 0 max(12px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1)));
+			--tb-l: max(12px, calc(var(--tl-inset, 0px) / var(--tn-zoom, 1) - var(--vt-room)));
+			padding: 0 12px 0 var(--tb-l);
 		}
 		.tb-tabs {
 			align-self: stretch;
@@ -1195,10 +1251,9 @@
 		.tb-tools {
 			display: flex;
 		}
-		/* the panel starts --tn-inset above the bar's foot, so the cards, that far
-	   inside its every edge (style.css), start at the foot */
-		#panel {
-			top: calc(var(--tn-bar) - var(--tn-inset));
-		}
+	}
+	/* the sidebar's foot has the inbox and Settings (html.ad-foot): the bars leave them there */
+	html.ad-foot #tabbar :is(.tn-ib-badge, .tb-prefs, .tb-set) {
+		display: none;
 	}
 }

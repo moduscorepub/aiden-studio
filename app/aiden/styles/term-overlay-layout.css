@@ -8,7 +8,7 @@
 		background: var(--pop-fill);
 		backdrop-filter: var(--pop-filter);
 		box-shadow: var(--pop-shadow);
-		-aiden-backdrop-sense: auto;
+		-aiden-backdrop-sense: var(--pop-sense, auto);
 		animation: none;
 		&:-aiden-backdrop-dark {
 			color-scheme: dark;

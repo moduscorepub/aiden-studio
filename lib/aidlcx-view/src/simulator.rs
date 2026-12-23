@@ -68,19 +68,33 @@ pub struct SpecSimulatorResult {
 	pub probes:              Vec<SpecTestProbe>,
 }
 
+/// The collision rate (%) a locked retry specification may not pass (`TC-001`).
+pub const COLLISION_CAP_PCT: f64 = 12.0;
+/// The p99 recovery budget (ms) a locked retry specification keeps (`TC-002`).
+pub const RECOVERY_BUDGET_MS: u32 = 1500;
+
 impl SpecSimulatorParams {
+	/// Predicted thundering-herd collision rate (%): the one reading of
+	/// [`Self::evaluate`] a response curve samples, without its digest.
+	#[must_use]
+	pub fn collision_pct(self) -> f64 {
+		let clients = f64::from(self.client_count.clamp(10, 200));
+		let base = f64::from(self.backoff_base_ms.clamp(50, 2000));
+		let jitter = f64::from(self.jitter_pct.min(100)) / 100.0;
+		// Deterministic herd collision ratio: high concurrency + low jitter +
+		// tiny base spikes collisions.
+		let crowd_factor = (clients / 50.0).powf(1.15);
+		let spread_factor = (1.0 - 0.82 * jitter) * (250.0 / base).clamp(0.25, 2.5);
+		(28.0 * crowd_factor * spread_factor).clamp(0.4, 96.0)
+	}
+
 	/// Evaluates the deterministic retry collision & recovery model (zero RNG, exact parity).
 	#[must_use]
 	pub fn evaluate(self) -> SpecSimulatorResult {
 		let clients = self.client_count.clamp(10, 200) as f64;
 		let base = self.backoff_base_ms.clamp(50, 2000) as f64;
-		let jitter = (self.jitter_pct.min(100) as f64) / 100.0;
 		let retries = self.max_retries.clamp(1, 6) as f64;
-
-		// Deterministic herd collision ratio: high concurrency + low jitter + tiny base spikes collisions.
-		let crowd_factor = (clients / 50.0).powf(1.15);
-		let spread_factor = (1.0 - 0.82 * jitter) * (250.0 / base).clamp(0.25, 2.5);
-		let collision_rate_pct = (28.0 * crowd_factor * spread_factor).clamp(0.4, 96.0);
+		let collision_rate_pct = self.collision_pct();
 
 		let p99_recovery_ms = (base * (1.0 + 0.55 * retries) * (1.0 + collision_rate_pct / 45.0))
 			.round() as u32;
@@ -109,14 +123,14 @@ impl SpecSimulatorParams {
 			SpecTestProbe {
 				id:      String::from("TC-001"),
 				title:   String::from("50-client HTTP 504 storm stays below collision cap"),
-				passed:  collision_rate_pct <= 12.0,
-				reading: format!("{collision_rate_pct:.1}% collision (cap <= 12.0%)"),
+				passed:  collision_rate_pct <= COLLISION_CAP_PCT,
+				reading: format!("{collision_rate_pct:.1}% collision (cap <= {COLLISION_CAP_PCT:.1}%)"),
 			},
 			SpecTestProbe {
 				id:      String::from("TC-002"),
 				title:   String::from("p99 recovery clears SLA budget under jittered backoff"),
-				passed:  p99_recovery_ms <= 1500,
-				reading: format!("{p99_recovery_ms} ms p99 (budget <= 1500 ms)"),
+				passed:  p99_recovery_ms <= RECOVERY_BUDGET_MS,
+				reading: format!("{p99_recovery_ms} ms p99 (budget <= {RECOVERY_BUDGET_MS} ms)"),
 			},
 			SpecTestProbe {
 				id:      String::from("TS-1"),
@@ -270,7 +284,7 @@ pub struct DeskState {
 impl Default for DeskState {
 	fn default() -> Self {
 		Self {
-			stale_feed_status:      String::from("HEALTHY · 07:00 Circuit Breaker Armed (Solace + BBG < 1.2s lag)"),
+			stale_feed_status:      String::from("Feeds healthy, breaker armed at 07:00"),
 			signals:                vec![
 				CalmSignalCard {
 					id:                 String::from("sig-cad-prov-10y"),
@@ -310,7 +324,9 @@ impl Default for DeskState {
 					counterparty:       String::from("Rhein Sovereign Mandate (EU Ring-Fenced)"),
 					entity:             String::from("EU-FRA"),
 					sources:            String::from("Solace FRA · Aiden Flow LMD"),
-					headline:           String::from("Static client recall match only (timing CI <= 0) — surfaced as calm colour, no alpha claim."),
+					headline:           String::from(
+						"Static client recall match only (timing CI <= 0), so it makes no alpha claim.",
+					),
 					severity:           String::from("calm"),
 					lmd:                LmdEvidence {
 						timing_bits_per_rfq: 0.02,
@@ -421,7 +437,7 @@ mod tests {
 	use crate::{
 		bridge::{AidlcxCommand, BridgeError, StdioBridge, WriteMode},
 		fold::{lossless_patch_answer, project_workspace},
-		model::BusinessCopy,
+		model::{AskType, BusinessCopy, StageMarker},
 	};
 
 	#[test]
@@ -617,5 +633,37 @@ mod tests {
 		assert_eq!(plan.agent_command, "harness");
 		assert_eq!(plan.new_epoch, 3);
 		assert!(plan.worktree_path.contains("261222-payments-retry-U3"));
+	}
+
+	#[test]
+	fn following_an_intent_derives_its_own_stages_units_and_ask() {
+		let dir = tempfile::tempdir().expect("tempdir");
+		let mut snap = crate::fold::reference_preview(dir.path());
+		assert!(!snap.follow("no-such-intent"));
+		assert_eq!(snap.unit_dag.len(), 4);
+
+		assert!(snap.follow("261218-solace-lmd-scoring"));
+		let running: Vec<&str> = snap
+			.stages
+			.iter()
+			.filter(|s| matches!(s.marker, StageMarker::Active | StageMarker::AwaitingApproval))
+			.map(|s| s.number.as_str())
+			.collect();
+		assert_eq!(running, ["2.5"]);
+		assert!(snap.unit_dag.is_empty());
+		assert_eq!(
+			snap.active_directive.as_ref().and_then(|d| d.ask_type),
+			Some(AskType::GuardRecovery)
+		);
+
+		// Finished: every stage behind it, nothing left to ask.
+		assert!(snap.follow("261210-lei-firm-group-recall"));
+		assert!(
+			snap
+				.stages
+				.iter()
+				.all(|s| s.marker == StageMarker::Completed)
+		);
+		assert!(snap.active_directive.is_none());
 	}
 }

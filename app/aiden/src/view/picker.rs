@@ -548,7 +548,7 @@ pub fn sync_style(app: &mut Aiden) {
 	let alpha = (s.opacity, app.theme == Theme::Dark);
 	let pane = s.pane_opacity;
 	let frost = f32::from(s.glass_frost) / 100.0;
-	let gaps = s.gaps(super::shell::layout(app));
+	let gaps = s.gaps();
 	let html = app.ui.root();
 	let ui = &mut app.ui;
 	if ui.has_class(html, "glass") {

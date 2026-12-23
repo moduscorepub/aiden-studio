@@ -1,241 +1,180 @@
-//! Native 4-Bucket Team Workspace (`aidlcx-team-sync`):
-//! Action-first Squad Action Queue, safe default Peek, 1-click Atomic Unit Checkout
-//! with expected_epoch fencing, dirty-code confirmation guard on Take Over,
-//! conflict branch preservation, and Role-Lensed copy.
+//! Team: how many units are free is the title. Under it the work this window
+//! follows, with its units and what can be done with it, beside the rest of
+//! the squad's. Pressing another brings it here: a look claims nothing.
 
-use aiden_aidlcx_view::{QueueBucket, RoleLens};
+use std::path::Path;
+
+use aiden_aidlcx_view::{TeamIntentCard, TeamUnitSummary};
 use aiden_studio_icons::Icon;
 use aiden_ui::{NodeId, ui};
 
-use super::{StudioAction, StudioSurface};
+use super::{
+	StudioAction,
+	page::{self, Dot, Fold},
+};
 use crate::view::Aiden;
 
-pub(super) fn render(app: &mut Aiden, panel_root: NodeId) {
-	let s = &app.studio;
-	let snap = &s.snapshot;
-	let tw = &snap.team_workspace;
-	let attn = tw.attention;
-	let lens = s.lens;
-	let selected_id = s.selected_intent_id.clone();
-	let pending_takeover = s.pending_takeover.clone();
-	let last_checkout = s.last_checkout.clone();
-	let banner = s.status_banner.clone();
+/// Free to claim: nobody holds it, or its owner handed it over.
+pub(super) fn is_free(status: &str) -> bool {
+	matches!(status, "unclaimed" | "handed_off")
+}
 
-	let buckets: Vec<(QueueBucket, Vec<_>)> = QueueBucket::ALL
-		.into_iter()
-		.map(|b| {
-			let items = tw
-				.intents
-				.iter()
-				.filter(|c| c.queue_bucket == b)
-				.cloned()
-				.collect::<Vec<_>>();
-			(b, items)
-		})
+/// How a unit stands.
+pub(super) fn unit_dot(status: &str) -> Dot {
+	match status {
+		"completed" => Dot::Done,
+		"blocked" => Dot::Stop,
+		status if is_free(status) => Dot::Open,
+		_ => Dot::Live,
+	}
+}
+
+/// Who holds a unit and what is left in it; nothing for a free one.
+pub(super) fn unit_note(u: &TeamUnitSummary) -> String {
+	if is_free(&u.status) {
+		return String::new();
+	}
+	let state = match u.status.as_str() {
+		"completed" => "Done",
+		"in_review" => "In review",
+		"blocked" => "Blocked",
+		_ => "",
+	};
+	let left = if u.dirty_local_changes {
+		format!("{} uncommitted", page::count(u.dirty_file_count, "file", "files"))
+	} else {
+		String::new()
+	};
+	page::join(&[state, u.owner.as_deref().map_or("", page::person), &left])
+}
+
+/// How an intent stands, and whether that is a conflict.
+fn standing(card: &TeamIntentCard) -> (String, bool) {
+	let owner = card.owner.as_deref().map_or("nobody", page::person);
+	let conflicts = card.unresolved_conflict_count;
+	if conflicts > 0 {
+		return (format!("{}, {owner}", page::count(conflicts, "conflict", "conflicts")), true);
+	}
+	let text = match card.lifecycle_status.as_str() {
+		"completed" | "archived" => format!("Done, {owner}"),
+		"handed_off" => format!("Ready to pick up from {owner}"),
+		_ if card.gates.iter().any(|g| g.status == "open") => {
+			format!("Needs a second signature, {owner}")
+		},
+		_ => format!("In {}, {owner}", card.phase.label()),
+	};
+	(text, false)
+}
+
+pub(super) fn render(app: &mut Aiden, pane: NodeId) {
+	let s = &app.studio;
+	let intents = &s.snapshot.team_workspace.intents;
+	let free = s.snapshot.team_workspace.attention.unclaimed_units;
+	let title = if intents.is_empty() {
+		String::from("No work here yet")
+	} else if free == 0 {
+		String::from("Every unit is taken")
+	} else {
+		format!("{} free", page::count(free, "unit is", "units are"))
+	};
+	let mine = intents
+		.iter()
+		.find(|c| Some(&c.intent_id) == s.selected_intent_id.as_ref())
+		.or_else(|| intents.first());
+	let others: Vec<&TeamIntentCard> = intents
+		.iter()
+		.filter(|c| mine.is_some_and(|m| m.intent_id != c.intent_id))
 		.collect();
+	let taking = mine.is_some_and(|c| s.pending_takeover.as_ref() == Some(&c.intent_id));
 
 	let doc = &mut app.ui;
-	ui!(patch doc, panel_root =>
-		<div class="ad-pane" hidden={false}>
-			<div class="ad-body">
-				<div class="ad-page-hd">
-					<div class="ad-title-col">
-						<span class="ad-eyebrow">
-							<i:users/>
-							<span>"AIDLCx Team Workspace · 4-Bucket Squad Action Queue"</span>
-						</span>
-						<div class="ad-h1">"Portable Multi-Engineer Intents & Atomic Unit Checkout"</div>
-						<div class="ad-sub">
-							"Zero-port stdio sync over Git event shards. Default click is safe Peek; Claim Unit attaches linked worktrees with monotonic epoch fencing."
-						</div>
-					</div>
-					<div class="ad-hd-actions">
-						<div class="ad-seg" role="tablist" aria-label="Team Lens">
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Business} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Business)}>"Business"</button>
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Architecture} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Architecture)}>"Architecture"</button>
-							<button class="ad-seg-btn" class:on={lens == RoleLens::Engineering} type="button"
-								on:click={StudioAction::SetLens(RoleLens::Engineering)}>"Engineering"</button>
-						</div>
-						<button class="ad-btn primary" type="button" on:click={StudioAction::SyncTeam}>
-							<i:refresh/><span>"Sync Team (stdio)"</span>
-						</button>
-						<button class="ad-btn" type="button" on:click={StudioAction::SetSurface(StudioSurface::WorkplaneDeck)}>
-							<i:layers/><span>"Spatial Workplane"</span>
-						</button>
-						<button class="ad-btn" type="button" on:click={StudioAction::SetSurface(StudioSurface::Terminals)}>
-							<i:terminal/><span>"Terminals"</span>
-						</button>
-					</div>
+	ui!(patch doc, pane =>
+		<div class="pg">
+			<div class="pg-in">
+				<div class="pg-tools">
+					<button class="btn quiet sm" type="button" on:click={StudioAction::SyncTeam}><i:refresh/><span>"Sync"</span></button>
 				</div>
-
-				if let Some((tone, msg)) = banner {
-					<div class={format!("ad-notice {tone}")}>
-						<span>{msg}</span>
-						<button class="ad-btn sm" type="button" on:click={StudioAction::DismissBanner}>"Dismiss"</button>
-					</div>
-				}
-
-				if let Some(target_id) = pending_takeover {
-					<div class="ad-notice warn">
-						<span>
-							{format!(
-								"Dirty-Code Guard: '{target_id}' reports uncommitted local edits in another worktree. Proceed only after verifying WIP ref safety."
-							)}
-						</span>
-						<div class="ad-row">
-							<button class="ad-btn sm danger" type="button"
-								on:click={StudioAction::ConfirmTakeover(target_id)}>
-								"Confirm Take Over"
-							</button>
-							<button class="ad-btn sm" type="button" on:click={StudioAction::DismissBanner}>
-								"Keep Safe Peek"
-							</button>
-						</div>
-					</div>
-				}
-
-				if let Some(plan) = last_checkout {
-					<div class="ad-notice ok">
-						<span>
-							{format!(
-								"Active Atomic Unit Checkout · {} / {} · epoch {} · worktree: {} · repos: [{}] · agent: {}",
-								plan.intent_id,
-								plan.unit_id,
-								plan.new_epoch,
-								plan.worktree_path,
-								plan.linked_repos.join(", "),
-								plan.agent_command
-							)}
-						</span>
-						<button class="ad-btn sm" type="button" on:click={StudioAction::SetSurface(StudioSurface::WorkplaneDeck)}>
-							"Inspect Flight Deck"
-						</button>
-					</div>
-				}
-
-				<div class="ad-kpi-strip">
-					<div class="ad-kpi">
-						<span class="ad-kpi-val">{attn.open_gates.to_string()}</span>
-						<span class="ad-kpi-lbl">"Open Formal Gates"</span>
-					</div>
-					<div class="ad-kpi">
-						<span class="ad-kpi-val">{attn.open_questions.to_string()}</span>
-						<span class="ad-kpi-lbl">"Open Questions"</span>
-					</div>
-					<div class="ad-kpi">
-						<span class="ad-kpi-val">{attn.handoffs_ready.to_string()}</span>
-						<span class="ad-kpi-lbl">"Ready for Handoff"</span>
-					</div>
-					<div class="ad-kpi">
-						<span class="ad-kpi-val">{attn.unclaimed_units.to_string()}</span>
-						<span class="ad-kpi-lbl">"Unclaimed Units"</span>
-					</div>
-					<div class="ad-kpi">
-						<span class="ad-kpi-val">{attn.conflicts.to_string()}</span>
-						<span class="ad-kpi-lbl">"Conflict Branches"</span>
-					</div>
-				</div>
-
-				<div class="ad-bucket-grid">
-					for (bucket, cards) in buckets, key = bucket.title() {
-						<div class="ad-card">
-							<div class="ad-card-hd">
-								<span class="ad-card-title">
-									<i:branch/>
-									<span>{bucket.title()}</span>
-								</span>
-								<span class="ad-chip blue">{format!("{} intent(s)", cards.len())}</span>
-							</div>
-
-							if cards.is_empty() {
-								<div class="ad-card-muted">
-									<span class="ad-sub">"No intents waiting in this bucket."</span>
-								</div>
-							}
-
-							for card in cards, key = card.intent_id.clone() {
-								<div class="ad-intent-card"
-									class:selected={selected_id.as_deref() == Some(card.intent_id.as_str())}>
-									<div class="ad-row-between">
-										<span class="ad-opt-label">{card.title.clone()}</span>
-										<div class="ad-row">
-											<span class="ad-chip blue">{card.scope.as_str()}</span>
-											<span class="ad-chip">{format!("{} {}", card.phase.label(), card.stage)}</span>
-											<span class="ad-mono">{format!("ep:{}", card.epoch)}</span>
-										</div>
-									</div>
-
-									<div class="ad-sub">{card.role_copy.for_lens(lens).to_owned()}</div>
-
-									<div class="ad-row">
-										<span class="ad-mono">{format!("sha:{}", card.contract_digest_short)}</span>
-										if let Some(owner) = &card.owner {
-											<span class="ad-chip">{format!("Owner: {owner}")}</span>
-										}
-										if card.dirty_code_warning {
-											<span class="ad-chip warn">"Dirty Local Edits"</span>
-										}
-										if card.unresolved_conflict_count > 0 {
-											<span class="ad-chip bad">
-												{format!("{} intent-conflict/* preserved", card.unresolved_conflict_count)}
-											</span>
-										}
-									</div>
-
-									for u in card.units.clone(), key = format!("{}-{}", card.intent_id, u.unit_id) {
-										<div class="ad-unit-mini">
-											<div class="ad-row">
-												<span class="ad-chip blue">{u.unit_id.clone()}</span>
-												<span>{u.title.clone()}</span>
-												<span class="ad-mono">{format!("ep:{}", u.epoch)}</span>
-											</div>
-											<div class="ad-row">
-												<span class={match u.status.as_str() {
-													"completed" => "ad-chip ok",
-													"claimed" => "ad-chip blue",
-													_ => "ad-chip gold",
-												}}>{u.status.clone()}</span>
-												if u.status == "unclaimed" || u.status == "handed_off" {
-													<button class="ad-btn sm primary" type="button"
-														on:click={StudioAction::ClaimUnit {
-															intent_id: card.intent_id.clone(),
-															unit_id:   u.unit_id.clone(),
-														}}>
-														<i:rocket/><span>"Claim Unit"</span>
-													</button>
-												}
-											</div>
-										</div>
-									}
-
-									<div class="ad-row">
-										<button class="ad-btn sm" type="button"
-											on:click={StudioAction::SelectIntent(card.intent_id.clone())}>
-											<i:eye/><span>"Peek"</span>
-										</button>
-										if card.lifecycle_status != "completed" {
-											<button class="ad-btn sm" type="button"
-												on:click={StudioAction::RequestTakeover(card.intent_id.clone())}>
-												"Take Over"
-											</button>
-											<button class="ad-btn sm" type="button"
-												on:click={StudioAction::HandoffIntent(card.intent_id.clone())}>
-												"Handoff"
-											</button>
-										} else {
-											<button class="ad-btn sm gold" type="button"
-												on:click={StudioAction::ForkIntent(card.intent_id.clone())}>
-												"Fork Precedent"
-											</button>
-										}
-									</div>
-								</div>
-							}
-						</div>
+				<header class="pg-head">
+					<h1 class="pg-h">{title}</h1>
+					if intents.is_empty() {
+						<p class="pg-say">"It appears once someone on the team publishes an intent to this workspace."</p>
 					}
-				</div>
+				</header>
+				if let Some(card) = mine {
+					<div class="pg-cols pg-wide">
+						<section>
+							<p class="pg-h2">{card.title.as_str()}</p>
+							<p class="pg-dim" class:stop={standing(card).1}>{standing(card).0}</p>
+							<div class="pg-units" role="list">
+								for u in &card.units, key = u.unit_id.clone() {
+									<div class="pg-item" role="listitem">
+										<div class="pg-row" class:past={u.status == "completed"}>
+											<span class={unit_dot(&u.status).class()} role="img" aria-label={unit_dot(&u.status).label()}/>
+											<span class="pg-t">{u.title.as_str()}</span>
+											if is_free(&u.status) {
+												<button class="btn sm" type="button" on:click={StudioAction::ClaimUnit {
+													intent_id: card.intent_id.clone(),
+													unit_id:   u.unit_id.clone(),
+												}}>"Claim"</button>
+											} else {
+												<span class="pg-note">{unit_note(u)}</span>
+											}
+										</div>
+										if let Some(plan) = s.last_checkout.as_ref().filter(|p| p.intent_id == card.intent_id && p.unit_id == u.unit_id) {
+											<p class="pg-under">{format!(
+												"Planned in {} for the {}, with {}. Nothing is checked out yet.",
+												Path::new(&plan.worktree_path)
+													.strip_prefix(&s.workspace_dir)
+													.unwrap_or_else(|_| Path::new(&plan.worktree_path))
+													.display(),
+												plan.agent_command,
+												plan.linked_repos.join(", ")
+											)}</p>
+										}
+									</div>
+								}
+							</div>
+							if card.units.is_empty() && card.lifecycle_status != "completed" {
+								<p class="pg-copy">"It has no units yet. They appear once its plan reaches Construction."</p>
+							}
+							if taking {
+								<p class="pg-copy">"It has uncommitted edits in someone else’s worktree. Taking over leaves them there."</p>
+							}
+							<div class="pg-acts">
+								if card.lifecycle_status == "completed" {
+									<button class="btn" type="button" on:click={StudioAction::ForkIntent(card.intent_id.clone())}>"Fork it"</button>
+								} else if taking {
+									<button class="btn pg-stop" type="button" on:click={StudioAction::ConfirmTakeover(card.intent_id.clone())}>"Take over anyway"</button>
+									<button class="btn" type="button" on:click={StudioAction::CancelTakeover}>"Leave it"</button>
+								} else {
+									<button class="btn" type="button" on:click={StudioAction::RequestTakeover(card.intent_id.clone())}>"Take over"</button>
+									if card.lifecycle_status != "handed_off" {
+										<button class="btn" type="button" on:click={StudioAction::HandoffIntent(card.intent_id.clone())}>"Hand off"</button>
+									}
+								}
+							</div>
+						</section>
+						<aside aria-label="Other work">
+							for c in others, key = c.intent_id.clone() {
+								<button class="pg-other" type="button" on:click={StudioAction::SelectIntent(c.intent_id.clone())}>
+									<span class="pg-h2">{c.title.as_str()}</span>
+									<span class="pg-dim" class:stop={standing(c).1}>{standing(c).0}</span>
+								</button>
+							}
+						</aside>
+					</div>
+					<div class="pg-folds">
+						<div>{|doc, parent| page::fold(doc, parent, Fold::About, s.opened(Fold::About), "About this work")}</div>
+						if s.opened(Fold::About) {
+							{|doc, parent| page::about(doc, parent, s.lens, card.role_copy.for_lens(s.lens), &[
+								("Scope", page::sentence(card.scope.as_str())),
+								("Contract", card.contract_digest_short.clone()),
+								("Epoch", card.epoch.to_string()),
+								("Repositories", card.repos.join(", ")),
+							])}
+						}
+					</div>
+				}
 			</div>
 		</div>
 	);

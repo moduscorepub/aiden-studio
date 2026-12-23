@@ -92,9 +92,8 @@
 	html.lay-rail.tabs-h #tabbar .tn-ib-pip {
 		position: static;
 	}
-	/* the vertical tab column's foot keeps a second badge, which only studio
-   shows, in place of the bar's (studio.css) */
-	#sidebar .tn-ib-foot {
+	/* the sidebar's foot has a second one, a row like the places (aiden-studio.css), where it stands in for the bar's */
+	html:not(.ad-foot) #sidebar .tn-ib-foot {
 		display: none;
 	}
 }
@@ -115,9 +114,9 @@
 		container-type: inline-size;
 		container-name: inbox;
 		position: fixed;
-		top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 8px);
-		right: 8px;
-		bottom: 8px;
+		top: calc(var(--float-t) - 4px);
+		right: calc(var(--float-r) - 4px);
+		bottom: calc(var(--pn-b) / var(--tn-zoom, 1) + 8px);
 		width: calc(var(--plat-w) + 24px);
 		max-width: calc(100vw / var(--tn-zoom, 1) - 16px);
 		display: flex;
@@ -129,6 +128,12 @@
 		box-shadow: 0 8px 24px -8px light-dark(rgb(0 0 0/10%), rgb(0 0 0/50%));
 		-aiden-rim: none;
 		zoom: var(--tn-zoom, 1);
+		/* in a solid window it is a solid sheet (themes.css); the dock's keeps the dock's ink */
+		html.mat-solid.ad-on:not(.lay-dock) & {
+			background-color: var(--bg-6);
+			backdrop-filter: none;
+			box-shadow: var(--pop-shadow);
+		}
 		&:not(.closing) {
 			animation: tnIbOpen 560ms spring(420ms, 0.12) backwards;
 		}
@@ -322,7 +327,7 @@
 		padding: 12px 14px;
 		border-radius: var(--plat-r);
 		background-color: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--plat-shadow);
 		color: var(--t1);
 		/* it stands, leans and travels on its bottom edge, as a card does */
@@ -482,7 +487,7 @@
 		padding: 13px 14px;
 		border-radius: var(--plat-r);
 		background-color: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--plat-shadow);
 		color: var(--t1);
 		/* it stands, leans and travels on its bottom edge: the edge a folded
@@ -879,7 +884,7 @@
 		padding: 30px 24px 28px;
 		border-radius: var(--plat-r);
 		background-color: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--plat-shadow);
 		text-align: center;
 	}
@@ -906,13 +911,24 @@
 		text-wrap: balance;
 	}
 
+	/* on a solid sheet a row needs no platter: a tint of the sheet's own face, opaque, as rows stack; and the line that
+	   says nothing waits is only text */
+	html.mat-solid.ad-on:not(.lay-dock) .tn-ib :is(.tn-ib-card, .tn-ib-wr, .tn-ib-agenda) {
+		background-color: color-mix(in srgb, var(--bg-6), var(--t1) 6%);
+		box-shadow: none;
+	}
+	html.mat-solid.ad-on:not(.lay-dock) .tn-ib .tn-ib-empty {
+		background: none;
+		box-shadow: none;
+	}
+
 	/* ---------- Companion's agenda: one platter with a clock rail and times in
    reading order. Its rows share the list's keyboard selection. */
 	.tn-ib-agenda {
 		padding: 6px;
 		border-radius: var(--plat-r);
 		background-color: var(--pop-fill);
-		backdrop-filter: glass(frosted, var(--glass-tint));
+		backdrop-filter: var(--pop-frost);
 		box-shadow: var(--plat-shadow);
 		@media (prefers-contrast: more) {
 			background-color: var(--bg-6);

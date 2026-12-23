@@ -123,6 +123,13 @@
 			--tv-corner-br: var(--win-r, 16px);
 		}
 	}
+	/* …and clear of the raised panel's, where no bar parts the pane from them */
+	:scope.ad-on:is(.tabs-v, .lay-rail) .tn-stage > .tn-pane.edge-t.edge-r:not(.headed) {
+		--tv-corner-tr: var(--r-panel);
+	}
+	:scope.ad-on:not(.tn-widgets, .lay-dock) .tn-stage > .tn-pane.foot.edge-r {
+		--tv-corner-br: var(--r-panel);
+	}
 
 	/* ---------- cards (tiles, islands): the gap between two is their divider.
    No line at rest; the accent's along the cards' edges with the pointer or
@@ -158,6 +165,15 @@
 	:scope:is(.lay-tiles, .dense-islands) {
 		#panel {
 			background: transparent;
+		}
+		/* beside the sidebar the cards' outer edges are the raised panel's, so what holds them reaches an inset past it */
+		&.ad-on #panel {
+			top: calc(var(--pn-t) - var(--tn-inset));
+			right: calc(var(--pn-r) - var(--tn-inset));
+			bottom: calc(var(--pn-b) - var(--tn-inset));
+			left: calc(var(--pn-l) - var(--tn-inset));
+			border-radius: 0;
+			-aiden-rim: none;
 		}
 		.tn-stage {
 			top: calc(var(--tn-inset) - var(--tn-card-in));

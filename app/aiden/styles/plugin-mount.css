@@ -18,8 +18,8 @@
 @layer defaults {
 	.plugin-mount[data-slot='overlay.panel'] {
 		position: fixed;
-		top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 10px);
-		right: 12px;
+		top: var(--float-t);
+		right: var(--float-r);
 		max-width: calc(100vw / var(--tn-zoom, 1) - 24px);
 		zoom: var(--tn-zoom, 1);
 	}

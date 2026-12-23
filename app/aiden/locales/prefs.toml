@@ -1623,8 +1623,8 @@ en = "Edge gap"
 fr = "Marge extérieure"
 
 [prefs.appearance.how_far_pane_cards_sit_inside_the]
-en = "How far pane cards sit inside the window's sides and foot."
-fr = "Distance entre les cartes de volets et les côtés et le bas de la fenêtre."
+en = "How far the panel sits inside the window's edges."
+fr = "Distance entre le panneau et les bords de la fenêtre."
 
 [prefs.appearance.program_icons]
 en = "Program icons"
@@ -1746,9 +1746,9 @@ fr = "En haut"
 en = "Side"
 fr = "Sur le côté"
 
-[prefs.appearance.hide_side_tabs]
-en = "Hide side tabs"
-fr = "Masquer les onglets latéraux"
+[prefs.appearance.fold_the_sidebar]
+en = "Fold the sidebar"
+fr = "Replier la barre latérale"
 
 [prefs.appearance.scroll_over_side_tabs_to_switch_tabs]
 en = "Scroll over side tabs to switch tabs"
@@ -5013,13 +5013,13 @@ fr = "Lignes de réflexion"
 en = "How many lines a folded thinking step shows before it's cut off."
 fr = "Nombre de lignes qu'une étape de réflexion repliée affiche avant d'être tronquée."
 
-[prefs.appearance.resizable_side_tabs]
-en = "Resizable side tabs"
-fr = "Onglets latéraux redimensionnables"
+[prefs.appearance.resizable_sidebar]
+en = "Resizable sidebar"
+fr = "Barre latérale redimensionnable"
 
-[prefs.appearance.drag_the_side_tab_bar_s_edge_to_resize_it]
-en = "Drag the side tab bar's right edge to resize it, double-click to reset, or drag past its minimum to hide it."
-fr = "Faites glisser le bord droit de la barre d’onglets latérale pour la redimensionner, double-cliquez pour la réinitialiser, ou faites-la glisser au-delà de son minimum pour la masquer."
+[prefs.appearance.drag_the_sidebar_s_edge_to_resize_it]
+en = "Drag the sidebar's right edge to resize it, double-click to reset, or drag past its minimum to fold it."
+fr = "Faites glisser le bord droit de la barre latérale pour la redimensionner, double-cliquez pour la réinitialiser, ou faites-le glisser au-delà de son minimum pour la replier."
 
 [prefs.files.online]
 en = "Look up package versions and schemas online"

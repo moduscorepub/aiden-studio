@@ -37,16 +37,16 @@ pub enum Nav {
 	/// Sets the tab orientation.
 	#[op("tabs {orientation}")]
 	Tabs(TabOrientation),
-	/// Hides the vertical tab column at the window's edge, or shows it.
+	/// Folds the sidebar to its icons, or keeps it open.
 	#[op("tabs autohide {on}")]
 	TabsAutohide(OnOff),
-	/// Lets the side tab column be resized by dragging its edge, or locks it.
+	/// Lets the sidebar be resized by dragging its edge, or locks it.
 	#[op("tabs resizable {on}")]
 	TabsResizable(OnOff),
-	/// Resets the side tab column to its default width.
+	/// Resets the sidebar to its default width.
 	#[op("tabs width default")]
 	TabsWidthDefault,
-	/// Sets the side tab column's width (px).
+	/// Sets the sidebar's width (px).
 	#[op("tabs width {px}")]
 	TabsWidth(u16),
 	/// Numbers the side tabs through every session, or the current one's

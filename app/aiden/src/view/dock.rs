@@ -304,8 +304,9 @@ mod tests {
 		let strip = tabbar::strip(&app);
 		let dock = app.ui.rect_now(strip).raw();
 		assert!(!dock.is_empty(), "dock laid out");
-		assert!(bar.y < 1.0, "widget bar sits at the top edge: {bar:?}");
-		assert!(bar.bottom() <= 32.0, "widget bar fills the title bar strip: {bar:?}");
+		let panel = app.ui.rect(app.regions.panel).raw();
+		assert!((bar.y - panel.y).abs() < 1.0, "widget bar sits at the panel's top: {bar:?}");
+		assert!(bar.bottom() <= panel.y + 32.0, "widget bar keeps to one strip: {bar:?}");
 		assert!(dock.y > 700.0, "dock sits cleanly near the window foot: {dock:?}");
 
 		// The open panel sits on a short neck above its dock control.

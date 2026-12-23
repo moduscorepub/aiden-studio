@@ -1,13 +1,19 @@
-//! Aiden Studio — Multi-Persona Shell (`Aiden Code`, Zero-Terminal `Aiden Workbench`,
-//! `Aiden Desk`, `Aiden Governance`), Global AIDLCx Phase/Validity Ribbon,
-//! Native AIDLCx Run Control + All-9-`ask` Forms, 4-Bucket Team Workspace +
-//! 1-Click Atomic Unit Checkout, Spatial AIDLCx Workplane Flight Deck,
-//! 120fps Interactive Spec Simulator, Calm LMD Signal Cards, and Live
-//! Legal-Entity Ring-Fence Clipboard DLP.
+//! Aiden Studio: the places of an RBC workstation and the ring-fence around
+//! its clipboard.
+//!
+//! The sidebar's head lists the places ([`places`]), and each is one page on
+//! the window's raised panel, as the terminals are: the run
+//! ([`run_control`]), the squad's work ([`team`]) and a run's units
+//! ([`workplane_deck`]) for engineers, and three without a terminal, the
+//! business owner's [`workbench`], the trader's [`desk`] and the read-only
+//! [`governance`]. [`page`] is what the pages share, [`fence`] the word on a
+//! paste held back.
 
 mod desk;
+mod fence;
 mod governance;
-mod ribbon;
+mod page;
+mod places;
 mod run_control;
 mod team;
 mod workbench;
@@ -22,40 +28,38 @@ use std::{
 use aiden_aidlcx_mut::run_bare_git_tck;
 use aiden_aidlcx_view::{
 	AidlcxCommand, AskType, AtomicCheckoutPlan, CanonicalAidlcxSnapshot, DeskState, PhaseId,
-	QuotedArtifact, QuotedSourceKind, RoleLens, SpecSimulatorParams, StdioBridge, WriteMode,
+	QuotedArtifact, QuotedSourceKind, RoleLens, StdioBridge, TeamIntentCard, WriteMode,
 	lossless_patch_answer, project_workspace, reference_preview,
 };
-use aiden_amcp::{AmcpKeypair, PROTOCOL_VERSION, PairingUri, generate_pairing_nonce, run_selftest};
+use aiden_amcp::{AmcpKeypair, PairingUri, generate_pairing_nonce, run_selftest};
 use aiden_flight_recorder::{
 	DossierInputs, ExportFormat, RawDlpTransferEvent, build_dossier, verify_dossier_manifest,
 	write_dossier_bundle,
 };
+#[cfg(native)]
+use aiden_harness::{CommandError, Settle};
+use aiden_kit::{MenuHandle, ToastLevel};
 use aiden_lmd::evaluate_pilot_desk_benchmark;
 use aiden_ontology::run_selftest as run_ontology_selftest;
 use aiden_pilot_telemetry::{PilotScorecard, evaluate_bun_cutover};
 use aiden_policy::{PersonaMode, PolicyDecision};
-use aiden_ui::{NodeId, Retention, Sheet, sheet, ui};
-use serde_json::{Value, json};
-#[cfg(native)]
-use aiden_harness::{CommandError, Settle};
+use aiden_ui::{Document, NodeId, Sheet, sheet, ui};
 #[cfg(native)]
 use aiden_window::grammar::Grammar;
+use page::Fold;
+use serde_json::{Value, json};
+use workbench::Dial;
 
 use super::{
 	Aiden,
 	reactive::{self, Change, Phase, Reaction},
 };
+use crate::settings::Layout;
 
 pub(in crate::view) const SHEET: Sheet = sheet!("../../../styles/aiden-studio.css");
 
-/// Supported RBC Legal-Entity Ring-Fences cycled in the Global Ribbon.
-pub const ENTITIES: [&str; 5] = [
-	"CA-TOR",
-	"UK-LDN",
-	"EU-FRA",
-	"US-NYC",
-	"ZERO-DATA-BLUEPRINT",
-];
+/// The legal entities a window can work in, as the sidebar's menu lists them.
+pub const ENTITIES: [&str; 5] = ["CA-TOR", "UK-LDN", "EU-FRA", "US-NYC", "ZERO-DATA-BLUEPRINT"];
 
 /// Top-level studio persona mode.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -94,7 +98,8 @@ impl StudioPersona {
 		}
 	}
 
-	/// True for the 3 Zero-Terminal personas where shell/tab/pane chrome disappears.
+	/// True for the 3 Zero-Terminal personas where shell/tab/pane chrome
+	/// disappears.
 	#[must_use]
 	pub const fn is_zero_terminal(self) -> bool {
 		!matches!(self, Self::Code)
@@ -113,13 +118,15 @@ impl StudioPersona {
 	}
 }
 
-/// Active full-canvas Studio surface (in `Code` mode, `Terminals` shows live terminal panes).
+/// Active full-canvas Studio surface (in `Code` mode, `Terminals` shows live
+/// terminal panes).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum StudioSurface {
 	/// Live GPU terminal / block stage (Aiden Code default).
 	#[default]
 	Terminals,
-	/// Native AIDLCx Run Control (5 phases, 32 stages, 9 ask forms, Click-to-Steer).
+	/// Native `AIDLCx` Run Control (5 phases, 32 stages, 9 ask forms,
+	/// Click-to-Steer).
 	RunControl,
 	/// 4-Bucket Squad Action Queue & 1-Click Atomic Unit Checkout.
 	TeamWorkspace,
@@ -127,9 +134,11 @@ pub enum StudioSurface {
 	WorkplaneDeck,
 	/// Zero-Terminal Aiden Workbench (120fps Spec Simulator + Spider-to-River).
 	Workbench,
-	/// Zero-Terminal Aiden Desk (Calm LMD Signal Cards + 1s Kill-Switch + Voice-Wish).
+	/// Zero-Terminal Aiden Desk (Calm LMD Signal Cards + 1s Kill-Switch +
+	/// Voice-Wish).
 	Desk,
-	/// Zero-Terminal Aiden Governance (Read-Only Observer + Second-Reviewer Gates + DLP Ledger).
+	/// Zero-Terminal Aiden Governance (Read-Only Observer + Second-Reviewer
+	/// Gates + DLP Ledger).
 	Governance,
 }
 
@@ -164,7 +173,8 @@ impl StudioSurface {
 	}
 }
 
-/// Recorded Legal-Entity Ring-Fence Clipboard DLP decision for the Governance Flight Recorder.
+/// Recorded Legal-Entity Ring-Fence Clipboard DLP decision for the Governance
+/// Flight Recorder.
 #[derive(Clone, Debug)]
 pub struct DlpAuditRecord {
 	/// Source entity where text originated.
@@ -181,7 +191,8 @@ pub struct DlpAuditRecord {
 	pub preview:       String,
 }
 
-/// Recorded summary of the most recently sealed Phase 4 Regulatory Flight Recorder Dossier.
+/// Recorded summary of the most recently sealed Phase 4 Regulatory Flight
+/// Recorder Dossier.
 #[derive(Clone, Debug)]
 pub struct DossierSummary {
 	/// Dossier identifier (`RBC-FR-...`).
@@ -190,13 +201,15 @@ pub struct DossierSummary {
 	pub manifest_sha256: String,
 	/// Output bundle directory (`None` when verified in-memory only).
 	pub out_dir:         Option<String>,
-	/// Number of exported files (`dossier.json`, `dossier.md`, `dossier.html`, `MANIFEST.sha256`).
+	/// Number of exported files (`dossier.json`, `dossier.md`, `dossier.html`,
+	/// `MANIFEST.sha256`).
 	pub files_written:   usize,
 	/// Whether [`verify_dossier_manifest`] passed fail-closed.
 	pub manifest_valid:  bool,
 }
 
-/// Live `amcp/v1` Mobile Companion Protocol self-test & ephemeral pairing URI status.
+/// Live `amcp/v1` Mobile Companion Protocol self-test & ephemeral pairing URI
+/// status.
 #[derive(Clone, Debug)]
 pub struct AmcpStatusSummary {
 	/// Locked wire protocol version (`amcp/v1`).
@@ -268,8 +281,12 @@ pub struct RustParityLiveSummary {
 
 /// Mounted Aiden Studio state owned by [`Aiden`].
 pub struct Studio {
-	/// `#ad-ribbon` root node.
-	pub ribbon_root:        NodeId,
+	/// The places at the sidebar's head.
+	places_root:            NodeId,
+	/// The Settings row at its foot.
+	settings_row:           NodeId,
+	/// The legal entities, while they are listed.
+	entity_menu:            Option<MenuHandle>,
 	/// `#ad-dlp-bar` root node.
 	pub dlp_root:           NodeId,
 	/// `#ad-studio` root node.
@@ -290,24 +307,32 @@ pub struct Studio {
 	pub persona:            StudioPersona,
 	/// Current full-canvas surface.
 	pub surface:            StudioSurface,
+	/// The block focused when the window last drew: another taking over leaves a
+	/// page over it.
+	block:                  Option<u64>,
 	/// Active Role Lens (`Business` / `Architecture` / `Engineering`).
 	pub lens:               RoleLens,
-	/// Selected phase filter in Run Control.
+	/// The phase Run lays its stages out for.
 	pub selected_phase:     PhaseId,
-	/// Active ask-form preview selector (defaults to active directive's `AskType`).
+	/// The ask Run shows (the active directive's until another is picked).
 	pub selected_ask:       AskType,
-	/// Selected intent ID in Team Workspace.
+	/// What the reader chose in that ask.
+	pub ask_reply:          Option<&'static str>,
+	/// The answered question whose choices show again.
+	pub open_question:      Option<String>,
+	/// The intent Team has open.
 	pub selected_intent_id: Option<String>,
+	/// The signal Desk has open.
+	pub open_signal:        Option<String>,
 	/// Active Legal-Entity Ring-Fence for the current window.
 	pub active_entity:      String,
-	/// Legal-Entity tag of the last internal clipboard copy (for live Ring-Fence DLP).
+	/// Legal-Entity tag of the last internal clipboard copy (for live Ring-Fence
+	/// DLP).
 	pub last_copy_entity:   Option<String>,
-	/// Currently displayed fail-closed Ring-Fence DLP alert banner.
+	/// The paste the ring-fence just held back, until it is dismissed.
 	pub dlp_alert:          Option<DlpAuditRecord>,
 	/// Cumulative DLP audit log displayed in Governance mode.
 	pub dlp_history:        Vec<DlpAuditRecord>,
-	/// Last status banner toast/notice inside Studio surfaces.
-	pub status_banner:      Option<(String, String)>,
 	/// Dirty-code takeover confirmation target intent slug.
 	pub pending_takeover:   Option<String>,
 	/// Latest Atomic Unit Checkout plan executed.
@@ -316,7 +341,8 @@ pub struct Studio {
 	pub last_click4_prompt: Option<String>,
 	/// Workspace root currently projected.
 	pub workspace_dir:      PathBuf,
-	/// Canonical AIDLCx snapshot (real on-disk projection or zero-disk-write reference preview).
+	/// Canonical `AIDLCx` snapshot (real on-disk projection or zero-disk-write
+	/// reference preview).
 	pub snapshot:           CanonicalAidlcxSnapshot,
 	/// Zero-Terminal Workbench + Desk deterministic state.
 	pub desk:               DeskState,
@@ -330,8 +356,8 @@ pub struct Studio {
 	pub ontology_report:    Option<OntologyLiveSummary>,
 	/// Latest live pure-Rust 6-drill bare-Git TCK parity & Pilot Scorecard verdict.
 	pub rust_parity:        Option<RustParityLiveSummary>,
-	/// Whether the Global Ribbon is shown (true by default for desktop RBC workstation).
-	pub ribbon_visible:     bool,
+	/// The lines standing open, each on the page it was opened on.
+	folds:                  Vec<(StudioSurface, Fold)>,
 }
 
 impl Default for Studio {
@@ -361,15 +387,14 @@ impl Default for Studio {
 			snapshot = reference_preview(&cwd);
 		}
 		let selected_phase = snapshot.phase;
-		let selected_ask = snapshot
-			.active_directive
-			.as_ref()
-			.and_then(|d| d.ask_type)
-			.unwrap_or(AskType::PackageApproval);
+		let selected_ask = ask_of(&snapshot);
 		let selected_intent_id = snapshot.active_intent_id.clone();
+		let desk = DeskState::default();
 
 		Self {
-			ribbon_root: NodeId::default(),
+			places_root: NodeId::default(),
+			settings_row: NodeId::default(),
+			entity_menu: None,
 			dlp_root: NodeId::default(),
 			panel_root: NodeId::default(),
 			pane_run_control: NodeId::default(),
@@ -380,41 +405,117 @@ impl Default for Studio {
 			pane_governance: NodeId::default(),
 			persona,
 			surface,
+			block: None,
 			lens,
 			selected_phase,
 			selected_ask,
+			ask_reply: None,
+			open_question: None,
 			selected_intent_id,
+			open_signal: None,
 			active_entity: policy.ring_fence.default_entity.clone(),
 			last_copy_entity: None,
 			dlp_alert: None,
 			dlp_history: Vec::new(),
-			status_banner: None,
 			pending_takeover: None,
 			last_checkout: None,
 			last_click4_prompt: None,
 			workspace_dir: cwd,
 			snapshot,
-			desk: DeskState::default(),
+			desk,
 			last_dossier: None,
 			amcp_status: None,
 			lmd_report: None,
 			ontology_report: None,
 			rust_parity: None,
-			ribbon_visible: true,
+			folds: Vec::new(),
 		}
 	}
 }
 
-/// Interactive actions dispatched by Studio buttons & controls.
+impl Studio {
+	/// The card of the work this window follows.
+	fn active_card(&self) -> Option<&TeamIntentCard> {
+		let id = self.snapshot.active_intent_id.as_ref()?;
+		self
+			.snapshot
+			.team_workspace
+			.intents
+			.iter()
+			.find(|c| c.intent_id == *id)
+	}
+
+	/// Whether `fold` stands open on the page that shows.
+	fn opened(&self, fold: Fold) -> bool {
+		self.folds.contains(&(self.surface, fold))
+	}
+
+	/// Whether the run asks the reader something.
+	fn run_waits(&self) -> bool {
+		(self.snapshot.active_directive.is_some() && self.ask_reply.is_none())
+			|| self.snapshot.questions.iter().any(|q| q.answer.is_none())
+	}
+
+	/// Signals that alert and nobody halted.
+	fn live_alerts(&self) -> usize {
+		self
+			.desk
+			.signals
+			.iter()
+			.filter(|c| c.severity == "alert" && !c.kill_switch_halted)
+			.count()
+	}
+
+	/// Gates that still need their second signature.
+	fn unsigned_gates(&self) -> usize {
+		self
+			.snapshot
+			.team_workspace
+			.intents
+			.iter()
+			.flat_map(|c| &c.gates)
+			.filter(|g| g.status != "approved")
+			.count()
+	}
+
+	/// Whether the page that shows marks something in gold itself. A window
+	/// marks one thing, so the sidebar then leaves the run's dot plain.
+	fn page_waits(&self) -> bool {
+		match self.surface {
+			StudioSurface::Terminals | StudioSurface::TeamWorkspace | StudioSurface::WorkplaneDeck => {
+				false
+			},
+			StudioSurface::RunControl => run_control::waits(self),
+			StudioSurface::Workbench => workbench::waits(self),
+			StudioSurface::Desk => desk::waits(self),
+			StudioSurface::Governance => self.unsigned_gates() > 0,
+		}
+	}
+}
+
+/// The ask `snapshot`'s run waits on; the approval of its package when it says
+/// none.
+fn ask_of(snapshot: &CanonicalAidlcxSnapshot) -> AskType {
+	snapshot
+		.active_directive
+		.as_ref()
+		.and_then(|d| d.ask_type)
+		.unwrap_or(AskType::PackageApproval)
+}
+
+/// What a press in the sidebar or on a page does.
 #[derive(Clone, Debug)]
-pub(super) enum StudioAction {
-	SetPersona(StudioPersona),
+enum StudioAction {
 	SetSurface(StudioSurface),
-	ToggleRunControl,
 	SetLens(RoleLens),
-	CycleEntity,
+	SetEntity(&'static str),
 	SelectPhase(PhaseId),
 	SelectAsk(AskType),
+	/// Choosing an option of the ask that no engine command carries.
+	Reply(&'static str),
+	OpenQuestion(String),
+	/// Opens or closes a line of the page that shows.
+	Fold(Fold),
 	AnswerQuestion {
 		question_id: String,
 		answer:      String,
@@ -427,20 +528,18 @@ pub(super) enum StudioAction {
 	},
 	RequestTakeover(String),
 	ConfirmTakeover(String),
+	CancelTakeover,
 	HandoffIntent(String),
 	ForkIntent(String),
 	PinArtifact(QuotedArtifact),
 	DispatchClick4,
 	OpenRealWorkplane,
-	SimAdjust {
-		clients_delta: i32,
-		backoff_delta: i32,
-		jitter_delta:  i32,
-		breaker_delta: i32,
-	},
+	SetDial(Dial, u32),
+	StepDial(Dial, i32),
 	SimPreset(&'static str),
 	LockSpecParams,
 	CloneZeroDataBlueprint(String),
+	OpenSignal(String),
 	ToggleKillSwitch(String),
 	RecordVoiceWish {
 		signal_ref: String,
@@ -455,25 +554,23 @@ pub(super) enum StudioAction {
 	RunLmdAndOntology,
 	RunRustParityAndPilot,
 	DismissDlp,
-	DismissBanner,
 }
 
-/// Mounts `#ad-ribbon`, `#ad-dlp-bar`, `#ad-studio`, and its 6 isolated surface slots.
+/// Mounts the sidebar's places, the ring-fence's bar and the panel with a slot
+/// for each page.
 pub fn mount(app: &mut Aiden) {
+	aiden_kit::add_sheets(&mut app.ui, &[SHEET]);
+	(app.studio.places_root, app.studio.settings_row) = places::mount(app);
 	let ui = &mut app.ui;
-	aiden_kit::add_sheets(ui, &[SHEET]);
 	let body = ui.body();
-	let ribbon_root = ui!(retain ui, body => <header id="ad-ribbon" role="banner"/>);
-	ui.set_retention(ribbon_root, Retention::FRAGMENT);
 	let dlp_root = ui!(retain ui, body => <div id="ad-dlp-bar" role="alert" hidden={true}/>);
 	let panel_root = ui!(retain ui, body => <section id="ad-studio" hidden={true}/>);
-	let pane_run_control = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	let pane_team = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	let pane_workplane = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	let pane_workbench = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	let pane_desk = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	let pane_governance = ui!(retain ui, panel_root => <div class="ad-pane" hidden={true}/>);
-	app.studio.ribbon_root = ribbon_root;
+	let pane_run_control = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
+	let pane_team = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
+	let pane_workplane = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
+	let pane_workbench = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
+	let pane_desk = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
+	let pane_governance = ui!(retain ui, panel_root => <div class="pg" hidden={true}/>);
 	app.studio.dlp_root = dlp_root;
 	app.studio.panel_root = panel_root;
 	app.studio.pane_run_control = pane_run_control;
@@ -484,22 +581,24 @@ pub fn mount(app: &mut Aiden) {
 	app.studio.pane_governance = pane_governance;
 }
 
+/// Runs `action` once the event at hand is done, then draws what it changed.
+fn dispatch(doc: &mut Document, action: StudioAction) {
+	super::defer(doc, move |app| {
+		handle_action(app, action);
+		app.render();
+	});
+}
+
 /// Registers reactive sync and typed `StudioAction` event listeners.
 pub(in crate::view) fn install(app: &mut Aiden) {
-	let ribbon_root = app.studio.ribbon_root;
-	let dlp_root = app.studio.dlp_root;
-	let panel_root = app.studio.panel_root;
-	for target in [ribbon_root, dlp_root, panel_root] {
+	let places_root = app.studio.places_root;
+	for target in [places_root, app.studio.dlp_root, app.studio.panel_root] {
 		app.ui.on_action(target, |doc, action: &StudioAction| {
-			let action = action.clone();
-			super::defer(doc, move |app| {
-				handle_action(app, action);
-				app.render();
-			});
+			dispatch(doc, action.clone());
 			true
 		});
 	}
-	reactive::install::<Studio>(&mut app.ui, ribbon_root, ());
+	reactive::install::<Studio>(&mut app.ui, places_root, ());
 }
 
 impl Reaction for Studio {
@@ -512,8 +611,9 @@ impl Reaction for Studio {
 	}
 }
 
-/// Loads/re-projects a workspace directory from real disk (Zero Invention on Disk:
-/// if no `aidlcx/` dir exists, falls back strictly to in-memory `reference_preview`).
+/// Loads/re-projects a workspace directory from real disk (Zero Invention on
+/// Disk: if no `aidlcx/` dir exists, falls back strictly to in-memory
+/// `reference_preview`).
 pub fn load_workspace(app: &mut Aiden, dir: &Path) {
 	app.studio.workspace_dir = dir.to_path_buf();
 	let real = project_workspace(dir);
@@ -521,31 +621,25 @@ pub fn load_workspace(app: &mut Aiden, dir: &Path) {
 	app.studio.snapshot = if found { real } else { reference_preview(dir) };
 	app.studio.selected_phase = app.studio.snapshot.phase;
 	app.studio.selected_intent_id = app.studio.snapshot.active_intent_id.clone();
-	if let Some(ask) = app
-		.studio
-		.snapshot
-		.active_directive
-		.as_ref()
-		.and_then(|d| d.ask_type)
-	{
-		app.studio.selected_ask = ask;
-	}
-	app.studio.status_banner = Some((
-		if found { String::from("ok") } else { String::from("info") },
-		if found {
-			format!(
-				"Projected real AIDLCx workspace '{}' ({} intents, {} questions, zero synthetic files).",
-				dir.display(),
-				app.studio.snapshot.team_workspace.intents.len(),
-				app.studio.snapshot.questions.len()
-			)
-		} else {
-			format!(
-				"No on-disk aidlcx/ directory in '{}'; displaying zero-disk-write RBC reference preview.",
-				dir.display()
-			)
-		},
-	));
+	app.studio.selected_ask = ask_of(&app.studio.snapshot);
+	app.studio.ask_reply = None;
+	let (text, sub) = if found {
+		(
+			format!("Reading {}", dir.display()),
+			page::count(app.studio.snapshot.team_workspace.intents.len(), "intent", "intents"),
+		)
+	} else {
+		(
+			format!("No run in {}", dir.display()),
+			String::from("Showing the reference preview. Nothing is written to disk."),
+		)
+	};
+	say(app, ToastLevel::Info, &text, &sub);
+}
+
+/// Says what a press did where the page itself can't show it.
+fn say(app: &mut Aiden, level: ToastLevel, text: &str, sub: &str) {
+	aiden_kit::toast_level(&mut app.ui, level, text, sub);
 }
 
 /// Records the active entity tag whenever text is copied inside Aiden Studio so
@@ -554,9 +648,11 @@ pub fn note_clipboard_copy(app: &mut Aiden) {
 	app.studio.last_copy_entity = Some(app.studio.active_entity.clone());
 }
 
-/// Enforces live Legal-Entity Ring-Fence Clipboard DLP before a paste lands in any
-/// pane, editor, draft composer, or Aiden Companion. Returns `true` if allowed,
-/// or `false` when blocked fail-closed (updating `#ad-dlp-bar` + Governance audit log).
+/// Enforces live Legal-Entity Ring-Fence Clipboard DLP before a paste lands in
+/// any pane, editor, draft composer, or Aiden Companion.
+///
+/// Returns `true` if allowed, or `false` when blocked fail-closed (updating
+/// `#ad-dlp-bar` + Governance audit log).
 pub fn enforce_clipboard_dlp(app: &mut Aiden, preview: &str) -> bool {
 	let Some(src) = app.studio.last_copy_entity.clone() else {
 		return true;
@@ -565,7 +661,8 @@ pub fn enforce_clipboard_dlp(app: &mut Aiden, preview: &str) -> bool {
 	evaluate_dlp_transfer(app, &src, &dst, preview)
 }
 
-/// Evaluates an explicit entity-to-entity clipboard transfer against `aiden-policy`.
+/// Evaluates an explicit entity-to-entity clipboard transfer against
+/// `aiden-policy`.
 pub fn evaluate_dlp_transfer(app: &mut Aiden, src: &str, dst: &str, preview: &str) -> bool {
 	let policy = crate::policy::current();
 	match policy.is_clipboard_transfer_allowed(src, dst) {
@@ -595,7 +692,8 @@ pub fn evaluate_dlp_transfer(app: &mut Aiden, src: &str, dst: &str, preview: &st
 	}
 }
 
-/// Applies persona switch, automatically enforcing Zero-Terminal Mode and role lens defaults.
+/// Applies persona switch, automatically enforcing Zero-Terminal Mode and role
+/// lens defaults.
 pub fn set_persona(app: &mut Aiden, persona: StudioPersona) {
 	app.studio.persona = persona;
 	app.studio.surface = match persona {
@@ -611,11 +709,14 @@ pub fn set_persona(app: &mut Aiden, persona: StudioPersona) {
 	};
 }
 
-/// Handles every interactive button/stepper/kill-switch click across all Studio surfaces.
-pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
+/// Runs one [`StudioAction`]. What a page shows changing (a claimed unit, an
+/// answer, a halted signal) says itself; [`say`] is for the rest.
+fn handle_action(app: &mut Aiden, action: StudioAction) {
 	match action {
-		StudioAction::SetPersona(p) => set_persona(app, p),
 		StudioAction::SetSurface(s) => {
+			if super::prefs::is_open(app) {
+				super::prefs::close(app);
+			}
 			match s {
 				StudioSurface::Workbench => set_persona(app, StudioPersona::Workbench),
 				StudioSurface::Desk => set_persona(app, StudioPersona::Desk),
@@ -628,87 +729,81 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 					app.studio.surface = s;
 				},
 			}
-		},
-		StudioAction::ToggleRunControl => {
-			if app.studio.persona == StudioPersona::Code
-				&& app.studio.surface == StudioSurface::RunControl
-			{
-				app.studio.surface = StudioSurface::Terminals;
-			} else {
-				app.studio.persona = StudioPersona::Code;
-				app.studio.surface = StudioSurface::RunControl;
-			}
+			app.studio.block = app.session.focus_id();
 		},
 		StudioAction::SetLens(lens) => {
 			app.studio.lens = lens;
 		},
-		StudioAction::CycleEntity => {
-			let idx = ENTITIES
-				.iter()
-				.position(|&e| e.eq_ignore_ascii_case(&app.studio.active_entity))
-				.unwrap_or(0);
-			let next = ENTITIES[(idx + 1) % ENTITIES.len()];
-			app.studio.active_entity = next.to_owned();
+		StudioAction::SetEntity(entity) => {
+			entity.clone_into(&mut app.studio.active_entity);
 		},
 		StudioAction::SelectPhase(p) => {
 			app.studio.selected_phase = p;
 		},
 		StudioAction::SelectAsk(a) => {
 			app.studio.selected_ask = a;
+			app.studio.ask_reply = None;
+		},
+		StudioAction::Reply(label) => {
+			app.studio.ask_reply = Some(label);
+			say(
+				app,
+				ToastLevel::Info,
+				"Kept in this window only",
+				"No engine is connected to put it on the record.",
+			);
+		},
+		StudioAction::OpenQuestion(id) => {
+			let open = app.studio.open_question.as_ref() == Some(&id);
+			app.studio.open_question = (!open).then_some(id);
+		},
+		StudioAction::Fold(fold) => {
+			let key = (app.studio.surface, fold);
+			let folds = &mut app.studio.folds;
+			if let Some(at) = folds.iter().position(|f| *f == key) {
+				folds.swap_remove(at);
+			} else {
+				folds.push(key);
+			}
 		},
 		StudioAction::AnswerQuestion { question_id, answer } => {
-			let mut patched_disk = false;
-			if let Some(q) = app
-				.studio
+			let studio = &mut app.studio;
+			let Some(q) = studio
 				.snapshot
 				.questions
 				.iter_mut()
 				.find(|q| q.id == question_id)
+			else {
+				return;
+			};
+			// An answer the file did not take is not an answer.
+			if let Some(rel) = &q.file_path
+				&& let Err(err) =
+					lossless_patch_answer(&studio.workspace_dir.join(rel), &question_id, &answer)
 			{
-				if let Some(rel) = &q.file_path {
-					let full = app.studio.workspace_dir.join(rel);
-					if lossless_patch_answer(&full, &question_id, &answer).is_ok() {
-						patched_disk = true;
-					}
-				}
-				q.answer = Some(answer.clone());
-				q.answered_by = Some(String::from("operator@rbc.com"));
+				say(app, ToastLevel::Error, "Couldn't save the answer", &err.to_string());
+				return;
 			}
-			app.studio.snapshot.revision += 1;
-			app.studio.snapshot.team_workspace.attention.open_questions = app
-				.studio
+			q.answer = Some(answer);
+			q.answered_by = Some(String::from(page::OPERATOR));
+			studio.open_question = None;
+			studio.snapshot.revision += 1;
+			studio.snapshot.team_workspace.attention.open_questions = studio
 				.snapshot
 				.questions
 				.iter()
 				.filter(|q| q.answer.is_none())
 				.count();
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				if patched_disk {
-					format!("Losslessly patched {question_id} [Answer]: '{answer}' on disk (HUMAN_TURN).")
-				} else {
-					format!("Recorded {question_id} decision '{answer}' (HUMAN_TURN queued for stdio bridge).")
-				},
-			));
 		},
 		StudioAction::SelectIntent(id) => {
-			app.studio.selected_intent_id = Some(id.clone());
-			if let Some(card) = app
-				.studio
-				.snapshot
-				.team_workspace
-				.intents
-				.iter()
-				.find(|c| c.intent_id == id)
-				.cloned()
-			{
-				app.studio.snapshot.active_intent_id = Some(card.intent_id.clone());
-				app.studio.snapshot.active_intent_title = card.title.clone();
-				app.studio.snapshot.phase = card.phase;
-				app.studio.snapshot.scope = card.scope;
-				app.studio.snapshot.current_stage = card.stage.clone();
-				app.studio.selected_phase = card.phase;
+			let studio = &mut app.studio;
+			studio.pending_takeover = None;
+			if studio.snapshot.follow(&id) {
+				studio.selected_phase = studio.snapshot.phase;
 			}
+			studio.selected_ask = ask_of(&studio.snapshot);
+			studio.ask_reply = None;
+			studio.selected_intent_id = Some(id);
 		},
 		StudioAction::SyncTeam => {
 			let write_mode = if app.studio.persona == StudioPersona::Governance {
@@ -717,35 +812,34 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				WriteMode::InteractiveWrite
 			};
 			let bridge = StdioBridge::new(&app.studio.workspace_dir, write_mode);
-			let cmd = AidlcxCommand::SyncTeam {
-				workspace: app.studio.workspace_dir.display().to_string(),
-			};
+			let cmd =
+				AidlcxCommand::SyncTeam { workspace: app.studio.workspace_dir.display().to_string() };
 			match bridge.execute(&cmd) {
 				Ok(resp) => {
 					let dir = app.studio.workspace_dir.clone();
 					load_workspace(app, &dir);
-					app.studio.status_banner = Some((String::from("ok"), resp.message));
+					say(app, ToastLevel::Success, "Team synced", &resp.message);
 				},
 				Err(err) => {
-					// Zero-port fail-closed honesty: report bridge state cleanly & re-fold local disk shards.
+					// The team's events could not be fetched; the ones on disk still
+					// can be read.
 					let dir = app.studio.workspace_dir.clone();
 					let local = project_workspace(&dir);
 					if local.found_on_disk {
 						app.studio.snapshot = local;
 					}
-					app.studio.status_banner = Some((
-						String::from("warn"),
-						format!("Local disk shards re-folded · Zero-port stdio sync note: {err}"),
-					));
+					say(app, ToastLevel::Warning, "Couldn't sync the team", &err.to_string());
 				},
 			}
 		},
 		StudioAction::ClaimUnit { intent_id, unit_id } => {
 			if app.studio.persona == StudioPersona::Governance {
-				app.studio.status_banner = Some((
-					String::from("bad"),
-					String::from("Blocked fail-closed: Aiden Governance runs in read_only_observer mode."),
-				));
+				say(
+					app,
+					ToastLevel::Warning,
+					"Governance is read only",
+					"Claim the unit from Team or Workplane.",
+				);
 				return;
 			}
 			let mut repos = vec![String::from("payments-gateway")];
@@ -760,7 +854,7 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				&& let Some(u) = card.units.iter_mut().find(|u| u.unit_id == unit_id)
 			{
 				u.status = String::from("claimed");
-				u.owner = Some(String::from("operator@rbc.com"));
+				u.owner = Some(String::from(page::OPERATOR));
 				u.epoch += 1;
 				next_epoch = u.epoch;
 				if !u.repos.is_empty() {
@@ -775,7 +869,7 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.find(|n| n.unit_id == unit_id)
 			{
 				node.status = String::from("claimed");
-				node.owner = Some(String::from("operator@rbc.com"));
+				node.owner = Some(String::from(page::OPERATOR));
 				if let Some(first) = node.ring_agents.first_mut() {
 					first.1 = String::from("working");
 				}
@@ -796,14 +890,11 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.flat_map(|c| &c.units)
 				.filter(|u| u.status == "unclaimed" || u.status == "handed_off")
 				.count();
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!(
-					"Atomic Unit Checkout: claimed {unit_id} (epoch {next_epoch}) · worktree '{}' · agent '{}'.",
-					plan.worktree_path, plan.agent_command
-				),
-			));
 			app.studio.last_checkout = Some(plan);
+			// Claiming one is the answer to which.
+			if app.studio.selected_ask == AskType::UnitClaim {
+				app.studio.ask_reply = Some("Claim");
+			}
 		},
 		StudioAction::RequestTakeover(intent_id) => {
 			let dirty = app
@@ -815,13 +906,7 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.find(|c| c.intent_id == intent_id)
 				.is_some_and(|c| c.dirty_code_warning);
 			if dirty {
-				app.studio.pending_takeover = Some(intent_id.clone());
-				app.studio.status_banner = Some((
-					String::from("warn"),
-					format!(
-						"Dirty-code guard: '{intent_id}' has uncommitted local edits. Confirm explicit Take Over to proceed."
-					),
-				));
+				app.studio.pending_takeover = Some(intent_id);
 			} else {
 				handle_action(app, StudioAction::ConfirmTakeover(intent_id));
 			}
@@ -836,14 +921,13 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.iter_mut()
 				.find(|c| c.intent_id == intent_id)
 			{
-				card.owner = Some(String::from("operator@rbc.com"));
+				card.owner = Some(String::from(page::OPERATOR));
 				card.epoch += 1;
 				card.dirty_code_warning = false;
-				app.studio.status_banner = Some((
-					String::from("ok"),
-					format!("Took over intent '{intent_id}' cleanly (new epoch {}).", card.epoch),
-				));
 			}
+		},
+		StudioAction::CancelTakeover => {
+			app.studio.pending_takeover = None;
 		},
 		StudioAction::HandoffIntent(intent_id) => {
 			if let Some(card) = app
@@ -858,42 +942,28 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				card.queue_bucket = aiden_aidlcx_view::QueueBucket::ReadyForHandoff;
 				card.handoff_target = Some(String::from("squad-oncall@rbc.com"));
 				card.epoch += 1;
-				app.studio.status_banner = Some((
-					String::from("ok"),
-					format!(
-						"Handed off '{intent_id}' to squad-oncall@rbc.com (HANDOFF.md + WIP ref queued, epoch {}).",
-						card.epoch
-					),
-				));
 			}
 		},
 		StudioAction::ForkIntent(source_id) => {
-			let new_id = format!("{source_id}-fork");
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!(
-					"Prepared non-destructive Fork Intent '{new_id}' preserving Inception contracts & forkedFrom lineage."
-				),
-			));
+			say(
+				app,
+				ToastLevel::Info,
+				"Nothing is forked yet",
+				&format!("{source_id}-fork would keep the approved contracts and a link back."),
+			);
 		},
 		StudioAction::PinArtifact(art) => {
 			let label = art.label.clone();
 			app.studio.snapshot.pinned_artifacts.insert(0, art);
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!("Pinned QuotedArtifact '{label}' for Universal Click-to-Steer."),
-			));
+			app.studio.last_click4_prompt = None;
+			say(app, ToastLevel::Success, "Pinned for the agent", &label);
 		},
 		StudioAction::DispatchClick4 => {
 			if let Some(art) = app.studio.snapshot.pinned_artifacts.first() {
 				let prompt = art.to_click4_prompt(
 					"Apply locked specification curve and re-run TS-1 storm verification.",
 				);
-				app.studio.last_click4_prompt = Some(prompt.clone());
-				app.studio.status_banner = Some((
-					String::from("ok"),
-					format!("Dispatched Click-4 redirect with pinned artifact '{}'.", art.label),
-				));
+				app.studio.last_click4_prompt = Some(prompt);
 			}
 		},
 		StudioAction::OpenRealWorkplane => {
@@ -904,32 +974,14 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				let _ = app.session.new_workplane();
 			}
 		},
-		StudioAction::SimAdjust { clients_delta, backoff_delta, jitter_delta, breaker_delta } => {
-			let p = &mut app.studio.desk.simulator;
-			p.client_count = (p.client_count as i32 + clients_delta).clamp(10, 200) as u32;
-			p.backoff_base_ms = (p.backoff_base_ms as i32 + backoff_delta).clamp(50, 2000) as u32;
-			p.jitter_pct = (p.jitter_pct as i32 + jitter_delta).clamp(0, 100) as u32;
-			p.circuit_breaker_pct =
-				(p.circuit_breaker_pct as i32 + breaker_delta).clamp(5, 50) as u32;
+		StudioAction::SetDial(dial, value) => {
+			app.studio.desk.simulator = dial.with(app.studio.desk.simulator, value);
+		},
+		StudioAction::StepDial(dial, steps) => {
+			app.studio.desk.simulator = dial.stepped(app.studio.desk.simulator, steps);
 		},
 		StudioAction::SimPreset(name) => {
-			app.studio.desk.simulator = match name {
-				"calm" => SpecSimulatorParams {
-					client_count:        50,
-					backoff_base_ms:     400,
-					jitter_pct:          85,
-					max_retries:         3,
-					circuit_breaker_pct: 15,
-				},
-				"storm" => SpecSimulatorParams {
-					client_count:        120,
-					backoff_base_ms:     50,
-					jitter_pct:          0,
-					max_retries:         5,
-					circuit_breaker_pct: 15,
-				},
-				_ => SpecSimulatorParams::default(),
-			};
+			app.studio.desk.simulator = workbench::preset(name);
 		},
 		StudioAction::LockSpecParams => {
 			let art = app
@@ -937,35 +989,19 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.desk
 				.simulator
 				.to_locked_artifact(&app.studio.active_entity);
-			let sha = app.studio.desk.simulator.evaluate().spec_lock_sha;
 			app.studio.snapshot.pinned_artifacts.insert(0, art);
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!(
-					"Locked What-If Spec Simulator parameters into SHA-256 contract digest '{sha}' and pinned QuotedArtifact."
-				),
-			));
+			app.studio.last_click4_prompt = None;
 		},
 		StudioAction::CloneZeroDataBlueprint(target) => {
-			let count = app.studio.desk.clone_zero_data_blueprint(&target);
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!(
-					"Cloned Zero-Data Blueprint to {target} (0 client bytes moved; total clones: {count}). Amber blocker cleared."
-				),
-			));
+			app.studio.desk.clone_zero_data_blueprint(&target);
+		},
+		StudioAction::OpenSignal(id) => {
+			app.studio.open_signal = Some(id);
 		},
 		StudioAction::ToggleKillSwitch(card_id) => {
-			if let Some(halted) = app.studio.desk.toggle_kill_switch(&card_id) {
-				app.studio.status_banner = Some((
-					if halted { String::from("bad") } else { String::from("ok") },
-					if halted {
-						format!("1-Second Governance Kill-Switch ENGAGED on '{card_id}' — signal muted immediately.")
-					} else {
-						format!("Governance Kill-Switch released on '{card_id}' — live signal resumed.")
-					},
-				));
-			}
+			app.studio.desk.toggle_kill_switch(&card_id);
+			// It stays up, so the same place resumes it.
+			app.studio.open_signal = Some(card_id);
 		},
 		StudioAction::RecordVoiceWish { signal_ref, transcript } => {
 			let entity = app.studio.active_entity.clone();
@@ -973,13 +1009,7 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				.studio
 				.desk
 				.add_voice_wish(&entity, &signal_ref, &transcript);
-			app.studio.status_banner = Some((
-				String::from("ok"),
-				format!(
-					"Pinned 10-Second Floor Voice-Wish {} ({}) directly into Aiden Workbench Intake Queue.",
-					wish.id, wish.signal_ref
-				),
-			));
+			say(app, ToastLevel::Success, "Sent to the Workbench", &wish.transcript);
 		},
 		StudioAction::SimulateDlpTransfer { src, dst } => {
 			let allowed = evaluate_dlp_transfer(
@@ -989,10 +1019,12 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				"RFQ #88412 Thames Liability Driven Fund 5Y Gilt spread 4.18%",
 			);
 			if allowed {
-				app.studio.status_banner = Some((
-					String::from("ok"),
-					format!("Ring-Fence DLP check ALLOWED transfer {src} -> {dst}."),
-				));
+				say(
+					app,
+					ToastLevel::Success,
+					"The ring-fence let it through",
+					&format!("{} to {}", page::place(&src), page::place(&dst)),
+				);
 			}
 		},
 		StudioAction::ExportDossier(out_override) => {
@@ -1018,56 +1050,35 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 			match build_dossier(&inputs) {
 				Ok(dossier) => {
 					let manifest_valid = verify_dossier_manifest(&dossier).is_ok();
-					let short_sha: String = dossier.manifest_sha256.chars().take(16).collect();
 					if let Some(dir) = out_override {
 						let target = PathBuf::from(&dir);
 						match write_dossier_bundle(&target, &dossier, ExportFormat::All) {
 							Ok(receipt) => {
 								let count = receipt.files.len() + 1;
 								app.studio.last_dossier = Some(DossierSummary {
-									dossier_id:      receipt.dossier_id.clone(),
-									manifest_sha256: receipt.manifest_sha256.clone(),
-									out_dir:         Some(dir.clone()),
-									files_written:   count,
+									dossier_id: receipt.dossier_id,
+									manifest_sha256: receipt.manifest_sha256,
+									out_dir: Some(dir),
+									files_written: count,
 									manifest_valid,
 								});
-								app.studio.status_banner = Some((
-									String::from("ok"),
-									format!(
-										"Sealed Regulatory Flight Recorder Dossier {} ({count} files in '{}') · sha256:{short_sha}...",
-										receipt.dossier_id, dir
-									),
-								));
 							},
 							Err(err) => {
-								app.studio.status_banner = Some((
-									String::from("bad"),
-									format!("Failed exporting dossier bundle: {err}"),
-								));
+								say(app, ToastLevel::Error, "The dossier wasn't written", &err.to_string());
 							},
 						}
 					} else {
 						app.studio.last_dossier = Some(DossierSummary {
-							dossier_id:      dossier.dossier_id.clone(),
-							manifest_sha256: dossier.manifest_sha256.clone(),
-							out_dir:         None,
-							files_written:   0,
+							dossier_id: dossier.dossier_id,
+							manifest_sha256: dossier.manifest_sha256,
+							out_dir: None,
+							files_written: 0,
 							manifest_valid,
 						});
-						app.studio.status_banner = Some((
-							String::from("ok"),
-							format!(
-								"Sealed & verified Regulatory Flight Recorder Dossier {} · manifest sha256:{short_sha}...",
-								dossier.dossier_id
-							),
-						));
 					}
 				},
 				Err(err) => {
-					app.studio.status_banner = Some((
-						String::from("bad"),
-						format!("Failed building Regulatory Dossier: {err}"),
-					));
+					say(app, ToastLevel::Error, "The dossier couldn't be built", &err.to_string());
 				},
 			}
 		},
@@ -1091,26 +1102,16 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 						})
 						.unwrap_or_else(|_| String::from("aiden://pair?v=amcp1"));
 					app.studio.amcp_status = Some(AmcpStatusSummary {
-						protocol:      report.protocol.clone(),
+						protocol:      report.protocol,
 						passed_checks: passed,
 						total_checks:  total,
 						all_passed:    report.all_passed,
-						fingerprint:   report.fingerprint.clone(),
+						fingerprint:   report.fingerprint,
 						pairing_uri:   uri,
 					});
-					app.studio.status_banner = Some((
-						if report.all_passed { String::from("ok") } else { String::from("bad") },
-						format!(
-							"AMCP {} live self-test: {passed}/{total} checks passed (Ed25519 + replay + UK-LDN->EU-FRA DLP + self-approval ban).",
-							PROTOCOL_VERSION
-						),
-					));
 				},
 				Err(err) => {
-					app.studio.status_banner = Some((
-						String::from("bad"),
-						format!("AMCP self-test failed: {err}"),
-					));
+					say(app, ToastLevel::Error, "The phone test couldn't run", &err.to_string());
 				},
 			}
 		},
@@ -1140,21 +1141,6 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				null_ci95_low:      null.chat_timing.ci95_low,
 				gate_passed:        lmd.falsification_gate_passed,
 			});
-			app.studio.status_banner = Some((
-				if lmd.falsification_gate_passed && ont.all_passed {
-					String::from("ok")
-				} else {
-					String::from("warn")
-				},
-				format!(
-					"Pure-Rust LMD ({:.0}ms): Signal {:+.3} [CI {:+.3}] VERIFIED vs Null {:+.3} [CI {:+.3}] · Ontology {ont_passed}/{ont_total} PASS.",
-					lmd.elapsed_ms,
-					sig.chat_timing.estimate,
-					sig.chat_timing.ci95_low,
-					null.chat_timing.estimate,
-					null.chat_timing.ci95_low
-				),
-			));
 		},
 		StudioAction::RunRustParityAndPilot => {
 			let tck = run_bare_git_tck();
@@ -1173,75 +1159,132 @@ pub(super) fn handle_action(app: &mut Aiden, action: StudioAction) {
 				gate_turnaround_min:    scorecard.median_gate_turnaround_minutes,
 				cutover_verdict:        verdict.as_str().to_owned(),
 			});
-			app.studio.status_banner = Some((
-				if verdict.is_ready() && tck.all_passed {
-					String::from("ok")
-				} else {
-					String::from("warn")
-				},
-				format!(
-					"Pure-Rust AIDLCx Bare-Git TCK: {}/{} PASS ({:.1}% parity) · Pilot Lead-Time -{:.1}% · Verdict: {}.",
-					tck.drills_passed,
-					tck.drills_total,
-					tck.parity_pct,
-					scorecard.lead_time_compression_pct,
-					verdict.as_str()
-				),
-			));
 		},
 		StudioAction::DismissDlp => {
 			app.studio.dlp_alert = None;
 		},
-		StudioAction::DismissBanner => {
-			app.studio.status_banner = None;
-		},
 	}
 }
 
-/// Synchronizes `<html>` classes, Global Ribbon, DLP Alert Bar, and the active Studio surface.
-pub fn sync(app: &mut Aiden) {
-	let html = app.ui.root();
-	let phone = super::phone::on(app);
-	let embed = app.is_embed();
-	let show_ribbon = app.studio.ribbon_visible && !phone && !embed;
-	let zero_term = show_ribbon && app.studio.persona.is_zero_terminal();
-	let has_dlp = show_ribbon && app.studio.dlp_alert.is_some();
-	app.ui.toggle_class(html, "ad-ribbon-on", show_ribbon);
-	app.ui.toggle_class(html, "ad-zero-term", zero_term);
-	app.ui.toggle_class(html, "ad-dlp-on", has_dlp);
+/// Whether the window has the sidebar that lists the places: every desktop
+/// window but the quick terminal.
+pub(super) const fn present(app: &Aiden) -> bool {
+	!super::phone::on(app) && !app.is_embed() && !app.is_quick()
+}
 
-	if !show_ribbon {
+/// Whether the sidebar's foot has the inbox and Settings. The dock keeps both
+/// in its capsule, and Rail's own column of tabs among its rows.
+pub(super) fn foot(app: &Aiden) -> bool {
+	present(app)
+		&& match super::shell::chrome(app) {
+			Layout::Dock => false,
+			Layout::Rail => super::vtabs::vertical(app),
+			Layout::Float | Layout::Tiles | Layout::Studio => true,
+		}
+}
+
+/// The places at the sidebar's head.
+pub(super) const fn places(app: &Aiden) -> NodeId {
+	app.studio.places_root
+}
+
+/// Whether the sidebar's menu of legal entities is open.
+pub(super) fn menu_open(app: &Aiden) -> bool {
+	app.studio
+		.entity_menu
+		.is_some_and(|menu| menu.is_open(&app.ui))
+}
+
+/// Whether a page covers the terminals: they are hidden, so no key is theirs.
+pub(super) fn page_open(app: &Aiden) -> bool {
+	app.studio.surface != StudioSurface::Terminals && present(app)
+}
+
+/// Whether something stands over the terminals: a page, or Settings, which is
+/// one beside the sidebar.
+pub(super) fn covered(app: &Aiden) -> bool {
+	page_open(app) || (present(app) && super::prefs::is_open(app))
+}
+
+/// Whether the window shows no terminal at all: its place has none to go back
+/// to.
+pub(super) const fn no_terminals(app: &Aiden) -> bool {
+	present(app) && app.studio.persona.is_zero_terminal()
+}
+
+/// Shows the terminals again, where the persona has any: the open page goes,
+/// and Settings with it.
+pub(super) fn leave_page(app: &mut Aiden) {
+	if app.studio.persona.is_zero_terminal() {
 		return;
 	}
+	app.studio.surface = StudioSurface::Terminals;
+	if present(app) && super::prefs::is_open(app) {
+		super::prefs::close(app);
+	}
+}
 
-	ribbon::render(app);
+/// The height of the sidebar's head, which the window's traffic lights stand
+/// in (window px); `None` for a window without the places.
+pub(super) fn titlebar_height(app: &Aiden) -> Option<f64> {
+	present(app).then(|| (40.0 * f64::from(super::zoom::factor(app))).max(28.0))
+}
 
-	let surface = app.studio.surface;
-	let show_panel = surface != StudioSurface::Terminals;
-	let panel_root = app.studio.panel_root;
-	let panes = [
-		(StudioSurface::RunControl, app.studio.pane_run_control),
-		(StudioSurface::TeamWorkspace, app.studio.pane_team),
-		(StudioSurface::WorkplaneDeck, app.studio.pane_workplane),
-		(StudioSurface::Workbench, app.studio.pane_workbench),
-		(StudioSurface::Desk, app.studio.pane_desk),
-		(StudioSurface::Governance, app.studio.pane_governance),
-	];
-
-	if show_panel {
-		app.ui.remove_attr(panel_root, "hidden");
-	} else {
-		app.ui.set_attr(panel_root, "hidden", "");
+/// Sets the `<html>` classes the window's frame follows and draws the places,
+/// the ring-fence's bar and the open page.
+pub fn sync(app: &mut Aiden) {
+	// A tab, split or block the user opens or picks shows; one that ended under
+	// a page (its shell exited) leaves the page alone.
+	let block = app.session.focus_id();
+	let was = std::mem::replace(&mut app.studio.block, block);
+	if was != block
+		&& was.is_some_and(|id| app.session.pane(id).is_some())
+		&& !app.studio.persona.is_zero_terminal()
+	{
+		app.studio.surface = StudioSurface::Terminals;
+		// Settings saves as it closes, which is no part of a presentation.
+		if super::prefs::is_open(app) {
+			super::defer(&mut app.ui, leave_page);
+		}
+	}
+	let html = app.ui.root();
+	let on = present(app);
+	let page = page_open(app);
+	let had_page = app.ui.has_class(html, "ad-page");
+	app.ui.toggle_class(html, "ad-page", page);
+	app.ui
+		.toggle_class(html, "ad-zero-term", on && app.studio.persona.is_zero_terminal());
+	if page && !had_page {
+		let in_pane = |f| app.ui.closest(f, ".tn-pane").is_some();
+		if app.ui.focused().is_some_and(in_pane) {
+			app.ui.blur();
+		}
+	} else if had_page && !page {
+		super::stage::focus_grid(app);
 	}
 
-	for (kind, node) in panes {
-		if kind == surface {
+	let surface = app.studio.surface;
+	let s = &app.studio;
+	for (node, shows) in [
+		(s.panel_root, page),
+		(s.pane_run_control, surface == StudioSurface::RunControl),
+		(s.pane_team, surface == StudioSurface::TeamWorkspace),
+		(s.pane_workplane, surface == StudioSurface::WorkplaneDeck),
+		(s.pane_workbench, surface == StudioSurface::Workbench),
+		(s.pane_desk, surface == StudioSurface::Desk),
+		(s.pane_governance, surface == StudioSurface::Governance),
+	] {
+		if shows {
 			app.ui.remove_attr(node, "hidden");
 		} else {
 			app.ui.set_attr(node, "hidden", "");
 		}
 	}
-
+	if !on {
+		return;
+	}
+	places::render(app);
+	fence::render(app);
 	match surface {
 		StudioSurface::Terminals => {},
 		StudioSurface::RunControl => run_control::render(app, app.studio.pane_run_control),
@@ -1330,13 +1373,15 @@ pub enum StudioOp {
 	/// Switch persona mode (`code`, `workbench`, `desk`, `governance`).
 	#[op("studio mode {persona}")]
 	Mode(String),
-	/// Open a Studio surface (`terminals`, `aidlcx`, `team`, `workplane`, `workbench`, `desk`, `governance`).
+	/// Open a Studio surface (`terminals`, `aidlcx`, `team`, `workplane`,
+	/// `workbench`, `desk`, `governance`).
 	#[op("studio view {surface}")]
 	View(String),
 	/// Switch active Role Lens (`business`, `architecture`, `engineering`).
 	#[op("studio lens {lens}")]
 	Lens(String),
-	/// Set active Legal-Entity Ring-Fence (`CA-TOR`, `UK-LDN`, `EU-FRA`, `US-NYC`, `ZERO-DATA-BLUEPRINT`).
+	/// Set active Legal-Entity Ring-Fence (`CA-TOR`, `UK-LDN`, `EU-FRA`,
+	/// `US-NYC`, `ZERO-DATA-BLUEPRINT`).
 	#[op("studio entity {entity}")]
 	Entity(String),
 	/// Project a real on-disk AI-DLC workspace directory.
@@ -1348,7 +1393,8 @@ pub enum StudioOp {
 	/// Toggle the 1-second governance kill-switch on a Desk signal card ID.
 	#[op("studio killswitch {card_id}")]
 	KillSwitch(String),
-	/// Record a 10-second Floor Voice-Wish from Aiden Desk into Workbench intake.
+	/// Record a 10-second Floor Voice-Wish from Aiden Desk into Workbench
+	/// intake.
 	#[op("studio voicewish {signal_ref} {transcript...}")]
 	VoiceWish(String, String),
 	/// Execute 1-click Atomic Unit Checkout for an intent and unit ID.
@@ -1363,13 +1409,16 @@ pub enum StudioOp {
 	/// Pin a sample Click-to-Steer `QuotedArtifact` and dispatch Click-4.
 	#[op("studio pin-spec")]
 	PinSpec,
-	/// Select one of the 9 `ask` forms (`scope-confirm`, `package-approval`, `unit-claim`, ...).
+	/// Select one of the 9 `ask` forms (`scope-confirm`, `package-approval`,
+	/// `unit-claim`, ...).
 	#[op("studio ask {ask_type}")]
 	Ask(String),
-	/// Build & verify (and optionally export) a Phase 4 Regulatory Flight Recorder Dossier.
+	/// Build & verify (and optionally export) a Phase 4 Regulatory Flight
+	/// Recorder Dossier.
 	#[op("studio export-dossier [{out_dir}]")]
 	ExportDossier(Option<String>),
-	/// Run the live zero-mock `amcp/v1` Ed25519 + replay + ring-fence DLP self-test.
+	/// Run the live zero-mock `amcp/v1` Ed25519 + replay + ring-fence DLP
+	/// self-test.
 	#[op("studio amcp-selftest")]
 	AmcpSelftest,
 	/// Run the live pure-Rust LMD point-process GLM falsification & guardrailed Ontology self-test.
@@ -1459,7 +1508,7 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 				.into_iter()
 				.find(|a| a.as_str().eq_ignore_ascii_case(raw.trim()))
 				.ok_or_else(|| CommandError::Failed(format!("unknown ask type '{raw}'")))?;
-			app.studio.selected_ask = found;
+			handle_action(app, StudioAction::SelectAsk(found));
 		},
 		StudioOp::ExportDossier(out_dir) => {
 			handle_action(app, StudioAction::ExportDossier(out_dir));
@@ -1479,18 +1528,13 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 }
 
 /// Helper to build a [`QuotedArtifact`] for a Desk signal or Construction unit.
-pub(super) fn make_signal_pin(
-	signal_id: &str,
-	bucket: &str,
-	headline: &str,
-	entity: &str,
-) -> QuotedArtifact {
+fn make_signal_pin(signal_id: &str, bucket: &str, headline: &str, entity: &str) -> QuotedArtifact {
 	QuotedArtifact {
 		kind:       QuotedSourceKind::DeskSignal,
 		reference:  format!("aiden-desk/signals/{signal_id}"),
 		line_start: None,
 		line_end:   None,
-		label:      format!("Desk Signal · {bucket}"),
+		label:      format!("Desk signal, {bucket}"),
 		excerpt:    headline.to_owned(),
 		entity_tag: entity.to_owned(),
 	}

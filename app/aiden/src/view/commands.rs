@@ -1039,8 +1039,8 @@ pub enum Command {
 		icon = Icon::TabsV,
 	)]
 	Tabs(TabOrientation),
-	/// Hide the vertical tab column to a strip at the window's edge, or show
-	/// it again ([`super::sidebar::toggle`]).
+	/// Fold the sidebar to its icons, or open it again
+	/// ([`super::sidebar::toggle`]).
 	#[key(id = "toggle_sidebar", label = "core.commands.toggle_sidebar", icon = Icon::TabsV)]
 	Sidebar,
 	/// When panes wear their headers.
@@ -1910,8 +1910,8 @@ impl Command {
 			Self::KeepQuick => super::quick::keeps(app),
 			#[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
 			Self::KeepQuick => false,
-			// A column to hide: tabs down the side.
-			Self::Sidebar => vtabs::vertical(app),
+			// A sidebar to fold.
+			Self::Sidebar => super::sidebar::hidden(app).is_some(),
 			// The focused pane shows a chat with a prompt.
 			Self::ReplyStart => app
 				.session
@@ -1988,6 +1988,67 @@ impl Command {
 		matches!(self, Self::ClosePane | Self::CloseTab | Self::CloseSession | Self::Quit)
 	}
 
+	/// Whether it acts on the terminals where they stand, which a page covers.
+	/// One that opens or picks a block brings them up by itself.
+	const fn on_stage(self) -> bool {
+		matches!(
+			self,
+			Self::Find
+				| Self::Files
+				| Self::FocusFiles
+				| Self::FocusFileTree
+				| Self::FocusChanges
+				| Self::FocusBranches
+				| Self::RevealActiveFile
+				| Self::RevealCwd
+				| Self::FilesPin
+				| Self::FilesFilter
+				| Self::FilesCollapseAll
+				| Self::FilesToggleHidden
+				| Self::Peek
+				| Self::MissionControl
+				| Self::ParkPane
+				| Self::ParkedPanes
+				| Self::Zoom
+				| Self::BroadcastInput
+				| Self::Equalize
+				| Self::GrowPane
+				| Self::ShrinkPane
+				| Self::SizePane(_)
+				| Self::MovePane(_)
+				| Self::Pip
+				| Self::PipOver
+				| Self::PipStashAll
+				| Self::PipDock(_)
+				| Self::PipCorner(_)
+				| Self::PromptUp
+				| Self::PromptDown
+				| Self::ReplyStart
+				| Self::EditDraft
+				| Self::FocusGlance
+				| Self::LineUp
+				| Self::LineDown
+				| Self::PageUp
+				| Self::PageDown
+				| Self::ScrollTop
+				| Self::ScrollBottom
+				| Self::OpenScrollback
+				| Self::FoldOutput
+				| Self::SelectAll
+				| Self::Clear
+				| Self::Restart
+				| Self::RecordPane
+				| Self::HibernatePane
+				| Self::WakePane
+				| Self::GotoDirectory
+				| Self::InsertPath
+				| Self::InspectPage
+				| Self::FocusAddress
+				| Self::WidgetBar
+				| Self::EditWidgets
+		)
+	}
+
 	/// Runs the command and re-renders.
 	pub fn run(self, app: &mut Aiden) {
 		let _span = tracing::trace_span!("ui_command", kind = self.id()).entered();
@@ -2012,6 +2073,13 @@ impl Command {
 			tracing::debug!(kind = self.id(), "view operation requested");
 		}
 		menus::close(app);
+		// A place without a terminal has none to show it on.
+		if self.on_stage() && super::studio::covered(app) {
+			super::studio::leave_page(app);
+			if super::studio::covered(app) {
+				return;
+			}
+		}
 		// Unwritten database changes ask first; the answer quits.
 		if self == Self::Quit && super::sqlite::guard_quit(app) {
 			return;

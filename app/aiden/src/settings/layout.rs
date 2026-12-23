@@ -15,35 +15,36 @@ use aiden_surface::Intro;
 pub struct Gaps {
 	/// Between two cards.
 	pub pane: u8,
-	/// Between a card and the window's side or foot.
+	/// Between the raised panel, or the outer cards, and the window's edges.
 	pub edge: u8,
 }
 
 /// How much chrome frames the terminals, switched at runtime (palette, ⌃⌘L).
 ///
-/// Every layout is terminal-first (the window is the terminal, a
-/// tab bar above it, the dock's at its foot) and shows the same tabs and
-/// panes. A layout name a settings file no longer knows loads as the
+/// Every layout has the sidebar and one raised panel, and shows the same tabs
+/// and panes; they differ in where the tabs along the top and the pane tools
+/// stand. A layout name a settings file no longer knows loads as the
 /// default. Automation names it by its word (`Display`, `FromStr`:
 /// `layout rail`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Grammar)]
 pub enum Layout {
-	/// Arc: two-line tabs down the left edge on the glass, no top bar.
+	/// Two-line tabs down the sidebar, no top bar.
 	#[op("rail")]
 	Rail,
-	/// Zen: the terminal fills the window; a glass pill holds the tabs and
+	/// Zen: the terminal fills the panel; a glass pill holds the tabs and
 	/// fades while you type.
 	#[op("float")]
 	Float,
-	/// Tiling: every pane its own card on the glass: the default.
-	#[default]
+	/// Tiling: every pane its own card on the ground, the tools in a bar over
+	/// them.
 	#[op("tiles")]
 	Tiles,
-	/// Studio: tabs as pills inside a 38px titlebar, every pane
-	/// headed (title, split buttons), the whole window one tinted surface.
+	/// Studio, the default: the panes fill the raised panel, tabs along the top
+	/// as pills in its first row.
+	#[default]
 	#[op("studio")]
 	Studio,
-	/// Dock: the terminals fill the window; one ink capsule at its foot
+	/// Dock: the terminals fill the panel; one ink capsule at its foot
 	/// holds the session, the tabs and a command field, and the palette
 	/// rises from where it stands.
 	#[op("dock")]
@@ -175,10 +176,10 @@ impl PaneHeaders {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, Grammar)]
 pub enum TabOrientation {
 	/// Along the top: the layout's own tab bar.
-	#[default]
 	#[op("horizontal")]
 	Horizontal,
-	/// Down the left edge: every session's tabs grouped, with a filter.
+	/// Down the sidebar, the default: every session's tabs grouped.
+	#[default]
 	#[op("vertical")]
 	Vertical,
 }

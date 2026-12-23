@@ -59,8 +59,8 @@
 		/* a StageOverlay top layer (needs/mod.rs `mount`): over the stage, under menus, sheets and modals */
 		&.stage {
 			position: fixed;
-			top: calc(var(--tn-bar, 38px) / var(--tn-zoom, 1) + 10px);
-			right: 12px;
+			top: var(--float-t);
+			right: var(--float-r);
 			width: var(--plat-w);
 			max-width: calc(100vw / var(--tn-zoom, 1) - 24px);
 			zoom: var(--tn-zoom, 1);
@@ -270,7 +270,7 @@
 			box-sizing: border-box;
 			border-radius: var(--plat-r);
 			background-color: var(--pop-fill);
-			backdrop-filter: glass(frosted, var(--glass-tint));
+			backdrop-filter: var(--pop-frost);
 			box-shadow: var(--plat-shadow);
 			color: var(--t1);
 			/* it stands, leans and travels on its bottom edge: the edge a folded

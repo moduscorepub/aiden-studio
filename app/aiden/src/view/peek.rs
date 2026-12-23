@@ -503,6 +503,11 @@ pub(in crate::view) fn install(app: &mut Aiden) {
 	reactive::install::<Peek>(&mut app.ui, app.peek.root, ());
 }
 
+/// How deep the view is, or is on its way to.
+pub const fn level(app: &Aiden) -> Level {
+	app.peek.level
+}
+
 /// Whether the peek or Mission Control is open (or closing).
 pub fn is_open(app: &Aiden) -> bool {
 	app.peek.level != Level::Closed || app.peek.pos > 0.0
@@ -591,7 +596,7 @@ fn swipe_deferred(app: &mut Aiden, way: Way, phase: ScrollPhase, progress: f32) 
 				Way::Deeper => level != Level::Mission,
 				Way::Back => level != Level::Closed,
 			};
-			if !room || (app.session.tab().is_none() && level == Level::Closed) {
+			if !room || (nothing_to_show(app) && level == Level::Closed) {
 				return;
 			}
 			app.peek.gesture = Some((level, way));
@@ -622,7 +627,7 @@ fn swipe_deferred(app: &mut Aiden, way: Way, phase: ScrollPhase, progress: f32) 
 				},
 				// A discrete three-finger swipe: one level.
 				None if committed => {
-					if way == Way::Deeper && app.session.tab().is_none() && level == Level::Closed {
+					if way == Way::Deeper && nothing_to_show(app) && level == Level::Closed {
 						return;
 					}
 					if level == Level::Closed {
@@ -646,6 +651,10 @@ fn swipe_deferred(app: &mut Aiden, way: Way, phase: ScrollPhase, progress: f32) 
 pub fn go(app: &mut Aiden, to: Level, spring: bool) {
 	let from = app.peek.level;
 	if from == Level::Closed && to != Level::Closed {
+		// A place without a terminal has none to show.
+		if super::studio::no_terminals(app) {
+			return;
+		}
 		open_views(app);
 		let root = app.peek.root;
 		app.ui.show_top_layer(
@@ -720,6 +729,10 @@ pub fn toggle_mission(app: &mut Aiden) {
 /// Opens `level` at rest, without motion (scenarios).
 pub fn show(app: &mut Aiden, level: Level) {
 	go(app, level, false);
+	// A place without a terminal has none to show.
+	if app.peek.level != level {
+		return;
+	}
 	app.peek.pos = level.at();
 	app.peek.motion = Motion::Still;
 	apply(app);
@@ -732,6 +745,7 @@ pub fn show(app: &mut Aiden, level: Level) {
 /// from the thumbnail into its own rect while the overlay fades.
 fn activate(app: &mut Aiden, index: usize, thumb: NodeId) {
 	let card = app.ui.rect(thumb).raw();
+	super::studio::leave_page(app);
 	app.session.select_tab(index);
 	zoom_in(app, card, crate::layout::FULL);
 }
@@ -741,6 +755,7 @@ fn activate(app: &mut Aiden, index: usize, thumb: NodeId) {
 /// overlay fades.
 fn open_block(app: &mut Aiden, pane: u64, thumb: NodeId) {
 	let card = app.ui.rect(thumb).raw();
+	super::studio::leave_page(app);
 	app.session.focus(pane);
 	let stage = app.peek.geometry.stage;
 	let place = app
@@ -787,9 +802,16 @@ fn zoom_in(app: &mut Aiden, card: Rect, place: Rect) {
 	apply(app);
 }
 
-/// Makes the overlay's views current before it shows; a tab swipe under
-/// way or the parked panes' hand gives the stage up first.
+/// Whether the window has no tab to show, or a place without a terminal is
+/// open.
+fn nothing_to_show(app: &Aiden) -> bool {
+	app.session.tab().is_none() || super::studio::no_terminals(app)
+}
+
+/// Makes the overlay's views current before it shows; an open page, a tab
+/// swipe under way or the parked panes' hand gives the stage up first.
 fn open_views(app: &mut Aiden) {
+	super::studio::leave_page(app);
 	super::tabswipe::settle(app);
 	super::park::close_now(app);
 	let root = app.peek.root;
