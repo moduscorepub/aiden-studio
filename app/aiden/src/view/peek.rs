@@ -669,6 +669,10 @@ pub fn go(app: &mut Aiden, to: Level, spring: bool) {
 		});
 	}
 	app.peek.level = to;
+	if (from == Level::Closed) != (to == Level::Closed) {
+		// They leave the panel to the overview, and are back once it closes.
+		super::studio::render_floats(app);
+	}
 	if to != Level::Closed {
 		sync_views(app);
 		// The selection starts on the active tab (its focused block).

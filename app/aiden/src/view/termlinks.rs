@@ -16,6 +16,11 @@
 //! ⌘-click opens a file in a file block at the line and column (⌘⌥: in a
 //! split beside), a directory in the Files pane. URLs are the grid's own.
 //!
+//! An ID ([`inst_context`]: an LEI, an intent or a Jira key) links where no
+//! file goes by its name. Its card shows once the pointer has rested on it
+//! ([`REST`]) and goes with the pointer; ⌘-click keeps it open. What it stands
+//! for is known here, so it links whichever machine the pane is on.
+//!
 //! Paths resolve against the pane's directory (OSC 7) and `~` on the
 //! pane's host: a remote host's pane links that host's files, asking its
 //! file hub whether they exist and opening them there. A pane whose shell
@@ -43,6 +48,7 @@
 
 use std::{
 	fmt::Write as _,
+	ops::Range,
 	path::{Path, PathBuf},
 };
 
@@ -54,7 +60,11 @@ use aiden_termview::{
 	pathlink::{Found, at, quoted},
 };
 use aiden_ui::{
-	Document, EventKind, Modifiers, NodeId, PointerButton, Tag, css::Property as P, gfx::Rect, ui,
+	Document, EventKind, Modifiers, NodeId, PointerButton, Tag,
+	css::Property as P,
+	gfx::Rect,
+	input::{HoverTiming, HoverWatch},
+	ui,
 };
 
 use super::{
@@ -62,6 +72,10 @@ use super::{
 	file::{self, FileRef, Open, Where},
 	phone,
 	services::Capability,
+	studio::{
+		self,
+		inst_context::{self, InstGlimpse},
+	},
 };
 use crate::{
 	files::wire::EntryKind,
@@ -77,6 +91,10 @@ pub(in crate::view) fn install(app: &mut Aiden) {
 /// How long a click on a path whose existence is still being checked waits
 /// to open it (ms).
 const ARM_MS: f64 = 800.0;
+/// How the card on an ID comes and goes: after the rest the app's other hover
+/// cards wait for, so that the ⌘ of a shortcut shows none, and gone with the
+/// pointer.
+const REST: HoverTiming = HoverTiming { delay: 350.0, warm: 200.0, grace: 0.0 };
 /// The underline's distance above the cell's bottom edge, in cell heights
 /// (just under the baseline at any font size).
 const UNDERLINE_LIFT: f32 = 0.18;
@@ -98,6 +116,10 @@ pub struct TermLinks {
 	over:               Option<Over>,
 	/// The path under the pointer, if any.
 	target:             Target,
+	/// The ID under the pointer, where no file goes by its name.
+	id:                 Option<Id>,
+	/// The pointer's rest on it.
+	rest:               HoverWatch<()>,
 	/// A click owns its destination until the stat request completes.
 	armed:              Option<PendingOpen>,
 	/// Existence answers and the worker.
@@ -211,18 +233,44 @@ struct Row {
 	cells: Vec<u32>,
 }
 
-/// The link under the pointer.
-#[derive(Default)]
-struct Target {
-	/// The pane containing the active path.
-	pane:  Option<u64>,
-	/// Origin and stride of the wrapped line containing the path.
+/// The character under the pointer, in the line read for its body ([`Row`]).
+#[derive(Clone, Copy)]
+struct Here {
+	/// The line's first visible row.
+	row:   u16,
+	/// The screen's width in columns.
+	width: u16,
+	/// Its place in the line.
+	at:    usize,
+}
+
+/// The cells a link covers.
+#[derive(Clone, Copy, Default)]
+struct Span {
+	/// Origin and stride of the wrapped line containing it.
 	row:   u16,
 	width: u16,
 	/// First cell relative to the beginning of the wrapped line.
 	start: u32,
 	/// Cell after the last.
 	end:   u32,
+}
+
+/// The ID under the pointer.
+struct Id {
+	/// Its cells.
+	span: Span,
+	/// What it stands for.
+	says: InstGlimpse,
+}
+
+/// The path under the pointer.
+#[derive(Default)]
+struct Target {
+	/// The pane containing the active path.
+	pane:  Option<u64>,
+	/// Its cells.
+	span:  Span,
 	/// Pointer index for a pending quoted candidate. Only a press needs
 	/// to resolve the original token before the pointer moves.
 	token: Option<usize>,
@@ -432,7 +480,7 @@ fn answered(app: &mut Aiden) {
 }
 
 /// A press on pane `over.pane`'s body: with the link modifier, on a path
-/// that exists, opens it.
+/// that exists, opens it; on an ID, keeps its card open.
 fn press(app: &mut Aiden, over: Over, button: PointerButton, mods: Modifiers, clicks: u32) {
 	if button != PointerButton::Primary || !link_mod(mods) || clicks > 1 {
 		return;
@@ -442,6 +490,13 @@ fn press(app: &mut Aiden, over: Over, button: PointerButton, mods: Modifiers, cl
 		update(app);
 	} else {
 		set_held(app, true);
+	}
+	if let Some(id) = app.links.id.take() {
+		app.links.armed = None;
+		studio::glimpse(app, Some(&id.says), Vec2::new(over.x, over.y));
+		studio::keep_glimpse(app);
+		app.links.id = Some(id);
+		return;
 	}
 	let links = &app.links;
 	let t = &links.target;
@@ -524,15 +579,54 @@ fn hover(app: &mut Aiden, next: Option<Over>) {
 	app.links.over = next;
 }
 
-fn clear(app: &mut Aiden, over: Over) {
-	app.links.target.pane = None;
-	super::studio::clear_hover_glimpse(app);
-	if app.ui.contains(over.body) && app.ui.has_class(over.body, "link") {
-		underline(&mut app.ui, over.body, false);
-		if let Some(handle) = app.stage.grid_handle(over.pane) {
-			handle.with_grid(&mut app.ui, |grid, ui| grid.set_links(ui, &[]));
+/// Underlines `span` in the pane under the pointer, or nothing.
+fn underline_cells(app: &mut Aiden, over: Over, span: Option<Span>) {
+	if span.is_none() && !(app.ui.contains(over.body) && app.ui.has_class(over.body, "link")) {
+		return;
+	}
+	let mut cells = [(0, 0, 0); MAX_ROWS as usize];
+	let mut count = 0;
+	if let Some(span) = span {
+		let width = u32::from(span.width);
+		let mut at = span.start;
+		while at < span.end {
+			let (row, col) = (at / width, at % width);
+			let stop = span.end.min((row + 1) * width);
+			cells[count] = (span.row + row as u16, col as u16, (stop - at) as u16);
+			count += 1;
+			at = stop;
 		}
 	}
+	if let Some(handle) = app.stage.grid_handle(over.pane) {
+		handle.with_grid(&mut app.ui, |grid, ui| grid.set_links(ui, &cells[..count]));
+	}
+	underline(&mut app.ui, over.body, span.is_some());
+}
+
+fn clear(app: &mut Aiden, over: Over) {
+	app.links.target.pane = None;
+	app.links.id = None;
+	underline_cells(app, over, None);
+	rest(app, over);
+}
+
+/// Shows the card on the ID under the pointer once it has rested there, and
+/// takes it down once it left.
+fn rest(app: &mut Aiden, over: Over) {
+	let links = &mut app.links;
+	let resting = links.rest.pending().is_some();
+	links
+		.rest
+		.follow(links.id.as_ref().map(|_| ()), app.ui.now, REST, true, false);
+	if !resting && links.rest.pending().is_some() {
+		app.ui
+			.after_for(over.body, REST.delay, |doc| super::defer_tracked(doc, update));
+	}
+	let id = links.id.take();
+	let shown = links.rest.shown().is_some();
+	let says = id.as_ref().filter(|_| shown).map(|id| &id.says);
+	studio::glimpse(app, says, Vec2::new(over.x, over.y));
+	app.links.id = id;
 }
 
 /// The grid owns the painted cells. A fresh hit test also tracks layout-only
@@ -543,79 +637,63 @@ fn update(app: &mut Aiden) {
 		hover(app, None);
 		return;
 	}
-	if !app.links.held || !over.cells || find(app, over).is_none() {
+	let on = app.links.held && over.cells;
+	let Some(here) = on.then(|| find(app, over)).flatten() else {
 		clear(app, over);
 		return;
-	}
-	let Aiden { stage, links, ui, session, files, .. } = app;
+	};
+	let path = locate(app, over, here).is_some();
+	let Aiden { links, ui, session, files, .. } = app;
 	let t = &links.target;
-	match links.exists.get(t.host, &t.path) {
-		Some(Kind::File | Kind::Dir) => {
-			let Some(handle) = stage.grid_handle(over.pane) else {
-				return;
-			};
-			let mut cells = [(0, 0, 0); MAX_ROWS as usize];
-			let mut count = 0;
-			let width = u32::from(t.width);
-			let mut at = t.start;
-			while at < t.end {
-				let (row, col) = (at / width, at % width);
-				let stop = t.end.min((row + 1) * width);
-				cells[count] = (t.row + row as u16, col as u16, (stop - at) as u16);
-				count += 1;
-				at = stop;
-			}
-			handle.with_grid(ui, |grid, ui| grid.set_links(ui, &cells[..count]));
-			underline(ui, over.body, true);
-			let title = &mut links.title;
-			title.clear();
-			let _ = write!(title, "{}", t.path.display());
-			if let Some(line) = t.line {
-				let _ = write!(title, ":{line}");
-				if let Some(col) = t.col {
-					let _ = write!(title, ":{col}");
-				}
-			}
-			ui.patch_attr(over.body, "title", title.as_str());
-		},
-		kind => {
-			if kind.is_none() {
-				#[cfg(native)]
-				if !links.exists.started() {
-					links.exists.start(session.waker_for(Capability::Termlinks));
-				}
-				let _ = session;
-				let host = t.host;
-				links
-					.exists
-					.ask(host, &t.path, |path| files.stat(&FileRef { host, path: path.to_path_buf() }));
-			}
-			if ui.has_class(over.body, "link") {
-				underline(ui, over.body, false);
-				if let Some(handle) = stage.grid_handle(over.pane) {
-					handle.with_grid(ui, |grid, ui| grid.set_links(ui, &[]));
-				}
-			}
-		},
+	let kind = links.exists.get(t.host, &t.path).filter(|_| path);
+	if path && kind.is_none() {
+		#[cfg(native)]
+		if !links.exists.started() {
+			links.exists.start(session.waker_for(Capability::Termlinks));
+		}
+		let _ = session;
+		let host = t.host;
+		links
+			.exists
+			.ask(host, &t.path, |path| files.stat(&FileRef { host, path: path.to_path_buf() }));
 	}
+	let span = if let Some(Kind::File | Kind::Dir) = kind {
+		let title = &mut links.title;
+		title.clear();
+		let _ = write!(title, "{}", t.path.display());
+		if let Some(line) = t.line {
+			let _ = write!(title, ":{line}");
+			if let Some(col) = t.col {
+				let _ = write!(title, ":{col}");
+			}
+		}
+		ui.patch_attr(over.body, "title", title.as_str());
+		links.id = None;
+		Some(t.span)
+	} else {
+		// No file goes by that name, as far as is known: it may be an ID.
+		let was = links.id.take();
+		app.links.id = id_at(app, over, here, was);
+		if app.links.id.is_some() {
+			app.ui.remove_attr(over.body, "title");
+		}
+		app.links.id.as_ref().map(|id| id.span)
+	};
+	underline_cells(app, over, span);
+	rest(app, over);
 }
 
-/// Cache the parser's scratch on this body, not the last visual location.
-fn find(app: &mut Aiden, over: Over) -> Option<()> {
-	let Aiden { ui, stage, session, links, .. } = app;
+/// The character under the pointer; `None` off the text, and on a URL (plain or
+/// OSC 8), which is the grid's to open. Cache the parser's scratch on this
+/// body, not the last visual location.
+fn find(app: &mut Aiden, over: Over) -> Option<Here> {
+	let Aiden { ui, stage, session, .. } = app;
 	let handle = stage.grid_handle(over.pane)?;
 	let pane = session.pane(over.pane)?;
-	// A directory on yet another machine (ssh from the pane): nothing
-	// here can reach its files.
-	if pane.dir.host.is_some() {
-		return None;
-	}
-	let host = hosts::host_of(pane.id);
 	let screen = pane.term.as_ref().or(pane.ended.as_ref())?.screen();
 	let (row, col) = handle
 		.with_grid(ui, |grid, ui| cell_at(ui, grid, screen, over.x, over.y))
 		.flatten()?;
-	// A URL (plain or OSC 8) is the grid's to open.
 	if screen.url_at(row, col).is_some() {
 		return None;
 	}
@@ -627,34 +705,51 @@ fn find(app: &mut Aiden, over: Over) -> Option<()> {
 		}
 		ui.state_mut::<Row>(body).unwrap().read(screen, first, rows);
 	});
+	let at = ui
+		.state::<Row>(over.body)?
+		.index(u32::from(row - first) * u32::from(width) + u32::from(col))?;
+	Some(Here { row: first, width, at })
+}
+
+/// Makes the path under the pointer the target; `None` where there is none.
+fn locate(app: &mut Aiden, over: Over, here: Here) -> Option<()> {
+	let Aiden { ui, session, links, .. } = app;
+	links.target.pane = None;
+	let pane = session.pane(over.pane)?;
+	// A directory on yet another machine (ssh from the pane): nothing
+	// here can reach its files.
+	if pane.dir.host.is_some() {
+		return None;
+	}
+	let host = hosts::host_of(pane.id);
 	let text = ui.state::<Row>(over.body)?;
-	let i = text.index(u32::from(row - first) * u32::from(width) + u32::from(col))?;
 	let home = host_home(host, &mut links.home);
 	let t = &mut links.target;
-	let Some(link) =
-		t.locate(text, i, host, &pane.dir.path, home, &mut links.written, &links.exists)
-	else {
-		if let Some(tok) = super::studio::inst_context::token_at(&text.chars, i)
-			&& let Some(glimpse) = super::studio::inst_context::resolve_token(
-				&tok,
-				&app.studio.snapshot,
-				&app.studio.active_entity,
-			)
-		{
-			app.studio.inst_glimpse = Some(glimpse);
-			app.render();
-		}
-		return None;
-	};
+	let link =
+		t.locate(text, here.at, host, &pane.dir.path, home, &mut links.written, &links.exists)?;
 	t.pane = Some(over.pane);
-	t.row = first;
-	t.width = width;
-	t.start = text.cells[link.span.start];
-	t.end = text.cells[link.span.end];
 	t.host = host;
 	t.line = link.line;
 	t.col = link.col;
+	t.span = text.span(here, link.span);
 	Some(())
+}
+
+/// The ID under the pointer. While it is still `was`, that is not looked up
+/// again.
+fn id_at(app: &Aiden, over: Over, here: Here, was: Option<Id>) -> Option<Id> {
+	if !studio::has_cards(app) {
+		return None;
+	}
+	let text = app.ui.state::<Row>(over.body)?;
+	let word = inst_context::word_at(&text.chars, here.at)?;
+	let span = text.span(here, word.clone());
+	let word: String = text.chars[word].iter().collect();
+	let says = match was {
+		Some(was) if was.says.token.eq_ignore_ascii_case(&word) => was.says,
+		_ => inst_context::resolve_token(&word, &app.studio.snapshot, &app.studio.active_entity)?,
+	};
+	Some(Id { span, says })
 }
 
 /// Another machine's `~` stays as written: its hub expands it.
@@ -667,6 +762,16 @@ fn host_home(host: HostId, home: &mut Option<PathBuf>) -> &Path {
 }
 
 impl Row {
+	/// The cells of `chars` in the line read at `here`.
+	fn span(&self, here: Here, chars: Range<usize>) -> Span {
+		Span {
+			row:   here.row,
+			width: here.width,
+			start: self.cells[chars.start],
+			end:   self.cells[chars.end],
+		}
+	}
+
 	fn destination(
 		&self,
 		i: usize,
@@ -855,23 +960,32 @@ pub fn pending(app: &Aiden) -> bool {
 pub fn state(app: &Aiden) -> Value {
 	let links = &app.links;
 	let t = &links.target;
-	let Some(pane) = t.pane.filter(|_| links.held) else {
+	let id = links.id.as_ref();
+	let on = t.pane.or_else(|| id.and(links.over).map(|over| over.pane));
+	let Some(pane) = on.filter(|_| links.held) else {
 		return Value::Null;
 	};
-	let width = u32::from(t.width).max(1);
-	json!({
+	let span = id.map_or(t.span, |id| id.span);
+	let width = u32::from(span.width).max(1);
+	let mut link = json!({
 		"pane": pane,
-		"row": u32::from(t.row) + t.start / width,
-		"from": t.start % width,
-		"cols": t.end - t.start,
-		"rows": (t.end.max(t.start + 1) - 1) / width - t.start / width + 1,
+		"row": u32::from(span.row) + span.start / width,
+		"from": span.start % width,
+		"cols": span.end - span.start,
+		"rows": (span.end.max(span.start + 1) - 1) / width - span.start / width + 1,
 		"path": t.path.to_string_lossy(),
 		"line": t.line,
 		"col": t.col,
 		"host": t.host,
 		"kind": links.exists.get(t.host, &t.path).map(|k| format!("{k:?}").to_lowercase()),
 		"underlined": links.over.is_some_and(|o| app.ui.contains(o.body) && app.ui.has_class(o.body, "link")),
-	})
+	});
+	if let Some(id) = id {
+		link["kind"] = json!("id");
+		link["id"] = json!(id.says.token);
+		link["path"] = Value::Null;
+	}
+	link
 }
 
 impl PaneMarks {
@@ -1403,6 +1517,54 @@ pub fn held(app: &mut Aiden, id: u64, x: f32, y: f32) -> Option<(Link, Rect)> {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::{session::Session, settings::Settings};
+
+	/// A bare ID reads as a path too, which must not keep it from being looked
+	/// up.
+	#[test]
+	fn an_id_shows_its_card_after_a_rest_and_a_click_keeps_it() {
+		let settings = Settings { shell: String::from("/bin/sh"), ..Settings::default() };
+		let mut app = Aiden::new(Session::new(settings, std::env::temp_dir(), true));
+		app.session.set_wake(aiden_thread::Wake::Noop);
+		app.ui.set_viewport(1280.0, 800.0, 1.0);
+		let frame = |app: &mut Aiden, t: f64| {
+			aiden_window::Doc::tick(app, t);
+			aiden_window::update(app, t);
+		};
+		let pane = app.session.focus_id().unwrap();
+		app.stage.reclaim_terms(&mut app.session);
+		let term = app.session.pane_mut(pane).unwrap().term.as_mut().unwrap();
+		term.screen_mut().feed(b"\x1b[2J\x1b[HRBC-4821\x1b[5;1H");
+		app.render();
+		frame(&mut app, 0.0);
+		let grid = app.stage.grid_handle(pane).unwrap();
+		let cell = grid
+			.with_grid(&mut app.ui, |grid, ui| grid.cell_rect(ui, 0, 2, 1))
+			.flatten()
+			.unwrap()
+			.center();
+		let body = app.ui.query_all(".tn-body").unwrap()[0];
+		let over = Over { pane, body, x: cell.x, y: cell.y, cells: true };
+		let card = |app: &Aiden| studio::state(app)["inst_glimpse"].clone();
+
+		hover(&mut app, Some(over));
+		set_held(&mut app, true);
+		frame(&mut app, 200.0);
+		assert!(card(&app).is_null(), "the \u{2318} of a shortcut shows none");
+		frame(&mut app, 360.0);
+		frame(&mut app, 370.0);
+		assert_eq!(card(&app)["token"], "RBC-4821");
+		assert_eq!(card(&app)["kept"], false);
+		set_held(&mut app, false);
+		assert!(card(&app).is_null());
+
+		let mods = Modifiers { primary: true, ..Modifiers::default() };
+		press(&mut app, over, PointerButton::Primary, mods, 1);
+		set_held(&mut app, false);
+		hover(&mut app, None);
+		assert_eq!(card(&app)["token"], "RBC-4821");
+		assert_eq!(card(&app)["kept"], true);
+	}
 
 	/// The URL marks [`scan`] finds on a 30×3 screen showing `text`: their
 	/// first and after-last cells and URLs.

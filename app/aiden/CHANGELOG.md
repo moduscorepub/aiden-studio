@@ -16,6 +16,7 @@ versions (`src/changelog.rs`).
 ### Added
 
 - **How a result came about**: Run, Workbench and Desk each have a line that explains it in the model's own numbers
+- **What an ID stands for**: hold ⌘ (Ctrl) over an LEI, an intent or a Jira key in a terminal to see its card; ⌘-click keeps it open to pin to Run
 
 ### Changed
 

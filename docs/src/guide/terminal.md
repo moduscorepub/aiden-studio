@@ -63,6 +63,10 @@ Programs can also print links whose text hides the address (OSC 8):
 Settings › Terminal › Security › Program links sets whether they open, ask
 first, or are ignored.
 
+Hold ⌘ (Ctrl) over an LEI, an intent or a Jira key such as `RBC-4821` to see
+what it stands for. ⌘-click keeps the card open, so you can pin it to Run for
+the agent.
+
 ## Clipboard
 
 Copy and paste with ⌘C ⌘V (Ctrl+Shift+C Ctrl+Shift+V, or Ctrl+Insert

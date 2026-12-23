@@ -2,15 +2,18 @@
 //! (`YYMMDD-<slug>`) or a Jira key (`RBC-<digits>`).
 //!
 //! It is looked up in what this window already holds, so nothing is sent. The
-//! answer is a card in the panel's corner (`#ad-glimpse`) that can hand the ID
-//! to the agent.
+//! answer is a card in the panel's corner (`#ad-glimpse`): it shows while the
+//! pointer rests on the ID in a terminal with ⌘ held (`view/termlinks.rs`), and
+//! a ⌘-click keeps it open to hand the ID to the agent.
+
+use std::ops::Range;
 
 use aiden_aidlcx_view::{CanonicalAidlcxSnapshot, QuotedArtifact, QuotedSourceKind};
 use aiden_ontology::{CounterpartyResolver, validate_lei};
-use aiden_ui::ui;
+use aiden_ui::{Modifiers, ui};
 
-use super::{StudioAction, card_of, page, team};
-use crate::view::Aiden;
+use super::{StudioAction, StudioSurface, card_of, page, present, team};
+use crate::view::{Aiden, keymap, peek, prefs};
 
 /// What kind of ID it is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,27 +70,28 @@ pub struct InstGlimpse {
 	pub pin_payload: QuotedArtifact,
 }
 
+/// A card on an ID.
+pub(super) struct Card {
+	/// What it says.
+	pub(super) says: InstGlimpse,
+	/// The place it was opened on, the only one it shows on.
+	pub(super) on:   StudioSurface,
+	/// It stands at the panel's foot: its usual corner is under the pointer.
+	pub(super) low:  bool,
+}
+
 /// The word at `idx` of a terminal row's `chars`, where it is long enough to be
 /// an ID.
 #[must_use]
-pub fn token_at(chars: &[char], idx: usize) -> Option<String> {
-	if idx >= chars.len() {
+pub fn word_at(chars: &[char], idx: usize) -> Option<Range<usize>> {
+	let part = |c: &char| c.is_ascii_alphanumeric() || matches!(c, '-' | '_');
+	if !chars.get(idx).is_some_and(part) {
 		return None;
 	}
-	let is_tok = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
-	if !is_tok(chars[idx]) {
-		return None;
-	}
-	let mut start = idx;
-	while start > 0 && is_tok(chars[start - 1]) {
-		start -= 1;
-	}
-	let mut end = idx + 1;
-	while end < chars.len() && is_tok(chars[end]) {
-		end += 1;
-	}
-	let tok: String = chars[start..end].iter().collect();
-	(tok.len() >= 5).then_some(tok)
+	let before = chars[..idx].iter().rposition(|c| !part(c));
+	let after = chars[idx..].iter().position(|c| !part(c));
+	let word = before.map_or(0, |i| i + 1)..after.map_or(chars.len(), |i| idx + i);
+	(word.len() >= 5).then_some(word)
 }
 
 /// What `raw` stands for, if it is an ID this window knows.
@@ -254,25 +258,42 @@ fn jira_key(
 	})
 }
 
-/// Draws the card, or takes it down.
+/// Draws the card that shows, or takes it down. The tab overview and Settings
+/// have the panel to themselves; it is back once they close.
 pub(super) fn render(app: &mut Aiden) {
+	let covered = peek::level(app) != peek::Level::Closed || prefs::is_open(app);
+	let runs = present(app);
+	let click = || keymap::modifier_label(Modifiers { primary: true, ..Modifiers::default() });
 	let root = app.studio.glimpse_root;
-	let card = app.studio.inst_glimpse.as_ref();
+	let card = app.studio.card().filter(|_| !covered);
+	let kept = card.is_some_and(|(_, kept)| kept);
+	let low = card.is_some_and(|(card, _)| card.low);
+	let says = card.map(|(card, _)| &card.says);
+	// What a Jira key goes to the agent with says nothing where it can't be
+	// pinned.
+	let about = runs || says.is_some_and(|g| g.kind != InstTokenKind::RbcJiraKey);
 	let doc = &mut app.ui;
 	ui!(patch doc, root =>
-		<aside id="ad-glimpse" role="dialog" aria-label={card.map_or("", |g| g.title.as_str())} hidden={card.is_none()}>
-			if let Some(g) = card {
+		<aside id="ad-glimpse" class:kept={kept} class:low={low} role={if kept { "dialog" } else { "tooltip" }}
+			aria-label={says.map_or("", |g| g.title.as_str())} hidden={says.is_none()}>
+			if let Some(g) = says {
 				<p class="pg-dim">{g.kind.name()}</p>
 				<p class="pg-h2">{g.title.as_str()}</p>
 				<p class="pg-dim" class:stop={g.conflict}>{g.subtitle.as_str()}</p>
-				if !g.detail.is_empty() { <p class="pg-copy">{g.detail.as_str()}</p> }
-				if !g.fields.is_empty() {
+				if about && !g.detail.is_empty() { <p class="pg-copy">{g.detail.as_str()}</p> }
+				if about && !g.fields.is_empty() {
 					<div class="ad-facts">{|doc, parent| page::facts(doc, parent, &g.fields)}</div>
 				}
-				<div class="pg-acts">
-					<button class="btn sm" type="button" on:click={StudioAction::PinArtifact(g.pin_payload.clone())}>"Pin to Run"</button>
-					<button class="btn sm" type="button" on:click={StudioAction::DismissGlimpse}>"Close"</button>
-				</div>
+				if kept {
+					<div class="pg-acts">
+						if runs {
+							<button class="btn sm" type="button" on:click={StudioAction::PinArtifact(g.pin_payload.clone())}>"Pin to Run"</button>
+						}
+						<button class="btn sm" type="button" on:click={StudioAction::DismissGlimpse}>"Close"</button>
+					</div>
+				} else {
+					<p class="ad-keep">{format!("{}-click to keep this open", click())}</p>
+				}
 			}
 		</aside>
 	);

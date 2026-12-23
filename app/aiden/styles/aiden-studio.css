@@ -1035,6 +1035,15 @@
 	max-width: calc(100% - (var(--pn-l) + var(--pn-r)) / var(--tn-zoom, 1) - 24px);
 	padding: 20px;
 	font-variant-numeric: tabular-nums;
+	/* gone with the pointer, which goes through it to the text it covers */
+	&:not(.kept) {
+		pointer-events: none;
+	}
+	/* where the pointer is in its usual corner: at the foot, clear of the dock and the widget bar */
+	&.low {
+		top: auto;
+		bottom: max(calc(var(--pn-b) / var(--tn-zoom, 1) + 12px), var(--toast-bottom, 0px));
+	}
 	.pg-h2 {
 		margin-top: 4px;
 	}
@@ -1057,9 +1066,15 @@
 	.pg-acts {
 		margin-top: 20px;
 	}
+	/* as tall as the buttons it stands in for, so keeping the card open moves nothing */
+	.ad-keep {
+		margin-top: 20px;
+		font: 400 13px/28px var(--sans);
+		color: var(--t3);
+	}
 }
 /* under the word on a held paste, while that shows too */
-#ad-dlp-bar:not([hidden]) + #ad-glimpse {
+#ad-dlp-bar:not([hidden]) + #ad-glimpse:not(.low) {
 	top: max(var(--float-t), calc(var(--pn-top, 0px) / var(--tn-zoom, 1) + 84px));
 }
 #ad-dlp-bar {

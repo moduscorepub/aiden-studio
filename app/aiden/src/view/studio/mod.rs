@@ -366,9 +366,10 @@ pub struct Studio {
 	pub rust_parity:        Option<RustParityLiveSummary>,
 	/// The lines standing open, each on the page it was opened on.
 	folds:                  Vec<(StudioSurface, Fold)>,
-	/// What the LEI, intent or Jira key under the pointer stands for, while its
-	/// card shows.
-	pub inst_glimpse:       Option<inst_context::InstGlimpse>,
+	/// The card on the ID under the pointer, gone once it leaves.
+	glimpse:                Option<inst_context::Card>,
+	/// The card kept open, until it is closed.
+	kept:                   Option<inst_context::Card>,
 }
 
 impl Default for Studio {
@@ -441,7 +442,8 @@ impl Default for Studio {
 			ontology_report: None,
 			rust_parity: None,
 			folds: Vec::new(),
-			inst_glimpse: None,
+			glimpse: None,
+			kept: None,
 		}
 	}
 }
@@ -462,6 +464,17 @@ impl Studio {
 		COACHED
 			.iter()
 			.all(|&page| self.folds.contains(&(page, Fold::Coach)))
+	}
+
+	/// The card that shows, and whether it is the one kept open, which the one
+	/// on the ID under the pointer stands in for. Each shows only on the place
+	/// it was opened on.
+	fn card(&self) -> Option<(&inst_context::Card, bool)> {
+		let here = |card: &&inst_context::Card| card.on == self.surface;
+		let glimpse = self.glimpse.as_ref().filter(here);
+		glimpse
+			.map(|card| (card, false))
+			.or_else(|| self.kept.as_ref().filter(here).map(|card| (card, true)))
 	}
 
 	/// Whether the run asks the reader something.
@@ -676,9 +689,52 @@ pub fn note_clipboard_copy(app: &mut Aiden) {
 	app.studio.last_copy_entity = Some(app.studio.active_entity.clone());
 }
 
-/// Drops the card on a terminal's token once the pointer leaves it.
-pub fn clear_hover_glimpse(app: &mut Aiden) {
-	if app.studio.inst_glimpse.take().is_some() {
+/// Whether this window has the bar on a held paste and the card on an ID: a
+/// phone's and an embed's have neither.
+pub(super) const fn has_cards(app: &Aiden) -> bool {
+	!super::phone::on(app) && !app.is_embed()
+}
+
+/// Draws what floats over the terminals: the bar on a held paste and the card
+/// on an ID. The quick terminal has both, though it has no places.
+pub(super) fn render_floats(app: &mut Aiden) {
+	if has_cards(app) {
+		fence::render(app);
+		inst_context::render(app);
+	}
+}
+
+/// Shows what the ID under the pointer, which is at `at`, stands for, or takes
+/// that down. The card kept open already says its own.
+pub(super) fn glimpse(
+	app: &mut Aiden,
+	says: Option<&inst_context::InstGlimpse>,
+	at: aiden_math::Vec2,
+) {
+	let s = &mut app.studio;
+	let on = s.surface;
+	let says =
+		says.filter(|&says| !matches!(&s.kept, Some(kept) if kept.on == on && kept.says == *says));
+	if s.glimpse.as_ref().map(|card| &card.says) == says {
+		return;
+	}
+	s.glimpse = says.map(|says| inst_context::Card { says: says.clone(), on, low: false });
+	inst_context::render(app);
+	// A row's room round it, as it is still sliding in when it is measured.
+	let root = app.studio.glimpse_root;
+	if let Some(card) = &mut app.studio.glimpse
+		&& app.ui.rect(root).raw().outset(24.0).contains(at)
+	{
+		card.low = true;
+		inst_context::render(app);
+	}
+}
+
+/// Keeps the card on the ID under the pointer open until it is closed, so its
+/// buttons can be pressed.
+pub(super) fn keep_glimpse(app: &mut Aiden) {
+	if let Some(card) = app.studio.glimpse.take() {
+		app.studio.kept = Some(card);
 		inst_context::render(app);
 	}
 }
@@ -1199,7 +1255,7 @@ fn handle_action(app: &mut Aiden, action: StudioAction) {
 			app.studio.dlp_alert = None;
 		},
 		StudioAction::DismissGlimpse => {
-			app.studio.inst_glimpse = None;
+			app.studio.kept = None;
 		},
 	}
 }
@@ -1252,8 +1308,8 @@ pub(super) const fn no_terminals(app: &Aiden) -> bool {
 
 /// Whether something floats over the terminals: a paste held back, or the card
 /// on an ID.
-pub(super) const fn floats(app: &Aiden) -> bool {
-	app.studio.dlp_alert.is_some() || app.studio.inst_glimpse.is_some()
+pub(super) fn floats(app: &Aiden) -> bool {
+	app.studio.dlp_alert.is_some() || app.studio.card().is_some()
 }
 
 /// Shows the terminals again, where the persona has any: the open page goes,
@@ -1324,12 +1380,7 @@ pub fn sync(app: &mut Aiden) {
 			app.ui.set_attr(node, "hidden", "");
 		}
 	}
-	if super::phone::on(app) || app.is_embed() {
-		return;
-	}
-	// The quick terminal has no places, but a paste held back says so there too.
-	fence::render(app);
-	inst_context::render(app);
+	render_floats(app);
 	if !on {
 		return;
 	}
@@ -1413,11 +1464,12 @@ pub fn state(app: &Aiden) -> Value {
 			"cutover_verdict": p.cutover_verdict,
 		})),
 		"apprenticeship_mode": s.coached(),
-		"inst_glimpse": s.inst_glimpse.as_ref().map(|g| json!({
-			"kind": g.kind.badge(),
-			"token": g.token,
-			"title": g.title,
-			"entity_tag": g.entity_tag,
+		"inst_glimpse": s.card().map(|(card, kept)| json!({
+			"kind": card.says.kind.badge(),
+			"token": card.says.token,
+			"title": card.says.title,
+			"entity_tag": card.says.entity_tag,
+			"kept": kept,
 		})),
 	})
 }
@@ -1596,8 +1648,9 @@ pub fn run_op(app: &mut Aiden, op: &StudioOp) -> Result<Settle<Aiden>, CommandEr
 		},
 		StudioOp::InspectToken(raw) => {
 			let s = &mut app.studio;
-			s.inst_glimpse = inst_context::resolve_token(&raw, &s.snapshot, &s.active_entity);
-			if s.inst_glimpse.is_none() {
+			let says = inst_context::resolve_token(&raw, &s.snapshot, &s.active_entity);
+			s.kept = says.map(|says| inst_context::Card { says, on: s.surface, low: false });
+			if s.kept.is_none() {
 				say(
 					app,
 					ToastLevel::Warning,
