@@ -286,7 +286,7 @@ aiden dir=invocation_directory() *flags:
 [group('aiden')]
 [macos]
 aiden-install prebuilt="": (_aiden-bundle-install prebuilt)
-    /Applications/Aiden Studio.app/Contents/MacOS/aiden restart
+    "/Applications/Aiden Studio.app/Contents/MacOS/aiden" restart
 
 # `aiden-install` without the restart: a running Aiden keeps the build it has until you restart it
 # yourself (`aiden restart`), or quit and reopen it.
@@ -314,10 +314,13 @@ _aiden-bundle-install prebuilt="":
     stage=$(mktemp -d)
     trap 'rm -rf "$stage"' EXIT
     "$release/aiden" bundle --helper "$release/aiden-tray" --out "$stage"
+    # The bundler names the app as the menu bar does: Aiden.
+    app="$stage/Aiden Studio.app"
+    mv "$stage/Aiden.app" "$app"
     codesign --force --deep --sign "${MACOS_SIGN_IDENTITY:-Apple Development}" \
-        --entitlements app/aiden/assets/macos-entitlements.plist "$stage/Aiden Studio.app"
-    rm -rf /Applications/Aiden Studio.app
-    ditto "$stage/Aiden Studio.app" /Applications/Aiden Studio.app
+        --entitlements app/aiden/assets/macos-entitlements.plist "$app"
+    rm -rf "/Applications/Aiden Studio.app"
+    ditto "$app" "/Applications/Aiden Studio.app"
     echo "installed /Applications/Aiden Studio.app"
 
 # Scenarios (app/aiden/goldens/<name>.txt) default to a standard set; shells start in `AIDEN_SHOT_DIR`
